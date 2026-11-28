@@ -489,34 +489,45 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
-        /// Arapaïma : géant au corps long et cylindrique, tête plate osseuse gris-vert, grandes écailles de plus en
-        /// plus bordées de rouge vers l'arrière, dorsale et anale molles reculées près de la queue ronde rouge.
+        /// Arapaïma : géant au corps long et cylindrique gris violacé, petite tête plate et pointue à la bouche relevée,
+        /// grandes écailles de plus en plus bordées de rouge carmin vers l'arrière, dorsale et anale sombres très
+        /// reculées qui encadrent la queue ronde rouge.
         /// </summary>
         private static DetailedFish Arapaima()
         {
-            var red = C(0.80f, 0.20f, 0.14f);
+            var red = C(0.80f, 0.16f, 0.26f);
             var fish = new DetailedFish
             {
-                Width = 120, Height = 38, CenterY = 18.5f,
-                Upper = V((14, 4f), (24, 6.5f), (40, 9f), (60, 10.5f), (80, 10.5f), (98, 9f), (108, 6f), (114, 3f)),
-                Lower = V((14, 4f), (24, 6.5f), (40, 9f), (60, 10f), (80, 10f), (98, 8.5f), (108, 5.5f), (114, 2.5f)),
-                Back = C(0.26f, 0.32f, 0.28f), Flank = C(0.50f, 0.56f, 0.48f), Belly = C(0.82f, 0.80f, 0.70f),
-                FlankStart = 0.30f,
-                Caudal = new Tail { Shape = TailShape.Round, XTip = 2, XBase = 16, Span = 12f, Base = C(0.46f, 0.20f, 0.16f), Ray = C(0.30f, 0.10f, 0.08f), Edge = red },
-                EyeX = 107, EyeYOffset = 3f, EyeRadius = 2, Iris = C(0.80f, 0.70f, 0.40f),
-                GillX = 98, GillStrength = 0.55f, MouthXStart = 108, MouthXEnd = 115, MouthYOffset = 0f, MouthSlope = 0.1f,
+                Width = 128, Height = 42, CenterY = 20f,
+                Upper = V((16, 4f), (22, 7f), (32, 10f), (44, 11f), (60, 10.5f), (80, 9.5f), (96, 8.5f), (106, 7f), (112, 5f), (118, 3f), (122, 1.5f), (124, 0.5f)),
+                Lower = V((16, 4f), (22, 7f), (32, 10.5f), (44, 11.5f), (60, 10.5f), (80, 9.5f), (96, 8.5f), (106, 7f), (112, 5f), (118, 3f), (122, 1.5f), (124, 0f)),
+                Back = C(0.30f, 0.28f, 0.36f), Flank = C(0.52f, 0.50f, 0.58f), Belly = C(0.70f, 0.66f, 0.70f),
+                FlankStart = 0.35f, ScaleTexture = false,
+                Caudal = new Tail { Shape = TailShape.Round, XTip = 2, XBase = 16, Span = 15f, Base = C(0.50f, 0.14f, 0.20f), Ray = C(0.32f, 0.08f, 0.12f), Edge = C(0.86f, 0.22f, 0.24f) },
+                EyeX = 117, EyeYOffset = 1.5f, EyeRadius = 1, Iris = C(0.70f, 0.66f, 0.52f),
+                GillX = 108, GillStrength = 0.6f, MouthXStart = 120, MouthXEnd = 124, MouthYOffset = 0.5f, MouthSlope = -0.2f,
                 Seed = 72,
             };
-            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 16, XFront = 34, HeightRear = 7f, HeightFront = 4f, Shape = FinShape.Rounded, Base = C(0.40f, 0.24f, 0.20f), Ray = C(0.26f, 0.12f, 0.10f), Edge = red });
-            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 16, XFront = 34, HeightRear = 7f, HeightFront = 4f, Shape = FinShape.Rounded, Base = C(0.40f, 0.24f, 0.20f), Ray = C(0.26f, 0.12f, 0.10f), Edge = red });
-            fish.PectoralFins.Add(new Pectoral { BaseX = 96, BaseYOffset = -6f, Length = 8, Width = 2.5f, Slope = 0.3f, Base = C(0.56f, 0.56f, 0.48f), Ray = C(0.36f, 0.36f, 0.30f), Edge = C(0.74f, 0.72f, 0.62f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 18, XFront = 52, HeightRear = 9f, HeightFront = 2f, Shape = FinShape.Rounded, Base = C(0.30f, 0.14f, 0.20f), Ray = C(0.20f, 0.08f, 0.12f), Edge = red });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 18, XFront = 50, HeightRear = 9f, HeightFront = 2f, Shape = FinShape.Rounded, Base = C(0.16f, 0.10f, 0.16f), Ray = C(0.10f, 0.06f, 0.10f), Edge = C(0.40f, 0.12f, 0.20f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 64, XFront = 70, HeightRear = 1f, HeightFront = 4f, Base = C(0.26f, 0.24f, 0.32f), Ray = C(0.16f, 0.14f, 0.22f), Edge = C(0.40f, 0.36f, 0.46f) });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 106, BaseYOffset = -6f, Length = 10, Width = 2.5f, Slope = 0.35f, Base = C(0.34f, 0.32f, 0.40f), Ray = C(0.22f, 0.20f, 0.28f), Edge = C(0.48f, 0.46f, 0.54f) });
             fish.BodyPatterns.Add((x, y, t, c) =>
             {
-                // Bord des grandes écailles, de plus en plus rouge vers la queue.
-                bool edge = Mathf.Repeat(x + (y % 6 < 3 ? 0 : 3), 6f) < 1f || y % 6 == 0;
-                float redness = Mathf.InverseLerp(80f, 16f, x);
-                if (x > 96) return c; // la tête osseuse n'a pas d'écailles
-                return edge ? Color.Lerp(Color.Lerp(c, C(0.20f, 0.24f, 0.20f), 0.4f), red, redness) : Color.Lerp(c, red, redness * 0.25f);
+                // Petite tête osseuse sans écailles, gris brun.
+                if (x > 108) return Color.Lerp(c, C(0.46f, 0.43f, 0.40f), 0.6f);
+
+                // Grandes écailles rondes imbriquées (bord libre tourné vers la queue) : bord sombre violacé devant, de
+                // plus en plus carmin vers la queue.
+                int row = Mathf.FloorToInt(y / 5f);
+                float u = Mathf.Repeat(x + (row % 2 == 0 ? 0f : 3.5f), 7f);
+                float v = Mathf.Repeat(y, 5f);
+                float ring = Mathf.Sqrt(Mathf.Pow((u - 7f) / 6.5f, 2f) + Mathf.Pow((v - 2.5f) / 3.2f, 2f));
+                bool edge = Mathf.Abs(ring - 1f) < 0.16f;
+                float redness = Mathf.InverseLerp(76f, 20f, x);
+                Color rim = Color.Lerp(C(0.24f, 0.22f, 0.30f), red, redness);
+                Color inside = Color.Lerp(c, C(0.56f, 0.30f, 0.40f), redness * 0.45f);
+                return edge ? Color.Lerp(inside, rim, 0.75f) : inside;
             });
             return fish;
         }
