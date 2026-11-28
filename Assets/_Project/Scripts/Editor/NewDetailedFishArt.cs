@@ -243,37 +243,73 @@ namespace FishAndChill.Editor
             return fish;
         }
 
-        /// <summary>Poisson porc-épic gonflé : boule beige tachée de brun, ventre blanc, longues épines tout autour, gros yeux, bouche en bec.</summary>
+        /// <summary>Poisson porc-épic gonflé (d'après photo) : boule au dessus rouille et au ventre blanc, couverte de courtes épines coniques rouille en rangs, gros œil sombre cerclé d'or, petite bouche ouverte, nageoires translucides.</summary>
         private static DetailedFish Porcupine()
         {
+            var fin = C(0.92f, 0.78f, 0.64f);
             var fish = new DetailedFish
             {
                 Width = 86, Height = 72, CenterY = 35.5f,
                 Upper = V((16, 3f), (22, 8f), (28, 15f), (36, 21f), (46, 24f), (56, 22f), (64, 17f), (70, 10f), (74, 4f)),
                 Lower = V((16, 3f), (22, 8f), (28, 15f), (36, 21f), (46, 23f), (56, 21f), (64, 16f), (70, 9f), (74, 3f)),
-                Back = C(0.58f, 0.48f, 0.30f), Flank = C(0.80f, 0.72f, 0.52f), Belly = C(0.96f, 0.94f, 0.86f),
-                FlankStart = 0.3f, BellyStart = 0.6f, ScaleTexture = false,
-                Caudal = new Tail { Shape = TailShape.Round, XTip = 5, XBase = 17, Span = 9f, Base = C(0.76f, 0.68f, 0.48f), Ray = C(0.58f, 0.50f, 0.32f), Edge = C(0.88f, 0.82f, 0.64f) },
-                EyeX = 62, EyeYOffset = 6f, EyeRadius = 2, Iris = C(0.50f, 0.66f, 0.72f),
-                GillX = 56, MouthXStart = 72, MouthXEnd = 75, MouthYOffset = -1f, Seed = 704,
+                Back = C(0.60f, 0.30f, 0.20f), Flank = C(0.84f, 0.64f, 0.54f), Belly = C(0.96f, 0.94f, 0.88f),
+                FlankStart = 0.32f, BellyStart = 0.5f, ScaleTexture = false,
+                Caudal = new Tail { Shape = TailShape.Round, XTip = 5, XBase = 17, Span = 9f, Base = fin, Ray = C(0.80f, 0.60f, 0.46f), Edge = C(0.98f, 0.90f, 0.80f) },
+                EyeX = 63, EyeYOffset = 9f, EyeRadius = 3, Iris = C(0.40f, 0.28f, 0.12f),
+                GillX = 0, MouthXStart = 71, MouthXEnd = 74, MouthYOffset = -1f, Seed = 704,
             };
-            fish.PectoralFins.Add(new Pectoral { BaseX = 56, BaseYOffset = -2f, Length = 7, Width = 3f, Slope = 0.1f, Base = C(0.86f, 0.80f, 0.60f), Ray = C(0.68f, 0.60f, 0.40f), Edge = C(0.94f, 0.90f, 0.74f) });
-            fish.Details.Add(Spots(26, 26, 66, 0.0f, 0.55f, C(0.34f, 0.26f, 0.14f), C(0.50f, 0.40f, 0.24f), 7041, 0.4f));
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 21, XFront = 27, HeightRear = 5f, HeightFront = 2f, Shape = FinShape.Rounded, Base = fin, Ray = C(0.80f, 0.60f, 0.46f), Edge = C(0.98f, 0.90f, 0.80f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 21, XFront = 27, HeightRear = 5f, HeightFront = 2f, Shape = FinShape.Rounded, Base = fin, Ray = C(0.80f, 0.60f, 0.46f), Edge = C(0.98f, 0.90f, 0.80f) });
+            // Le ventre reste blanc dans l'ombre : on éclaircit le bas, qui virait au gris bleu.
             fish.Overlays.Add((f, p) =>
             {
-                // Les épines, dressées tout autour du corps gonflé.
-                var center = new Vector2(46f, f.CenterY);
-                for (int i = 0; i < 30; i++)
+                for (int x = 0; x < f.Width; x++)
                 {
-                    float a = i / 30f * Mathf.PI * 2f + 0.08f;
+                    for (int y = 0; y < f.CenterY - 2f; y++)
+                    {
+                        if (f.InBody(x, y)) p[x, y] = Color.Lerp(p[x, y], C(0.94f, 0.92f, 0.88f), 0.5f);
+                    }
+                }
+            });
+            // Dessus rouille bien net, puis tout le bas blanc.
+            fish.BodyPatterns.Add((x, y, t, c) => Color.Lerp(C(0.62f, 0.30f, 0.18f), C(1f, 0.99f, 0.96f), Mathf.InverseLerp(0.28f, 0.44f, t)));
+            fish.PectoralFins.Add(new Pectoral { BaseX = 56, BaseYOffset = 2f, Length = 8, Width = 3.5f, Slope = -0.1f, Base = fin, Ray = C(0.80f, 0.60f, 0.46f), Edge = C(0.98f, 0.90f, 0.80f) });
+            fish.Overlays.Add((f, p) =>
+            {
+                Color rust = C(0.62f, 0.30f, 0.16f), glint = C(0.92f, 0.62f, 0.36f);
+
+                // Courtes épines coniques en rangs décalés sur toute la boule : base rouille, pointe éclairée.
+                for (int row = 0; row < 16; row++)
+                {
+                    int y = 13 + row * 3;
+                    for (int x = 20 + (row % 2) * 3; x < 74; x += 6)
+                    {
+                        if (!f.InBody(x, y) || !f.InBody(x, y + 2) || !f.InBody(x - 2, y) || !f.InBody(x + 2, y)) continue;
+                        if (Vector2.Distance(new Vector2(x, y), new Vector2(f.EyeX, f.CenterY + f.EyeYOffset)) < 5.5f) continue;
+                        p[x, y] = Color.Lerp(p[x, y], rust, 0.75f);
+                        p[x, y + 1] = glint;
+                    }
+                }
+
+                // Épines du pourtour, courtes et coniques.
+                var center = new Vector2(46f, f.CenterY);
+                for (int i = 0; i < 36; i++)
+                {
+                    float a = i / 36f * Mathf.PI * 2f + 0.05f;
                     var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-                    if (dir.x < -0.85f) continue;   // pas sur la queue
+                    if (dir.x < -0.8f) continue;   // pas sur la queue
                     float r = 1f;
                     while (r < 40f && f.InBody(Mathf.RoundToInt(center.x + dir.x * r), Mathf.RoundToInt(center.y + dir.y * r))) r += 0.5f;
-                    Vector2 root = center + dir * (r - 1f), tip = center + dir * (r + 7f);
-                    Line(p, root, tip, C(0.94f, 0.90f, 0.78f));
-                    Line(p, root + new Vector2(-dir.y, dir.x), Vector2.Lerp(root, tip, 0.6f) + new Vector2(-dir.y, dir.x), C(0.70f, 0.62f, 0.44f));
+                    Vector2 root = center + dir * (r - 1f), tip = center + dir * (r + 3.5f);
+                    Line(p, root, tip, glint);
+                    Line(p, root + new Vector2(-dir.y, dir.x), Vector2.Lerp(root, tip, 0.5f), rust);
                 }
+
+                // Lèvre claire autour de la petite bouche ouverte.
+                int my = Mathf.RoundToInt(f.CenterY - 1f);
+                PixelArt.Set(p, 74, my + 1, C(0.96f, 0.88f, 0.82f));
+                PixelArt.Set(p, 74, my - 1, C(0.96f, 0.88f, 0.82f));
+                PixelArt.Set(p, 73, my, C(0.40f, 0.16f, 0.14f));
             });
             return fish;
         }
