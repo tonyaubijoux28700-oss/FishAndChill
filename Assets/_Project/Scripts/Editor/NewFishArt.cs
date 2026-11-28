@@ -59,6 +59,35 @@ namespace FishAndChill.Editor
         private static Color Countershade(float y, float top, float bottom, Color back, Color belly)
             => Color.Lerp(back, belly, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(top, bottom, y)));
 
+        /// <summary>
+        /// Canevas en volume dessiné dans un repère de <c>width</c>×<c>height</c> mais rendu à l'échelle <c>scale</c> : les
+        /// grands poissons gardent la même grosseur de pixel que les autres (80 à 130 px de large). Le volume, les ombres
+        /// et le contour sont calculés à la taille finale (pas de réduction d'image).
+        /// </summary>
+        private sealed class ScaledCanvas
+        {
+            private readonly VolumeCanvas _inner;
+            private readonly float _scale;
+
+            public ScaledCanvas(int width, int height, float scale)
+            {
+                _scale = scale;
+                _inner = new VolumeCanvas(Mathf.Max(1, Mathf.RoundToInt(width * scale)), Mathf.Max(1, Mathf.RoundToInt(height * scale)));
+            }
+
+            public void Piece(Func<float, float, bool> inside, Color baseColor, float bulge, Func<int, int, Color, Color> texture = null,
+                float castShadow = 0.8f, float minLight = 0.42f)
+            {
+                float s = _scale;
+                Func<int, int, Color, Color> scaled = texture == null ? null : (x, y, c) => texture(Mathf.RoundToInt(x / s), Mathf.RoundToInt(y / s), c);
+                _inner.Piece((x, y) => inside((x + 0.5f) / s - 0.5f, (y + 0.5f) / s - 0.5f), baseColor, Mathf.Max(1f, bulge * s), scaled, castShadow, minLight);
+            }
+
+            public void Dot(int x, int y, Color color) => _inner.Dot(Mathf.RoundToInt(x * _scale), Mathf.RoundToInt(y * _scale), color);
+
+            public Color[,] Finish(Color outline, float ink = 0.55f) => _inner.Finish(outline, ink);
+        }
+
         public static bool TryGet(string id, out Color[,] pixels)
         {
             pixels = Draw(id);
@@ -88,7 +117,7 @@ namespace FishAndChill.Editor
         /// <summary>Marlin bleu : torpille bleu nuit au ventre argenté, haute dorsale pointue, long rostre en épée, queue en croissant, bandes bleu pâle.</summary>
         private static Color[,] Marlin()
         {
-            var v = new VolumeCanvas(176, 72);
+            var v = new ScaledCanvas(176, 72, 0.68f);
             Color back = C(30, 58, 120), belly = C(214, 222, 230), fin = C(34, 50, 96);
             v.Piece(Union(Taper(new Vector2(30f, 38f), new Vector2(10f, 14f), 3f, 1.5f), Taper(new Vector2(30f, 38f), new Vector2(12f, 64f), 3f, 1.5f)), fin, 3f);   // queue en croissant
             v.Piece((x, y) => x > 70 && x < 112 && y > 8 && y < 30 && y > 30f - (x < 84 ? (x - 70) * 1.6f : 22f - (x - 84) * 0.75f), fin, 3f,
@@ -107,7 +136,7 @@ namespace FishAndChill.Editor
         /// <summary>Poisson-flûte : corps très long et fin vert olive taché de bleu, museau en tube, deux nageoires à l'arrière et un long filament de queue.</summary>
         private static Color[,] Cornetfish()
         {
-            var v = new VolumeCanvas(176, 36);
+            var v = new ScaledCanvas(176, 36, 0.68f);
             Color body = C(122, 150, 130), spot = C(90, 150, 210);
             v.Piece(Path(new[] { new Vector2(2f, 18f), new Vector2(16f, 18f), new Vector2(26f, 18f) }, 0.6f, 0.9f), C(150, 160, 140), 1f);   // le filament
             v.Piece(Union(Taper(new Vector2(30f, 18f), new Vector2(22f, 12f), 2.5f, 1f), Taper(new Vector2(30f, 18f), new Vector2(22f, 24f), 2.5f, 1f)), C(150, 140, 110), 2f);
@@ -121,7 +150,7 @@ namespace FishAndChill.Editor
         /// <summary>Requin-tapis barbu : bas et large, marbré de brun et d'ocre en réseau, frange de barbillons sous la tête, dorsales en arrière.</summary>
         private static Color[,] Wobbegong()
         {
-            var v = new VolumeCanvas(156, 60);
+            var v = new ScaledCanvas(156, 60, 0.7f);
             Color brown = C(122, 100, 62), light = C(206, 184, 120), dark = C(74, 58, 36);
             // Corps aplati : tête large et ronde à droite qui s'amincit en longue queue basse, dorsales loin en arrière.
             Func<float, float> top = x => 30f - (x > 70f ? Mathf.Sin(Mathf.Clamp01((x - 70f) / 60f) * Mathf.PI * 0.5f) * 8f : (x - 10f) / 60f * 4f);
@@ -161,7 +190,7 @@ namespace FishAndChill.Editor
         /// <summary>Guppy mâle : petit corps gris vert, grande queue en éventail orange et bleue, dorsale colorée.</summary>
         private static Color[,] Guppy()
         {
-            var v = new VolumeCanvas(80, 52);
+            var v = new ScaledCanvas(80, 52, 1f);
             Color body = C(150, 160, 130), orange = C(240, 120, 40), blue = C(60, 130, 220);
             v.Piece((x, y) =>
             {
@@ -184,7 +213,7 @@ namespace FishAndChill.Editor
         /// <summary>Carpe koï : corps de carpe haut et arrondi, blanc nacré aux grandes taches rouges irrégulières, barbillons, nageoires blanches.</summary>
         private static Color[,] Koi()
         {
-            var v = new VolumeCanvas(150, 64);
+            var v = new ScaledCanvas(150, 64, 0.66f);
             Color white = C(244, 240, 232), red = C(222, 58, 34);
             v.Piece(Union(Taper(new Vector2(34f, 31f), new Vector2(12f, 16f), 4f, 7f), Taper(new Vector2(34f, 37f), new Vector2(12f, 52f), 4f, 7f), Taper(new Vector2(34f, 34f), new Vector2(22f, 34f), 6f, 4f)), C(240, 232, 222), 4f,
                 (x, y, c) => (x + y) % 5 == 0 ? Darker(c, 0.9f) : c);
@@ -205,7 +234,7 @@ namespace FishAndChill.Editor
         /// <summary>Poisson-scie : grand corps de requin plat gris olive au ventre blanc, et long rostre plat bordé de dents des deux côtés.</summary>
         private static Color[,] Sawfish()
         {
-            var v = new VolumeCanvas(184, 60);
+            var v = new ScaledCanvas(184, 60, 0.66f);
             Color back = C(130, 124, 96), belly = C(222, 218, 200);
             v.Piece(Union(Taper(new Vector2(24f, 30f), new Vector2(6f, 12f), 4f, 1.5f), Taper(new Vector2(24f, 30f), new Vector2(8f, 40f), 3f, 1.5f)), back, 3f);
             foreach (float fx in new[] { 52f, 84f })
@@ -230,7 +259,7 @@ namespace FishAndChill.Editor
         /// <summary>Blobfish remonté à l'air : boule rose et molle, gros nez tombant, bouche triste, petits yeux, corps qui s'affaisse vers une petite queue.</summary>
         private static Color[,] Blobfish()
         {
-            var v = new VolumeCanvas(84, 64);
+            var v = new ScaledCanvas(84, 64, 1f);
             Color pink = C(232, 160, 160), pale = C(246, 200, 196);
             v.Piece(Taper(new Vector2(30f, 40f), new Vector2(6f, 44f), 10f, 3f), pink, 6f);   // le corps affaissé
             v.Piece(Ellipse(48f, 34f, 24f, 22f), pink, 14f, (x, y, c) => Mathf.PerlinNoise(x * 0.12f, y * 0.12f) > 0.6f ? pale : c, 0.5f, 0.6f);
@@ -243,7 +272,7 @@ namespace FishAndChill.Editor
         /// <summary>Raie-guitare géante, vue de dessus tête à droite : museau plat en pointe, larges pectorales, queue de requin avec deux dorsales, sable piqueté de blanc.</summary>
         private static Color[,] GuitarRay()
         {
-            var v = new VolumeCanvas(170, 80);
+            var v = new ScaledCanvas(170, 80, 0.7f);
             Color sand = C(180, 154, 106);
             v.Piece(Taper(new Vector2(70f, 40f), new Vector2(4f, 40f), 9f, 2f), sand, 5f);   // la queue
             v.Piece(Union(Taper(new Vector2(14f, 40f), new Vector2(4f, 30f), 2f, 1f), Taper(new Vector2(14f, 40f), new Vector2(4f, 48f), 2f, 1f)), sand, 2f);
@@ -262,7 +291,7 @@ namespace FishAndChill.Editor
         /// <summary>Requin-renard pélagique : torpille bleu gris au ventre blanc, très grand œil, et lobe de queue aussi long que le corps, courbé en fouet.</summary>
         private static Color[,] Thresher()
         {
-            var v = new VolumeCanvas(200, 72);
+            var v = new ScaledCanvas(200, 72, 0.64f);
             Color back = C(86, 108, 140), belly = C(226, 232, 238);
             v.Piece(Path(new[] { new Vector2(98f, 40f), new Vector2(70f, 36f), new Vector2(44f, 28f), new Vector2(20f, 16f), new Vector2(4f, 6f) }, 4f, 1.2f), back, 4f);   // le fouet
             v.Piece(Taper(new Vector2(98f, 42f), new Vector2(86f, 52f), 3f, 1f), back, 2f);
@@ -276,7 +305,7 @@ namespace FishAndChill.Editor
         /// <summary>Poisson porc-épic gonflé : boule beige tachée de brun hérissée de longues épines, gros yeux, bouche en bec, petite queue.</summary>
         private static Color[,] Porcupine()
         {
-            var v = new VolumeCanvas(96, 88);
+            var v = new ScaledCanvas(96, 88, 1f);
             Color skin = C(214, 196, 150), spot = C(110, 86, 56);
             for (int i = 0; i < 26; i++)
             {
@@ -297,7 +326,7 @@ namespace FishAndChill.Editor
         /// <summary>Ranchu : poisson rouge rond comme un œuf, dos lisse sans dorsale, tête coiffée d'une bosse en framboise, courte queue double.</summary>
         private static Color[,] Ranchu()
         {
-            var v = new VolumeCanvas(88, 64);
+            var v = new ScaledCanvas(88, 64, 1f);
             Color red = C(232, 96, 42), orange = C(246, 154, 70);
             v.Piece(Union(Taper(new Vector2(22f, 34f), new Vector2(6f, 22f), 4f, 6f), Taper(new Vector2(22f, 36f), new Vector2(6f, 48f), 4f, 6f)), C(246, 160, 90), 3f,
                 (x, y, c) => (x + y) % 4 == 0 ? Darker(c, 0.88f) : c);   // la queue double
@@ -318,7 +347,7 @@ namespace FishAndChill.Editor
         /// <summary>Poisson-ruban (régalec) : très long ruban argenté aux stries sombres ondulées, crête rouge tout le long du dos, plumet rouge sur la tête.</summary>
         private static Color[,] Oarfish()
         {
-            var v = new VolumeCanvas(232, 56);
+            var v = new ScaledCanvas(232, 56, 0.6f);
             Color silver = C(206, 214, 222), red = C(214, 52, 56);
             Func<float, float> mid = x => 32f + Mathf.Sin(x * 0.045f) * 6f * (1f - x / 232f);
             v.Piece((x, y) => x > 8 && x < 214 && y < mid(x) - 6f + 0.5f && y > mid(x) - 11f - (x > 200 ? 0f : 0f), red, 2f,

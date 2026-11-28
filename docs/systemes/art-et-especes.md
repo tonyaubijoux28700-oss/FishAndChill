@@ -101,7 +101,8 @@
   museau, damier de rayures et de taches blanches, crêtes des flancs.
 - **Céphalopodes** : `Editor/CephalopodArt` (bras en courbes qui s'affinent et s'enroulent, ventouses, peau marbrée).
   **Curiosités** : `Editor/CuriosityArt` (hippocampe debout en anneaux, poisson-lune).
-  **Poissons à silhouette particulière** (`Editor/NewFishArt`, dessins en volume de profil, pris avant les fiches
+  **Poissons à silhouette particulière** (`Editor/NewFishArt`, dessins en volume de profil, rendus à l'échelle
+  (`ScaledCanvas`) pour garder 80 à 140 px de large comme les autres poissons, pris avant les fiches
   d'après la table) : marlin bleu (rostre), poisson-flûte, requin-tapis barbu (frange), poisson-scie, blobfish,
   raie-guitare géante (vue de dessus), requin-renard pélagique (queue en fouet), poisson porc-épic gonflé, ranchu (bosse),
   poisson-ruban (crête), guppy (queue en éventail), carpe koï. Le rémora et le poisson rouge sont dessinés d'après la table.
