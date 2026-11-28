@@ -343,19 +343,37 @@ namespace FishAndChill.Editor
             return Finish(s);
         }
 
-        /// <summary>Émissole lisse : petit requin fin et gris, deux dorsales presque égales, queue basse, gros yeux en amande.</summary>
+        /// <summary>Émissole lisse : petit requin fin brun taupe au ventre crème, semé de petits points blancs sur le dessus, deux dorsales presque égales, queue basse, gros yeux en amande.</summary>
         private static DetailedFish SmoothHound()
         {
-            Spec s = Body(C(0.46f, 0.48f, 0.50f), C(0.60f, 0.62f, 0.64f), C(0.90f, 0.90f, 0.88f), C(0.48f, 0.50f, 0.52f), 0.8f, 1f, 404);
+            Spec s = Body(C(0.44f, 0.40f, 0.34f), C(0.58f, 0.53f, 0.46f), C(0.90f, 0.86f, 0.78f), C(0.48f, 0.44f, 0.37f), 0.8f, 1f, 404);
             s.Fish.EyeRadius = 2;
             s.Fish.Iris = C(0.72f, 0.70f, 0.40f);
             s.Fins.Add(Dorsal(s, 82f, 70f, 8f, 4f, 1.4f, -1f));
-            s.Fins.Add(Dorsal(s, 48f, 38f, 6f, 3f, 1.2f, -0.8f));
+            s.Fins.Add(Dorsal(s, 50f, 39f, 7f, 3.5f, 1.2f, -0.8f));
             s.Fins.Add(Ventral(s, 58f, 52f, 3f, 3f));
             s.Fins.Add(Ventral(s, 40f, 34f, 3f, 2f));
             Tail(s, new Vector2(3f, 8f), new Vector2(12f, -4f), 16f);
             s.Fins.Add(Pectoral(s, 88f, 12f, 4f));
             Face(s, new[] { 88, 90, 92, 94, 96 }, 102, 108);
+            s.Fish.Iris = C(0.30f, 0.28f, 0.24f);
+            s.Fish.Details.Add((f, p) =>
+            {
+                // Petits points blancs ronds et espacés sur le dessus du corps.
+                var random = new System.Random(4041);
+                var placed = new System.Collections.Generic.List<Vector2>();
+                for (int i = 0; i < 900; i++)
+                {
+                    int x = random.Next(22, 100);
+                    int y = random.Next(Mathf.RoundToInt(f.CenterY - f.LowerAt(x) * 0.2f), Mathf.RoundToInt(f.CenterY + f.UpperAt(x)));
+                    if (!f.InBody(x, y) || !f.InBody(x, y + 1)) continue;
+                    bool crowded = false;
+                    foreach (Vector2 q in placed) if ((q - new Vector2(x, y)).sqrMagnitude < 14f) { crowded = true; break; }
+                    if (crowded) continue;
+                    placed.Add(new Vector2(x, y));
+                    p[x, y] = C(0.94f, 0.90f, 0.82f);
+                }
+            });
             return Finish(s);
         }
 
