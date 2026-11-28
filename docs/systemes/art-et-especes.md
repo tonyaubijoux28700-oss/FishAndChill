@@ -101,6 +101,9 @@
   museau, damier de rayures et de taches blanches, crêtes des flancs.
 - **Céphalopodes** : `Editor/CephalopodArt` (bras en courbes qui s'affinent et s'enroulent, ventouses, peau marbrée).
   **Curiosités** : `Editor/CuriosityArt` (hippocampe debout en anneaux, poisson-lune).
+  **Catalogue des espèces** : menu **FishAndChill → Catalogue des espèces** (`Editor/SpeciesCatalogExport`) écrit
+  `docs/catalogue-especes.html`, page autonome (dessins intégrés, non versionnée) de toutes les espèces zone par zone avec
+  dessin, noms, rareté, nature, taille, heure et description ; à relancer après un ajout d'espèce.
   **Poissons ajoutés de la liste du propriétaire**, dans le style détaillé des autres (`DetailedFish`) :
   `Editor/NewDetailedFishArt` (marlin bleu et son rostre, poisson-flûte, blobfish au nez mou, poisson porc-épic gonflé
   et ses épines, ranchu et sa bosse, poisson-ruban et sa crête, guppy et sa queue en éventail, carpe koï) ; dans

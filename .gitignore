@@ -54,3 +54,6 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Catalogue des espèces généré par FishAndChill → Catalogue des espèces (dessins intégrés, à regénérer)
+docs/catalogue-especes.html
