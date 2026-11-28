@@ -6,7 +6,7 @@ namespace FishAndChill.Editor
     /// <summary>
     /// Poissons osseux ajoutés ensuite, dans le style détaillé des autres (<see cref="DetailedFish"/> : corps en volume
     /// éclairé par paliers, écailles, nageoires à rayons) : marlin bleu, poisson-flûte, blobfish, poisson porc-épic,
-    /// ranchu, poisson-ruban, guppy, carpe koï, coryphène. Profil tête à droite, dessins originaux d'après les vraies espèces.
+    /// ranchu, poisson-ruban, guppy, carpe koï, coryphène, poisson rouge. Profil tête à droite, dessins originaux d'après les vraies espèces.
     /// </summary>
     public static class NewDetailedFishArt
     {
@@ -32,6 +32,7 @@ namespace FishAndChill.Editor
                 case "poecilia-reticulata": fish = Guppy(); return true;
                 case "cyprinus-rubrofuscus": fish = Koi(); return true;
                 case "coryphaena-hippurus": fish = Dorado(); return true;
+                case "carassius-auratus": fish = Goldfish(); return true;
                 default: fish = null; return false;
             }
         }
@@ -77,6 +78,36 @@ namespace FishAndChill.Editor
                 return Color.Lerp(c, C(0.30f, 0.62f, 0.24f), k * 0.85f);
             });
             fish.Details.Add(Spots(80, 22, 96, 0.08f, 0.68f, C(0.08f, 0.28f, 0.52f), null, 709, 0.25f));
+            return fish;
+        }
+
+        /// <summary>Poisson rouge (forme commune) : corps fuselé orange vif aux écailles brillantes, joue et gorge argentées, grand œil cerclé d'argent, haute dorsale et queue très fourchue aux bords fumés.</summary>
+        private static DetailedFish Goldfish()
+        {
+            var fin = C(0.88f, 0.38f, 0.10f);
+            var finRay = C(0.66f, 0.24f, 0.05f);
+            var smoke = C(0.36f, 0.32f, 0.32f);
+            var fish = new DetailedFish
+            {
+                Width = 98, Height = 50, CenterY = 22f,
+                Upper = V((16, 2.5f), (24, 4.5f), (36, 9.5f), (50, 13f), (62, 13f), (74, 11f), (84, 8f), (90, 5.5f), (94, 3f), (96, 0.5f)),
+                Lower = V((16, 2.5f), (24, 4.5f), (36, 8.5f), (50, 11.5f), (62, 12f), (74, 10.5f), (84, 8f), (90, 5.5f), (94, 3f), (96, 1f)),
+                Back = C(0.80f, 0.24f, 0.03f), Flank = C(0.92f, 0.38f, 0.06f), Belly = C(0.94f, 0.70f, 0.50f),
+                FlankStart = 0.35f, BellyStart = 0.72f,
+                Caudal = new Tail { Shape = TailShape.Forked, XTip = 1, XBase = 18, Span = 18f, Base = fin, Ray = finRay, Edge = smoke },
+                EyeX = 89, EyeYOffset = 1.5f, EyeRadius = 2, Iris = C(0.86f, 0.86f, 0.82f),
+                GillX = 80, MouthXStart = 94, MouthXEnd = 96, MouthYOffset = -1f, OutlineColor = C(0.30f, 0.16f, 0.10f), Seed = 712,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 38, XFront = 62, HeightRear = 3f, HeightFront = 13f, Shape = FinShape.Falcate, Base = fin, Ray = finRay, Edge = smoke });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 29, XFront = 37, HeightRear = 2f, HeightFront = 8f, Shape = FinShape.Falcate, Base = fin, Ray = finRay, Edge = smoke });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 58, XFront = 65, HeightRear = 1f, HeightFront = 8f, Shape = FinShape.Falcate, Base = fin, Ray = finRay, Edge = smoke });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 78, BaseYOffset = -4f, Length = 8, Width = 2.5f, Slope = 0.45f, Base = fin, Ray = finRay, Edge = C(0.98f, 0.70f, 0.40f) });
+            fish.BodyPatterns.Add((x, y, t, c) =>
+            {
+                // Joue et gorge argentées sous l'œil.
+                float k = Mathf.Clamp01((x - 78f) / 8f) * Mathf.Clamp01((t - 0.5f) / 0.2f);
+                return Color.Lerp(c, C(0.86f, 0.82f, 0.76f), k * 0.6f);
+            });
             return fish;
         }
 
