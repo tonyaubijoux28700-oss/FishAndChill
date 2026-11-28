@@ -6,7 +6,7 @@ namespace FishAndChill.Editor
     /// <summary>
     /// Poissons osseux ajoutés ensuite, dans le style détaillé des autres (<see cref="DetailedFish"/> : corps en volume
     /// éclairé par paliers, écailles, nageoires à rayons) : marlin bleu, poisson-flûte, blobfish, poisson porc-épic,
-    /// ranchu, poisson-ruban, guppy, carpe koï, coryphène, poisson rouge, barramundi, saumonée léopard. Profil tête à droite, dessins originaux d'après les vraies espèces.
+    /// ranchu, poisson-ruban, guppy, carpe koï, coryphène, poisson rouge, barramundi, saumonée léopard, poisson-reine. Profil tête à droite, dessins originaux d'après les vraies espèces.
     /// </summary>
     public static class NewDetailedFishArt
     {
@@ -35,6 +35,7 @@ namespace FishAndChill.Editor
                 case "carassius-auratus": fish = Goldfish(); return true;
                 case "lates-calcarifer": fish = Barramundi(); return true;
                 case "plectropomus-leopardus": fish = LeopardGrouper(); return true;
+                case "scomberoides-commersonnianus": fish = Queenfish(); return true;
                 default: fish = null; return false;
             }
         }
@@ -202,6 +203,79 @@ namespace FishAndChill.Editor
 
                 // Lèvres épaisses orangées.
                 for (int x = 99; x <= 111; x++) PixelArt.Set(p, x, Mathf.RoundToInt(f.CenterY - 3f - (x - 99) * -0.05f), C(0.94f, 0.56f, 0.36f));
+            });
+            return fish;
+        }
+
+        /// <summary>Poisson-reine : long corps argenté aplati au dos gris bleuté, rangée de grosses taches sombres au-dessus de la ligne latérale, petite tête pointue à grande gueule, épines dorsales séparées, dorsale et anale en faucille prolongées en longues nageoires basses dentelées, queue très fourchue.</summary>
+        private static DetailedFish Queenfish()
+        {
+            var fin = C(0.70f, 0.72f, 0.76f);
+            var finRay = C(0.52f, 0.54f, 0.58f);
+            var finEdge = C(0.86f, 0.88f, 0.90f);
+            var fish = new DetailedFish
+            {
+                Width = 112, Height = 56, CenterY = 26f,
+                Upper = V((14, 1.8f), (20, 2.5f), (30, 5f), (46, 8.5f), (60, 10f), (72, 10f), (84, 9f), (92, 7.5f), (98, 5.5f), (103, 3.5f), (106, 1.5f), (107, 0f)),
+                Lower = V((14, 1.8f), (20, 2.5f), (30, 5f), (46, 8f), (60, 9.5f), (72, 9.5f), (84, 8.5f), (92, 7f), (98, 5.5f), (102, 4f), (105, 2.5f), (107, 1.5f)),
+                Back = C(0.50f, 0.56f, 0.64f), Flank = C(0.82f, 0.85f, 0.88f), Belly = C(0.94f, 0.95f, 0.96f),
+                FlankStart = 0.22f,
+                Caudal = new Tail { Shape = TailShape.Forked, XTip = 1, XBase = 15, Span = 19f, Base = C(0.62f, 0.64f, 0.68f), Ray = C(0.46f, 0.48f, 0.52f), Edge = C(0.42f, 0.38f, 0.42f) },
+                EyeX = 101, EyeYOffset = 1.5f, EyeRadius = 2, Iris = C(0.30f, 0.26f, 0.22f),
+                GillX = 92, GillStrength = 0.4f, MouthXStart = 95, MouthXEnd = 107, MouthYOffset = -1f, MouthSlope = -0.1f,
+                Seed = 718,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 50, XFront = 60, HeightRear = 2.5f, HeightFront = 14f, Base = fin, Ray = finRay, Edge = finEdge });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 17, XFront = 48, HeightRear = 2f, HeightFront = 2.5f, Base = fin, Ray = finRay, Edge = finEdge });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 51, XFront = 60, HeightRear = 2.5f, HeightFront = 11f, Base = fin, Ray = finRay, Edge = finEdge });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 17, XFront = 50, HeightRear = 2f, HeightFront = 2.5f, Base = fin, Ray = finRay, Edge = finEdge });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 88, XFront = 92, HeightRear = 1f, HeightFront = 4f, Base = fin, Ray = finRay, Edge = finEdge });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 90, BaseYOffset = -1f, Length = 8, Width = 2f, Slope = 0.1f, Base = fin, Ray = finRay, Edge = finEdge });
+            fish.Details.Add((f, p) =>
+            {
+                // Ligne latérale fine et légèrement ondulée à l'avant.
+                for (int x = 24; x <= 92; x++)
+                {
+                    float wave = x > 70 ? Mathf.Sin((x - 70) / 7f) * 0.8f : 0f;
+                    int y = Mathf.RoundToInt(f.CenterY + f.UpperAt(x) * 0.25f + wave);
+                    if (f.InBody(x, y)) p[x, y] = Color.Lerp(p[x, y], C(0.30f, 0.34f, 0.40f), 0.55f);
+                }
+
+                // La rangée de grosses taches sombres au-dessus de la ligne latérale.
+                int k = 0;
+                foreach (int x in new[] { 48, 56, 63, 70, 77 })
+                {
+                    int y = Mathf.RoundToInt(f.CenterY + f.UpperAt(x) * 0.5f) - (k++ % 2);
+                    for (int dx = 0; dx <= 1; dx++)
+                    {
+                        for (int dy = 0; dy <= 1; dy++)
+                        {
+                            if (f.InBody(x + dx, y + dy)) p[x + dx, y + dy] = C(0.24f, 0.26f, 0.32f);
+                        }
+                    }
+                }
+
+                // Tache sombre à la base de la pectorale.
+                PixelArt.Set(p, 90, Mathf.RoundToInt(f.CenterY - 1f), C(0.20f, 0.20f, 0.24f));
+                PixelArt.Set(p, 89, Mathf.RoundToInt(f.CenterY - 1f), C(0.20f, 0.20f, 0.24f));
+            });
+            fish.Overlays.Add((f, p) =>
+            {
+                // Épines dorsales séparées, courtes et couchées vers l'arrière, devant la grande dorsale.
+                for (int x = 64; x <= 84; x += 3)
+                {
+                    int y = Mathf.RoundToInt(f.CenterY + f.UpperAt(x)) + 1;
+                    for (int k = 0; k < 3; k++) PixelArt.Set(p, x - k, y + k, C(0.32f, 0.36f, 0.42f));
+                }
+
+                // Bord dentelé des longues nageoires basses (dorsale et anale).
+                for (int x = 19; x <= 46; x += 3)
+                {
+                    PixelArt.Set(p, x, Mathf.RoundToInt(f.CenterY + f.UpperAt(x)) + 3, finRay);
+                    PixelArt.Set(p, x - 1, Mathf.RoundToInt(f.CenterY + f.UpperAt(x)) + 3, finEdge);
+                    PixelArt.Set(p, x, Mathf.RoundToInt(f.CenterY - f.LowerAt(x)) - 3, finRay);
+                    PixelArt.Set(p, x - 1, Mathf.RoundToInt(f.CenterY - f.LowerAt(x)) - 3, finEdge);
+                }
             });
             return fish;
         }
