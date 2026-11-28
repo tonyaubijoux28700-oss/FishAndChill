@@ -477,38 +477,63 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
-        /// Requin-zèbre (adulte, « requin léopard ») : sable doré constellé de taches brun sombre, crêtes en relief le
-        /// long du corps, queue immense qui fait presque la moitié de sa longueur, petits barbillons, nageoires arrondies.
+        /// Requin-zèbre (adulte, « requin léopard ») : sable doré au ventre crème, constellé de taches brun sombre jusque sur
+        /// les nageoires, trois crêtes claires en relief le long du corps, museau court et arrondi, grandes pectorales, et
+        /// queue immense en ruban qui fait presque la moitié de sa longueur.
         /// </summary>
         private static DetailedFish Zebra()
         {
             var fish = new DetailedFish
             {
-                Width = 122, Height = 40, CenterY = 20.5f,
-                Upper = V((4, 1f), (20, 3f), (40, 5.5f), (56, 8.5f), (74, 9f), (92, 7.5f), (106, 5f), (114, 3f), (118, 1.5f)),
-                Lower = V((4, 1f), (20, 2.5f), (40, 4.5f), (56, 7f), (74, 7.5f), (92, 6.8f), (106, 5f), (114, 3.2f), (117, 2f)),
-                Back = C(0.70f, 0.58f, 0.34f), Flank = C(0.82f, 0.72f, 0.48f), Belly = C(0.94f, 0.90f, 0.78f),
-                FlankStart = 0.45f, BellyStart = 0.68f, ScaleTexture = false,
-                EyeX = 107, EyeYOffset = 2f, EyeRadius = 1, Iris = C(0.30f, 0.26f, 0.18f),
+                Width = 126, Height = 44, CenterY = 22f,
+                Upper = V((2, 0.5f), (14, 1.8f), (30, 3.2f), (46, 5f), (60, 8f), (74, 9.5f), (90, 9f), (104, 7.5f), (112, 5.5f), (117, 3.5f), (120, 1.5f), (121, 0f)),
+                Lower = V((2, 0.5f), (14, 1.5f), (30, 2.8f), (46, 4.5f), (60, 7f), (74, 8.5f), (90, 8f), (104, 7f), (112, 5.5f), (117, 4f), (120, 2.5f), (121, 1f)),
+                Back = C(0.74f, 0.60f, 0.32f), Flank = C(0.86f, 0.74f, 0.46f), Belly = C(0.96f, 0.94f, 0.86f),
+                FlankStart = 0.40f, BellyStart = 0.62f, ScaleTexture = false,
+                EyeX = 111, EyeYOffset = 2.5f, EyeRadius = 1, Iris = C(0.30f, 0.26f, 0.18f),
                 OutlineColor = C(0.10f, 0.08f, 0.05f), Seed = 410,
             };
-            var s = new Spec { Fish = fish, Fin = C(0.70f, 0.58f, 0.34f) };
-            s.Fins.Add(new SharkFin { Front = new Vector2(78f, Top(fish, 78f) - 1.5f), Rear = new Vector2(64f, Top(fish, 64f) - 1.5f), Apex = new Vector2(64f, Top(fish, 64f) + 7f), LeadBulge = 1.6f, TrailBulge = -0.6f, Light = 1.05f });
-            s.Fins.Add(new SharkFin { Front = new Vector2(56f, Top(fish, 56f) - 1.5f), Rear = new Vector2(48f, Top(fish, 48f) - 1.5f), Apex = new Vector2(47f, Top(fish, 47f) + 4f), LeadBulge = 1.2f, TrailBulge = -0.4f, Light = 1.05f });
-            s.Fins.Add(Ventral(s, 62f, 54f, 5f, 2f));
-            s.Fins.Add(Ventral(s, 50f, 44f, 4f, 2f));
-            // Le long lobe de la queue, bas et en ruban, sous la moitié arrière.
-            s.Fins.Add(new SharkFin { Front = new Vector2(40f, Bottom(fish, 40f) + 1f), Rear = new Vector2(3f, fish.CenterY), Apex = new Vector2(12f, fish.CenterY - 6f), LeadBulge = 0.6f, TrailBulge = 0.6f, Light = 0.9f });
-            s.Fins.Add(Pectoral(s, 92f, 12f, 4f, 7f));
-            s.Fins[s.Fins.Count - 1].LeadBulge = 2.4f;
-            Face(s, new[] { 92, 94, 96, 98, 100 }, 108, 113, 1f);
-            fish.Details.Add(Spots(70, 6, 112, 0.0f, 0.75f, C(0.26f, 0.18f, 0.10f), null, 4101, 0.55f));
-            // Crêtes du dos : deux lignes claires en relief.
-            fish.BodyPatterns.Add(Lines(new[] { 0.12f, 0.34f }, C(0.92f, 0.84f, 0.62f), 0.35f, 20, 100));
-            fish.Details.Add((f, p) =>
+            var s = new Spec { Fish = fish, Fin = C(0.84f, 0.72f, 0.44f) };
+            s.Fins.Add(new SharkFin { Front = new Vector2(80f, Top(fish, 80f) - 1.5f), Rear = new Vector2(64f, Top(fish, 64f) - 1.5f), Apex = new Vector2(63f, Top(fish, 64f) + 8f), LeadBulge = 1.8f, TrailBulge = -0.6f, Light = 1.05f });
+            s.Fins.Add(new SharkFin { Front = new Vector2(56f, Top(fish, 56f) - 1.5f), Rear = new Vector2(47f, Top(fish, 47f) - 1.5f), Apex = new Vector2(45f, Top(fish, 47f) + 5f), LeadBulge = 1.2f, TrailBulge = -0.4f, Light = 1.05f });
+            s.Fins.Add(Ventral(s, 66f, 57f, 6f, 2f));
+            s.Fins.Add(Ventral(s, 50f, 43f, 4f, 2f));
+            // Le long lobe de la queue, large et bas, en ruban sous toute la moitié arrière.
+            s.Fins.Add(new SharkFin { Front = new Vector2(44f, Bottom(fish, 44f) + 1f), Rear = new Vector2(1f, fish.CenterY), Apex = new Vector2(14f, fish.CenterY - 9f), LeadBulge = 0.8f, TrailBulge = 0.8f, Light = 0.9f });
+            s.Fins.Add(Pectoral(s, 96f, 14f, 4.5f, 8f));
+            s.Fins[s.Fins.Count - 1].LeadBulge = 2.6f;
+            Face(s, new[] { 94, 96, 98, 100, 102 }, 112, 117, 1f);
+            // Trois crêtes claires, chacune soulignée d'une ombre.
+            fish.BodyPatterns.Add(Lines(new[] { 0.06f, 0.30f, 0.52f }, C(0.95f, 0.88f, 0.66f), 0.55f, 8, 108));
+            fish.BodyPatterns.Add(Lines(new[] { 0.15f, 0.39f }, C(0.52f, 0.40f, 0.20f), 0.35f, 8, 108));
+            fish.Overlays.Add((f, p) =>
             {
+                // Taches rondes brun sombre, serrées, sur le corps comme sur les nageoires et la queue.
+                var random = new System.Random(4102);
+                Color spot = C(0.24f, 0.15f, 0.08f);
+                var placed = new System.Collections.Generic.List<Vector2>();
+                for (int i = 0; i < 1400; i++)
+                {
+                    int x = random.Next(3, 116);
+                    int y = random.Next(Mathf.Max(1, Mathf.RoundToInt(f.CenterY - f.LowerAt(x)) - 8), Mathf.Min(f.Height - 1, Mathf.RoundToInt(f.CenterY + f.UpperAt(x)) + 9));
+                    bool big = random.NextDouble() < 0.3;
+                    if (!PixelArt.IsFilled(p, x, y) || !PixelArt.IsFilled(p, x + 1, y + 1) || !PixelArt.IsFilled(p, x - 1, y - 1)) continue;
+                    if (f.InBody(x, y) && y < f.CenterY - f.LowerAt(x) * 0.45f) continue; // pas sur le ventre crème
+                    bool crowded = false;
+                    foreach (Vector2 q in placed) if ((q - new Vector2(x, y)).sqrMagnitude < 8f) { crowded = true; break; }
+                    if (crowded) continue;
+                    placed.Add(new Vector2(x, y));
+                    p[x, y] = spot;
+                    if (big)
+                    {
+                        PixelArt.Set(p, x + 1, y, spot);
+                        PixelArt.Set(p, x, y + 1, spot);
+                        PixelArt.Set(p, x + 1, y + 1, spot);
+                    }
+                }
+
                 // Petits barbillons sous le museau.
-                int bx = 112;
+                int bx = 116;
                 int by = Mathf.RoundToInt(f.CenterY - f.LowerAt(bx));
                 PixelArt.Set(p, bx, by - 1, C(0.62f, 0.50f, 0.30f));
                 PixelArt.Set(p, bx - 1, by - 2, C(0.62f, 0.50f, 0.30f));
