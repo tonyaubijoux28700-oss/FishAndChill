@@ -348,53 +348,84 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
-        /// Payara (poisson-vampire) : torpille argentée, grand œil, tache sombre derrière les ouïes, et deux énormes
-        /// crocs de la mâchoire du bas qui remontent devant le museau.
+        /// Payara (poisson-vampire) : long corps de saumon argenté au dos gris-bleu, grand œil, gueule grande ouverte
+        /// dont la mâchoire du bas tombe, avec deux énormes crocs qui remontent, dorsale au milieu du dos et queue
+        /// fourchue bordée de noir.
         /// </summary>
         private static DetailedFish Payara()
         {
-            var fin = C(0.70f, 0.72f, 0.74f);
+            var fin = C(0.56f, 0.60f, 0.64f);
+            var finRay = C(0.40f, 0.44f, 0.48f);
             var fish = new DetailedFish
             {
-                Width = 104, Height = 36, CenterY = 16.5f,
-                Upper = V((14, 3f), (24, 5f), (40, 8.5f), (58, 10f), (74, 9.5f), (86, 7.5f), (94, 5f), (99, 2.5f)),
-                Lower = V((14, 3f), (24, 5f), (40, 8.5f), (58, 9.5f), (74, 9f), (86, 7.5f), (94, 5.5f), (99, 3.5f)),
-                Back = C(0.42f, 0.48f, 0.54f), Flank = C(0.84f, 0.86f, 0.88f), Belly = C(0.96f, 0.96f, 0.96f),
-                FlankStart = 0.26f,
-                Caudal = new Tail { Shape = TailShape.Forked, XTip = 2, XBase = 15, Span = 13f, Base = fin, Ray = C(0.48f, 0.50f, 0.52f), Edge = C(0.20f, 0.22f, 0.26f) },
-                EyeX = 90, EyeYOffset = 2.5f, EyeRadius = 3, Iris = C(0.92f, 0.82f, 0.40f),
-                GillX = 82, GillStrength = 0.5f, MouthXStart = 92, MouthXEnd = 100, MouthYOffset = -2f, MouthSlope = 0.15f,
+                Width = 112, Height = 46, CenterY = 24f,
+                Upper = V((14, 2.5f), (22, 4f), (36, 7.5f), (52, 9.5f), (68, 10f), (82, 9.5f), (92, 8f), (98, 6f), (102, 4f), (105, 1.5f)),
+                Lower = V((14, 2.5f), (22, 4f), (36, 8f), (52, 11f), (68, 11.5f), (82, 10.5f), (88, 9.5f), (94, 6.5f), (100, 3f), (104, 1f)),
+                Back = C(0.22f, 0.28f, 0.36f), Flank = C(0.74f, 0.78f, 0.80f), Belly = C(0.92f, 0.93f, 0.94f),
+                FlankStart = 0.3f,
+                Caudal = new Tail { Shape = TailShape.Forked, XTip = 1, XBase = 14, Span = 15f, Base = fin, Ray = finRay, Edge = C(0.08f, 0.08f, 0.10f) },
+                EyeX = 97, EyeYOffset = 3.5f, EyeRadius = 2, Iris = C(0.30f, 0.18f, 0.14f),
+                GillX = 86, GillStrength = 0.5f, MouthXStart = 105, MouthXEnd = 104,
                 Seed = 69,
             };
-            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 48, XFront = 58, HeightRear = 3f, HeightFront = 9f, Base = fin, Ray = C(0.48f, 0.50f, 0.52f), Edge = C(0.34f, 0.36f, 0.40f) });
-            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 22, XFront = 44, HeightRear = 2f, HeightFront = 6f, Base = fin, Ray = C(0.48f, 0.50f, 0.52f), Edge = C(0.34f, 0.36f, 0.40f) });
-            fish.PectoralFins.Add(new Pectoral { BaseX = 80, BaseYOffset = -6f, Length = 11, Width = 2f, Slope = 0.3f, Base = C(0.90f, 0.90f, 0.92f), Ray = C(0.66f, 0.68f, 0.70f), Edge = C(0.98f, 0.98f, 0.98f) });
-            fish.Details.Add((f, p) =>
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 50, XFront = 60, HeightRear = 2f, HeightFront = 9f, Shape = FinShape.Falcate, Base = fin, Ray = finRay, Edge = C(0.24f, 0.26f, 0.30f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 24, XFront = 27, HeightRear = 1.5f, HeightFront = 2.5f, Base = C(0.36f, 0.40f, 0.46f), Ray = C(0.36f, 0.40f, 0.46f), Edge = C(0.24f, 0.26f, 0.30f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 22, XFront = 40, HeightRear = 2f, HeightFront = 5f, Base = fin, Ray = finRay, Edge = C(0.24f, 0.26f, 0.30f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 56, XFront = 61, HeightRear = 1f, HeightFront = 5f, Shape = FinShape.Falcate, Base = C(0.82f, 0.84f, 0.86f), Ray = C(0.64f, 0.66f, 0.70f), Edge = C(0.94f, 0.94f, 0.96f) });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 85, BaseYOffset = -6f, Length = 12, Width = 2.2f, Slope = 0.35f, Base = C(0.80f, 0.82f, 0.84f), Ray = C(0.60f, 0.62f, 0.66f), Edge = C(0.94f, 0.94f, 0.96f) });
+            fish.Overlays.Add((f, p) =>
             {
-                // Tache sombre derrière les ouïes.
-                int cy = Mathf.RoundToInt(f.CenterY + 2f);
-                for (int x = 74; x <= 78; x++)
+                // Gueule grande ouverte : la mâchoire du bas tombe depuis la charnière, crocs dressés vers le haut.
+                float c = f.CenterY;
+                var hinge = new Vector2(90f, c - 3f);
+                var upperTip = new Vector2(106f, c - 0.5f);
+                var lowerTip = new Vector2(103f, c - 8f);
+                var throat = C(0.36f, 0.18f, 0.20f);
+                for (int x = 86; x <= 107; x++)
                 {
-                    for (int y = cy - 2; y <= cy + 2; y++)
+                    for (int y = Mathf.FloorToInt(c - 12f); y <= Mathf.CeilToInt(c); y++)
                     {
-                        if (f.InBody(x, y)) p[x, y] = Color.Lerp(p[x, y], C(0.12f, 0.14f, 0.18f), 0.75f);
+                        if (InTriangle(new Vector2(x, y), hinge, upperTip, lowerTip)) PixelArt.Set(p, x, y, Color.Lerp(throat, C(0.66f, 0.44f, 0.44f), (x - 90f) / 16f));
                     }
                 }
 
-                // Deux crocs : de la mâchoire du bas, ils traversent le museau et dépassent au-dessus.
-                int my = Mathf.RoundToInt(f.CenterY - 2f);
-                int top = Mathf.RoundToInt(f.CenterY + f.UpperAt(96f)) + 3;
-                for (int y = my; y <= top; y++)
+                // Mâchoire du bas : bande argentée épaisse avec un bord sombre en dessous.
+                for (int i = 0; i <= 24; i++)
                 {
-                    PixelArt.Set(p, 96, y, C(0.98f, 0.98f, 0.92f));
-                    PixelArt.Set(p, 97, y, y > top - 2 ? C(0.98f, 0.98f, 0.92f) : C(0.80f, 0.80f, 0.74f));
+                    Vector2 q = Vector2.Lerp(hinge, lowerTip, i / 24f);
+                    int x = Mathf.RoundToInt(q.x), y = Mathf.RoundToInt(q.y);
+                    PixelArt.Set(p, x, y, C(0.80f, 0.82f, 0.84f));
+                    PixelArt.Set(p, x, y - 1, C(0.62f, 0.64f, 0.68f));
+                    PixelArt.Set(p, x, y - 2, C(0.10f, 0.10f, 0.12f));
+                    PixelArt.Set(p, x + 1, y - 1, C(0.10f, 0.10f, 0.12f));
                 }
 
-                PixelArt.Set(p, 96, top + 1, C(0.98f, 0.98f, 0.92f));
-                PixelArt.Set(p, 95, top + 1, C(0.10f, 0.10f, 0.12f));
-                PixelArt.Set(p, 98, top, C(0.10f, 0.10f, 0.12f));
+                // Petites dents sous la mâchoire du haut.
+                for (int x = 93; x <= 104; x += 3)
+                {
+                    float t = (x - hinge.x) / (upperTip.x - hinge.x);
+                    PixelArt.Set(p, x, Mathf.RoundToInt(Mathf.Lerp(hinge.y, upperTip.y, t)) - 1, C(0.96f, 0.95f, 0.88f));
+                }
+
+                // Les deux crocs du bas, longs et pointus.
+                foreach (int x in new[] { 99, 102 })
+                {
+                    float t = (x - hinge.x) / (lowerTip.x - hinge.x);
+                    int baseY = Mathf.RoundToInt(Mathf.Lerp(hinge.y, lowerTip.y, Mathf.Clamp01(t))) + 1;
+                    int length = x == 102 ? 5 : 4;
+                    for (int k = 0; k < length; k++) PixelArt.Set(p, x, baseY + k, k == length - 1 ? C(0.86f, 0.85f, 0.78f) : C(0.98f, 0.97f, 0.90f));
+                }
             });
             return fish;
+        }
+
+        private static bool InTriangle(Vector2 q, Vector2 a, Vector2 b, Vector2 c)
+        {
+            float d1 = (q.x - b.x) * (a.y - b.y) - (a.x - b.x) * (q.y - b.y);
+            float d2 = (q.x - c.x) * (b.y - c.y) - (b.x - c.x) * (q.y - c.y);
+            float d3 = (q.x - a.x) * (c.y - a.y) - (c.x - a.x) * (q.y - a.y);
+            bool neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
+            return !(neg && pos);
         }
 
         /// <summary>
