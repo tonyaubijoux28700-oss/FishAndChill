@@ -174,19 +174,19 @@ namespace FishAndChill.Editor
             var fish = new DetailedFish
             {
                 Width = 96, Height = 40, CenterY = 19.5f,
-                Upper = V((13, 1.8f), (20, 3f), (32, 10f), (50, 14f), (64, 13.5f), (74, 11f), (82, 7.5f), (88, 3.5f), (91, 1.5f)),
-                Lower = V((13, 1.8f), (20, 3f), (32, 8.5f), (50, 11.5f), (64, 11f), (74, 9.5f), (82, 6.5f), (88, 3f), (91, 1f)),
-                Back = C(0.40f, 0.46f, 0.42f), Flank = C(0.70f, 0.72f, 0.64f), Belly = C(0.92f, 0.93f, 0.92f),
+                Upper = V((13, 1.8f), (20, 3f), (32, 9.5f), (48, 13.5f), (60, 15f), (68, 15f), (75, 14f), (80, 12.5f), (84, 10f), (87, 7f), (89, 3.5f), (90, -0.5f)),
+                Lower = V((13, 1.8f), (20, 3f), (32, 8.5f), (50, 11.5f), (64, 11f), (74, 10f), (80, 8.5f), (85, 6f), (88, 4f), (90, 2.5f)),
+                Back = C(0.46f, 0.56f, 0.64f), Flank = C(0.76f, 0.80f, 0.82f), Belly = C(0.92f, 0.93f, 0.92f),
                 Caudal = new Tail { Shape = TailShape.Lunate, XTip = 1, XBase = 14, Span = 15f, Base = blue, Ray = C(0.14f, 0.32f, 0.72f), Edge = C(0.10f, 0.22f, 0.55f) },
-                EyeX = 82, EyeYOffset = 2f, EyeRadius = 2, Iris = C(0.85f, 0.78f, 0.45f),
-                GillX = 74, MouthXStart = 85, MouthXEnd = 90, MouthYOffset = -2f, MouthSlope = -0.25f,
+                EyeX = 83, EyeYOffset = 3.5f, EyeRadius = 2, Iris = C(0.95f, 0.68f, 0.18f),
+                GillX = 76, MouthXStart = 86, MouthXEnd = 90, MouthYOffset = -2f, MouthSlope = -0.1f,
                 Seed = 15,
             };
             fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 26, XFront = 58, HeightRear = 1.5f, HeightFront = 9f, Shape = FinShape.Falcate, Base = blue, Ray = C(0.14f, 0.32f, 0.72f), Edge = C(0.50f, 0.70f, 1.00f) });
             fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 61, XFront = 68, HeightRear = 2f, HeightFront = 3.5f, Base = C(0.45f, 0.50f, 0.55f), Ray = C(0.30f, 0.34f, 0.40f), Edge = C(0.60f, 0.65f, 0.70f), Spiny = true });
             fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 26, XFront = 50, HeightRear = 1.5f, HeightFront = 8f, Shape = FinShape.Falcate, Base = blue, Ray = C(0.14f, 0.32f, 0.72f), Edge = C(0.50f, 0.70f, 1.00f) });
             fish.PectoralFins.Add(new Pectoral { BaseX = 73, BaseYOffset = 1f, Length = 15, Width = 1.6f, Slope = 0.3f, Base = C(0.72f, 0.80f, 0.88f), Ray = C(0.55f, 0.65f, 0.78f), Edge = C(0.85f, 0.90f, 0.95f) });
-            fish.Details.Add(Spots(36, 28, 80, 0.05f, 0.55f, C(0.10f, 0.16f, 0.40f), null, 150, 0.2f));
+            fish.Details.Add(Spots(48, 28, 86, 0.05f, 0.6f, C(0.10f, 0.16f, 0.40f), null, 150, 0.2f));
             fish.Details.Add(Scutes(14, 40));
             return fish;
         }
