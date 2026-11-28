@@ -52,6 +52,10 @@ MonoBehaviour:
     _weight: 3
   - _species: {fileID: 11400000, guid: 420c9ce6c8c07994584dc4e764144308, type: 2}
     _weight: 7
+  - _species: {fileID: 11400000, guid: 260baa1b501c455438e2577956a03516, type: 2}
+    _weight: 2
+  - _species: {fileID: 11400000, guid: b725075712d6d6e40ab236a00ad98e1f, type: 2}
+    _weight: 13
   _netSpecies:
   - _species: {fileID: 11400000, guid: 780246b68e2c9a6418ae26cb14406f0b, type: 2}
     _weight: 12

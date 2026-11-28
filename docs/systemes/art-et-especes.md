@@ -101,6 +101,10 @@
   museau, damier de rayures et de taches blanches, crêtes des flancs.
 - **Céphalopodes** : `Editor/CephalopodArt` (bras en courbes qui s'affinent et s'enroulent, ventouses, peau marbrée).
   **Curiosités** : `Editor/CuriosityArt` (hippocampe debout en anneaux, poisson-lune).
+  **Poissons à silhouette particulière** (`Editor/NewFishArt`, dessins en volume de profil, pris avant les fiches
+  d'après la table) : marlin bleu (rostre), poisson-flûte, requin-tapis barbu (frange), poisson-scie, blobfish,
+  raie-guitare géante (vue de dessus), requin-renard pélagique (queue en fouet), poisson porc-épic gonflé, ranchu (bosse),
+  poisson-ruban (crête), guppy (queue en éventail), carpe koï. Le rémora et le poisson rouge sont dessinés d'après la table.
   Recolorés dans `CreatureArt.TryGet` : seiche pharaon (seiche à larges bras), crabe nageur bleu (crabe de palétuvier),
   squille (crevette d'Amazonie, forme langouste dans la table).
 - **Nouvelle espèce = une ligne dans la table**, puis le menu **Générer seulement les poissons** (`PrototypeSetup.GenerateFishOnly`, ~20 s : zones et espèces, sans la scène). Exemples faits uniquement par la

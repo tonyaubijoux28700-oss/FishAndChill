@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: FistulariaCommersonii
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: fistularia-commersonii
+  _commonName: "Poisson-fl\xFBte"
+  _scientificName: Fistularia commersonii
+  _rarity: 1
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 2
+  _sizeRangeCm: {x: 40, y: 160}
+  _basePrice: 18
+  _placeholderColor: {r: 0.47843137, g: 0.6039216, b: 0.5254902, a: 1}
+  _description: "Long et fin comme un b\xE2ton, il aspire les petits poissons avec son museau en tube et se cache derri\xE8re les autres pour chasser."
+  _activeTime: 1
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: fccc80591299b764db16950ace234a24, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 42716c29aaff89c41b3fbaa7f092865f, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 42716c29aaff89c41b3fbaa7f092865f, type: 3}
+  - {fileID: 21300000, guid: 28ee3db52b1eacd45a510524d5831c44, type: 3}
+  - {fileID: 21300000, guid: 89c7aa0c4fa1fca4ba675239ca8001d9, type: 3}
+  - {fileID: 21300000, guid: b571467c735efd44da4c52a309cd7e14, type: 3}
+  _lures: 0000000004000000i
+  _hooks: 00000000i

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: PristisZijsron
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: pristis-zijsron
+  _commonName: Poisson-scie
+  _scientificName: Pristis zijsron
+  _rarity: 4
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 2.2
+    _zoneWidth: 0.11
+    _requiredHits: 5
+    _maxMisses: 1
+  _fightStyle: 4
+  _sizeRangeCm: {x: 300, y: 730}
+  _basePrice: 250
+  _placeholderColor: {r: 0.6039216, g: 0.5647059, b: 0.4392157, a: 1}
+  _description: "Une raie g\xE9ante arm\xE9e d'une longue scie plate bord\xE9e de dents. Il la balance dans les bancs pour assommer ses proies."
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 901760d24cc49384ca2e42c750808b51, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 6715fafe293ae874597c3d71e253576a, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 6715fafe293ae874597c3d71e253576a, type: 3}
+  - {fileID: 21300000, guid: 3571d46fa24e4e04b939acb28463ec99, type: 3}
+  - {fileID: 21300000, guid: 1996ec727b28e134d8c47b65811761a5, type: 3}
+  - {fileID: 21300000, guid: 65b04a3dcd03b5f45951382c4e648186, type: 3}
+  _lures: 00000000i
+  _hooks: 0300000002000000i

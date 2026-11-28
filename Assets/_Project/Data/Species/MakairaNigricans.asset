@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: MakairaNigricans
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: makaira-nigricans
+  _commonName: Marlin bleu
+  _scientificName: Makaira nigricans
+  _rarity: 4
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 2.2
+    _zoneWidth: 0.11
+    _requiredHits: 5
+    _maxMisses: 1
+  _fightStyle: 3
+  _sizeRangeCm: {x: 200, y: 450}
+  _basePrice: 250
+  _placeholderColor: {r: 0.11764706, g: 0.30588236, b: 0.6039216, a: 1}
+  _description: "Son rostre en \xE9p\xE9e fend les bancs de poissons. Il bondit hors de l'eau en secouant la t\xEAte et peut d\xE9passer six cents kilos."
+  _activeTime: 1
+  _weather: 4
+  _sprite: {fileID: 21300000, guid: b400a7e96722198408a0bfe8f26dd8bc, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 54769ab70344d5749b29e1200f5ee1f1, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 54769ab70344d5749b29e1200f5ee1f1, type: 3}
+  - {fileID: 21300000, guid: 20c88004065f3784eac7290358c1e1be, type: 3}
+  - {fileID: 21300000, guid: f7d05a1a75ec25149880f1f73d8cca21, type: 3}
+  - {fileID: 21300000, guid: e931cc856525f784986f769fc295b971, type: 3}
+  _lures: 08000000i
+  _hooks: 0300000002000000i

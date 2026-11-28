@@ -50,6 +50,14 @@ MonoBehaviour:
     _weight: 3
   - _species: {fileID: 11400000, guid: 61b500a6a7658e44cb9719fb7b526a32, type: 2}
     _weight: 13
+  - _species: {fileID: 11400000, guid: 8961e1e3d1742b349b04811727db17e4, type: 2}
+    _weight: 7
+  - _species: {fileID: 11400000, guid: e094ecca93f14044294edaa2bdf38b42, type: 2}
+    _weight: 2
+  - _species: {fileID: 11400000, guid: e53d4cfa4d3f7b24aa0f873ec93e048e, type: 2}
+    _weight: 3
+  - _species: {fileID: 11400000, guid: 1d88215b3a9a1d54baac4fe5fa3870cc, type: 2}
+    _weight: 7
   _netSpecies:
   - _species: {fileID: 11400000, guid: cc1d36893b16b664d8894eb22743a778, type: 2}
     _weight: 7

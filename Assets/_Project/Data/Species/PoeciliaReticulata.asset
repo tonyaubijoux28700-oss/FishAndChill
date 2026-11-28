@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: PoeciliaReticulata
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: poecilia-reticulata
+  _commonName: Guppy
+  _scientificName: Poecilia reticulata
+  _rarity: 0
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 0.85
+    _zoneWidth: 0.28
+    _requiredHits: 2
+    _maxMisses: 2
+  _fightStyle: 1
+  _sizeRangeCm: {x: 2, y: 6}
+  _basePrice: 6
+  _placeholderColor: {r: 0.9411765, g: 0.47843137, b: 0.16470589, a: 1}
+  _description: "Le m\xE2le porte une queue en \xE9ventail aux couleurs de feu. Les femelles, plus grandes et grises, donnent naissance \xE0 des petits d\xE9j\xE0 form\xE9s."
+  _activeTime: 1
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 21a37d9959a58964fabaf21b2909bbac, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 61fa4fc9da477614589340ccfb301f27, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 61fa4fc9da477614589340ccfb301f27, type: 3}
+  - {fileID: 21300000, guid: 55ee93176f14f6f4b837771161397ba4, type: 3}
+  - {fileID: 21300000, guid: 45403ac81d3c2ff46a0248558d3a4a81, type: 3}
+  - {fileID: 21300000, guid: d1b41f10ef5badc4ab66504aaf4d8a90, type: 3}
+  _lures: 0000000009000000i
+  _hooks: 05000000i
