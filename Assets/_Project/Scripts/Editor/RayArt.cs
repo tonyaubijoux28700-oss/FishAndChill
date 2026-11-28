@@ -18,6 +18,107 @@ namespace FishAndChill.Editor
 
         private static float Step(float light) => Mathf.Round(light * 6f) / 6f;
 
+        /// <summary>
+        /// Raie-guitare géante (Glaucostegus typus), vue de dessus tête à droite : museau triangulaire pointu, disque aux
+        /// pectorales anguleuses, petites pelviennes anguleuses, longue queue de requin avec deux dorsales et une petite
+        /// caudale ; gris brun sombre, crête plus claire au milieu, bords des nageoires piquetés de points blancs, yeux et
+        /// évents sur la tête.
+        /// </summary>
+        public static Color[,] GiantGuitarfish()
+        {
+            const int w = 124, h = 60;
+            var p = new Color[w, h];
+            const float cy = h / 2f;
+            Color back = C(0.33f, 0.29f, 0.25f), ridge = C(0.44f, 0.39f, 0.33f), dot = C(0.92f, 0.91f, 0.86f);
+
+            // Demi-largeur du contour à l'abscisse x : le plus large du disque, des pelviennes et de la queue.
+            float Half(float x)
+            {
+                float best = 0f;
+                if (x >= 84f && x <= 120f) best = Mathf.Max(best, 24f * Mathf.Pow((120f - x) / 36f, 1.12f));   // bord d'attaque jusqu'au museau pointu
+                if (x >= 66f && x < 84f) best = Mathf.Max(best, 6f + (x - 66f));                 // bord de fuite vers la queue
+                if (x >= 58f && x <= 66f) best = Mathf.Max(best, 15f - (x - 58f));                // pelvienne : bord d'attaque
+                if (x >= 51f && x < 58f) best = Mathf.Max(best, 5f + (x - 51f) * 10f / 7f);       // pelvienne : bord de fuite
+                if (x >= 6f && x <= 70f) best = Mathf.Max(best, Mathf.Lerp(1.4f, 5.5f, Mathf.Pow((x - 6f) / 64f, 1.4f)));   // corps et queue
+                return best;
+            }
+
+            // Relief : bombé au milieu (corps et queue), aminci vers les bords des nageoires.
+            float Height(float x, float y)
+            {
+                float half = Half(x);
+                float d = Mathf.Abs(y - cy);
+                if (half <= 0f || d >= half) return 0f;
+                float edge = Mathf.Min(1f, (half - d) / 6f);
+                float body = Mathf.Exp(-d * d / 26f) * Mathf.Clamp01((x - 6f) / 10f) * Mathf.Clamp01((118f - x) / 14f);
+                return edge * 0.35f + body * 0.75f;
+            }
+
+            for (int x = 0; x < w; x++)
+            {
+                for (int y = 0; y < h; y++)
+                {
+                    float hx = x + 0.5f, hy = y + 0.5f;
+                    float height = Height(hx, hy);
+                    if (height <= 0f) continue;
+                    float dx = Height(hx + 1f, hy) - Height(hx - 1f, hy);
+                    float dy = Height(hx, hy + 1f) - Height(hx, hy - 1f);
+                    var normal = new Vector3(-dx * 1.3f, -dy * 1.3f, 0.32f).normalized;
+                    float light =  0.72f + 0.42f * Mathf.Max(0f, Vector3.Dot(normal, LightDirection));
+                    float d = Mathf.Abs(hy - cy);
+                    Color color = Color.Lerp(back, ridge, Mathf.Exp(-d * d / 6f) * Mathf.Clamp01((x - 8f) / 20f));
+                    // Points blancs serrés le long des bords des pectorales et des pelviennes.
+                    float toEdge = Half(hx) - d;
+                    bool fin = Half(hx) > Mathf.Lerp(1.4f, 5.5f, Mathf.Pow(Mathf.Clamp01((hx - 6f) / 64f), 1.4f)) + 1.5f;
+                    if (fin && toEdge < 3.2f && ((x + y * 2) % 3 == 0) && Hash(x, y) > 0.35f) color = dot;
+                    p[x, y] = DetailedFish.Shade(color, Step(light));
+                }
+            }
+
+            // Les deux dorsales sur la queue, vues d'en haut : lames sombres au liseré clair.
+            foreach ((int x0, int x1) in new[] { (40, 50), (22, 30) })
+            {
+                for (int x = x0; x <= x1; x++)
+                {
+                    float k = (x - x0) / (float)(x1 - x0);
+                    int half = k > 0.25f ? 1 : 0;
+                    for (int y = Mathf.RoundToInt(cy) - half; y <= Mathf.RoundToInt(cy) + half; y++) p[x, y] = DetailedFish.Shade(C(0.24f, 0.21f, 0.18f), 0.9f);
+                    if (k > 0.3f) p[x, Mathf.RoundToInt(cy) + half + 1] = DetailedFish.Shade(C(0.56f, 0.50f, 0.42f), 1.05f);
+                }
+            }
+
+            // Petite caudale au bout de la queue, le lobe du haut plus long.
+            for (int x = 1; x <= 9; x++)
+            {
+                int top = Mathf.RoundToInt(cy + (9 - x) * 0.9f), bottom = Mathf.RoundToInt(cy - (9 - x) * 0.45f);
+                for (int y = bottom; y <= top; y++) if (!PixelArt.IsFilled(p, x, y)) p[x, y] = DetailedFish.Shade(back, y > cy ? 1f : 0.82f);
+            }
+
+            // Yeux et évents sur le dessus de la tête.
+            foreach (float side in new[] { -1f, 1f })
+            {
+                int ey = Mathf.RoundToInt(cy + side * 4.5f);
+                p[101, ey] = C(0.06f, 0.05f, 0.05f);
+                p[102, ey] = C(0.06f, 0.05f, 0.05f);
+                p[101, ey + (side > 0 ? 1 : -1)] = C(0.62f, 0.58f, 0.50f);
+                p[96, Mathf.RoundToInt(cy + side * 5.5f)] = C(0.14f, 0.12f, 0.10f);
+                p[95, Mathf.RoundToInt(cy + side * 5.5f)] = C(0.14f, 0.12f, 0.10f);
+            }
+
+            PixelArt.SelectiveOutline(p, C(0.10f, 0.08f, 0.07f));
+            return p;
+        }
+
+        private static float Hash(int x, int y)
+        {
+            unchecked
+            {
+                int n = x * 374761393 + y * 668265263;
+                n = (n ^ (n >> 13)) * 1274126177;
+                return ((n ^ (n >> 16)) & 0xffff) / 65535f;
+            }
+        }
+
         /// <summary>Raie manta de récif (Mobula alfredi).</summary>
         public static Color[,] ReefManta()
         {

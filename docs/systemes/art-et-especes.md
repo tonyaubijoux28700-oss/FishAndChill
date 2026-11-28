@@ -105,7 +105,7 @@
   `Editor/NewDetailedFishArt` (marlin bleu et son rostre, poisson-flûte, blobfish au nez mou, poisson porc-épic gonflé
   et ses épines, ranchu et sa bosse, poisson-ruban et sa crête, guppy et sa queue en éventail, carpe koï) ; dans
   `SharkArt` : requin-renard pélagique (queue en fouet), requin-tapis barbu (frange), poisson-scie ; raie-guitare géante
-  vue de dessus dans `Editor/NewFishArt`. Le rémora et le poisson rouge sont dessinés d'après la table.
+  vue de dessus dans `RayArt.GiantGuitarfish` (d'après photo : museau pointu, bords piquetés de blanc) ; ranchu d'après photo (blanc nacré, bonnet rouge). Le rémora et le poisson rouge sont dessinés d'après la table.
   Recolorés dans `CreatureArt.TryGet` : seiche pharaon (seiche à larges bras), crabe nageur bleu (crabe de palétuvier),
   squille (crevette d'Amazonie, forme langouste dans la table).
 - **Nouvelle espèce = une ligne dans la table**, puis le menu **Générer seulement les poissons** (`PrototypeSetup.GenerateFishOnly`, ~20 s : zones et espèces, sans la scène). Exemples faits uniquement par la
