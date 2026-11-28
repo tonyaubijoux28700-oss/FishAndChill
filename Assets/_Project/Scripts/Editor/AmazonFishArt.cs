@@ -429,36 +429,68 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
-        /// Pirarara (poisson-chat à queue rouge) : énorme tête large, dos gris très sombre, flancs et ventre blanc-jaune
-        /// bien séparés, queue et haut de la dorsale rouge orangé vif, longs barbillons.
+        /// Pirarara (poisson-chat à queue rouge) : large tête plate qui descend vers une grande bouche, dos vert olive
+        /// sombre tacheté nettement séparé des flancs blanc crème par une ligne droite, grosse tache noire sur le ventre
+        /// derrière la pectorale, toutes les nageoires et la queue rouge orangé vif, longs barbillons clairs.
         /// </summary>
         private static DetailedFish RedtailCatfish()
         {
             var red = C(0.94f, 0.36f, 0.14f);
-            var dark = C(0.18f, 0.18f, 0.20f);
+            var redRay = C(0.70f, 0.18f, 0.08f);
+            var redEdge = C(1f, 0.56f, 0.28f);
+            var olive = C(0.26f, 0.30f, 0.18f);
             var fish = new DetailedFish
             {
-                Width = 108, Height = 42, CenterY = 19.5f,
-                Upper = V((14, 3f), (24, 5f), (40, 9f), (60, 12f), (78, 13f), (90, 12f), (100, 8f), (105, 4f)),
-                Lower = V((14, 3f), (24, 4.5f), (40, 8f), (60, 10f), (78, 11f), (90, 10f), (100, 7f), (105, 3f)),
-                Back = dark, Flank = C(0.28f, 0.28f, 0.30f), Belly = C(0.96f, 0.92f, 0.72f),
-                FlankStart = 0.30f, BellyStart = 0.52f, ScaleTexture = false,
-                Caudal = new Tail { Shape = TailShape.Truncate, XTip = 2, XBase = 15, Span = 13f, Base = red, Ray = C(0.70f, 0.20f, 0.08f), Edge = C(1f, 0.58f, 0.30f) },
-                EyeX = 97, EyeYOffset = 6f, EyeRadius = 1, Iris = C(0.80f, 0.70f, 0.44f),
-                GillX = 84, GillStrength = 0.3f, MouthXStart = 99, MouthXEnd = 106, MouthYOffset = -1f,
+                Width = 116, Height = 48, CenterY = 22f,
+                Upper = V((14, 3f), (22, 4.5f), (36, 6.5f), (52, 8.5f), (64, 10f), (74, 10.5f), (84, 9.5f), (94, 7.5f), (102, 5f), (108, 2.5f), (111, 0.5f)),
+                Lower = V((14, 3f), (22, 4.5f), (36, 7.5f), (52, 11.5f), (64, 13.5f), (74, 13f), (84, 10.5f), (94, 7.5f), (102, 5f), (108, 3f), (111, 1.5f)),
+                Back = C(0.16f, 0.20f, 0.12f), Flank = olive, Belly = C(0.95f, 0.91f, 0.82f),
+                FlankStart = 0.30f, ScaleTexture = false,
+                Caudal = new Tail { Shape = TailShape.Forked, XTip = 2, XBase = 14, Span = 15f, Base = red, Ray = redRay, Edge = redEdge },
+                EyeX = 101, EyeYOffset = 3f, EyeRadius = 1, Iris = C(0.80f, 0.74f, 0.50f),
+                GillX = 90, GillStrength = 0.35f, MouthXStart = 104, MouthXEnd = 111, MouthYOffset = -1.5f, MouthSlope = -0.05f,
                 Seed = 70,
             };
-            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 66, XFront = 78, HeightRear = 4f, HeightFront = 10f, Base = dark, Ray = C(0.10f, 0.10f, 0.12f), Edge = red });
-            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 22, XFront = 34, HeightRear = 2f, HeightFront = 4f, Shape = FinShape.Rounded, Base = dark, Ray = dark, Edge = C(0.40f, 0.20f, 0.12f) });
-            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 24, XFront = 38, HeightRear = 3f, HeightFront = 6f, Shape = FinShape.Rounded, Base = C(0.30f, 0.30f, 0.32f), Ray = dark, Edge = red });
-            fish.PectoralFins.Add(new Pectoral { BaseX = 84, BaseYOffset = -5f, Length = 10, Width = 2.5f, Slope = 0.3f, Base = C(0.30f, 0.30f, 0.32f), Ray = C(0.14f, 0.14f, 0.16f), Edge = C(0.86f, 0.40f, 0.20f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 64, XFront = 74, HeightRear = 3f, HeightFront = 11f, Shape = FinShape.Falcate, Base = red, Ray = redRay, Edge = redEdge, Spiny = true });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 24, XFront = 36, HeightRear = 2f, HeightFront = 3.5f, Shape = FinShape.Rounded, Base = olive, Ray = C(0.16f, 0.20f, 0.12f), Edge = red });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 24, XFront = 34, HeightRear = 3f, HeightFront = 6f, Shape = FinShape.Rounded, Base = red, Ray = redRay, Edge = redEdge });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 52, XFront = 59, HeightRear = 2f, HeightFront = 7f, Shape = FinShape.Falcate, Base = C(0.16f, 0.16f, 0.14f), Ray = C(0.08f, 0.08f, 0.08f), Edge = red });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 88, BaseYOffset = -5f, Length = 11, Width = 3f, Slope = 0.45f, Base = C(0.24f, 0.28f, 0.20f), Ray = C(0.14f, 0.16f, 0.12f), Edge = red });
+            fish.BodyPatterns.Add((x, y, t, c) =>
+            {
+                // Ligne droite nette entre le dos olive et les flancs crème.
+                float line = 22f - 0.5f;
+                if (y < line) return Color.Lerp(C(0.95f, 0.91f, 0.82f), C(0.86f, 0.80f, 0.70f), Mathf.InverseLerp(line, line - 12f, y) * 0.4f);
+                return c;
+            });
+            fish.Details.Add(Spots(60, 30, 104, 0.05f, 0.40f, C(0.12f, 0.14f, 0.08f), null, 70, 0.3f));
             fish.Details.Add((f, p) =>
             {
-                int y = Mathf.RoundToInt(f.CenterY);
-                Color barbel = C(0.84f, 0.80f, 0.64f);
-                Barbel(p, 103f, y + 1, 82f, y - 6f, -3f, barbel);
-                Barbel(p, 103f, y - 3, 92f, y - 13f, -1f, barbel);
-                Barbel(p, 101f, y - 4, 96f, y - 12f, 0f, C(0.70f, 0.66f, 0.52f));
+                float cy = f.CenterY;
+
+                // Grosse tache noire sur le ventre, derrière la pectorale.
+                for (int x = 68; x <= 88; x++)
+                {
+                    for (int y = Mathf.FloorToInt(cy - 14f); y <= Mathf.CeilToInt(cy); y++)
+                    {
+                        float d = Mathf.Pow((x - 78f) / 8f, 2f) + Mathf.Pow((y - (cy - 6f)) / 4.5f, 2f);
+                        if (d <= 1f && f.InBody(x, y)) p[x, y] = Color.Lerp(C(0.08f, 0.08f, 0.08f), C(0.18f, 0.18f, 0.16f), d * 0.5f);
+                    }
+                }
+
+                // Lèvres rosées au bout du museau.
+                for (int x = 104; x <= 111; x++) PixelArt.Set(p, x, Mathf.RoundToInt(cy - 2.5f), C(0.86f, 0.66f, 0.60f));
+
+                // Longs barbillons clairs : un très long qui part vers l'arrière, deux plus courts sous le menton.
+                Color barbel = C(0.88f, 0.84f, 0.74f);
+                for (int k = 0; k <= 60; k++)
+                {
+                    float t = k / 60f;
+                    PixelArt.Set(p, Mathf.RoundToInt(Mathf.Lerp(108f, 78f, t)), Mathf.RoundToInt(Mathf.Lerp(cy - 1f, cy - 19f, t) - Mathf.Sin(t * Mathf.PI) * 2f), barbel);
+                }
+
+                Barbel(p, 108f, cy - 3f, 104f, cy - 12f, 0f, barbel);
+                Barbel(p, 106f, cy - 3f, 99f, cy - 11f, 0f, C(0.76f, 0.72f, 0.62f));
             });
             return fish;
         }
