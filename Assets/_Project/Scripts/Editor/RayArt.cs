@@ -109,6 +109,160 @@ namespace FishAndChill.Editor
             return p;
         }
 
+        /// <summary>
+        /// Requin-tapis barbu (Eucrossorhinus dasypogon), vu de dessus comme on le voit posé sur le récif : tête large et
+        /// plate frangée de barbillons ramifiés, grandes pectorales et pelviennes arrondies, deux dorsales rondes sur la
+        /// queue, longue queue fine ; tout le corps couvert d'un réseau de rosaces brunes sur fond sable.
+        /// </summary>
+        public static Color[,] TasselledWobbegong()
+        {
+            const int w = 132, h = 70;
+            var p = new Color[w, h];
+            const float cy = h / 2f;
+            Color sand = C(0.80f, 0.66f, 0.48f), web = C(0.38f, 0.24f, 0.15f), spot = C(0.30f, 0.20f, 0.14f);
+
+            // Ligne médiane un peu ondulée vers la queue (le requin nage en serpentant).
+            float Mid(float x) => cy + (x < 70f ? Mathf.Sin((70f - x) / 18f) * 3.5f * Mathf.Clamp01((70f - x) / 30f) : 0f);
+
+            float Ellipse(float x, float y, float ex, float ey, float rx, float ry, float tilt = 0f)
+            {
+                float c = Mathf.Cos(tilt), s = Mathf.Sin(tilt);
+                float u = (x - ex) * c + (y - ey) * s, v = -(x - ex) * s + (y - ey) * c;
+                return 1f - (u * u / (rx * rx) + v * v / (ry * ry));
+            }
+
+            // Champ de forme : positif dedans, de plus en plus grand vers le cœur des formes.
+            float Field(float x, float y)
+            {
+                float m = Mid(x);
+                float best = -1f;
+                if (x >= 3f && x <= 112f)
+                {
+                    float half = Mathf.Lerp(1.4f, 12f, Mathf.Pow(Mathf.Clamp01((x - 3f) / 95f), 1.3f));
+                    best = Mathf.Max(best, 1f - Mathf.Pow((y - m) / half, 2f));
+                }
+
+                best = Mathf.Max(best, Ellipse(x, y, 111f, cy, 14f, 16f));
+                foreach (float s in new[] { -1f, 1f })
+                {
+                    best = Mathf.Max(best, Ellipse(x, y, 86f, cy + s * 15f, 8.5f, 14f, s * 0.45f));
+                    best = Mathf.Max(best, Ellipse(x, y, 60f, Mid(60f) + s * 10f, 5.5f, 8.5f, s * 0.5f));
+                }
+
+                best = Mathf.Max(best, Ellipse(x, y, 10f, Mid(10f) + 1.5f, 8f, 2.6f));
+                return best;
+            }
+
+            // Réseau de rosaces : cellules irrégulières, bord brun, centre parfois piqué d'un point sombre.
+            Color Pattern(int x, int y)
+            {
+                const float cell = 5.2f;
+                int gx = Mathf.FloorToInt(x / cell), gy = Mathf.FloorToInt(y / cell);
+                float d1 = 99f, d2 = 99f, hash = 0f;
+                for (int a = -1; a <= 1; a++)
+                {
+                    for (int b = -1; b <= 1; b++)
+                    {
+                        float px = (gx + a + 0.05f + 0.9f * Hash(gx + a, gy + b)) * cell;
+                        float py = (gy + b + 0.05f + 0.9f * Hash(gy + b + 71, gx + a + 13)) * cell;
+                        float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(px, py));
+                        if (d < d1)
+                        {
+                            d2 = d1;
+                            d1 = d;
+                            hash = Hash(gx + a + 5, gy + b + 9);
+                        }
+                        else if (d < d2)
+                        {
+                            d2 = d;
+                        }
+                    }
+                }
+
+                if (d1 < 1f && hash > 0.55f) return spot;
+                if (d2 - d1 < 0.9f) return web;
+                if (d1 > 1.6f && d1 < 2.3f && hash > 0.3f) return Color.Lerp(web, sand, 0.45f);
+                Color inside = d1 < 1.4f ? C(0.90f, 0.80f, 0.62f) : Color.Lerp(sand, C(0.66f, 0.50f, 0.34f), Mathf.Clamp01(d1 / cell));
+                // Grandes marbrures plus sombres qui cassent le réseau, comme sur le vrai requin.
+                float blotch = Mathf.PerlinNoise(x * 0.09f + 4f, y * 0.09f + 9f);
+                return blotch > 0.6f ? Color.Lerp(inside, spot, 0.45f) : inside;
+            }
+
+            float Height(float x, float y)
+            {
+                float f = Field(x, y);
+                if (f <= 0f) return 0f;
+                float d = Mathf.Abs(y - Mid(x));
+                float body = Mathf.Exp(-d * d / 40f) * Mathf.Clamp01((x - 6f) / 30f) * Mathf.Clamp01((126f - x) / 16f);
+                return Mathf.Min(1f, f * 3f) * 0.3f + body * 0.8f;
+            }
+
+            for (int x = 0; x < w; x++)
+            {
+                for (int y = 0; y < h; y++)
+                {
+                    float hx = x + 0.5f, hy = y + 0.5f;
+                    float height = Height(hx, hy);
+                    if (height <= 0f) continue;
+                    float dx = Height(hx + 1f, hy) - Height(hx - 1f, hy);
+                    float dy = Height(hx, hy + 1f) - Height(hx, hy - 1f);
+                    var normal = new Vector3(-dx * 1.3f, -dy * 1.3f, 0.32f).normalized;
+                    float light = 0.70f + 0.45f * Mathf.Max(0f, Vector3.Dot(normal, LightDirection));
+                    p[x, y] = DetailedFish.Shade(Pattern(x, y), Step(light));
+                }
+            }
+
+            // Les deux dorsales rondes, couchées sur le côté comme sur le requin posé.
+            foreach ((float ex, float rx, float ry) in new[] { (47f, 5.5f, 4.5f), (32f, 4.8f, 3.8f) })
+            {
+                float ey = Mid(ex) + 3.5f;
+                for (int x = Mathf.FloorToInt(ex - rx - 1); x <= Mathf.CeilToInt(ex + rx + 1); x++)
+                {
+                    for (int y = Mathf.FloorToInt(ey - ry - 1); y <= Mathf.CeilToInt(ey + ry + 1); y++)
+                    {
+                        float e = Ellipse(x + 0.5f, y + 0.5f, ex, ey, rx, ry);
+                        if (e <= 0f || x < 0 || y < 0 || x >= w || y >= h) continue;
+                        Color c = e < 0.25f ? C(0.36f, 0.24f, 0.16f) : Pattern(x + 40, y + 17);
+                        p[x, y] = DetailedFish.Shade(c, e < 0.25f ? 0.9f : (y > ey ? 1.12f : 0.96f));
+                    }
+                }
+            }
+
+            // Barbillons ramifiés tout autour du museau : petites houppes qui débordent de la tête.
+            Color tassel = C(0.66f, 0.52f, 0.36f), tasselDark = C(0.46f, 0.34f, 0.24f);
+            for (float angle = -95f; angle <= 95f; angle += 9f)
+            {
+                float rad = angle * Mathf.Deg2Rad;
+                var dir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
+                var root = new Vector2(111f + 14f * dir.x, cy + 16f * dir.y);
+                int len = 3 + Mathf.RoundToInt(Hash(Mathf.RoundToInt(angle) + 200, 3) * 2f);
+                for (int k = 0; k <= len; k++)
+                {
+                    Vector2 q = root + dir * k;
+                    PixelArt.Set(p, Mathf.RoundToInt(q.x), Mathf.RoundToInt(q.y), k == len ? tasselDark : tassel);
+                }
+
+                // Une petite fourche au bout de chaque houppe.
+                Vector2 tip = root + dir * len;
+                var side = new Vector2(-dir.y, dir.x);
+                PixelArt.Set(p, Mathf.RoundToInt(tip.x + side.x + dir.x), Mathf.RoundToInt(tip.y + side.y + dir.y), tasselDark);
+                PixelArt.Set(p, Mathf.RoundToInt(tip.x - side.x + dir.x), Mathf.RoundToInt(tip.y - side.y + dir.y), tasselDark);
+            }
+
+            // Petits yeux sur le dessus de la tête, cerclés de clair.
+            foreach (float s in new[] { -1f, 1f })
+            {
+                int ey = Mathf.RoundToInt(cy + s * 7f);
+                p[110, ey] = C(0.06f, 0.05f, 0.05f);
+                p[111, ey] = C(0.06f, 0.05f, 0.05f);
+                p[110, ey + (s > 0 ? 1 : -1)] = C(0.86f, 0.80f, 0.64f);
+                p[111, ey + (s > 0 ? 1 : -1)] = C(0.86f, 0.80f, 0.64f);
+            }
+
+            PixelArt.SelectiveOutline(p, C(0.16f, 0.10f, 0.07f));
+            return p;
+        }
+
         private static float Hash(int x, int y)
         {
             unchecked
