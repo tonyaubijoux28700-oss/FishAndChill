@@ -33,6 +33,9 @@ namespace FishAndChill.Editor
                 case "carcharhinus-leucas": fish = Bull(); return true;
                 case "heterodontus-japonicus": fish = Bullhead(); return true;
                 case "rhincodon-typus": fish = WhaleShark(); return true;
+                case "alopias-pelagicus": fish = Thresher(); return true;
+                case "eucrossorhinus-dasypogon": fish = Wobbegong(); return true;
+                case "pristis-zijsron": fish = Sawfish(); return true;
                 default: fish = null; return false;
             }
         }
@@ -632,6 +635,113 @@ namespace FishAndChill.Editor
                 return c;
             });
             s.Fish.BodyPatterns.Add(Lines(new[] { 0.18f, 0.36f }, C(0.14f, 0.20f, 0.28f), 0.45f, 30, 96));   // crêtes des flancs
+            return Finish(s);
+        }
+
+        /// <summary>
+        /// Requin-renard pélagique : torpille bleu gris au ventre blanc, très grand œil, longues pectorales, et lobe
+        /// supérieur de la queue aussi long que le corps, en fouet (le corps occupe la moitié droite du dessin).
+        /// </summary>
+        private static DetailedFish Thresher()
+        {
+            var fish = new DetailedFish
+            {
+                Width = 140, Height = 44, CenterY = 18.5f,
+                Upper = V((62, 2f), (70, 4f), (84, 8f), (98, 9.5f), (112, 8.5f), (124, 6f), (132, 3.5f), (136, 1.5f)),
+                Lower = V((62, 2f), (70, 3.5f), (84, 7f), (98, 8.5f), (112, 8f), (124, 6f), (132, 4f), (135, 2f)),
+                Back = C(0.34f, 0.42f, 0.56f), Flank = C(0.50f, 0.58f, 0.70f), Belly = C(0.92f, 0.94f, 0.96f),
+                FlankStart = 0.4f, BellyStart = 0.58f, ScaleTexture = false,
+                EyeX = 127, EyeYOffset = 1f, EyeRadius = 2, Iris = C(0.12f, 0.14f, 0.18f),
+                OutlineColor = C(0.06f, 0.08f, 0.12f), Seed = 420,
+            };
+            var s = new Spec { Fish = fish, Fin = C(0.36f, 0.44f, 0.58f) };
+            float cy = fish.CenterY;
+            // Le fouet : lobe du haut très long et fin, courbé vers le haut ; petit lobe du bas.
+            s.Fins.Add(new SharkFin { Front = new Vector2(68f, Top(fish, 68f) - 1f), Rear = new Vector2(61f, cy), Apex = new Vector2(2f, cy + 15f), LeadBulge = 2.2f, TrailBulge = 1.2f, Light = 1.02f, Tipped = false });
+            s.Fins.Add(new SharkFin { Front = new Vector2(68f, Bottom(fish, 68f) + 1f), Rear = new Vector2(62f, cy), Apex = new Vector2(54f, cy - 8f), LeadBulge = 1f, TrailBulge = -0.8f, Light = 0.88f, Tipped = false });
+            s.Fins.Add(new SharkFin { Front = new Vector2(66f, Top(fish, 66f) - 0.5f), Rear = new Vector2(66f, Bottom(fish, 66f) + 0.5f), Apex = new Vector2(60f, cy + 0.5f), LeadBulge = 0f, TrailBulge = 0f, Light = 0.96f, Tipped = false });
+            s.Fins.Add(new SharkFin { Front = new Vector2(102f, Top(fish, 102f) - 1.5f), Rear = new Vector2(92f, Top(fish, 92f) - 1.5f), Apex = new Vector2(89f, Top(fish, 92f) + 9f), LeadBulge = 1.4f, TrailBulge = -1.6f, Light = 1.06f });
+            s.Fins.Add(Ventral(s, 82f, 76f, 4f, 2f));
+            s.Fins.Add(Pectoral(s, 112f, 16f, 7f, 6f));
+            Face(s, new[] { 112, 114, 116, 118, 120 }, 127, 132, 1f);
+            return Finish(s);
+        }
+
+        /// <summary>
+        /// Requin-tapis barbu : bas et aplati, tête large, livrée en taches claires cerclées de sombre, frange de barbillons
+        /// ramifiés tout autour de la gueule, dorsales loin en arrière, queue basse.
+        /// </summary>
+        private static DetailedFish Wobbegong()
+        {
+            var fish = new DetailedFish
+            {
+                Width = 122, Height = 36, CenterY = 17.5f,
+                Upper = V((4, 1f), (20, 2.5f), (40, 4f), (60, 5.5f), (80, 6.5f), (96, 6.5f), (108, 6f), (116, 4.5f), (120, 2.5f)),
+                Lower = V((4, 1f), (20, 2f), (40, 3.5f), (60, 5f), (80, 6f), (96, 6.5f), (108, 6.5f), (116, 5f), (119, 3f)),
+                Back = C(0.48f, 0.40f, 0.24f), Flank = C(0.60f, 0.52f, 0.34f), Belly = C(0.80f, 0.74f, 0.56f),
+                FlankStart = 0.45f, BellyStart = 0.7f, ScaleTexture = false,
+                EyeX = 110, EyeYOffset = 2.5f, EyeRadius = 1, Iris = C(0.40f, 0.34f, 0.20f),
+                OutlineColor = C(0.12f, 0.10f, 0.06f), Seed = 430,
+            };
+            var s = new Spec { Fish = fish, Fin = C(0.52f, 0.44f, 0.28f) };
+            s.Fins.Add(new SharkFin { Front = new Vector2(52f, Top(fish, 52f) - 1.5f), Rear = new Vector2(42f, Top(fish, 42f) - 1.5f), Apex = new Vector2(41f, Top(fish, 42f) + 5f), LeadBulge = 1.2f, TrailBulge = -0.6f, Light = 1.05f });
+            s.Fins.Add(new SharkFin { Front = new Vector2(36f, Top(fish, 36f) - 1.5f), Rear = new Vector2(28f, Top(fish, 28f) - 1.5f), Apex = new Vector2(27f, Top(fish, 28f) + 4f), LeadBulge = 1.2f, TrailBulge = -0.6f, Light = 1.05f });
+            s.Fins.Add(new SharkFin { Front = new Vector2(26f, Bottom(fish, 26f) + 1f), Rear = new Vector2(2f, fish.CenterY), Apex = new Vector2(10f, fish.CenterY - 4f), LeadBulge = 0.6f, TrailBulge = 0.6f, Light = 0.9f });
+            s.Fins.Add(Ventral(s, 58f, 50f, 4f, 2f));
+            s.Fins.Add(Pectoral(s, 96f, 12f, 4f, 8f));
+            s.Fins[s.Fins.Count - 1].LeadBulge = 2.6f;
+            Face(s, new[] { 96, 98, 100, 102, 104 }, 112, 118, 1f);
+            fish.Details.Add(Spots(55, 6, 112, 0.0f, 0.8f, C(0.84f, 0.76f, 0.52f), C(0.26f, 0.20f, 0.10f), 4301, 0.5f));
+            fish.Overlays.Add((f, p) =>
+            {
+                // La frange : barbillons ramifiés sous et devant la gueule.
+                Color tassel = C(0.66f, 0.56f, 0.34f), tip = C(0.82f, 0.72f, 0.48f);
+                for (int x = 106; x <= 121; x += 2)
+                {
+                    int y0 = Mathf.RoundToInt(f.CenterY - f.LowerAt(Mathf.Min(x, 119))) - 1;
+                    int len = 2 + (x * 7) % 3;
+                    for (int k = 0; k < len; k++) PixelArt.Set(p, x + (k == len - 1 ? 1 : 0), y0 - k, k == len - 1 ? tip : tassel);
+                    PixelArt.Set(p, x - 1, y0 - len + 1, tip);   // la ramification
+                }
+            });
+            return Finish(s);
+        }
+
+        /// <summary>
+        /// Poisson-scie : corps de requin gris olive au ventre blanc, deux hautes dorsales, et long rostre plat bordé de dents
+        /// claires des deux côtés.
+        /// </summary>
+        private static DetailedFish Sawfish()
+        {
+            var fish = new DetailedFish
+            {
+                Width = 124, Height = 40, CenterY = 19.5f,
+                Upper = V((22, 2f), (30, 3.5f), (44, 6.5f), (58, 7.5f), (70, 7f), (78, 5.5f), (84, 3.5f), (88, 1.8f), (121, 1.4f)),
+                Lower = V((22, 2f), (30, 3f), (44, 5.5f), (58, 6.5f), (70, 6f), (78, 5f), (84, 3.5f), (88, 1.6f), (121, 1.2f)),
+                Back = C(0.50f, 0.48f, 0.38f), Flank = C(0.62f, 0.60f, 0.48f), Belly = C(0.90f, 0.88f, 0.80f),
+                FlankStart = 0.42f, BellyStart = 0.6f, ScaleTexture = false,
+                EyeX = 80, EyeYOffset = 2f, EyeRadius = 1, Iris = C(0.30f, 0.28f, 0.20f),
+                OutlineColor = C(0.10f, 0.10f, 0.06f), Seed = 440,
+            };
+            var s = new Spec { Fish = fish, Fin = C(0.52f, 0.50f, 0.40f) };
+            s.Fins.Add(Dorsal(s, 70f, 62f, 9f, 3f));
+            s.Fins.Add(Dorsal(s, 44f, 36f, 8f, 3f));
+            s.Fins.Add(Pectoral(s, 76f, 12f, 5f, 7f));
+            s.Fins.Add(Ventral(s, 52f, 46f, 4f, 2f));
+            Tail(s, new Vector2(4f, 10f), new Vector2(9f, -6f));
+            fish.Details.Add((f, p) =>
+            {
+                // Les dents de la scie, régulières le long des deux bords, plus petites vers la pointe.
+                for (int x = 91; x <= 121; x += 3)
+                {
+                    int top = Mathf.RoundToInt(f.CenterY + f.UpperAt(x)) + 1;
+                    int bottom = Mathf.RoundToInt(f.CenterY - f.LowerAt(x)) - 1;
+                    Color tooth = C(0.94f, 0.92f, 0.84f);
+                    PixelArt.Set(p, x, top, tooth);
+                    PixelArt.Set(p, x, bottom, tooth);
+                    if (x < 112) { PixelArt.Set(p, x, top + 1, tooth); PixelArt.Set(p, x, bottom - 1, tooth); }
+                }
+            });
             return Finish(s);
         }
 
