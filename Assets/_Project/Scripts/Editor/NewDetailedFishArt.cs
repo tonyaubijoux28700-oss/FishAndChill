@@ -6,7 +6,7 @@ namespace FishAndChill.Editor
     /// <summary>
     /// Poissons osseux ajoutés ensuite, dans le style détaillé des autres (<see cref="DetailedFish"/> : corps en volume
     /// éclairé par paliers, écailles, nageoires à rayons) : marlin bleu, poisson-flûte, blobfish, poisson porc-épic,
-    /// ranchu, poisson-ruban, guppy, carpe koï. Profil tête à droite, dessins originaux d'après les vraies espèces.
+    /// ranchu, poisson-ruban, guppy, carpe koï, coryphène. Profil tête à droite, dessins originaux d'après les vraies espèces.
     /// </summary>
     public static class NewDetailedFishArt
     {
@@ -31,6 +31,7 @@ namespace FishAndChill.Editor
                 case "regalecus-glesne": fish = Oarfish(); return true;
                 case "poecilia-reticulata": fish = Guppy(); return true;
                 case "cyprinus-rubrofuscus": fish = Koi(); return true;
+                case "coryphaena-hippurus": fish = Dorado(); return true;
                 default: fish = null; return false;
             }
         }
@@ -43,6 +44,40 @@ namespace FishAndChill.Editor
                 Vector2 q = Vector2.Lerp(a, b, i / (float)Mathf.Max(1, steps));
                 PixelArt.Set(p, Mathf.RoundToInt(q.x), Mathf.RoundToInt(q.y), color);
             }
+        }
+
+        /// <summary>Coryphène : front très bombé presque vertical, tête verte, dos bleu, flancs jaune vif tachés de bleu, longue dorsale sombre de la tête à la queue, queue jaune très fourchue.</summary>
+        private static DetailedFish Dorado()
+        {
+            var yellow = C(0.92f, 0.86f, 0.18f);
+            var yellowRay = C(0.74f, 0.68f, 0.10f);
+            var fish = new DetailedFish
+            {
+                Width = 116, Height = 50, CenterY = 23f,
+                Upper = V((16, 1.8f), (24, 3f), (40, 6.5f), (60, 9.5f), (80, 12f), (92, 13.5f), (98, 13.5f), (102, 12.5f), (105, 10f), (107, 6.5f), (108, 3f), (108, 0f)),
+                Lower = V((16, 1.8f), (24, 3f), (40, 6f), (60, 8f), (80, 9f), (92, 9.5f), (100, 8.5f), (104, 7f), (107, 5f), (108, 3.5f)),
+                Back = C(0.12f, 0.34f, 0.72f), Flank = C(0.88f, 0.86f, 0.18f), Belly = C(0.95f, 0.92f, 0.42f),
+                FlankStart = 0.52f, BellyStart = 0.80f,
+                Caudal = new Tail { Shape = TailShape.Forked, XTip = 1, XBase = 16, Span = 18f, Base = yellow, Ray = yellowRay, Edge = C(0.98f, 0.94f, 0.40f) },
+                EyeX = 101, EyeYOffset = 1f, EyeRadius = 2, Iris = C(0.95f, 0.88f, 0.30f),
+                GillX = 94, GillTint = C(0.60f, 0.62f, 0.14f), MouthXStart = 102, MouthXEnd = 108, MouthYOffset = -3f, MouthSlope = 0.05f,
+                Seed = 709,
+            };
+            var dark = C(0.10f, 0.22f, 0.30f);
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 22, XFront = 99, HeightRear = 3f, HeightFront = 8f, Base = dark, Ray = C(0.05f, 0.13f, 0.20f), Edge = C(0.16f, 0.34f, 0.44f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 22, XFront = 58, HeightRear = 2.5f, HeightFront = 4f, Base = yellow, Ray = yellowRay, Edge = C(0.98f, 0.94f, 0.40f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 82, XFront = 89, HeightRear = 1.5f, HeightFront = 7f, Shape = FinShape.Falcate, Base = yellow, Ray = yellowRay, Edge = C(0.98f, 0.94f, 0.40f) });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 90, BaseYOffset = -1f, Length = 12, Width = 2f, Slope = 0.15f, Base = C(0.40f, 0.62f, 0.30f), Ray = C(0.26f, 0.46f, 0.22f), Edge = C(0.62f, 0.78f, 0.36f) });
+            // Large bande bleue sur le haut du corps, qui passe vite au jaune vers le milieu.
+            fish.BodyPatterns.Add((x, y, t, c) => Color.Lerp(c, C(0.12f, 0.36f, 0.74f), Mathf.Clamp01((0.46f - t) / 0.14f) * 0.9f));
+            // Tête verte : le haut de l'avant du corps vire du bleu et du jaune au vert.
+            fish.BodyPatterns.Add((x, y, t, c) =>
+            {
+                float k = Mathf.Clamp01((x - 86f) / 12f) * Mathf.Clamp01(1f - t / 0.75f);
+                return Color.Lerp(c, C(0.30f, 0.62f, 0.24f), k * 0.85f);
+            });
+            fish.Details.Add(Spots(80, 22, 96, 0.08f, 0.68f, C(0.08f, 0.28f, 0.52f), null, 709, 0.25f));
+            return fish;
         }
 
         /// <summary>Marlin bleu : torpille bleu nuit au ventre argenté, haute dorsale en faucille, bandes bleu pâle, long rostre, queue en croissant.</summary>
