@@ -6,7 +6,7 @@ namespace FishAndChill.Editor
     /// <summary>
     /// Poissons osseux ajoutés ensuite, dans le style détaillé des autres (<see cref="DetailedFish"/> : corps en volume
     /// éclairé par paliers, écailles, nageoires à rayons) : marlin bleu, poisson-flûte, blobfish, poisson porc-épic,
-    /// ranchu, poisson-ruban, guppy, carpe koï, coryphène, poisson rouge. Profil tête à droite, dessins originaux d'après les vraies espèces.
+    /// ranchu, poisson-ruban, guppy, carpe koï, coryphène, poisson rouge, barramundi. Profil tête à droite, dessins originaux d'après les vraies espèces.
     /// </summary>
     public static class NewDetailedFishArt
     {
@@ -33,6 +33,7 @@ namespace FishAndChill.Editor
                 case "cyprinus-rubrofuscus": fish = Koi(); return true;
                 case "coryphaena-hippurus": fish = Dorado(); return true;
                 case "carassius-auratus": fish = Goldfish(); return true;
+                case "lates-calcarifer": fish = Barramundi(); return true;
                 default: fish = null; return false;
             }
         }
@@ -107,6 +108,41 @@ namespace FishAndChill.Editor
                 // Joue et gorge argentées sous l'œil.
                 float k = Mathf.Clamp01((x - 78f) / 8f) * Mathf.Clamp01((t - 0.5f) / 0.2f);
                 return Color.Lerp(c, C(0.86f, 0.82f, 0.76f), k * 0.6f);
+            });
+            return fish;
+        }
+
+        /// <summary>Barramundi : grand perciforme argenté au dos olive bossu, front concave vers un museau pointu, grande gueule à mâchoire du bas saillante, œil rouge, dorsale épineuse puis molle, queue ronde sombre.</summary>
+        private static DetailedFish Barramundi()
+        {
+            var dark = C(0.34f, 0.36f, 0.32f);
+            var darkRay = C(0.22f, 0.24f, 0.20f);
+            var yellow = C(0.82f, 0.76f, 0.52f);
+            var fish = new DetailedFish
+            {
+                Width = 112, Height = 50, CenterY = 23f,
+                Upper = V((16, 4.5f), (22, 5.5f), (34, 9f), (50, 12.5f), (66, 14f), (78, 13.5f), (88, 11f), (92, 8f), (96, 6f), (100, 4.5f), (104, 2.8f), (107, 1f)),
+                Lower = V((16, 4.5f), (22, 5.5f), (34, 9f), (50, 11.5f), (66, 12f), (78, 11f), (88, 9f), (96, 6.5f), (102, 4.5f), (106, 3f), (108, 2f)),
+                Back = C(0.42f, 0.44f, 0.36f), Flank = C(0.74f, 0.76f, 0.70f), Belly = C(0.90f, 0.90f, 0.86f),
+                FlankStart = 0.35f,
+                Caudal = new Tail { Shape = TailShape.Round, XTip = 2, XBase = 16, Span = 14f, Base = dark, Ray = darkRay, Edge = C(0.20f, 0.20f, 0.18f) },
+                EyeX = 101, EyeYOffset = 2.5f, EyeRadius = 2, Iris = C(0.90f, 0.30f, 0.25f),
+                GillX = 92, GillStrength = 0.5f, MouthXStart = 96, MouthXEnd = 108, MouthYOffset = -1.5f, MouthSlope = -0.1f,
+                Seed = 714,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 56, XFront = 74, HeightRear = 4f, HeightFront = 9f, Base = dark, Ray = darkRay, Edge = C(0.50f, 0.52f, 0.46f), Spiny = true });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 30, XFront = 52, HeightRear = 4f, HeightFront = 9f, Shape = FinShape.Rounded, Base = C(0.56f, 0.58f, 0.48f), Ray = C(0.40f, 0.42f, 0.34f), Edge = C(0.66f, 0.68f, 0.58f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 30, XFront = 42, HeightRear = 3f, HeightFront = 8f, Shape = FinShape.Rounded, Base = C(0.56f, 0.58f, 0.48f), Ray = C(0.40f, 0.42f, 0.34f), Edge = C(0.66f, 0.68f, 0.58f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 72, XFront = 78, HeightRear = 1f, HeightFront = 7f, Shape = FinShape.Falcate, Base = yellow, Ray = C(0.66f, 0.60f, 0.40f), Edge = C(0.92f, 0.88f, 0.66f) });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 88, BaseYOffset = -3f, Length = 10, Width = 2.5f, Slope = 0.15f, Base = yellow, Ray = C(0.66f, 0.60f, 0.40f), Edge = C(0.92f, 0.88f, 0.66f) });
+            fish.Details.Add((f, p) =>
+            {
+                // Ligne latérale en pointillé, dans le tiers haut du corps.
+                for (int x = 20; x <= 90; x += 2)
+                {
+                    int y = Mathf.RoundToInt(f.CenterY + f.UpperAt(x) * 0.5f);
+                    if (f.InBody(x, y)) p[x, y] = Color.Lerp(p[x, y], C(0.20f, 0.22f, 0.20f), 0.6f);
+                }
             });
             return fish;
         }
