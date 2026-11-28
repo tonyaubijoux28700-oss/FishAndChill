@@ -6,7 +6,7 @@ namespace FishAndChill.Editor
     /// <summary>
     /// Poissons osseux ajoutés ensuite, dans le style détaillé des autres (<see cref="DetailedFish"/> : corps en volume
     /// éclairé par paliers, écailles, nageoires à rayons) : marlin bleu, poisson-flûte, blobfish, poisson porc-épic,
-    /// ranchu, poisson-ruban, guppy, carpe koï, coryphène, poisson rouge, barramundi. Profil tête à droite, dessins originaux d'après les vraies espèces.
+    /// ranchu, poisson-ruban, guppy, carpe koï, coryphène, poisson rouge, barramundi, saumonée léopard. Profil tête à droite, dessins originaux d'après les vraies espèces.
     /// </summary>
     public static class NewDetailedFishArt
     {
@@ -34,6 +34,7 @@ namespace FishAndChill.Editor
                 case "coryphaena-hippurus": fish = Dorado(); return true;
                 case "carassius-auratus": fish = Goldfish(); return true;
                 case "lates-calcarifer": fish = Barramundi(); return true;
+                case "plectropomus-leopardus": fish = LeopardGrouper(); return true;
                 default: fish = null; return false;
             }
         }
@@ -143,6 +144,64 @@ namespace FishAndChill.Editor
                     int y = Mathf.RoundToInt(f.CenterY + f.UpperAt(x) * 0.5f);
                     if (f.InBody(x, y)) p[x, y] = Color.Lerp(p[x, y], C(0.20f, 0.22f, 0.20f), 0.6f);
                 }
+            });
+            return fish;
+        }
+
+        /// <summary>Saumonée léopard : mérou trapu à grosse tête et lèvres épaisses, flancs crème lavés d'orange, tête et nageoires orange, criblé de petites taches sombres (en tirets sur le corps, en traits sur la tête), pectorale sombre, queue carrée.</summary>
+        private static DetailedFish LeopardGrouper()
+        {
+            var orange = C(0.92f, 0.50f, 0.26f);
+            var orangeRay = C(0.72f, 0.34f, 0.18f);
+            var orangeEdge = C(0.98f, 0.72f, 0.52f);
+            var fish = new DetailedFish
+            {
+                Width = 112, Height = 48, CenterY = 22f,
+                Upper = V((16, 5f), (22, 6.5f), (34, 10f), (50, 12.5f), (66, 13.5f), (80, 13f), (90, 11f), (98, 8.5f), (104, 6f), (108, 3.5f), (110, 1.5f)),
+                Lower = V((16, 5f), (22, 6.5f), (34, 9.5f), (50, 11f), (66, 11.5f), (80, 11f), (90, 10f), (98, 8f), (104, 6f), (108, 4f), (111, 2.5f)),
+                Back = C(0.90f, 0.56f, 0.34f), Flank = C(0.95f, 0.86f, 0.76f), Belly = C(0.97f, 0.93f, 0.86f),
+                FlankStart = 0.3f, BellyStart = 0.72f,
+                Caudal = new Tail { Shape = TailShape.Truncate, XTip = 2, XBase = 16, Span = 13f, Base = C(0.90f, 0.62f, 0.46f), Ray = orangeRay, Edge = orangeEdge },
+                EyeX = 102, EyeYOffset = 4f, EyeRadius = 2, Iris = C(0.95f, 0.66f, 0.22f),
+                GillX = 88, GillStrength = 0.45f, MouthXStart = 98, MouthXEnd = 111, MouthYOffset = -1.5f, MouthSlope = -0.05f,
+                Seed = 716,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 66, XFront = 88, HeightRear = 4f, HeightFront = 5f, Base = orange, Ray = orangeRay, Edge = orangeEdge, Spiny = true });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 30, XFront = 64, HeightRear = 5f, HeightFront = 8f, Shape = FinShape.Rounded, Base = orange, Ray = orangeRay, Edge = orangeEdge });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 32, XFront = 44, HeightRear = 3f, HeightFront = 8f, Shape = FinShape.Rounded, Base = orange, Ray = orangeRay, Edge = orangeEdge });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 80, XFront = 86, HeightRear = 1f, HeightFront = 7f, Shape = FinShape.Falcate, Base = orange, Ray = orangeRay, Edge = orangeEdge });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 84, BaseYOffset = -1f, Length = 11, Width = 3f, Slope = 0.1f, Base = C(0.26f, 0.20f, 0.20f), Ray = C(0.12f, 0.10f, 0.10f), Edge = C(0.56f, 0.36f, 0.28f) });
+            fish.BodyPatterns.Add((x, y, t, c) =>
+            {
+                // Tête toute orange, dos lavé d'orange qui s'efface vers le ventre crème.
+                float head = Mathf.Clamp01((x - 84f) / 8f);
+                float back = Mathf.Clamp01((0.38f - t) / 0.3f) * 0.6f;
+                return Color.Lerp(c, C(0.92f, 0.46f, 0.22f), Mathf.Max(head * 0.85f, back));
+            });
+            fish.Overlays.Add((f, p) =>
+            {
+                // Petites taches sombres partout, bien espacées : tirets verticaux sur le corps, traits sur la tête, points sur les nageoires.
+                var random = new System.Random(7161);
+                var placed = new System.Collections.Generic.List<Vector2>();
+                Color spot = C(0.24f, 0.12f, 0.12f);
+                for (int i = 0; i < 1600; i++)
+                {
+                    int x = random.Next(4, 110), y = random.Next(1, f.Height - 2);
+                    if (!PixelArt.IsFilled(p, x, y) || !PixelArt.IsFilled(p, x, y + 1) || !PixelArt.IsFilled(p, x - 1, y) || !PixelArt.IsFilled(p, x + 1, y)) continue;
+                    if (Vector2.Distance(new Vector2(x, y), new Vector2(f.EyeX, f.CenterY + f.EyeYOffset)) < 4f) continue;
+                    if (x > 96 && Mathf.Abs(y - (f.CenterY + f.MouthYOffset)) < 2f) continue;
+                    bool crowded = false;
+                    foreach (Vector2 q in placed) if ((q - new Vector2(x, y)).sqrMagnitude < 9f) { crowded = true; break; }
+                    if (crowded) continue;
+                    placed.Add(new Vector2(x, y));
+                    p[x, y] = spot;
+                    if (!f.InBody(x, y)) continue;
+                    if (x > 88) PixelArt.Set(p, x + 1, y, spot);           // traits sur la tête
+                    else if (random.NextDouble() < 0.6) PixelArt.Set(p, x, y + 1, spot);   // tirets verticaux sur le corps
+                }
+
+                // Lèvres épaisses orangées.
+                for (int x = 99; x <= 111; x++) PixelArt.Set(p, x, Mathf.RoundToInt(f.CenterY - 3f - (x - 99) * -0.05f), C(0.94f, 0.56f, 0.36f));
             });
             return fish;
         }
