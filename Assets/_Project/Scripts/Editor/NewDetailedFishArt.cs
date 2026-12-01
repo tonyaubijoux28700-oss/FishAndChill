@@ -78,6 +78,12 @@ namespace FishAndChill.Editor
                 case "platycephalus-indicus": fish = Flathead(); return true;
                 case "pampus-argenteus": fish = Pomfret(); return true;
                 case "rachycentron-canadum": fish = Cobia(); return true;
+                case "katsuwonus-pelamis": fish = Skipjack(); return true;
+                case "scomberomorus-commerson": fish = SpanishMackerel(); return true;
+                case "epinephelus-lanceolatus": fish = GiantGrouper(); return true;
+                case "cephalopholis-miniata": fish = CoralHind(); return true;
+                case "caesio-xanthonota": fish = YellowbackFusilier(); return true;
+                case "piaractus-brachypomus": fish = Pacu(); return true;
                 default: fish = null; return false;
             }
         }
@@ -1789,6 +1795,189 @@ namespace FishAndChill.Editor
                     PixelArt.Set(p, x, y, fin);
                     PixelArt.Set(p, x, y + 1, fin);
                 }
+            });
+            return fish;
+        }
+
+        /// <summary>Bonite à ventre rayé : petite torpille au dos bleu violet sombre, ventre argenté barré de 4 à 6 bandes sombres longitudinales, dorsales rapprochées, pinnules, queue en croissant.</summary>
+        private static DetailedFish Skipjack()
+        {
+            var navy = C(0.14f, 0.16f, 0.36f);
+            var fish = new DetailedFish
+            {
+                Width = 108, Height = 48, CenterY = 23f,
+                Upper = V((16, 2f), (22, 3f), (34, 8f), (50, 12f), (64, 13f), (76, 12f), (88, 9.5f), (96, 6.5f), (101, 3.5f), (104, 1f), (105, 0f)),
+                Lower = V((16, 2f), (22, 3f), (34, 8f), (50, 12f), (64, 13f), (76, 12f), (88, 9.5f), (96, 6.5f), (101, 3.5f), (105, 1.5f)),
+                Back = navy, Flank = C(0.70f, 0.74f, 0.80f), Belly = C(0.92f, 0.93f, 0.95f), FlankStart = 0.38f, ScaleTexture = false,
+                Caudal = new Tail { Shape = TailShape.Lunate, XTip = 1, XBase = 16, Span = 18f, Base = C(0.24f, 0.28f, 0.40f), Ray = navy, Edge = C(0.30f, 0.34f, 0.46f) },
+                EyeX = 95, EyeYOffset = 2f, EyeRadius = 2, Iris = C(0.66f, 0.66f, 0.60f),
+                GillX = 87, MouthXStart = 99, MouthXEnd = 105, MouthYOffset = -1f, Seed = 762,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 58, XFront = 74, HeightRear = 2f, HeightFront = 7f, Base = navy, Ray = C(0.08f, 0.10f, 0.24f), Edge = C(0.30f, 0.34f, 0.50f), Spiny = true });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 48, XFront = 56, HeightRear = 2f, HeightFront = 6f, Base = navy, Ray = C(0.08f, 0.10f, 0.24f), Edge = C(0.30f, 0.34f, 0.50f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 46, XFront = 54, HeightRear = 2f, HeightFront = 5f, Base = C(0.80f, 0.82f, 0.86f), Ray = C(0.60f, 0.62f, 0.66f), Edge = C(0.92f, 0.94f, 0.96f) });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 84, BaseYOffset = 1f, Length = 10, Width = 2f, Slope = 0.2f, Base = navy, Ray = C(0.08f, 0.10f, 0.24f), Edge = C(0.30f, 0.34f, 0.50f) });
+            // Bandes sombres longitudinales sur le ventre argenté.
+            fish.BodyPatterns.Add((x, y, t, c) => t > 0.5f && x > 24 && x < 86 && Mathf.Repeat(t * 22f, 2.2f) < 0.8f ? C(0.24f, 0.26f, 0.36f) : c);
+            fish.Overlays.Add((f, p) =>
+            {
+                for (int x = 22; x <= 44; x += 4)
+                {
+                    PixelArt.Set(p, x, Mathf.RoundToInt(f.CenterY + f.UpperAt(x)) + 1, navy);
+                    PixelArt.Set(p, x, Mathf.RoundToInt(f.CenterY - f.LowerAt(x)) - 1, C(0.70f, 0.72f, 0.76f));
+                }
+            });
+            return fish;
+        }
+
+        /// <summary>Thazard rayé : long fuseau argenté au dos bleu gris, flancs barrés de nombreuses fines bandes verticales ondulées, deux dorsales, pinnules, queue en croissant, gueule pointue aux dents fines.</summary>
+        private static DetailedFish SpanishMackerel()
+        {
+            var fin = C(0.36f, 0.42f, 0.50f);
+            var fish = new DetailedFish
+            {
+                Width = 124, Height = 40, CenterY = 19f,
+                Upper = V((16, 1.5f), (22, 2.5f), (34, 5.5f), (54, 8f), (74, 9f), (90, 8.5f), (102, 6.5f), (110, 4f), (116, 2f), (119, 0f)),
+                Lower = V((16, 1.5f), (22, 2.5f), (34, 5.5f), (54, 8f), (74, 8.5f), (90, 8f), (102, 6f), (110, 4f), (116, 2.5f), (119, 1.5f)),
+                Back = C(0.26f, 0.36f, 0.48f), Flank = C(0.76f, 0.80f, 0.84f), Belly = C(0.94f, 0.95f, 0.96f), FlankStart = 0.3f, ScaleTexture = false,
+                Caudal = new Tail { Shape = TailShape.Lunate, XTip = 1, XBase = 16, Span = 16f, Base = fin, Ray = C(0.22f, 0.26f, 0.34f), Edge = C(0.50f, 0.56f, 0.64f) },
+                EyeX = 109, EyeYOffset = 1.5f, EyeRadius = 2, Iris = C(0.70f, 0.70f, 0.66f),
+                GillX = 101, MouthXStart = 110, MouthXEnd = 119, MouthYOffset = -1f, Seed = 763,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 70, XFront = 94, HeightRear = 2f, HeightFront = 5f, Base = fin, Ray = C(0.22f, 0.26f, 0.34f), Edge = C(0.50f, 0.56f, 0.64f), Spiny = true });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 52, XFront = 62, HeightRear = 2f, HeightFront = 7f, Base = fin, Ray = C(0.22f, 0.26f, 0.34f), Edge = C(0.50f, 0.56f, 0.64f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 50, XFront = 60, HeightRear = 2f, HeightFront = 6f, Base = C(0.80f, 0.82f, 0.86f), Ray = C(0.60f, 0.62f, 0.66f), Edge = C(0.92f, 0.94f, 0.96f) });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 98, BaseYOffset = 1f, Length = 9, Width = 2f, Slope = 0.2f, Base = fin, Ray = C(0.22f, 0.26f, 0.34f), Edge = C(0.50f, 0.56f, 0.64f) });
+            fish.BodyPatterns.Add((x, y, t, c) => t > 0.15f && t < 0.65f && x > 22 && x < 98 && Mathf.Repeat(x + Mathf.Sin(y * 0.8f) * 1.2f, 4f) < 1.1f ? Color.Lerp(c, C(0.20f, 0.28f, 0.38f), 0.7f) : c);
+            fish.Overlays.Add((f, p) =>
+            {
+                for (int x = 22; x <= 48; x += 4)
+                {
+                    PixelArt.Set(p, x, Mathf.RoundToInt(f.CenterY + f.UpperAt(x)) + 1, fin);
+                    PixelArt.Set(p, x, Mathf.RoundToInt(f.CenterY - f.LowerAt(x)) - 1, fin);
+                }
+            });
+            return fish;
+        }
+
+        /// <summary>Mérou géant : énorme corps trapu brun gris marbré de grandes taches sombres et de points clairs, nageoires jaunes tachées de noir, très grande gueule, queue ronde.</summary>
+        private static DetailedFish GiantGrouper()
+        {
+            var yellow = C(0.90f, 0.76f, 0.24f);
+            var fish = new DetailedFish
+            {
+                Width = 120, Height = 56, CenterY = 27f,
+                Upper = V((16, 5f), (22, 7.5f), (34, 12f), (50, 15.5f), (66, 17f), (80, 17f), (92, 15f), (100, 12f), (106, 8.5f), (111, 5f), (114, 2f), (115, 0f)),
+                Lower = V((16, 5f), (22, 7.5f), (34, 12f), (50, 14.5f), (66, 15.5f), (80, 15.5f), (92, 14f), (100, 11.5f), (106, 8.5f), (111, 5.5f), (115, 3f)),
+                Back = C(0.28f, 0.26f, 0.22f), Flank = C(0.40f, 0.38f, 0.32f), Belly = C(0.58f, 0.56f, 0.48f),
+                Caudal = new Tail { Shape = TailShape.Round, XTip = 2, XBase = 16, Span = 16f, Base = yellow, Ray = C(0.70f, 0.56f, 0.14f), Edge = C(0.30f, 0.24f, 0.10f) },
+                EyeX = 104, EyeYOffset = 5f, EyeRadius = 2, Iris = C(0.80f, 0.70f, 0.36f),
+                GillX = 94, GillStrength = 0.45f, MouthXStart = 102, MouthXEnd = 115, MouthYOffset = -2f, MouthSlope = -0.08f, Seed = 764,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 64, XFront = 92, HeightRear = 5f, HeightFront = 5f, Base = yellow, Ray = C(0.70f, 0.56f, 0.14f), Edge = C(0.30f, 0.24f, 0.10f), Spiny = true });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 30, XFront = 62, HeightRear = 7f, HeightFront = 5f, Shape = FinShape.Rounded, Base = yellow, Ray = C(0.70f, 0.56f, 0.14f), Edge = C(0.30f, 0.24f, 0.10f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 30, XFront = 46, HeightRear = 7f, HeightFront = 4f, Shape = FinShape.Rounded, Base = yellow, Ray = C(0.70f, 0.56f, 0.14f), Edge = C(0.30f, 0.24f, 0.10f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 82, XFront = 88, HeightRear = 1f, HeightFront = 7f, Shape = FinShape.Rounded, Base = yellow, Ray = C(0.70f, 0.56f, 0.14f), Edge = C(0.30f, 0.24f, 0.10f) });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 90, BaseYOffset = -2f, Length = 11, Width = 4f, Slope = 0.15f, Base = yellow, Ray = C(0.70f, 0.56f, 0.14f), Edge = C(0.30f, 0.24f, 0.10f) });
+            fish.BodyPatterns.Add((x, y, t, c) => Mathf.PerlinNoise(x * 0.09f + 3f, y * 0.12f + 8f) > 0.58f ? Color.Lerp(c, C(0.12f, 0.12f, 0.10f), 0.6f) : c);
+            fish.Details.Add(RoundSpots(7641, 1200, 12f, C(0.80f, 0.76f, 0.62f)));
+            fish.Overlays.Add((f, p) =>
+            {
+                // Taches noires sur les nageoires jaunes.
+                var random = new System.Random(7642);
+                for (int i = 0; i < 400; i++)
+                {
+                    int x = random.Next(0, f.Width), y = random.Next(0, f.Height);
+                    if (PixelArt.IsFilled(p, x, y) && !f.InBody(x, y) && PixelArt.IsFilled(p, x + 1, y) && PixelArt.IsFilled(p, x, y + 1) && random.NextDouble() < 0.25) p[x, y] = C(0.14f, 0.12f, 0.08f);
+                }
+            });
+            return fish;
+        }
+
+        /// <summary>Mérou rouge : ovale rouge orangé vif semé de petits points bleu clair cerclés de sombre, nageoires rouges bordées de bleu, queue ronde.</summary>
+        private static DetailedFish CoralHind()
+        {
+            var red = C(0.90f, 0.26f, 0.14f);
+            var blue = C(0.40f, 0.76f, 1f);
+            var fish = new DetailedFish
+            {
+                Width = 90, Height = 44, CenterY = 21f,
+                Upper = V((14, 3.5f), (20, 5.5f), (30, 10f), (44, 12.5f), (58, 13f), (68, 11.5f), (76, 9f), (81, 6f), (84, 3f), (86, 0.5f)),
+                Lower = V((14, 3.5f), (20, 5.5f), (30, 9.5f), (44, 11.5f), (58, 11.5f), (68, 10.5f), (76, 8f), (81, 5.5f), (85, 3f), (87, 1.5f)),
+                Back = C(0.80f, 0.18f, 0.10f), Flank = red, Belly = C(0.96f, 0.46f, 0.30f),
+                Caudal = new Tail { Shape = TailShape.Round, XTip = 2, XBase = 14, Span = 11f, Base = red, Ray = C(0.66f, 0.14f, 0.08f), Edge = blue },
+                EyeX = 79, EyeYOffset = 3f, EyeRadius = 2, Iris = C(0.86f, 0.40f, 0.20f),
+                GillX = 72, MouthXStart = 80, MouthXEnd = 87, MouthYOffset = -1.5f, Seed = 765,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 48, XFront = 70, HeightRear = 4f, HeightFront = 4f, Base = red, Ray = C(0.66f, 0.14f, 0.08f), Edge = blue, Spiny = true });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 24, XFront = 46, HeightRear = 6f, HeightFront = 4f, Shape = FinShape.Rounded, Base = red, Ray = C(0.66f, 0.14f, 0.08f), Edge = blue });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 24, XFront = 36, HeightRear = 6f, HeightFront = 3f, Shape = FinShape.Rounded, Base = red, Ray = C(0.66f, 0.14f, 0.08f), Edge = blue });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 60, XFront = 65, HeightRear = 1f, HeightFront = 5f, Base = red, Ray = C(0.66f, 0.14f, 0.08f), Edge = blue });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 70, BaseYOffset = -2f, Length = 8, Width = 3f, Slope = 0.2f, Base = C(0.96f, 0.50f, 0.30f), Ray = red, Edge = C(1f, 0.74f, 0.56f) });
+            fish.Details.Add(RoundSpots(7651, 1400, 9f, blue));
+            return fish;
+        }
+
+        /// <summary>Fusilier à dos jaune : fuseau bleu vif au ventre blanc rosé, large bande jaune sur tout le dos jusqu'à la queue jaune très fourchue, petite bouche.</summary>
+        private static DetailedFish YellowbackFusilier()
+        {
+            var yellow = C(0.98f, 0.84f, 0.16f);
+            var fish = new DetailedFish
+            {
+                Width = 90, Height = 36, CenterY = 17f,
+                Upper = V((14, 2f), (20, 3f), (30, 6f), (44, 8f), (58, 8.5f), (68, 7.5f), (76, 5.5f), (81, 3f), (84, 1f), (85, 0f)),
+                Lower = V((14, 2f), (20, 3f), (30, 6f), (44, 7.5f), (58, 8f), (68, 7f), (76, 5f), (81, 3f), (85, 1.5f)),
+                Back = yellow, Flank = C(0.20f, 0.52f, 0.96f), Belly = C(0.96f, 0.88f, 0.90f), FlankStart = 0.36f, ScaleTexture = false,
+                Caudal = new Tail { Shape = TailShape.Forked, XTip = 1, XBase = 14, Span = 13f, Base = yellow, Ray = C(0.84f, 0.66f, 0.06f), Edge = C(1f, 0.92f, 0.46f) },
+                EyeX = 78, EyeYOffset = 1.5f, EyeRadius = 2, Iris = C(0.30f, 0.40f, 0.70f),
+                GillX = 72, MouthXStart = 82, MouthXEnd = 85, MouthYOffset = -1f, Seed = 766,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 26, XFront = 64, HeightRear = 3f, HeightFront = 4f, Base = yellow, Ray = C(0.84f, 0.66f, 0.06f), Edge = C(1f, 0.92f, 0.46f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 26, XFront = 42, HeightRear = 3f, HeightFront = 3f, Base = C(0.90f, 0.86f, 0.90f), Ray = C(0.70f, 0.66f, 0.72f), Edge = C(0.98f, 0.96f, 0.98f) });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 70, BaseYOffset = -1f, Length = 6, Width = 2f, Slope = 0.2f, Base = C(0.80f, 0.86f, 0.96f), Ray = C(0.50f, 0.66f, 0.90f), Edge = C(0.94f, 0.96f, 1f) });
+            // Le jaune du dos reste net et gagne la queue en s'élargissant vers l'arrière.
+            fish.BodyPatterns.Add((x, y, t, c) => t < Mathf.Lerp(0.85f, 0.3f, Mathf.InverseLerp(18f, 50f, x)) && x < 74 ? yellow : (t < 0.6f ? C(0.20f, 0.52f, 0.96f) : c));
+            return fish;
+        }
+
+        /// <summary>Pacu : grand disque gris argenté au dos sombre, gorge et ventre rouge orangé, petite tête à dents carrées presque humaines, adipeuse, queue noire.</summary>
+        private static DetailedFish Pacu()
+        {
+            var dark = C(0.20f, 0.22f, 0.24f);
+            var fish = new DetailedFish
+            {
+                Width = 92, Height = 54, CenterY = 26f,
+                Upper = V((14, 3f), (18, 5f), (26, 12f), (36, 17f), (48, 19f), (60, 18f), (70, 14f), (77, 9f), (82, 5f), (85, 2f), (86, 0f)),
+                Lower = V((14, 3f), (18, 5f), (26, 12f), (36, 16.5f), (48, 18f), (60, 17f), (70, 13f), (77, 8.5f), (82, 5f), (86, 2f)),
+                Back = C(0.30f, 0.32f, 0.34f), Flank = C(0.62f, 0.64f, 0.66f), Belly = C(0.92f, 0.44f, 0.24f), BellyStart = 0.66f,
+                Caudal = new Tail { Shape = TailShape.Forked, XTip = 1, XBase = 14, Span = 12f, Base = dark, Ray = C(0.10f, 0.10f, 0.12f), Edge = C(0.30f, 0.32f, 0.34f) },
+                EyeX = 77, EyeYOffset = 3f, EyeRadius = 2, Iris = C(0.80f, 0.60f, 0.30f),
+                GillX = 70, MouthXStart = 83, MouthXEnd = 86, MouthYOffset = -2f, Seed = 767,
+            };
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 40, XFront = 52, HeightRear = 3f, HeightFront = 8f, Base = dark, Ray = C(0.10f, 0.10f, 0.12f), Edge = C(0.30f, 0.32f, 0.34f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 20, XFront = 24, HeightRear = 2f, HeightFront = 2f, Shape = FinShape.Rounded, Base = dark, Ray = dark, Edge = C(0.30f, 0.32f, 0.34f) });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 20, XFront = 40, HeightRear = 3f, HeightFront = 5f, Shape = FinShape.Rounded, Base = C(0.86f, 0.36f, 0.20f), Ray = C(0.60f, 0.20f, 0.10f), Edge = dark });
+            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 54, XFront = 58, HeightRear = 1f, HeightFront = 5f, Base = C(0.90f, 0.40f, 0.22f), Ray = C(0.60f, 0.20f, 0.10f), Edge = C(0.96f, 0.60f, 0.40f) });
+            fish.PectoralFins.Add(new Pectoral { BaseX = 68, BaseYOffset = -4f, Length = 7, Width = 2.5f, Slope = 0.2f, Base = C(0.90f, 0.46f, 0.26f), Ray = C(0.60f, 0.20f, 0.10f), Edge = C(0.96f, 0.66f, 0.46f) });
+            // Gorge et ventre rouge orangé bien visibles.
+            fish.BodyPatterns.Add((x, y, t, c) => t > 0.55f ? Color.Lerp(c, C(0.98f, 0.46f, 0.22f), Mathf.Clamp01((t - 0.55f) / 0.12f)) : c);
+            fish.Overlays.Add((f, p) =>
+            {
+                for (int x = 0; x < f.Width; x++)
+                {
+                    for (int y = 0; y < f.Height; y++)
+                    {
+                        if (!f.InBody(x, y)) continue;
+                        float top = f.CenterY + f.UpperAt(x), bottom = f.CenterY - f.LowerAt(x);
+                        if ((top - y) / Mathf.Max(1f, top - bottom) > 0.66f) p[x, y] = Color.Lerp(p[x, y], C(0.96f, 0.48f, 0.24f), 0.45f);
+                    }
+                }
+            });
+            fish.Overlays.Add((f, p) =>
+            {
+                // Dents carrées presque humaines au bord des lèvres.
+                int y = Mathf.RoundToInt(f.CenterY - 2f);
+                foreach (int x in new[] { 83, 85 }) { PixelArt.Set(p, x, y + 1, C(0.96f, 0.94f, 0.86f)); PixelArt.Set(p, x, y - 1, C(0.96f, 0.94f, 0.86f)); }
             });
             return fish;
         }
