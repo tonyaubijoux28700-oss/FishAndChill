@@ -32,7 +32,7 @@ namespace FishAndChill.World
         public static readonly Vector2 ConsoleFoot = new Vector2(21.5f, 2.7f);
         public static readonly Vector2 CartFoot = new Vector2(26.8f, 1.5f);
         public static readonly Vector2 CratesFoot = new Vector2(2.4f, 1.4f);
-        public static readonly Vector2 PoolFoot = new Vector2(18.2f, 0.6f);
+        public static readonly Vector2 PoolFoot = new Vector2(31.0f, 0.7f);
         public static readonly Vector2[] VentSpots = { new Vector2(5.5f, 3.7f), new Vector2(24.5f, 0.9f) };
 
         private static readonly Rect[] SpecimenFurniture =
@@ -41,7 +41,7 @@ namespace FishAndChill.World
             new Rect(19.6f, 2.6f, 3.8f, 0.9f),   // console d'analyse
             new Rect(25.9f, 1.4f, 1.8f, 0.5f),   // chariot d'échantillons
             new Rect(1.0f, 1.3f, 2.8f, 1.2f),    // caisses
-            new Rect(16.8f, 0.55f, 2.8f, 1.0f),  // bassin de quarantaine
+            new Rect(29.6f, 0.65f, 2.8f, 1.0f),  // bassin de quarantaine (dans le coin bas droit : le sas d'arrivée, au milieu du bas, reste libre)
         };
 
         /// <summary>Coin bas-gauche de la salle des spécimens (à droite de la pièce, hors de l'île).</summary>
