@@ -64,6 +64,8 @@ namespace FishAndChill.Editor
         public float FlankStart = 0.35f;
         public float BellyStart = 0.68f;
         public bool ScaleTexture = true;
+        /// <summary>Le bas du profil peut passer au-dessus de la ligne du milieu (museau placé haut, relevé sur photo).</summary>
+        public bool LowerCanRise;
 
         public Tail Caudal;
         public List<Fin> Fins = new List<Fin>();
@@ -100,7 +102,7 @@ namespace FishAndChill.Editor
         // ---------- Géométrie ----------
 
         public float UpperAt(float x) => Sample(Upper, x);
-        public float LowerAt(float x) => Sample(Lower, x);
+        public float LowerAt(float x) => LowerCanRise ? Sample(Lower, x, true) : Sample(Lower, x);
 
         public bool InBody(int x, int y)
         {
@@ -587,7 +589,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Profil lissé (Catmull-Rom) : des courbes douces entre les points de la fiche, pas des segments droits.</summary>
-        private static float Sample(Vector2[] points, float x)
+        private static float Sample(Vector2[] points, float x, bool signed = false)
         {
             if (points == null || points.Length == 0 || x < points[0].x || x > points[points.Length - 1].x)
             {
@@ -608,7 +610,7 @@ namespace FishAndChill.Editor
                 float p2 = points[i + 1].y;
                 float p3 = points[Mathf.Min(i + 2, last)].y;
                 float v = 0.5f * (2f * p1 + (-p0 + p2) * u + (2f * p0 - 5f * p1 + 4f * p2 - p3) * u * u + (-p0 + 3f * p1 - 3f * p2 + p3) * u * u * u);
-                return Mathf.Max(0f, v);
+                return signed ? v : Mathf.Max(0f, v);
             }
 
             return points[last].y;
