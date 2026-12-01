@@ -793,6 +793,9 @@ namespace FishAndChill.Editor
             // Épuisette : face à un coin à bulles, l'action ouvre la flaque au lieu de lancer.
             NetSetup.Install(partie, controller, movement, cycle, skin, Object.FindAnyObjectByType<WorldMap>());
 
+            // Phare : on monte sur la galerie observer le large à la longue-vue (baleines).
+            LookoutSetup.Install(partie, movement, cycle, skin);
+
             // Météo : temps tiré selon le climat de la zone, ciel teinté, pluie, brume et éclairs (objet « Météo »).
             WeatherSystem weather = BuildWeather(partie.transform, cycle, controller, movement.transform);
             cycleSo.Update();

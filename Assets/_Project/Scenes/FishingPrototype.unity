@@ -5933,6 +5933,7 @@ GameObject:
   - component: {fileID: 332295286}
   - component: {fileID: 332295287}
   - component: {fileID: 332295288}
+  - component: {fileID: 332295289}
   m_Layer: 0
   m_Name: Partie
   m_TagString: Untagged
@@ -6497,6 +6498,58 @@ MonoBehaviour:
   _player: {fileID: 1141459283}
   _icon: {fileID: 21300000, guid: bf1b4561b8d8d3e4b8a6a8381a360571, type: 3}
   _card: {fileID: 21300000, guid: c86e2c7787262ba4aaa7bd70707427ab, type: 3}
+--- !u!114 &332295289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48b6340b93ae8cc4d82a830c0f830a1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.UI.LighthouseLookout
+  _player: {fileID: 1141459283}
+  _cycle: {fileID: 332295281}
+  _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
+  _lighthouse: {fileID: 1475598318}
+  _panoramas:
+  - {fileID: 21300000, guid: db14ff502b092ce4da798a4f19f95aa9, type: 3}
+  - {fileID: 21300000, guid: 98f2f03f659ae394c8df8fce8f136490, type: 3}
+  - {fileID: 21300000, guid: 978aee23f69c12f498d77e8bdb8eb5c3, type: 3}
+  _scopeSeas:
+  - {fileID: 21300000, guid: 7ee8ad48074ff5543b7a3c96b72080fa, type: 3}
+  - {fileID: 21300000, guid: 938184504e9d5464babbaafd3a43a201, type: 3}
+  - {fileID: 21300000, guid: da72268e704fb9f4c9dd04495160f80f, type: 3}
+  _gallery: {fileID: 21300000, guid: 3c460bcb6e811d344844ad69160d5467, type: 3}
+  _scopeMask: {fileID: 21300000, guid: 75f4232f3dfca544095a474e19ba1f27, type: 3}
+  _whaleNear:
+  - {fileID: 21300000, guid: fe6cc9db80ed9924998e2ac2c39c783f, type: 3}
+  - {fileID: 21300000, guid: 34878eb643fe1b74580138eaf2d7c57e, type: 3}
+  - {fileID: 21300000, guid: ae4803c6e62c6eb41a05b61d897cb6ea, type: 3}
+  - {fileID: 21300000, guid: 84932eb6f027b3247aebabf1bdd2c523, type: 3}
+  - {fileID: 21300000, guid: 58585fff55fe0f3498118ade2c46f8ac, type: 3}
+  - {fileID: 21300000, guid: 508d8337507d0c54394895ade0f99d23, type: 3}
+  - {fileID: 21300000, guid: 56fe61c67b95c4e4981c1e92edfe7704, type: 3}
+  - {fileID: 21300000, guid: 4dede9a9d32999940a2417b6955dc1c4, type: 3}
+  - {fileID: 21300000, guid: 0f73071328682c144bdecaac99e5e55d, type: 3}
+  - {fileID: 21300000, guid: 3746051d8003acc45807d64abaa6fe80, type: 3}
+  - {fileID: 21300000, guid: f1b72c82cb7c04045bd9e2e0dbb2c8e7, type: 3}
+  - {fileID: 21300000, guid: e359bcc25eefa5a4c9f0d4e7dfea0dd3, type: 3}
+  _whaleFar:
+  - {fileID: 21300000, guid: 96f78e9f35a789d4abe28db99f4e2a01, type: 3}
+  - {fileID: 21300000, guid: 2b70e08b582ed7743a08b7843c0c9c0f, type: 3}
+  - {fileID: 21300000, guid: fe112350d5f588f43b94c0c6fc4a1e6e, type: 3}
+  - {fileID: 21300000, guid: 44fe8c1304bd4b04292bfe4d8d18a99c, type: 3}
+  - {fileID: 21300000, guid: 7a3618ac128a6ba4ea83a954a29fe3f9, type: 3}
+  - {fileID: 21300000, guid: 879034963fa956a4189614f0af78f0ee, type: 3}
+  - {fileID: 21300000, guid: 13f202d4118b1a74f845b583d4d8dce2, type: 3}
+  - {fileID: 21300000, guid: 576917101908aad41aa0d12318575858, type: 3}
+  - {fileID: 21300000, guid: 0534c3192e1fd4b4fa3b53d5c40e8f14, type: 3}
+  - {fileID: 21300000, guid: aeec325f718caf64f8c599b8bd6f3804, type: 3}
+  - {fileID: 21300000, guid: 10e00b5ec3719a0488cde994a6521e59, type: 3}
+  - {fileID: 21300000, guid: e44977aed2f1b22468d4016654c4f6e7, type: 3}
 --- !u!1 &335281838
 GameObject:
   m_ObjectHideFlags: 0

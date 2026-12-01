@@ -22,6 +22,14 @@
 - **Phare** (`World/Lighthouse`, objet « Phare », dessin `LighthouseArt`) : sur la pointe nord (`FindLighthouseSite`),
   pied solide. La nuit (`DayCycleMath.LampLevel`), lanterne allumée (`Light2D`) et double faisceau qui tourne
   (sprite créé en jeu, matériau *Sprite-Unlit-Default*). Maison et phare ont leur icône sur la minimap.
+  **Observation en mer** (`UI/LighthouseLookout`, posée sur « Partie » par `Editor/LookoutSetup`) : en poussant vers la porte
+  du phare (invite « Z : monter en haut du phare »), on monte sur la galerie : le large en plein écran (dessins
+  `Editor/LookoutArt`, 4 px d'écran par pixel, ciel jour / soir / nuit selon l'heure), balustrade et longue-vue au
+  premier plan. Gauche / Droite balaient l'horizon, Espace (clic, A) met l'œil à la longue-vue (grossit 4 fois, cercle de
+  laiton), Échap (B) fait redescendre. Pur spectacle, sans effet sur la pêche. Événement : **troupeau de baleines à
+  bosse** (`World/WhaleHerd`, C# pur) qui entre au bord de la vue et traverse le large ; chaque baleine affleure,
+  souffle, dresse la queue et plonge, parfois saute hors de l'eau (vrille puis gerbe). Un premier troupeau peu après
+  l'arrivée, puis un autre toutes les 25 à 55 s. D'autres événements viendront (à définir avec le propriétaire).
 - **Boutique** (`ShopBuilding`, objet « Boutique », placée dans les terres par `MapSetup.FindShopSite`) :
   infranchissable ; on entre en poussant vers la porte (`PlayerMovement.LastInput`), on sort en redescendant sur
   le paillasson. L'intérieur est une pièce hors de l'île (`_interiorOrigin`, sol ajouté via
