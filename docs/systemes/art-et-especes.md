@@ -108,11 +108,20 @@
   `Editor/NewDetailedFishArt` (marlin bleu et son rostre, poisson-flûte, blobfish au nez mou, poisson porc-épic gonflé
   et ses épines, ranchu et sa bosse, poisson-ruban et sa crête, guppy et sa queue en éventail, carpe koï) ; dans
   `SharkArt` : requin-renard pélagique (queue en fouet), requin-tapis barbu (frange), poisson-scie ; raie-guitare géante
-  vue de dessus dans `RayArt.GiantGuitarfish` (d'après photo : museau pointu, bords piquetés de blanc) ; ranchu d'après photo (blanc nacré, bonnet rouge). Le rémora et le poisson rouge sont dessinés d'après la table.
+  vue de dessus dans `RayArt.GiantGuitarfish` (d'après photo : museau pointu, bords piquetés de blanc) et requin-tapis barbu vu de dessus (`RayArt.TasselledWobbegong`) ; ranchu d'après photo (blanc nacré, bonnet rouge).
+  **Plus aucun poisson ne passe par `FishArchetypes`** : chacun a sa fiche (la plupart dans `NewDetailedFishArt`, avec des
+  modèles partagés : `Gadoid` pour la famille de la morue, `Clupeid` pour hareng, pilchard et anchois, `Moray`, `Croaker`,
+  `Anglerfish`). Beaucoup sont refaits d'après les photos du propriétaire.
+  **Relevé de silhouette sur photo** : `Editor/PhotoSilhouette.Measure` lit une photo (PNG ou JPG, fond uni), sépare le
+  poisson du fond, retire les nageoires fines (ouverture morphologique) et rend le haut et le bas du corps colonne par
+  colonne à la taille du sprite ; on recopie ces mesures dans `Upper`/`Lower`. Une photo WebP se convertit d'abord en PNG
+  (décodeur Windows). Quand le museau est placé plus haut que le ventre, `DetailedFish.LowerCanRise` permet au profil
+  du bas de passer au-dessus de la ligne du milieu (sinon il est ramené à 0 et le museau sort coupé). Toujours raccorder
+  le corps à la queue par un pédoncule qui s'affine (premiers points du profil petits), sinon la jonction paraît coupée.
   Recolorés dans `CreatureArt.TryGet` : seiche pharaon (seiche à larges bras), crabe nageur bleu (crabe de palétuvier),
   squille (crevette d'Amazonie, forme langouste dans la table).
 - **Nouvelle espèce = une ligne dans la table**, puis le menu **Générer seulement les poissons** (`PrototypeSetup.GenerateFishOnly`, ~20 s : zones et espèces, sans la scène). Exemples faits uniquement par la
-  table : poisson-ballon à taches blanches, vairon, aimara, murène japonaise.
+  table, avant d'avoir leur fiche : poisson-ballon à taches blanches, vairon, aimara, murène japonaise.
 
 
 ## Style « en volume »
