@@ -14,9 +14,13 @@ namespace FishAndChill.Gear
         /// <summary>Multiplicateur de fréquence quand le leurre accroché est un de ceux de l'espèce.</summary>
         public const float RightLureBonus = 3f;
 
-        /// <summary>L'espèce peut-elle mordre avec ce leurre et cet hameçon ?</summary>
-        public static bool Allows(Rarity rarity, LureType lure, HookType hook, IReadOnlyCollection<LureType> lures, IReadOnlyCollection<HookType> hooks)
+        /// <summary>
+        /// L'espèce peut-elle mordre avec ce leurre et cet hameçon ? <paramref name="starterBait"/> : l'appât de départ (ver
+        /// de terreau, gratuit et illimité) n'attrape que jusqu'aux rares, jamais les épiques ni les légendaires.
+        /// </summary>
+        public static bool Allows(Rarity rarity, LureType lure, HookType hook, IReadOnlyCollection<LureType> lures, IReadOnlyCollection<HookType> hooks, bool starterBait = false)
         {
+            if (starterBait && rarity >= Rarity.Epic) return false;
             if (rarity <= Rarity.Common) return true;
             bool lureOk = lures == null || lures.Count == 0 || Contains(lures, lure);
             if (!lureOk) return false;
@@ -46,12 +50,12 @@ namespace FishAndChill.Gear
             {
                 case "naturel": case "ver": case "mie": case "crevette": case "calmar": return LureType.Natural;
                 case "cuillere": case "tournante": return LureType.Spinner;
-                case "ondulante": return LureType.Spoon;
+                case "ondulante": return LureType.Spinner;   // ondulantes retirées : rangées avec les cuillères
                 case "nageur": case "leurre": return LureType.Minnow;
-                case "souple": return LureType.SoftBait;
+                case "souple": return LureType.Minnow;      // leurres souples retirés : rangés avec les poissons nageurs
                 case "surface": return LureType.Surface;
                 case "jig": case "lumineux": return LureType.Jig;
-                case "turlutte": return LureType.SquidJig;
+                case "turlutte": return LureType.Jig;       // turluttes retirées : rangées avec les jigs
                 case "traine": return LureType.Troll;
                 case "mouche": return LureType.Fly;
                 default: return null;
@@ -116,7 +120,16 @@ namespace FishAndChill.Gear
                 case "Crevette": return "CrevetteGrise";
                 case "Calmar": return "LaniereCalmar";
                 case "LeurreBrillant": return "PaletteAglia";
-                case "AppatLumineux": return "TurluttePhospho";
+                case "AppatLumineux": return "SlowJig";
+                // Ondulantes, leurres souples et turluttes retirés : remplacés par le modèle voisin.
+                case "OndulanteToby": return "PaletteAglia";
+                case "OndulanteCrocodile": return "PaletteColorado";
+                case "Devon": return "PaletteSaule";
+                case "ShadPalette": return "Minnow";
+                case "Finesse": return "Crankbait";
+                case "Grub": return "Jerkbait";
+                case "Egi": return "CastingJig";
+                case "TurluttePhospho": return "SlowJig";
                 default: return id;
             }
         }

@@ -48,14 +48,6 @@ namespace FishAndChill.Editor
             Add("PaletteSaule", "Cuillère palette Saule", LureType.Spinner, "Palette effilée qui file vite et profond.",
                 "Une palette longue en feuille de saule, cuivrée : elle descend vite dans le courant.", 160, 0, LureArt.Spinner(2, copper), wait: 0.9f);
 
-            // Ondulantes.
-            Add("OndulanteToby", "Ondulante Toby", LureType.Spoon, "Ondulation large grâce à ses ailettes.",
-                "L'ondulante à ailettes des pêcheurs de saumon : elle zigzague comme un petit poisson blessé.", 180, 0, LureArt.Spoon(0));
-            Add("OndulanteCrocodile", "Ondulante Crocodile", LureType.Spoon, "Longue et lourde, attire plus de rares.",
-                "Une longue cuillère martelée qui se lance très loin : saumons, brochets et morues.", 200, 0, LureArt.Spoon(1), rare: 1.2f);
-            Add("Devon", "Devon", LureType.Spoon, "Tube à hélice qui tourne en nageant.",
-                "Un vieux leurre de rivière en métal, à ailettes : truites de mer et saumons le suivent jusqu'à la berge.", 220, 0, LureArt.Spoon(2), wait: 0.9f);
-
             // Poissons nageurs.
             Add("Minnow", "Minnow flottant", LureType.Minnow, "Nage près de la surface, très naturel.",
                 "Un petit poisson de bois à bavette, qui nage en se dandinant : tous les carnassiers s'y trompent.", 200, 0, LureArt.Minnow(0));
@@ -63,14 +55,6 @@ namespace FishAndChill.Editor
                 "Un poisson nageur élancé qu'on fait partir par à-coups, comme une proie affolée.", 260, 0, LureArt.Minnow(1), rare: 1.3f);
             Add("Crankbait", "Crankbait plongeant", LureType.Minnow, "Grosse bavette : descend profond, touches rapides.",
                 "Un poisson nageur trapu à grosse bavette qui plonge et vibre fort sous l'eau.", 240, 0, LureArt.Minnow(2), wait: 0.9f);
-
-            // Leurres souples.
-            Add("ShadPalette", "Shad à palette", LureType.SoftBait, "Queue qui vibre, monté sur tête plombée.",
-                "Un poisson en caoutchouc à queue en palette, qui vibre en nageant : sandres, perches et mérous.", 150, 0, LureArt.SoftBait(0, new Color(0.90f, 0.92f, 0.88f)));
-            Add("Finesse", "Ver finesse", LureType.SoftBait, "Discret : les méfiants mordent plus vite.",
-                "Un ver souple tout fin, monté en texan, qu'on traîne sur le fond sans bruit.", 130, 0, LureArt.SoftBait(1, new Color(0.30f, 0.22f, 0.40f)), wait: 0.9f);
-            Add("Grub", "Grub à queue vrillée", LureType.SoftBait, "Queue qui tourbillonne : plus de rares.",
-                "Un petit leurre souple dont la queue en vrille ondule au moindre mouvement.", 140, 0, LureArt.SoftBait(2, new Color(0.96f, 0.80f, 0.20f)), rare: 1.2f);
 
             // Leurres de surface.
             Add("Popper", "Popper", LureType.Surface, "Sa bouche creuse fait éclabousser la surface.",
@@ -88,12 +72,6 @@ namespace FishAndChill.Editor
             Add("SlowJig", "Slow jig", LureType.Jig, "Feuille plate qui papillonne : plus de rares.",
                 "Une feuille de métal qui papillonne lentement en descendant, avec ses hameçons d'assist.", 280, 0, LureArt.Jig(2), rare: 1.3f);
 
-            // Turluttes.
-            Add("Egi", "Turlutte egi", LureType.SquidJig, "Crevette japonaise en tissu : calmars et seiches.",
-                "La turlutte japonaise en forme de crevette, couronne d'aiguilles sans ardillon : les calmars l'attrapent avec leurs bras.", 180, 0, LureArt.SquidJig(0));
-            Add("TurluttePhospho", "Turlutte phosphorescente", LureType.SquidJig, "Luit la nuit : les nocturnes la repèrent.",
-                "Une turlutte qui luit dans le noir : la nuit, les calmars montent la voir de loin.", 160, 0, LureArt.SquidJig(1), night: 3f);
-
             // Traîne.
             Add("JupeOctopus", "Jupe octopus", LureType.Troll, "Tête de résine et jupe de lanières.",
                 "Un leurre de traîne à tête de résine et jupe de lanières qui pulse derrière le bateau : thons et coryphènes.", 320, 0, LureArt.Troll(0));
@@ -109,9 +87,11 @@ namespace FishAndChill.Editor
                 "Un streamer à yeux haltères qui plonge et remonte comme un petit poisson : saumons et bars.", 130, 0, LureArt.Fly(2), rare: 1.2f);
 
             // Les anciens appâts disparaissent (les sauvegardes sont converties, LureRules.ConvertOldBait).
-            foreach (string old in new[] { "MieDePain", "VerDeTerre", "Crevette", "LeurreBrillant", "AppatLumineux", "Calmar" })
+            foreach (string old in new[] { "MieDePain", "VerDeTerre", "Crevette", "LeurreBrillant", "AppatLumineux", "Calmar",
+                "OndulanteToby", "OndulanteCrocodile", "Devon", "ShadPalette", "Finesse", "Grub", "Egi", "TurluttePhospho" })
             {
                 AssetDatabase.DeleteAsset($"{Folder}/{old}.asset");
+                AssetDatabase.DeleteAsset($"Assets/_Project/Art/UI/Materiel/Leurre_{old}.png");
             }
 
             var catalog = AssetDatabase.LoadAssetAtPath<BaitCatalog>($"{Folder}/CatalogueAppats.asset");

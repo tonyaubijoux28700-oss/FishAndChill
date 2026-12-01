@@ -61,16 +61,18 @@
   `GearEffects` (testé) et appliqués par `FishingController` (QTE, tirage de l'espèce, attente de la touche).
 - **Leurres et appâts** (`Scripts/Gear` : `Bait`, `BaitCatalog`, `LureType`, `HookType`, `LureRules` ; ScriptableObjects dans
   `Data/Gear/Appats/`, générés par `BaitSetup`, dessins `Editor/LureArt` 48×32 nez à droite, icônes
-  `Art/UI/Materiel/Leurre_<id>.png`). 30 vrais modèles génériques (pas de marques) rangés en 10 **types** : appâts
+  `Art/UI/Materiel/Leurre_<id>.png`). 21 vrais modèles génériques (pas de marques) rangés en 7 **types**, chacun utile à plusieurs espèces : appâts
   naturels (ver de terreau de départ gratuit et illimité, asticots, crevette grise, lanière de calmar : en paquets),
-  cuillères tournantes (palettes Aglia, Colorado, Saule), ondulantes (Toby, Crocodile, Devon), poissons nageurs (minnow,
-  jerkbait, crankbait), leurres souples (shad, ver finesse, grub), surface (popper, stickbait, walking-the-dog), jigs
-  (pilker, casting jig, slow jig), turluttes (egi, phosphorescente : ×3 la nuit), traîne (jupe octopus, plume),
-  mouches (Adams, Woolly Bugger, streamer Clouser). Les leurres sont **réutilisables** ; certains attirent plus de rares
+  cuillères tournantes (palettes Aglia, Colorado, Saule), poissons nageurs (minnow, jerkbait, crankbait), surface
+  (popper, stickbait, walking-the-dog), jigs (pilker, casting jig, slow jig), traîne (jupe octopus, plume), mouches (Adams, Woolly Bugger, streamer Clouser). Les leurres sont **réutilisables** ; certains attirent plus de rares
   ou font mordre plus vite. **Qui mord à quoi** (`LureRules.Allows`, testé, appliqué au tirage par
   `FishingController.Cast`) : chaque espèce a ses types de leurres et ses hameçons (colonnes Appats et Hamecons de la
   table) ; les **communes** mordent à tout ; les **peu communes et rares** exigent un de leurs types de leurre ; les
   **épiques et légendaires** exigent en plus un de leurs hameçons. Le bon type de leurre attire aussi l'espèce ×3.
+  **Le ver de terreau** (appât de départ, `BaitCatalog.Default`) n'attrape que jusqu'aux rares : jamais d'épique ni de
+  légendaire (`LureRules.Allows`, paramètre `starterBait`). Ondulantes, leurres souples et turluttes ont été retirés (trop
+  peu d'espèces en avaient besoin) : dans la table, « ondulante » compte comme cuillère, « souple » comme poisson nageur,
+  « turlutte » comme jig ; les sauvegardes convertissent ces leurres en modèle voisin (`ConvertOldBait`).
   Hameçons (`GearSetup`, ordre = `HookType`) : Aberdeen (départ), triple (60 p., +2 ratés), circulaire (150 p.,
   tension ×0,8), O'Shaughnessy forgé (340 p., +3 ratés), texan (90 p., tension ×0,9), à mouche (70 p.). Anciens appâts
   des sauvegardes convertis (`LureRules.ConvertOldBait`). Possédés et accroché dans `PlayerProgress.Baits` (`BaitBag`,

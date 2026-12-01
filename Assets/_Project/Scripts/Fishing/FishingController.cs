@@ -433,7 +433,8 @@ namespace FishAndChill.Fishing
             // Le leurre et l'hameçon : peu communes et rares exigent leur type de leurre, épiques et légendaires aussi leur hameçon.
             Gear.LureType lure = bait != null ? bait.LureType : Gear.LureType.Natural;
             Gear.HookType hook = _progress != null ? (Gear.HookType)_progress.Gear.Level(Gear.GearCategory.Hook) : Gear.HookType.Aberdeen;
-            bool Fits(FishSpecies s) => Gear.LureRules.Allows(s.Rarity, lure, hook, s.Lures, s.Hooks);
+            bool starter = bait != null && _progress.BaitCatalog != null && bait == _progress.BaitCatalog.Default;
+            bool Fits(FishSpecies s) => Gear.LureRules.Allows(s.Rarity, lure, hook, s.Lures, s.Hooks, starter);
             // Ce qui se ramasse à l'épuisette ne mord jamais à la canne.
             HookedSpecies = _zone.PickSpecies(_random, species =>
                 species.Method == CatchMethod.Rod && Fits(species) && DayCycleMath.IsActive(species.ActiveTime, hour) && WeatherMath.Allows(species.Weather, weather)
