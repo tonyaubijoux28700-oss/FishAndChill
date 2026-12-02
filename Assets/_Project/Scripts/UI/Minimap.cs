@@ -38,6 +38,7 @@ namespace FishAndChill.UI
             public readonly List<RectTransform> Landmarks = new List<RectTransform>();
             public readonly List<Image> Spots = new List<Image>();
             public readonly List<Image> Clouds = new List<Image>();
+            public RectTransform Goal;
         }
 
         /// <summary>
@@ -135,6 +136,13 @@ namespace FishAndChill.UI
         private Sprite _ringSprite;
         private Sprite _spotSprite;
         private Sprite _cloudSprite;
+        private Sprite _goalSprite;
+        private Text _legend;
+        private const string LegendText = "Flèche : toi   •   Ronds : bulles pour l'épuisette   •   M ou Échap : fermer";
+        private const string GoalLegendText = "Flèche : toi   •   Épingle : ton objectif   •   M ou Échap : fermer";
+        private PlayerProgress _progress;
+        private AquariumBuilding _aquarium;
+        private ShopBuilding _shop;
 
         /// <summary>Titre de la carte (nom de la zone).</summary>
         public void SetTitle(string title)
@@ -156,6 +164,9 @@ namespace FishAndChill.UI
             _cycle = FindAnyObjectByType<DayNightCycle>();
             _spotSources = FindObjectsByType<FishingSpots>();
             _legendSources = FindObjectsByType<LegendSpot>();
+            _progress = FindAnyObjectByType<PlayerProgress>();
+            _aquarium = FindAnyObjectByType<AquariumBuilding>();
+            _shop = FindAnyObjectByType<ShopBuilding>();
             for (int i = 0; i < CloudCount; i++) _cloudX[i] = i / (float)CloudCount;
             CreateSprites();
             BuildUi();
@@ -597,6 +608,19 @@ namespace FishAndChill.UI
 
             UpdateSpots(view, OnMap);
 
+            // Le repère doré de l'étape en cours : il flotte doucement au-dessus de la destination.
+            Vector2? goal = GoalPosition();
+            bool showGoal = goal.HasValue && _worldBounds.Contains(goal.Value);
+            view.Goal.gameObject.SetActive(showGoal);
+            if (view == _large && _legend != null) _legend.text = showGoal ? GoalLegendText : LegendText;
+            if (showGoal)
+            {
+                // Au-dessus de l'icône du bâtiment (la porte est à son pied), en flottant doucement.
+                float bob = Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3f)) * view.MarkerSize * 0.6f;
+                view.Goal.anchoredPosition = OnMap(MinimapMath.WorldToNormalized(goal.Value, _worldBounds)) + Vector2.up * (view.MarkerSize * 1.6f + bob);
+                view.Goal.SetAsLastSibling();
+            }
+
             // Ombres de nuages qui traversent la carte, plus discrètes la nuit.
             float cloudAlpha = 0.16f * Mathf.Clamp01(sky.grayscale * 1.4f);
             for (int i = 0; i < view.Clouds.Count; i++)
@@ -606,6 +630,25 @@ namespace FishAndChill.UI
                 float y = ((i * 0.37f + 0.2f) % 1f - 0.5f) * size.y;
                 cloud.rectTransform.anchoredPosition = new Vector2(x, y);
                 cloud.color = new Color(0.02f, 0.05f, 0.10f, cloudAlpha);
+            }
+        }
+
+        /// <summary>Où mène l'étape en cours de la quête « Introduction » (<see cref="Story.IntroQuest.CurrentGoal"/>), ou rien.</summary>
+        private Vector2? GoalPosition()
+        {
+            int shown = _aquarium != null ? _aquarium.TotalProgress(out _) : 0;
+            switch (Story.IntroQuest.CurrentGoal(_progress, shown))
+            {
+                case Story.IntroQuest.Goal.Curator: return _aquarium != null ? _aquarium.OutsideDoor : (Vector2?)null;
+                case Story.IntroQuest.Goal.Shop: return _shop != null ? _shop.OutsideDoor : (Vector2?)null;
+                case Story.IntroQuest.Goal.Granny:
+                    foreach (Villagers.Villager villager in Villagers.Villager.Everyone)
+                    {
+                        if (villager.Id == Story.IntroQuest.Granny) return villager.MapPosition;
+                    }
+
+                    return null;
+                default: return null;
             }
         }
 
@@ -720,7 +763,8 @@ namespace FishAndChill.UI
             UiFactory.Center(n.rectTransform, new Vector2(300f, 262f), new Vector2(40f, 30f));
 
             Text legend = UiFactory.Label(rect, "Légende", 20, TextAnchor.MiddleCenter, new Color(0.84f, 0.88f, 0.92f));
-            legend.text = "Flèche : toi   •   Ronds : bulles pour l'épuisette   •   M ou Échap : fermer";
+            legend.text = LegendText;
+            _legend = legend;
             UiFactory.Center(legend.rectTransform, new Vector2(0f, -262f), new Vector2(600f, 30f));
             return view;
         }
@@ -768,6 +812,14 @@ namespace FishAndChill.UI
                 view.Landmarks.Add(landmark.rectTransform);
             }
 
+            // Le repère de l'étape en cours : une épingle dorée, la pointe sur la destination.
+            Image goal = UiFactory.Plain(image.rectTransform, "Objectif", Color.white);
+            goal.sprite = _goalSprite;
+            goal.rectTransform.pivot = new Vector2(0.5f, 0f);
+            goal.rectTransform.sizeDelta = new Vector2(markerSize * 2.8f, markerSize * 3.5f);
+            goal.gameObject.SetActive(false);
+            view.Goal = goal.rectTransform;
+
             Image ring = UiFactory.Plain(image.rectTransform, "Onde", Color.white);
             ring.sprite = _ringSprite;
             ring.rectTransform.sizeDelta = Vector2.one * markerSize * 1.2f;
@@ -810,6 +862,22 @@ namespace FishAndChill.UI
                 if (d < 2.2f) return Color.white;
                 return new Color(1f, 1f, 1f, 0.3f);
             });
+            // Épingle dorée (16×20) : tête ronde avec un point blanc, pointe en bas ; bord sombre pour se détacher de la carte.
+            bool Pin(int px, int py)
+            {
+                var p = new Vector2(px + 0.5f, py + 0.5f);
+                if (Vector2.Distance(p, new Vector2(8f, 13f)) <= 6.5f) return true;                  // tête
+                float half = Mathf.Lerp(0.6f, 5.2f, Mathf.InverseLerp(0.5f, 11f, p.y));            // pointe qui s'élargit
+                return p.y <= 12f && Mathf.Abs(p.x - 8f) <= half;
+            }
+
+            _goalSprite = MakeSprite(16, 20, (x, y) =>
+            {
+                if (!Pin(x, y)) return Color.clear;
+                if (!Pin(x - 1, y) || !Pin(x + 1, y) || !Pin(x, y - 1) || !Pin(x, y + 1)) return new Color(0.30f, 0.16f, 0.04f);
+                if (Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(8f, 13f)) < 2.2f) return new Color(1f, 0.98f, 0.88f);
+                return x + y > 21 ? new Color(1f, 0.86f, 0.36f) : new Color(0.96f, 0.66f, 0.14f);   // reflet en haut à droite
+            });
             _cloudSprite = MakeSprite(32, (x, y) =>
             {
                 float a = 0f;
@@ -823,19 +891,21 @@ namespace FishAndChill.UI
             });
         }
 
-        private static Sprite MakeSprite(int size, Func<int, int, Color> pixel)
+        private static Sprite MakeSprite(int size, Func<int, int, Color> pixel) => MakeSprite(size, size, pixel);
+
+        private static Sprite MakeSprite(int width, int height, Func<int, int, Color> pixel)
         {
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            for (int x = 0; x < size; x++)
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            for (int x = 0; x < width; x++)
             {
-                for (int y = 0; y < size; y++)
+                for (int y = 0; y < height; y++)
                 {
                     texture.SetPixel(x, y, pixel(x, y));
                 }
             }
 
             texture.Apply();
-            return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+            return Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), Mathf.Max(width, height));
         }
     }
 }

@@ -59,6 +59,50 @@ namespace FishAndChill.Story
         /// <summary>Mamie Rose attend son perroquet commun (pas de commande du jour pour elle pendant ce temps).</summary>
         public static bool GrannyWaiting => Active && GrannyAsked && !GrannyServed;
 
+        /// <summary>Où aller pour l'étape en cours (repère doré de la minimap).</summary>
+        public enum Goal { None, Curator, Shop, Granny }
+
+        /// <summary>
+        /// La destination de l'étape en cours. Pour une étape de pêche, rien tant que le bon poisson n'est pas dans le sac
+        /// (on peut pêcher partout) ; ensuite, celui à qui l'apporter. <paramref name="shown"/> : espèces exposées.
+        /// </summary>
+        public static Goal CurrentGoal(PlayerProgress progress, int shown)
+        {
+            if (!Active || progress == null || progress.Bag == null || progress.Aquarium == null) return Goal.None;
+            if (shown < Species)
+            {
+                foreach (CaughtFish fish in progress.Bag.Fish)
+                {
+                    if (fish != null && fish.Species != null && !progress.Aquarium.Contains(fish.Species.Id)) return Goal.Curator;
+                }
+
+                return Goal.None;
+            }
+
+            if (!BaitBought) return Goal.Shop;
+            if (!NightFishAsked) return Goal.Curator;
+            if (!progress.Aquarium.Contains(NightFish)) return InBag(progress, NightFish) ? Goal.Curator : Goal.None;
+            if (!GrannyAsked) return Goal.Curator;
+            if (!GrannyVisited) return Goal.Granny;
+            if (!GrannyServed)
+            {
+                int slot = Villagers.RequestRules.DeliverySlot(progress.Bag.Fish, GrannyFish, progress.Aquarium.Contains(GrannyFish));
+                return slot >= 0 ? Goal.Granny : slot == Villagers.RequestRules.KeepForAquarium ? Goal.Curator : Goal.None;
+            }
+
+            return !OrdersExplained ? Goal.Curator : Goal.None;
+        }
+
+        private static bool InBag(PlayerProgress progress, string speciesId)
+        {
+            foreach (CaughtFish fish in progress.Bag.Fish)
+            {
+                if (fish != null && fish.Species != null && fish.Species.Id == speciesId) return true;
+            }
+
+            return false;
+        }
+
         /// <summary>Une espèce pas encore pêchée dont le carnet montre quand même le nom.</summary>
         public static bool Named(string speciesId) => speciesId == NightFish && NightFishAsked;
         public static void MarkDone() => VillagerMemory.MarkMet(DoneFlag);

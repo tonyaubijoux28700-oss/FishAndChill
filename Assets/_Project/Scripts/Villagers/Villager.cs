@@ -666,6 +666,11 @@ namespace FishAndChill.Villagers
         // ---------- Commandes ----------
 
         /// <summary>L'espèce demandée par la commande en cours (null s'il n'y en a pas).</summary>
+        /// <summary>Où le trouver sur la carte : dehors, là où il est ; chez lui, devant sa porte.</summary>
+        public Vector2 MapPosition => _state == State.Home && _home != null ? DoorStep : (Vector2)transform.position;
+
+        public string Id => _profile != null ? _profile.Id : name;
+
         public FishSpecies RequestedSpecies =>
             _request != null && _request.IsOpen && !(IntroQuest.GrannyWaiting && _profile != null && _profile.Id == IntroQuest.Granny)
                 ? FindSpecies(_request.SpeciesId) : null;
