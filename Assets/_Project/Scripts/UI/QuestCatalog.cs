@@ -84,7 +84,10 @@ namespace FishAndChill.UI
                     : !IntroQuest.GrannyAsked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
                     : !IntroQuest.GrannyServed ? "Mamie Rose vit dans la chaumière, de 10 h à 17 h devant chez elle."
                     : !IntroQuest.OrdersExplained ? "Le conservateur t'attend dans le grand hall de l'aquarium."
-                    : "Chaque jour, les habitants ont une envie de poisson : regarde les bulles au-dessus de leur tête.",
+                    : !IntroQuest.LighthouseAsked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
+                    : !IntroQuest.LegendSeen ? "Monte au phare la nuit, et regarde la mer dans la longue-vue."
+                    : !IntroQuest.LegendTold ? "Raconte au conservateur l'ombre que tu as vue en mer."
+                    : "Tuna, le gardien du lagon... Le conservateur veut voir tout morceau de l'Idole de corail.",
             };
             intro.Step($"Rapporter {need} espèces différentes au conservateur   {Mathf.Min(shown, need)} / {need}", species)
                 .Step($"Acheter « {IntroQuest.SecondBaitName(progress)} » au marchand", bait, species)
@@ -92,7 +95,9 @@ namespace FishAndChill.UI
                 .Step("Pêcher un mérou paon et le rapporter au conservateur", nightFish, IntroQuest.NightFishAsked)
                 .Step("Rendre visite à Mamie Rose", IntroQuest.GrannyVisited, IntroQuest.GrannyAsked)
                 .Step("Apporter un perroquet commun à Mamie Rose", IntroQuest.GrannyServed, IntroQuest.GrannyVisited)
-                .Step("Retourner voir le conservateur", IntroQuest.OrdersExplained, IntroQuest.GrannyServed);
+                .Step("Retourner voir le conservateur", IntroQuest.OrdersExplained, IntroQuest.GrannyServed)
+                .Step("Observer la mer depuis le phare, de nuit", IntroQuest.LegendSeen, IntroQuest.LighthouseAsked)
+                .Step("Raconter au conservateur ce que tu as vu", IntroQuest.LegendTold, IntroQuest.LegendSeen);
             if (!introDone)
             {
                 list.Add(intro);

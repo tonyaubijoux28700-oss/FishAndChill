@@ -42,6 +42,8 @@ namespace FishAndChill.UI
         [SerializeField, Tooltip("Mouette en vol, 3 images (vue à la longue-vue).")] private Sprite[] _gullBig = new Sprite[3];
         [SerializeField, Tooltip("Trait de vent (48×5).")] private Sprite _wind;
         [SerializeField, Tooltip("Goutte de pluie en biais (3×10).")] private Sprite _rainDrop;
+        [SerializeField, Tooltip("L'ombre de la légende (Tuna) qui ondule sous la surface, 4 images, pied au milieu en bas.")] private Sprite[] _legendNear = new Sprite[0];
+        [SerializeField, Tooltip("La même, réduite quatre fois (vue du large).")] private Sprite[] _legendFar = new Sprite[0];
         [SerializeField] private WeatherSystem _weather;
 
         private sealed class Flyer
@@ -85,6 +87,12 @@ namespace FishAndChill.UI
         private float _seaClock;
         private float _nextGull;
         private float _nextGust;
+        private Image _shadowFar;
+        private Image _shadowNear;
+        private Text _thought;
+        private float _shadowClock = -1f;
+        private float _shadowX;
+        private float _thoughtTimer;
 
         public bool IsOpen => _window != null && _window.activeSelf;
 
@@ -127,6 +135,10 @@ namespace FishAndChill.UI
             if (_herd == null) _nextHerd = 2f + Random.value * 4f;
             _nextGull = 3f + Random.value * 5f;
             _nextGust = 4f + Random.value * 6f;
+            // Étape du phare de l'introduction : la nuit, une ombre immense passe au large, une seule fois.
+            _shadowClock = _light == 2 && Story.IntroQuest.ShadowDue ? -(3f + Random.value * 2f) : float.NaN;
+            _thoughtTimer = 0f;
+            _thought.gameObject.SetActive(false);
             _window.SetActive(true);
             _player.Locked = true;
             ShowSea();
@@ -200,6 +212,7 @@ namespace FishAndChill.UI
             UpdateGulls(dt);
             UpdateWind(dt);
             UpdateWeather(dt);
+            UpdateShadow(dt);
         }
 
         /// <summary>La mer qui bouge : images en boucle, et la mer de la lunette qui suit le regard en défilant.</summary>
@@ -250,6 +263,53 @@ namespace FishAndChill.UI
             }
         }
 
+
+        private const float ShadowTime = 16f;
+        private const float ShadowSpeed = 9f;
+
+        /// <summary>
+        /// L'ombre de Tuna (étape du phare de l'introduction) : une longue forme sombre ondule au large, de gauche à droite,
+        /// sans qu'on voie la tête ni la queue, puis s'enfonce. Ensuite une pensée, et l'étape est vue.
+        /// </summary>
+        private void UpdateShadow(float dt)
+        {
+            if (_thoughtTimer > 0f)
+            {
+                _thoughtTimer -= dt;
+                if (_thoughtTimer <= 0f) _thought.gameObject.SetActive(false);
+            }
+
+            bool on = false;
+            if (!float.IsNaN(_shadowClock))
+            {
+                float before = _shadowClock;
+                _shadowClock += dt;
+                if (before < 0f && _shadowClock >= 0f) _shadowX = _pan + ViewWidth * 0.5f - ShadowTime * ShadowSpeed * 0.45f;
+                if (_shadowClock >= ShadowTime)
+                {
+                    _shadowClock = float.NaN;
+                    Story.IntroQuest.MarkLegendSeen();
+                    _thought.gameObject.SetActive(true);
+                    _thoughtTimer = 6f;
+                }
+                else if (_shadowClock >= 0f && _legendNear.Length > 0 && _legendFar.Length > 0)
+                {
+                    on = true;
+                    float t = _shadowClock / ShadowTime;
+                    float x = _shadowX + _shadowClock * ShadowSpeed;
+                    float y = Horizon - 44f - Mathf.Sin(t * Mathf.PI * 2f) * 2f;
+                    int frame = Mathf.FloorToInt(_shadowClock / 0.3f) % _legendNear.Length;
+                    var color = new Color(1f, 1f, 1f, Mathf.Clamp01(Mathf.Sin(t * Mathf.PI) * 1.8f));
+                    _shadowFar.color = _shadowNear.color = color;
+                    Place(_shadowFar, _legendFar[frame % _legendFar.Length], new Vector2(x, y), true);
+                    float center = _pan + ViewWidth * 0.5f;
+                    Place(_shadowNear, _legendNear[frame], new Vector2(ViewWidth * 0.5f + (x - center) * 4f, ScopeHorizon - (Horizon - y) * 4f), true);
+                }
+            }
+
+            _shadowFar.enabled = on;
+            _shadowNear.enabled = on && _scoped;
+        }
         /// <summary>Mouettes : de temps en temps une à trois traversent le ciel du large, ou passent devant la lunette. Pas la nuit.</summary>
         private void UpdateGulls(float dt)
         {
@@ -439,6 +499,7 @@ namespace FishAndChill.UI
             _panoramaImage = UiFactory.Plain(viewRect, "Le large", Color.white);
             _panorama = _panoramaImage.rectTransform;
             Corner(_panorama, new Vector2(PanoramaWidth, ViewHeight) * Scale);
+            _shadowFar = NewImage(_panorama, "Ombre au loin");
             for (int i = 0; i < 24; i++) _farImages.Add(NewImage(_panorama, "Baleine au loin"));
             for (int i = 0; i < 6; i++) _farGulls.Add(new Flyer { Image = NewImage(_panorama, "Mouette au loin") });
             RectTransform wideWind = Layer(viewRect, "Vent");
@@ -460,6 +521,7 @@ namespace FishAndChill.UI
             Corner(_scopeSeaTwin.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
             _scopeSeaTwin.rectTransform.anchoredPosition = new Vector2(ViewWidth * Scale, 0f);
             RectTransform near = Layer(scope, "Baleines de près");
+            _shadowNear = NewImage(near, "Ombre de près");
             for (int i = 0; i < 24; i++) _nearImages.Add(NewImage(near, "Baleine de près"));
             for (int i = 0; i < 6; i++) _nearGulls.Add(new Flyer { Image = NewImage(near, "Mouette de près") });
             for (int i = 0; i < 10; i++) _nearWind.Add(new Flyer { Image = NewImage(near, "Rafale de près") });
@@ -478,6 +540,12 @@ namespace FishAndChill.UI
             Text help = UiFactory.Label(back.rectTransform, "Aide", 26, TextAnchor.MiddleCenter, new Color(0.86f, 0.88f, 0.92f));
             help.text = "Gauche / Droite : regarder   •   Espace : longue-vue ou large   •   Échap : reculer";
             UiFactory.Place(help.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 24f), new Vector2(0f, 40f));
+
+            _thought = UiFactory.Label(back.rectTransform, "Pensée", 36, TextAnchor.MiddleCenter, Color.white);
+            UiFactory.Bold(_thought);
+            _thought.text = "(Qu'est-ce que c'était que ça... ?)";
+            UiFactory.Place(_thought.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 90f), new Vector2(0f, 60f));
+            _thought.gameObject.SetActive(false);
 
             _window.SetActive(false);
         }

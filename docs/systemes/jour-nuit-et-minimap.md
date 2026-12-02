@@ -71,5 +71,5 @@
 
 - **Repère de l'objectif** : épingle dorée (dessinée au démarrage, `_goalSprite`) qui flotte au-dessus de la destination
   de l'étape en cours de la quête « Introduction » (`Story/IntroQuest.CurrentGoal` : conservateur = porte de l'aquarium,
-  marchand = porte de la boutique, Mamie Rose = `Villager.MapPosition`) ; rien pendant une étape de pêche tant que le bon
+  marchand = porte de la boutique, Mamie Rose = `Villager.MapPosition`, phare = pied du `Lighthouse`) ; rien pendant une étape de pêche tant que le bon
   poisson n'est pas dans le sac. Sur la grande carte, la légende devient « Épingle : ton objectif ».

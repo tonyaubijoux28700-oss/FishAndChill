@@ -143,6 +143,7 @@ namespace FishAndChill.UI
         private PlayerProgress _progress;
         private AquariumBuilding _aquarium;
         private ShopBuilding _shop;
+        private World.Lighthouse _lighthouse;
 
         /// <summary>Titre de la carte (nom de la zone).</summary>
         public void SetTitle(string title)
@@ -641,6 +642,9 @@ namespace FishAndChill.UI
             {
                 case Story.IntroQuest.Goal.Curator: return _aquarium != null ? _aquarium.OutsideDoor : (Vector2?)null;
                 case Story.IntroQuest.Goal.Shop: return _shop != null ? _shop.OutsideDoor : (Vector2?)null;
+                case Story.IntroQuest.Goal.Lighthouse:
+                    if (_lighthouse == null) _lighthouse = FindAnyObjectByType<World.Lighthouse>();
+                    return _lighthouse != null ? (Vector2)_lighthouse.transform.position : (Vector2?)null;
                 case Story.IntroQuest.Goal.Granny:
                     foreach (Villagers.Villager villager in Villagers.Villager.Everyone)
                     {

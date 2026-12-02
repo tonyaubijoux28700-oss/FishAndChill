@@ -141,6 +141,15 @@ namespace FishAndChill.Editor
 
             Sprite wind = PixelArt.Save($"{Folder}/Vent.png", LookoutArt.Wind(), 16, pivot);
             Sprite rainDrop = PixelArt.Save($"{Folder}/Goutte.png", LookoutArt.RainDrop(), 16, pivot);
+            var legendNear = new Sprite[LookoutArt.LegendShadowFrames];
+            var legendFar = new Sprite[LookoutArt.LegendShadowFrames];
+            for (int f = 0; f < legendNear.Length; f++)
+            {
+                Color[,] shadow = LookoutArt.LegendShadow(f);
+                legendNear[f] = PixelArt.Save($"{Folder}/Ombre_Legende_{f}.png", shadow, 16, pivot);
+                legendFar[f] = PixelArt.Save($"{Folder}/Ombre_Legende_{f}_Loin.png", LookoutArt.Far(shadow), 16, pivot);
+            }
+
 
             // Anciens dessins (une seule image par pose, mer fixe).
             foreach (string old in new[] { "Large_Jour", "Large_Soir", "Large_Nuit", "LongueVue_Mer_Jour", "LongueVue_Mer_Soir", "LongueVue_Mer_Nuit" })
@@ -172,6 +181,8 @@ namespace FishAndChill.Editor
             SetArray(so.FindProperty("_whaleFar"), far);
             SetArray(so.FindProperty("_gull"), gull);
             SetArray(so.FindProperty("_gullBig"), gullBig);
+            SetArray(so.FindProperty("_legendNear"), legendNear);
+            SetArray(so.FindProperty("_legendFar"), legendFar);
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

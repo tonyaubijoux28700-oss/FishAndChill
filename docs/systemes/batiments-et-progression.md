@@ -41,7 +41,10 @@
   brume ; pas de mouettes sous la pluie). Pur spectacle, sans effet sur la pêche. Événement : **troupeau de baleines à
   bosse** (`World/WhaleHerd`, C# pur) qui entre au bord de la vue et traverse le large ; chaque baleine affleure (dos en
   6 images), souffle (4), dresse puis enfonce la queue sur place (8), parfois saute (6) avant la gerbe (4). Une baleine
-  n'avance que sous l'eau. Un premier troupeau peu après l'arrivée, puis un autre toutes les 25 à 55 s. D'autres
+  n'avance que sous l'eau. Un premier troupeau peu après l'arrivée, puis un autre toutes les 25 à 55 s. Introduction :
+  la nuit, tant que `IntroQuest.ShadowDue`, l'**ombre de Tuna** (`LookoutArt.LegendShadow`, 4 images, tête et queue perdues
+  dans le noir) traverse le large en 16 s quelques secondes après l'ouverture, puis la pensée « (Qu'est-ce que c'était
+  que ça... ?) » ; l'étape est alors vue (`MarkLegendSeen`). D'autres
   événements viendront (à définir avec le propriétaire).
 - **Boutique** (`ShopBuilding`, objet « Boutique », placée dans les terres par `MapSetup.FindShopSite`) :
   infranchissable ; on entre en poussant vers la porte (`PlayerMovement.LastInput`), on sort en redescendant sur
@@ -203,7 +206,10 @@ pêcher un mérou paon (`IntroQuest.NightFish`) et le lui rapporter : il ne dit 
 (page de Mahana, son numéro par `FishIndex.NumberOf`, son nom y apparaît avant la prise : `IntroQuest.Named`) ; puis il
 envoie chez Mamie Rose (`Villager.GrannyLines`), qui demande un perroquet commun (`IntroQuest.GrannyFish` ; le premier de
 l'espèce reste pour l'aquarium, comme une commande ; pas d'autre commande pour elle pendant ce temps), le prend contre
-des pièces et renvoie au conservateur, qui explique les commandes de tous les jours ; la suite
+des pièces et renvoie au conservateur, qui explique les commandes de tous les jours, puis conseille de monter au phare
+la nuit voir les baleines (`IntroQuest.LighthouseAsked`, épingle de la minimap sur le phare) ; dans la longue-vue passe
+l'ombre de Tuna ; de retour, on la lui raconte et il dit la légende de Tuna, gardien du lagon, et de l'Idole de corail
+brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`) ; la suite
 de l'introduction et sa fin (clé de la maison, « Remplir l'aquarium ») restent à écrire ; étapes gardées dans `VillagerMemory` ; pas de fragment d'artefact tant qu'elle est en cours ; à l'étape de l'appât, « Acheter » s'ouvre directement sur lui), puis « Remplir l'aquarium » (une étape par salle, n / m espèces, sur deux colonnes au-delà de 6 étapes : `QuestJournal.PlaceStep`), puis les légendes (une quête par légende dès son premier
   fragment : fragments, socle, réveil, combat) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
   étapes et la rangée des 10 perles) et « Les trésors du cartographe » dès qu'il a donné sa pelle (pelle, cartes n / 10, trésors n / 10, les lui montrer) ; **quotidiennes** = les commandes des

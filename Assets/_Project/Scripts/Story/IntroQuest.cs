@@ -59,8 +59,27 @@ namespace FishAndChill.Story
         /// <summary>Mamie Rose attend son perroquet commun (pas de commande du jour pour elle pendant ce temps).</summary>
         public static bool GrannyWaiting => Active && GrannyAsked && !GrannyServed;
 
+        /// <summary>
+        /// Étape 6 : le phare. Le conservateur conseille d'y monter la nuit pour voir les baleines (<see cref="LighthouseAsked"/>) ;
+        /// dans la longue-vue passe une ombre immense (<see cref="LegendSeen"/>), et le conservateur raconte la légende de Tuna
+        /// (<see cref="LegendTold"/>).
+        /// </summary>
+        private const string LighthouseFlag = "quete-introduction:phare";
+        private const string LegendSeenFlag = "quete-introduction:ombre";
+        private const string LegendToldFlag = "quete-introduction:legende";
+
+        public static bool LighthouseAsked => VillagerMemory.HasMet(LighthouseFlag);
+        public static bool LegendSeen => VillagerMemory.HasMet(LegendSeenFlag);
+        public static bool LegendTold => VillagerMemory.HasMet(LegendToldFlag);
+        public static void MarkLighthouseAsked() => VillagerMemory.MarkMet(LighthouseFlag);
+        public static void MarkLegendSeen() => VillagerMemory.MarkMet(LegendSeenFlag);
+        public static void MarkLegendTold() => VillagerMemory.MarkMet(LegendToldFlag);
+
+        /// <summary>L'ombre de la légende doit passer dans la longue-vue (de nuit seulement).</summary>
+        public static bool ShadowDue => Active && LighthouseAsked && !LegendSeen;
+
         /// <summary>Où aller pour l'étape en cours (repère doré de la minimap).</summary>
-        public enum Goal { None, Curator, Shop, Granny }
+        public enum Goal { None, Curator, Shop, Granny, Lighthouse }
 
         /// <summary>
         /// La destination de l'étape en cours. Pour une étape de pêche, rien tant que le bon poisson n'est pas dans le sac
@@ -90,7 +109,9 @@ namespace FishAndChill.Story
                 return slot >= 0 ? Goal.Granny : slot == Villagers.RequestRules.KeepForAquarium ? Goal.Curator : Goal.None;
             }
 
-            return !OrdersExplained ? Goal.Curator : Goal.None;
+            if (!OrdersExplained || !LighthouseAsked) return Goal.Curator;
+            if (!LegendSeen) return Goal.Lighthouse;
+            return !LegendTold ? Goal.Curator : Goal.None;
         }
 
         private static bool InBag(PlayerProgress progress, string speciesId)

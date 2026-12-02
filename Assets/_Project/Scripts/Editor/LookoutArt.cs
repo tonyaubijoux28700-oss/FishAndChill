@@ -689,5 +689,67 @@ namespace FishAndChill.Editor
 
         /// <summary>Version vue du large : le même dessin réduit quatre fois.</summary>
         public static Color[,] Far(Color[,] near) => PixelArt.Downscale(near, 4, 0.3f);
+
+        public const int LegendShadowFrames = 4;
+
+        /// <summary>
+        /// La première légende vue de nuit à la longue-vue (Tuna, murène géante) : seulement un long dos sombre qui ondule
+        /// juste sous la surface, 240×44, pivot au milieu en bas (4 images d'ondulation). Ni tête ni queue : le corps se
+        /// perd dans le noir aux deux bouts. Crête de la longue dorsale, marbrures, reflets de lune sur l'eau qu'il soulève.
+        /// </summary>
+        public static Color[,] LegendShadow(int frame)
+        {
+            const int w = 300, h = 56;
+            var p = new Color[w, h];
+            float phase = frame * Mathf.PI * 0.5f;
+            Color black = C(0.00f, 0.01f, 0.02f), body = C(0.01f, 0.03f, 0.06f), mottle = C(0.05f, 0.09f, 0.14f), fin = C(0.01f, 0.02f, 0.04f);
+            Color swell = C(0.20f, 0.30f, 0.48f), moon = C(0.78f, 0.86f, 0.98f), moonDim = C(0.46f, 0.56f, 0.74f);
+            for (int x = 0; x < w; x++)
+            {
+                // Le corps se perd dans le noir aux deux bouts, en pointillé (on ne voit pas tout le poisson).
+                float fade = Mathf.Clamp01(Mathf.Min(x, w - 1 - x) / 80f);
+                float center = 24f + 7f * Mathf.Sin(x * 2f * Mathf.PI / 140f - phase);
+                float half = 9f + 1.5f * Mathf.Sin(x * 0.045f + 1.3f);
+                for (int y = 0; y < h; y++)
+                {
+                    float noise = ((x * 73 + y * 151 + frame * 37) % 97) / 97f;
+                    if (noise > fade) continue;
+                    float d = y + 0.5f - center;
+                    Color c = Color.clear;
+                    if (Mathf.Abs(d) <= half)
+                    {
+                        bool rim = Mathf.Abs(d) > half - 2f;
+                        bool spot = !rim && ((x * 7 + y * 13 + x / 9 * 5) % 17 == 0 || (x * 3 + y * 11) % 23 == 0);
+                        c = rim ? black : spot ? mottle : body;
+                        c.a = rim ? 0.8f : 0.92f;
+                    }
+                    else if (d > half && d <= half + 3f && (x + frame) % 3 != 0)
+                    {
+                        c = fin;   // la longue dorsale, en crête dentelée sur tout le dos
+                        c.a = 0.85f;
+                    }
+                    else if (d > half + 3f && d <= half + 4.5f)
+                    {
+                        c = swell;   // l'eau qu'il soulève, plus claire, épouse son dos
+                        c.a = 0.55f;
+                    }
+                    else if (d < -half && d >= -half - 1.5f)
+                    {
+                        c = swell;
+                        c.a = 0.3f;
+                    }
+
+                    if (d > half + 4.5f && d <= half + 6f && (x * 7 + frame * 13) % 11 < 2)
+                    {
+                        c = (x + y) % 2 == 0 ? moon : moonDim;   // reflets de lune sur la vague
+                        c.a = 0.9f;
+                    }
+
+                    if (c.a > 0f) p[x, y] = c;
+                }
+            }
+
+            return p;
+        }
     }
 }

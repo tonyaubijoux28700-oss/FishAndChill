@@ -7146,13 +7146,13 @@ MonoBehaviour:
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
   _tanks:
   - {fileID: 26758889}
-  - {fileID: 360895268}
-  - {fileID: 148596318}
-  - {fileID: 1324183801}
-  - {fileID: 2046593193}
+  - {fileID: 1098986844}
   - {fileID: 1412032831}
   - {fileID: 1088656230}
-  - {fileID: 1098986844}
+  - {fileID: 148596318}
+  - {fileID: 360895268}
+  - {fileID: 2046593193}
+  - {fileID: 1324183801}
   - {fileID: 1244758331}
   - {fileID: 1574226455}
 --- !u!114 &332295287
@@ -7393,6 +7393,16 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 372cfe84131b7e346bc46f4329f4c834, type: 3}
   _wind: {fileID: 21300000, guid: d9758681ca48c72418c7f0b852212f72, type: 3}
   _rainDrop: {fileID: 21300000, guid: 6fc1d47cf1358d34d8375788c9270dd7, type: 3}
+  _legendNear:
+  - {fileID: 21300000, guid: f87d4d26df2b36944ab18a4ff2aa902c, type: 3}
+  - {fileID: 21300000, guid: 7f3140e716ff63a4bb76da828a2bdc55, type: 3}
+  - {fileID: 21300000, guid: 33f35527598be4245b62e6d8f1485295, type: 3}
+  - {fileID: 21300000, guid: 39feb64db0e9c7044b757a15fa5b3a33, type: 3}
+  _legendFar:
+  - {fileID: 21300000, guid: ff9d044eee8234f48b944e220926c31f, type: 3}
+  - {fileID: 21300000, guid: 7c8dbe37f1e21584da355ac715888f84, type: 3}
+  - {fileID: 21300000, guid: da0ea0d912fb322409d7d5eacad51dd9, type: 3}
+  - {fileID: 21300000, guid: 03ef2ab6a0478c74a8b4772975496cc1, type: 3}
   _weather: {fileID: 982003546}
 --- !u!114 &332295290
 MonoBehaviour:

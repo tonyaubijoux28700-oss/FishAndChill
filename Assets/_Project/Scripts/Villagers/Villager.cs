@@ -524,6 +524,19 @@ namespace FishAndChill.Villagers
                     lines.Add("Apporte-leur ce qu'ils demandent, ils te paieront bien. Et une île où l'on mange du poisson frais, c'est une île qui revit.");
                     lines.Add("(Les commandes du jour s'affichent dans ton journal, avec les quêtes quotidiennes.)");
                     IntroQuest.MarkOrdersExplained();
+                    AskLighthouse(lines);
+                }
+                else if (!IntroQuest.LighthouseAsked)
+                {
+                    AskLighthouse(lines);
+                }
+                else if (!IntroQuest.LegendSeen)
+                {
+                    lines.Add("Alors, ces baleines ? Monte au phare une nuit, et regarde dans la longue-vue : la mer est si belle sous la lune.");
+                }
+                else if (!IntroQuest.LegendTold)
+                {
+                    TellLegend(lines);
                 }
             }
             else if (names.Count > 0)
@@ -542,6 +555,32 @@ namespace FishAndChill.Villagers
         /// Étape 3 : après l'appât, le mérou paon. Il ne dit pas qu'il sort la nuit : il renvoie au carnet (le nom y apparaît,
         /// <see cref="IntroQuest.Named"/>), où l'heure est écrite. La fin de l'introduction (clé de la maison) viendra plus tard.
         /// </summary>
+        /// <summary>Étape 6 : il envoie voir les baleines de nuit, du haut du phare (l'ombre de Tuna y passera).</summary>
+        private static void AskLighthouse(List<string> lines)
+        {
+            lines.Add("Tiens, tu es déjà monté au phare ? Il y a une longue-vue tout en haut, sur la galerie.");
+            lines.Add("Les nuits de pleine lune, on y voit passer les baleines à bosse. Elles soufflent, elles sautent... Un spectacle !");
+            lines.Add("Va donc y jeter un oeil, une nuit. Et raconte-moi ce que tu as vu.");
+            lines.Add("(Nouvel objectif : observer la mer depuis le phare, de nuit.)");
+            IntroQuest.MarkLighthouseAsked();
+        }
+
+        /// <summary>Le joueur raconte l'ombre aperçue ; le conservateur raconte la légende de Tuna, la murène du lagon.</summary>
+        private static void TellLegend(List<string> lines)
+        {
+            lines.Add("(Tu lui racontes la longue ombre qui ondulait sous la lune, avec sa crête dentelée, plus grande que n'importe quelle baleine.)");
+            lines.Add("(Le conservateur pâlit.)");
+            lines.Add("Une ombre... qui ondulait ?");
+            lines.Add("Alors il est revenu. Assieds-toi, je vais te raconter ce que racontaient les anciens de Mahana.");
+            lines.Add("Il y a très longtemps, une murène vivait dans le lagon. Pas une murène comme les autres : plus longue qu'une pirogue, avec des dents comme des harpons. On l'appelait Tuna.");
+            lines.Add("Tuna gardait la passe. Tant qu'il dormait au fond, le lagon était plein de poissons, et les pêcheurs le remerciaient par des offrandes de corail.");
+            lines.Add("Ils avaient même sculpté une idole à son image, l'Idole de corail. Mais une nuit de tempête, elle s'est brisée, et ses morceaux ont roulé au fond de la mer.");
+            lines.Add("Depuis, le gardien ne dort plus que d'un oeil. Les filets sont revenus vides, et les pêcheurs sont partis, un par un...");
+            lines.Add("Mamie Rose te dira que ce sont des histoires de grand-mère. Mais ce que tu as vu cette nuit, ce n'était pas une baleine.");
+            lines.Add("Si un jour tu remontes un morceau de cette idole au bout de ta ligne... apporte-le-moi. Tout de suite.");
+            IntroQuest.MarkLegendTold();
+        }
+
         private static void AskGranny(List<string> lines)
         {
             lines.Add("Au fait, tu connais Mamie Rose ? Elle vit dans la chaumière. Depuis que les pêcheurs sont partis, plus personne ne lui apporte de poisson frais...");
