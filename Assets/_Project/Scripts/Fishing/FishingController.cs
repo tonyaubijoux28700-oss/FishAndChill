@@ -465,6 +465,16 @@ namespace FishAndChill.Fishing
                 return;
             }
 
+            // Bouteille ou fragment : tiré dès le lancer, et c'est un poisson commun qui se débat au bout de la ligne
+            // (sa silhouette et son combat), pour ne pas faire croire à une prise rare.
+            _surprise = RollSurprise();
+            if (_surprise != Surprise.None)
+            {
+                FishSpecies common = _zone.PickSpecies(_random, s => s.Method == CatchMethod.Rod && s.Rarity == Rarity.Common && s.BodyShape == BodyShape.Fish ? 1f : 0f)
+                    ?? _zone.PickSpecies(_random, s => s.Method == CatchMethod.Rod && s.Rarity == Rarity.Common ? 1f : 0f);
+                if (common != null) HookedSpecies = common;
+            }
+
             Vector2 range = HookedSpecies.SizeRangeCm;
             // Le crocodile fait pencher la taille vers les gros poissons.
             HookedSizeCm = Mathf.Lerp(range.x, range.y, Pets.PetMath.SizeRoll((float)_random.NextDouble(), pet != null ? pet.SizeBias : 1f));
@@ -496,6 +506,7 @@ namespace FishAndChill.Fishing
         /// </summary>
         private void CastIntoLegendSpot(LegendFish legend)
         {
+            _surprise = Surprise.None;
             HookedLegend = legend;
             HookedSpecies = legend.Species;
             HookedSizeCm = legend.SizeCm;
@@ -708,18 +719,40 @@ namespace FishAndChill.Fishing
             }
         }
 
+        /// <summary>Ce qui remonte au bout de la ligne quand ce n'est pas un poisson.</summary>
+        private enum Surprise
+        {
+            None,
+            Bottle,
+            Fragment,
+        }
+
+        private Surprise _surprise;
+
+        /// <summary>Au lancer : une bouteille à la mer, ou dans la zone d'une légende un fragment de son artefact ?</summary>
+        private Surprise RollSurprise()
+        {
+            if (_progress == null) return Surprise.None;
+            if (_random.NextDouble() < _bottleChance) return Surprise.Bottle;
+            LegendFish legend = LegendOfZone;
+            return legend != null && FragmentRules.ShouldDrop(_random, legend.FragmentChance, _progress.Legends.CanFindMore(legend.Id, legend.FragmentCount))
+                ? Surprise.Fragment
+                : Surprise.None;
+        }
+
         private void Catch()
         {
-            if (_progress != null && _random.NextDouble() < _bottleChance)
+            Surprise surprise = _surprise;
+            _surprise = Surprise.None;
+            if (surprise == Surprise.Bottle)
             {
                 FindBottle();
                 return;
             }
 
-            // Dans la zone d'une légende, parfois un fragment de son artefact.
+            // Le fragment tiré au lancer, s'il en reste encore à trouver.
             LegendFish legend = LegendOfZone;
-            if (_progress != null && legend != null
-                && FragmentRules.ShouldDrop(_random, legend.FragmentChance, _progress.Legends.CanFindMore(legend.Id, legend.FragmentCount)))
+            if (surprise == Surprise.Fragment && legend != null && _progress.Legends.CanFindMore(legend.Id, legend.FragmentCount))
             {
                 FindFragment(legend);
                 return;
