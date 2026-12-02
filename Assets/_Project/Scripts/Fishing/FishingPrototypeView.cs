@@ -1198,7 +1198,7 @@ namespace FishAndChill.Fishing
             _fragmentCard.Hide();
             PlayerProgress progress = _controller.Progress;
             _catchCard.ShowEgg(kept, progress != null ? progress.Bag.Count : 0, progress != null ? progress.Bag.Capacity : 0);
-            _cardWasBagFull = false;
+            _cardWasBagFull = !kept;
         }
 
         private void ShowCatch(CaughtFish fish, bool isNew, bool bagFull)

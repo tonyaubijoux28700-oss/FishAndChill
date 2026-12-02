@@ -249,7 +249,7 @@ namespace FishAndChill.Fishing
             }
 
             CaughtFish released = _progress.Bag.Replace(slot, PendingFish);
-            string kept = PendingFish.Species.Definite();
+            string kept = PendingFish.IsEgg ? "l'oeuf de poisson" : PendingFish.Species.Definite();
             PendingFish = null;
             Finish(released.IsEgg
                 ? $"Tu rends ton oeuf de poisson à l'eau et gardes {kept}."
@@ -264,9 +264,10 @@ namespace FishAndChill.Fishing
                 return;
             }
 
-            string name = PendingFish.Species.Definite();
+            bool egg = PendingFish.IsEgg;
+            string name = egg ? string.Empty : PendingFish.Species.Definite();
             PendingFish = null;
-            Finish($"Tu relâches {name}. Bon vent !");
+            Finish(egg ? "Tu rends l'oeuf de poisson à l'eau." : $"Tu relâches {name}. Bon vent !");
         }
 
         /// <summary>Fait avancer le temps. Public pour pouvoir piloter le prototype hors clavier.</summary>
@@ -833,11 +834,17 @@ namespace FishAndChill.Fishing
         private void FindEgg()
         {
             CaughtFish egg = CaughtFish.Egg(_zone.Id);
-            bool kept = _progress.Bag.TryAdd(egg);
-            StartPhase(FishingState.Result, _catchResultSeconds, kept
-                ? "Un oeuf de poisson ! Il faudrait le mettre à l'abri, dans ton petit aquarium."
-                : "Un oeuf de poisson... mais ton sac est plein : il t'a glissé des doigts.");
-            EggFound?.Invoke(egg, kept);
+            if (!_progress.Bag.TryAdd(egg))
+            {
+                // Sac plein : comme pour un poisson, on choisit quoi relâcher pour le garder.
+                PendingFish = egg;
+                StartPhase(FishingState.BagFull, 0f, $"Un oeuf de poisson !\nSac plein ! 1 à {_progress.Bag.Capacity} : relâcher cette prise du sac   •   Espace : rendre l'oeuf à l'eau");
+                EggFound?.Invoke(egg, false);
+                return;
+            }
+
+            StartPhase(FishingState.Result, _catchResultSeconds, "Un oeuf de poisson ! Il faudrait le mettre à l'abri, dans ton petit aquarium.");
+            EggFound?.Invoke(egg, true);
         }
 
         /// <summary>Ce n'était pas un poisson : une bouteille à la mer, avec un message et quelques pièces.</summary>

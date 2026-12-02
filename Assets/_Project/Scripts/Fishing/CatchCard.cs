@@ -274,15 +274,18 @@ namespace FishAndChill.Fishing
             _value.text = "Petit aquarium";
             _value.color = Gold;
 
-            _sideScale = 1f;
-            _panel.anchoredPosition = Vector2.zero;
-            _glow.rectTransform.anchoredPosition = Vector2.zero;
+            // Sac plein : comme pour un poisson, la carte passe à gauche et le sac s'ouvre pour choisir quoi relâcher.
+            bool bagFull = !kept;
+            _sideScale = bagFull ? 0.82f : 1f;
+            Vector2 place = bagFull ? new Vector2(-500f, 0f) : Vector2.zero;
+            _panel.anchoredPosition = place;
+            _glow.rectTransform.anchoredPosition = place;
             _footer.text = kept
                 ? $"Pour le petit aquarium de la maison  (sac {bagCount}/{bagCapacity})"
-                : "Sac plein : il t'a glissé des doigts...";
-            _footer.color = kept ? Gold : Muted;
-            _hint.text = "Espace pour continuer";
-            _hint.color = Muted;
+                : "Sac plein ! Relâche une prise pour le garder";
+            _footer.color = Gold;
+            _hint.text = kept ? "Espace pour continuer" : $"1 à {bagCapacity} : relâcher cette prise du sac   •   Espace : rendre l'oeuf à l'eau";
+            _hint.color = kept ? Muted : Color.white;
 
             _celebrate = false;
             _photoMode = false;

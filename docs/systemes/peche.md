@@ -23,7 +23,7 @@
   bouteille. À la première prise (`IntroQuest.MarkFirstCatch`), une dernière pensée une fois la carte de prise refermée.
 - **Oeuf de poisson** (`FishingController.RollSurprise`, surprise `Egg`, 3,5 % une fois la maison ouverte, s'il n'y a d'oeuf ni
   dans le sac ni dans le petit aquarium) : il va dans le sac pour le petit aquarium de la maison (voir
-  `batiments-et-progression.md`). Sac plein : il glisse des doigts ; relâcher un oeuf du sac plein le rend à l'eau.
+  `batiments-et-progression.md`). Sac plein : même choix que pour un poisson (1 à 3 relâche une prise pour garder l'oeuf, Espace rend l'oeuf à l'eau).
 - **Coins à bulles** (`World/FishingSpots`, un par zone, règles dans `Fishing/Core/FishingSpotRules`, testées) : visibles seulement une fois l'épuisette reçue de Chiyo (Izu) ; une seule
   sorte de coin, des bulles qui remontent du fond, réservées à la future **épuisette** (pêche à pied des invertébrés).
   **La canne n'y gagne rien** : plus de bancs ni de chasses, plus de bonus d'espèces ou de touche, plus de visée
