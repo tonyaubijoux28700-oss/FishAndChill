@@ -10,9 +10,9 @@
 - Chaque prise va dans le sac. Sac plein → état `FishingState.BagFull` : 1/2/3 relâche ce poisson du sac
   (`ChooseReplace`), Espace relâche le nouveau (`ChooseRelease`).
 - **Maison du joueur** (`World/HouseBuilding`, objet « Maison », dessins `HouseArt` : enduit à colombages, toit de tuiles,
-  volets bleus) : celle du vieux Marco, parti de l'île ; **fermée à clé** pendant la quête « Introduction »
-  (`InteriorBuilding.DoorLocked`, message « C'est fermé à clé. » en poussant la porte, `OnDoorClosed`), le conservateur
-  en donne la clé en la terminant. Elle est dans la prairie de l'ouest (`MapSetup.FindBuildingSite` autour du centre - 24 cases), cour pavée et
+  volets bleus) : celle du vieux Marco, parti de l'île ; **fermée à clé** jusqu'à ce que le conservateur en donne la clé (`IntroQuest.HouseLocked`)
+  (`InteriorBuilding.DoorLocked`, message « C'est fermé à clé. » en poussant la porte, `OnDoorClosed`) : il
+  la donne une fois l'Introduction terminée. Elle est dans la prairie de l'ouest (`MapSetup.FindBuildingSite` autour du centre - 24 cases), cour pavée et
   chemin jusqu'au chemin principal (`TownLayout`, `DecorateHouse`). Intérieur 9×7 (`VolumeHouseArt` : lit à la taille du pêcheur, chevet
   et lampe, coffre, tapis tissé, table à nappe et chaises, plante, caisse de matériel, bottes ; au mur carte, fenêtre
   sur la mer, applique, trophée, étagère au bocal, guirlande de flotteurs ; soleil sur le parquet ; obstacles dans
@@ -209,8 +209,8 @@ l'espèce reste pour l'aquarium, comme une commande ; pas d'autre commande pour 
 des pièces et renvoie au conservateur, qui explique les commandes de tous les jours, puis conseille de monter au phare
 la nuit voir les baleines (`IntroQuest.LighthouseAsked`, épingle de la minimap sur le phare) ; dans la longue-vue passe
 l'ombre de Tuna ; de retour, on la lui raconte et il dit la légende de Tuna, gardien du lagon, et de l'Idole de corail
-brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`) ; la suite
-de l'introduction et sa fin (clé de la maison, « Remplir l'aquarium ») restent à écrire ; étapes gardées dans `VillagerMemory` ; pas de fragment d'artefact tant qu'elle est en cours ; à l'étape de l'appât, « Acheter » s'ouvre directement sur lui), puis « Remplir l'aquarium » (une étape par salle, n / m espèces, en une colonne qui défile au-delà de 5 étapes, molette ou stick droit, ouverte sur la première étape pas faite : `QuestJournal.PlaceStep`, `ScrollSteps`), puis les légendes (une quête par légende dès son premier
+brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoire ; la Dr Hina Teva (`LabBuilding.IntroLines`) confie la première légende (Tuna, quête « Idole de corail »
+visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.MarkDone`) ; de retour, le conservateur donne la clé de la maison et lance « Remplir l'aquarium » (`IntroQuest.KeyGiven`) ; étapes gardées dans `VillagerMemory` ; pas de fragment d'artefact tant qu'elle est en cours ; à l'étape de l'appât, « Acheter » s'ouvre directement sur lui), puis « Remplir l'aquarium » (une étape par salle, « Salle n : zone   n / m », la suivante dévoilée quand la précédente est complète, en une colonne qui défile au-delà de 5 étapes, molette ou stick droit, ouverte sur la première étape pas faite : `QuestJournal.PlaceStep`, `ScrollSteps`), puis les légendes (une quête par légende dès son premier
   fragment : fragments, socle, réveil, combat) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
   étapes et la rangée des 10 perles) et « Les trésors du cartographe » dès qu'il a donné sa pelle (pelle, cartes n / 10, trésors n / 10, les lui montrer) ; **quotidiennes** = les commandes des
   habitants dès qu'on les a écoutées (poisson et zone, l'apporter, récompense ; servie : la suivante le lendemain).

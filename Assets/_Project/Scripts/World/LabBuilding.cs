@@ -137,6 +137,24 @@ namespace FishAndChill.World
             "Ce sera le combat de ta vie ! Reviens me voir dès que tu auras trouvé un fragment.",
         };
 
+        /// <summary>
+        /// La fin de l'introduction : envoyé par le conservateur après l'ombre du phare, le joueur raconte ; la scientifique
+        /// lui confie la première légende (Tuna, « Idole de corail »). L'Introduction est alors terminée.
+        /// </summary>
+        private static readonly string[] IntroLines =
+        {
+            "Oh ! Un visiteur ! Bienvenue au laboratoire de Mahana. Je suis le Dr Hina Teva, biologiste marine.",
+            "(Tu lui racontes l'ombre immense aperçue du phare, et la légende du conservateur.)",
+            "Une ombre qui ondule, avec une crête dentelée... sous la passe ? Attends, ne bouge pas.",
+            "Regarde ce relevé : depuis des semaines, mes sondes enregistrent quelque chose d'énorme sous le lagon. Je croyais à une panne.",
+            "Alors c'est vrai. Tuna, le gardien du lagon... Une murène géante, et elle s'est réveillée à moitié.",
+            "J'étudie les poissons de légende : chacun garde un artefact ancien, brisé et dispersé au fond de ses eaux. Celui de Tuna, c'est l'Idole de corail.",
+            "Pêche autour de Mahana : les morceaux de l'idole remontent parfois au bout de la ligne, comme un poisson. Rapporte-les-moi, et pose-les sur le socle, là.",
+            "Une fois l'idole complète, elle le fera remonter. Et ce jour-là... il faudra le capturer. Ce sera le combat de ta vie !",
+            "(Nouvelle quête principale : l'Idole de corail.)",
+            "(Quête terminée : Introduction.)",
+        };
+
         private static readonly string[] LaterMeetings =
         {
             "Alors, ces fragments ? Ouvre bien les yeux : ils se prennent à l'hameçon comme un poisson.",
@@ -376,10 +394,26 @@ namespace FishAndChill.World
         /// <summary>Parle à la scientifique. Public pour pouvoir le déclencher hors clavier (tests).</summary>
         public void Talk()
         {
+            if (Story.IntroQuest.Active && Story.IntroQuest.LegendTold)
+            {
+                // L'introduction se termine ici : la première légende est confiée, les fragments peuvent mordre.
+                Story.IntroQuest.MarkDone();
+                _lines = (string[])IntroLines.Clone();
+                if (_metBefore) _lines[0] = "Ah, te revoilà ! Tu en fais une tête... Qu'est-ce qui se passe ?";
+                _metBefore = true;
+                OpenDialog();
+                return;
+            }
+
             string[] legendLines = LegendLines();
             _lines = !_metBefore ? FirstMeeting
                 : legendLines ?? new[] { LaterMeetings[Random.Range(0, LaterMeetings.Length)] };
             _metBefore = true;
+            OpenDialog();
+        }
+
+        private void OpenDialog()
+        {
             _index = 0;
             DialogOpen = true;
             PlayerAtDesk = false;

@@ -87,12 +87,25 @@ namespace FishAndChill.Story
         public static bool FirstCatchDone => VillagerMemory.HasMet(FirstCatchFlag);
         public static void MarkFirstCatch() => VillagerMemory.MarkMet(FirstCatchFlag);
 
+        /// <summary>
+        /// Étape 7, la dernière : le conservateur envoie au laboratoire ; la scientifique raconte ce qu'elle sait de Tuna et
+        /// donne la première quête de légende (« Idole de corail ») : l'Introduction est alors terminée (<see cref="Done"/>).
+        /// Ensuite le conservateur donne la clé de la maison et la première salle à remplir (<see cref="KeyGiven"/>).
+        /// </summary>
+        public const string FirstLegend = "tuna";
+        private const string KeyFlag = "quete-introduction:cle";
+        public static bool KeyGiven => VillagerMemory.HasMet(KeyFlag);
+        public static void MarkKeyGiven() => VillagerMemory.MarkMet(KeyFlag);
+
+        /// <summary>La maison reste fermée tant que le conservateur n'en a pas donné la clé.</summary>
+        public static bool HouseLocked => VillagerMemory.HasMet(Curator) && !KeyGiven;
+
         public static bool Guiding(PlayerProgress progress) =>
             Active && !FirstCatchDone && !IntroScene.Playing && progress != null && progress.Bag != null && progress.Aquarium != null
             && progress.Bag.Count == 0 && progress.Aquarium.SpeciesCount == 0;
 
         /// <summary>Où aller pour l'étape en cours (repère doré de la minimap).</summary>
-        public enum Goal { None, Curator, Shop, Granny, Lighthouse }
+        public enum Goal { None, Curator, Shop, Granny, Lighthouse, Lab }
 
         /// <summary>
         /// La destination de l'étape en cours. Pour une étape de pêche, rien tant que le bon poisson n'est pas dans le sac
@@ -100,6 +113,7 @@ namespace FishAndChill.Story
         /// </summary>
         public static Goal CurrentGoal(PlayerProgress progress, int shown)
         {
+            if (Done && HouseLocked) return Goal.Curator;   // la clé de la maison et la première salle
             if (!Active || progress == null || progress.Bag == null || progress.Aquarium == null) return Goal.None;
             if (shown < Species)
             {
@@ -124,7 +138,7 @@ namespace FishAndChill.Story
 
             if (!OrdersExplained || !LighthouseAsked) return Goal.Curator;
             if (!LegendSeen) return Goal.Lighthouse;
-            return !LegendTold ? Goal.Curator : Goal.None;
+            return !LegendTold ? Goal.Curator : Goal.Lab;
         }
 
         private static bool InBag(PlayerProgress progress, string speciesId)

@@ -538,6 +538,23 @@ namespace FishAndChill.Villagers
                 {
                     TellLegend(lines);
                 }
+                else
+                {
+                    lines.Add("La Dr Hina Teva t'attend au laboratoire. Raconte-lui ce que tu as vu au phare.");
+                }
+            }
+            else if (IntroQuest.Done && !IntroQuest.KeyGiven)
+            {
+                // Après la scientifique : la clé de la maison, et la première salle de l'aquarium à remplir.
+                lines.Add("Alors, la Dr Teva t'a confié Tuna ? Ça ne m'étonne pas d'elle... Ni de toi.");
+                lines.Add("Tu sais, depuis ton arrivée, tu as abattu un sacré travail. Les bassins se remplissent, Mamie Rose mange du poisson frais, et l'île recommence à sourire.");
+                lines.Add("Pour te remercier, j'ai quelque chose pour toi. La maison au toit de tuiles, celle du vieux Marco, est vide depuis qu'il a quitté l'île. Tiens, voici la clé : elle est à toi.");
+                lines.Add("Un vrai lit, ça te changera du sable ! Tu y dormiras, et tu pourras te reposer entre deux pêches.");
+                lines.Add("(Tu reçois la clé de ta maison.)");
+                lines.Add("Et maintenant, au travail : chaque étage de l'aquarium est une salle, une par région du monde. On commence par la première, celle de Mahana.");
+                lines.Add("Remplis ses bassins avec toutes les espèces de l'île. Quand elle sera complète, on passera à la suivante.");
+                lines.Add("(Nouvelle quête : Remplir l'aquarium.)");
+                IntroQuest.MarkKeyGiven();
             }
             else if (names.Count > 0)
             {
@@ -577,7 +594,9 @@ namespace FishAndChill.Villagers
             lines.Add("Ils avaient même sculpté une idole à son image, l'Idole de corail. Mais une nuit de tempête, elle s'est brisée, et ses morceaux ont roulé au fond de la mer.");
             lines.Add("Depuis, le gardien ne dort plus que d'un oeil. Les filets sont revenus vides, et les pêcheurs sont partis, un par un...");
             lines.Add("Mamie Rose te dira que ce sont des histoires de grand-mère. Mais ce que tu as vu cette nuit, ce n'était pas une baleine.");
-            lines.Add("Si un jour tu remontes un morceau de cette idole au bout de ta ligne... apporte-le-moi. Tout de suite.");
+            lines.Add("Mais je ne suis qu'un vieux gardien de poissons. Pour Tuna, il te faut quelqu'un de plus savant que moi.");
+            lines.Add("Va voir la Dr Hina Teva, au laboratoire. Elle étudie les légendes de la mer depuis des années : raconte-lui ce que tu as vu.");
+            lines.Add("(Nouvel objectif : parler à la scientifique, au laboratoire.)");
             IntroQuest.MarkLegendTold();
         }
 

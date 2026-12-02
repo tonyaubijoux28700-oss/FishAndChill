@@ -90,7 +90,7 @@ namespace FishAndChill.World
         }
 
         /// <summary>Fermée à clé pendant l'arrivée et la quête « Introduction » : le conservateur donne la clé à la fin.</summary>
-        protected override bool DoorLocked => FishAndChill.Story.IntroQuest.Active;
+        protected override bool DoorLocked => FishAndChill.Story.IntroQuest.HouseLocked;
 
         protected override void OnDoorClosed()
         {

@@ -28,7 +28,9 @@ namespace FishAndChill.UI
                 int total = legend.FragmentCount;
                 int found = state == LegendState.Collecting ? legends.Fragments(legend.Id) : total;
                 int placed = state == LegendState.Collecting ? legends.Placed(legend.Id) : total;
-                if (found == 0) continue;   // pas encore récupérée : aucun fragment
+                // Pas encore commencée (aucun fragment) ; sauf la première, confiée par la scientifique à la fin de l'intro.
+                bool given = legend.Id == IntroQuest.FirstLegend && IntroQuest.Done;
+                if (found == 0 && !given) continue;
                 bool awake = state == LegendState.Summoned || state == LegendState.Beaten;
                 bool beaten = state == LegendState.Beaten;
                 var quest = new QuestEntry
@@ -38,7 +40,8 @@ namespace FishAndChill.UI
                     Picture = legend.Silhouette,
                     PictureTint = beaten ? new Color(1f, 0.84f, 0.4f) : new Color(0.78f, 0.82f, 0.88f),
                     Done = beaten,
-                    Note = beaten ? $"{legend.Title} : {legend.SizeCm:0} cm à ton palmarès." : awake ? "Il t'attend au remous légendaire : le point doré sur ta carte." : null,
+                    Note = beaten ? $"{legend.Title} : {legend.SizeCm:0} cm à ton palmarès." : awake ? "Il t'attend au remous légendaire : le point doré sur ta carte."
+                        : found == 0 ? $"Pêche du côté de « {(legend.Zone != null ? legend.Zone.DisplayName : "Mahana")} » : les morceaux remontent parfois au bout de la ligne." : null,
                 };
                 quest.Step($"Trouver les fragments   {found} / {total}", found >= total)
                     .Step($"Les poser sur le socle du laboratoire   {placed} / {total}", placed >= total)
@@ -76,7 +79,7 @@ namespace FishAndChill.UI
                 Where = "Aquarium de Mahana",
                 Picture = portrait,
                 Done = introDone,
-                Note = introDone ? "Le hall reprend vie. Le conservateur compte sur toi pour la suite."
+                Note = introDone ? (IntroQuest.KeyGiven ? "Le hall reprend vie. Le conservateur compte sur toi pour la suite." : "Le conservateur t'attend dans le grand hall : il a quelque chose pour toi.")
                     : !species ? "Le conservateur t'attend dans le grand hall de l'aquarium."
                     : !bait ? "Vends tes doublons au marchand, puis achète-lui cet appât (« Acheter », rayon « Leurres »)."
                     : !asked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
@@ -87,7 +90,7 @@ namespace FishAndChill.UI
                     : !IntroQuest.LighthouseAsked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
                     : !IntroQuest.LegendSeen ? "Monte au phare la nuit, et regarde la mer dans la longue-vue."
                     : !IntroQuest.LegendTold ? "Raconte au conservateur l'ombre que tu as vue en mer."
-                    : "Tuna, le gardien du lagon... Le conservateur veut voir tout morceau de l'Idole de corail.",
+                    : "La Dr Hina Teva, au laboratoire, étudie les légendes de la mer.",
             };
             intro.Step($"Rapporter {need} espèces différentes au conservateur   {Mathf.Min(shown, need)} / {need}", species)
                 .Step($"Acheter « {IntroQuest.SecondBaitName(progress)} » au marchand", bait, species)
@@ -97,8 +100,9 @@ namespace FishAndChill.UI
                 .Step("Apporter un perroquet commun à Mamie Rose", IntroQuest.GrannyServed, IntroQuest.GrannyVisited)
                 .Step("Retourner voir le conservateur", IntroQuest.OrdersExplained, IntroQuest.GrannyServed)
                 .Step("Observer la mer depuis le phare, de nuit", IntroQuest.LegendSeen, IntroQuest.LighthouseAsked)
-                .Step("Raconter au conservateur ce que tu as vu", IntroQuest.LegendTold, IntroQuest.LegendSeen);
-            if (!introDone)
+                .Step("Raconter au conservateur ce que tu as vu", IntroQuest.LegendTold, IntroQuest.LegendSeen)
+                .Step("Parler à la scientifique, au laboratoire", introDone, IntroQuest.LegendTold);
+            if (!introDone || !IntroQuest.KeyGiven)
             {
                 list.Add(intro);
                 return;
@@ -113,12 +117,16 @@ namespace FishAndChill.UI
                 Done = done,
                 Note = done ? "Toutes les espèces du monde nagent à Mahana." : "Confie tes nouvelles espèces au conservateur, dans le grand hall.",
             };
+            bool opened = true;
             for (int floor = 0; floor < aquarium.FloorCount; floor++)
             {
                 FishingZone zone = aquarium.FloorZone(floor);
                 if (zone == null) continue;
                 int here = aquarium.FloorProgress(floor, out int count);
-                quest.Step($"{zone.DisplayName}   {here} / {count}", count > 0 && here >= count);
+                // Une salle à la fois : la suivante se dévoile quand la précédente est complète.
+                bool complete = count > 0 && here >= count;
+                quest.Step($"Salle {floor + 1} : {zone.DisplayName}   {here} / {count}", complete, opened);
+                if (!complete) opened = false;
             }
 
             list.Add(quest);
