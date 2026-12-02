@@ -200,7 +200,10 @@
   la fiche de celle choisie (image, étapes cochées en or, « ??? » pour celles pas encore atteintes, note) ; modèle commun
   `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = « Introduction » dès qu'on a rencontré le conservateur (`Story/IntroQuest` : rapporter 3 espèces différentes, acheter le deuxième appât de la vitrine, « Asticots », avec l'argent des doublons, retourner voir le conservateur, puis
 pêcher un mérou paon (`IntroQuest.NightFish`) et le lui rapporter : il ne dit pas qu'il sort la nuit, il renvoie au carnet
-(page de Mahana, son numéro par `FishIndex.NumberOf`, son nom y apparaît avant la prise : `IntroQuest.Named`) ; la suite
+(page de Mahana, son numéro par `FishIndex.NumberOf`, son nom y apparaît avant la prise : `IntroQuest.Named`) ; puis il
+envoie chez Mamie Rose (`Villager.GrannyLines`), qui demande un perroquet commun (`IntroQuest.GrannyFish` ; le premier de
+l'espèce reste pour l'aquarium, comme une commande ; pas d'autre commande pour elle pendant ce temps), le prend contre
+des pièces et renvoie au conservateur, qui explique les commandes de tous les jours ; la suite
 de l'introduction et sa fin (clé de la maison, « Remplir l'aquarium ») restent à écrire ; étapes gardées dans `VillagerMemory` ; pas de fragment d'artefact tant qu'elle est en cours ; à l'étape de l'appât, « Acheter » s'ouvre directement sur lui), puis « Remplir l'aquarium » (une étape par salle, n / m espèces, sur deux colonnes au-delà de 6 étapes : `QuestJournal.PlaceStep`), puis les légendes (une quête par légende dès son premier
   fragment : fragments, socle, réveil, combat) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
   étapes et la rangée des 10 perles) et « Les trésors du cartographe » dès qu'il a donné sa pelle (pelle, cartes n / 10, trésors n / 10, les lui montrer) ; **quotidiennes** = les commandes des

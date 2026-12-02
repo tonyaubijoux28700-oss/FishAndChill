@@ -35,6 +35,30 @@ namespace FishAndChill.Story
         public static bool NightFishAsked => VillagerMemory.HasMet(NightFishFlag);
         public static void MarkNightFishAsked() => VillagerMemory.MarkMet(NightFishFlag);
 
+        /// <summary>
+        /// Étape 5 : Mamie Rose. Le conservateur l'envoie la voir (<see cref="GrannyAsked"/>), elle demande un perroquet
+        /// commun (<see cref="GrannyVisited"/>), on le lui apporte (<see cref="GrannyServed"/>), puis le conservateur explique
+        /// les commandes de tous les jours (<see cref="OrdersExplained"/>). Pendant ce temps, Mamie Rose n'a pas d'autre commande.
+        /// </summary>
+        public const string Granny = "rose";
+        public const string GrannyFish = "scarus-psittacus";
+        private const string GrannyAskedFlag = "quete-introduction:rose";
+        private const string GrannyVisitedFlag = "quete-introduction:rose-vue";
+        private const string GrannyServedFlag = "quete-introduction:rose-servie";
+        private const string OrdersFlag = "quete-introduction:commandes";
+
+        public static bool GrannyAsked => VillagerMemory.HasMet(GrannyAskedFlag);
+        public static bool GrannyVisited => VillagerMemory.HasMet(GrannyVisitedFlag);
+        public static bool GrannyServed => VillagerMemory.HasMet(GrannyServedFlag);
+        public static bool OrdersExplained => VillagerMemory.HasMet(OrdersFlag);
+        public static void MarkGrannyAsked() => VillagerMemory.MarkMet(GrannyAskedFlag);
+        public static void MarkGrannyVisited() => VillagerMemory.MarkMet(GrannyVisitedFlag);
+        public static void MarkGrannyServed() => VillagerMemory.MarkMet(GrannyServedFlag);
+        public static void MarkOrdersExplained() => VillagerMemory.MarkMet(OrdersFlag);
+
+        /// <summary>Mamie Rose attend son perroquet commun (pas de commande du jour pour elle pendant ce temps).</summary>
+        public static bool GrannyWaiting => Active && GrannyAsked && !GrannyServed;
+
         /// <summary>Une espèce pas encore pêchée dont le carnet montre quand même le nom.</summary>
         public static bool Named(string speciesId) => speciesId == NightFish && NightFishAsked;
         public static void MarkDone() => VillagerMemory.MarkMet(DoneFlag);

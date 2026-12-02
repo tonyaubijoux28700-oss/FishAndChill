@@ -404,7 +404,9 @@ namespace FishAndChill.Villagers
             };
             VillagerMemory.MarkMet(id);
             var pages = new List<string>(VillagerDialogue.Pick(_profile != null ? _profile.Lines : null, context, _random.Next()));
-            string requestLine = RequestLine(context.FirstMeeting);
+            // Mamie Rose pendant la quête « Introduction » : le perroquet commun remplace sa commande du jour.
+            bool granny = id == IntroQuest.Granny && GrannyLines(pages, context.FirstMeeting);
+            string requestLine = granny ? null : RequestLine(context.FirstMeeting);
             if (requestLine != null)
             {
                 if (!context.FirstMeeting) pages.Clear();   // la commande remplace la réplique du jour
@@ -500,10 +502,28 @@ namespace FishAndChill.Villagers
                     if (names.Count == 1) lines.RemoveAt(0);
                     lines.Insert(0, "Le mérou paon ! Regarde-le, on dirait qu'il a toujours vécu dans ce bassin.");
                     lines.Add("Tu as compris le secret : chaque poisson a ses habitudes. Ton carnet sera ton meilleur allié.");
+                    AskGranny(lines);
                 }
                 else if (!_progress.Aquarium.Contains(IntroQuest.NightFish))
                 {
                     lines.Add("Toujours pas de mérou paon ? Relis bien ce que ton carnet dit de lui : tout y est écrit.");
+                }
+                else if (!IntroQuest.GrannyAsked)
+                {
+                    AskGranny(lines);
+                }
+                else if (!IntroQuest.GrannyServed)
+                {
+                    lines.Add("Mamie Rose t'attend, dans sa chaumière. Elle sera tellement contente de te voir !");
+                }
+                else if (!IntroQuest.OrdersExplained)
+                {
+                    // Étape 5 terminée : les commandes de tous les jours.
+                    lines.Add("Mamie Rose te fait dire merci ? Ça faisait des années qu'elle n'avait pas mangé de poisson frais. Tu lui as fait un beau cadeau.");
+                    lines.Add("Tu sais, elle n'est pas la seule. Chaque jour, les habitants de Mahana ont une envie de poisson : une bulle au-dessus de leur tête te dira laquelle.");
+                    lines.Add("Apporte-leur ce qu'ils demandent, ils te paieront bien. Et une île où l'on mange du poisson frais, c'est une île qui revit.");
+                    lines.Add("(Les commandes du jour s'affichent dans ton journal, avec les quêtes quotidiennes.)");
+                    IntroQuest.MarkOrdersExplained();
                 }
             }
             else if (names.Count > 0)
@@ -522,6 +542,59 @@ namespace FishAndChill.Villagers
         /// Étape 3 : après l'appât, le mérou paon. Il ne dit pas qu'il sort la nuit : il renvoie au carnet (le nom y apparaît,
         /// <see cref="IntroQuest.Named"/>), où l'heure est écrite. La fin de l'introduction (clé de la maison) viendra plus tard.
         /// </summary>
+        private static void AskGranny(List<string> lines)
+        {
+            lines.Add("Au fait, tu connais Mamie Rose ? Elle vit dans la chaumière. Depuis que les pêcheurs sont partis, plus personne ne lui apporte de poisson frais...");
+            lines.Add("Va donc la voir. Ça lui ferait tellement plaisir.");
+            lines.Add("(Nouvel objectif : rendre visite à Mamie Rose.)");
+            IntroQuest.MarkGrannyAsked();
+        }
+
+        /// <summary>
+        /// Mamie Rose pendant la quête « Introduction » : elle demande un perroquet commun, puis le prend (sauf le premier
+        /// de l'espèce, à garder pour l'aquarium) et renvoie au conservateur. Vrai si elle a parlé de la quête.
+        /// </summary>
+        private bool GrannyLines(List<string> pages, bool firstMeeting)
+        {
+            if (!IntroQuest.GrannyWaiting || _progress == null) return false;
+            FishSpecies fish = FindSpecies(IntroQuest.GrannyFish);
+            string name = fish != null ? SpeciesGrammar.Lower(fish.CommonName) : "perroquet commun";
+            bool feminine = fish != null && fish.Feminine;
+            string a = feminine ? "une" : "un", that = feminine ? "cette" : "ce", first = feminine ? "première" : "premier";
+            if (!firstMeeting) pages.Clear();
+            if (!IntroQuest.GrannyVisited)
+            {
+                pages.Add("Le conservateur t'envoie ? Un pêcheur, sur Mahana... Ça alors ! Ça fait des années que je n'ai pas cuisiné un bon poisson.");
+                pages.Add($"Tu m'apporterais {a} {name} ? Mon défunt mari en pêchait tous les dimanches. Je le faisais griller avec du citron vert...");
+                pages.Add($"(Nouvel objectif : apporter {a} {name} à Mamie Rose.)");
+                IntroQuest.MarkGrannyVisited();
+                return true;
+            }
+
+            bool exposed = _progress.Aquarium != null && _progress.Aquarium.Contains(IntroQuest.GrannyFish);
+            int slot = RequestRules.DeliverySlot(_progress.Bag.Fish, IntroQuest.GrannyFish, exposed);
+            if (slot >= 0)
+            {
+                int reward = fish != null ? RequestRules.Reward(fish.BasePrice, fish.Rarity) : 20;
+                _progress.Bag.RemoveAt(slot);
+                _progress.Wallet.Add(reward);
+                pages.Add($"{(feminine ? "Une" : "Un")} {name} ! Oh, mon petit... Tu me rappelles de si bons souvenirs.");
+                pages.Add($"Tiens, pour ta peine. Et va remercier le conservateur de ma part, veux-tu ? (+{reward} pièces)");
+                pages.Add("(Nouvel objectif : retourner voir le conservateur.)");
+                IntroQuest.MarkGrannyServed();
+            }
+            else if (slot == RequestRules.KeepForAquarium)
+            {
+                pages.Add($"C'est ton {first} {name} ? Alors garde-le pour l'aquarium, mon petit : le conservateur serait si content ! Rapporte-m'en un autre.");
+            }
+            else
+            {
+                pages.Add($"Alors, {that} {name} ? Mon citron vert t'attend !");
+            }
+
+            return true;
+        }
+
         private static void AskNightFish(List<string> lines, string bait)
         {
             int number = Object.FindAnyObjectByType<UI.FishIndex>() is UI.FishIndex index ? index.NumberOf(IntroQuest.NightFish) : 0;
@@ -593,7 +666,9 @@ namespace FishAndChill.Villagers
         // ---------- Commandes ----------
 
         /// <summary>L'espèce demandée par la commande en cours (null s'il n'y en a pas).</summary>
-        public FishSpecies RequestedSpecies => _request != null && _request.IsOpen ? FindSpecies(_request.SpeciesId) : null;
+        public FishSpecies RequestedSpecies =>
+            _request != null && _request.IsOpen && !(IntroQuest.GrannyWaiting && _profile != null && _profile.Id == IntroQuest.Granny)
+                ? FindSpecies(_request.SpeciesId) : null;
 
         /// <summary>Son portrait de face (pour la liste des quêtes).</summary>
         public Sprite Portrait => _sprites != null ? _sprites.Down[0] : null;

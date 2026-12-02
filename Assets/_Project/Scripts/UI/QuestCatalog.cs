@@ -81,12 +81,18 @@ namespace FishAndChill.UI
                     : !bait ? "Vends tes doublons au marchand, puis achète-lui cet appât (« Acheter », rayon « Leurres »)."
                     : !asked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
                     : !nightFish ? "Le conservateur t'a conseillé de lire ce que ton carnet dit du mérou paon."
-                    : "Le mérou paon nage dans le grand bassin.",
+                    : !IntroQuest.GrannyAsked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
+                    : !IntroQuest.GrannyServed ? "Mamie Rose vit dans la chaumière, de 10 h à 17 h devant chez elle."
+                    : !IntroQuest.OrdersExplained ? "Le conservateur t'attend dans le grand hall de l'aquarium."
+                    : "Chaque jour, les habitants ont une envie de poisson : regarde les bulles au-dessus de leur tête.",
             };
             intro.Step($"Rapporter {need} espèces différentes au conservateur   {Mathf.Min(shown, need)} / {need}", species)
                 .Step($"Acheter « {IntroQuest.SecondBaitName(progress)} » au marchand", bait, species)
                 .Step("Retourner voir le conservateur", IntroQuest.NightFishAsked, species && bait)
-                .Step("Pêcher un mérou paon et le rapporter au conservateur", nightFish, IntroQuest.NightFishAsked);
+                .Step("Pêcher un mérou paon et le rapporter au conservateur", nightFish, IntroQuest.NightFishAsked)
+                .Step("Rendre visite à Mamie Rose", IntroQuest.GrannyVisited, IntroQuest.GrannyAsked)
+                .Step("Apporter un perroquet commun à Mamie Rose", IntroQuest.GrannyServed, IntroQuest.GrannyVisited)
+                .Step("Retourner voir le conservateur", IntroQuest.OrdersExplained, IntroQuest.GrannyServed);
             if (!introDone)
             {
                 list.Add(intro);
