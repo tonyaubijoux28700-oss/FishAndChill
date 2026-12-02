@@ -382,11 +382,13 @@
 - **Arrivée sur Mahana** (`Story/IntroScene` sur « Partie », chemin `Story/IntroPath`) : au début d'une nouvelle partie
   (pas de sauvegarde chargée), le noir se dissipe sur un coin isolé de la plage (la case du bord de mer la plus éloignée
   de l'aquarium, à moins de 60 pas de sa porte), le pêcheur gît sur le ventre, la tête vers la mer et tout le corps sur le
-  sable (le sprite de dos tourné d'un quart de tour), deux bernard-l'hermite trottinent autour. Le conservateur arrive par
-  le chemin (`Villager.BeginScript` / `ScriptWalk` / `EndScript`), les crabes filent, il le réveille (scène
+  sable (le sprite de dos tourné d'un quart de tour), deux bernard-l'hermite trottinent autour. Fondu de 6 s. Pendant
+  toute la scène : pas de pêche (Espace ne lance rien, la canne n'est pas encore donnée) et pas d'interface (sac, carte,
+  journal, infos du prototype masqués et leurs touches coupées, rendus par `Finish`). Le conservateur part hors champ
+  (une demi-largeur d'écran + 4 cases) : on le voit arriver par le chemin (`Villager.BeginScript` / `ScriptWalk` / `EndScript`), les crabes filent, il le réveille (scène
   `DialogueBox.OpenScene` : un orateur et un portrait par réplique, orateur vide = pensée du pêcheur sans bandeau), puis
   l'emmène jusqu'à l'aquarium en s'arrêtant quand le joueur est à plus de 4,5 cases ; il entre le premier, et dans le hall
-  il présente ses bassins vides. Ensuite le conservateur est « rencontré » (quête « Remplir l'aquarium »). Répliques
+  il présente ses bassins vides et donne sa vieille canne. Ensuite le conservateur est « rencontré » (quête « Remplir l'aquarium »). Répliques
   provisoires du premier jet validé.
 - **Écran titre** (`UI/TitleScreen`, objet « Partie », canvas ordre 30) : posé sur l'île vivante au lancement, masque
   les autres interfaces et bloque le jeu. Logo « Fish & Chill » qui flotte, 3 cartes « Partie 1/2/3 » (zone, espèces

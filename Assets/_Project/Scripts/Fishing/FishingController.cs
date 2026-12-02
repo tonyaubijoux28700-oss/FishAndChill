@@ -217,6 +217,13 @@ namespace FishAndChill.Fishing
             {
                 return;
             }
+
+            // L'arrivée sur Mahana : pas encore de canne (le conservateur la donne à l'aquarium).
+            if (FishAndChill.Story.IntroScene.Playing)
+            {
+                return;
+            }
+
             if (State == FishingState.BagFull)
             {
                 int slot = FishingInput.SlotPressedThisFrame();

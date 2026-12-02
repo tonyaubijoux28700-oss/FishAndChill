@@ -66,6 +66,7 @@ namespace FishAndChill.Story
             _black.color = Color.black;
             yield return null;   // que les habitants aient pris leur place
             yield return null;
+            HideInterface();
 
             List<Vector2> path = IntroPath.Find(_map, _aquarium.OutsideDoor);
             if (path == null || path.Count < 8)
@@ -83,12 +84,24 @@ namespace FishAndChill.Story
             _player.transform.rotation = Quaternion.Euler(0f, 0f, lying);
             var crabs = new List<Crab> { MakeCrab(spot + new Vector2(1.3f, 0.4f), 0f), MakeCrab(spot + new Vector2(-0.6f, -0.9f), 2.1f) };
 
-            // Le conservateur se promène un peu plus loin sur le chemin.
-            int start = Mathf.Min(14, path.Count - 1);
+            // Le conservateur se promène plus loin sur le chemin, hors de l'écran : on le voit arriver.
+            Camera view = Camera.main;
+            float offScreen = view != null ? view.orthographicSize * Mathf.Max(1f, view.aspect) + 4f : 16f;
+            int start = path.Count - 1;
+            for (int i = 3; i < path.Count; i++)
+            {
+                if (Vector2.Distance(path[i], spot) > offScreen)
+                {
+                    start = i;
+                    break;
+                }
+            }
+
             _curator.BeginScript(path[start]);
             _curator.ScriptFace(path[start - 1] - path[start]);
 
-            yield return Fade(1f, 0f, 3f, crabs);
+            yield return Fade(1f, 0f, 6f, crabs);
+            yield return Wait(1.5f, crabs);
             yield return Wait(0.8f, crabs);
             yield return Say(crabs, null, "(Le bruit des vagues... Tout tourne...)");
 
@@ -131,7 +144,7 @@ namespace FishAndChill.Story
                 null, "(Rien. Le vide. Juste le sel sur les lèvres.)",
                 Curator, "Rien du tout ? Bon... Ça reviendra. Ici, on dit que la mer prend, et que la mer rend.",
                 Curator, "Pardon, je ne me suis pas présenté : je suis le conservateur de l'aquarium de Mahana. Enfin... d'un aquarium presque vide.",
-                Curator, "Tiens, regarde : la mer t'a laissé ça aussi. Et tu as des mains de pêcheur, toi. Je me trompe ?",
+                Curator, "En tout cas, tu as des mains de pêcheur, toi. Je me trompe ?",
                 Curator, "Viens, suis-moi. J'ai quelque chose à te montrer.");
             foreach (Crab crab in crabs) if (crab.Renderer != null) Destroy(crab.Renderer.gameObject);
 
@@ -175,6 +188,8 @@ namespace FishAndChill.Story
                 Curator, "Voilà. L'aquarium de Mahana.",
                 Curator, "Autrefois, les visiteurs venaient du monde entier. Aujourd'hui, mes bassins prennent la poussière, et plus personne ne pêche pour moi.",
                 Curator, "Dix salles, une pour chaque coin du monde... et pas un seul poisson.",
+                Curator, "Tiens, prends ma vieille canne. Elle dormait dans un placard... Elle sera mieux entre tes mains.",
+                null, "(Tu reçois une canne à pêche.)",
                 Curator, "Si tu attrapes quelque chose, rapporte-le-moi : je l'installerai dans son bassin. Chaque poisson compte.",
                 null, "(Nouvelle quête : Remplir l'aquarium.)");
             _curator.EndScript(hall);
@@ -191,7 +206,44 @@ namespace FishAndChill.Story
             _black.color = Color.clear;
             _lockPlayer = false;
             _player.Locked = false;
+            ShowInterface();
             Playing = false;
+        }
+
+        // ---------- Interface cachée pendant la scène ----------
+
+        private static readonly string[] HiddenCanvases =
+        {
+            "Interface (prototype)", "Interface du sac", "Carte (minimap)", "Journal de quêtes - Interface",
+        };
+
+        private readonly List<GameObject> _hiddenCanvases = new List<GameObject>();
+        private readonly List<Behaviour> _pausedUi = new List<Behaviour>();
+
+        /// <summary>Ni sac, ni carte, ni journal, ni pièces pendant la scène (leurs touches non plus).</summary>
+        private void HideInterface()
+        {
+            foreach (Canvas canvas in FindObjectsByType<Canvas>())
+            {
+                if (System.Array.IndexOf(HiddenCanvases, canvas.gameObject.name) < 0 || !canvas.gameObject.activeSelf) continue;
+                canvas.gameObject.SetActive(false);
+                _hiddenCanvases.Add(canvas.gameObject);
+            }
+
+            foreach (Behaviour ui in new Behaviour[] { FindAnyObjectByType<InventoryHud>(), FindAnyObjectByType<QuestJournal>(), FindAnyObjectByType<Minimap>() })
+            {
+                if (ui == null || !ui.enabled) continue;
+                ui.enabled = false;
+                _pausedUi.Add(ui);
+            }
+        }
+
+        private void ShowInterface()
+        {
+            foreach (GameObject canvas in _hiddenCanvases) if (canvas != null) canvas.SetActive(true);
+            foreach (Behaviour ui in _pausedUi) if (ui != null) ui.enabled = true;
+            _hiddenCanvases.Clear();
+            _pausedUi.Clear();
         }
 
         /// <summary>Vers la mer : la moyenne des directions où l'on trouve de l'eau, à deux cases et demie.</summary>
