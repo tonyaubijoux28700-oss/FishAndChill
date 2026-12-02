@@ -91,6 +91,16 @@ namespace FishAndChill.Editor
             new Prop("Lanterne de soie", AquariumHaLongArt.SilkLantern, 22.7f, 8.4f, 0.5f, 0.3f),
         };
 
+        /// <summary>Salle de la banquise : cabane de pêche miniature devant le bassin, inukshuks, lampes à huile.</summary>
+        public static readonly Prop[] Ice =
+        {
+            new Prop("Cabane de pêche miniature", AquariumIceArt.ShackModel, 12f, 2.4f, 2.4f, 0.6f),
+            new Prop("Inukshuk", AquariumIceArt.InukshukStatue, 5f, 8.2f, 1.6f, 0.5f),
+            new Prop("Inukshuk", AquariumIceArt.InukshukStatue, 19f, 8.2f, 1.6f, 0.5f),
+            new Prop("Lampe à huile", AquariumIceArt.OilLamp, 1.3f, 8.4f, 0.5f, 0.3f),
+            new Prop("Lampe à huile", AquariumIceArt.OilLamp, 22.7f, 8.4f, 0.5f, 0.3f),
+        };
+
         /// <summary>Salle des fjords : poêle à bois et tonneau au filet devant le bassin, lampes-tempête, bouée.</summary>
         public static readonly Prop[] Fjord =
         {

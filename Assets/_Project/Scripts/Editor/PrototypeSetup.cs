@@ -766,7 +766,7 @@ namespace FishAndChill.Editor
             // L'ascenseur de l'aquarium : la zone de chaque étage (même ordre que AquariumBuilding.Floors) et le panneau.
             var floorsSo = new SerializedObject(aquarium);
             SerializedProperty floorZones = floorsSo.FindProperty("_floorZones");
-            FishingZone[] byFloor = { zone, lakeZone, amazonZone, japanZone, reefZone, atollZone, skeletonZone, fjordZone, haLongZone };
+            FishingZone[] byFloor = { zone, lakeZone, amazonZone, japanZone, reefZone, atollZone, skeletonZone, fjordZone, haLongZone, iceZone };
             floorZones.arraySize = byFloor.Length;
             for (int i = 0; i < byFloor.Length; i++)
             {

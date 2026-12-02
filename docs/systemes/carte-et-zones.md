@@ -169,7 +169,7 @@
   (`World/IceHoles`, logique `IceHoleField`) : pas d'eau devant soi sur la glace, l'action perce un trou à la tarière
   (1,4 s, 1,1 case devant), puis le lancer va droit dans le trou visé (`FishingController.ExtraCastTarget`,
   `NoWaterAhead`) ; 4 trous au plus, ils regèlent au bout de 3 minutes. 13 poissons (`ArcticFishArt`) et 6 bêtes à
-  l'épuisette (`ArcticNetArt`). Pas encore de salle à l'aquarium, de flaque dessinée ni de légende.
+  l'épuisette (`ArcticNetArt`). Salle à l'aquarium (10e étage : `AquariumIceArt`, bassin d'eau glacée sous un plafond de glace, cabane miniature, inukshuks, lampes à huile). Pas encore de flaque dessinée ni de légende.
   `MapSetup.BuildDock` refuse un ponton vers le côté (la recherche de l'eau ne finirait jamais).
 - **Voyage** (`World/ZoneTravel`, `UI/TravelMenu`, objet « Partie ») : un **ponton** par zone (`MapSetup.BuildDock`,
   2 cases × 6, praticable au-dessus de l'eau via `WorldMap._staticWalkable`). **Le même ponton dans toutes les zones**

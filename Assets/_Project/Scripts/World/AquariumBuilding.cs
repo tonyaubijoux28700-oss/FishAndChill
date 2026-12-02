@@ -19,6 +19,7 @@ namespace FishAndChill.World
     /// - la salle Maldives (24×18 cases) : pavillon sur pilotis au plancher vitré, bassin d'océan profond ;
     /// - la salle Côte des Squelettes (24×18 cases), ensuite : cale de cargo, hublots sur la brume, bassin froid et kelp.
     /// - la salle des fjords de Norvège (24×18 cases), au bout : cabane de pêcheur en rondins, bassin d'eau froide aux laminaires.
+    /// - la salle de la banquise (24×18 cases), tout au bout : plancher de bouleau, bassin d'eau glacée sous un plafond de glace.
     /// Chaque bassin montre les espèces de sa zone. Devant l'un ou l'autre, E dépose le sac : chaque nouvelle espèce entre,
     /// une espèce déjà exposée ne change plus (la taille ne compte pas) ; les doublons restent dans le sac.
     /// </summary>
@@ -42,7 +43,9 @@ namespace FishAndChill.World
         public const float FjordRoomX = SkeletonRoomX + SkeletonRoomWidth + PassageWidth;
         public const float HaLongRoomWidth = 24f;
         public const float HaLongRoomX = FjordRoomX + FjordRoomWidth + PassageWidth;
-        public const float InteriorWidth = HaLongRoomX + HaLongRoomWidth;
+        public const float IceRoomWidth = 24f;
+        public const float IceRoomX = HaLongRoomX + HaLongRoomWidth + PassageWidth;
+        public const float InteriorWidth = IceRoomX + IceRoomWidth;
         public const float InteriorHeight = 18f;
 
         /// <summary>Haut du sol : au-delà commencent les bassins.</summary>
@@ -62,6 +65,7 @@ namespace FishAndChill.World
         public static readonly Rect SkeletonTank = new Rect(SkeletonRoomX + 2.4f, 12.4f, SkeletonRoomWidth - 4.8f, 4.4f);
         public static readonly Rect FjordTank = new Rect(FjordRoomX + 2.4f, 12.4f, FjordRoomWidth - 4.8f, 4.4f);
         public static readonly Rect HaLongTank = new Rect(HaLongRoomX + 2.4f, 12.4f, HaLongRoomWidth - 4.8f, 4.4f);
+        public static readonly Rect IceTank = new Rect(IceRoomX + 2.4f, 12.4f, IceRoomWidth - 4.8f, 4.4f);
 
         /// <summary>
         /// Les étages : le hall au rez-de-chaussée, puis une salle par zone. Les salles restent côte à côte dans le monde,
@@ -78,6 +82,7 @@ namespace FishAndChill.World
             new Rect(SkeletonRoomX, 0f, SkeletonRoomWidth, InteriorHeight),
             new Rect(FjordRoomX, 0f, FjordRoomWidth, InteriorHeight),
             new Rect(HaLongRoomX, 0f, HaLongRoomWidth, InteriorHeight),
+            new Rect(IceRoomX, 0f, IceRoomWidth, InteriorHeight),
         };
 
         /// <summary>
@@ -95,6 +100,7 @@ namespace FishAndChill.World
             new Vector2(SkeletonRoomX + SkeletonRoomWidth * 0.5f, 0f),
             new Vector2(FjordRoomX + FjordRoomWidth * 0.5f, 0f),
             new Vector2(HaLongRoomX + HaLongRoomWidth * 0.5f, 0f),
+            new Vector2(IceRoomX + IceRoomWidth * 0.5f, 0f),
         };
 
         /// <summary>Colonnes à méduses (pied, relatif au coin de la salle).</summary>
@@ -215,7 +221,7 @@ namespace FishAndChill.World
                     || (feet.x >= AmazonTank.xMin && feet.x <= AmazonTank.xMax) || (feet.x >= JapanTank.xMin && feet.x <= JapanTank.xMax)
                     || (feet.x >= ReefTank.xMin && feet.x <= ReefTank.xMax) || (feet.x >= AtollTank.xMin && feet.x <= AtollTank.xMax)
                     || (feet.x >= SkeletonTank.xMin && feet.x <= SkeletonTank.xMax) || (feet.x >= FjordTank.xMin && feet.x <= FjordTank.xMax)
-                    || (feet.x >= HaLongTank.xMin && feet.x <= HaLongTank.xMax);
+                    || (feet.x >= HaLongTank.xMin && feet.x <= HaLongTank.xMax) || (feet.x >= IceTank.xMin && feet.x <= IceTank.xMax);
             }
         }
 
