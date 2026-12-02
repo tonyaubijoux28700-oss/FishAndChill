@@ -167,7 +167,7 @@ namespace FishAndChill.UI
             if (scoped)
             {
                 _weatherLayer.SetParent(_scope.transform, false);
-                _weatherLayer.SetSiblingIndex(_scopeMaskImage.transform.GetSiblingIndex());
+                _scopeMaskImage.transform.SetAsLastSibling();   // le cercle reste par-dessus, même si la lunette est rouverte
             }
             else
             {
@@ -285,6 +285,7 @@ namespace FishAndChill.UI
                 float before = _shadowClock;
                 _shadowClock += dt;
                 if (before < 0f && _shadowClock >= 0f) _shadowX = _pan + ViewWidth * 0.5f - ShadowTime * ShadowSpeed * 0.45f;
+                if (before < ShadowTime * 0.3f && _shadowClock >= ShadowTime * 0.3f) Story.IntroQuest.MarkLegendSeen();   // vue, même si on recule avant la fin
                 if (_shadowClock >= ShadowTime)
                 {
                     _shadowClock = float.NaN;

@@ -50,17 +50,20 @@ namespace FishAndChill.UI
             public Text Title;
         }
 
-        /// <summary>Au-delà de six étapes (une par salle de l'aquarium), elles passent sur deux colonnes.</summary>
-        private const int MaxSteps = 12;
+        /// <summary>
+        /// Les étapes, en une colonne dans une fenêtre de <see cref="VisibleSteps"/> lignes : au-delà, elles défilent
+        /// (molette, stick droit), et la fiche s'ouvre sur la première étape pas encore faite.
+        /// </summary>
+        private const int MaxSteps = 16;
+        private const int VisibleSteps = 5;
+        private const float StepHeight = 62f;
+        private const float StepsTop = 101f;   // haut de la fenêtre des étapes, dans la fiche
 
-        private static void PlaceStep(StepView view, int i, int count)
+        private static void PlaceStep(StepView view, int i)
         {
-            bool twoColumns = count > 6;
-            int rows = twoColumns ? (count + 1) / 2 : count;
-            int column = twoColumns ? i / rows : 0, row = twoColumns ? i % rows : i;
-            float y = 70f - row * 62f, gemX = -440f + column * 500f, width = twoColumns ? 440f : 760f;
-            UiFactory.Center(view.Gem.rectTransform, new Vector2(gemX, y), new Vector2(34f, 34f));
-            UiFactory.Center(view.Label.rectTransform, new Vector2(gemX + 20f + width * 0.5f, y), new Vector2(width, 40f));
+            float y = -StepHeight * 0.5f - i * StepHeight;
+            UiFactory.Center(view.Gem.rectTransform, new Vector2(-440f, y), new Vector2(34f, 34f));
+            UiFactory.Center(view.Label.rectTransform, new Vector2(-420f + 20f + 430f, y), new Vector2(860f, 40f));
         }
 
         private sealed class StepView
@@ -75,6 +78,12 @@ namespace FishAndChill.UI
         private readonly Image[] _tabs = new Image[3];
         private readonly List<Row> _rows = new List<Row>();
         private readonly List<StepView> _steps = new List<StepView>();
+        private RectTransform _stepsView;
+        private RectTransform _stepsContent;
+        private Text _stepsHint;
+        private float _stepScroll;
+        private float _stepScrollMax;
+        private float _stickRepeat;
         private readonly List<Image> _pearls = new List<Image>();
         private GameObject _detail;
         private Image _picture;
@@ -150,6 +159,19 @@ namespace FishAndChill.UI
             if (tab != 0) ShowTab((_tab + tab + 3) % 3);
             else if (row != 0 && _quests.Count > 0) Select((_selected + row + _quests.Count) % _quests.Count);
 
+            if (_detail.activeSelf && _stepScrollMax > 0f)
+            {
+                float wheel = mouse != null ? mouse.scroll.ReadValue().y : 0f;
+                if (wheel != 0f) ScrollSteps(-Mathf.Sign(wheel));
+                float stick = g != null ? g.rightStick.ReadValue().y : 0f;
+                _stickRepeat -= Time.unscaledDeltaTime;
+                if (Mathf.Abs(stick) > 0.5f && _stickRepeat <= 0f)
+                {
+                    ScrollSteps(-Mathf.Sign(stick));
+                    _stickRepeat = 0.18f;
+                }
+            }
+
             for (int i = 0; i < _tabs.Length; i++)
             {
                 bool over = Over(_tabs[i].rectTransform, p);
@@ -198,6 +220,13 @@ namespace FishAndChill.UI
             Select(Mathf.Clamp(_selected, 0, Mathf.Max(0, _quests.Count - 1)));
         }
 
+
+        /// <summary>Fait défiler les étapes d'une ligne par cran (négatif : vers le haut), en restant calé sur les lignes.</summary>
+        private void ScrollSteps(float rows)
+        {
+            _stepScroll = Mathf.Clamp(_stepScroll + rows * StepHeight, 0f, _stepScrollMax);
+            _stepsContent.anchoredPosition = new Vector2(0f, _stepScroll);
+        }
         private void Select(int index)
         {
             _selected = index;
@@ -231,13 +260,20 @@ namespace FishAndChill.UI
                 view.Gem.gameObject.SetActive(shown);
                 view.Label.gameObject.SetActive(shown);
                 if (!shown) continue;
-                PlaceStep(view, i, q.Steps.Count);
                 QuestStep step = q.Steps[i];
                 view.Gem.color = step.Done ? Gold : step.Reached ? Blue : Grey;
                 view.Label.text = step.Reached ? step.Text : "???";
                 view.Label.color = step.Done ? Gold : step.Reached ? Text : Muted;
             }
 
+
+            // Plus d'étapes que la fenêtre : elles défilent ; on ouvre sur la première pas encore faite.
+            _stepScrollMax = Mathf.Max(0, q.Steps.Count - VisibleSteps) * StepHeight;
+            int open = q.Steps.FindIndex(s => !s.Done);
+            if (open < 0) open = q.Steps.Count - 1;
+            _stepScroll = Mathf.Clamp((open - (VisibleSteps - 2)) * StepHeight, 0f, _stepScrollMax);
+            _stepsHint.gameObject.SetActive(_stepScrollMax > 0f);
+            ScrollSteps(0f);
             _note.text = q.Note ?? string.Empty;
             for (int i = 0; i < _pearls.Count; i++)
             {
@@ -328,26 +364,38 @@ namespace FishAndChill.UI
             UiFactory.Center(_title.rectTransform, new Vector2(100f, 220f), new Vector2(760f, 46f));
             _where = UiFactory.Label(d, "Où", 22, TextAnchor.MiddleLeft, Muted);
             UiFactory.Center(_where.rectTransform, new Vector2(100f, 178f), new Vector2(760f, 30f));
+            // La fenêtre des étapes (elles défilent au-delà de VisibleSteps lignes), et ce qui défile dedans.
+            var stepsView = new GameObject("Étapes", typeof(RectTransform), typeof(RectMask2D)).GetComponent<RectTransform>();
+            stepsView.SetParent(d, false);
+            UiFactory.Center(stepsView, new Vector2(0f, StepsTop - VisibleSteps * StepHeight * 0.5f), new Vector2(1040f, VisibleSteps * StepHeight));
+            _stepsContent = new GameObject("Liste des étapes", typeof(RectTransform)).GetComponent<RectTransform>();
+            _stepsContent.SetParent(stepsView, false);
+            _stepsContent.anchorMin = _stepsContent.anchorMax = new Vector2(0.5f, 1f);
+            _stepsContent.pivot = new Vector2(0.5f, 1f);
+            _stepsContent.sizeDelta = new Vector2(1040f, 0f);
+            _stepsView = stepsView;
             for (int i = 0; i < MaxSteps; i++)
             {
                 var view = new StepView();
-                float y = 70f - i * 62f;
-                view.Gem = UiFactory.Plain(d, $"Étape {i + 1}", Color.white);
+                view.Gem = UiFactory.Plain(_stepsContent, $"Étape {i + 1}", Color.white);
                 view.Gem.sprite = gem;
-                UiFactory.Center(view.Gem.rectTransform, new Vector2(-440f, y), new Vector2(34f, 34f));
-                view.Label = UiFactory.Label(d, $"Texte de l'étape {i + 1}", 26, TextAnchor.MiddleLeft, Text);
-                UiFactory.Center(view.Label.rectTransform, new Vector2(-40f, y), new Vector2(760f, 40f));
+                view.Label = UiFactory.Label(_stepsContent, $"Texte de l'étape {i + 1}", 26, TextAnchor.MiddleLeft, Text);
+                PlaceStep(view, i);
                 _steps.Add(view);
             }
 
             // La rangée des perles de Chiyo, au bout de l'étape des perles.
             for (int i = 0; i < PearlLore.Count; i++)
             {
-                Image pearl = UiFactory.Plain(d, $"Perle {i + 1}", Color.white);
+                Image pearl = UiFactory.Plain(_stepsContent, $"Perle {i + 1}", Color.white);
                 pearl.sprite = PearlSprite.Get();
-                UiFactory.Center(pearl.rectTransform, new Vector2(150f + i * 40f, 70f - 62f), new Vector2(34f, 34f));
+                UiFactory.Center(pearl.rectTransform, new Vector2(150f + i * 40f, -StepHeight * 1.5f), new Vector2(34f, 34f));
                 _pearls.Add(pearl);
             }
+
+            _stepsHint = UiFactory.Label(d, "Défilement des étapes", 20, TextAnchor.MiddleRight, Muted);
+            UiFactory.Center(_stepsHint.rectTransform, new Vector2(80f, StepsTop + 22f), new Vector2(860f, 26f));
+            _stepsHint.text = "Molette : autres étapes";
 
             _note = UiFactory.Label(d, "Note", 23, TextAnchor.MiddleLeft, Gold);
             _note.horizontalOverflow = HorizontalWrapMode.Wrap;
