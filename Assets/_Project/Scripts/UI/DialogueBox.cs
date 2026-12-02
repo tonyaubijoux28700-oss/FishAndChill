@@ -10,7 +10,8 @@ namespace FishAndChill.UI
     /// Parler aux habitants : près de l'un d'eux (dehors, ou chez lui quand on est dans sa maison), une invite
     /// « E : parler à … » ; E ouvre une boîte de dialogue en bas de l'écran (cadre de la charte, bandeau à son nom)
     /// avec ses répliques (<see cref="Villager.Talk"/>). E ou Espace : suite, Échap : fermer. Le joueur ne bouge pas
-    /// pendant la conversation, et le sac ne s'ouvre pas tant qu'un habitant est à portée (<see cref="Busy"/>).
+    /// pendant la conversation, et le sac ne s'ouvre pas tant qu'un habitant est à portée (<see cref="Busy"/>). Portrait de
+    /// celui qui parle à gauche (pas pour une scène écrite), texte qui s'écrit lettre par lettre (E ou Espace : tout d'un coup).
     /// </summary>
     public sealed class DialogueBox : MonoBehaviour
     {
@@ -22,6 +23,10 @@ namespace FishAndChill.UI
         private Text _name;
         private Text _line;
         private Text _hint;
+        private GameObject _portraitFrame;
+        private Image _portrait;
+        private float _typed;
+        private const float LettersPerSecond = 45f;
         private Villager _speaker;
         private Villager _nearest;
         private string[] _lines;
@@ -49,6 +54,7 @@ namespace FishAndChill.UI
             {
                 Busy = true;
                 _prompt.gameObject.SetActive(false);
+                Type();
                 if (Time.frameCount == _openedFrame) return;
                 if (PauseInput.TogglePressedThisFrame() || PauseInput.BackPressedThisFrame()) Close();
                 else if (InteractInput.PressedThisFrame() || PauseInput.ConfirmPressedThisFrame()) Next();
@@ -101,6 +107,7 @@ namespace FishAndChill.UI
             _index = 0;
             _openedFrame = Time.frameCount;
             _name.text = villager.DisplayName;
+            SetPortrait(villager.Portrait);
             _box.SetActive(true);
             if (_player != null) _player.Locked = true;
             Busy = true;
@@ -116,6 +123,7 @@ namespace FishAndChill.UI
             _index = 0;
             _openedFrame = Time.frameCount;
             _name.text = speaker;
+            SetPortrait(null);
             _box.SetActive(true);
             if (_player != null) _player.Locked = true;
             Busy = true;
@@ -124,6 +132,14 @@ namespace FishAndChill.UI
 
         private void Next()
         {
+            string full = _lines[_index];
+            if (_typed < full.Length)
+            {
+                _typed = full.Length;   // Espace : toute la réplique d'un coup
+                _line.text = full;
+                return;
+            }
+
             _index++;
             if (_index >= _lines.Length) Close();
             else ShowLine();
@@ -139,8 +155,27 @@ namespace FishAndChill.UI
 
         private void ShowLine()
         {
-            _line.text = _lines[_index];
+            _typed = 0f;
+            _line.text = string.Empty;
             _hint.text = _index < _lines.Length - 1 ? "E / Espace : suite   •   Échap : fermer" : "E / Espace : au revoir";
+        }
+
+        /// <summary>Le texte s'écrit lettre par lettre.</summary>
+        private void Type()
+        {
+            string full = _lines[_index];
+            if (_typed >= full.Length) return;
+            _typed = Mathf.Min(full.Length, _typed + Time.unscaledDeltaTime * LettersPerSecond);
+            _line.text = full.Substring(0, (int)_typed);
+        }
+
+        /// <summary>Le portrait de celui qui parle, à gauche ; sans portrait, le texte prend toute la largeur.</summary>
+        private void SetPortrait(Sprite sprite)
+        {
+            bool shown = sprite != null;
+            _portraitFrame.SetActive(shown);
+            _portrait.sprite = sprite;
+            UiFactory.Center(_line.rectTransform, new Vector2(shown ? 120f : 0f, 6f), new Vector2(shown ? 890f : 1130f, 130f));
         }
 
         private void BuildUi()
@@ -169,6 +204,15 @@ namespace FishAndChill.UI
             _line = UiFactory.Label(box.rectTransform, "Réplique", 30, TextAnchor.UpperLeft, new Color(0.96f, 0.94f, 0.88f));
             _line.horizontalOverflow = HorizontalWrapMode.Wrap;
             UiFactory.Center(_line.rectTransform, new Vector2(0f, 6f), new Vector2(1130f, 130f));
+
+            Image frame = UiFactory.Sliced(box.rectTransform, "Cadre du portrait", _skin != null ? _skin.Slot : null, new Color(0.14f, 0.20f, 0.30f));
+            _portraitFrame = frame.gameObject;
+            UiFactory.Center(frame.rectTransform, new Vector2(-480f, 4f), new Vector2(200f, 200f));
+            Image backdrop = UiFactory.Sliced(frame.rectTransform, "Fond", _skin != null ? _skin.WaterBackdrop : null, new Color(1f, 1f, 1f, 0.4f));
+            UiFactory.Center(backdrop.rectTransform, Vector2.zero, new Vector2(172f, 172f));
+            _portrait = UiFactory.Plain(frame.rectTransform, "Portrait", Color.white);
+            _portrait.preserveAspect = true;
+            UiFactory.Center(_portrait.rectTransform, new Vector2(0f, -4f), new Vector2(150f, 170f));
 
             _hint = UiFactory.Label(box.rectTransform, "Aide", 22, TextAnchor.MiddleRight, new Color(0.70f, 0.76f, 0.82f));
             UiFactory.Center(_hint.rectTransform, new Vector2(0f, -92f), new Vector2(1130f, 30f));

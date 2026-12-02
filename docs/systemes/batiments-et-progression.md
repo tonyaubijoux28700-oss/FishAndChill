@@ -172,7 +172,7 @@
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et
   celui qui n'est pas encore rentré rentre d'un coup chez lui (sauf en pleine conversation). Ils glissent le long des
   obstacles et sautent au but s'ils restent bloqués 1,5 s. Ils s'arrêtent et se tournent vers
-  le joueur quand il est tout près. **Dialogues** (`UI/DialogueBox`, objet « Partie », canvas ordre 14) : près d'un
+  le joueur quand il est tout près. **Dialogues** (`UI/DialogueBox`, objet « Partie », canvas ordre 14), portrait de celui qui parle à gauche et texte qui s'écrit lettre par lettre (E ou Espace : toute la réplique d'un coup) : près d'un
   habitant (dehors, ou chez lui quand on est dans sa maison), « E : parler à … » ; E ouvre une boîte en bas de l'écran
   (cadre de la charte, bandeau au nom), E / Espace : suite, Échap : fermer, joueur immobile. Répliques
   (`VillagerLines`, choisies par `VillagerDialogue`, testé) : la présentation au premier échange (rencontres retenues
