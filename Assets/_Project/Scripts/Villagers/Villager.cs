@@ -80,6 +80,8 @@ namespace FishAndChill.Villagers
         {
             _renderer = GetComponent<SpriteRenderer>();
             _random = new System.Random(_seed);
+            // Jamais sur l'eau : un coin préféré posé dans l'eau glisse sur la terre (ou le ponton) la plus proche.
+            _anchor = Standable(_anchor);
             if (_profile != null)
             {
                 _sprites = CharacterSprites.Build(_profile.Look, _profile.Extras);
@@ -119,7 +121,7 @@ namespace FishAndChill.Villagers
 
             // La nuit tombée, celui qui n'est pas encore rentré (trajet long, coincé) rentre d'un coup chez lui
             // (sauf en pleine conversation : il rentrera juste après).
-            if (_state != State.Home && !_talking && VillagerSchedule.IsDark(Hour))
+            if (_state != State.Home && !_talking && !Homeless && VillagerSchedule.IsDark(Hour))
             {
                 transform.position = DoorStep;
                 _state = State.Home;
@@ -188,7 +190,7 @@ namespace FishAndChill.Villagers
         }
 
         /// <summary>Dehors seulement aux heures de sortie, et jamais une fois la nuit tombée ; sans maison (le cartographe), toujours dehors.</summary>
-        private bool IsOutsideTime() => (_home == null && _indoor == null) || !VillagerSchedule.IsDark(Hour) && (_profile == null || VillagerSchedule.IsOutside(Hour, _profile.LeaveHour, _profile.HomeHour));
+        private bool IsOutsideTime() => Homeless || !VillagerSchedule.IsDark(Hour) && (_profile == null || VillagerSchedule.IsOutside(Hour, _profile.LeaveHour, _profile.HomeHour));
 
         private void BeginReturn()
         {
@@ -222,7 +224,28 @@ namespace FishAndChill.Villagers
         private Vector3 SpawnPoint()
         {
             Vector2 spot = _leader != null ? _anchor + _leaderOffset : _anchor;
-            return _map == null || _map.CanStandAt(spot, BodyRadius) ? (Vector3)spot : (Vector3)DoorStep;
+            return _map == null || _map.CanStandAt(spot, BodyRadius) ? (Vector3)spot : (Vector3)Standable(DoorStep);
+        }
+
+        /// <summary>Sans maison (le cartographe) : toujours dehors, il ne rentre jamais.</summary>
+        private bool Homeless => _home == null && _indoor == null;
+
+        /// <summary>Le point praticable (terre ou ponton) le plus proche, en cercles de plus en plus larges ; le point lui-même s'il l'est.</summary>
+        private Vector2 Standable(Vector2 point)
+        {
+            if (_map == null || _map.CanStandAt(point, BodyRadius)) return point;
+            for (float r = 0.5f; r <= 8f; r += 0.5f)
+            {
+                int steps = Mathf.CeilToInt(r * 8f);
+                for (int i = 0; i < steps; i++)
+                {
+                    float a = i * Mathf.PI * 2f / steps;
+                    Vector2 candidate = point + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;
+                    if (_map.CanStandAt(candidate, BodyRadius)) return candidate;
+                }
+            }
+
+            return point;
         }
 
         /// <summary>
@@ -236,7 +259,7 @@ namespace FishAndChill.Villagers
             float step = (_profile != null ? _profile.Speed : 1.6f) * dt;
             if (toTarget.magnitude <= Mathf.Max(step, 0.05f))
             {
-                transform.position = target;
+                if (_map == null || _map.CanStandAt(target, BodyRadius)) transform.position = target;   // jamais un dernier pas sur l'eau
                 _stuck = 0f;
                 return true;
             }
@@ -261,7 +284,7 @@ namespace FishAndChill.Villagers
             _stuck = 0f;
             if (forceArrive)
             {
-                transform.position = target;
+                transform.position = Standable(target);
                 return true;
             }
 
