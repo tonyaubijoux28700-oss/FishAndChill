@@ -74,6 +74,7 @@ namespace FishAndChill.Fishing
             _controller.Nibbled += OnNibbled;
             _controller.FishCaught += OnFishCaught;
             _controller.BottleFound += OnBottleFound;
+            _controller.EggFound += OnEggFound;
             _controller.FragmentFound += OnFragmentFound;
             _controller.TreasureMapFound += OnTreasureMapFound;
             _controller.TreasureDugUp += OnTreasureDugUp;
@@ -90,6 +91,7 @@ namespace FishAndChill.Fishing
             _controller.Nibbled -= OnNibbled;
             _controller.FishCaught -= OnFishCaught;
             _controller.BottleFound -= OnBottleFound;
+            _controller.EggFound -= OnEggFound;
             _controller.FragmentFound -= OnFragmentFound;
             _controller.TreasureMapFound -= OnTreasureMapFound;
             _controller.TreasureDugUp -= OnTreasureDugUp;
@@ -1187,6 +1189,16 @@ namespace FishAndChill.Fishing
             }
 
             ShowCatch(fish, isNew, bagFull);
+        }
+
+        private void OnEggFound(CaughtFish egg, bool kept)
+        {
+            RefreshHeader();
+            _bottleCard.Hide();
+            _fragmentCard.Hide();
+            PlayerProgress progress = _controller.Progress;
+            _catchCard.ShowEgg(kept, progress != null ? progress.Bag.Count : 0, progress != null ? progress.Bag.Capacity : 0);
+            _cardWasBagFull = false;
         }
 
         private void ShowCatch(CaughtFish fish, bool isNew, bool bagFull)

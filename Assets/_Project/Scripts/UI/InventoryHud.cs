@@ -423,7 +423,7 @@ namespace FishAndChill.UI
             }
 
             // Devant le lit, E fait dormir.
-            if (FishAndChill.World.HouseBuilding.PlayerAtBed)
+            if (FishAndChill.World.HouseBuilding.PlayerAtBed || FishAndChill.World.HouseBuilding.PlayerAtTank)
             {
                 return false;
             }
@@ -584,6 +584,20 @@ namespace FishAndChill.UI
                 }
 
                 CaughtFish fish = bag.Fish[i];
+                if (fish.IsEgg)
+                {
+                    // L'oeuf de poisson : il attend d'être posé dans le petit aquarium de la maison.
+                    Sprite egg = UiFactory.Skin != null ? UiFactory.Skin.FishEgg : null;
+                    slot.Fish.sprite = egg;
+                    slot.Fish.color = egg != null ? Color.white : new Color(1f, 0.7f, 0.34f);
+                    slot.Fish.rectTransform.sizeDelta = new Vector2(64f, 64f);
+                    slot.Name.text = "Oeuf de poisson";
+                    slot.Name.color = Color.white;
+                    slot.RarityStrip.color = new Color(1f, 0.7f, 0.34f);
+                    slot.Details.text = "Pour ton petit aquarium";
+                    continue;
+                }
+
                 slot.Fish.sprite = fish.Species.Sprite;
                 slot.Fish.color = fish.Species.Sprite != null ? Color.white : fish.Species.PlaceholderColor;
                 Vector2 pixels = fish.Species.Sprite != null ? fish.Species.Sprite.rect.size : new Vector2(2f, 1f);

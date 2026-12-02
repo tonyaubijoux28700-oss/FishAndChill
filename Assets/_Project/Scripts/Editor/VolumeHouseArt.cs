@@ -121,24 +121,7 @@ namespace FishAndChill.Editor
                 (x, y, c) => y > 23 ? Color.Lerp(c, White, 0.45f) : (x + y) % 5 == 0 ? Darker(c, 0.82f) : c);      // le poisson
             cv.Piece((x, y) => x > 212 && x < 226 && y > 14 && y < 17 && (x - 212) < (y - 14) * 6, C(0.30f, 0.50f, 0.60f), 3f);   // nageoire
             cv.Dot(209, 21, C(0.08f, 0.06f, 0.08f));
-            cv.Piece(Box(196, 44, 256, 49), woodDark, 2f);                                     // étagère
-            foreach ((int bx, int top, Color bc) in new[] { (200, 30, Red), (204, 32, blue), (208, 29, C(0.40f, 0.62f, 0.34f)), (212, 33, C(0.90f, 0.74f, 0.36f)) })
-            {
-                cv.Piece(Box(bx - 2, top, bx + 2, 44), bc, 1.5f);                              // livres
-            }
-
-            cv.Piece(Ellipse(228f, 37f, 8f, 7f), C(0.70f, 0.88f, 0.96f, 0.95f), 6f,
-                (x, y, c) => y > 34 ? C(0.36f, 0.66f, 0.86f) : c, 0.9f);                       // bocal
-            cv.Piece(Ellipse(227f, 39f, 2.5f, 1.5f), C(1f, 0.56f, 0.20f), 2f);                 // poisson rouge
-            cv.Piece(Union(Capsule(246f, 42f, 246f, 33f, 3.2f), Capsule(246f, 33f, 246f, 28f, 1.2f)), C(0.40f, 0.70f, 0.52f, 0.9f), 4f);   // bouteille
-            cv.Piece(Box(244, 32, 248, 38), C(0.95f, 0.90f, 0.74f), 1.5f);                     // le message
-
-            // Guirlande de flotteurs sur sa corde, au-dessus de la table.
-            cv.Piece((x, y) => x > 196 && x < 280 && Mathf.Abs(y - (50f + 6f * Mathf.Sin((x - 196) / 84f * Mathf.PI))) < 1f, rope, 1.5f);   // corde
-            foreach (float fx in new[] { 206f, 226f, 248f, 268f })
-            {
-                cv.Piece(Ellipse(fx, 52f + 6f * Mathf.Sin((fx - 196) / 84f * Mathf.PI), 3f, 3f), fx % 2 == 0 ? Red : White, 4f);
-            }
+            // Contre ce mur, sous le trophée : le meuble du petit aquarium (objet à part, HomeTankArt.Cabinet).
 
             // Canne à pêche accrochée au mur de gauche.
             cv.Piece(Capsule(8f, 58f, 34f, 6f, 1.1f), woodDark, 1f);
@@ -185,22 +168,22 @@ namespace FishAndChill.Editor
             foreach (float sx in new[] { 200f, 270f })
             {
                 bool left = sx < 236f;
-                cv.Piece(Box(sx - 8, 104, sx + 8, 122), wood, 4f, (x, y, c) => (y - 104) % 6 == 0 ? Darker(c, 0.8f) : c);   // assise
+                cv.Piece(Box(sx - 8, 124, sx + 8, 142), wood, 4f, (x, y, c) => (y - 124) % 6 == 0 ? Darker(c, 0.8f) : c);   // assise
                 float back = left ? sx - 8 : sx + 8;
-                cv.Piece(Box(back - 3, 94, back + 3, 124), woodDark, 3f);                                    // dossier
+                cv.Piece(Box(back - 3, 114, back + 3, 144), woodDark, 3f);                                    // dossier
             }
 
-            cv.Piece(Box(232, 116, 240, 136), woodDark, 2f);                                  // pied
-            cv.Piece(Ellipse(236f, 112f, 30f, 14f), White, 6f,
+            cv.Piece(Box(232, 136, 240, 156), woodDark, 2f);                                  // pied
+            cv.Piece(Ellipse(236f, 132f, 30f, 14f), White, 6f,
                 (x, y, c) => (((int)x / 6) + ((int)y / 6)) % 2 == 0 ? c : C(0.60f, 0.78f, 0.90f));         // nappe à carreaux
-            cv.Piece((x, y) => y > 112 && y < 128 && Mathf.Abs(x - 236f) < 30f - (y - 112) * 0.2f && !Ellipse(236f, 112f, 30f, 14f)(x, y), White, 3f,
+            cv.Piece((x, y) => y > 132 && y < 148 && Mathf.Abs(x - 236f) < 30f - (y - 132) * 0.2f && !Ellipse(236f, 132f, 30f, 14f)(x, y), White, 3f,
                 (x, y, c) => (((int)x / 6) + ((int)y / 6)) % 2 == 0 ? c : C(0.60f, 0.78f, 0.90f), 0.8f);   // retombée
-            cv.Piece(Ellipse(226f, 110f, 7f, 4f), White, 3f);                                  // assiette
-            cv.Piece(Ellipse(226f, 109f, 4f, 2f), C(0.92f, 0.58f, 0.40f), 2f);                 // un poisson grillé
-            cv.Piece(Ellipse(248f, 108f, 4f, 4f), C(0.88f, 0.88f, 0.86f), 3f);                 // tasse
-            cv.Dot(248, 104, C(0.55f, 0.36f, 0.22f));
-            cv.Piece(Union(Ellipse(238f, 104f, 3f, 4f), Box(237, 96, 239, 102)), C(0.96f, 0.94f, 0.86f), 3f);   // bougie
-            cv.Piece(Ellipse(238f, 95f, 1.5f, 2.2f), C(1f, 0.78f, 0.30f), 1f);
+            cv.Piece(Ellipse(226f, 130f, 7f, 4f), White, 3f);                                  // assiette
+            cv.Piece(Ellipse(226f, 129f, 4f, 2f), C(0.92f, 0.58f, 0.40f), 2f);                 // un poisson grillé
+            cv.Piece(Ellipse(248f, 128f, 4f, 4f), C(0.88f, 0.88f, 0.86f), 3f);                 // tasse
+            cv.Dot(248, 124, C(0.55f, 0.36f, 0.22f));
+            cv.Piece(Union(Ellipse(238f, 124f, 3f, 4f), Box(237, 116, 239, 122)), C(0.96f, 0.94f, 0.86f), 3f);   // bougie
+            cv.Piece(Ellipse(238f, 115f, 1.5f, 2.2f), C(1f, 0.78f, 0.30f), 1f);
 
             // ---------- Grande plante en pot dans le coin ----------
             cv.Piece(Union(Box(254, 78, 278, 98), Ellipse(266f, 78f, 13f, 3f)), C(0.80f, 0.44f, 0.30f), 4f,

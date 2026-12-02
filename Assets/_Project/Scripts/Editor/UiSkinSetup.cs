@@ -27,6 +27,7 @@ namespace FishAndChill.Editor
             Sprite water = PixelArt.Save($"{Folder}/FondEau.png", UiSkinArt.WaterBackdrop(), ppu, center, new Vector4(8, 8, 8, 8), FilterMode.Point);
             Sprite gem = PixelArt.Save($"{Folder}/Pierre.png", UiSkinArt.Gem(), ppu, center, Vector4.zero, FilterMode.Point);
             Sprite glow = PixelArt.Save($"{Folder}/Halo.png", UiSkinArt.Glow(), ppu, center, Vector4.zero, FilterMode.Bilinear);
+            Sprite egg = PixelArt.Save($"{Folder}/OeufDePoisson.png", HomeTankArt.Egg(), 16, new Vector2(0.5f, 0f), Vector4.zero, FilterMode.Point);
 
             // Police pixel art : rendu lissé. Le rendu « sans lissage » (Hinted Raster) déforme ses lettres
             // aux tailles de l'interface (« B » lu « G », « c » lu « o »).
@@ -51,6 +52,7 @@ namespace FishAndChill.Editor
             so.FindProperty("_waterBackdrop").objectReferenceValue = water;
             so.FindProperty("_gem").objectReferenceValue = gem;
             so.FindProperty("_glow").objectReferenceValue = glow;
+            so.FindProperty("_fishEgg").objectReferenceValue = egg;
             so.FindProperty("_font").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(skin);

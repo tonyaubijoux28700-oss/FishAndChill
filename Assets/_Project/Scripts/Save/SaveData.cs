@@ -91,6 +91,13 @@ namespace FishAndChill.Save
         /// <summary>Jour de la dernière prise dans la flaque de la grotte (-1 : jamais).</summary>
         public int CaveDay = -1;
 
+        /// <summary>Le petit aquarium de la maison : espèce du pensionnaire, oeuf posé (zone, jour), repas.</summary>
+        public string TankSpecies;
+        public string TankEggZone;
+        public int TankEggDay = -1;
+        public int TankFedDays;
+        public int TankLastFedDay = -1;
+
         /// <summary>Heures de jeu écoulées depuis le début de la partie (0 pour une ancienne sauvegarde).</summary>
         public double TotalHours;
 

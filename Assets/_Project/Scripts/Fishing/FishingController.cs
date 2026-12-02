@@ -251,7 +251,9 @@ namespace FishAndChill.Fishing
             CaughtFish released = _progress.Bag.Replace(slot, PendingFish);
             string kept = PendingFish.Species.Definite();
             PendingFish = null;
-            Finish($"Tu relâches {released.Species.Your()} ({released.SizeCm:0} cm) et gardes {kept}.");
+            Finish(released.IsEgg
+                ? $"Tu rends ton oeuf de poisson à l'eau et gardes {kept}."
+                : $"Tu relâches {released.Species.Your()} ({released.SizeCm:0} cm) et gardes {kept}.");
         }
 
         /// <summary>Sac plein : relâche le poisson qui vient d'être attrapé.</summary>
@@ -740,6 +742,23 @@ namespace FishAndChill.Fishing
             None,
             Bottle,
             Fragment,
+            Egg,
+        }
+
+        /// <summary>Chance qu'un oeuf de poisson remonte au bout de la ligne (pour le petit aquarium de la maison).</summary>
+        public const float EggChance = 0.035f;
+
+        /// <summary>Un oeuf peut-il remonter ? Seulement maison ouverte, et s'il n'y en a ni dans le sac ni dans le petit aquarium.</summary>
+        private bool CanFindEgg()
+        {
+            if (_zone == null || !FishAndChill.Story.IntroQuest.KeyGiven) return false;
+            if (_progress.HomeTank.HasEgg) return false;
+            foreach (CaughtFish carried in _progress.Bag.Fish)
+            {
+                if (carried.IsEgg) return false;
+            }
+
+            return true;
         }
 
         private Surprise _surprise;
@@ -751,6 +770,7 @@ namespace FishAndChill.Fishing
             Pets.PetDefinition pet = _progress.EquippedPet;
             float more = pet != null ? pet.SurpriseFactor : 1f;   // le toucan repère bouteilles et fragments
             if (_random.NextDouble() < _bottleChance * more) return Surprise.Bottle;
+            if (CanFindEgg() && _random.NextDouble() < EggChance) return Surprise.Egg;
             // Pas de fragment d'artefact avant la fin de la quête « Introduction ».
             LegendFish legend = FishAndChill.Story.IntroQuest.Active ? null : LegendOfZone;
             return legend != null && FragmentRules.ShouldDrop(_random, Mathf.Min(1f, legend.FragmentChance * more),_progress.Legends.CanFindMore(legend.Id, legend.FragmentCount))
@@ -765,6 +785,12 @@ namespace FishAndChill.Fishing
             if (surprise == Surprise.Bottle)
             {
                 FindBottle();
+                return;
+            }
+
+            if (surprise == Surprise.Egg)
+            {
+                FindEgg();
                 return;
             }
 
@@ -798,6 +824,20 @@ namespace FishAndChill.Fishing
 
             StartPhase(FishingState.Result, _catchResultSeconds, $"{header}\n{detail}");
             FishCaught?.Invoke(fish, isNew, false);
+        }
+
+        /// <summary>Un oeuf de poisson est remonté : (oeuf, gardé dans le sac ?).</summary>
+        public event Action<CaughtFish, bool> EggFound;
+
+        /// <summary>Ce n'était pas un poisson : un oeuf de poisson, à mettre au chaud dans le petit aquarium de la maison.</summary>
+        private void FindEgg()
+        {
+            CaughtFish egg = CaughtFish.Egg(_zone.Id);
+            bool kept = _progress.Bag.TryAdd(egg);
+            StartPhase(FishingState.Result, _catchResultSeconds, kept
+                ? "Un oeuf de poisson ! Il faudrait le mettre à l'abri, dans ton petit aquarium."
+                : "Un oeuf de poisson... mais ton sac est plein : il t'a glissé des doigts.");
+            EggFound?.Invoke(egg, kept);
         }
 
         /// <summary>Ce n'était pas un poisson : une bouteille à la mer, avec un message et quelques pièces.</summary>

@@ -15,12 +15,26 @@
   la donne une fois l'Introduction terminée. Elle est dans la prairie de l'ouest (`MapSetup.FindBuildingSite` autour du centre - 24 cases), cour pavée et
   chemin jusqu'au chemin principal (`TownLayout`, `DecorateHouse`). Intérieur 9×7 (`VolumeHouseArt` : lit à la taille du pêcheur, chevet
   et lampe, coffre, tapis tissé, table à nappe et chaises, plante, caisse de matériel, bottes ; au mur carte, fenêtre
-  sur la mer, applique, trophée, étagère au bocal, guirlande de flotteurs ; soleil sur le parquet ; obstacles dans
+  sur la mer, applique, trophée ; soleil sur le parquet ; obstacles dans
   `HouseBuilding.SetupInterior`). Devant le lit, **E** fait dormir jusqu'à 7 h la nuit (18 h - 7 h) ou faire
   la **sieste jusqu'à 18 h** le jour (`SleepRules`, testé) : fondu, le pêcheur disparaît et sa **tête endormie**
   (`CharacterPainter.SleepingHead` : son apparence, yeux fermés, sans chapeau) se pose sur l'oreiller sous la couette
   bombée (`Maison_Couette.png`, `VolumeHouseArt.SleeperBlanket`), « Z » qui montent pendant que l'horloge file jusqu'au réveil, puis **sauvegarde**
   automatique et message ; le sac ne s'ouvre pas devant le lit (`HouseBuilding.PlayerAtBed`).
+- **Petit aquarium de la maison** (`Collection/HomeTank`, C# pur testé ; vue `UI/HomeTankView` sur « Partie », posée par
+  `Editor/HomeTankSetup` ; dessins `HomeTankArt`) : meuble bas à droite contre le mur du fond (`HouseBuilding.TankCabinet`,
+  `Maison_PetitAquarium.png`), la table ronde descendue d'autant pour qu'on se tienne devant. Vide au départ, **un seul
+  pensionnaire**. Parfois (3,5 %, `FishingController.EggChance`, maison ouverte, aucun oeuf ni dans le sac ni dans le bac)
+  la ligne remonte un **oeuf de poisson** (`CaughtFish.Egg`, id « oeuf:zone » dans la sauvegarde) : carte de prise
+  ambrée (`CatchCard.ShowEgg`), il prend une place du **sac** (icône `UiSkin.FishEgg`), ne se vend pas, ne part pas à
+  l'aquarium ; sac plein, il glisse des doigts. Devant le meuble, **E** ouvre le **gros plan** (480×270 à ×4, 4 images
+  animées, teinté le soir et la nuit ; le sac ne s'ouvre pas là, `HouseBuilding.PlayerAtTank`) : Espace pose l'oeuf sur le
+  sable, puis tape sur la vitre (« Toc toc ! », le poisson file se cacher puis revient voir) ; F nourrit (une fois par
+  jour, flocons qui coulent et qu'il va manger) ; R (deux fois) relâche ; Échap part. L'oeuf **éclot le lendemain matin**
+  (jour de l'aquarium qui change à 6 h, `HomeTank.DayOf`) en un **alevin** (dessin `Alevin_0/1`, espèce cachée) d'une
+  espèce au hasard de sa zone (`HomeTank.Hatchable` : poisson de la canne, jamais une légende) ; chaque repas le fait
+  grandir (3 repas : adulte, `HomeTank.SizeFactor`), l'espèce se révèle au premier. Dans la pièce, il nage dans le bac
+  du meuble. Ne rapporte rien pour l'instant. Sauvegardé (`SaveData.Tank*`).
 - **Phare** (`World/Lighthouse`, objet « Phare », dessin `LighthouseArt`) : sur la pointe nord (`FindLighthouseSite`),
   pied solide. La nuit (`DayCycleMath.LampLevel`), lanterne allumée (`Light2D`) et double faisceau qui tourne
   (sprite créé en jeu, matériau *Sprite-Unlit-Default*). Maison et phare ont leur icône sur la minimap.

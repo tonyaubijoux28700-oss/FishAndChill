@@ -29,8 +29,12 @@ namespace FishAndChill.UI
         }
 
         /// <summary>Adopte la police de la charte (à appeler avant de construire une interface).</summary>
+        /// <summary>La charte en cours (null avant le premier UseSkin).</summary>
+        public static UiSkin Skin { get; private set; }
+
         public static void UseSkin(UiSkin skin)
         {
+            if (skin != null) Skin = skin;
             if (skin != null && skin.Font != null)
             {
                 _font = skin.Font;

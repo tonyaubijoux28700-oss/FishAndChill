@@ -470,6 +470,12 @@ namespace FishAndChill.UI
             }
 
             CaughtFish fish = bag.Fish[slot];
+            if (fish.IsEgg)
+            {
+                Say("« Un oeuf de poisson ? Garde-le bien au chaud, dans ton petit aquarium ! »", Gold);
+                return 0;
+            }
+
             int earned = FishShop.Sell(bag, slot, _progress.Wallet, _progress.Aquarium, _progress.SellFactor);
             if (earned > 0)
             {
@@ -816,6 +822,17 @@ namespace FishAndChill.UI
                 }
 
                 CaughtFish fish = bag.Fish[i];
+                if (fish.IsEgg)
+                {
+                    row.Picture.gameObject.SetActive(true);
+                    row.Picture.sprite = UiFactory.Skin != null ? UiFactory.Skin.FishEgg : null;
+                    row.Label.text = $"{i + 1}.   Oeuf de poisson";
+                    row.Label.color = Color.white;
+                    row.Price.text = "Pas à vendre";
+                    row.Price.color = Muted;
+                    continue;
+                }
+
                 row.Picture.gameObject.SetActive(true);
                 row.Picture.sprite = fish.Species.Sprite;
                 row.Label.text = $"{i + 1}.   {fish.Species.CommonName}  —  {fish.SizeCm:0} cm";

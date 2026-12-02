@@ -36,6 +36,7 @@ namespace FishAndChill.Collection
             }
 
             CaughtFish fish = bag[slot];
+            if (fish.IsEgg) return false;   // un oeuf ne se vend pas
             if (KeeperSlot(bag, fish.SpeciesId) != slot)
             {
                 // Pas le plus gros de son espèce dans le sac : c'est un doublon.

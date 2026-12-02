@@ -98,6 +98,12 @@ namespace FishAndChill.Save
             bag.UpgradeCapacity(data.BagCapacity);
             foreach (SaveData.Specimen saved in data.Bag)
             {
+                if (saved.Id != null && saved.Id.StartsWith(CaughtFish.EggPrefix))
+                {
+                    bag.TryAdd(CaughtFish.Egg(saved.Id.Substring(CaughtFish.EggPrefix.Length)));
+                    continue;
+                }
+
                 FishSpecies species = findSpecies(saved.Id);
                 if (species != null)
                 {

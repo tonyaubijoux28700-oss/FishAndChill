@@ -53,6 +53,9 @@ namespace FishAndChill.Collection
         /// <summary>La chasse au trésor du cartographe : pelle, cartes, coffres déterrés.</summary>
         public TreasureHunt Treasures { get; } = new TreasureHunt();
 
+        /// <summary>Le petit aquarium de la maison : un oeuf, puis un seul pensionnaire.</summary>
+        public HomeTank HomeTank { get; } = new HomeTank();
+
         /// <summary>Jour de la dernière prise dans la flaque de la grotte (-1 : jamais) : une prise par jour.</summary>
         public int CaveDay { get; set; } = -1;
 

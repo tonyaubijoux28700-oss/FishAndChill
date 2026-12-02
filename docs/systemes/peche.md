@@ -21,6 +21,9 @@
   donne les pensées du pêcheur à chaque moment (lancer, titillements, touche, jauge, raté) ; la touche dure 2,5 fois plus
   longtemps, la jauge est plus lente (× 0,75), la zone verte plus large (× 1,5) et 2 ratés de plus sont permis ; pas de
   bouteille. À la première prise (`IntroQuest.MarkFirstCatch`), une dernière pensée une fois la carte de prise refermée.
+- **Oeuf de poisson** (`FishingController.RollSurprise`, surprise `Egg`, 3,5 % une fois la maison ouverte, s'il n'y a d'oeuf ni
+  dans le sac ni dans le petit aquarium) : il va dans le sac pour le petit aquarium de la maison (voir
+  `batiments-et-progression.md`). Sac plein : il glisse des doigts ; relâcher un oeuf du sac plein le rend à l'eau.
 - **Coins à bulles** (`World/FishingSpots`, un par zone, règles dans `Fishing/Core/FishingSpotRules`, testées) : visibles seulement une fois l'épuisette reçue de Chiyo (Izu) ; une seule
   sorte de coin, des bulles qui remontent du fond, réservées à la future **épuisette** (pêche à pied des invertébrés).
   **La canne n'y gagne rien** : plus de bancs ni de chasses, plus de bonus d'espèces ou de touche, plus de visée

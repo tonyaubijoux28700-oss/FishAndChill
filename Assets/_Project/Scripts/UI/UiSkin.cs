@@ -35,6 +35,10 @@ namespace FishAndChill.UI
         public Sprite Glow => _glow;
         public Font Font => _font;
 
+        [SerializeField, Tooltip("Oeuf de poisson (sac, marchand) : il éclot dans le petit aquarium de la maison.")]
+        private Sprite _fishEgg;
+        public Sprite FishEgg => _fishEgg;
+
         [SerializeField, Range(0.5f, 2f), Tooltip("Agrandit tous les textes : Jersey 10 est plus petite que la police par défaut.")]
         private float _fontScale = 1.35f;
 

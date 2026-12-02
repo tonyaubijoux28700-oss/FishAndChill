@@ -40,7 +40,11 @@ namespace FishAndChill.World
         public static bool PlayerAtBed { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetBed() => PlayerAtBed = false;
+        private static void ResetBed()
+        {
+            PlayerAtBed = false;
+            PlayerAtTank = false;
+        }
 
         public override Vector2 InteriorSize => new Vector2(InteriorWidth, InteriorHeight);
 
@@ -62,7 +66,19 @@ namespace FishAndChill.World
         public static readonly Rect Plant = new Rect(7.94f, 3.94f, 0.75f, 0.62f);
 
         /// <summary>Table ronde à droite et ses deux chaises.</summary>
-        public static readonly Rect Table = new Rect(6f, 2.8f, 2.7f, 1.1f);
+        public static readonly Rect Table = new Rect(6f, 2.18f, 2.7f, 1.1f);
+
+        /// <summary>Le meuble du petit aquarium, contre le mur du fond, derrière la table (relatif à la pièce, en cases).</summary>
+        public static readonly Rect TankCabinet = new Rect(6.3f, 4f, 1.65f, 0.6f);
+
+        /// <summary>Pied du meuble du petit aquarium (milieu en bas du dessin).</summary>
+        public Vector2 TankSpot => InteriorOrigin + new Vector2(TankCabinet.center.x, TankCabinet.yMin);
+
+        /// <summary>Là où l'on se tient pour regarder le petit aquarium.</summary>
+        public Vector2 TankFront => InteriorOrigin + new Vector2(TankCabinet.center.x, TankCabinet.yMin - 0.4f);
+
+        /// <summary>Le joueur est devant le petit aquarium (E sert alors à le regarder de près, pas à ouvrir le sac).</summary>
+        public static bool PlayerAtTank { get; private set; }
 
         /// <summary>Coffre contre le mur du fond.</summary>
         public static readonly Rect Chest = new Rect(2.85f, 3.9f, 1.3f, 0.9f);
@@ -72,7 +88,7 @@ namespace FishAndChill.World
 
         protected override void SetupInterior(WorldMap map)
         {
-            foreach (Rect r in new[] { Bed, NightStand, Table, Chest, Crate, Plant })
+            foreach (Rect r in new[] { Bed, NightStand, Table, Chest, Crate, Plant, TankCabinet })
             {
                 map.AddObstacle(new Rect(InteriorOrigin + r.position, r.size));
             }
@@ -103,6 +119,8 @@ namespace FishAndChill.World
             bool atBed = IsPlayerInside && !_sleeping && Player != null && !Player.Locked
                          && Vector2.Distance(Player.transform.position, BedFront) <= _bedRadius;
             PlayerAtBed = atBed;
+            PlayerAtTank = IsPlayerInside && !_sleeping && !atBed && Player != null && !Player.Locked
+                           && Vector2.Distance(Player.transform.position, TankFront) <= 0.8f;
             if (_prompt != null)
             {
                 _prompt.gameObject.SetActive(atBed);

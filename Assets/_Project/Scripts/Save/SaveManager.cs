@@ -32,6 +32,20 @@ namespace FishAndChill.Save
         private float _saveDelay = 1f;
 
         private readonly Dictionary<string, FishSpecies> _species = new Dictionary<string, FishSpecies>();
+
+        /// <summary>Une zone par son identifiant (null si inconnue).</summary>
+        public FishingZone FindZone(string id)
+        {
+            foreach (FishingZone zone in _zones)
+            {
+                if (zone != null && zone.Id == id) return zone;
+            }
+
+            return null;
+        }
+
+        /// <summary>Une espèce de la canne par son identifiant (null si inconnue).</summary>
+        public FishSpecies FindSpecies(string id) => id != null && _species.TryGetValue(id, out FishSpecies species) ? species : null;
         private bool _dirty;
         private bool _loading;
         private float _timer;
@@ -163,6 +177,7 @@ namespace FishAndChill.Save
 
             Load();
             _progress.Changed += MarkDirty;
+            _progress.HomeTank.Changed += MarkDirty;
             if (!Loaded)
             {
                 Look = CharacterOptions.Sanitize(PendingLook);
@@ -268,6 +283,11 @@ namespace FishAndChill.Save
             data.TreasuresDug = new List<string>(_progress.Treasures.Dug);
             data.TreasureReward = _progress.Treasures.RewardGiven;
             data.CaveDay = _progress.CaveDay;
+            data.TankSpecies = _progress.HomeTank.SpeciesId;
+            data.TankEggZone = _progress.HomeTank.EggZone;
+            data.TankEggDay = _progress.HomeTank.EggDay;
+            data.TankFedDays = _progress.HomeTank.FedDays;
+            data.TankLastFedDay = _progress.HomeTank.LastFedDay;
             data.TotalHours = _cycle != null ? _cycle.TotalHours : 0.0;
             foreach (string id in _progress.Baits.Owned)
             {
@@ -395,6 +415,7 @@ namespace FishAndChill.Save
             _progress.Pearls.Restore(data.PearlsFound, data.PearlsThreaded);
             _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
             _progress.CaveDay = data.CaveDay;
+            _progress.HomeTank.Restore(data.TankSpecies, data.TankEggZone, data.TankEggDay, data.TankFedDays, data.TankLastFedDay);
             if (_weather != null && data.Weather >= 0 && System.Enum.IsDefined(typeof(Weather), data.Weather))
             {
                 _weather.SetWeather((Weather)data.Weather, data.WeatherHours);

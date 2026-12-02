@@ -249,6 +249,52 @@ namespace FishAndChill.Fishing
             Animate(0f);
         }
 
+        /// <summary>Carte d'un oeuf de poisson : il ira dans le petit aquarium de la maison (ou il a glissé, sac plein).</summary>
+        public void ShowEgg(bool kept, int bagCount, int bagCapacity)
+        {
+            Color amber = new Color(1f, 0.70f, 0.34f);
+            _title.text = "Un oeuf !";
+            _glowColor = amber;
+            _glowColor.a = 0.35f;
+
+            Sprite egg = _skin != null ? _skin.FishEgg : null;
+            _fish.sprite = egg;
+            _fish.color = egg != null ? Color.white : amber;
+            _wiggles = false;
+            _shine.SetRarity(Rarity.Common, false);
+            _fishRect.sizeDelta = new Vector2(150f, 150f);
+
+            _name.text = "Oeuf de poisson";
+            _scientificName.text = "Qui sait ce qui en sortira ?";
+            _size.text = "Tout petit";
+            _rarity.text = "     Surprise";
+            _rarity.color = amber;
+            _gem.color = amber;
+            _valueCaption.text = "DESTINATION";
+            _value.text = "Petit aquarium";
+            _value.color = Gold;
+
+            _sideScale = 1f;
+            _panel.anchoredPosition = Vector2.zero;
+            _glow.rectTransform.anchoredPosition = Vector2.zero;
+            _footer.text = kept
+                ? $"Pour le petit aquarium de la maison  (sac {bagCount}/{bagCapacity})"
+                : "Sac plein : il t'a glissé des doigts...";
+            _footer.color = kept ? Gold : Muted;
+            _hint.text = "Espace pour continuer";
+            _hint.color = Muted;
+
+            _celebrate = false;
+            _photoMode = false;
+            _photoFrame.gameObject.SetActive(false);
+            _stamp.gameObject.SetActive(false);
+            foreach (Image piece in _confetti) piece.gameObject.SetActive(false);
+
+            _age = 0f;
+            _root.SetActive(true);
+            Animate(0f);
+        }
+
         public void Hide()
         {
             _root.SetActive(false);

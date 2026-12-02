@@ -3125,6 +3125,7 @@ namespace FishAndChill.Editor
             GameObject floor = EnsureObject("Sol et murs", room.transform);
             floor.transform.localPosition = Vector3.zero;
             SetSprite(floor, interior, -5).spriteSortPoint = SpriteSortPoint.Center;
+            HomeTankSetup.BuildCabinet(house, room.transform);
             return house;
         }
 
