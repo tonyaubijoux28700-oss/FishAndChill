@@ -24,6 +24,8 @@ namespace FishAndChill.World
 
         public override Vector2 InteriorSize => new Vector2(InteriorWidth, InteriorHeight);
 
+        public override bool Outdoors => true;
+
         /// <summary>Bande du milieu de la galerie ; les autres bandes (plus étroites vers le haut et le bas) sont ajoutées à part.</summary>
         protected override Rect FloorArea => new Rect(1.1f, 3.0f, 7.8f, 2.0f);
 

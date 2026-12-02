@@ -152,7 +152,7 @@ namespace FishAndChill.World
 
         private void Apply()
         {
-            bool indoors = InteriorBuilding.Occupied != null;
+            bool indoors = InteriorBuilding.Sheltered;
             if (_globalLight != null)
             {
                 if (_baseGlobalIntensity < 0f) _baseGlobalIntensity = _globalLight.intensity;

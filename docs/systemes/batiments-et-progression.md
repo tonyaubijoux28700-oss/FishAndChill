@@ -27,14 +27,16 @@
   de l'île et la mer tout autour, animées en 4 images par `World/SpriteLoop` : herbe, chemin, plage, rochers, ressac ;
   balustrade rouge, caisse, cordage, seau), lanterne vitrée au centre et longue-vue sur trépied en haut à
   droite (sprites triés avec le pêcheur). On marche à l'intérieur de la balustrade (bandes marchables) ; on arrive et on
-  repart par la trappe de l'escalier, en bas. Devant la longue-vue (`LighthouseTop.PlayerAtScope`, le sac ne s'ouvre pas),
+  repart par la trappe de l'escalier, en bas. La galerie est en plein air (`InteriorBuilding.Outdoors`) : pluie, brume, éclairs et ciel
+  du dehors y restent (`InteriorBuilding.Sheltered` ne vaut que pour les pièces fermées). Devant la longue-vue (`LighthouseTop.PlayerAtScope`, le sac ne s'ouvre pas),
   « E : regarder dans la longue-vue ».
   **Observation en mer** (`UI/LighthouseLookout`, sur « Partie », dessins `Editor/LookoutArt`, 4 px d'écran par pixel) :
   on voit d'abord dans la lunette (mer grossie 4 fois dans un cercle de laiton) ; Espace (clic, A) relève la tête vers
   tout le large (balustrade au premier plan), Gauche / Droite balaient l'horizon, Échap (B) fait reculer. Ciel jour / soir
   / nuit selon l'heure. La mer bouge (4 images par lumière : vagues qui glissent, en boucle dans la lunette, en
   aller-retour au large) ; des mouettes passent de temps en temps (pas la nuit), plus grandes dans la lunette ; des
-  rafales de vent filent en traits pâles. Pur spectacle, sans effet sur la pêche. Événement : **troupeau de baleines à
+  rafales de vent filent en traits pâles. La météo suit celle du dehors (`WeatherSystem` : teinte, éclairs, pluie en biais,
+  brume ; pas de mouettes sous la pluie). Pur spectacle, sans effet sur la pêche. Événement : **troupeau de baleines à
   bosse** (`World/WhaleHerd`, C# pur) qui entre au bord de la vue et traverse le large ; chaque baleine affleure (dos en
   6 images), souffle (4), dresse puis enfonce la queue sur place (8), parfois saute (6) avant la gerbe (4). Une baleine
   n'avance que sous l'eau. Un premier troupeau peu après l'arrivée, puis un autre toutes les 25 à 55 s. D'autres

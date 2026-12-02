@@ -679,6 +679,14 @@ namespace FishAndChill.Editor
             return p;
         }
 
+        /// <summary>Goutte de pluie en biais (3×10), plus claire en bas.</summary>
+        public static Color[,] RainDrop()
+        {
+            var p = new Color[3, 10];
+            for (int y = 0; y < 10; y++) p[y < 3 ? 2 : y < 7 ? 1 : 0, 9 - y] = C(1f, 1f, 1f, y < 3 ? 1f : 0.7f);
+            return p;
+        }
+
         /// <summary>Version vue du large : le même dessin réduit quatre fois.</summary>
         public static Color[,] Far(Color[,] near) => PixelArt.Downscale(near, 4, 0.3f);
     }

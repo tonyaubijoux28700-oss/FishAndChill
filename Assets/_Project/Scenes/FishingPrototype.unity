@@ -6846,6 +6846,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c70cbeaa4fbe80b49a7f04be463f4ed6, type: 3}
   - {fileID: 21300000, guid: 372cfe84131b7e346bc46f4329f4c834, type: 3}
   _wind: {fileID: 21300000, guid: d9758681ca48c72418c7f0b852212f72, type: 3}
+  _rainDrop: {fileID: 21300000, guid: 6fc1d47cf1358d34d8375788c9270dd7, type: 3}
+  _weather: {fileID: 982003546}
 --- !u!1 &335281838
 GameObject:
   m_ObjectHideFlags: 0

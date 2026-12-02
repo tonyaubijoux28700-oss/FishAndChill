@@ -140,6 +140,7 @@ namespace FishAndChill.Editor
             }
 
             Sprite wind = PixelArt.Save($"{Folder}/Vent.png", LookoutArt.Wind(), 16, pivot);
+            Sprite rainDrop = PixelArt.Save($"{Folder}/Goutte.png", LookoutArt.RainDrop(), 16, pivot);
 
             // Anciens dessins (une seule image par pose, mer fixe).
             foreach (string old in new[] { "Large_Jour", "Large_Soir", "Large_Nuit", "LongueVue_Mer_Jour", "LongueVue_Mer_Soir", "LongueVue_Mer_Nuit" })
@@ -163,6 +164,8 @@ namespace FishAndChill.Editor
             so.FindProperty("_gallery").objectReferenceValue = gallery;
             so.FindProperty("_scopeMask").objectReferenceValue = mask;
             so.FindProperty("_wind").objectReferenceValue = wind;
+            so.FindProperty("_rainDrop").objectReferenceValue = rainDrop;
+            so.FindProperty("_weather").objectReferenceValue = Object.FindAnyObjectByType<WeatherSystem>();
             SetArray(so.FindProperty("_panoramas"), panoramas);
             SetArray(so.FindProperty("_scopeSeas"), scopeSeas);
             SetArray(so.FindProperty("_whaleNear"), near);

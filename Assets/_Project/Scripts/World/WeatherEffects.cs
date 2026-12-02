@@ -134,7 +134,7 @@ namespace FishAndChill.World
         private void Update()
         {
             if (_camera == null) _camera = Camera.main;
-            bool visible = _weather != null && _camera != null && SaveManager.InGame && InteriorBuilding.Occupied == null;
+            bool visible = _weather != null && _camera != null && SaveManager.InGame && !InteriorBuilding.Sheltered;
             Show(visible);
             if (!visible)
             {

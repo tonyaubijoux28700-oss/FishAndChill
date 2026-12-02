@@ -41,6 +41,8 @@ namespace FishAndChill.UI
         [SerializeField, Tooltip("Mouette en vol, 3 images (vue de loin).")] private Sprite[] _gull = new Sprite[3];
         [SerializeField, Tooltip("Mouette en vol, 3 images (vue à la longue-vue).")] private Sprite[] _gullBig = new Sprite[3];
         [SerializeField, Tooltip("Trait de vent (48×5).")] private Sprite _wind;
+        [SerializeField, Tooltip("Goutte de pluie en biais (3×10).")] private Sprite _rainDrop;
+        [SerializeField] private WeatherSystem _weather;
 
         private sealed class Flyer
         {
@@ -67,6 +69,11 @@ namespace FishAndChill.UI
         private readonly List<Flyer> _nearGulls = new List<Flyer>();
         private readonly List<Flyer> _farWind = new List<Flyer>();
         private readonly List<Flyer> _nearWind = new List<Flyer>();
+        private readonly List<Flyer> _rain = new List<Flyer>();
+        private Image _fog;
+        private Image _galleryImage;
+        private Image _scopeMaskImage;
+        private RectTransform _weatherLayer;
 
         private float _pan;
         private bool _scoped;
@@ -84,6 +91,7 @@ namespace FishAndChill.UI
         private void Start()
         {
             if (_cycle == null) _cycle = FindAnyObjectByType<DayNightCycle>();
+            if (_weather == null) _weather = FindAnyObjectByType<WeatherSystem>();
             _herdSeed = System.Environment.TickCount;
             BuildUi();
         }
@@ -143,6 +151,17 @@ namespace FishAndChill.UI
         {
             _scoped = scoped;
             _scope.SetActive(scoped);
+            // La pluie tombe devant ce qu'on regarde : dans la lunette (sous la bague), ou devant la balustrade.
+            if (scoped)
+            {
+                _weatherLayer.SetParent(_scope.transform, false);
+                _weatherLayer.SetSiblingIndex(_scopeMaskImage.transform.GetSiblingIndex());
+            }
+            else
+            {
+                _weatherLayer.SetParent(_scope.transform.parent, false);
+                _weatherLayer.SetAsLastSibling();
+            }
         }
 
         private void UpdateView()
@@ -180,6 +199,7 @@ namespace FishAndChill.UI
             UpdateHerd(dt);
             UpdateGulls(dt);
             UpdateWind(dt);
+            UpdateWeather(dt);
         }
 
         /// <summary>La mer qui bouge : images en boucle, et la mer de la lunette qui suit le regard en défilant.</summary>
@@ -233,7 +253,7 @@ namespace FishAndChill.UI
         /// <summary>Mouettes : de temps en temps une à trois traversent le ciel du large, ou passent devant la lunette. Pas la nuit.</summary>
         private void UpdateGulls(float dt)
         {
-            if (_light != 2)
+            if (_light != 2 && (_weather == null || _weather.Rain < 0.3f))
             {
                 _nextGull -= dt;
                 if (_nextGull <= 0f)
@@ -321,6 +341,44 @@ namespace FishAndChill.UI
             }
         }
 
+        /// <summary>La météo du dehors : ciel assombri, éclairs, pluie en biais, brume.</summary>
+        private void UpdateWeather(float dt)
+        {
+            float rain = _weather != null ? Mathf.Clamp01(_weather.Rain + _weather.Epic) : 0f;
+            Color tint = _weather != null ? _weather.Tint : Color.white;
+            tint.a = 1f;
+            float flash = _weather != null ? _weather.Flash : 0f;
+            Color look = Color.Lerp(tint, Color.white, flash * 0.8f);
+            _panoramaImage.color = _scopeSeaImage.color = _scopeSeaTwin.color = look;
+            _galleryImage.color = Color.Lerp(look, Color.white, 0.3f);
+            _fog.color = new Color(0.86f, 0.88f, 0.92f, _weather != null ? Mathf.Clamp01(_weather.Fog) * 0.55f : 0f);
+
+            int wanted = Mathf.RoundToInt(_rain.Count * rain);
+            for (int i = 0; i < _rain.Count; i++)
+            {
+                Flyer drop = _rain[i];
+                if (!drop.Active)
+                {
+                    if (i >= wanted) continue;
+                    drop.Active = true;
+                    drop.Position = new Vector2(Random.value * (ViewWidth + 60f), ViewHeight + Random.value * ViewHeight);
+                    drop.Speed = 320f + Random.value * 120f;
+                }
+
+                drop.Position += new Vector2(-0.3f, -1f) * drop.Speed * dt;
+                if (drop.Position.y < -12f)
+                {
+                    drop.Active = false;
+                    drop.Image.enabled = false;
+                    continue;
+                }
+
+                drop.Image.enabled = true;
+                drop.Image.color = new Color(0.82f, 0.90f, 1f, 0.6f);
+                Place(drop.Image, _rainDrop, drop.Position, true);
+            }
+        }
+
         private static void Launch(List<Flyer> pool, Vector2 position, float speed, float life)
         {
             foreach (Flyer flyer in pool)
@@ -385,9 +443,9 @@ namespace FishAndChill.UI
             for (int i = 0; i < 6; i++) _farGulls.Add(new Flyer { Image = NewImage(_panorama, "Mouette au loin") });
             RectTransform wideWind = Layer(viewRect, "Vent");
             for (int i = 0; i < 10; i++) _farWind.Add(new Flyer { Image = NewImage(wideWind, "Rafale") });
-            Image gallery = UiFactory.Plain(viewRect, "Galerie", Color.white);
-            gallery.sprite = _gallery;
-            Corner(gallery.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
+            _galleryImage = UiFactory.Plain(viewRect, "Galerie", Color.white);
+            _galleryImage.sprite = _gallery;
+            Corner(_galleryImage.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
 
             // La longue-vue : mer de près (deux bandes côte à côte pour défiler sans fin), baleines, mouettes, vent, cercle.
             RectTransform scope = Layer(viewRect, "Longue-vue");
@@ -405,7 +463,15 @@ namespace FishAndChill.UI
             for (int i = 0; i < 24; i++) _nearImages.Add(NewImage(near, "Baleine de près"));
             for (int i = 0; i < 6; i++) _nearGulls.Add(new Flyer { Image = NewImage(near, "Mouette de près") });
             for (int i = 0; i < 10; i++) _nearWind.Add(new Flyer { Image = NewImage(near, "Rafale de près") });
+            // Pluie et brume, par-dessus le large comme la lunette (sous le cercle de laiton).
+            RectTransform weather = Layer(viewRect, "Météo");
+            for (int i = 0; i < 90; i++) _rain.Add(new Flyer { Image = NewImage(weather, "Goutte") });
+            _fog = UiFactory.Plain(weather, "Brume", new Color(0.86f, 0.88f, 0.92f, 0f));
+            Corner(_fog.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
+            _weatherLayer = weather;
+
             Image mask = UiFactory.Plain(scope, "Cercle", Color.white);
+            _scopeMaskImage = mask;
             mask.sprite = _scopeMask;
             Corner(mask.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
 

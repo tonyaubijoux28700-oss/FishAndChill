@@ -31,6 +31,12 @@ namespace FishAndChill.World
         /// <summary>Le bâtiment où se trouve le joueur (null dehors). Pas de pêche à l'intérieur.</summary>
         public static InteriorBuilding Occupied { get; private set; }
 
+        /// <summary>Le joueur est à l'abri (dans un bâtiment fermé) : pas de pluie ni de ciel. Faux en haut du phare, en plein air.</summary>
+        public static bool Sheltered => Occupied != null && !Occupied.Outdoors;
+
+        /// <summary>Pièce en plein air (galerie du phare) : la météo et le ciel y restent ceux du dehors.</summary>
+        public virtual bool Outdoors => false;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {

@@ -163,7 +163,7 @@ namespace FishAndChill.World
 
             // Éclairs d'orage : un double flash de temps en temps.
             _flashAge += dt;
-            if ((Current == Weather.Storm || epic > 0.15f) && InteriorBuilding.Occupied == null)
+            if ((Current == Weather.Storm || epic > 0.15f) && !InteriorBuilding.Sheltered)
             {
                 _lightningTimer = Mathf.Min(_lightningTimer, LegendStormMath.LightningInterval(epic, 1f)) - dt;
                 if (_lightningTimer <= 0f)
