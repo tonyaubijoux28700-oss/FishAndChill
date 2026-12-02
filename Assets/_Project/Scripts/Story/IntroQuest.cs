@@ -26,6 +26,17 @@ namespace FishAndChill.Story
         public static bool Done => VillagerMemory.HasMet(DoneFlag);
 
         public static void MarkBaitBought() => VillagerMemory.MarkMet(BaitFlag);
+
+        /// <summary>Étape 4 : le mérou paon, un poisson de nuit ; le conservateur renvoie au carnet sans dire quand le pêcher.</summary>
+        public const string NightFish = "cephalopholis-argus";
+        private const string NightFishFlag = "quete-introduction:merou";
+
+        /// <summary>Le conservateur a parlé du mérou paon (son nom apparaît alors dans le carnet).</summary>
+        public static bool NightFishAsked => VillagerMemory.HasMet(NightFishFlag);
+        public static void MarkNightFishAsked() => VillagerMemory.MarkMet(NightFishFlag);
+
+        /// <summary>Une espèce pas encore pêchée dont le carnet montre quand même le nom.</summary>
+        public static bool Named(string speciesId) => speciesId == NightFish && NightFishAsked;
         public static void MarkDone() => VillagerMemory.MarkMet(DoneFlag);
 
         /// <summary>Le deuxième appât de la vitrine (le leurre de légende n'y est pas).</summary>

@@ -439,12 +439,14 @@ namespace FishAndChill.Villagers
             var lines = new List<string>();
             var names = new List<string>();
             bool deposited = _progress.Bag.Count > 0;
+            bool nightFishNow = false;
             if (deposited)
             {
                 DepositResult result = _aquarium.Deposit();
                 foreach (CaughtFish fish in result.NewSpecies)
                 {
                     if (fish.Species != null) names.Add(fish.Species.CommonName);
+                    if (fish.Species != null && fish.Species.Id == IntroQuest.NightFish) nightFishNow = true;
                 }
 
                 if (names.Count == 1) lines.Add($"Oh ! Une nouvelle espèce : {result.NewSpecies[0].Species.Definite()}. Je l'installe tout de suite dans son bassin.");
@@ -481,16 +483,27 @@ namespace FishAndChill.Villagers
                     }
                     else
                     {
-                        Finale(lines, bait);
+                        AskNightFish(lines, bait);
                     }
                 }
                 else if (!IntroQuest.BaitBought)
                 {
                     lines.Add($"Le marchand t'attend, à la boutique : vends-lui tes doublons, et achète-lui « {bait} ». Puis reviens me voir.");
                 }
-                else
+                else if (!IntroQuest.NightFishAsked)
                 {
-                    Finale(lines, bait);
+                    AskNightFish(lines, bait);
+                }
+                else if (nightFishNow)
+                {
+                    // Étape 4 réussie : il a trouvé l'info dans son carnet (pas deux fois « nouvelle espèce »).
+                    if (names.Count == 1) lines.RemoveAt(0);
+                    lines.Insert(0, "Le mérou paon ! Regarde-le, on dirait qu'il a toujours vécu dans ce bassin.");
+                    lines.Add("Tu as compris le secret : chaque poisson a ses habitudes. Ton carnet sera ton meilleur allié.");
+                }
+                else if (!_progress.Aquarium.Contains(IntroQuest.NightFish))
+                {
+                    lines.Add("Toujours pas de mérou paon ? Relis bien ce que ton carnet dit de lui : tout y est écrit.");
                 }
             }
             else if (names.Count > 0)
@@ -505,17 +518,20 @@ namespace FishAndChill.Villagers
             pages.AddRange(lines);
         }
 
-        /// <summary>Fin de la quête « Introduction » : il lance « Remplir l'aquarium ».</summary>
-        private static void Finale(List<string> lines, string bait)
+        /// <summary>
+        /// Étape 3 : après l'appât, le mérou paon. Il ne dit pas qu'il sort la nuit : il renvoie au carnet (le nom y apparaît,
+        /// <see cref="IntroQuest.Named"/>), où l'heure est écrite. La fin de l'introduction (clé de la maison) viendra plus tard.
+        /// </summary>
+        private static void AskNightFish(List<string> lines, string bait)
         {
+            int number = Object.FindAnyObjectByType<UI.FishIndex>() is UI.FishIndex index ? index.NumberOf(IntroQuest.NightFish) : 0;
             lines.Add($"Alors, « {bait} » ? Tu vois : quelques doublons, un peu de matériel, et tout devient possible.");
-            lines.Add("Tu as le coup de main, toi. Alors je vais te demander bien plus : remplir tout l'aquarium. Chaque salle, chaque bassin, chaque espèce du monde.");
-            lines.Add("Il faudra voyager loin, bien au-delà de Mahana. Mais je sais que tu en es capable.");
-            lines.Add("Ah, et une dernière chose : la maison au toit de tuiles, celle du vieux Marco, est vide depuis qu'il a quitté l'île. Tiens, voici la clé : elle est à toi.");
-            lines.Add("Un vrai lit, ça te changera du sable ! Tu y dormiras, et tu pourras te reposer entre deux pêches.");
-            lines.Add("(Tu reçois la clé de ta maison.)");
-            lines.Add("(Quête terminée : Introduction.   Nouvelle quête : Remplir l'aquarium.)");
-            IntroQuest.MarkDone();
+            lines.Add("J'ai un vieux rêve, tu sais : revoir un mérou paon dans le grand bassin. Un poisson splendide, couvert de points bleus.");
+            lines.Add(number > 0
+                ? $"Mais il ne se laisse pas attraper n'importe comment. Ouvre ton carnet, page de l'île Mahana : c'est le numéro {number}. Tout ce qu'il faut savoir sur lui y est écrit."
+                : "Mais il ne se laisse pas attraper n'importe comment. Ouvre ton carnet, page de l'île Mahana : tout ce qu'il faut savoir sur lui y est écrit.");
+            lines.Add("(Nouvel objectif : pêcher un mérou paon et le rapporter au conservateur.)");
+            IntroQuest.MarkNightFishAsked();
         }
 
         /// <summary>Le cartographe : la pelle la première fois, puis où en sont les trésors, et le leurre de légende pour les dix.</summary>

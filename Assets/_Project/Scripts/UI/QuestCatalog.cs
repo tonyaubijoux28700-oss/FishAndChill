@@ -68,6 +68,8 @@ namespace FishAndChill.UI
             bool species = shown >= need;
             bool bait = IntroQuest.BaitBought;
             bool introDone = IntroQuest.Done;
+            bool asked = IntroQuest.NightFishAsked;
+            bool nightFish = progress.Aquarium != null && progress.Aquarium.Contains(IntroQuest.NightFish);
             var intro = new QuestEntry
             {
                 Title = "Introduction",
@@ -77,11 +79,14 @@ namespace FishAndChill.UI
                 Note = introDone ? "Le hall reprend vie. Le conservateur compte sur toi pour la suite."
                     : !species ? "Le conservateur t'attend dans le grand hall de l'aquarium."
                     : !bait ? "Vends tes doublons au marchand, puis achète-lui cet appât (« Acheter », rayon « Leurres »)."
-                    : "Le conservateur t'attend dans le grand hall de l'aquarium.",
+                    : !asked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
+                    : !nightFish ? "Le conservateur t'a conseillé de lire ce que ton carnet dit du mérou paon."
+                    : "Le mérou paon nage dans le grand bassin.",
             };
             intro.Step($"Rapporter {need} espèces différentes au conservateur   {Mathf.Min(shown, need)} / {need}", species)
                 .Step($"Acheter « {IntroQuest.SecondBaitName(progress)} » au marchand", bait, species)
-                .Step("Retourner voir le conservateur", introDone, species && bait);
+                .Step("Retourner voir le conservateur", IntroQuest.NightFishAsked, species && bait)
+                .Step("Pêcher un mérou paon et le rapporter au conservateur", nightFish, IntroQuest.NightFishAsked);
             if (!introDone)
             {
                 list.Add(intro);

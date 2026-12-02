@@ -550,6 +550,18 @@ namespace FishAndChill.UI
         /// <summary>Ce qui compte pour la barre et les compteurs : sans les cases vides ni les bêtes de la grotte.</summary>
         private List<FishSpecies> Counted(List<FishSpecies> list) => list.Where(s => s != null && !_caveIds.Contains(s.Id)).ToList();
 
+        /// <summary>Le numéro d'une espèce de la canne dans sa page du carnet (« N° 4 »), 0 si elle n'y est pas.</summary>
+        public int NumberOf(string speciesId)
+        {
+            foreach (List<FishSpecies> list in _zoneSpecies)
+            {
+                int i = list.FindIndex(s => s != null && s.Id == speciesId);
+                if (i >= 0) return i + 1;
+            }
+
+            return 0;
+        }
+
         /// <summary>Saute les cases vides (fin de la page 1 d'Ha Long) dans le sens du déplacement.</summary>
         private int SkipBlank(int index, int direction)
         {
@@ -828,7 +840,7 @@ namespace FishAndChill.UI
                 cell.Fish.rectTransform.sizeDelta = FishDisplayScale.Fit(new Vector2(CellWidth - 30f, 66f), SpritePixels(s), s.SizeRangeCm.y);
                 cell.Fish.color = known ? (s.Sprite != null ? Color.white : s.PlaceholderColor) : Silhouette;
                 cell.Shine.SetRarity(s.Rarity, known && s.Sprite != null);
-                cell.Name.text = known ? s.CommonName : "???";
+                cell.Name.text = known || FishAndChill.Story.IntroQuest.Named(s.Id) ? s.CommonName : "???";
                 cell.Name.color = known ? Ink : InkSoft;
                 cell.Gem.color = known ? s.Rarity.DisplayColor() : new Color(0.55f, 0.50f, 0.42f);
             }
@@ -978,7 +990,7 @@ namespace FishAndChill.UI
 
             if (!known)
             {
-                _detailName.text = "???";
+                _detailName.text = FishAndChill.Story.IntroQuest.Named(s.Id) ? s.CommonName : "???";   // le conservateur en a parlé
                 _detailScientific.text = _netMode ? "Pas encore attrapée" : "Espèce pas encore pêchée";
                 _description.text = $"Indice : {LowerFirst(_timeText.text)}, {s.Rarity.DisplayName().ToLowerInvariant()}, " +
                       $"de {s.SizeRangeCm.x:0} à {s.SizeRangeCm.y:0} cm."
