@@ -9,7 +9,7 @@ namespace FishAndChill.UI
 {
     /// <summary>
     /// Les quêtes du journal, rangées en trois sortes, seulement celles qu'on a récupérées : principales (les légendes, dès
-    /// leur premier fragment), secondaires (Chiyo, dès qu'on l'a rencontrée ; d'autres viendront), quotidiennes (les
+    /// leur premier fragment), secondaires (Chiyo, dès qu'on l'a rencontrée ; le cartographe, dès qu'il a donné sa pelle), quotidiennes (les
     /// commandes des habitants, dès qu'on les a écoutées ; elles changent chaque jour).
     /// </summary>
     public static class QuestCatalog
@@ -52,8 +52,16 @@ namespace FishAndChill.UI
         {
             var list = new List<QuestEntry>();
             if (progress == null) return list;
+            AddChiyo(list, progress, fishing);
+            AddTreasureHunt(list, progress);
+            return list;
+        }
+
+        /// <summary>Les perles de Chiyo, dès qu'on l'a rencontrée.</summary>
+        private static void AddChiyo(List<QuestEntry> list, PlayerProgress progress, FishingController fishing)
+        {
             bool met = progress.HasNet || VillagerMemory.HasMet("chiyo");
-            if (!met) return list;
+            if (!met) return;
 
             PearlNecklace necklace = progress.Pearls;
             int threaded = necklace.ThreadedCount, found = 0;
@@ -93,7 +101,37 @@ namespace FishAndChill.UI
                 .Step($"Les bêtes de la grotte   {caveFound} / {caveTotal}", caveTotal > 0 && caveFound >= caveTotal, open)
                 .Step("La méduse immortelle", jelly, open && caveFound >= caveTotal - 1);
             list.Add(chiyo);
-            return list;
+        }
+
+        /// <summary>La chasse au trésor du cartographe, dès qu'il a donné sa pelle.</summary>
+        private static void AddTreasureHunt(List<QuestEntry> list, PlayerProgress progress)
+        {
+            TreasureHunt hunt = progress.Treasures;
+            if (!hunt.HasShovel) return;
+            int dug = hunt.DugCount, maps = dug, total = TreasureLore.Count;
+            foreach (string zone in hunt.Maps) maps++;
+            Sprite portrait = null;
+            foreach (Villager villager in Villager.Everyone)
+            {
+                if (villager.DisplayName == "Le cartographe") portrait = villager.Portrait;
+            }
+
+            var quest = new QuestEntry
+            {
+                Title = "Les trésors du cartographe",
+                Where = "Un trésor caché dans chaque zone",
+                Picture = portrait,
+                Done = hunt.RewardGiven,
+                Note = hunt.RewardGiven ? "Le cartographe t'a confié son leurre de légende."
+                    : hunt.Complete ? "Les dix trésors sont à toi : va les montrer au cartographe."
+                    : maps > dug ? "Une carte t'attend dans ton sac (onglet Trésors) : creuse à la croix."
+                    : "Les cartes se cachent dans les bouteilles à la mer.",
+            };
+            quest.Step("Recevoir la pelle du cartographe", true)
+                .Step($"Trouver les cartes au trésor   {maps} / {total}", maps >= total)
+                .Step($"Déterrer les trésors   {dug} / {total}", dug >= total)
+                .Step("Les montrer au cartographe", hunt.RewardGiven, hunt.Complete);
+            list.Add(quest);
         }
 
         public static List<QuestEntry> Daily()

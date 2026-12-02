@@ -195,7 +195,7 @@
   la fiche de celle choisie (image, étapes cochées en or, « ??? » pour celles pas encore atteintes, note) ; modèle commun
   `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = les légendes (une quête par légende dès son premier
   fragment : fragments, socle, réveil, combat) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
-  étapes et la rangée des 10 perles ; d'autres quêtes secondaires viendront) ; **quotidiennes** = les commandes des
+  étapes et la rangée des 10 perles) et « Les trésors du cartographe » dès qu'il a donné sa pelle (pelle, cartes n / 10, trésors n / 10, les lui montrer) ; **quotidiennes** = les commandes des
   habitants dès qu'on les a écoutées (poisson et zone, l'apporter, récompense ; servie : la suivante le lendemain).
 - **Chasse au trésor du cartographe** (`Collection/TreasureHunt`, `TreasureLore`, `TreasureRules`, testés ;
   `World/TreasureDig`, posé par `Editor/TreasureSetup` sur « Partie » ; dessins `Editor/TreasureArt`, `Art/UI/Tresors/`) :
