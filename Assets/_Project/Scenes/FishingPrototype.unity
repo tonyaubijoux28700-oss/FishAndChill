@@ -6695,6 +6695,7 @@ GameObject:
   - component: {fileID: 332295288}
   - component: {fileID: 332295289}
   - component: {fileID: 332295290}
+  - component: {fileID: 332295291}
   m_Layer: 0
   m_Name: Partie
   m_TagString: Untagged
@@ -7144,16 +7145,16 @@ MonoBehaviour:
   _camera: {fileID: 519420033}
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
   _tanks:
-  - {fileID: 1098986844}
-  - {fileID: 1324183801}
-  - {fileID: 1574226455}
-  - {fileID: 2046593193}
-  - {fileID: 1244758331}
+  - {fileID: 26758889}
   - {fileID: 360895268}
+  - {fileID: 148596318}
+  - {fileID: 1324183801}
+  - {fileID: 2046593193}
   - {fileID: 1412032831}
   - {fileID: 1088656230}
-  - {fileID: 148596318}
-  - {fileID: 26758889}
+  - {fileID: 1098986844}
+  - {fileID: 1244758331}
+  - {fileID: 1574226455}
 --- !u!114 &332295287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7426,6 +7427,25 @@ MonoBehaviour:
   _chestClosed: {fileID: 21300000, guid: edf524923afc31b47924b2144ff42ef1, type: 3}
   _chestOpen: {fileID: 21300000, guid: 2ad7b99e6a8426f4fbe139071c59c403, type: 3}
   _digSeconds: 0.9
+--- !u!114 &332295291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c064d45961484bd43b49275bc83f7fb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Story.IntroScene
+  _player: {fileID: 1141459283}
+  _aquarium: {fileID: 595800665}
+  _map: {fileID: 1254510490}
+  _dialogue: {fileID: 332295283}
+  _crab:
+  - {fileID: 21300000, guid: 4b8f48f46d129ab4e95f7e53c503acfd, type: 3}
+  - {fileID: 21300000, guid: f8ac9f302a992254db8d3d9ea294b6f6, type: 3}
 --- !u!1 &335281838
 GameObject:
   m_ObjectHideFlags: 0

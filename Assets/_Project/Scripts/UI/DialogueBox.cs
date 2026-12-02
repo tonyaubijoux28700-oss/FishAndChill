@@ -26,6 +26,9 @@ namespace FishAndChill.UI
         private GameObject _portraitFrame;
         private Image _portrait;
         private float _typed;
+        private RectTransform _plaque;
+        private string[] _sceneSpeakers;
+        private Sprite[] _scenePortraits;
         private const float LettersPerSecond = 45f;
         private Villager _speaker;
         private Villager _nearest;
@@ -56,7 +59,7 @@ namespace FishAndChill.UI
                 _prompt.gameObject.SetActive(false);
                 Type();
                 if (Time.frameCount == _openedFrame) return;
-                if (PauseInput.TogglePressedThisFrame() || PauseInput.BackPressedThisFrame()) Close();
+                if (_sceneSpeakers == null && (PauseInput.TogglePressedThisFrame() || PauseInput.BackPressedThisFrame())) Close();
                 else if (InteractInput.PressedThisFrame() || PauseInput.ConfirmPressedThisFrame()) Next();
                 return;
             }
@@ -103,6 +106,8 @@ namespace FishAndChill.UI
         {
             if (villager == null) return;
             _speaker = villager;
+            _sceneSpeakers = null;
+            _plaque.gameObject.SetActive(true);
             _lines = villager.Talk(_player != null ? (Vector2)_player.transform.position : Vector2.zero);
             _index = 0;
             _openedFrame = Time.frameCount;
@@ -120,6 +125,8 @@ namespace FishAndChill.UI
             if (lines == null || lines.Length == 0) return;
             _speaker = null;
             _lines = lines;
+            _sceneSpeakers = null;
+            _plaque.gameObject.SetActive(true);
             _index = 0;
             _openedFrame = Time.frameCount;
             _name.text = speaker;
@@ -130,8 +137,28 @@ namespace FishAndChill.UI
             ShowLine();
         }
 
+        /// <summary>
+        /// Une scène : chaque réplique a son orateur et son portrait (orateur vide : une pensée du pêcheur, sans bandeau
+        /// ni portrait). Elle se ferme d'elle-même après la dernière (<see cref="IsOpen"/> repasse à faux).
+        /// </summary>
+        public void OpenScene(string[] speakers, Sprite[] portraits, string[] lines)
+        {
+            if (lines == null || lines.Length == 0) return;
+            _speaker = null;
+            _lines = lines;
+            _sceneSpeakers = speakers;
+            _scenePortraits = portraits;
+            _index = 0;
+            _openedFrame = Time.frameCount;
+            _box.SetActive(true);
+            if (_player != null) _player.Locked = true;
+            Busy = true;
+            ShowLine();
+        }
+
         private void Next()
         {
+            if (!IsOpen) return;
             string full = _lines[_index];
             if (_typed < full.Length)
             {
@@ -155,9 +182,17 @@ namespace FishAndChill.UI
 
         private void ShowLine()
         {
+            if (_sceneSpeakers != null)
+            {
+                string who = _sceneSpeakers[_index];
+                _plaque.gameObject.SetActive(!string.IsNullOrEmpty(who));
+                _name.text = who ?? string.Empty;
+                SetPortrait(_scenePortraits != null ? _scenePortraits[_index] : null);
+            }
+
             _typed = 0f;
             _line.text = string.Empty;
-            _hint.text = _index < _lines.Length - 1 ? "E / Espace : suite   •   Échap : fermer" : "E / Espace : au revoir";
+            _hint.text = _sceneSpeakers != null ? "E / Espace : suite" : _index < _lines.Length - 1 ? "E / Espace : suite   •   Échap : fermer" : "E / Espace : au revoir";
         }
 
         /// <summary>Le texte s'écrit lettre par lettre.</summary>
@@ -199,7 +234,7 @@ namespace FishAndChill.UI
             Image box = UiFactory.Sliced(root, "Dialogue", _skin != null ? _skin.Panel : null, _skin != null ? Color.white : new Color(0.08f, 0.12f, 0.19f, 0.95f));
             _box = box.gameObject;
             UiFactory.Place(box.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-90f, 40f), new Vector2(1260f, 250f));
-            _name = UiFactory.TitlePlaque(box.rectTransform, _skin, string.Empty, 30, new Vector2(-410f, 125f), new Vector2(360f, 64f), out _);
+            _name = UiFactory.TitlePlaque(box.rectTransform, _skin, string.Empty, 30, new Vector2(-410f, 125f), new Vector2(360f, 64f), out _plaque);
 
             _line = UiFactory.Label(box.rectTransform, "Réplique", 30, TextAnchor.UpperLeft, new Color(0.96f, 0.94f, 0.88f));
             _line.horizontalOverflow = HorizontalWrapMode.Wrap;

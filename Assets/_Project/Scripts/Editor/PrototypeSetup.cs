@@ -863,6 +863,19 @@ namespace FishAndChill.Editor
             dialogueSo.FindProperty("_player").objectReferenceValue = movement;
             dialogueSo.ApplyModifiedPropertiesWithoutUndo();
 
+            // L'arrivée sur Mahana au début d'une nouvelle partie : le conservateur trouve le pêcheur échoué.
+            var intro = partie.GetComponent<Story.IntroScene>();
+            if (intro == null) intro = partie.AddComponent<Story.IntroScene>();
+            var introSo = new SerializedObject(intro);
+            introSo.FindProperty("_player").objectReferenceValue = movement;
+            introSo.FindProperty("_aquarium").objectReferenceValue = aquarium;
+            introSo.FindProperty("_map").objectReferenceValue = Object.FindAnyObjectByType<WorldMap>();
+            introSo.FindProperty("_dialogue").objectReferenceValue = dialogueBox;
+            SerializedProperty crab = introSo.FindProperty("_crab");
+            crab.arraySize = 2;
+            for (int i = 0; i < 2; i++) crab.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Project/Art/Ambient/BernardLermite_{i}.png");
+            introSo.ApplyModifiedPropertiesWithoutUndo();
+
             // Animaux de compagnie : celui qui suit le joueur, et la boutique du vendeur de l'animalerie.
             PetSetup.Place(partie, movement, progress, skin);
 

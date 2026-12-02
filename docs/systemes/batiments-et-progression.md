@@ -379,6 +379,15 @@
   `SaveManager.ActiveSlot` (statique, -1 = écran titre, remis à -1 au lancement car le rechargement du domaine est
   désactivé) : sans emplacement choisi, rien n'est chargé ni écrit. `PlaySlot` / `ReturnToTitle` rechargent la scène.
   Menu **FishAndChill → Sauvegarde → Effacer la sauvegarde** pour repartir de zéro.
+- **Arrivée sur Mahana** (`Story/IntroScene` sur « Partie », chemin `Story/IntroPath`) : au début d'une nouvelle partie
+  (pas de sauvegarde chargée), le noir se dissipe sur un coin isolé de la plage (la case du bord de mer la plus éloignée
+  de l'aquarium, à moins de 60 pas de sa porte), le pêcheur gît sur le ventre, la tête vers la mer et tout le corps sur le
+  sable (le sprite de dos tourné d'un quart de tour), deux bernard-l'hermite trottinent autour. Le conservateur arrive par
+  le chemin (`Villager.BeginScript` / `ScriptWalk` / `EndScript`), les crabes filent, il le réveille (scène
+  `DialogueBox.OpenScene` : un orateur et un portrait par réplique, orateur vide = pensée du pêcheur sans bandeau), puis
+  l'emmène jusqu'à l'aquarium en s'arrêtant quand le joueur est à plus de 4,5 cases ; il entre le premier, et dans le hall
+  il présente ses bassins vides. Ensuite le conservateur est « rencontré » (quête « Remplir l'aquarium »). Répliques
+  provisoires du premier jet validé.
 - **Écran titre** (`UI/TitleScreen`, objet « Partie », canvas ordre 30) : posé sur l'île vivante au lancement, masque
   les autres interfaces et bloque le jeu. Logo « Fish & Chill » qui flotte, 3 cartes « Partie 1/2/3 » (zone, espèces
   x / total, pièces, temps de jeu, date), « Quitter le jeu » dessous. ←/→ choisir, Bas/Haut, Espace jouer (nouvelle

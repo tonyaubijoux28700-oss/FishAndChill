@@ -120,6 +120,18 @@ namespace FishAndChill.Villagers
                 return;
             }
 
+            if (_scripted)
+            {
+                // Mis en scène (l'arrivée du pêcheur) : il ne fait que ce que la scène lui dit.
+                _moving = false;
+                if (_scriptTarget.HasValue && Walk(_scriptTarget.Value, Time.deltaTime, forceArrive: true)) _scriptTarget = null;
+                if (_moving) _walkTime += Time.deltaTime;
+                else _walkTime = 0f;
+                _renderer.enabled = !_scriptHidden;
+                ApplySprite();
+                return;
+            }
+
             float dt = Time.deltaTime;
             bool outsideTime = IsOutsideTime();
 
@@ -191,6 +203,40 @@ namespace FishAndChill.Villagers
             ApplyVisibility();
             ApplySprite();
             UpdateBubble();
+        }
+
+        private bool _scripted;
+        private bool _scriptHidden;
+        private Vector2? _scriptTarget;
+
+        /// <summary>Une scène prend la main sur lui : il apparaît là, et n'obéit plus qu'à <see cref="ScriptWalk"/>.</summary>
+        public void BeginScript(Vector2 at)
+        {
+            _scripted = true;
+            _scriptHidden = false;
+            _scriptTarget = null;
+            _state = State.Out;
+            transform.position = at;
+        }
+
+        /// <summary>Il marche vers ce point (null : il s'arrête). <see cref="ScriptArrived"/> passe à vrai une fois arrivé.</summary>
+        public void ScriptWalk(Vector2? target) => _scriptTarget = target;
+
+        public bool ScriptArrived => !_scriptTarget.HasValue;
+
+        public void ScriptFace(Vector2 direction) => _facing = direction;
+
+        public void ScriptHide(bool hidden) => _scriptHidden = hidden;
+
+        /// <summary>Fin de la scène : il reprend sa vie, depuis ce point.</summary>
+        public void EndScript(Vector2 at)
+        {
+            _scripted = false;
+            _scriptTarget = null;
+            _scriptHidden = false;
+            transform.position = at;
+            _target = NextWanderTarget();
+            _pause = 1f;
         }
 
         /// <summary>Dehors seulement aux heures de sortie, et jamais une fois la nuit tombée ; sans maison (le cartographe), toujours dehors.</summary>

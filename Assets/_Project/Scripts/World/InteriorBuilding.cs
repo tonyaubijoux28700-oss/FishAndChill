@@ -68,6 +68,12 @@ namespace FishAndChill.World
 
         private Vector2 InsideSpot => _interiorOrigin + new Vector2(EntranceX, 0.9f);
 
+        /// <summary>Devant la porte, dehors (là où l'on arrive en sortant).</summary>
+        public Vector2 OutsideDoor => OutsideSpot;
+
+        /// <summary>Sur le paillasson, dedans (là où l'on arrive en entrant).</summary>
+        public Vector2 InsideDoor => InsideSpot;
+
         protected virtual void Start()
         {
             if (_map == null)
