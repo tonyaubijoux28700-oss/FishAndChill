@@ -23,8 +23,9 @@
   pied solide. La nuit (`DayCycleMath.LampLevel`), lanterne allumée (`Light2D`) et double faisceau qui tourne
   (sprite créé en jeu, matériau *Sprite-Unlit-Default*). Maison et phare ont leur icône sur la minimap.
   **Haut du phare** (`World/LighthouseTop`, intérieur posé par `Editor/LookoutSetup.BuildTop`, dessins `LighthouseTopArt`) :
-  on monte en poussant vers la porte du phare. Galerie ronde de 10×8 cases vue de dessus (plancher de fonte riveté, mer
-  tout en bas, balustrade rouge, caisse, cordage, seau), lanterne vitrée au centre et longue-vue sur trépied en haut à
+  on monte en poussant vers la porte du phare. Galerie ronde de 10×8 cases vue de dessus (plancher de fonte riveté, en bas la pointe nord
+  de l'île et la mer tout autour, animées en 4 images par `World/SpriteLoop` : herbe, chemin, plage, rochers, ressac ;
+  balustrade rouge, caisse, cordage, seau), lanterne vitrée au centre et longue-vue sur trépied en haut à
   droite (sprites triés avec le pêcheur). On marche à l'intérieur de la balustrade (bandes marchables) ; on arrive et on
   repart par la trappe de l'escalier, en bas. Devant la longue-vue (`LighthouseTop.PlayerAtScope`, le sac ne s'ouvre pas),
   « E : regarder dans la longue-vue ».

@@ -43,6 +43,24 @@ namespace FishAndChill.Editor
             roomObject.transform.position = interiorOrigin;
             Sprited(Child("Plancher et mer", roomObject.transform), room, -5, Vector2.zero).spriteSortPoint = SpriteSortPoint.Center;
             Sprited(Child("Lanterne", roomObject.transform), lantern, 10, Feet(LighthouseTopArt.LanternFoot));
+
+            // La mer tout autour, qui bouge (4 images en boucle), la galerie au milieu.
+            var seaFrames = new Sprite[4];
+            for (int f = 0; f < seaFrames.Length; f++)
+            {
+                seaFrames[f] = PixelArt.Save($"{folder}/Phare_Mer_{f}.png", LighthouseTopArt.Sea(f), ppu, Vector2.zero);
+            }
+
+            var seaOffset = new Vector2(LighthouseTopArt.SeaWidth - LighthouseTopArt.Width, LighthouseTopArt.SeaHeight - LighthouseTopArt.Height) * -0.5f / ppu;
+            GameObject seaObject = Child("Mer", roomObject.transform);
+            Sprited(seaObject, seaFrames[0], -6, seaOffset).spriteSortPoint = SpriteSortPoint.Center;
+            var loop = seaObject.GetComponent<SpriteLoop>();
+            if (loop == null) loop = seaObject.AddComponent<SpriteLoop>();
+            var loopSo = new SerializedObject(loop);
+            SerializedProperty frames = loopSo.FindProperty("_frames");
+            frames.arraySize = seaFrames.Length;
+            for (int f = 0; f < seaFrames.Length; f++) frames.GetArrayElementAtIndex(f).objectReferenceValue = seaFrames[f];
+            loopSo.ApplyModifiedPropertiesWithoutUndo();
             Sprited(Child("Longue-vue", roomObject.transform), scope, 10, Feet(LighthouseTopArt.ScopeFoot));
             return top;
         }

@@ -39,15 +39,6 @@ namespace FishAndChill.Editor
         {
             var cv = new VolumeCanvas(Width, Height);
 
-            // La mer, tout en bas : bleu profond et petites crêtes.
-            cv.Piece(Box(-1, -1, Width + 1, Height + 1), C(0.10f, 0.32f, 0.52f), 0f,
-                (x, y, c) =>
-                {
-                    bool crest = (y % 9 == 0) && ((x + y * 7) % 23 < 6);
-                    bool glint = (y % 9 == 1) && ((x + y * 7) % 23 == 2);
-                    return glint ? C(0.70f, 0.88f, 0.98f) : crest ? C(0.20f, 0.46f, 0.66f) : c;
-                }, 0f, 1f);
-
             // Épaisseur de la galerie (on voit son bord sous le plancher) puis le plancher riveté.
             cv.Piece(Ellipse(Cx, Cy + 7f, FloorRx, FloorRy), IronDark, 1.5f,
                 (x, y, c) => (x % 14 == 0) ? Darker(c, 0.75f) : c, 0f);
@@ -99,6 +90,89 @@ namespace FishAndChill.Editor
             cv.Piece(Box(50, 86, 74, 92), C(0.50f, 0.32f, 0.18f), 2f);
 
             return cv.Finish(C(0.10f, 0.10f, 0.14f), 0.4f);
+        }
+
+        /// <summary>Largeur et hauteur de la mer autour de la galerie (32×20 cases, la galerie au milieu).</summary>
+        public const int SeaWidth = 1024, SeaHeight = 640;
+
+        /// <summary>
+        /// Ce qu'on voit en bas, tout autour de la galerie (4 images en boucle) : la pointe nord de l'île sous la tour
+        /// (herbe, chemin de terre qui monte du village, plage, rochers) et la mer tout autour, crêtes qui glissent, ressac qui
+        /// avance et recule sur le sable ; l'ombre de la galerie par-dessus.
+        /// </summary>
+        public static Color[,] Sea(int frame)
+        {
+            var p = new Color[SeaWidth, SeaHeight];
+            Color deep = C(0.10f, 0.32f, 0.52f), crest = C(0.20f, 0.46f, 0.66f), glint = C(0.70f, 0.88f, 0.98f), foam = C(0.92f, 0.97f, 1f);
+            Color shallow = C(0.24f, 0.62f, 0.70f);
+            Color grass = C(0.33f, 0.65f, 0.31f), grassDark = C(0.25f, 0.54f, 0.26f), grassLight = C(0.46f, 0.76f, 0.38f);
+            Color sand = C(0.95f, 0.87f, 0.66f), sandShade = C(0.89f, 0.79f, 0.57f), wetSand = C(0.80f, 0.70f, 0.50f);
+            Color rock = C(0.52f, 0.52f, 0.54f), rockDark = C(0.34f, 0.34f, 0.38f), rockLight = C(0.70f, 0.70f, 0.72f);
+            Color path = C(0.78f, 0.64f, 0.42f), pathDark = C(0.66f, 0.52f, 0.34f);
+            float cx = SeaWidth * 0.5f, cy = SeaHeight * 0.5f;
+            float swell = Mathf.Sin(frame * Mathf.PI * 0.5f);   // le ressac avance et recule
+
+            for (int x = 0; x < SeaWidth; x++)
+            {
+                // La pointe nord de l'île : la terre s'élargit vers le sud, la tour est posée sur sa pointe.
+                float dx = Mathf.Abs(x - cx);
+                float coast = cy + 70f - Mathf.Pow(dx / 300f, 1.6f) * 300f + (Mathf.PerlinNoise(x * 0.012f, 3.1f) - 0.5f) * 40f;
+                for (int y = 0; y < SeaHeight; y++)
+                {
+                    float above = y - coast;   // > 0 : en mer, à cette distance du rivage
+                    Color c;
+                    if (above > 0f)
+                    {
+                        int row = y / 9;
+                        int dir = row % 2 == 0 ? 1 : -1;
+                        int phase = ((x + row * 13 + dir * frame * 6) % 24 + 24) % 24;
+                        c = Color.Lerp(deep, C(0.08f, 0.27f, 0.46f), Mathf.PerlinNoise(x * 0.01f, y * 0.012f) * 0.8f);
+                        c = Color.Lerp(shallow, c, Mathf.Clamp01(above / 40f));          // eau claire près du bord
+                        if (y % 9 == 0 && phase < 6) c = Color.Lerp(c, crest, Mathf.Clamp01(above / 20f) * 0.6f + 0.4f);
+                        if (y % 9 == 1 && phase == 2 && (row + x / 24) % 3 == 0) c = glint;
+                        // Ressac : une ligne d'écume qui avance et recule, une seconde plus au large.
+                        float wash = 3f + swell * 3f;
+                        if (above < wash && Mathf.PerlinNoise(x * 0.09f + frame * 0.7f, y * 0.09f) > 0.3f) c = foam;
+                        else if (Mathf.Abs(above - 14f - swell * 4f) < 1.2f && Mathf.PerlinNoise(x * 0.05f, frame + 0.5f) > 0.45f) c = Color.Lerp(c, foam, 0.7f);
+                    }
+                    else
+                    {
+                        float inland = -above;
+                        float n = Mathf.PerlinNoise(x * 0.05f, y * 0.05f);
+                        if (inland < 7f) c = inland < 2.5f ? wetSand : (x * 7 + y * 3) % 11 == 0 ? sandShade : sand;   // plage
+                        else if (inland < 12f) c = (x + y) % 5 == 0 ? grass : sand;                                      // sable dans l'herbe
+                        else
+                        {
+                            double roll = ((x * 73856093) ^ (y * 19349663)) & 1023;
+                            c = roll < 100 ? grassDark : roll < 160 ? grassLight : grass;
+                            if (n > 0.68f) c = Color.Lerp(c, grassDark, 0.5f);
+                            if (roll > 1018) c = (x + y) % 2 == 0 ? C(1f, 0.92f, 0.40f) : C(0.98f, 0.62f, 0.70f);   // fleurettes
+                        }
+
+                        // Rochers le long du rivage, près de la pointe.
+                        float r = Mathf.PerlinNoise(x * 0.06f, y * 0.06f + 7f);
+                        if (inland < 18f && dx < 330f && r > 0.62f) c = r > 0.74f ? rockLight : r > 0.67f ? rock : rockDark;
+
+                        // Chemin de terre qui monte du village jusqu'à la porte du phare.
+                        float pathX = cx + Mathf.Sin(y * 0.02f) * 14f;
+                        if (y < cy - 80f && Mathf.Abs(x - pathX) < 9f) c = Mathf.Abs(x - pathX) > 7f || (x + y * 3) % 13 == 0 ? pathDark : path;
+                    }
+
+                    p[x, y] = c;
+                }
+            }
+
+            // Ombre de la galerie sur ce qu'il y a dessous.
+            for (int x = 0; x < SeaWidth; x++)
+            {
+                for (int y = 0; y < SeaHeight; y++)
+                {
+                    float u = (x - cx - 10f) / (FloorRx + 10f), v = (y - cy + 18f) / (FloorRy + 8f);
+                    if (u * u + v * v <= 1f) p[x, y] = Color.Lerp(p[x, y], C(0.02f, 0.04f, 0.08f), 0.35f);
+                }
+            }
+
+            return p;
         }
 
         /// <summary>La lanterne : socle de pierre, cage vitrée à montants, grande lentille dorée, galerie de dôme rouge.</summary>
