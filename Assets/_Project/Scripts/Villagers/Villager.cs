@@ -431,6 +431,7 @@ namespace FishAndChill.Villagers
         private void CuratorLines(List<string> pages, bool firstMeeting)
         {
             if (_progress.Bag.Count == 0) return;
+            int before = _aquarium.TotalProgress(out _);
             DepositResult result = _aquarium.Deposit();
             if (!firstMeeting) pages.Clear();
             var names = new List<string>();
@@ -460,6 +461,24 @@ namespace FishAndChill.Villagers
             }
 
             int shown = _aquarium.TotalProgress(out int total);
+            int intro = AquariumBuilding.IntroSpecies;
+            if (names.Count > 0 && shown < intro)
+            {
+                // Quête « Introduction » en cours.
+                int missing = intro - shown;
+                pages.Add(missing > 1 ? $"Encore {missing} espèces différentes, et ce hall reprendra vie." : "Plus qu'une espèce différente, et ce hall reprendra vie !");
+                return;
+            }
+
+            if (names.Count > 0 && before < intro)
+            {
+                pages.Add("Trois espèces ! Regarde-moi ce hall : on dirait qu'il respire à nouveau.");
+                pages.Add("Tu as le coup de main, toi. Alors je vais te demander bien plus : remplir tout l'aquarium. Chaque salle, chaque bassin, chaque espèce du monde.");
+                pages.Add("Il faudra voyager loin, bien au-delà de Mahana. Mais je sais que tu en es capable.");
+                pages.Add("(Quête terminée : Introduction.   Nouvelle quête : Remplir l'aquarium.)");
+                return;
+            }
+
             if (names.Count > 0) pages.Add(shown >= total
                 ? "Et voilà... L'aquarium est complet. Toutes les espèces du monde, ici, à Mahana. Merci."
                 : $"L'aquarium compte maintenant {shown} espèces sur {total}.");

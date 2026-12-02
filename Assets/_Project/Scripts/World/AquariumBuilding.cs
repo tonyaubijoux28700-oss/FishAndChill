@@ -242,6 +242,9 @@ namespace FishAndChill.World
             return shown;
         }
 
+        /// <summary>Quête « Introduction » : les premières espèces que demande le conservateur, avant « Remplir l'aquarium ».</summary>
+        public const int IntroSpecies = 3;
+
         /// <summary>Espèces exposées et espèces attendues dans tout l'aquarium.</summary>
         public int TotalProgress(out int total)
         {

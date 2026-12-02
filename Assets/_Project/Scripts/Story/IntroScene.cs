@@ -198,8 +198,8 @@ namespace FishAndChill.Story
                 null, "(Tu reçois un sac.)",
                 Curator, "Et voici une carte de l'île. Garde-la sur toi, comme ça tu ne te perdras pas.",
                 null, "(Tu reçois une carte de l'île.)",
-                Curator, "Si tu attrapes quelque chose, rapporte-le-moi : je l'installerai dans son bassin. Chaque poisson compte.",
-                null, "(Nouvelle quête : Remplir l'aquarium.)");
+                Curator, "Pour commencer, ramène-moi trois espèces différentes. Je les installerai dans leurs bassins : de quoi redonner un peu de vie à ce hall.",
+                null, "(Nouvelle quête : Introduction.)");
             _curator.EndScript(hall);
             Finish();
         }

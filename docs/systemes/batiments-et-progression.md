@@ -193,7 +193,7 @@
   fermer ; `QuestJournal.Open(onglet)` pour les tests ; le sac ne s'ouvre pas par-dessus, `QuestJournal.Busy`). Trois
   onglets, chacun listant à gauche **seulement les quêtes récupérées** (en cours d'abord, terminées ensuite) et à droite
   la fiche de celle choisie (image, étapes cochées en or, « ??? » pour celles pas encore atteintes, note) ; modèle commun
-  `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = « Remplir l'aquarium » dès qu'on a rencontré le conservateur (une étape par salle, n / m espèces, sur deux colonnes au-delà de 6 étapes : `QuestJournal.PlaceStep`), puis les légendes (une quête par légende dès son premier
+  `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = « Introduction » dès qu'on a rencontré le conservateur (rapporter `AquariumBuilding.IntroSpecies` = 3 espèces différentes ; le conservateur compte ce qui manque, puis annonce la suite), puis « Remplir l'aquarium » (une étape par salle, n / m espèces, sur deux colonnes au-delà de 6 étapes : `QuestJournal.PlaceStep`), puis les légendes (une quête par légende dès son premier
   fragment : fragments, socle, réveil, combat) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
   étapes et la rangée des 10 perles) et « Les trésors du cartographe » dès qu'il a donné sa pelle (pelle, cartes n / 10, trésors n / 10, les lui montrer) ; **quotidiennes** = les commandes des
   habitants dès qu'on les a écoutées (poisson et zone, l'apporter, récompense ; servie : la suivante le lendemain).

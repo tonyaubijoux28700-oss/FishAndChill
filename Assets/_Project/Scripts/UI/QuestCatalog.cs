@@ -62,6 +62,23 @@ namespace FishAndChill.UI
                 if (villager.DisplayName == "Le conservateur") portrait = villager.Portrait;
             }
 
+            // D'abord l'introduction : trois espèces différentes ; ensuite seulement tout l'aquarium.
+            bool introDone = shown >= AquariumBuilding.IntroSpecies;
+            var intro = new QuestEntry
+            {
+                Title = "Introduction",
+                Where = "Aquarium de Mahana",
+                Picture = portrait,
+                Done = introDone,
+                Note = introDone ? "Le hall reprend vie. Le conservateur compte sur toi pour la suite." : "Le conservateur t'attend dans le grand hall de l'aquarium.",
+            };
+            intro.Step($"Rapporter {AquariumBuilding.IntroSpecies} espèces différentes au conservateur   {Mathf.Min(shown, AquariumBuilding.IntroSpecies)} / {AquariumBuilding.IntroSpecies}", introDone);
+            if (!introDone)
+            {
+                list.Add(intro);
+                return;
+            }
+
             bool done = total > 0 && shown >= total;
             var quest = new QuestEntry
             {
@@ -80,6 +97,7 @@ namespace FishAndChill.UI
             }
 
             list.Add(quest);
+            list.Add(intro);
         }
 
         public static List<QuestEntry> Side(PlayerProgress progress, FishingController fishing)
