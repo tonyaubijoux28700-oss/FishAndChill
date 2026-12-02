@@ -129,7 +129,7 @@ namespace FishAndChill.Fishing
             _fishImage.sprite = legend.Art;
             _name.text = legend.Title;
             _size.text = species != null
-                ? $"{legend.KindName} — {legend.SizeCm:0} cm   ({species.CommonName.ToLowerInvariant()} : {species.SizeRangeCm.y:0} cm au plus d'habitude)"
+                ? $"{legend.KindName} — {legend.SizeCm:0} cm   ({SpeciesGrammar.Lower(species.CommonName)} : {species.SizeRangeCm.y:0} cm au plus d'habitude)"
                 : $"{legend.KindName} — {legend.SizeCm:0} cm";
             _line.text = $"L'artefact « {legend.ArtifactName} » repose, apaisé. Le Dr Hina Teva n'en croira pas ses yeux !";
             _coins.text = coins > 0 ? $"+{coins} pièces" : string.Empty;
