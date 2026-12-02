@@ -64,3 +64,5 @@ MonoBehaviour:
     KeepIt:
     - "Oh, c'est ton premier exemplaire ({0}) ? Garde-le pour l'aquarium, Manu serait d\xE9\xE7u sinon !"
     NetGift: []
+    ShovelGift: []
+    TreasureReward: []

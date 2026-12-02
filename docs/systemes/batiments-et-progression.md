@@ -197,6 +197,25 @@
   fragment : fragments, socle, réveil, combat) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
   étapes et la rangée des 10 perles ; d'autres quêtes secondaires viendront) ; **quotidiennes** = les commandes des
   habitants dès qu'on les a écoutées (poisson et zone, l'apporter, récompense ; servie : la suivante le lendemain).
+- **Chasse au trésor du cartographe** (`Collection/TreasureHunt`, `TreasureLore`, `TreasureRules`, testés ;
+  `World/TreasureDig`, posé par `Editor/TreasureSetup` sur « Partie » ; dessins `Editor/TreasureArt`, `Art/UI/Tresors/`) :
+  « Le cartographe », habitant sans maison (toujours dehors, au ponton de Mahana), donne sa **pelle** à la première
+  conversation (`VillagerLines.ShovelGift`). Pelle en poche, une **bouteille à la mer** sur trois contient la **carte au
+  trésor** de la zone (une par zone, 10 zones, pas la grotte), avec sa carte (`Fishing/TreasureCard`). La carte
+  (`UI/TreasureMapArt`) est tracée au runtime d'après la vraie côte : parchemin, terre hachurée, ponton, rose des vents,
+  croix rouge. **L'endroit du coffre** est tiré au runtime par `TreasureDig.FindSpot` : terre ferme accessible à pied
+  depuis le ponton (parcours case par case), à plus de 10 cases de l'arrivée, de préférence à 2 à 4 cases d'une rive,
+  jamais sur la glace de la banquise ; graine = la zone (toujours le même pour une même carte). **Creuser** : carte de la
+  zone en poche, l'action sans eau devant soi donne un coup de pelle (chaîné avec le perçage de la glace) ; à
+  ≤ 1,1 case de la croix le coffre sort (fermé puis ouvert) et le trésor rejoint la collection (`AnnounceTreasure` →
+  carte « Trésor déterré ! ») ; à ≤ 6 cases, « la terre sonne creux » et la direction (« au nord-est ») ; sinon rien.
+  Les **10 trésors** (un par zone) : pendentif tiki en or (Mahana), pièce française en argent (Annecy), écaille de Yara
+  (Amazone), oeuf de Jorogumo (Izu), corail préhistorique (Grande Barrière), poudre d'or (Maldives), crâne de monstre
+  (Squelettes), violon Hardanger de Fossegrim (Fjords), queue du dragon (Ha Long), fossile gelé (Banquise). Onglet
+  **« Trésors »** du sac (`UI/TreasurePage`) : 10 étiquettes (trésor en couleur, carte en miniature, silhouette sinon)
+  et une grande étiquette (objet et note, ou la carte en grand). Les dix rapportés, le cartographe donne le **leurre de
+  légende** (`Bait.Universal` : tout mord, sans condition de leurre ni d'hameçon ; jamais vendu, `BaitSetup`).
+  Sauvegarde : `HasShovel`, `TreasureMaps`, `TreasuresDug`, `TreasureReward`.
 - **Animalerie** (`World/PetShopBuilding`, objet « Animalerie », dessins `Editor/PetShopArt`, style en volume 32 px
   par case) : au sud-ouest de l'île, entre la maison et la plage, loin du laboratoire (`MapSetup`, site cherché depuis
   centre + (-16, -12)), petite cour pavée et chemin vers le chemin principal (`TownLayout.DecoratePetShop` : massifs,

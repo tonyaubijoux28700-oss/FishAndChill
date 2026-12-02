@@ -64,3 +64,5 @@ MonoBehaviour:
     - "Tu vois les petites bulles pr\xE8s des rives ? Quelque chose fouille le sable l\xE0-dessous. Plonge l'\xE9puisette dedans."
     - "Quand la b\xEAte est prise, remonte-la doucement : appuie quand l'anneau la touche. Trop t\xF4t, trop tard, et elle file."
     - "Et prends mon carnet. Je ne l'ai jamais fini. Une page par b\xEAte... Remplis-le pour moi, veux-tu ?"
+    ShovelGift: []
+    TreasureReward: []

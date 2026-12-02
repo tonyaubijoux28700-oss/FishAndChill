@@ -24,5 +24,11 @@ namespace FishAndChill.Villagers
 
         /// <summary>Ce qu'elle dit en te donnant l'épuisette (seulement Chiyo, tant qu'on n'en a pas).</summary>
         public string[] NetGift = new string[0];
+
+        /// <summary>Ce que dit le cartographe en donnant sa pelle (une fois) ; sa présence en fait le cartographe.</summary>
+        public string[] ShovelGift = new string[0];
+
+        /// <summary>Ce qu'il dit en donnant le leurre de légende, les dix trésors rapportés.</summary>
+        public string[] TreasureReward = new string[0];
     }
 }

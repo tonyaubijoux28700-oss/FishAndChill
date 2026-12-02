@@ -25,3 +25,4 @@ MonoBehaviour:
   _biteWaitFactor: 0.9
   _lureType: 5
   _model: "Nage en \xAB promenade de chien \xBB."
+  _universal: 0

@@ -25,3 +25,4 @@ MonoBehaviour:
   _biteWaitFactor: 0.85
   _lureType: 0
   _model: Les poissons blancs mordent plus vite.
+  _universal: 0

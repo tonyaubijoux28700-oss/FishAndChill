@@ -187,8 +187,8 @@ namespace FishAndChill.Villagers
             UpdateBubble();
         }
 
-        /// <summary>Dehors seulement aux heures de sortie, et jamais une fois la nuit tombée.</summary>
-        private bool IsOutsideTime() => !VillagerSchedule.IsDark(Hour) && (_profile == null || VillagerSchedule.IsOutside(Hour, _profile.LeaveHour, _profile.HomeHour));
+        /// <summary>Dehors seulement aux heures de sortie, et jamais une fois la nuit tombée ; sans maison (le cartographe), toujours dehors.</summary>
+        private bool IsOutsideTime() => (_home == null && _indoor == null) || !VillagerSchedule.IsDark(Hour) && (_profile == null || VillagerSchedule.IsOutside(Hour, _profile.LeaveHour, _profile.HomeHour));
 
         private void BeginReturn()
         {
@@ -340,10 +340,51 @@ namespace FishAndChill.Villagers
             if (gift != null && gift.Length > 0 && _progress != null && _progress.ReceiveNet()) pages.AddRange(gift);
             else if (gift != null && gift.Length > 0 && _progress != null) PearlLines(pages, context.FirstMeeting);
 
+            // Le cartographe donne sa pelle, puis suit la chasse au trésor.
+            string[] shovel = _profile != null ? _profile.Lines.ShovelGift : null;
+            if (shovel != null && shovel.Length > 0 && _progress != null) TreasureLines(pages, shovel);
+
             return pages.ToArray();
         }
 
         public void EndTalk() => _talking = false;
+
+        /// <summary>Le cartographe : la pelle la première fois, puis où en sont les trésors, et le leurre de légende pour les dix.</summary>
+        private void TreasureLines(List<string> pages, string[] shovelGift)
+        {
+            TreasureHunt hunt = _progress.Treasures;
+            if (hunt.ReceiveShovel())
+            {
+                pages.AddRange(shovelGift);
+                return;
+            }
+
+            if (hunt.Complete && hunt.ClaimReward())
+            {
+                pages.Clear();
+                pages.AddRange(_profile.Lines.TreasureReward);
+                Gear.Bait lure = null;
+                if (_progress.BaitCatalog != null)
+                {
+                    foreach (Gear.Bait bait in _progress.BaitCatalog.Baits) if (bait != null && bait.Universal) lure = bait;
+                }
+
+                if (lure != null)
+                {
+                    _progress.Baits.Add(lure.Id, 0);
+                    _progress.Baits.Equip(lure.Id);
+                    pages.Add($"(Tu reçois le « {lure.DisplayName} ». Il est accroché à ta ligne.)");
+                }
+
+                return;
+            }
+
+            if (hunt.RewardGiven) return;
+            pages.Clear();
+            pages.Add(hunt.DugCount == 0
+                ? "Aucun trésor encore ? Pêche, encore et encore. Les bouteilles finissent toujours par mordre."
+                : $"{hunt.DugCount} trésor{(hunt.DugCount > 1 ? "s" : string.Empty)} sur {TreasureLore.Count}. Continue, il en reste {TreasureLore.Count - hunt.DugCount} sous la terre du monde.");
+        }
 
         /// <summary>Chiyo enfile les perles rapportées : pour chacune, elle la reconnaît et raconte un souvenir.</summary>
         private void PearlLines(List<string> pages, bool firstMeeting)

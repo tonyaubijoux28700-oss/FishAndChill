@@ -25,3 +25,4 @@ MonoBehaviour:
   _biteWaitFactor: 1
   _lureType: 3
   _model: "Anim\xE9 par \xE0-coups : plus de gros poissons rares."
+  _universal: 0

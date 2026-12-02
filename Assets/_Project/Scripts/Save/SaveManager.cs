@@ -263,6 +263,10 @@ namespace FishAndChill.Save
             data.HasNet = _progress.HasNet;
             data.PearlsFound = new List<string>(_progress.Pearls.Found);
             data.PearlsThreaded = new List<string>(_progress.Pearls.Threaded);
+            data.HasShovel = _progress.Treasures.HasShovel;
+            data.TreasureMaps = new List<string>(_progress.Treasures.Maps);
+            data.TreasuresDug = new List<string>(_progress.Treasures.Dug);
+            data.TreasureReward = _progress.Treasures.RewardGiven;
             data.CaveDay = _progress.CaveDay;
             data.TotalHours = _cycle != null ? _cycle.TotalHours : 0.0;
             foreach (string id in _progress.Baits.Owned)
@@ -389,6 +393,7 @@ namespace FishAndChill.Save
             _progress.Pets.Load(data.Pets, data.EquippedPet);
             _progress.RestoreNet(data.HasNet);
             _progress.Pearls.Restore(data.PearlsFound, data.PearlsThreaded);
+            _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
             _progress.CaveDay = data.CaveDay;
             if (_weather != null && data.Weather >= 0 && System.Enum.IsDefined(typeof(Weather), data.Weather))
             {

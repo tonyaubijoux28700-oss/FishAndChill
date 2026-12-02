@@ -447,7 +447,7 @@ namespace FishAndChill.Fishing
             Gear.LureType lure = bait != null ? bait.LureType : Gear.LureType.Natural;
             Gear.HookType hook = _progress != null ? (Gear.HookType)_progress.Gear.Level(Gear.GearCategory.Hook) : Gear.HookType.Aberdeen;
             bool starter = bait != null && _progress.BaitCatalog != null && bait == _progress.BaitCatalog.Default;
-            bool Fits(FishSpecies s) => Gear.LureRules.Allows(s.Rarity, lure, hook, s.Lures, s.Hooks, starter);
+            bool Fits(FishSpecies s) => (bait != null && bait.Universal) || Gear.LureRules.Allows(s.Rarity, lure, hook, s.Lures, s.Hooks, starter);
             // Ce qui se ramasse à l'épuisette ne mord jamais à la canne.
             HookedSpecies = _zone.PickSpecies(_random, species =>
                 species.Method == CatchMethod.Rod && Fits(species) && DayCycleMath.IsActive(species.ActiveTime, hour) && WeatherMath.Allows(species.Weather, weather)
@@ -802,9 +802,33 @@ namespace FishAndChill.Fishing
                 return null;
             }
 
+            // Pelle en poche, une bouteille sur trois roule la carte au trésor de la zone (tant qu'elle n'est pas trouvée).
+            string zoneId = _zone != null ? _zone.Id : null;
+            if (_progress.Treasures.CanFindMap(zoneId) && _random.NextDouble() < TreasureRules.MapChanceInBottle && _progress.Treasures.FindMap(zoneId))
+            {
+                StartPhase(FishingState.Result, _catchResultSeconds * 1.5f, $"Une bouteille à la mer, et dedans une carte au trésor ! +{coins} pièces");
+                TreasureMapFound?.Invoke(zoneId, coins);
+                return;
+            }
+
             string message = BottleMessage.Write(species, CatchLog, Favorite, _random);
             StartPhase(FishingState.Result, _catchResultSeconds, $"Une bouteille à la mer ! +{coins} pièces");
             BottleFound?.Invoke(message, coins);
+        }
+
+        /// <summary>La bouteille contenait la carte au trésor de la zone : (zone, pièces trouvées avec).</summary>
+        public event Action<string, int> TreasureMapFound;
+
+        /// <summary>Un coffre vient d'être déterré : (place du trésor dans la collection).</summary>
+        public event Action<int> TreasureDugUp;
+
+        /// <summary>Le coffre est sorti de terre : la carte du trésor s'affiche comme une prise.</summary>
+        public void AnnounceTreasure(int index)
+        {
+            if (index < 0) return;
+            int found = _progress != null ? _progress.Treasures.DugCount : 0;
+            StartPhase(FishingState.Result, _catchResultSeconds * 1.5f, $"Trésor trouvé : {TreasureLore.At(index).Name} ! ({found} / {TreasureLore.Count})");
+            TreasureDugUp?.Invoke(index);
         }
 
         /// <summary>Ce n'était pas un poisson : un fragment de l'artefact de la légende de la zone.</summary>

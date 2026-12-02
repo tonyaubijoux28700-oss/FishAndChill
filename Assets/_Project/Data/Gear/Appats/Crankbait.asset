@@ -25,3 +25,4 @@ MonoBehaviour:
   _biteWaitFactor: 0.9
   _lureType: 3
   _model: 'Grosse bavette : descend profond, touches rapides.'
+  _universal: 0

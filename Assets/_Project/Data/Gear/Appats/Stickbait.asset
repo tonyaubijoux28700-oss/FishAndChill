@@ -25,3 +25,4 @@ MonoBehaviour:
   _biteWaitFactor: 1
   _lureType: 5
   _model: 'Cigare qui glisse en zigzag : plus de rares.'
+  _universal: 0

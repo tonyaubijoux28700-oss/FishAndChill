@@ -64,3 +64,5 @@ MonoBehaviour:
     KeepIt:
     - "Ton seul exemplaire ({0}) ? Montre-le d'abord \xE0 tout le monde dans l'aquarium, voyons."
     NetGift: []
+    ShovelGift: []
+    TreasureReward: []

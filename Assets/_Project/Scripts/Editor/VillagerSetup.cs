@@ -202,6 +202,34 @@ namespace FishAndChill.Editor
                             "{0} espèces derrière une vitre... Moi, je préfère les voir dans leur flaque.",
                         },
                     }),
+                // Le cartographe : un vieux voyageur amarré au ponton de Mahana, sans maison (toujours dehors).
+                // Répliques provisoires : les dialogues seront écrits à la fin du projet.
+                Save("cartographe", "Le cartographe", Look(2, 0, 5, 1, 6, 1),
+                    new NpcExtras { Beard = new Color(0.90f, 0.90f, 0.88f), Beanie = new Color(0.56f, 0.18f, 0.14f), Pants = new Color(0.30f, 0.26f, 0.22f), Glasses = true },
+                    0f, 24f, 1.2f, 0.9f, 4f, 9f,
+                    new VillagerLines
+                    {
+                        Intro = new[]
+                        {
+                            "Ah, un pêcheur ! J'ai dessiné les côtes du monde entier, tu sais. Et partout, j'ai enterré quelque chose.",
+                        },
+                        ShovelGift = new[]
+                        {
+                            "Prends ma pelle. Mes vieux bras ne creusent plus.",
+                            "Mes cartes, je les ai jetées à la mer, roulées dans des bouteilles. Pêche-les : une par pays, une croix sur chacune.",
+                            "Va à la croix, dos à l'eau, et creuse. Si la terre sonne creux, tu chauffes. Rapporte-moi les dix trésors.",
+                        },
+                        Daily = new[]
+                        {
+                            "Une carte, ça se lit avec les pieds. Marche, compare, et tu trouveras.",
+                            "Les bouteilles finissent toujours par revenir. Comme les vieux voyageurs.",
+                        },
+                        TreasureReward = new[]
+                        {
+                            "Les dix... Tu les as tous retrouvés. Alors ceci te revient.",
+                            "Mon leurre de légende. Or, nacre et cristal. Tout ce qui nage y mord. Prends-en soin.",
+                        },
+                    }),
             };
 
             // Commandes : zones où chacun choisit ses poissons, et ce qu'il dit (« {0} » = nom du poisson).
@@ -304,6 +332,7 @@ namespace FishAndChill.Editor
                 switch (profile.Id)
                 {
                     case "tavita": anchor = dockArrival + new Vector2(0f, 3f); break;
+                    case "cartographe": anchor = dockArrival + new Vector2(-2.5f, 4.5f); break;
                     case "rose": anchor = home != null ? (Vector2)home.transform.position + new Vector2(0f, -2.6f) : dockArrival; break;
                     default: anchor = aquarium != null ? (Vector2)aquarium.transform.position + new Vector2(0f, -3.6f) : dockArrival; break;
                 }

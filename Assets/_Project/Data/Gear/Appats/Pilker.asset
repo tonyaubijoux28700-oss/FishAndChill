@@ -25,3 +25,4 @@ MonoBehaviour:
   _biteWaitFactor: 1
   _lureType: 6
   _model: Barre lourde qui descend vite au fond.
+  _universal: 0

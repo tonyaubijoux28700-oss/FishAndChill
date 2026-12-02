@@ -94,6 +94,12 @@ namespace FishAndChill.Editor
                 AssetDatabase.DeleteAsset($"Assets/_Project/Art/UI/Materiel/Leurre_{old}.png");
             }
 
+            // Le leurre de légende : jamais vendu, le cartographe le donne pour les dix trésors. Tout y mord.
+            Add("LeurreDeLegende", "Leurre de légende", LureType.Minnow, "Or, nacre et cristal : tout ce qui nage y mord.",
+                "Le leurre des pêcheurs de légende, trouvé par le cartographe au bout de sa vie de voyages. Aucun poisson, même le plus rare, ne lui résiste.",
+                0, 0, TreasureArt.LegendLure(), rare: 1.3f);
+            all[all.Count - 1].SetUniversal(true);
+
             var catalog = AssetDatabase.LoadAssetAtPath<BaitCatalog>($"{Folder}/CatalogueAppats.asset");
             if (catalog == null)
             {

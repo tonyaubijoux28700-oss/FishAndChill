@@ -25,3 +25,4 @@ MonoBehaviour:
   _biteWaitFactor: 1
   _lureType: 5
   _model: "Sa bouche creuse fait \xE9clabousser la surface."
+  _universal: 0

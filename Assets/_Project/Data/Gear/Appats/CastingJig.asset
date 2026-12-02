@@ -25,3 +25,4 @@ MonoBehaviour:
   _biteWaitFactor: 0.9
   _lureType: 6
   _model: Fin et holographique, se lance loin.
+  _universal: 0

@@ -71,3 +71,5 @@ MonoBehaviour:
     KeepIt:
     - C'est ton seul exemplaire ({0}) ? Mets-le d'abord dans ton aquarium, je peux attendre.
     NetGift: []
+    ShovelGift: []
+    TreasureReward: []

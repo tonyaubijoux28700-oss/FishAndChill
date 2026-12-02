@@ -39,7 +39,7 @@
   légendaires déjà découvertes, une bande de lumière translucide en biais traverse le dessin (le dessin sert de `Mask`),
   toutes les 3 / 2,2 / 1,6 s ; étincelles dorées sur les légendaires. Carte de prise, fiche et cases du carnet.
 - **Bouteille à la mer** (`Fishing/Core/BottleMessage`, testé ; `FishingController.FindBottle`, `_bottleChance` = 5 %) :
-  une prise réussie sur 20 est une bouteille (tirée dès le lancer : c'est alors un poisson commun de la zone, en forme de poisson, qui donne sa silhouette et son combat). 10 à 40 pièces, et un message signé : 2 fois sur 3 un indice sur une
+  une prise réussie sur 20 est une bouteille (tirée dès le lancer : c'est alors un poisson commun de la zone, en forme de poisson, qui donne sa silhouette et son combat). Avec la pelle du cartographe, une bouteille sur trois contient la carte au trésor de la zone (voir `batiments-et-progression.md`). 10 à 40 pièces, et un message signé : 2 fois sur 3 un indice sur une
   espèce de la zone pas encore pêchée (rareté, heure, taille max, type de leurre, sans la nommer), sinon une anecdote.
   Carte `Fishing/BottleCard` (bouteille de verre qui flotte, message sur papier), à la place de la carte de prise.
 - **Photo de prise** (nouvelle espèce seulement, `CatchCard.AnimateCelebration`) : flash d'appareil photo, bord blanc de

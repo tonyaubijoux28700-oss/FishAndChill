@@ -68,3 +68,5 @@ MonoBehaviour:
     KeepIt:
     - Non, non, ton seul exemplaire ({0}), il doit aller dans le grand aquarium d'abord !
     NetGift: []
+    ShovelGift: []
+    TreasureReward: []

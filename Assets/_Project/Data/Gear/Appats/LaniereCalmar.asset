@@ -25,3 +25,4 @@ MonoBehaviour:
   _biteWaitFactor: 1
   _lureType: 0
   _model: 'Solide : attire plus de gros poissons rares.'
+  _universal: 0

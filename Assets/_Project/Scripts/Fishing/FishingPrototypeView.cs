@@ -32,6 +32,7 @@ namespace FishAndChill.Fishing
         private CatchCard _catchCard;
         private BottleCard _bottleCard;
         private FragmentCard _fragmentCard;
+        private TreasureCard _treasureCard;
         private LegendVictoryCard _victoryCard;
         private bool _cardWasBagFull;
         private Sprite _square;
@@ -74,6 +75,8 @@ namespace FishAndChill.Fishing
             _controller.FishCaught += OnFishCaught;
             _controller.BottleFound += OnBottleFound;
             _controller.FragmentFound += OnFragmentFound;
+            _controller.TreasureMapFound += OnTreasureMapFound;
+            _controller.TreasureDugUp += OnTreasureDugUp;
             _controller.LegendPhaseStarted += OnLegendPhaseStarted;
             _controller.LegendBeaten += OnLegendBeaten;
         }
@@ -88,6 +91,8 @@ namespace FishAndChill.Fishing
             _controller.FishCaught -= OnFishCaught;
             _controller.BottleFound -= OnBottleFound;
             _controller.FragmentFound -= OnFragmentFound;
+            _controller.TreasureMapFound -= OnTreasureMapFound;
+            _controller.TreasureDugUp -= OnTreasureDugUp;
             _controller.LegendPhaseStarted -= OnLegendPhaseStarted;
             _controller.LegendBeaten -= OnLegendBeaten;
         }
@@ -132,12 +137,13 @@ namespace FishAndChill.Fishing
             _catchCard.Animate(Time.deltaTime);
             _bottleCard.Animate(Time.deltaTime);
             _fragmentCard.Animate(Time.deltaTime);
+            _treasureCard.Animate(Time.deltaTime);
             _victoryCard.Animate(Time.deltaTime);
 
             // La carte de prise remplace le message texte ; dans la boutique, aide propre à la boutique
             // (et rien quand le menu du marchand est ouvert).
             // Pendant le combat, la jauge (et son bandeau « Ferre-le ! ») remplace le message.
-            if (_catchCard.IsVisible || _bottleCard.IsVisible || _fragmentCard.IsVisible || _victoryCard.IsVisible || (_playerMovement != null && _playerMovement.Locked) || _controller.State == FishingState.Reeling)
+            if (_catchCard.IsVisible || _bottleCard.IsVisible || _fragmentCard.IsVisible || _treasureCard.IsVisible || _victoryCard.IsVisible || (_playerMovement != null && _playerMovement.Locked) || _controller.State == FishingState.Reeling)
             {
                 _message.text = string.Empty;
             }
@@ -605,6 +611,7 @@ namespace FishAndChill.Fishing
             _catchCard = new CatchCard(root, _skin);
             _bottleCard = new BottleCard(root, _skin);
             _fragmentCard = new FragmentCard(root, _skin);
+            _treasureCard = new TreasureCard(root, _skin);
             _victoryCard = new LegendVictoryCard(root, _skin);
         }
 
@@ -994,6 +1001,7 @@ namespace FishAndChill.Fishing
                 _catchCard.Hide();
                 _bottleCard.Hide();
                 _fragmentCard.Hide();
+                _treasureCard.Hide();
                 _victoryCard.Hide();
                 _cardWasBagFull = false;
             }
@@ -1066,12 +1074,32 @@ namespace FishAndChill.Fishing
             _cardWasBagFull = false;
         }
 
+        private void OnTreasureMapFound(string zoneId, int coins)
+        {
+            RefreshHeader();
+            _catchCard.Hide();
+            _bottleCard.Hide();
+            World.TreasureDig dig = World.TreasureDig.Instance;
+            _treasureCard.ShowMap(dig != null ? dig.MapSprite(zoneId) : null, dig != null ? dig.ZoneName(zoneId) : zoneId, coins);
+            _cardWasBagFull = false;
+        }
+
+        private void OnTreasureDugUp(int index)
+        {
+            RefreshHeader();
+            _catchCard.Hide();
+            World.TreasureDig dig = World.TreasureDig.Instance;
+            _treasureCard.ShowTreasure(dig != null ? dig.TreasureSprite(index) : null, index, _controller.Progress != null ? _controller.Progress.Treasures.DugCount : 0);
+            _cardWasBagFull = false;
+        }
+
         private void OnLegendBeaten(LegendFish legend, int coins)
         {
             RefreshHeader();
             _catchCard.Hide();
             _bottleCard.Hide();
             _fragmentCard.Hide();
+            _treasureCard.Hide();
             _victoryCard.Show(legend, coins);
             _cardWasBagFull = false;
         }

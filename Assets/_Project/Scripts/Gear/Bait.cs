@@ -28,6 +28,7 @@ namespace FishAndChill.Gear
         [SerializeField, Range(0.3f, 1.5f), Tooltip("Attente de la touche (fraction de l'attente normale).")] private float _biteWaitFactor = 1f;
         [SerializeField, Tooltip("Famille du leurre : les espèces qui mordent à ce type le préfèrent.")] private LureType _lureType;
         [SerializeField, Tooltip("Ce qui le distingue des autres modèles de son type (nage, couleur, solidité).")] private string _model;
+        [SerializeField, Tooltip("Leurre de légende : tout mord, sans condition de leurre ni d'hameçon.")] private bool _universal;
 
         public string Id => name;
         public string DisplayName => string.IsNullOrEmpty(_displayName) ? name : _displayName;
@@ -40,6 +41,12 @@ namespace FishAndChill.Gear
         public IReadOnlyList<FishSpecies> Favorites => _favorites;
         public LureType LureType => _lureType;
         public string Model => _model;
+
+        /// <summary>Le leurre de légende : toutes les espèces y mordent, quels que soient leur leurre et leur hameçon.</summary>
+        public bool Universal => _universal;
+
+        /// <summary>Réglage du leurre de légende (génération des données).</summary>
+        public void SetUniversal(bool universal) => _universal = universal;
 
         /// <summary>L'espèce préfère cet appât : elle mord à son type de leurre, ou elle est dans sa liste.</summary>
         public bool IsFavorite(FishSpecies species) => species != null && (_favorites.Contains(species) || ContainsType(species.Lures));

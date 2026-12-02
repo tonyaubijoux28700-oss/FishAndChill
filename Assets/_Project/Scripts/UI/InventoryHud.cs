@@ -219,11 +219,15 @@ namespace FishAndChill.UI
                     int tab = TabPressed();
                     if (tab != 0)
                     {
-                        ShowPage((InventoryPage)(((int)_page + tab + 2) % 2));
+                        ShowPage((InventoryPage)(((int)_page + tab + 3) % 3));
                     }
                     else if (_page == InventoryPage.Relics)
                     {
                         _relics?.HandleInput();
+                    }
+                    else if (_page == InventoryPage.Treasures)
+                    {
+                        _treasures?.HandleInput();
                     }
                 }
             }
@@ -297,6 +301,7 @@ namespace FishAndChill.UI
             Grow(_baitLabel.Rect, bait);
             Grow(_bagTab.rectTransform, Over(_bagTab.rectTransform, p));
             Grow(_relicTab.rectTransform, Over(_relicTab.rectTransform, p));
+            Grow(_treasureTab.rectTransform, Over(_treasureTab.rectTransform, p));
 
             bool onPicker = _picker.Contains(p);
             if (onPicker && _picker.HandleMouse(p, click, mouse.scroll.ReadValue().y))
@@ -309,6 +314,7 @@ namespace FishAndChill.UI
 
             if (Over(_bagTab.rectTransform, p)) ShowPage(InventoryPage.Bag);
             else if (Over(_relicTab.rectTransform, p)) ShowPage(InventoryPage.Relics);
+            else if (Over(_treasureTab.rectTransform, p)) ShowPage(InventoryPage.Treasures);
             else if (rod) OpenPicker(GearCategory.Rod);
             else if (hook) OpenPicker(GearCategory.Hook);
             else if (bait) OpenPicker(GearCategory.Bait);
@@ -498,7 +504,7 @@ namespace FishAndChill.UI
             _windowHelp.text = Choosing
                 ? $"1 à {_progress.Bag.Capacity} : relâcher   •   Espace : relâcher le nouveau"
                 : _picker.IsOpen ? "Clic : prendre en main   •   Molette : page   •   Échap : retour"
-                : (_page == InventoryPage.Bag ? "Clic sur le matériel : choisir   •   " + ChangeHelp() : _page == InventoryPage.Relics && _relics != null ? _relics.Help : string.Empty) + "Tab : onglet   •   E ou Échap : fermer";
+                : (_page == InventoryPage.Bag ? "Clic sur le matériel : choisir   •   " + ChangeHelp() : _page == InventoryPage.Relics && _relics != null ? _relics.Help : _page == InventoryPage.Treasures && _treasures != null ? _treasures.Help : string.Empty) + "Tab : onglet   •   E ou Échap : fermer";
             _windowHelp.color = Choosing ? Gold : Muted;
         }
 
@@ -760,6 +766,7 @@ namespace FishAndChill.UI
             // Deux onglets : le sac et le matériel, les reliques des légendes (les quêtes ont leur journal : QuestJournal).
             _bagPage = Page("Page du sac");
             _relicPage = Page("Page des reliques");
+            _treasurePage = Page("Page des trésors");
             Image Tab(string title, float x)
             {
                 UiFactory.TitlePlaque(_windowRect, _skin, title, 24, new Vector2(x, 345f), new Vector2(196f, 48f), out RectTransform tab);
@@ -768,9 +775,11 @@ namespace FishAndChill.UI
 
             _bagTab = Tab("Sac et matériel", -736f);
             _relicTab = Tab("Reliques", -534f);
+            _treasureTab = Tab("Trésors", -332f);
 
             BuildGearPanel();
             _relics = new RelicChestPage(_relicPage, _skin, _relicChest, _jewelBox, _roundTag, _progress, _fishing);
+            _treasures = new TreasurePage(_treasurePage, _skin, _roundTag, _progress);
 
             _fishTitle = UiFactory.Label(_bagPage, "Titre poissons", 32, TextAnchor.MiddleLeft, Gold);
             UiFactory.Bold(_fishTitle);
@@ -798,13 +807,16 @@ namespace FishAndChill.UI
 
         // ---------- Onglets ----------
 
-        private enum InventoryPage { Bag, Relics }
+        private enum InventoryPage { Bag, Relics, Treasures }
 
         private InventoryPage _page = InventoryPage.Bag;
         private RectTransform _bagPage;
         private RectTransform _relicPage;
         private Image _bagTab;
         private Image _relicTab;
+        private Image _treasureTab;
+        private RectTransform _treasurePage;
+        private TreasurePage _treasures;
         private RelicChestPage _relics;
 
         private RectTransform Page(string name)
@@ -833,11 +845,15 @@ namespace FishAndChill.UI
             _page = Choosing ? InventoryPage.Bag : page;
             _bagPage.gameObject.SetActive(_page == InventoryPage.Bag);
             _relicPage.gameObject.SetActive(_page == InventoryPage.Relics);
+            _treasurePage.gameObject.SetActive(_page == InventoryPage.Treasures);
             Color dim = new Color(0.55f, 0.55f, 0.6f);
             _bagTab.color = _page == InventoryPage.Bag ? Color.white : dim;
             _relicTab.color = _page == InventoryPage.Relics ? Color.white : dim;
+            _treasureTab.color = _page == InventoryPage.Treasures ? Color.white : dim;
             _bagTab.gameObject.SetActive(!Choosing);
             _relicTab.gameObject.SetActive(!Choosing);
+            _treasureTab.gameObject.SetActive(!Choosing);
+            if (_page == InventoryPage.Treasures) _treasures?.Refresh();
             if (_page == InventoryPage.Relics)
             {
                 _relics?.Refresh();

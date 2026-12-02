@@ -83,6 +83,10 @@ namespace FishAndChill.Save
         /// <summary>Perles du collier de Chiyo : trouvées (pas encore rapportées) et enfilées, par identifiant de zone.</summary>
         public List<string> PearlsFound = new List<string>();
         public List<string> PearlsThreaded = new List<string>();
+        public bool HasShovel;
+        public List<string> TreasureMaps = new List<string>();
+        public List<string> TreasuresDug = new List<string>();
+        public bool TreasureReward;
 
         /// <summary>Jour de la dernière prise dans la flaque de la grotte (-1 : jamais).</summary>
         public int CaveDay = -1;

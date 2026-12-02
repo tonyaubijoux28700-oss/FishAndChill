@@ -583,6 +583,7 @@ namespace FishAndChill.UI
             for (int i = 0; catalog != null && i < catalog.Baits.Count; i++)
             {
                 Bait bait = catalog.Baits[i];
+                if (bait.Universal) continue;   // le leurre de légende ne se vend pas
                 int owned = _progress.Baits.Count(bait.Id);
                 bool equipped = _progress.Baits.Equipped == bait.Id;
                 int index = i;

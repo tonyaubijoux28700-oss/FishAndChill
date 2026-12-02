@@ -35,8 +35,16 @@ namespace FishAndChill.World
             if (_fishing != null)
             {
                 _fishing.ExtraCastTarget = (origin, facing) => Here ? _field.Aim(origin, facing, _castReach) : null;
-                _fishing.NoWaterAhead = TryDrill;
+                System.Func<bool> before = _fishing.NoWaterAhead;
+                _fishing.NoWaterAhead = () => TryDrill() || (before != null && before());
             }
+        }
+
+        /// <summary>Ce point du monde est-il sur la glace de la banquise (et pas dans la neige) ?</summary>
+        public bool IsIce(Vector2 world)
+        {
+            if (_plan == null) _plan = IcePlan.Build();
+            return OnIce(world);   // hors de la banquise, le point tombe hors du plan : jamais de la glace
         }
 
         /// <summary>La case de glace (pas de neige) sous ce point du monde.</summary>

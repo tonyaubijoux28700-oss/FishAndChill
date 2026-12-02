@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Le_cartographe
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: cartographe
+  _displayName: Le cartographe
+  _look:
+    Name: 
+    Skin: 2
+    HairStyle: 0
+    HairColor: 5
+    Hat: 0
+    Top: 1
+    TopColor: 6
+    Bottom: 1
+  _extras:
+    Beard: {r: 0.9, g: 0.9, b: 0.88, a: 1}
+    Beanie: {r: 0.56, g: 0.18, b: 0.14, a: 1}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.3, g: 0.26, b: 0.22, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 1
+    Child: 0
+  _leaveHour: 0
+  _homeHour: 24
+  _wanderRadius: 1.2
+  _speed: 0.9
+  _minPause: 4
+  _maxPause: 9
+  _zones: []
+  _lines:
+    Intro:
+    - "Ah, un p\xEAcheur ! J'ai dessin\xE9 les c\xF4tes du monde entier, tu sais. Et partout, j'ai enterr\xE9 quelque chose."
+    Daily:
+    - "Une carte, \xE7a se lit avec les pieds. Marche, compare, et tu trouveras."
+    - Les bouteilles finissent toujours par revenir. Comme les vieux voyageurs.
+    Rain: []
+    Night: []
+    Aquarium: []
+    Ask: []
+    Waiting: []
+    Thanks: []
+    KeepIt: []
+    NetGift: []
+    ShovelGift:
+    - Prends ma pelle. Mes vieux bras ne creusent plus.
+    - "Mes cartes, je les ai jet\xE9es \xE0 la mer, roul\xE9es dans des bouteilles. P\xEAche-les : une par pays, une croix sur chacune."
+    - "Va \xE0 la croix, dos \xE0 l'eau, et creuse. Si la terre sonne creux, tu chauffes. Rapporte-moi les dix tr\xE9sors."
+    TreasureReward:
+    - "Les dix... Tu les as tous retrouv\xE9s. Alors ceci te revient."
+    - "Mon leurre de l\xE9gende. Or, nacre et cristal. Tout ce qui nage y mord. Prends-en soin."
