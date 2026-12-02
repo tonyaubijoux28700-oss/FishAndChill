@@ -511,6 +511,9 @@ namespace FishAndChill.Villagers
             lines.Add($"Alors, « {bait} » ? Tu vois : quelques doublons, un peu de matériel, et tout devient possible.");
             lines.Add("Tu as le coup de main, toi. Alors je vais te demander bien plus : remplir tout l'aquarium. Chaque salle, chaque bassin, chaque espèce du monde.");
             lines.Add("Il faudra voyager loin, bien au-delà de Mahana. Mais je sais que tu en es capable.");
+            lines.Add("Ah, et une dernière chose : la maison au toit de tuiles, celle du vieux Marco, est vide depuis qu'il a quitté l'île. Tiens, voici la clé : elle est à toi.");
+            lines.Add("Un vrai lit, ça te changera du sable ! Tu y dormiras, et tu pourras te reposer entre deux pêches.");
+            lines.Add("(Tu reçois la clé de ta maison.)");
             lines.Add("(Quête terminée : Introduction.   Nouvelle quête : Remplir l'aquarium.)");
             IntroQuest.MarkDone();
         }

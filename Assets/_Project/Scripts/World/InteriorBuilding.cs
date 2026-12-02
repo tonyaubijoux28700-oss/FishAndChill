@@ -109,10 +109,11 @@ namespace FishAndChill.World
             {
                 bool atDoor = Mathf.Abs(feet.x - Door.x) < 0.7f && feet.y < Door.y && feet.y > Door.y - 0.75f;
                 // L'arrivée sur Mahana : le conservateur mène à l'aquarium, les autres portes restent fermées.
-                bool closed = FishAndChill.Story.IntroScene.Playing && !(this is AquariumBuilding);
-                if (atDoor && input.y > 0.5f && !closed)
+                bool closed = (FishAndChill.Story.IntroScene.Playing && !(this is AquariumBuilding)) || DoorLocked;
+                if (atDoor && input.y > 0.5f)
                 {
-                    Enter();
+                    if (closed) OnDoorClosed();
+                    else Enter();
                 }
             }
             else
@@ -123,6 +124,14 @@ namespace FishAndChill.World
                     Exit();
                 }
             }
+        }
+
+        /// <summary>Porte fermée à clé (la maison, avant que le conservateur en donne la clé).</summary>
+        protected virtual bool DoorLocked => false;
+
+        /// <summary>Le joueur pousse une porte fermée (à chaque image tant qu'il pousse).</summary>
+        protected virtual void OnDoorClosed()
+        {
         }
 
         /// <summary>Entre dans le bâtiment. Public pour pouvoir le déclencher hors clavier (tests).</summary>

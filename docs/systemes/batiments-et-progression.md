@@ -10,7 +10,9 @@
 - Chaque prise va dans le sac. Sac plein → état `FishingState.BagFull` : 1/2/3 relâche ce poisson du sac
   (`ChooseReplace`), Espace relâche le nouveau (`ChooseRelease`).
 - **Maison du joueur** (`World/HouseBuilding`, objet « Maison », dessins `HouseArt` : enduit à colombages, toit de tuiles,
-  volets bleus) : dans la prairie de l'ouest (`MapSetup.FindBuildingSite` autour du centre - 24 cases), cour pavée et
+  volets bleus) : celle du vieux Marco, parti de l'île ; **fermée à clé** pendant la quête « Introduction »
+  (`InteriorBuilding.DoorLocked`, message « C'est fermé à clé. » en poussant la porte, `OnDoorClosed`), le conservateur
+  en donne la clé en la terminant. Elle est dans la prairie de l'ouest (`MapSetup.FindBuildingSite` autour du centre - 24 cases), cour pavée et
   chemin jusqu'au chemin principal (`TownLayout`, `DecorateHouse`). Intérieur 9×7 (`VolumeHouseArt` : lit à la taille du pêcheur, chevet
   et lampe, coffre, tapis tissé, table à nappe et chaises, plante, caisse de matériel, bottes ; au mur carte, fenêtre
   sur la mer, applique, trophée, étagère au bocal, guirlande de flotteurs ; soleil sur le parquet ; obstacles dans
