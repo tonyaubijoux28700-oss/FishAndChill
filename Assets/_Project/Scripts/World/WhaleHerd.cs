@@ -2,65 +2,110 @@ using System.Collections.Generic;
 
 namespace FishAndChill.World
 {
-    /// <summary>Ce qu'on voit d'une baleine à un instant (dessins de <c>Editor/LookoutArt</c>).</summary>
-    public enum WhalePose
+    /// <summary>Ce qu'on voit d'une baleine (dessins de <c>Editor/LookoutArt</c>, plusieurs images chacun).</summary>
+    public enum WhaleKind
     {
-        None = -1,
-        Back0, Back1, Spout0, Spout1, Spout2, Tail0, Tail1, Breach0, Breach1, Breach2, Splash0, Splash1,
+        Back,
+        Spout,
+        Tail,
+        Breach,
+        Splash,
     }
 
-    /// <summary>Une image de baleine à afficher : pose, position (pixels du large, pied sur l'eau), sens.</summary>
+    /// <summary>Une image de baleine à afficher : sorte, image, position (pixels du large, pied sur l'eau), sens.</summary>
     public readonly struct WhaleSight
     {
-        public readonly WhalePose Pose;
+        public readonly WhaleKind Kind;
+        public readonly int Frame;
         public readonly float X;
         public readonly float Y;
         public readonly bool FacingRight;
 
-        public WhaleSight(WhalePose pose, float x, float y, bool facingRight)
+        public WhaleSight(WhaleKind kind, int frame, float x, float y, bool facingRight)
         {
-            Pose = pose;
+            Kind = kind;
+            Frame = frame;
             X = x;
             Y = y;
             FacingRight = facingRight;
         }
+
+        /// <summary>Rang de l'image parmi toutes celles des baleines (ordre des sortes, puis des images).</summary>
+        public int Index => WhaleHerd.IndexOf(Kind, Frame);
     }
 
     /// <summary>
     /// Un troupeau de baleines à bosse qui traverse le large, vu du haut du phare (C# pur). Chaque baleine enchaîne :
-    /// le dos qui affleure, le souffle, le dos qui s'arrondit, la queue dressée, puis la plongée ; de temps en temps,
-    /// un saut hors de l'eau suivi d'une grande gerbe. Positions en pixels du panorama (y : ligne d'eau).
+    /// le dos qui monte, le souffle, le dos qui roule, la queue qui se dresse puis s'enfonce ; de temps en temps, un
+    /// saut hors de l'eau suivi d'une grande gerbe. Une baleine n'avance que sous l'eau (et à peine quand son dos
+    /// affleure) : la queue et le saut restent sur place. Positions en pixels du panorama (y : ligne d'eau).
     /// </summary>
     public sealed class WhaleHerd
     {
         public const float Speed = 7f;
         public const float BreachChance = 0.22f;
 
-        private static readonly (WhalePose pose, WhalePose extra, float duration)[] Surfacing =
+        /// <summary>Nombre d'images de chaque sorte (ordre de <see cref="WhaleKind"/>).</summary>
+        public static readonly int[] Frames = { 6, 4, 8, 6, 4 };
+
+        public static int TotalFrames
         {
-            (WhalePose.Back0, WhalePose.None, 0.7f),
-            (WhalePose.Back0, WhalePose.Spout0, 0.25f),
-            (WhalePose.Back0, WhalePose.Spout1, 0.3f),
-            (WhalePose.Back0, WhalePose.Spout2, 0.7f),
-            (WhalePose.Back1, WhalePose.None, 0.9f),
-            (WhalePose.Tail0, WhalePose.None, 0.5f),
-            (WhalePose.Tail1, WhalePose.None, 1.5f),
+            get
+            {
+                int n = 0;
+                foreach (int f in Frames) n += f;
+                return n;
+            }
+        }
+
+        public static int IndexOf(WhaleKind kind, int frame)
+        {
+            int index = 0;
+            for (int k = 0; k < (int)kind; k++) index += Frames[k];
+            return index + frame;
+        }
+
+        private readonly struct Step
+        {
+            public readonly WhaleKind Kind;
+            public readonly int Frame;
+            public readonly int Spout;   // image du souffle par-dessus, -1 sans
+            public readonly float Duration;
+
+            public Step(WhaleKind kind, int frame, float duration, int spout = -1)
+            {
+                Kind = kind;
+                Frame = frame;
+                Duration = duration;
+                Spout = spout;
+            }
+        }
+
+        private static readonly Step[] Surfacing =
+        {
+            new Step(WhaleKind.Back, 0, 0.16f), new Step(WhaleKind.Back, 1, 0.16f), new Step(WhaleKind.Back, 2, 0.2f),
+            new Step(WhaleKind.Back, 2, 0.14f, 0), new Step(WhaleKind.Back, 2, 0.14f, 1), new Step(WhaleKind.Back, 2, 0.2f, 2),
+            new Step(WhaleKind.Back, 2, 0.5f, 3), new Step(WhaleKind.Back, 3, 0.3f), new Step(WhaleKind.Back, 4, 0.2f),
+            new Step(WhaleKind.Back, 5, 0.18f),
+            new Step(WhaleKind.Tail, 0, 0.12f), new Step(WhaleKind.Tail, 1, 0.12f), new Step(WhaleKind.Tail, 2, 0.14f),
+            new Step(WhaleKind.Tail, 3, 0.16f), new Step(WhaleKind.Tail, 4, 0.3f), new Step(WhaleKind.Tail, 5, 0.9f),
+            new Step(WhaleKind.Tail, 6, 0.18f), new Step(WhaleKind.Tail, 7, 0.22f),
         };
 
-        private static readonly (WhalePose pose, WhalePose extra, float duration)[] Breaching =
+        private static readonly Step[] Breaching =
         {
-            (WhalePose.Breach0, WhalePose.None, 0.3f),
-            (WhalePose.Breach1, WhalePose.None, 0.55f),
-            (WhalePose.Breach2, WhalePose.None, 0.4f),
-            (WhalePose.Splash0, WhalePose.None, 0.5f),
-            (WhalePose.Splash1, WhalePose.None, 0.8f),
+            new Step(WhaleKind.Breach, 0, 0.12f), new Step(WhaleKind.Breach, 1, 0.14f), new Step(WhaleKind.Breach, 2, 0.18f),
+            new Step(WhaleKind.Breach, 3, 0.4f), new Step(WhaleKind.Breach, 4, 0.2f), new Step(WhaleKind.Breach, 5, 0.18f),
+            new Step(WhaleKind.Splash, 0, 0.14f), new Step(WhaleKind.Splash, 1, 0.3f), new Step(WhaleKind.Splash, 2, 0.3f),
+            new Step(WhaleKind.Splash, 3, 0.4f),
         };
 
         private sealed class Whale
         {
+            public float X;
             public float Offset;
             public float Y;
-            public (WhalePose pose, WhalePose extra, float duration)[] Sequence;
+            public Step[] Sequence;
             public int Step;
             public float Timer;
             public float Dive;   // temps restant sous l'eau (0 : en surface)
@@ -86,12 +131,13 @@ namespace FishAndChill.World
             int count = 4 + _random.Next(3);
             for (int i = 0; i < count; i++)
             {
+                float offset = (float)(_random.NextDouble() * 2.0 - 1.0) * 46f;
                 _whales.Add(new Whale
                 {
-                    Offset = (float)(_random.NextDouble() * 2.0 - 1.0) * 46f,
+                    Offset = offset,
+                    X = _x + offset,
                     Y = waterline - 6f - (float)_random.NextDouble() * 20f,
                     Sequence = Surfacing,
-                    Step = 0,
                     Dive = 0.5f + (float)_random.NextDouble() * 5f,   // ne remontent pas toutes ensemble
                 });
             }
@@ -100,17 +146,33 @@ namespace FishAndChill.World
         public bool Rightward => _rightward;
 
         /// <summary>Le troupeau est sorti du panorama.</summary>
-        public bool IsOver => _rightward ? _x - 60f > _width : _x + 60f < 0f;
+        public bool IsOver
+        {
+            get
+            {
+                foreach (Whale whale in _whales)
+                {
+                    if (_rightward ? whale.X - 60f <= _width : whale.X + 60f >= 0f) return false;
+                }
+
+                return true;
+            }
+        }
 
         public int Count => _whales.Count;
 
         public void Update(float dt)
         {
-            _x += (_rightward ? Speed : -Speed) * dt;
+            float dir = _rightward ? 1f : -1f;
+            _x += dir * Speed * dt;
             foreach (Whale whale in _whales)
             {
                 if (whale.Dive > 0f)
                 {
+                    // Sous l'eau : rattrape sa place dans le troupeau.
+                    float target = _x + whale.Offset;
+                    whale.X += dir * Speed * 1.4f * dt;
+                    if ((target - whale.X) * dir < 0f) whale.X = target;
                     whale.Dive -= dt;
                     if (whale.Dive <= 0f)
                     {
@@ -122,10 +184,11 @@ namespace FishAndChill.World
                     continue;
                 }
 
+                if (whale.Sequence[whale.Step].Kind == WhaleKind.Back) whale.X += dir * Speed * 0.3f * dt;   // le dos glisse un peu
                 whale.Timer += dt;
-                while (whale.Dive <= 0f && whale.Timer >= whale.Sequence[whale.Step].duration)
+                while (whale.Dive <= 0f && whale.Timer >= whale.Sequence[whale.Step].Duration)
                 {
-                    whale.Timer -= whale.Sequence[whale.Step].duration;
+                    whale.Timer -= whale.Sequence[whale.Step].Duration;
                     whale.Step++;
                     if (whale.Step >= whale.Sequence.Length)
                     {
@@ -143,10 +206,9 @@ namespace FishAndChill.World
             foreach (Whale whale in _whales)
             {
                 if (whale.Dive > 0f) continue;
-                var step = whale.Sequence[whale.Step];
-                float x = _x + whale.Offset;
-                into.Add(new WhaleSight(step.pose, x, whale.Y, _rightward));
-                if (step.extra != WhalePose.None) into.Add(new WhaleSight(step.extra, x + (_rightward ? 6f : -6f), whale.Y + 2f, _rightward));
+                Step step = whale.Sequence[whale.Step];
+                into.Add(new WhaleSight(step.Kind, step.Frame, whale.X, whale.Y, _rightward));
+                if (step.Spout >= 0) into.Add(new WhaleSight(WhaleKind.Spout, step.Spout, whale.X + (_rightward ? 6f : -6f), whale.Y + 2f, _rightward));
             }
         }
     }

@@ -55,9 +55,10 @@ namespace FishAndChill.Editor
         private static Color Band(Color a, Color b, float t, int steps) => Color.Lerp(a, b, Mathf.Round(Mathf.Clamp01(t) * steps) / steps);
 
         /// <summary>Le large vu de la galerie : 0 jour, 1 soir, 2 nuit.</summary>
-        public static Color[,] Panorama(int light)
+        public static Color[,] Panorama(int light, int frame = 0)
         {
             Palette pal = PaletteOf(light);
+            var sea = new System.Random(900 + light * 10 + frame);   // vagues et reflets : changent d'une image à l'autre
             var p = new Color[PanoramaWidth, ViewHeight];
             var rng = new System.Random(410 + light);
             for (int x = 0; x < PanoramaWidth; x++)
@@ -137,9 +138,10 @@ namespace FishAndChill.Editor
                 float gap = Mathf.Lerp(3f, 11f, t);
                 if (Mathf.Repeat(y, Mathf.Max(2f, gap * 0.6f)) >= 1f) continue;
                 int len = Mathf.RoundToInt(Mathf.Lerp(3f, 16f, t));
+                int shift = (y % 2 == 0 ? 1 : -1) * frame * Mathf.Max(1, len / 4);   // les vagues glissent d'une image à l'autre
                 for (int x = rng.Next(len * 3); x < PanoramaWidth; x += len * 3 + rng.Next(len * 4))
                 {
-                    for (int k = 0; k < len && x + k < PanoramaWidth; k++) p[x + k, y] = pal.Wave;
+                    for (int k = 0; k < len; k++) p[(int)Mathf.Repeat(x + k + shift, PanoramaWidth), y] = pal.Wave;
                 }
             }
 
@@ -151,7 +153,7 @@ namespace FishAndChill.Editor
                 for (int x = (int)(star.x - half); x <= star.x + half; x++)
                 {
                     if (x < 0 || x >= PanoramaWidth) continue;
-                    if (rng.NextDouble() < 0.10 * (1f - Mathf.Abs(x - star.x) / half) && Mathf.Repeat(y, 3f) < 1f)
+                    if (sea.NextDouble() < 0.10 * (1f - Mathf.Abs(x - star.x) / half) && Mathf.Repeat(y, 3f) < 1f)
                     {
                         for (int k = 0; k < 2 + (int)(t * 4) && x + k < PanoramaWidth; k++) p[x + k, y] = pal.Glint;
                     }
@@ -162,7 +164,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>La mer vue dans la longue-vue (grossie quatre fois), raccordée en largeur pour défiler sans fin.</summary>
-        public static Color[,] ScopeSea(int light)
+        public static Color[,] ScopeSea(int light, int frame = 0)
         {
             Palette pal = PaletteOf(light);
             var p = new Color[ViewWidth, ViewHeight];
@@ -193,9 +195,10 @@ namespace FishAndChill.Editor
                 int waves = 6 + rng.Next(5);
                 for (int x = 0; x < ViewWidth; x++)
                 {
-                    float s = Mathf.Sin((x + phase) * Mathf.PI * 2f * waves / ViewWidth);
+                    float s = Mathf.Sin((x + phase) * Mathf.PI * 2f * waves / ViewWidth + frame * Mathf.PI * 0.5f * (row % 2 == 0 ? 1f : -1f));
+                    float bob = Mathf.Sin(frame * Mathf.PI * 0.5f + row) * 0.6f;
                     if (s < 0.25f) continue;
-                    int y = Mathf.RoundToInt(baseY + s * amp);
+                    int y = Mathf.RoundToInt(baseY + s * amp + bob);
                     if (y < 0 || y >= ScopeHorizon) continue;
                     p[x, y] = s > 0.85f ? pal.Glint : pal.Wave;
                     if (y - 1 >= 0) p[x, y - 1] = Color.Lerp(p[x, y - 1], pal.SeaNear, 0.3f);
@@ -453,23 +456,43 @@ namespace FishAndChill.Editor
 
         private static void Finish(Color[,] p) => PixelArt.SelectiveOutline(p, Ink, 0.5f);
 
-        /// <summary>Le dos qui affleure, en arc, avec la petite dorsale ; 0 : il monte, 1 : il s'arrondit (plongée proche).</summary>
+        private static void Disc(Color[,] p, Vector2 c, float r, Color color, int water)
+        {
+            for (int x = Mathf.FloorToInt(c.x - r); x <= c.x + r; x++)
+            {
+                for (int y = Mathf.FloorToInt(c.y - r); y <= c.y + r; y++)
+                {
+                    if (y < water) continue;
+                    float dx = x + 0.5f - c.x, dy = y + 0.5f - c.y;
+                    if (dx * dx + dy * dy <= r * r) PixelArt.Set(p, x, y, color);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Le dos qui affleure, avec la petite dorsale (6 images) : 0 à 2 il monte, 3 il s'arrondit, 4 et 5 il roule
+        /// vers l'avant et s'enfonce.
+        /// </summary>
         public static Color[,] Back(int frame)
         {
             var p = new Color[76, 22];
-            float rise = frame == 0 ? 9f : 13f;
+            float[] rises = { 3f, 7f, 10f, 13f, 10f, 5f };
+            float[] tilts = { 0f, 0f, 0f, 2f, 3f, 3f };
+            float rise = rises[Mathf.Clamp(frame, 0, 5)], tilt = tilts[Mathf.Clamp(frame, 0, 5)];
+            float finX = 22f - tilt * 2f;
             for (int x = 6; x < 70; x++)
             {
                 float u = (x - 38f) / 32f;
-                float top = 4f + rise * (1f - u * u) + (frame == 1 ? -u * 2f : 0f);
+                float top = 3f + rise * (1f - u * u) - u * tilt;
+                if (top < 3.5f) continue;
                 for (int y = 3; y <= top; y++)
                 {
                     float v = (top - y) / Mathf.Max(1f, top - 3f);   // 0 au sommet
                     p[x, y] = Tone(SkinTones, 0.95f - v * 0.85f);
                 }
 
-                float dx = x - (frame == 0 ? 22f : 18f);
-                if (dx > -4f && dx < 2f)
+                float dx = x - finX;
+                if (dx > -4f && dx < 2f && rise > 5f)
                 {
                     int fin = Mathf.RoundToInt(dx < 0 ? (4f + dx) * 0.9f : 3f - dx * 1.5f);
                     for (int k = 1; k <= fin; k++) PixelArt.Set(p, x, Mathf.RoundToInt(top) + k, SkinTones[1]);   // dorsale
@@ -477,38 +500,45 @@ namespace FishAndChill.Editor
             }
 
             Finish(p);
-            FoamLine(p, 2, 73, 1, 7 + frame, 2);
+            FoamLine(p, 2, 73, 1, 7 + frame, frame >= 4 ? 3 : 2);
             return p;
         }
 
-        /// <summary>Le souffle : panache qui monte puis s'ouvre en bouquet (0 à 2).</summary>
+        /// <summary>Le souffle (4 images) : jet serré qui monte, s'ouvre en bouquet, puis se disperse.</summary>
         public static Color[,] Spout(int frame)
         {
             var p = new Color[28, 44];
             var rng = new System.Random(30 + frame);
-            float height = frame == 0 ? 18f : frame == 1 ? 34f : 38f;
-            float spread = frame == 0 ? 2f : frame == 1 ? 5f : 11f;
+            float[] heights = { 12f, 24f, 36f, 40f };
+            float[] spreads = { 1.5f, 3.5f, 8f, 12f };
+            frame = Mathf.Clamp(frame, 0, 3);
             for (int i = 0; i < 520; i++)
             {
                 float t = (float)rng.NextDouble();
-                float y = 2 + t * height;
-                float w = Mathf.Lerp(1.5f, spread, Mathf.Pow(t, 1.6f));
+                float y = 2 + t * heights[frame];
+                float w = Mathf.Lerp(1.5f, spreads[frame], Mathf.Pow(t, 1.6f));
                 float x = 14 + (float)(rng.NextDouble() * 2 - 1) * w;
-                if (frame == 2 && t < 0.4f && rng.Next(2) == 0) continue;   // le pied se dissipe
+                if (frame == 3 && t < 0.5f && rng.Next(3) > 0) continue;   // le pied se dissipe
                 Color c = rng.Next(4) == 0 ? FoamShade : Foam;
-                if (frame == 2) c.a = 0.85f;
+                if (frame == 3) c.a = 0.7f;
                 PixelArt.Set(p, Mathf.RoundToInt(x), Mathf.RoundToInt(y), c);
             }
 
             return p;
         }
 
-        /// <summary>La queue dressée hors de l'eau avant la plongée (0 : elle se lève, 1 : dressée, l'eau ruisselle).</summary>
+        /// <summary>
+        /// La queue (8 images) : elle sort de l'eau et se dresse (0 à 4), reste en l'air en ruisselant (5), puis
+        /// glisse dans l'eau tout droit (6 et 7). Elle ne bouge pas de côté.
+        /// </summary>
         public static Color[,] Tail(int frame)
         {
             var p = new Color[50, 46];
-            Vector2 root = frame == 0 ? new Vector2(25f, 11f) : new Vector2(25f, 19f);
-            Fluke(p, root, Vector2.up, Vector2.right, frame == 0 ? 17f : 21f, 0, true);
+            float[] roots = { -9f, -3f, 4f, 11f, 17f, 19f, 9f, -2f };
+            float[] spans = { 15f, 17f, 19f, 20f, 21f, 21f, 21f, 20f };
+            frame = Mathf.Clamp(frame, 0, 7);
+            var root = new Vector2(25f, roots[frame]);
+            Fluke(p, root, Vector2.up, Vector2.right, spans[frame], 2, true);
             for (int y = 2; y < root.y + 2; y++)
             {
                 float half = 3f + (root.y - y) * 0.12f;
@@ -520,64 +550,132 @@ namespace FishAndChill.Editor
             }
 
             Finish(p);
-            if (frame == 1)
+            if (frame == 4 || frame == 5 || frame == 6)
             {
                 // Filets d'eau qui tombent du bord de la queue.
-                var rng = new System.Random(5);
+                var rng = new System.Random(5 + frame);
                 for (int i = 0; i < 12; i++)
                 {
                     int x = 6 + rng.Next(38);
-                    for (int y = 16 + rng.Next(12); y > 2; y -= 2)
+                    for (int y = 6 + (int)root.y + rng.Next(8); y > 2; y -= 2)
                     {
-                        if (p[x, y].a == 0f) p[x, y] = rng.Next(3) == 0 ? FoamShade : Foam;
+                        if (y < 46 && p[x, y].a == 0f) p[x, y] = rng.Next(3) == 0 ? FoamShade : Foam;
                     }
                 }
             }
 
-            FoamLine(p, 8, 42, 0, 11 + frame, 3);
+            FoamLine(p, frame == 7 ? 4 : 10, frame == 7 ? 46 : 40, 0, 11 + frame, frame == 7 ? 6 : 3);
             return p;
         }
 
-        /// <summary>Le saut : 0 jaillit tête la première, 1 au sommet en vrille, pectorales ouvertes, 2 bascule sur le dos.</summary>
+        private struct Pose
+        {
+            public Vector2 Tail, Head;
+            public float Pectoral, Fluke;
+        }
+
+        private static readonly Pose[] BreachKeys =
+        {
+            new Pose { Tail = new Vector2(44f, -40f), Head = new Vector2(48f, 34f), Pectoral = 0.2f, Fluke = 0f },
+            new Pose { Tail = new Vector2(42f, -18f), Head = new Vector2(50f, 66f), Pectoral = 0.3f, Fluke = 0f },
+            new Pose { Tail = new Vector2(38f, -2f), Head = new Vector2(54f, 80f), Pectoral = 0.7f, Fluke = 0.6f },
+            new Pose { Tail = new Vector2(34f, 10f), Head = new Vector2(58f, 90f), Pectoral = 1f, Fluke = 1.2f },
+            new Pose { Tail = new Vector2(24f, 20f), Head = new Vector2(74f, 76f), Pectoral = 0.9f, Fluke = 1.2f },
+            new Pose { Tail = new Vector2(16f, 22f), Head = new Vector2(86f, 48f), Pectoral = 0.8f, Fluke = 1.2f },
+        };
+
+        /// <summary>
+        /// Le saut (6 images) : la tête perce l'eau, le corps jaillit, monte presque droit pectorales ouvertes, puis
+        /// bascule et retombe sur le dos.
+        /// </summary>
         public static Color[,] Breach(int frame)
         {
             var p = new Color[96, 96];
-            switch (frame)
-            {
-                case 0:
-                    DrawWhale(p, new Vector2(42f, -18f), new Vector2(50f, 66f), 13f, 1f, 0.3f, 0f, 3);
-                    break;
-                case 1:
-                    DrawWhale(p, new Vector2(34f, 10f), new Vector2(58f, 90f), 13f, 1f, 1f, 1.2f, 3);
-                    break;
-                default:
-                    DrawWhale(p, new Vector2(16f, 24f), new Vector2(84f, 56f), 13f, -1f, 0.8f, 1.2f, 3);
-                    break;
-            }
-
+            Pose k = BreachKeys[Mathf.Clamp(frame, 0, BreachKeys.Length - 1)];
+            DrawWhale(p, k.Tail, k.Head, 13f, frame >= 4 ? -1f : 1f, k.Pectoral, k.Fluke, 3);
             Finish(p);
             Drips(p, 900, 60 + frame, 4);
-            FoamLine(p, frame == 2 ? 6 : 26, frame == 2 ? 92 : 74, 1, 70 + frame, 5);
+            float left = Mathf.Min(k.Tail.x, k.Head.x) - 14f, right = Mathf.Max(k.Tail.x, k.Head.x) + 14f;
+            FoamLine(p, Mathf.Max(2, (int)left), Mathf.Min(93, (int)right), 1, 70 + frame, frame == 0 ? 8 : 5);
             return p;
         }
 
-        /// <summary>La gerbe de la retombée : 0 grande colonne d'écume, 1 elle retombe en cercle.</summary>
+        /// <summary>La gerbe de la retombée (4 images) : elle jaillit, monte en colonne, retombe, puis s'étale en cercle.</summary>
         public static Color[,] Splash(int frame)
         {
             var p = new Color[96, 56];
             var rng = new System.Random(80 + frame);
+            float[] heights = { 26f, 50f, 38f, 16f };
+            float[] widths = { 22f, 30f, 42f, 46f };
+            frame = Mathf.Clamp(frame, 0, 3);
             for (int i = 0; i < 1400; i++)
             {
                 float a = (float)rng.NextDouble() * Mathf.PI;
                 float r = (float)rng.NextDouble();
-                float x = 48 + Mathf.Cos(a) * r * (frame == 0 ? 30f : 44f);
-                float y = 3 + Mathf.Sin(a) * r * (frame == 0 ? 50f : 22f) * (1f - Mathf.Abs(Mathf.Cos(a)) * 0.3f);
-                if (frame == 1 && r < 0.45f && y > 10) continue;
+                float x = 48 + Mathf.Cos(a) * r * widths[frame];
+                float y = 3 + Mathf.Sin(a) * r * heights[frame] * (1f - Mathf.Abs(Mathf.Cos(a)) * 0.3f);
+                if (frame >= 2 && r < 0.45f && y > 10) continue;   // le cœur retombe en premier
                 Color c = rng.Next(5) == 0 ? FoamShade : Foam;
+                if (frame == 3) c.a = 0.8f;
                 PixelArt.Set(p, Mathf.RoundToInt(x), Mathf.RoundToInt(y), c);
             }
 
             FoamLine(p, 4, 92, 0, 90 + frame, 4);
+            return p;
+        }
+
+        /// <summary>
+        /// Une mouette de profil (3 images de vol : ailes hautes, à plat, basses), tournée vers la droite.
+        /// <paramref name="big"/> : la même, vue à la longue-vue (deux fois et demie plus grande).
+        /// </summary>
+        public static Color[,] Gull(int frame, bool big)
+        {
+            float s = big ? 2.5f : 1f;
+            int w = Mathf.RoundToInt(18 * s), h = Mathf.RoundToInt(14 * s);
+            var p = new Color[w, h];
+            Color white = C(0.97f, 0.97f, 0.96f), grey = C(0.66f, 0.70f, 0.76f), black = C(0.12f, 0.12f, 0.14f), beak = C(0.98f, 0.76f, 0.20f);
+            float cy = h * 0.5f;
+            for (int x = 0; x < w; x++)
+            {
+                for (int y = 0; y < h; y++)
+                {
+                    float u = (x + 0.5f - 9f * s) / (6.5f * s), v = (y + 0.5f - cy) / (2.2f * s);
+                    if (u * u + v * v <= 1f) p[x, y] = v < -0.2f ? C(0.86f, 0.88f, 0.90f) : white;
+                }
+            }
+
+            Disc(p, new Vector2(14.5f * s, cy + 1f * s), 2.2f * s, white, 0);
+            PixelArt.Set(p, Mathf.RoundToInt(15.5f * s), Mathf.RoundToInt(cy + 1.5f * s), black);
+            for (int k = 0; k < Mathf.RoundToInt(2.5f * s); k++) PixelArt.Set(p, Mathf.RoundToInt(16.5f * s) + k, Mathf.RoundToInt(cy + 0.5f * s), beak);
+
+            // Aile : de l'épaule vers le bout, levée, à plat ou baissée ; bout noir.
+            float[] lifts = { 5.5f, 0.5f, -4.5f };
+            float lift = lifts[Mathf.Clamp(frame, 0, 2)] * s;
+            var shoulder = new Vector2(9.5f * s, cy + 0.5f * s);
+            Vector2 tip = shoulder + new Vector2(-4f * s, lift);
+            Vector2 elbow = Vector2.Lerp(shoulder, tip, 0.5f) + new Vector2(0f, lift > 0f ? 1.2f * s : -0.8f * s);
+            for (float t = 0f; t <= 1f; t += 0.02f)
+            {
+                Vector2 q = t < 0.5f ? Vector2.Lerp(shoulder, elbow, t * 2f) : Vector2.Lerp(elbow, tip, (t - 0.5f) * 2f);
+                Disc(p, q, Mathf.Lerp(1.6f * s, 0.6f * s, t), t > 0.78f ? black : grey, -100);
+            }
+
+            PixelArt.SelectiveOutline(p, C(0.24f, 0.26f, 0.30f), 0.5f);
+            return p;
+        }
+
+        /// <summary>Une rafale : trait d'air pâle et courbe qui s'efface aux deux bouts (48×5).</summary>
+        public static Color[,] Wind()
+        {
+            var p = new Color[48, 5];
+            for (int x = 0; x < 48; x++)
+            {
+                float t = x / 47f;
+                int y = Mathf.RoundToInt(2f + Mathf.Sin(t * Mathf.PI * 1.5f) * 1.6f);
+                float a = Mathf.Sin(t * Mathf.PI) * 0.7f;
+                p[x, y] = C(1f, 1f, 1f, Mathf.Round(a * 4f) / 4f);
+            }
+
             return p;
         }
 

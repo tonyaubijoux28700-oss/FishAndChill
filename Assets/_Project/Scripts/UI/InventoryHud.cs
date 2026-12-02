@@ -432,6 +432,12 @@ namespace FishAndChill.UI
                 return false;
             }
 
+            // Devant la longue-vue du phare, E fait regarder le large.
+            if (FishAndChill.World.LighthouseTop.PlayerAtScope)
+            {
+                return false;
+            }
+
             // Devant le bureau du laboratoire, E fait parler la scientifique.
             if (FishAndChill.World.LabBuilding.PlayerAtDesk || FishAndChill.World.LabBuilding.DialogOpen
                 || FishAndChill.World.LabBuilding.PlayerAtPedestal)

@@ -476,6 +476,8 @@ namespace FishAndChill.Editor
             var houseInterior = new Vector2(bounds.xMax + 20f, bounds.yMin + 10f);   // au-dessus de celui de la boutique
             HouseBuilding house = BuildHouse(housePosition, houseInterior, worldMap, player.GetComponent<PlayerMovement>(), follow);
             Lighthouse lighthouse = BuildLighthouse(lighthousePosition);
+            // Haut du phare : galerie où l'on marche jusqu'à la longue-vue, à côté des intérieurs de la boutique et de la maison.
+            LookoutSetup.BuildTop(lighthouse.gameObject, new Vector2(bounds.xMax + 40f, bounds.yMin + 10f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 
             // Laboratoire : intérieur au-dessus de celui de la maison.
             var labPosition = new Vector3(bounds.xMin + labCell.x + 0.5f, bounds.yMin + labCell.y, 0f);

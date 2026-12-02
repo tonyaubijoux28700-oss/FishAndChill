@@ -27,7 +27,8 @@ namespace FishAndChill.Tests
         [Test]
         public void WhalesSpoutAndSometimesBreach()
         {
-            var poses = new HashSet<WhalePose>();
+            var poses = new HashSet<(WhaleKind, int)>();
+            var tailX = new Dictionary<float, float>();
             var sights = new List<WhaleSight>();
             for (int seed = 0; seed < 4; seed++)
             {
@@ -36,17 +37,27 @@ namespace FishAndChill.Tests
                 {
                     herd.Update(0.05f);
                     herd.Sights(sights);
+                    var tailsNow = new HashSet<float>();
                     foreach (WhaleSight sight in sights)
                     {
-                        poses.Add(sight.Pose);
+                        poses.Add((sight.Kind, sight.Frame));
+                        if (sight.Kind == WhaleKind.Tail)
+                        {
+                            if (tailX.TryGetValue(sight.Y, out float x)) Assert.That(sight.X, Is.EqualTo(x).Within(0.001f), "La queue reste sur place.");
+                            tailX[sight.Y] = sight.X;
+                            tailsNow.Add(sight.Y);
+                        }
+
                         Assert.That(sight.Y, Is.LessThan(150f), "Les baleines restent sous l'horizon.");
                     }
+
+                    foreach (float y in new List<float>(tailX.Keys)) if (!tailsNow.Contains(y)) tailX.Remove(y);
                 }
             }
 
-            Assert.That(poses, Does.Contain(WhalePose.Spout2));
-            Assert.That(poses, Does.Contain(WhalePose.Tail1));
-            Assert.That(poses, Does.Contain(WhalePose.Breach1));
+            Assert.That(poses, Does.Contain((WhaleKind.Spout, 3)));
+            Assert.That(poses, Does.Contain((WhaleKind.Tail, 5)));
+            Assert.That(poses, Does.Contain((WhaleKind.Breach, 3)));
         }
 
         [TestCase(12f, 0)]
