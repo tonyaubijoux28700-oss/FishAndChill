@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: PandalusBorealis
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: pandalus-borealis
+  _commonName: Crevette nordique
+  _scientificName: Pandalus borealis
+  _rarity: 0
+  _kind: 1
+  _method: 1
+  _feminine: 1
+  _bodyShape: 1
+  _difficulty:
+    _cursorSpeed: 0.85
+    _zoneWidth: 0.28
+    _requiredHits: 2
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 8, y: 16}
+  _basePrice: 6
+  _placeholderColor: {r: 0.8784314, g: 0.47843137, b: 0.41568628, a: 1}
+  _description: "Petite crevette rose des eaux glac\xE9es. Elle na\xEEt m\xE2le et devient femelle en grandissant."
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: e573235499af2bf4d9f365647a196b39, type: 3}
+  _miniSprite: {fileID: 21300000, guid: da73a8b47b6b62a48b0fd777da25ffee, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: da73a8b47b6b62a48b0fd777da25ffee, type: 3}
+  - {fileID: 21300000, guid: 6e017a7a9bcc52d4291ed1d7f139ea18, type: 3}
+  - {fileID: 21300000, guid: 01fa5a93c53a81446a24ffa8b2c603fc, type: 3}
+  - {fileID: 21300000, guid: 52da5063d6d95824dbfd5af61874f199, type: 3}
+  _lures: 
+  _hooks: 

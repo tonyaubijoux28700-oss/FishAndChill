@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: AnarhichasMinor
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: anarhichas-minor
+  _commonName: "Loup tachet\xE9"
+  _scientificName: Anarhichas minor
+  _rarity: 2
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.5
+    _zoneWidth: 0.17
+    _requiredHits: 4
+    _maxMisses: 2
+  _fightStyle: 4
+  _sizeRangeCm: {x: 60, y: 140}
+  _basePrice: 45
+  _placeholderColor: {r: 0.6039216, g: 0.5411765, b: 0.41568628, a: 1}
+  _description: "Cousin du loup de mer, couvert de taches sombres. Ses dents en pav\xE9s broient les crabes et les oursins."
+  _activeTime: 2
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 731ab3e5460916540aa847ce7b5565f9, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 39803c05e0a161d41b3dd17e03dadecc, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 39803c05e0a161d41b3dd17e03dadecc, type: 3}
+  - {fileID: 21300000, guid: 12f20fa09b1423c4c9b48b31605b8dc6, type: 3}
+  - {fileID: 21300000, guid: db803d7a9fa906c45a2fe21b76dfd7af, type: 3}
+  - {fileID: 21300000, guid: f99f7ad99876e2147b7fc6df912ad021, type: 3}
+  _lures: 0600000000000000i
+  _hooks: 0300000002000000i

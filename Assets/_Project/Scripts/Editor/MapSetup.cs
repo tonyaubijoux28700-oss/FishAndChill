@@ -14,7 +14,7 @@ namespace FishAndChill.Editor
     /// cartes), lagon peu profond, variantes, cocotiers, point d'apparition, caméra et minimap.
     /// Une fois générée, l'île peut être retouchée à la main (Tile Palette).
     /// </summary>
-    public static class MapSetup
+    public static partial class MapSetup
     {
         private const string TilesFolder = "Assets/_Project/Art/Tiles";
         private const string Renderer2DPath = "Assets/Settings/Renderer2D.asset";
@@ -87,6 +87,8 @@ namespace FishAndChill.Editor
             public DockInfo FjordDock;
             public Rect HaLongRegion;
             public DockInfo HaLongDock;
+            public Rect IceRegion;
+            public DockInfo IceDock;
         }
 
         /// <summary>Un ponton : sol praticable au-dessus de l'eau, point d'arrivée au bout, regard vers le large.</summary>
@@ -371,6 +373,11 @@ namespace FishAndChill.Editor
             var haLongBounds = new BoundsInt(fjordBounds.xMax + HaLongGap, -HaLongSettings.Height / 2, 0, HaLongSettings.Width, HaLongSettings.Height, 1);
             DockInfo haLongDock = BuildHaLong(mapObject.transform, haLongBounds, haLongTiles, waterMap, landMap, lagoonLayer, sandLayer, grassLayer, pavingLayer, decorMap, staticObstacles);
 
+            // La banquise du Grand Nord, à l'est de la baie d'Ha Long.
+            TileSet iceTiles = CreateIceTiles();
+            var iceBounds = new BoundsInt(haLongBounds.xMax + IceGap, -IceSettings.Height / 2, 0, IceSettings.Width, IceSettings.Height, 1);
+            DockInfo iceDock = BuildIce(mapObject.transform, iceBounds, iceTiles, waterMap, landMap, lagoonLayer, sandLayer, grassLayer, pavingLayer, decorMap, staticObstacles);
+
             var worldMap = mapObject.GetComponent<WorldMap>();
             if (worldMap == null)
             {
@@ -389,11 +396,14 @@ namespace FishAndChill.Editor
             var skeletonRegion = new Rect(skeletonBounds.xMin, skeletonBounds.yMin, skeletonBounds.size.x, skeletonBounds.size.y);
             var fjordRegion = new Rect(fjordBounds.xMin, fjordBounds.yMin, fjordBounds.size.x, fjordBounds.size.y);
             var haLongRegion = new Rect(haLongBounds.xMin, haLongBounds.yMin, haLongBounds.size.x, haLongBounds.size.y);
-            worldMap.SetRegions(new[] { islandRegion, lakeRegion, amazonRegion, japanRegion, reefRegion, atollRegion, skeletonRegion, fjordRegion, haLongRegion },
-                new[] { islandDock.Area, lakeDock.Area, amazonDock.Area, japanDock.Area, reefDock.Area, atollDock.Area, skeletonDock.Area, fjordDock.Area, haLongDock.Area, LakeBridgeArea, AmazonBridgeArea, JapanBridgeArea, ReefBridgeArea, FjordBridgeArea }.Concat(AtollJetty).Concat(HaLongWalkways));
+            var iceRegion = new Rect(iceBounds.xMin, iceBounds.yMin, iceBounds.size.x, iceBounds.size.y);
+            worldMap.SetRegions(new[] { islandRegion, lakeRegion, amazonRegion, japanRegion, reefRegion, atollRegion, skeletonRegion, fjordRegion, haLongRegion, iceRegion },
+                new[] { islandDock.Area, lakeDock.Area, amazonDock.Area, japanDock.Area, reefDock.Area, atollDock.Area, skeletonDock.Area, fjordDock.Area, haLongDock.Area, iceDock.Area, LakeBridgeArea, AmazonBridgeArea, JapanBridgeArea, ReefBridgeArea, FjordBridgeArea, IceBridgeArea }.Concat(AtollJetty).Concat(HaLongWalkways));
             BuildSkeletonLife(mapObject.transform, worldMap, player.transform, skeletonDock.Area);
             BuildFjordLife(mapObject.transform, worldMap, player.transform, fjordDock.Area);
             BuildHaLongLife(mapObject.transform, worldMap, player.transform, haLongDock.Area);
+            BuildIceLife(mapObject.transform, worldMap, player.transform, iceDock.Area, 9);
+            BuildIceHoles(mapObject.transform, controller, player.GetComponent<PlayerMovement>(), worldMap, new Vector2(iceBounds.xMin, iceBounds.yMin), 9);
             BuildAtollLife(mapObject.transform, worldMap, player.transform, atollDock.Area);
             BuildReefLife(mapObject.transform, worldMap, player.transform, reefDock.Area);
             BuildJapanLife(mapObject.transform, worldMap, player.transform, japanDock.Area);
@@ -413,6 +423,7 @@ namespace FishAndChill.Editor
             FishingSpots skeletonSpots = BuildSpots(mapObject.transform, "Coins de pêche de la Côte des Squelettes", worldMap, 6, skeletonDock.Area);
             FishingSpots fjordSpots = BuildSpots(mapObject.transform, "Coins de pêche du fjord", worldMap, 7, fjordDock.Area);
             FishingSpots haLongSpots = BuildSpots(mapObject.transform, "Coins de pêche de la baie d'Ha Long", worldMap, 8, haLongDock.Area);
+            FishingSpots iceSpots = BuildSpots(mapObject.transform, "Coins de pêche de la banquise", worldMap, 9, iceDock.Area);
             // Remous légendaires (un par zone) : visibles une fois la légende
             // réveillée au laboratoire.
             BuildLegendSpot(mapObject.transform, "Remous légendaire de l'île", worldMap, 0, islandDock.Area);
@@ -424,7 +435,8 @@ namespace FishAndChill.Editor
             BuildLegendSpot(mapObject.transform, "Remous légendaire de la Côte des Squelettes", worldMap, 6, skeletonDock.Area);   // Spectre des épaves
             BuildLegendSpot(mapObject.transform, "Remous légendaire du fjord", worldMap, 7, fjordDock.Area);   // Kraken
             BuildLegendSpot(mapObject.transform, "Remous légendaire de la baie d'Ha Long", worldMap, 8, haLongDock.Area);   // Long Vuong
-            spotList.arraySize = 9;
+            spotList.arraySize = 10;
+            spotList.GetArrayElementAtIndex(9).objectReferenceValue = iceSpots;
             spotList.GetArrayElementAtIndex(8).objectReferenceValue = haLongSpots;
             spotList.GetArrayElementAtIndex(7).objectReferenceValue = fjordSpots;
             spotList.GetArrayElementAtIndex(5).objectReferenceValue = atollSpots;
@@ -515,7 +527,7 @@ namespace FishAndChill.Editor
                 }
             }
 
-            BuildMinimap(worldMap, decorMap, player.transform, tiles, lakeTiles, amazonTiles, japanTiles, reefTiles, atollTiles, skeletonTiles, fjordTiles, haLongTiles, shop, aquarium, house.transform, lighthouse.transform, lab.transform, petShop.transform, new[] { islandDock.Marker, lakeDock.Marker, amazonDock.Marker, japanDock.Marker, reefDock.Marker, atollDock.Marker, skeletonDock.Marker, fjordDock.Marker, haLongDock.Marker });
+            BuildMinimap(worldMap, decorMap, player.transform, tiles, lakeTiles, amazonTiles, japanTiles, reefTiles, atollTiles, skeletonTiles, fjordTiles, haLongTiles, shop, aquarium, house.transform, lighthouse.transform, lab.transform, petShop.transform, new[] { islandDock.Marker, lakeDock.Marker, amazonDock.Marker, japanDock.Marker, reefDock.Marker, atollDock.Marker, skeletonDock.Marker, fjordDock.Marker, haLongDock.Marker, iceDock.Marker });
             return new Buildings
             {
                 Shop = shop, Aquarium = aquarium, Lab = lab,
@@ -528,6 +540,7 @@ namespace FishAndChill.Editor
                 SkeletonRegion = skeletonRegion, SkeletonDock = skeletonDock,
                 FjordRegion = fjordRegion, FjordDock = fjordDock,
                 HaLongRegion = haLongRegion, HaLongDock = haLongDock,
+                IceRegion = iceRegion, IceDock = iceDock,
             };
         }
 
@@ -2884,6 +2897,9 @@ namespace FishAndChill.Editor
         /// </summary>
         private static DockInfo BuildDock(Transform mapRoot, string name, TerrainType[,] terrain, BoundsInt bounds, Vector2Int from, Vector2Int direction)
         {
+            // Le ponton ne part que vers le haut ou le bas : vers le côté, la recherche de l'eau ne finirait jamais.
+            if (direction.y == 0) throw new System.ArgumentException($"Ponton « {name} » : il ne peut partir que vers le haut ou le bas.", nameof(direction));
+
             int width = terrain.GetLength(0);
             int height = terrain.GetLength(1);
             bool Water(int x, int y) => x >= 1 && y >= 1 && x < width - 1 && y < height - 1 && terrain[x, y] == TerrainType.Water;
@@ -4483,6 +4499,11 @@ namespace FishAndChill.Editor
                 var tile = AssetDatabase.LoadAssetAtPath<Tile>($"{TilesFolder}/{tileName}.asset");
                 if (tile != null) entries.Add((tile, color));
             }
+
+            // Banquise : eau libre, glace, neige.
+            for (int i = 0; i < 2; i++) Named($"Banquise_Eau_{i}", new Color(0.06f, 0.14f, 0.24f));
+            for (int i = 0; i < 3; i++) Named($"Banquise_Glace_{i}", new Color(0.66f, 0.80f, 0.92f));
+            for (int i = 0; i < 3; i++) Named($"Banquise_Neige_{i}", new Color(0.94f, 0.96f, 1f));
 
             Named("Lac_Hetre", new Color(0.18f, 0.40f, 0.18f));
             Named("Lac_Bouleau", new Color(0.36f, 0.56f, 0.26f));

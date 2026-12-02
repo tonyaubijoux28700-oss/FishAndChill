@@ -31,7 +31,9 @@ générale).
   (`PrototypeSetup` → `MapSetup`, plusieurs minutes). Tout le pixel art est généré par code et **redessiné à chaque
   génération** : pour garder un dessin fait main, lui donner un autre nom de fichier.
   Pour une espèce ajoutée ou un dessin de poisson retouché, **FishAndChill → Prototype → Générer seulement les poissons**
-  suffit (zones et espèces, sans la scène, une vingtaine de secondes).
+  suffit (zones et espèces, sans la scène, une vingtaine de secondes). Pour une retouche de carte, de zone ou de bâtiment,
+  **Générer seulement la carte et la scène** reconstruit la scène sans redessiner les poissons (une nouvelle zone : d'abord
+  les poissons, pour créer son asset de zone, puis la carte).
 - **Attention** : les Tilemaps de la scène sont sauvegardées **vides** ; leurs tuiles vivent dans `Data/Carte_Tuiles.asset`
   (`World/TilemapStore`, remplies au lancement ; dans l'éditeur, copies cachées non sauvegardées). Pas de retouche à la
   main des tuiles : tout passe par la génération.

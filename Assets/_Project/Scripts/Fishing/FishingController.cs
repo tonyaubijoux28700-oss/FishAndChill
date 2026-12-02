@@ -175,6 +175,18 @@ namespace FishAndChill.Fishing
 
         /// <summary>Appelé avant un lancer : s'il renvoie vrai, on ne lance pas (l'épuisette sort face à un coin à bulles).</summary>
         public System.Func<bool> BeforeCast;
+
+        /// <summary>Cible de lancer en plus de l'eau (trou percé dans la glace) : renvoie le point visé, ou null.</summary>
+        public System.Func<Vector2, Vector2, Vector2?> ExtraCastTarget;
+
+        /// <summary>Appelé quand il n'y a pas d'eau devant soi ; vrai s'il a pris la main (sur la banquise : percer un trou).</summary>
+        public System.Func<bool> NoWaterAhead;
+
+        /// <summary>Affiche un message au repos (sans lancer).</summary>
+        public void ShowIdleMessage(string text)
+        {
+            if (State == FishingState.Idle) StartPhase(FishingState.Idle, 0f, text);
+        }
         public PlayerProgress Progress => _progress;
 
         /// <summary>Le poisson qui attend une décision quand le sac est plein.</summary>
@@ -407,6 +419,7 @@ namespace FishAndChill.Fishing
 
             if (!TryFindCastPoint(out Vector2 castPoint))
             {
+                if (NoWaterAhead != null && NoWaterAhead()) return;
                 StartPhase(FishingState.Idle, 0f, $"Pas d'eau devant toi : tourne-toi vers l'eau ({UI.KeyNames.Move}) puis relance.");
                 return;
             }
@@ -513,6 +526,14 @@ namespace FishAndChill.Fishing
         {
             Vector2 origin = _angler != null ? (Vector2)_angler.transform.position : (Vector2)transform.position;
             Vector2 facing = _angler != null ? _angler.Facing : Vector2.up;
+
+            // Un trou percé dans la glace, devant soi : le lancer y va tout droit.
+            Vector2? hole = ExtraCastTarget?.Invoke(origin, facing);
+            if (hole.HasValue)
+            {
+                castPoint = hole.Value;
+                return true;
+            }
 
             // Face au remous légendaire à portée : le lancer y va tout seul.
             LegendSpot legendSpot = ActiveLegendSpot;

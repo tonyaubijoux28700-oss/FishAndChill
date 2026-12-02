@@ -158,6 +158,19 @@
   poisson-archer, platycéphale, cohana doré, pagre jaune, crabe nageur bleu, mérou à taches orange, courbine jaune,
   cobia, squille, seiche pharaon, **requin-baleine** légendaire). Salle de la baie à l'aquarium (9e étage). Gardien
   : Long Vuong, le Roi-Dragon (voir `legendes.md`).
+- **Banquise** (10e zone, région 9, Arctique canadien) : plan dessiné `World/IcePlan` (64×46 cases, testé), à `IceGap`
+  = 20 cases à l'est d'Ha Long, construit par `MapSetup.BuildIce` (`Editor/MapSetupIce.cs`, partie de `MapSetup`). Terrain :
+  glace = `Sand`, neige = `Grass` (tuiles de l'île recolorées par `IceArt`). Au sud la côte enneigée (cabane du pêcheur en
+  rondins, inukshuk, rochers, arbustes) ; au centre le camp de pêche (trois cabanes rouge, bleue, jaune, séchoir à poissons,
+  feu de camp, caisses, tonneaux, traîneau et chiens couchés ; `IceCampArt`) et une polynie ; une crevasse d'eau libre
+  traverse la glace d'ouest en est, franchie par une passerelle de planches (`IceBridgeArea`, praticable) ; au nord, une
+  épave prise dans la glace et le ponton (vers le nord, au bord de la glace) ; au-delà, l'eau libre et ses icebergs ; des
+  traces dans la neige (couche des pavés) relient les lieux. Crêtes de pression solides. **Pêche sur la glace**
+  (`World/IceHoles`, logique `IceHoleField`) : pas d'eau devant soi sur la glace, l'action perce un trou à la tarière
+  (1,4 s, 1,1 case devant), puis le lancer va droit dans le trou visé (`FishingController.ExtraCastTarget`,
+  `NoWaterAhead`) ; 4 trous au plus, ils regèlent au bout de 3 minutes. 13 poissons (`ArcticFishArt`) et 6 bêtes à
+  l'épuisette (`ArcticNetArt`). Pas encore de salle à l'aquarium, de flaque dessinée ni de légende.
+  `MapSetup.BuildDock` refuse un ponton vers le côté (la recherche de l'eau ne finirait jamais).
 - **Voyage** (`World/ZoneTravel`, `UI/TravelMenu`, objet « Partie ») : un **ponton** par zone (`MapSetup.BuildDock`,
   2 cases × 6, praticable au-dessus de l'eau via `WorldMap._staticWalkable`). **Le même ponton dans toutes les zones**
   (`Editor/DockArt`, style en volume, `Art/Tiles/Ponton.png` et `Ponton_VersLeHaut.png` retourné pour les pontons qui

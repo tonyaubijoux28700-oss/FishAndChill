@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52d1726b683e3a34cb42cf076922ab57, type: 3}
+  m_Name: Banquise
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.World.FishingZone
+  _displayName: Banquise
+  _description: "Glace \xE0 perte de vue au bout du monde, eau libre noire o\xF9 d\xE9rivent les icebergs, phoques sur la glace et aurores la nuit. On y p\xEAche \xE0 travers des trous perc\xE9s \xE0 la tari\xE8re."
+  _waterColor: {r: 0.06, g: 0.14, b: 0.24, a: 1}
+  _species:
+  - _species: {fileID: 11400000, guid: 0f495578aac0ad24fa3680ac7d4e390c, type: 2}
+    _weight: 28
+  - _species: {fileID: 11400000, guid: 39782ce01988a234dabb633aa8ec512d, type: 2}
+    _weight: 28
+  - _species: {fileID: 11400000, guid: 1396a92a20457964aafb9c3cf410a222, type: 2}
+    _weight: 28
+  - _species: {fileID: 11400000, guid: 057a33914656a284dac3ee6349f9efc0, type: 2}
+    _weight: 28
+  - _species: {fileID: 11400000, guid: a3a4abc8c41fa264ca47f07e5aa1f560, type: 2}
+    _weight: 13
+  - _species: {fileID: 11400000, guid: b59639b8ea0800b45ba63da9d989d051, type: 2}
+    _weight: 13
+  - _species: {fileID: 11400000, guid: d89d5f1cbcc734a459d6c6705bb71387, type: 2}
+    _weight: 13
+  - _species: {fileID: 11400000, guid: 0c9434b30bf4d5c48b6e2a34e929cf56, type: 2}
+    _weight: 7
+  - _species: {fileID: 11400000, guid: ea59a5250655c2e4a9ec36d1b8621e16, type: 2}
+    _weight: 7
+  - _species: {fileID: 11400000, guid: 8ec815e1b9bf0ed4b9882d13e9e826e9, type: 2}
+    _weight: 7
+  - _species: {fileID: 11400000, guid: 31e63306cb9527b43a1123abf4cf0a3b, type: 2}
+    _weight: 7
+  - _species: {fileID: 11400000, guid: ebad31a5991b4ce4598f711a989ac5e8, type: 2}
+    _weight: 3
+  - _species: {fileID: 11400000, guid: dcab80929f2689048a9d59e46a0ee7dc, type: 2}
+    _weight: 2
+  _netSpecies:
+  - _species: {fileID: 11400000, guid: 4ef1370f199d7984c9f10eb10a4c7db6, type: 2}
+    _weight: 28
+  - _species: {fileID: 11400000, guid: 1fca82815240d9a4db67ee2e0c06fafd, type: 2}
+    _weight: 28
+  - _species: {fileID: 11400000, guid: 92cb2c28fa19e60418f73c3bd4b0ade5, type: 2}
+    _weight: 13
+  - _species: {fileID: 11400000, guid: 3e1f95f6fb4a985459241032242a32da, type: 2}
+    _weight: 13
+  - _species: {fileID: 11400000, guid: 6187ac2874fa224439e1c4db97b0f8bc, type: 2}
+    _weight: 7
+  - _species: {fileID: 11400000, guid: 86590935862209e48b230d880f657731, type: 2}
+    _weight: 3
+  _mapPosition: {x: 0.24, y: 0.88}
+  _region: Arctique canadien
+  _climate:
+    _clear: 40
+    _cloudy: 35
+    _rain: 10
+    _storm: 5
+    _fog: 10
+  _ambient: {r: 0.86, g: 0.92, b: 1, a: 1}
+  _minimumFog: 0.08

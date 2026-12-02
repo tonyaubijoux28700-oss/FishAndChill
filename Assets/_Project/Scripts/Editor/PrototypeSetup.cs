@@ -25,6 +25,7 @@ namespace FishAndChill.Editor
         private const string SkeletonZonePath = ZonesFolder + "/CoteDesSquelettes.asset";
         private const string FjordZonePath = ZonesFolder + "/FjordsNorvege.asset";
         private const string HaLongZonePath = ZonesFolder + "/BaieHaLong.asset";
+        private const string IceZonePath = ZonesFolder + "/Banquise.asset";
         private const string CaveZonePath = ZonesFolder + "/GrotteHaLong.asset";
         private const string ScenesFolder = Root + "/Scenes";
         private const string ScenePath = ScenesFolder + "/FishingPrototype.unity";
@@ -69,6 +70,32 @@ namespace FishAndChill.Editor
             GenerateData(out int speciesCount);
             AssetDatabase.SaveAssets();
             Debug.Log($"[FishAndChill] Poissons prêts : {speciesCount} espèces lues dans {SpeciesTablePath}.");
+        }
+
+        /// <summary>
+        /// Génération de la carte et de la scène seulement (zones, décor, bâtiments, interface), sans redessiner les poissons :
+        /// les fiches et dessins d'espèces déjà générés sont repris tels quels. Pour une retouche de carte ou de bâtiment ;
+        /// une nouvelle espèce passe d'abord par « Générer seulement les poissons ».
+        /// </summary>
+        [MenuItem("FishAndChill/Prototype/Générer seulement la carte et la scène")]
+        public static void GenerateSceneOnly()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("[FishAndChill] Quitte le Play mode avant de régénérer la carte.");
+                return;
+            }
+
+            string zonePath = ZonesFolder + "/IleMahana.asset";
+            if (AssetDatabase.LoadAssetAtPath<FishingZone>(zonePath) == null)
+            {
+                Debug.LogError("[FishAndChill] Pas encore de zones : lance d'abord « Générer données et scène de pêche ».");
+                return;
+            }
+
+            GenerateScene(zonePath);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[FishAndChill] Carte et scène prêtes : {ScenePath} (poissons repris tels quels).");
         }
 
         /// <summary>Lit la table des espèces ; les erreurs (valeur inconnue, nombre mal écrit…) sont signalées dans la console.</summary>
@@ -131,6 +158,11 @@ namespace FishAndChill.Editor
                 "Des milliers de pitons calcaires couverts de jungle dans une eau émeraude, jonques aux voiles rouges et village flottant. On dit qu'un dragon les a fait naître en frappant la mer de sa queue.", new Color(0.08f, 0.34f, 0.30f), rows,
                 new Vector2(0.77f, 0.58f), "Quang Ninh, Viêt Nam");
 
+            // Dixième zone : la banquise du Grand Nord : glace à perte de vue, eau libre noire, icebergs et aurores.
+            CreateOrUpdateZone(IceZonePath, "Banquise",
+                "Glace à perte de vue au bout du monde, eau libre noire où dérivent les icebergs, phoques sur la glace et aurores la nuit. On y pêche à travers des trous percés à la tarière.", new Color(0.06f, 0.14f, 0.24f), rows,
+                new Vector2(0.24f, 0.88f), "Arctique canadien");
+
             // La grotte de Chiyo, sous une montagne d'Ha Long : pas de voyage, on y entre une fois le collier complet.
             CreateOrUpdateZone(CaveZonePath, "Grotte de Chiyo",
                 "Sous une montagne de la baie d'Ha Long, une salle noyée de lueurs bleues et une flaque immense où vivent les bêtes les plus étranges du monde.", new Color(0.06f, 0.16f, 0.24f), rows,
@@ -153,6 +185,8 @@ namespace FishAndChill.Editor
             SetClimate(FjordZonePath, new WeatherClimate(30f, 30f, 25f, 5f, 10f));      // côte norvégienne : pluie fine, ciel changeant
             SetGloom(FjordZonePath, new Color(0.84f, 0.90f, 1f), 0.05f);                // lumière froide et bleutée
             SetClimate(HaLongZonePath, new WeatherClimate(35f, 25f, 20f, 10f, 10f));     // golfe du Tonkin : brumes l'hiver, orages l'été
+            SetClimate(IceZonePath, new WeatherClimate(40f, 35f, 10f, 5f, 10f));          // Arctique : ciel bas, chutes de neige, brouillard givrant
+            SetGloom(IceZonePath, new Color(0.86f, 0.92f, 1f), 0.08f);                  // lumière froide et bleutée
             return startPath;
         }
 
@@ -622,7 +656,9 @@ namespace FishAndChill.Editor
             var skeletonZone = AssetDatabase.LoadAssetAtPath<FishingZone>(SkeletonZonePath);
             var fjordZone = AssetDatabase.LoadAssetAtPath<FishingZone>(FjordZonePath);
             var haLongZone = AssetDatabase.LoadAssetAtPath<FishingZone>(HaLongZonePath);
-            zones.arraySize = 9;
+            var iceZone = AssetDatabase.LoadAssetAtPath<FishingZone>(IceZonePath);
+            zones.arraySize = 10;
+            zones.GetArrayElementAtIndex(9).objectReferenceValue = iceZone;
             indexSo.FindProperty("_cave").objectReferenceValue = AssetDatabase.LoadAssetAtPath<FishingZone>(CaveZonePath);   // en page 2 d'Ha Long
             zones.GetArrayElementAtIndex(8).objectReferenceValue = haLongZone;
             zones.GetArrayElementAtIndex(7).objectReferenceValue = fjordZone;
@@ -669,7 +705,8 @@ namespace FishAndChill.Editor
             saveSo.FindProperty("_progress").objectReferenceValue = progress;
             saveSo.FindProperty("_fishing").objectReferenceValue = controller;
             SerializedProperty saveZones = saveSo.FindProperty("_zones");
-            saveZones.arraySize = 10;
+            saveZones.arraySize = 11;
+            saveZones.GetArrayElementAtIndex(10).objectReferenceValue = iceZone;
             saveZones.GetArrayElementAtIndex(9).objectReferenceValue = AssetDatabase.LoadAssetAtPath<FishingZone>(CaveZonePath);
             saveZones.GetArrayElementAtIndex(8).objectReferenceValue = haLongZone;
             saveZones.GetArrayElementAtIndex(7).objectReferenceValue = fjordZone;
@@ -690,7 +727,8 @@ namespace FishAndChill.Editor
 
             var travelSo = new SerializedObject(travel);
             SerializedProperty destinations = travelSo.FindProperty("_destinations");
-            destinations.arraySize = 9;
+            destinations.arraySize = 10;
+            SetDestination(destinations.GetArrayElementAtIndex(9), iceZone, 9, buildings.IceDock);
             SetDestination(destinations.GetArrayElementAtIndex(8), haLongZone, 8, buildings.HaLongDock);
             SetDestination(destinations.GetArrayElementAtIndex(7), fjordZone, 7, buildings.FjordDock);
             SetDestination(destinations.GetArrayElementAtIndex(6), skeletonZone, 6, buildings.SkeletonDock);
@@ -775,7 +813,7 @@ namespace FishAndChill.Editor
             GameObject decorObject = GameObject.Find("Décor");
             cycleSo.FindProperty("_decor").objectReferenceValue = decorObject != null ? decorObject.GetComponent<UnityEngine.Tilemaps.Tilemap>() : null;
             SerializedProperty lanterns = cycleSo.FindProperty("_lanterns");
-            MapSetup.DockInfo[] docks = { buildings.IslandDock, buildings.LakeDock, buildings.AmazonDock, buildings.JapanDock, buildings.ReefDock, buildings.AtollDock, buildings.SkeletonDock, buildings.FjordDock, buildings.HaLongDock };
+            MapSetup.DockInfo[] docks = { buildings.IslandDock, buildings.LakeDock, buildings.AmazonDock, buildings.JapanDock, buildings.ReefDock, buildings.AtollDock, buildings.SkeletonDock, buildings.FjordDock, buildings.HaLongDock, buildings.IceDock };
             lanterns.arraySize = docks.Length;
             for (int i = 0; i < docks.Length; i++)
             {
@@ -895,6 +933,7 @@ namespace FishAndChill.Editor
                 case "CoteDesSquelettes": return 6;
                 case "FjordsNorvege": return 7;
                 case "BaieHaLong": return 8;
+                case "Banquise": return 9;
                 default: return -1;
             }
         }

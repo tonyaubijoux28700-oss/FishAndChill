@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: ThymallusArcticus
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: thymallus-arcticus
+  _commonName: Ombre arctique
+  _scientificName: Thymallus arcticus
+  _rarity: 1
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 1
+  _sizeRangeCm: {x: 30, y: 60}
+  _basePrice: 18
+  _placeholderColor: {r: 0.5411765, g: 0.47843137, b: 0.6039216, a: 1}
+  _description: "Reconnaissable entre mille \xE0 son immense nageoire dorsale en voile, piqu\xE9e de points bleus et roses."
+  _activeTime: 1
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: d33b47b725a7b6b4d94e85d313580170, type: 3}
+  _miniSprite: {fileID: 21300000, guid: cbe0ab68f62a2384ebdf3eba66259a49, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: cbe0ab68f62a2384ebdf3eba66259a49, type: 3}
+  - {fileID: 21300000, guid: 753820f4a2abf2248bc7d9b1926feb7c, type: 3}
+  - {fileID: 21300000, guid: 49af68a2abb5dfa46ab7a9b6c07f4ad7, type: 3}
+  - {fileID: 21300000, guid: 33b22a2aa7bb82d4188ae83c9f6cb621, type: 3}
+  _lures: 0900000001000000i
+  _hooks: 0000000005000000i

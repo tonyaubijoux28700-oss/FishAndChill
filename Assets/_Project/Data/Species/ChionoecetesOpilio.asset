@@ -15,22 +15,22 @@ MonoBehaviour:
   _id: chionoecetes-opilio
   _commonName: Crabe des neiges
   _scientificName: Chionoecetes opilio
-  _rarity: 3
+  _rarity: 2
   _kind: 1
   _method: 1
   _feminine: 0
   _bodyShape: 1
   _difficulty:
-    _cursorSpeed: 1.75
-    _zoneWidth: 0.13
+    _cursorSpeed: 1.5
+    _zoneWidth: 0.17
     _requiredHits: 4
-    _maxMisses: 1
+    _maxMisses: 2
   _fightStyle: 0
-  _sizeRangeCm: {x: 30, y: 90}
-  _basePrice: 100
-  _placeholderColor: {r: 0.8235294, g: 0.47058824, b: 0.27450982, a: 1}
-  _description: "Ses longues pattes fines sortent des eaux glac\xE9es de l'hiver. On le f\xEAte au Japon sous le nom de zuwai-gani."
-  _activeTime: 0
+  _sizeRangeCm: {x: 10, y: 30}
+  _basePrice: 45
+  _placeholderColor: {r: 0.84705883, g: 0.47843137, b: 0.2901961, a: 1}
+  _description: "Petite carapace et tr\xE8s longues pattes : il marche sur le fond glac\xE9 comme une araign\xE9e."
+  _activeTime: 2
   _weather: 0
   _sprite: {fileID: 21300000, guid: d41229a177dca10448af505ddbb72c50, type: 3}
   _miniSprite: {fileID: 21300000, guid: 3fcb68424d188b747a51492c45b4aaac, type: 3}
