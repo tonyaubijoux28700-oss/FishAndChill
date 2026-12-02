@@ -16,6 +16,11 @@
   arme puis fouette au lancer, le fil pend plus ou moins, ronds dans l'eau (plouf, titillements, touche,
   éclaboussures du combat). Jauge du QTE avec la charte (cadre, bandeau « Ferre-le ! », barre d'eau, zone verte,
   aiguille, pastilles réussites/ratés, flash et secousse), placée du côté opposé au bouchon.
+- **Première pêche guidée** (quête « Introduction », `Story/IntroQuest.Guiding` : sac et aquarium vides, rien encore
+  pêché) : un cadre en bas de l'écran, entre les icônes et la minimap (`FishingPrototypeView.BuildGuide` / `UpdateGuide`),
+  donne les pensées du pêcheur à chaque moment (lancer, titillements, touche, jauge, raté) ; la touche dure 2,5 fois plus
+  longtemps, la jauge est plus lente (× 0,75), la zone verte plus large (× 1,5) et 2 ratés de plus sont permis ; pas de
+  bouteille. À la première prise (`IntroQuest.MarkFirstCatch`), une dernière pensée une fois la carte de prise refermée.
 - **Coins à bulles** (`World/FishingSpots`, un par zone, règles dans `Fishing/Core/FishingSpotRules`, testées) : visibles seulement une fois l'épuisette reçue de Chiyo (Izu) ; une seule
   sorte de coin, des bulles qui remontent du fond, réservées à la future **épuisette** (pêche à pied des invertébrés).
   **La canne n'y gagne rien** : plus de bancs ni de chasses, plus de bonus d'espèces ou de touche, plus de visée

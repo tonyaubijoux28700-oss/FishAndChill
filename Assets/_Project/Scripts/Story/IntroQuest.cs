@@ -79,6 +79,18 @@ namespace FishAndChill.Story
         /// <summary>L'ombre de la légende doit passer dans la longue-vue (de nuit seulement).</summary>
         public static bool ShadowDue => Active && LighthouseAsked && !LegendSeen;
 
+        /// <summary>
+        /// La première pêche guidée : tant que rien n'a été pêché (sac et aquarium vides), des pensées du pêcheur expliquent
+        /// chaque moment (lancer, titillements, touche, jauge), la touche dure plus longtemps et la jauge est plus douce.
+        /// </summary>
+        private const string FirstCatchFlag = "quete-introduction:premiere-prise";
+        public static bool FirstCatchDone => VillagerMemory.HasMet(FirstCatchFlag);
+        public static void MarkFirstCatch() => VillagerMemory.MarkMet(FirstCatchFlag);
+
+        public static bool Guiding(PlayerProgress progress) =>
+            Active && !FirstCatchDone && !IntroScene.Playing && progress != null && progress.Bag != null && progress.Aquarium != null
+            && progress.Bag.Count == 0 && progress.Aquarium.SpeciesCount == 0;
+
         /// <summary>Où aller pour l'étape en cours (repère doré de la minimap).</summary>
         public enum Goal { None, Curator, Shop, Granny, Lighthouse }
 

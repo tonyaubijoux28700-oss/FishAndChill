@@ -134,6 +134,7 @@ namespace FishAndChill.Fishing
             UpdateWorld();
             UpdateQte();
             UpdateLegendFight();
+            UpdateGuide();
             _catchCard.Animate(Time.deltaTime);
             _bottleCard.Animate(Time.deltaTime);
             _fragmentCard.Animate(Time.deltaTime);
@@ -607,12 +608,85 @@ namespace FishAndChill.Fishing
             _message = CreateText(root, "Message", font, 40, TextAnchor.MiddleCenter);
             Anchor(_message.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -150f), new Vector2(1400f, 130f), new Vector2(0.5f, 1f));
 
+            BuildGuide(root);
             BuildQte(root);
             _catchCard = new CatchCard(root, _skin);
             _bottleCard = new BottleCard(root, _skin);
             _fragmentCard = new FragmentCard(root, _skin);
             _treasureCard = new TreasureCard(root, _skin);
             _victoryCard = new LegendVictoryCard(root, _skin);
+        }
+
+        // ---------- Première pêche guidée ----------
+        //
+        // Tant que la quête « Introduction » n'a encore rien pêché (Story.IntroQuest.Guiding), un cadre en bas de l'écran
+        // donne les pensées du pêcheur, au bon moment : lancer, titillements, touche, jauge. Puis un mot sur la première prise.
+
+        private GameObject _guide;
+        private Text _guideText;
+        private bool _guideWasOn;
+        private float _guideCaughtTimer;
+
+        private void BuildGuide(RectTransform root)
+        {
+            Image panel = UI.UiFactory.Sliced(root, "Pensées de la première pêche", _skin != null ? _skin.Panel : null,
+                _skin != null ? Color.white : new Color(0.08f, 0.12f, 0.19f));
+            Anchor(panel.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 22f), new Vector2(1060f, 112f), new Vector2(0.5f, 0f));   // entre les icônes et la minimap
+            _guideText = UI.UiFactory.Label(panel.rectTransform, "Pensée", 28, TextAnchor.MiddleCenter, Color.white);
+            _guideText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            Stretch(_guideText.rectTransform);
+            _guideText.rectTransform.offsetMin = new Vector2(40f, 14f);
+            _guideText.rectTransform.offsetMax = new Vector2(-40f, -14f);
+            _guide = panel.gameObject;
+            _guide.SetActive(false);
+        }
+
+        private void UpdateGuide()
+        {
+            if (_guide == null) return;
+            bool indoors = World.InteriorBuilding.Occupied != null || (_playerMovement != null && _playerMovement.Locked);
+            bool card = _catchCard.IsVisible || _bottleCard.IsVisible || _fragmentCard.IsVisible || _treasureCard.IsVisible || _victoryCard.IsVisible;
+            string text = null;
+            if (_guideCaughtTimer > 0f)
+            {
+                if (!card) _guideCaughtTimer -= Time.deltaTime;   // le mot de la première prise, une fois la carte refermée
+                _guideWasOn = false;
+                text = "(Ma première prise sur Mahana ! Je la garde dans le sac : le conservateur va être content.)";
+            }
+            else if (Story.IntroQuest.Guiding(_controller.Progress))
+            {
+                _guideWasOn = true;
+                text = GuideThought(_controller.State, _controller.NibbleCount);
+            }
+            else
+            {
+                _guideWasOn = false;
+            }
+
+            bool on = text != null && !indoors && !card;
+            _guide.SetActive(on);
+            if (on) _guideText.text = text;
+        }
+
+        /// <summary>La pensée du pêcheur pendant sa première pêche, selon le moment.</summary>
+        private static string GuideThought(FishingState state, int nibbles)
+        {
+            switch (state)
+            {
+                case FishingState.Casting:
+                case FishingState.Waiting:
+                    return nibbles > 0
+                        ? "(Ça titille... Pas encore ! J'attends que le bouchon coule pour de bon.)"
+                        : "(Le bouchon flotte. Patience... S'il bouge à peine, je ne fais rien.)";
+                case FishingState.Bite:
+                    return "(Il a coulé ! Vite, Espace pour ferrer !)";
+                case FishingState.Reeling:
+                    return "(Il se débat ! Espace quand l'aiguille passe dans la zone verte. Trop de ratés, et il file.)";
+                case FishingState.Result:
+                    return "(Raté... Pas grave, ça arrive. Je relance : Espace, face à l'eau.)";
+                default:
+                    return "(Bon, essayons cette canne. Face à l'eau, Espace pour lancer la ligne.)";
+            }
         }
 
         // ---------- Jauge du QTE ----------
@@ -1105,6 +1179,17 @@ namespace FishAndChill.Fishing
         }
 
         private void OnFishCaught(CaughtFish fish, bool isNew, bool bagFull)
+        {
+            if (Story.IntroQuest.Guiding(_controller.Progress) || (!Story.IntroQuest.FirstCatchDone && _guideWasOn))
+            {
+                Story.IntroQuest.MarkFirstCatch();
+                _guideCaughtTimer = 6f;
+            }
+
+            ShowCatch(fish, isNew, bagFull);
+        }
+
+        private void ShowCatch(CaughtFish fish, bool isNew, bool bagFull)
         {
             RefreshHeader();
             PlayerProgress progress = _controller.Progress;

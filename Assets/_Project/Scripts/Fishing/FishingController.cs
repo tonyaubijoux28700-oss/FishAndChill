@@ -295,7 +295,8 @@ namespace FishAndChill.Fishing
 
                     if (CountDown(deltaTime))
                     {
-                        StartPhase(FishingState.Bite, _biteWindowSeconds, "Ça mord ! Le bouchon coule, ferre vite !");
+                        // Première pêche guidée : on laisse le temps de lire la pensée et de réagir.
+                        StartPhase(FishingState.Bite, _biteWindowSeconds * (FishAndChill.Story.IntroQuest.Guiding(_progress) ? 2.5f : 1f), "Ça mord ! Le bouchon coule, ferre vite !");
                     }
 
                     break;
@@ -374,6 +375,12 @@ namespace FishAndChill.Fishing
                     {
                         difficulty = new QteDifficulty(difficulty.CursorSpeed * fightPet.CursorFactor, Pets.PetMath.ZoneWidth(difficulty.ZoneWidth, fightPet.ZoneFactor),
                             difficulty.RequiredHits, difficulty.MaxMisses);
+                    }
+
+                    // Première pêche guidée : jauge plus lente et zone verte plus large.
+                    if (FishAndChill.Story.IntroQuest.Guiding(_progress) && difficulty != null)
+                    {
+                        difficulty = new QteDifficulty(difficulty.CursorSpeed * 0.75f, Mathf.Min(0.5f, difficulty.ZoneWidth * 1.5f), difficulty.RequiredHits, difficulty.MaxMisses + 2);
                     }
 
                     Challenge = new QteChallenge(difficulty, _random, HookedSpecies.FightStyle, tensionRate,
@@ -740,7 +747,7 @@ namespace FishAndChill.Fishing
         /// <summary>Au lancer : une bouteille à la mer, ou dans la zone d'une légende un fragment de son artefact ?</summary>
         private Surprise RollSurprise()
         {
-            if (_progress == null) return Surprise.None;
+            if (_progress == null || FishAndChill.Story.IntroQuest.Guiding(_progress)) return Surprise.None;   // la première prise est un vrai poisson
             Pets.PetDefinition pet = _progress.EquippedPet;
             float more = pet != null ? pet.SurpriseFactor : 1f;   // le toucan repère bouteilles et fragments
             if (_random.NextDouble() < _bottleChance * more) return Surprise.Bottle;
