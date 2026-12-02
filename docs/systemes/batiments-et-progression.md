@@ -22,6 +22,22 @@
 - **Phare** (`World/Lighthouse`, objet « Phare », dessin `LighthouseArt`) : sur la pointe nord (`FindLighthouseSite`),
   pied solide. La nuit (`DayCycleMath.LampLevel`), lanterne allumée (`Light2D`) et double faisceau qui tourne
   (sprite créé en jeu, matériau *Sprite-Unlit-Default*). Maison et phare ont leur icône sur la minimap.
+  **Haut du phare** (`World/LighthouseTop`, intérieur posé par `Editor/LookoutSetup.BuildTop`, dessins `LighthouseTopArt`) :
+  on monte en poussant vers la porte du phare. Galerie ronde de 10×8 cases vue de dessus (plancher de fonte riveté, mer
+  tout en bas, balustrade rouge, caisse, cordage, seau), lanterne vitrée au centre et longue-vue sur trépied en haut à
+  droite (sprites triés avec le pêcheur). On marche à l'intérieur de la balustrade (bandes marchables) ; on arrive et on
+  repart par la trappe de l'escalier, en bas. Devant la longue-vue (`LighthouseTop.PlayerAtScope`, le sac ne s'ouvre pas),
+  « E : regarder dans la longue-vue ».
+  **Observation en mer** (`UI/LighthouseLookout`, sur « Partie », dessins `Editor/LookoutArt`, 4 px d'écran par pixel) :
+  on voit d'abord dans la lunette (mer grossie 4 fois dans un cercle de laiton) ; Espace (clic, A) relève la tête vers
+  tout le large (balustrade au premier plan), Gauche / Droite balaient l'horizon, Échap (B) fait reculer. Ciel jour / soir
+  / nuit selon l'heure. La mer bouge (4 images par lumière : vagues qui glissent, en boucle dans la lunette, en
+  aller-retour au large) ; des mouettes passent de temps en temps (pas la nuit), plus grandes dans la lunette ; des
+  rafales de vent filent en traits pâles. Pur spectacle, sans effet sur la pêche. Événement : **troupeau de baleines à
+  bosse** (`World/WhaleHerd`, C# pur) qui entre au bord de la vue et traverse le large ; chaque baleine affleure (dos en
+  6 images), souffle (4), dresse puis enfonce la queue sur place (8), parfois saute (6) avant la gerbe (4). Une baleine
+  n'avance que sous l'eau. Un premier troupeau peu après l'arrivée, puis un autre toutes les 25 à 55 s. D'autres
+  événements viendront (à définir avec le propriétaire).
 - **Boutique** (`ShopBuilding`, objet « Boutique », placée dans les terres par `MapSetup.FindShopSite`) :
   infranchissable ; on entre en poussant vers la porte (`PlayerMovement.LastInput`), on sort en redescendant sur
   le paillasson. L'intérieur est une pièce hors de l'île (`_interiorOrigin`, sol ajouté via
