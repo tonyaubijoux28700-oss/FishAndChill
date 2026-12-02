@@ -225,8 +225,36 @@ namespace FishAndChill.World
             }
         }
 
-        /// <summary>Dépôt possible maintenant (devant un bassin, hors menus et hors pêche).</summary>
-        public bool CanDeposit => PlayerAtTank && !Player.Locked && FishingAllowsIt();
+        /// <summary>Espèces exposées et espèces attendues à un étage (la zone de la salle, poissons de la canne).</summary>
+        public int FloorProgress(int floor, out int total)
+        {
+            total = 0;
+            int shown = 0;
+            FishingZone zone = FloorZone(floor);
+            if (zone == null) return 0;
+            foreach (FishingZone.SpeciesEntry entry in zone.Species)
+            {
+                if (entry.Species == null) continue;
+                total++;
+                if (_progress != null && _progress.Aquarium.Contains(entry.Species.Id)) shown++;
+            }
+
+            return shown;
+        }
+
+        /// <summary>Espèces exposées et espèces attendues dans tout l'aquarium.</summary>
+        public int TotalProgress(out int total)
+        {
+            total = 0;
+            int shown = 0;
+            for (int floor = 0; floor < Floors.Length; floor++)
+            {
+                shown += FloorProgress(floor, out int count);
+                total += count;
+            }
+
+            return shown;
+        }
 
         protected override void SetupInterior(WorldMap map)
         {
@@ -254,16 +282,7 @@ namespace FishAndChill.World
             }
         }
 
-        protected override void Update()
-        {
-            base.Update();
-            if (CanDeposit && InteractInput.PressedThisFrame())
-            {
-                Deposit();
-            }
-        }
-
-        /// <summary>Dépose le sac dans les bassins. Public pour pouvoir le déclencher hors clavier (tests).</summary>
+        /// <summary>Dépose le sac dans les bassins : c'est le conservateur du hall qui s'en charge quand on lui parle.</summary>
         public DepositResult Deposit()
         {
             if (_progress == null)
@@ -275,11 +294,6 @@ namespace FishAndChill.World
             DepositResult result = _progress.DepositBag();
             Deposited?.Invoke(result);
             return result;
-        }
-
-        private bool FishingAllowsIt()
-        {
-            return _fishing == null || _fishing.State == FishingState.Idle || _fishing.State == FishingState.Result;
         }
 
         protected override void OnDrawGizmosSelected()

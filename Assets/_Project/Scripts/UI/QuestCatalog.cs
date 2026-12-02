@@ -8,7 +8,7 @@ using UnityEngine;
 namespace FishAndChill.UI
 {
     /// <summary>
-    /// Les quêtes du journal, rangées en trois sortes, seulement celles qu'on a récupérées : principales (les légendes, dès
+    /// Les quêtes du journal, rangées en trois sortes, seulement celles qu'on a récupérées : principales (remplir l'aquarium dès qu'on a rencontré le conservateur ; les légendes, dès
     /// leur premier fragment), secondaires (Chiyo, dès qu'on l'a rencontrée ; le cartographe, dès qu'il a donné sa pelle), quotidiennes (les
     /// commandes des habitants, dès qu'on les a écoutées ; elles changent chaque jour).
     /// </summary>
@@ -18,6 +18,7 @@ namespace FishAndChill.UI
         {
             var list = new List<QuestEntry>();
             if (progress == null || fishing == null) return list;
+            AddAquarium(list);
             foreach (LegendFish legend in fishing.Legends)
             {
                 if (legend == null) continue;
@@ -46,6 +47,39 @@ namespace FishAndChill.UI
             }
 
             return list;
+        }
+
+        /// <summary>Remplir l'aquarium, dès qu'on a rencontré le conservateur : une étape par salle.</summary>
+        private static void AddAquarium(List<QuestEntry> list)
+        {
+            if (!VillagerMemory.HasMet("conservateur")) return;
+            AquariumBuilding aquarium = Object.FindAnyObjectByType<AquariumBuilding>();
+            if (aquarium == null) return;
+            int shown = aquarium.TotalProgress(out int total);
+            Sprite portrait = null;
+            foreach (Villager villager in Villager.Everyone)
+            {
+                if (villager.DisplayName == "Le conservateur") portrait = villager.Portrait;
+            }
+
+            bool done = total > 0 && shown >= total;
+            var quest = new QuestEntry
+            {
+                Title = "Remplir l'aquarium",
+                Where = $"Aquarium de Mahana   •   {shown} / {total} espèces",
+                Picture = portrait,
+                Done = done,
+                Note = done ? "Toutes les espèces du monde nagent à Mahana." : "Confie tes nouvelles espèces au conservateur, dans le grand hall.",
+            };
+            for (int floor = 0; floor < aquarium.FloorCount; floor++)
+            {
+                FishingZone zone = aquarium.FloorZone(floor);
+                if (zone == null) continue;
+                int here = aquarium.FloorProgress(floor, out int count);
+                quest.Step($"{zone.DisplayName}   {here} / {count}", count > 0 && here >= count);
+            }
+
+            list.Add(quest);
         }
 
         public static List<QuestEntry> Side(PlayerProgress progress, FishingController fishing)

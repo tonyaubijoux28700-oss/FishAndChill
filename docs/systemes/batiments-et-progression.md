@@ -193,7 +193,7 @@
   fermer ; `QuestJournal.Open(onglet)` pour les tests ; le sac ne s'ouvre pas par-dessus, `QuestJournal.Busy`). Trois
   onglets, chacun listant à gauche **seulement les quêtes récupérées** (en cours d'abord, terminées ensuite) et à droite
   la fiche de celle choisie (image, étapes cochées en or, « ??? » pour celles pas encore atteintes, note) ; modèle commun
-  `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = les légendes (une quête par légende dès son premier
+  `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = « Remplir l'aquarium » dès qu'on a rencontré le conservateur (une étape par salle, n / m espèces, sur deux colonnes au-delà de 6 étapes : `QuestJournal.PlaceStep`), puis les légendes (une quête par légende dès son premier
   fragment : fragments, socle, réveil, combat) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
   étapes et la rangée des 10 perles) et « Les trésors du cartographe » dès qu'il a donné sa pelle (pelle, cartes n / 10, trésors n / 10, les lui montrer) ; **quotidiennes** = les commandes des
   habitants dès qu'on les a écoutées (poisson et zone, l'apporter, récompense ; servie : la suivante le lendemain).
@@ -296,7 +296,7 @@
   verdoyants, sable clair, herbiers et bambous d'eau ; jonque miniature sur son socle, bambous en pot, lanternes de soie.
   **Visiteurs mis de côté** pour l'instant : `World/AquariumVisitors` et `MapSetup.BuildVisitors` (pêcheur recoloré,
   promenade devant les bassins, +1 toutes les 6 espèces) existent mais ne sont plus appelés. La faune de la zone
-  (`AmbientLife`) se cache à l'intérieur des bâtiments. Obstacles : `AquariumBuilding.JellyfishColumns` / `Benches`. Devant le bassin, **E** dépose le sac (`AquariumCollection.Deposit`, testé) : le plus
+  (`AmbientLife`) se cache à l'intérieur des bâtiments. Obstacles : `AquariumBuilding.JellyfishColumns` / `Benches`. **Le conservateur** (habitant en costume, `NpcExtras.Jacket`, dans le grand hall, `Villager._aquarium`) prend le sac quand on lui parle (`Villager.CuratorLines` → `AquariumBuilding.Deposit`, nouvelles espèces annoncées, total `AquariumBuilding.TotalProgress`) ; devant les bassins, plus de dépôt, seulement Haut : regarder de près (`AquariumCollection.Deposit`, testé) : le plus
   gros de chaque nouvelle espèce entre ; **la taille ne compte pas ensuite** : une espèce déjà exposée n'est jamais
   remplacée, même par un plus gros, et tous ses exemplaires restent dans le sac pour le marchand (`FishShop` les achète).
   Les poissons nagent dans le bassin (`AquariumTank`) avec leur **miniature animée** (`FishSpecies.MiniFrames`, 4 images,

@@ -30,6 +30,7 @@ MonoBehaviour:
     Pants: {r: 0.3, g: 0.26, b: 0.22, a: 1}
     HairFlower: {r: 0, g: 0, b: 0, a: 0}
     Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
     Glasses: 1
     Child: 0
   _leaveHour: 0

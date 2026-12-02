@@ -69,7 +69,8 @@ namespace FishAndChill.UI
             }
 
             if (_nearest == null) return;
-            _prompt.text = $"E : parler à {_nearest.DisplayName}";
+            string name = _nearest.DisplayName;
+            _prompt.text = name.StartsWith("Le ") ? $"E : parler au {name.Substring(3)}" : $"E : parler à {name}";
             if (InteractInput.PressedThisFrame()) Open(_nearest);
         }
 

@@ -17,6 +17,7 @@ namespace FishAndChill.Player
         public Color Pants;
         public Color HairFlower;
         public Color Headscarf;
+        public Color Jacket;
         public bool Glasses;
         public bool Child;
 
@@ -26,5 +27,6 @@ namespace FishAndChill.Player
         public bool HasPants => Pants.a > 0f;
         public bool HasHairFlower => HairFlower.a > 0f;
         public bool HasHeadscarf => Headscarf.a > 0f;
+        public bool HasJacket => Jacket.a > 0f;
     }
 }

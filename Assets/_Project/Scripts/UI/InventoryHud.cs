@@ -143,11 +143,6 @@ namespace FishAndChill.UI
             BuildUi();
             ShowPage(InventoryPage.Bag);
             _progress.Changed += Refresh;
-            if (_aquarium != null)
-            {
-                _aquarium.Deposited += OnDeposited;
-            }
-
             Refresh();
             Close();
             FishingInput.PointerOnInterface = PointerOnInterface;
@@ -163,11 +158,6 @@ namespace FishAndChill.UI
             if (_progress != null)
             {
                 _progress.Changed -= Refresh;
-            }
-
-            if (_aquarium != null)
-            {
-                _aquarium.Deposited -= OnDeposited;
             }
         }
 
@@ -457,12 +447,6 @@ namespace FishAndChill.UI
                 return false;
             }
 
-            // Devant le bassin, E dépose les poissons.
-            if (_aquarium != null && _aquarium.PlayerAtTank)
-            {
-                return false;
-            }
-
             if (_fishing != null && _fishing.State != FishingState.Idle && _fishing.State != FishingState.Result)
             {
                 return false;
@@ -541,11 +525,10 @@ namespace FishAndChill.UI
 
         private void UpdatePrompt()
         {
-            if (_aquarium != null && _aquarium.CanDeposit && !IsOpen && _toastTimer <= 0f)
+            if (_closeUp != null && _closeUp.CanOpen && !IsOpen && _toastTimer <= 0f)
             {
                 _prompt.gameObject.SetActive(true);
-                _prompt.text = (_progress.Bag.Count > 0 ? "E : déposer tes poissons dans le bassin" : "Ton sac est vide : va pêcher !")
-                    + (_closeUp != null && _closeUp.CanOpen ? "    Haut : regarder de près" : string.Empty);
+                _prompt.text = "Haut : regarder de près";
             }
             else if (_pet != null && _pet.PlayerCanPet && !IsOpen && _toastTimer <= 0f && CanOpenNow())
             {
@@ -685,35 +668,6 @@ namespace FishAndChill.UI
                 label.Levels[k].gameObject.SetActive(k <= max);
                 label.Levels[k].color = k <= level ? Gold : new Color(0.32f, 0.36f, 0.42f);
             }
-        }
-
-        private void OnDeposited(DepositResult result)
-        {
-            var text = new StringBuilder();
-            if (result.IsEmpty)
-            {
-                text.Append(_progress.Bag.Count == 0
-                    ? "Ton sac est vide : va pêcher !"
-                    : "Rien de nouveau pour le bassin :\nvends tes doublons au marchand.");
-            }
-            else
-            {
-                foreach (CaughtFish fish in result.NewSpecies)
-                {
-                    text.Append($"<color=#FFD54D>Nouvelle espèce : {fish.Species.CommonName}</color>\n");
-                }
-
-                if (result.LeftInBag > 0)
-                {
-                    text.Append(result.LeftInBag > 1
-                        ? $"{result.LeftInBag} poissons restent dans le sac pour le marchand\n"
-                        : "1 poisson reste dans le sac pour le marchand\n");
-                }
-            }
-
-            _toastText.text = text.ToString().TrimEnd('\n');
-            _toastTimer = _toastSeconds;
-            _toast.SetActive(true);
         }
 
         // ---------- Construction ----------

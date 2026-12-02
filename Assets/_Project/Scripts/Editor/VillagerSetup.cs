@@ -230,6 +230,28 @@ namespace FishAndChill.Editor
                             "Mon leurre de légende. Or, nacre et cristal. Tout ce qui nage y mord. Prends-en soin.",
                         },
                     }),
+                // Le conservateur : en costume dans le grand hall de l'aquarium, il installe les nouvelles espèces dans les bassins.
+                // Répliques provisoires : les dialogues seront écrits à la fin du projet.
+                Save("conservateur", "Le conservateur", Look(1, 0, 5, 1, 3, 1),
+                    new NpcExtras { Beard = new Color(0.80f, 0.80f, 0.80f), Pants = new Color(0.16f, 0.18f, 0.26f), Jacket = new Color(0.16f, 0.22f, 0.40f), Glasses = true },
+                    0f, 24f, 1.0f, 0.7f, 4f, 9f,
+                    new VillagerLines
+                    {
+                        Intro = new[]
+                        {
+                            "Bienvenue à l'aquarium de Mahana ! Je suis le conservateur.",
+                            "Mon rêve : réunir ici toutes les espèces du monde, une salle par pays. Rapporte-moi tes prises, je les installerai.",
+                        },
+                        Daily = new[]
+                        {
+                            "Chaque bassin attend ses pensionnaires. Rapporte-moi tes nouvelles prises.",
+                            "Un aquarium, c'est une promesse : tout le monde peut venir voir la mer.",
+                        },
+                        Aquarium = new[]
+                        {
+                            "{0} espèces déjà ! Les visiteurs n'en reviennent pas.",
+                        },
+                    }),
             };
 
             // Commandes : zones où chacun choisit ses poissons, et ce qu'il dit (« {0} » = nom du poisson).
@@ -333,6 +355,7 @@ namespace FishAndChill.Editor
                 {
                     case "tavita": anchor = dockArrival + new Vector2(0f, 3f); break;
                     case "cartographe": anchor = dockArrival + new Vector2(-2.5f, 4.5f); break;
+                    case "conservateur": anchor = aquarium != null ? aquarium.InteriorOrigin + new Vector2(18.5f, 3.4f) : dockArrival; break;
                     case "rose": anchor = home != null ? (Vector2)home.transform.position + new Vector2(0f, -2.6f) : dockArrival; break;
                     default: anchor = aquarium != null ? (Vector2)aquarium.transform.position + new Vector2(0f, -3.6f) : dockArrival; break;
                 }
@@ -363,6 +386,7 @@ namespace FishAndChill.Editor
                 so.FindProperty("_seed").intValue = 17 + i * 31;
                 so.FindProperty("_exclamation").objectReferenceValue = exclamation;
                 so.FindProperty("_fishBubble").objectReferenceValue = fishBubble;
+                so.FindProperty("_aquarium").objectReferenceValue = profile.Id == "conservateur" ? aquarium : null;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 placed[i] = villager;
             }

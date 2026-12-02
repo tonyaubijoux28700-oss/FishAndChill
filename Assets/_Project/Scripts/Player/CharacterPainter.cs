@@ -360,6 +360,33 @@ namespace FishAndChill.Player
                 for (int x = x0; x <= x1; x++) c.Darken(x, 22, 0.12f);
             }
 
+            if (e.HasJacket)
+            {
+                // Veste de costume à manches longues ; devant, chemise blanche, cravate et badge doré.
+                for (int x = 0; x < Width; x++)
+                {
+                    for (int y = 12; y <= 20; y++) c.Paint(x, y, e.Jacket, Part.Shirt);
+                    for (int y = 16; y <= 17; y++) c.Paint(x, y, e.Jacket, Part.Skin);
+                }
+
+                Color shirt = new Color(0.95f, 0.95f, 0.92f), tie = new Color(0.66f, 0.16f, 0.18f), badge = new Color(1f, 0.82f, 0.30f);
+                if (side)
+                {
+                    c.Paint(10, 13, shirt);
+                    c.Paint(10, 14, tie);
+                    c.Paint(8, 15, badge);
+                }
+                else if (!back)
+                {
+                    foreach (int x in new[] { 6, 7, 8, 9 }) c.Paint(x, 13, shirt);
+                    c.Paint(7, 14, shirt);
+                    c.Paint(8, 14, tie);
+                    c.Paint(8, 15, tie);
+                    c.Paint(8, 16, tie);
+                    c.Paint(10, 15, badge);
+                }
+            }
+
             if (e.HasBeard && !back)
             {
                 if (side) c.Ellipse(10f, 12.2f, 2.5f, 1.9f, e.Beard, Part.Hair);

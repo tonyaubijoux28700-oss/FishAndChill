@@ -36,6 +36,10 @@ namespace FishAndChill.Villagers
         [SerializeField] private PlayerProgress _progress;
         [SerializeField] private int _seed = 1;
 
+        [Header("Conservateur")]
+        [SerializeField, Tooltip("Optionnel : l'aquarium où il travaille ; on lui parle dedans, et il y prend les nouvelles espèces du sac.")]
+        private AquariumBuilding _aquarium;
+
         [Header("Commandes")]
         [SerializeField, Tooltip("Bulle « ! » : une nouvelle commande à écouter.")] private Sprite _exclamation;
         [SerializeField, Tooltip("Bulle vide où se pose la petite image du poisson demandé, quand on l'a dans le sac.")] private Sprite _fishBubble;
@@ -324,7 +328,7 @@ namespace FishAndChill.Villagers
             }
             else
             {
-                if (InteriorBuilding.Occupied != null) return false;
+                if (InteriorBuilding.Occupied != (InteriorBuilding)_aquarium) return false;   // le conservateur, seulement dans son aquarium
                 distance = Vector2.Distance(playerFeet, transform.position);
             }
 
@@ -367,10 +371,51 @@ namespace FishAndChill.Villagers
             string[] shovel = _profile != null ? _profile.Lines.ShovelGift : null;
             if (shovel != null && shovel.Length > 0 && _progress != null) TreasureLines(pages, shovel);
 
+            // Le conservateur prend les nouvelles espèces du sac pour les bassins.
+            if (_aquarium != null && _progress != null) CuratorLines(pages, context.FirstMeeting);
+
             return pages.ToArray();
         }
 
         public void EndTalk() => _talking = false;
+
+        /// <summary>Le conservateur : il installe les nouvelles espèces du sac dans leurs bassins, puis dit où en est l'aquarium.</summary>
+        private void CuratorLines(List<string> pages, bool firstMeeting)
+        {
+            if (_progress.Bag.Count == 0) return;
+            DepositResult result = _aquarium.Deposit();
+            if (!firstMeeting) pages.Clear();
+            var names = new List<string>();
+            foreach (CaughtFish fish in result.NewSpecies)
+            {
+                if (fish.Species != null) names.Add(fish.Species.CommonName);
+            }
+
+            if (names.Count == 1)
+            {
+                pages.Add($"Oh ! Une nouvelle espèce : {result.NewSpecies[0].Species.Definite()}. Je l'installe tout de suite dans son bassin.");
+            }
+            else if (names.Count > 1)
+            {
+                pages.Add($"{names.Count} nouvelles espèces ! {string.Join(", ", names)}. Je les installe tout de suite dans leurs bassins.");
+            }
+            else
+            {
+                pages.Add("Hmm... Toutes ces espèces sont déjà dans nos bassins.");
+            }
+
+            if (result.LeftInBag > 0)
+            {
+                pages.Add(result.LeftInBag > 1
+                    ? $"Les {result.LeftInBag} autres poissons, garde-les : le marchand t'en donnera un bon prix."
+                    : "L'autre poisson, garde-le : le marchand t'en donnera un bon prix.");
+            }
+
+            int shown = _aquarium.TotalProgress(out int total);
+            if (names.Count > 0) pages.Add(shown >= total
+                ? "Et voilà... L'aquarium est complet. Toutes les espèces du monde, ici, à Mahana. Merci."
+                : $"L'aquarium compte maintenant {shown} espèces sur {total}.");
+        }
 
         /// <summary>Le cartographe : la pelle la première fois, puis où en sont les trésors, et le leurre de légende pour les dix.</summary>
         private void TreasureLines(List<string> pages, string[] shovelGift)

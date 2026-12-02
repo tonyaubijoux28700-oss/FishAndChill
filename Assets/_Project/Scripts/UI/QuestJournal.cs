@@ -50,6 +50,19 @@ namespace FishAndChill.UI
             public Text Title;
         }
 
+        /// <summary>Au-delà de six étapes (une par salle de l'aquarium), elles passent sur deux colonnes.</summary>
+        private const int MaxSteps = 12;
+
+        private static void PlaceStep(StepView view, int i, int count)
+        {
+            bool twoColumns = count > 6;
+            int rows = twoColumns ? (count + 1) / 2 : count;
+            int column = twoColumns ? i / rows : 0, row = twoColumns ? i % rows : i;
+            float y = 70f - row * 62f, gemX = -440f + column * 500f, width = twoColumns ? 440f : 760f;
+            UiFactory.Center(view.Gem.rectTransform, new Vector2(gemX, y), new Vector2(34f, 34f));
+            UiFactory.Center(view.Label.rectTransform, new Vector2(gemX + 20f + width * 0.5f, y), new Vector2(width, 40f));
+        }
+
         private sealed class StepView
         {
             public Image Gem;
@@ -218,6 +231,7 @@ namespace FishAndChill.UI
                 view.Gem.gameObject.SetActive(shown);
                 view.Label.gameObject.SetActive(shown);
                 if (!shown) continue;
+                PlaceStep(view, i, q.Steps.Count);
                 QuestStep step = q.Steps[i];
                 view.Gem.color = step.Done ? Gold : step.Reached ? Blue : Grey;
                 view.Label.text = step.Reached ? step.Text : "???";
@@ -314,7 +328,7 @@ namespace FishAndChill.UI
             UiFactory.Center(_title.rectTransform, new Vector2(100f, 220f), new Vector2(760f, 46f));
             _where = UiFactory.Label(d, "Où", 22, TextAnchor.MiddleLeft, Muted);
             UiFactory.Center(_where.rectTransform, new Vector2(100f, 178f), new Vector2(760f, 30f));
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < MaxSteps; i++)
             {
                 var view = new StepView();
                 float y = 70f - i * 62f;
