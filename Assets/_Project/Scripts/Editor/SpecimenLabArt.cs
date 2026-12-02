@@ -25,13 +25,13 @@ namespace FishAndChill.Editor
 
         // ---------- La salle (38×12 cases) ----------
 
-        public const int RoomCells = 38;
+        public const int RoomCells = 42;
         public const int RoomRows = 12;
         public const int RoomWidth = RoomCells * 32;
         public const int RoomHeight = RoomRows * 32;
         /// <summary>Limite mur / sol, en pixels depuis le haut (6 cases de mur).</summary>
         public const int WallBottom = 192;
-        public const int Slots = 9;
+        public const int Slots = 10;
 
         /// <summary>Milieu d'un emplacement de tube, en cases depuis la gauche de la salle.</summary>
         public static float SlotX(int slot) => 3f + slot * 4f;

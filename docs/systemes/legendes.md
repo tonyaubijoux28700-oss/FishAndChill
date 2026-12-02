@@ -22,9 +22,9 @@
   **tableau noir** où les légendes sont esquissées à la craie (carte du monde punaisée dans le coin), lampe de banquier,
   parquet de bateau avec flaques de lumière, tapis de marin à rose des vents, câble au sol, papiers tombés. Au fond à
   droite, la **porte blindée** (`LabBuilding.SpecimenDoor`, « Haut : salle des spécimens ») mène à la **salle des
-  spécimens** (34×12 cases, élargie à 8 tubes pour la 8e légende, `SpecimenOrigin` = 7 cases à droite de la pièce ; `SpecimenLabArt.Room` : panneaux d'acier
+  spécimens** (42×12 cases, élargie à 10 tubes pour la 10e légende, `SpecimenOrigin` = 7 cases à droite de la pièce ; `SpecimenLabArt.Room` : panneaux d'acier
   rivetés, tuyaux, câbles, tableaux de voyants, caillebotis, bandes jaunes et noires, sas au milieu du bas pour
-  ressortir). La caméra suit la salle où l'on est (`CameraRect`, `InSpecimenRoom`). **8 tubes** (`World/SpecimenTube`,
+  ressortir). La caméra suit la salle où l'on est (`CameraRect`, `InSpecimenRoom`). **10 tubes** (`World/SpecimenTube`,
   un par place, cuve + spécimen + verre dans un `SortingGroup`) : la légende n° i du `FishingController` dans le tube i
   (`PrototypeSetup`), sa bête redressée tête en haut et réduite (`SpecimenLabArt.Specimen` →
   `Art/Buildings/Laboratoire/Specimen_<id>.png`) n'apparaît qu'une fois la légende **vaincue** ; elle ondule, des bulles
@@ -188,6 +188,14 @@
   lourd (« Il plonge en spirale vers le fond de la baie ! »), nerveux (« Il frappe la mer de sa queue, les vagues se
   lèvent ! »), le plus dur de tous, 3500 pièces. Remous « Remous légendaire de la baie d'Ha Long » dans la région 8.
   Tube n° 9 : la salle des spécimens passe à 38 cases et 9 tubes.
+- **Dixième légende : le Dunkleosteus des glaces**, 900 cm, de la **banquise** (10e zone, région 9) : poisson cuirassé du
+  Dévonien prisonnier de la banquise depuis des centaines de millions d'années et réveillé quand la glace a craqué. Espèce
+  de base : l'esturgeon de Sibérie. Dessin `DunkleosteusArt` (256×144, organique, tons froids : tête bombée cuirassée de
+  plaques d'os aux jointures creusées, mâchoire en deux lames courbes à crocs givrés, glaçons, plaques de glace taillées
+  collées au corps, seul l'œil luit). Artefact : le **Cristal du dégel** (`IceCrystalArt` : gerbe de cristaux où dort une
+  lame de mâchoire fossile, cœur qui luit), 4 fragments (un par cristal). Combat : il charge en cisaillant l'eau, plonge
+  sous la banquise, puis se débat dans les éclats de glace. Remous « Remous légendaire de la banquise ». Tube n° 10 : la
+  salle des spécimens passe à 42 cases et 10 tubes.
 - **Nouvelle légende** : une méthode dans `LegendSetup` (découpe des fragments avec `LegendArt.Cut` /
   `Center` / `Silhouette`), un `BuildLegendSpot` dans la région de sa zone (`PrototypeSetup.RegionOf` relie remous et
   légende). Le menu de test (**FishAndChill → Légendes (test)**) agit sur la légende de la zone où l'on est (sinon Tuna) et

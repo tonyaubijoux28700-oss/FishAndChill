@@ -69,7 +69,7 @@ namespace FishAndChill.Editor
                 new LegendPhase(FightStyle.Nervous, new QteDifficulty(1.55f, 0.17f, 4, 2), "Il se tord dans tous les sens !"),
             }, 600);
             EditorUtility.SetDirty(tuna);
-            return new[] { tuna, Bramafan(ppu, pivot), Ipupiara(ppu, pivot), Isonade(ppu, pivot), Rannamaari(ppu, pivot), MohaMoha(ppu, pivot), WreckSpectre(ppu, pivot), Kraken(ppu, pivot), LongVuong(ppu, pivot) };
+            return new[] { tuna, Bramafan(ppu, pivot), Ipupiara(ppu, pivot), Isonade(ppu, pivot), Rannamaari(ppu, pivot), MohaMoha(ppu, pivot), WreckSpectre(ppu, pivot), Kraken(ppu, pivot), LongVuong(ppu, pivot), IceDunkleosteus(ppu, pivot) };
         }
 
         /// <summary>
@@ -77,6 +77,47 @@ namespace FishAndChill.Editor
         /// Selon la légende, un dragon descendu du ciel a semé les pitons de la baie en frappant la mer de sa queue, pour
         /// barrer la route aux envahisseurs. Artefact : le Tambour de bronze, en 4 morceaux.
         /// </summary>
+        /// <summary>
+        /// Le Dunkleosteus des glaces, poisson cuirassé du Dévonien prisonnier de la banquise depuis des centaines de millions
+        /// d'années et réveillé quand la glace a craqué (espèce de base : l'esturgeon de Sibérie, autre poisson cuirassé très
+        /// ancien). Artefact : le Cristal du dégel, en 4 cristaux.
+        /// </summary>
+        private static LegendFish IceDunkleosteus(int ppu, Vector2 pivot)
+        {
+            Sprite crystal = PixelArt.Save($"{ArtFolder}/Cristal_Degel.png", IceCrystalArt.Crystal(), ppu, pivot);
+            Sprite silhouette = PixelArt.Save($"{ArtFolder}/Cristal_Degel_Silhouette.png", IceCrystalArt.Silhouette(), ppu, pivot);
+            var fragments = new Sprite[IceCrystalArt.Fragments];
+            var centers = new Vector2[IceCrystalArt.Fragments];
+            for (int i = 0; i < fragments.Length; i++)
+            {
+                fragments[i] = PixelArt.Save($"{ArtFolder}/Cristal_Degel_Fragment_{i + 1}.png", IceCrystalArt.Piece(i), ppu, pivot);
+                centers[i] = IceCrystalArt.PieceCenter(i);
+            }
+
+            var species = FindSpecies("acipenser-baerii", "Assets/_Project/Data/Species/AcipenserBaerii.asset");
+            var zone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/Banquise.asset");
+            LegendFish beast = LoadOrCreate(Folder + "/DunkleosteusGlaces.asset");
+            beast.Configure("dunkleosteus-glaces", "Dunkleosteus des glaces", species, zone, 900f, "Cristal du dégel", IceCrystalArt.Fragments,
+                FragmentRules.DefaultChance, crystal, fragments, centers, silhouette, new[]
+                {
+                    "Le grand cristal du milieu. Tout au fond, une lame d'os sombre, plus vieille que les montagnes.",
+                    "Un éclat de glace bleutée qui ne fond pas, même serré dans la main.",
+                    "Un cristal taillé en pointe. Collé contre l'oreille, on dirait que la glace craque.",
+                    "Le plus petit des cristaux. Les pêcheurs du camp disent qu'il a été rejeté par une crevasse qui s'est ouverte sans bruit.",
+                });
+            Sprite art = PixelArt.Save($"{ArtFolder}/DunkleosteusGlaces.png", DunkleosteusArt.Draw(), ppu, pivot);
+            beast.ConfigureLook("Poisson cuirassé préhistorique", art, BodyShape.Monster);
+            // Le combat : il charge en cisaillant la ligne, plonge sous la banquise, puis se débat dans les éclats de glace.
+            beast.ConfigureFight(new[]
+            {
+                new LegendPhase(FightStyle.Rusher, new QteDifficulty(2.0f, 0.12f, 7, 2), "Il charge et cisaille l'eau de sa mâchoire !"),
+                new LegendPhase(FightStyle.Heavy, new QteDifficulty(2.4f, 0.11f, 7, 2), "Il plonge sous la banquise, la glace craque au-dessus de lui !"),
+                new LegendPhase(FightStyle.Nervous, new QteDifficulty(2.6f, 0.10f, 8, 1), "Il se débat et fait voler des éclats de glace !"),
+            }, 3500);
+            EditorUtility.SetDirty(beast);
+            return beast;
+        }
+
         private static LegendFish LongVuong(int ppu, Vector2 pivot)
         {
             Sprite drum = PixelArt.Save($"{ArtFolder}/Tambour_Bronze.png", BronzeDrumArt.DrumArt(), ppu, pivot);

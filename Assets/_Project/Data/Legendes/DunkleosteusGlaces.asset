@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4994546c4687664eb5edd8a7a9bb9e2, type: 3}
+  m_Name: DunkleosteusGlaces
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.LegendFish
+  _id: dunkleosteus-glaces
+  _title: Dunkleosteus des glaces
+  _kindName: "Poisson cuirass\xE9 pr\xE9historique"
+  _art: {fileID: 21300000, guid: 12d81b6de76c0d549828379db8f6fb20, type: 3}
+  _shadowShape: 5
+  _species: {fileID: 11400000, guid: ebad31a5991b4ce4598f711a989ac5e8, type: 2}
+  _zone: {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
+  _sizeCm: 900
+  _phases:
+  - _style: 3
+    _difficulty:
+      _cursorSpeed: 2
+      _zoneWidth: 0.12
+      _requiredHits: 7
+      _maxMisses: 2
+    _cry: "Il charge et cisaille l'eau de sa m\xE2choire !"
+  - _style: 4
+    _difficulty:
+      _cursorSpeed: 2.4
+      _zoneWidth: 0.11
+      _requiredHits: 7
+      _maxMisses: 2
+    _cry: Il plonge sous la banquise, la glace craque au-dessus de lui !
+  - _style: 1
+    _difficulty:
+      _cursorSpeed: 2.6
+      _zoneWidth: 0.1
+      _requiredHits: 8
+      _maxMisses: 1
+    _cry: "Il se d\xE9bat et fait voler des \xE9clats de glace !"
+  _rewardCoins: 3500
+  _artifactName: "Cristal du d\xE9gel"
+  _fragmentCount: 4
+  _fragmentChance: 0.03
+  _artifact: {fileID: 21300000, guid: 4a8fb4660c0de364f9cc48d7d709a352, type: 3}
+  _fragments:
+  - {fileID: 21300000, guid: 1278af4f3b8c5f846805159df09e044e, type: 3}
+  - {fileID: 21300000, guid: e905398caa60e2740a478214a3058c52, type: 3}
+  - {fileID: 21300000, guid: dd3e6d4f738e4c54a99516c2fd048f5a, type: 3}
+  - {fileID: 21300000, guid: 44c4b2d881b54d8478071ced2d423207, type: 3}
+  _fragmentCenters:
+  - {x: 0.48958334, y: 0.4921875}
+  - {x: 0.27083334, y: 0.359375}
+  - {x: 0.7395833, y: 0.3671875}
+  - {x: 0.5625, y: 0.28125}
+  _silhouette: {fileID: 21300000, guid: 0927b73738dc85c4c85c07afd68c019d, type: 3}
+  _fragmentLines:
+  - Le grand cristal du milieu. Tout au fond, une lame d'os sombre, plus vieille que les montagnes.
+  - "Un \xE9clat de glace bleut\xE9e qui ne fond pas, m\xEAme serr\xE9 dans la main."
+  - "Un cristal taill\xE9 en pointe. Coll\xE9 contre l'oreille, on dirait que la glace craque."
+  - "Le plus petit des cristaux. Les p\xEAcheurs du camp disent qu'il a \xE9t\xE9 rejet\xE9 par une crevasse qui s'est ouverte sans bruit."

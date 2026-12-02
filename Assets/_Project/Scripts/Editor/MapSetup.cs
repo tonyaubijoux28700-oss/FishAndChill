@@ -435,6 +435,7 @@ namespace FishAndChill.Editor
             BuildLegendSpot(mapObject.transform, "Remous légendaire de la Côte des Squelettes", worldMap, 6, skeletonDock.Area);   // Spectre des épaves
             BuildLegendSpot(mapObject.transform, "Remous légendaire du fjord", worldMap, 7, fjordDock.Area);   // Kraken
             BuildLegendSpot(mapObject.transform, "Remous légendaire de la baie d'Ha Long", worldMap, 8, haLongDock.Area);   // Long Vuong
+            BuildLegendSpot(mapObject.transform, "Remous légendaire de la banquise", worldMap, 9, iceDock.Area);   // Dunkleosteus des glaces
             spotList.arraySize = 10;
             spotList.GetArrayElementAtIndex(9).objectReferenceValue = iceSpots;
             spotList.GetArrayElementAtIndex(8).objectReferenceValue = haLongSpots;
