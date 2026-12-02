@@ -17,7 +17,8 @@ namespace FishAndChill.Story
 
         private const string Curator = "conservateur";
         private const string BaitFlag = "quete-introduction:appat";
-        private const string DoneFlag = "quete-introduction:fin";
+        // « :fin » a servi à une ancienne fin trop précoce (clé donnée tôt) : un autre nom, pour que ces parties reprennent l'intro.
+        private const string DoneFlag = "quete-introduction:terminee";
 
         /// <summary>Donnée (le conservateur rencontré) et pas encore terminée.</summary>
         public static bool Active => VillagerMemory.HasMet(Curator) && !Done;
