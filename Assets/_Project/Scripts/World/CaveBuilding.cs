@@ -72,7 +72,7 @@ namespace FishAndChill.World
         public FishingZone Zone => _zone;
 
         /// <summary>Le collier de Chiyo est complet : les lanternes sont allumées, on peut entrer.</summary>
-        public bool Open => _progress != null && _progress.Pearls.ThreadedCount >= PearlLore.Count;
+        public bool Open => _progress != null && PearlLore.CaveUnlocked(_progress.Pearls, _progress.CaveDay);
 
         public override Vector2 InteriorSize => new Vector2(InteriorWidth, InteriorHeight);
 

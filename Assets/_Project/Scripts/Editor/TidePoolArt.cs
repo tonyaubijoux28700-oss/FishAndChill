@@ -142,7 +142,7 @@ namespace FishAndChill.Editor
         /// <summary>Les zones qui ont leur flaque (noms des assets de zone).</summary>
         public static readonly string[] PoolZones =
         {
-            "IleMahana", "LacAnnecy", "FleuveAmazone", "BaieJaponaise", "GrandeBarriere", "Maldives", "CoteDesSquelettes", "FjordsNorvege", "BaieHaLong", "GrotteHaLong",
+            "IleMahana", "LacAnnecy", "FleuveAmazone", "BaieJaponaise", "GrandeBarriere", "Maldives", "CoteDesSquelettes", "FjordsNorvege", "Banquise", "BaieHaLong", "GrotteHaLong",
         };
 
         public static Color[,] MahanaPool() => Pool("IleMahana");
@@ -163,6 +163,7 @@ namespace FishAndChill.Editor
                 case "Maldives": top = new[] { new Vector2(96f, 74f), new Vector2(250f, 148f), new Vector2(168f, 114f), new Vector2(40f, 160f) }; break;
                 case "CoteDesSquelettes": top = new[] { new Vector2(252f, 60f), new Vector2(238f, 150f), new Vector2(60f, 62f), new Vector2(46f, 168f) }; break;
                 case "FjordsNorvege": top = new[] { new Vector2(80f, 70f), new Vector2(232f, 132f), new Vector2(170f, 40f), new Vector2(60f, 160f) }; break;
+                case "Banquise": top = new[] { new Vector2(70f, 60f), new Vector2(236f, 140f), new Vector2(160f, 44f), new Vector2(54f, 162f) }; break;
                 case "BaieHaLong":
                 case "GrotteHaLong": top = new[] { new Vector2(46f, 46f), new Vector2(206f, 62f), new Vector2(124f, 150f), new Vector2(276f, 160f) }; break;
                 default: top = new[] { new Vector2(70f, 55f), new Vector2(240f, 140f), new Vector2(258f, 125f), new Vector2(140f, 40f), new Vector2(110f, 160f) }; break;
@@ -185,6 +186,7 @@ namespace FishAndChill.Editor
                 case "Maldives": return AtollPool();
                 case "CoteDesSquelettes": return SkeletonPool();
                 case "FjordsNorvege": return FjordPool();
+                case "Banquise": return IcePool();
                 case "BaieHaLong": return HaLongPool();
                 case "GrotteHaLong": return CaveArt.Pool();
                 default: return IslandPool();
@@ -558,6 +560,51 @@ namespace FishAndChill.Editor
             }
 
             return Water(v.Finish(C(40, 40, 44), 0.35f), C(74, 116, 132), C(26, 58, 82), 0.3f, 0.26f, 0.12f);
+        }
+
+        // --- Banquise : gravier sombre, blocs coiffés de givre, laminaires, glace qui borde la flaque et plaques qui flottent ---
+
+        private static Color[,] IcePool()
+        {
+            var v = new VolumeCanvas(PoolW, PoolH);
+            Ground(v, C(84, 90, 100), C(110, 116, 126), C(60, 64, 74), 0f);
+            Pebbles(v, 240, 3f, 7f, new[] { C(96, 100, 110), C(120, 124, 132), C(74, 78, 88), C(140, 144, 150), C(104, 98, 96) }, 91);
+            System.Func<int, int, Color, Color> frost = (x, y, c) => Hash(x, y, 17) > 0.86f ? C(226, 236, 246) : c;
+            v.Piece(Ellipse(70f, 60f, 30f, 22f), C(104, 108, 120), 20f, frost, 0.6f);
+            v.Piece(Ellipse(236f, 140f, 32f, 24f), C(96, 100, 112), 22f, frost, 0.6f);
+            v.Piece(Ellipse(160f, 44f, 20f, 14f), C(110, 112, 124), 16f, frost, 0.6f);
+            v.Piece(Ellipse(54f, 162f, 22f, 16f), C(100, 104, 116), 16f, frost, 0.6f);
+            // Laminaires brunes, longues frondes.
+            foreach (Vector4 f in new[] { new Vector4(120f, 120f, 200f, 170f), new Vector4(270f, 20f, 300f, 90f), new Vector4(110f, 20f, 130f, 90f) })
+            {
+                Vector2[] pts = Wave(f.x, f.y, f.z, f.w, 5f, 1.4f);
+                Curve(v, pts, 3.6f, 2.4f, C(110, 88, 44));
+            }
+
+            Color[,] p = Water(v.Finish(C(30, 34, 44), 0.35f), C(70, 112, 150), C(18, 40, 70), 0.3f, 0.24f, 0.12f);
+            // La glace qui borde la flaque en haut, et des plaques qui flottent (y depuis le bas).
+            void Floe(float cx, float cy, float rx, float ry, int seed)
+            {
+                for (int x = 0; x < PoolW; x++)
+                {
+                    for (int y = 0; y < PoolH; y++)
+                    {
+                        float u = (x - cx) / rx, w = (y - cy) / ry;
+                        float wobble = 1f + (Hash(x / 6, y / 6, seed) - 0.5f) * 0.25f;
+                        float d = u * u + w * w;
+                        if (d > wobble) continue;
+                        Color c = d > wobble * 0.82f ? C(150, 196, 226) : w > 0.3f ? C(236, 244, 252) : C(204, 226, 244);
+                        if (Hash(x, y, seed + 1) > 0.97f) c = C(255, 255, 255);
+                        p[x, y] = c;
+                    }
+                }
+            }
+
+            Floe(160f, PoolH + 10f, 190f, 26f, 30);   // la banquise, le long du haut
+            Floe(292f, 26f, 24f, 13f, 31);
+            Floe(30f, 96f, 18f, 10f, 32);
+            Floe(204f, 92f, 12f, 7f, 33);
+            return p;
         }
 
         // --- Baie d'Ha Long : vase, racines-échasses de palétuvier, calcaire déchiqueté, huîtres ---

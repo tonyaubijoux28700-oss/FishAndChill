@@ -145,7 +145,7 @@
   perles en silhouette ombrée, puis à demi une fois trouvées, puis à leur couleur une fois enfilées ; l'étiquette donne
   nom, zone et le souvenir de Chiyo (`RelicChestPage.RefreshJewels`). Sauvegarde : `SaveData.PearlsFound` / `PearlsThreaded`.
   **Grotte de Chiyo** (baie d'Ha Long, montagne `HaLongPlan.CaveIndex` ; `World/CaveBuilding`, posée par `MapSetup.BuildCave`) :
-  lanternes éteintes (`KarstRange(..., lit: false)`) et entrée trop noire tant que le collier n'a pas ses 9 perles (on lit
+  lanternes éteintes (`KarstRange(..., lit: false)`) et entrée trop noire tant que le collier n'a pas ses 10 perles (ou qu'on y est déjà entré : `PearlLore.CaveUnlocked`) (on lit
   une phrase en poussant l'entrée) ; collier complet : Chiyo y envoie le joueur, lanternes allumées, on entre. Salle de
   13×9 cases (`Editor/CaveArt` : stalactites, stalagmites, grande flaque lumineuse), intérieur au-dessus de la cabane de
   Chiyo. Au bord de la flaque, Espace sort l'épuisette (`TidePoolGame.UpdateCave`) ; zone **GrotteHaLong** (« Grotte de
@@ -195,7 +195,7 @@
   la fiche de celle choisie (image, étapes cochées en or, « ??? » pour celles pas encore atteintes, note) ; modèle commun
   `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = les légendes (une quête par légende dès son premier
   fragment : fragments, socle, réveil, combat) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
-  étapes et la rangée des 9 perles ; d'autres quêtes secondaires viendront) ; **quotidiennes** = les commandes des
+  étapes et la rangée des 10 perles ; d'autres quêtes secondaires viendront) ; **quotidiennes** = les commandes des
   habitants dès qu'on les a écoutées (poisson et zone, l'apporter, récompense ; servie : la suivante le lendemain).
 - **Animalerie** (`World/PetShopBuilding`, objet « Animalerie », dessins `Editor/PetShopArt`, style en volume 32 px
   par case) : au sud-ouest de l'île, entre la maison et la plage, loin du laboratoire (`MapSetup`, site cherché depuis

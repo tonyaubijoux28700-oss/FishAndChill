@@ -6885,16 +6885,16 @@ MonoBehaviour:
   _camera: {fileID: 519420033}
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
   _tanks:
-  - {fileID: 26758889}
-  - {fileID: 2046593193}
-  - {fileID: 1098986844}
-  - {fileID: 1574226455}
-  - {fileID: 1088656230}
   - {fileID: 1244758331}
-  - {fileID: 1324183801}
-  - {fileID: 148596318}
-  - {fileID: 1412032831}
+  - {fileID: 1574226455}
+  - {fileID: 26758889}
+  - {fileID: 1088656230}
   - {fileID: 360895268}
+  - {fileID: 1324183801}
+  - {fileID: 2046593193}
+  - {fileID: 1412032831}
+  - {fileID: 148596318}
+  - {fileID: 1098986844}
 --- !u!114 &332295287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6972,6 +6972,13 @@ MonoBehaviour:
     - {x: 232, y: 60}
     - {x: 170, y: 152}
     - {x: 60, y: 32}
+  - Zone: Banquise
+    Pool: {fileID: 21300000, guid: 75d3b5586b922d044a58c706c25298ff, type: 3}
+    Rocks:
+    - {x: 70, y: 132}
+    - {x: 236, y: 52}
+    - {x: 160, y: 148}
+    - {x: 54, y: 30}
   - Zone: BaieHaLong
     Pool: {fileID: 21300000, guid: 66ee5384271287e4a8d2b7873b55b5da, type: 3}
     Rocks:

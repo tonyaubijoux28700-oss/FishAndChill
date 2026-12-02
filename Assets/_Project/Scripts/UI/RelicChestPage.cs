@@ -98,7 +98,7 @@ namespace FishAndChill.UI
             _empty.text = "Aucune légende connue pour l'instant.";
             UiFactory.Stretch(_empty.rectTransform);
 
-            // La boîte à bijoux, à la même place : le collier de Chiyo et ses 9 perles.
+            // La boîte à bijoux, à la même place : le collier de Chiyo et ses 10 perles.
             Image jewels = UiFactory.Plain(page, "Boîte à bijoux", jewelBox != null ? Color.white : new Color(0.14f, 0.10f, 0.12f));
             jewels.sprite = jewelBox;
             UiFactory.Center(jewels.rectTransform, ChestCenter, ChestSize);

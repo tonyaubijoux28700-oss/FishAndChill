@@ -29,14 +29,14 @@ namespace FishAndChill.Editor
         [MenuItem(Root + "+1000 pièces %&m", true)]
         private static bool CanGiveCoins() => InGame() && Fishing.Progress.Wallet != null;
 
-        /// <summary>L'épuisette et les 9 perles enfilées sur le collier de Chiyo : la grotte d'Ha Long s'ouvre.</summary>
+        /// <summary>L'épuisette et les 10 perles enfilées sur le collier de Chiyo : la grotte d'Ha Long s'ouvre.</summary>
         [MenuItem(Root + "Collier de Chiyo complet %&p")]
         private static void GiveNecklace()
         {
             var progress = Fishing.Progress;
             progress.ReceiveNet();
             progress.Pearls.Restore(null, Collection.PearlLore.Zones);   // déclenche Changed : la sauvegarde suit
-            Debug.Log("[FishAndChill] Collier de Chiyo complet : 9 perles enfilées, la grotte d'Ha Long est ouverte.");
+            Debug.Log("[FishAndChill] Collier de Chiyo complet : 10 perles enfilées, la grotte d'Ha Long est ouverte.");
         }
 
         [MenuItem(Root + "Collier de Chiyo complet %&p", true)]

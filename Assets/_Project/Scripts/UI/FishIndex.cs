@@ -542,7 +542,7 @@ namespace FishAndChill.UI
         private readonly HashSet<string> _caveIds = new HashSet<string>();
 
         /// <summary>La grotte est-elle encore secrète (collier incomplet) ?</summary>
-        private bool CaveLocked => _progress == null || _progress.Pearls.ThreadedCount < PearlLore.Count;
+        private bool CaveLocked => _progress == null || !PearlLore.CaveUnlocked(_progress.Pearls, _progress.CaveDay);
 
         /// <summary>Une bête de la grotte tant qu'elle est secrète : ni dessin ni indice, juste « ??? ».</summary>
         private bool Secret(FishSpecies species) => species != null && _caveIds.Contains(species.Id) && CaveLocked;

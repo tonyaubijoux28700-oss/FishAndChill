@@ -58,7 +58,7 @@ namespace FishAndChill.UI
             PearlNecklace necklace = progress.Pearls;
             int threaded = necklace.ThreadedCount, found = 0;
             foreach (string zone in necklace.Found) found++;
-            bool open = threaded >= PearlLore.Count;
+            bool open = PearlLore.CaveUnlocked(necklace, progress.CaveDay);
             CaveBuilding cave = CaveBuilding.Current;
             int caveTotal = 0, caveFound = 0;
             if (cave != null && cave.Zone != null && fishing != null && fishing.CatchLog != null)
