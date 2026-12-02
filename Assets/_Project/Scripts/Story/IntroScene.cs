@@ -186,8 +186,12 @@ namespace FishAndChill.Story
             _player.Teleport(_player.transform.position, hall - (Vector2)_player.transform.position);
             yield return Say(null,
                 Curator, "Voilà. L'aquarium de Mahana.",
-                Curator, "Autrefois, les visiteurs venaient du monde entier. Aujourd'hui, mes bassins prennent la poussière, et plus personne ne pêche pour moi.",
+                Curator, "Autrefois, les visiteurs venaient du monde entier. Aujourd'hui, mes bassins prennent la poussière.",
                 Curator, "Dix salles, une pour chaque coin du monde... et pas un seul poisson.",
+                Curator, "Avant, Mahana vivait de la pêche. Les bateaux partaient à l'aube, et chaque pêcheur me rapportait ses plus belles prises.",
+                Curator, "Puis les filets sont revenus de plus en plus légers. Les pêcheurs ont quitté l'île, un par un, pour chercher fortune ailleurs.",
+                Curator, "Plus personne pour remplir mes bassins... Alors j'ai rendu mes poissons à la mer, un bassin après l'autre.",
+                Curator, "Mais toi, la mer t'a amené ici. Et un pêcheur sur Mahana, ça ne s'était pas vu depuis longtemps.",
                 Curator, "Tiens, prends ma vieille canne. Elle dormait dans un placard... Elle sera mieux entre tes mains.",
                 null, "(Tu reçois une canne à pêche.)",
                 Curator, "Si tu attrapes quelque chose, rapporte-le-moi : je l'installerai dans son bassin. Chaque poisson compte.",

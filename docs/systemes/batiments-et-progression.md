@@ -389,7 +389,7 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
   (une demi-largeur d'écran + 4 cases) : on le voit arriver par le chemin (`Villager.BeginScript` / `ScriptWalk` / `EndScript`), les crabes filent, il le réveille (scène
   `DialogueBox.OpenScene` : un orateur et un portrait par réplique, orateur vide = pensée du pêcheur sans bandeau), puis
   l'emmène jusqu'à l'aquarium en s'arrêtant quand le joueur est à plus de 4,5 cases ; il entre le premier, et dans le hall
-  il présente ses bassins vides et donne sa vieille canne. Ensuite le conservateur est « rencontré » (quête « Remplir l'aquarium »). Répliques
+  il présente ses bassins vides (les pêcheurs ont quitté l'île quand les filets sont revenus vides, et il a rendu ses poissons à la mer) et donne sa vieille canne. Ensuite le conservateur est « rencontré » (quête « Remplir l'aquarium »). Répliques
   provisoires du premier jet validé.
 - **Écran titre** (`UI/TitleScreen`, objet « Partie », canvas ordre 30) : posé sur l'île vivante au lancement, masque
   les autres interfaces et bloque le jeu. Logo « Fish & Chill » qui flotte, 3 cartes « Partie 1/2/3 » (zone, espèces
