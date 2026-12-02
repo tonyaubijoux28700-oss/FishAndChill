@@ -72,6 +72,19 @@ namespace FishAndChill.Pets
                     return new Vector2(0f, 0.14f * Mathf.Sin(Mathf.PI * Mathf.Min(1f, t / 0.6f)));
                 case PetKind.Spider:
                     return new Vector2(0.04f * Mathf.Sin(t * 60f) * fade, 0.2f * Mathf.Abs(Mathf.Sin(t * 8f)) * fade);
+                case PetKind.Turtle:
+                    // Elle se dresse lentement sur ses pattes.
+                    return new Vector2(0f, 0.1f * Mathf.Sin(Mathf.PI * t / ReactionSeconds));
+                case PetKind.Bat:
+                    // Un petit looping autour de son point de vol.
+                    return new Vector2(0.3f * Mathf.Sin(t * 2f * Mathf.PI / ReactionSeconds), 0.3f - 0.3f * Mathf.Cos(t * 2f * Mathf.PI / ReactionSeconds));
+                case PetKind.Toucan:
+                    tilt = 10f * Mathf.Sin(t * 12f) * fade;
+                    return new Vector2(0f, 0.35f * Mathf.Sin(Mathf.PI * t / ReactionSeconds));
+                case PetKind.Hen:
+                    // Elle sautille en battant des ailes.
+                    tilt = 6f * Mathf.Sin(t * 20f) * fade;
+                    return new Vector2(0f, 0.22f * Mathf.Abs(Mathf.Sin(t * 10f)) * fade);
                 default:
                     return new Vector2(0f, 0.3f * Mathf.Sin(Mathf.PI * t / ReactionSeconds));
             }

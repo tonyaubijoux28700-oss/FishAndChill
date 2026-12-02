@@ -362,9 +362,10 @@ namespace FishAndChill.Fishing
                     QteDifficulty difficulty = fightGear.Apply(HookedSpecies.Difficulty);
                     // La grosse araignée élargit la zone de réussite (pas contre les légendes).
                     Pets.PetDefinition fightPet = _progress != null ? _progress.EquippedPet : null;
-                    if (fightPet != null && fightPet.ZoneFactor > 1f && difficulty != null)
+                    // La tortue ralentit le curseur.
+                    if (fightPet != null && (fightPet.ZoneFactor > 1f || fightPet.CursorFactor < 1f) && difficulty != null)
                     {
-                        difficulty = new QteDifficulty(difficulty.CursorSpeed, Pets.PetMath.ZoneWidth(difficulty.ZoneWidth, fightPet.ZoneFactor),
+                        difficulty = new QteDifficulty(difficulty.CursorSpeed * fightPet.CursorFactor, Pets.PetMath.ZoneWidth(difficulty.ZoneWidth, fightPet.ZoneFactor),
                             difficulty.RequiredHits, difficulty.MaxMisses);
                     }
 
@@ -442,7 +443,7 @@ namespace FishAndChill.Fishing
             World.Weather weather = _weather != null ? _weather.Current : World.Weather.Clear;
             // L'animal qui accompagne le joueur : le perroquet repère les rares, le chat fait mordre plus vite.
             Pets.PetDefinition pet = _progress != null ? _progress.EquippedPet : null;
-            float petRare = pet != null ? pet.RareMultiplier : 1f;
+            float petRare = pet != null ? pet.RareMultiplier * (night ? pet.NightRareMultiplier : 1f) : 1f;   // la chauve-souris : la nuit
             // Le leurre et l'hameçon : peu communes et rares exigent leur type de leurre, épiques et légendaires aussi leur hameçon.
             Gear.LureType lure = bait != null ? bait.LureType : Gear.LureType.Natural;
             Gear.HookType hook = _progress != null ? (Gear.HookType)_progress.Gear.Level(Gear.GearCategory.Hook) : Gear.HookType.Aberdeen;
@@ -733,9 +734,11 @@ namespace FishAndChill.Fishing
         private Surprise RollSurprise()
         {
             if (_progress == null) return Surprise.None;
-            if (_random.NextDouble() < _bottleChance) return Surprise.Bottle;
+            Pets.PetDefinition pet = _progress.EquippedPet;
+            float more = pet != null ? pet.SurpriseFactor : 1f;   // le toucan repère bouteilles et fragments
+            if (_random.NextDouble() < _bottleChance * more) return Surprise.Bottle;
             LegendFish legend = LegendOfZone;
-            return legend != null && FragmentRules.ShouldDrop(_random, legend.FragmentChance, _progress.Legends.CanFindMore(legend.Id, legend.FragmentCount))
+            return legend != null && FragmentRules.ShouldDrop(_random, Mathf.Min(1f, legend.FragmentChance * more),_progress.Legends.CanFindMore(legend.Id, legend.FragmentCount))
                 ? Surprise.Fragment
                 : Surprise.None;
         }

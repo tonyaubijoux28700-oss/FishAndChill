@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Poule
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: poule
+  _displayName: Poule
+  _kind: 9
+  _price: 250
+  _bonusText: "Picore en se promenant avec toi : trouve parfois des app\xE2ts."
+  _biteWaitFactor: 1
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0.016666668
+  _down:
+  - {fileID: 21300000, guid: 55ca5884c0d602846a1acb2acb71a653, type: 3}
+  - {fileID: 21300000, guid: ab665009021f95d4d8f633082334fe0e, type: 3}
+  - {fileID: 21300000, guid: c46eb9429a0ba374d9af25a8ae1c9582, type: 3}
+  _up:
+  - {fileID: 21300000, guid: 4bd645d3857b0f74795f2fc8de90781b, type: 3}
+  - {fileID: 21300000, guid: 763513908825e9e4593c1195bed14114, type: 3}
+  - {fileID: 21300000, guid: 3a891dedc9fe0954b841c9e926a979d6, type: 3}
+  _side:
+  - {fileID: 21300000, guid: f66d159cccf6e10499e75cb94cf16854, type: 3}
+  - {fileID: 21300000, guid: 00024032669f6294ba9abc8adef103d1, type: 3}
+  - {fileID: 21300000, guid: d8edfe873e3ed3746a0499a0f02abce0, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: 139801d0183dde04f9c1236321f44ff0, type: 3}
+  - {fileID: 21300000, guid: 24970f9eaebda7a49b1d90662647d704, type: 3}
+  _flies: 0

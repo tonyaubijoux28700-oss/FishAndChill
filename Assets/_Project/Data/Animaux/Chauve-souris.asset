@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Chauve-souris
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: chauvesouris
+  _displayName: Chauve-souris
+  _kind: 7
+  _price: 400
+  _bonusText: 'Voit dans le noir : la nuit, les poissons rares mordent deux fois plus.'
+  _biteWaitFactor: 1
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 2
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _down:
+  - {fileID: 21300000, guid: 493b85bd3aba64242804f7744e0069bf, type: 3}
+  - {fileID: 21300000, guid: ff333cb043513ea43960caf73a7ada4c, type: 3}
+  - {fileID: 21300000, guid: 60c15d162e0a6bb42a802fedf2113ae7, type: 3}
+  _up:
+  - {fileID: 21300000, guid: d48ac6467e9773446854324fda87c066, type: 3}
+  - {fileID: 21300000, guid: 5adf7f9c9c9e6d443ba270e2edfa9b67, type: 3}
+  - {fileID: 21300000, guid: c99a5e36218bf2c46a7f48f12bdba8b5, type: 3}
+  _side:
+  - {fileID: 21300000, guid: de048dcb2c373044fa7a03515fade13d, type: 3}
+  - {fileID: 21300000, guid: cd874e0cb69ba25479ab7504af6ccfe9, type: 3}
+  - {fileID: 21300000, guid: 0be33960f463fcc41a8adae4b1beb2db, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: 81017e79c4805f443b742af760363d39, type: 3}
+  - {fileID: 21300000, guid: 63d3d5c7969e55242bef969fc33e8edf, type: 3}
+  _flies: 1

@@ -16,9 +16,9 @@ namespace FishAndChill.UI
     /// </summary>
     public sealed class PetShopMenu : MonoBehaviour
     {
-        private const float CardWidth = 340f;
+        private const float CardWidth = 270f;
         private const float CardHeight = 350f;
-        private const int PerRow = 4;
+        private const int PerRow = 6;
 
         private static readonly Color Gold = new Color(1.00f, 0.84f, 0.30f);
         private static readonly Color Muted = new Color(0.66f, 0.72f, 0.78f);
@@ -197,19 +197,19 @@ namespace FishAndChill.UI
             RectTransform rect = card.Frame.rectTransform;
             UiFactory.Center(rect, new Vector2(x, y), new Vector2(CardWidth, CardHeight));
             Image backdrop = UiFactory.Sliced(rect, "Fond", _skin != null ? _skin.WaterBackdrop : null, new Color(1f, 1f, 1f, 0.4f));
-            UiFactory.Center(backdrop.rectTransform, new Vector2(0f, 75f), new Vector2(220f, 150f));
+            UiFactory.Center(backdrop.rectTransform, new Vector2(0f, 75f), new Vector2(210f, 150f));
             card.Portrait = UiFactory.Plain(rect, "Portrait", Color.white);
             card.Portrait.preserveAspect = true;
             UiFactory.Center(card.Portrait.rectTransform, new Vector2(0f, 73f), new Vector2(190f, 150f));
             card.Name = UiFactory.Label(rect, "Nom", 30, TextAnchor.MiddleCenter, Gold);
             UiFactory.Bold(card.Name);
-            UiFactory.Center(card.Name.rectTransform, new Vector2(0f, -26f), new Vector2(300f, 40f));
+            UiFactory.Center(card.Name.rectTransform, new Vector2(0f, -26f), new Vector2(250f, 40f));
             card.Bonus = UiFactory.Label(rect, "Bonus", 21, TextAnchor.UpperCenter, Color.white);
             card.Bonus.horizontalOverflow = HorizontalWrapMode.Wrap;
-            UiFactory.Center(card.Bonus.rectTransform, new Vector2(0f, -82f), new Vector2(310f, 72f));
+            UiFactory.Center(card.Bonus.rectTransform, new Vector2(0f, -88f), new Vector2(250f, 96f));
             card.Price = UiFactory.Label(rect, "Prix", 26, TextAnchor.MiddleCenter, Gold);
             UiFactory.Bold(card.Price);
-            UiFactory.Center(card.Price.rectTransform, new Vector2(0f, -150f), new Vector2(300f, 36f));
+            UiFactory.Center(card.Price.rectTransform, new Vector2(0f, -156f), new Vector2(250f, 36f));
             return card;
         }
 
@@ -234,7 +234,7 @@ namespace FishAndChill.UI
 
             Image window = UiFactory.Sliced(root, "Fenêtre de l'animalerie", _skin != null ? _skin.Panel : null, _skin != null ? Color.white : new Color(0.08f, 0.12f, 0.19f));
             _window = window.gameObject;
-            UiFactory.Center(window.rectTransform, new Vector2(0f, 0f), new Vector2(1560f, 960f));
+            UiFactory.Center(window.rectTransform, new Vector2(0f, 0f), new Vector2(1820f, 960f));
             UiFactory.TitlePlaque(window.rectTransform, _skin, "Animalerie", 30, new Vector2(0f, 480f), new Vector2(420f, 64f), out _);
             _message = UiFactory.Label(window.rectTransform, "Message", 24, TextAnchor.MiddleCenter, Muted);
             UiFactory.Center(_message.rectTransform, new Vector2(0f, 405f), new Vector2(1400f, 34f));

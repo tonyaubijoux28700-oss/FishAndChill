@@ -9,5 +9,9 @@ namespace FishAndChill.Pets
         Penguin,
         Crocodile,
         Spider,
+        Turtle,
+        Bat,
+        Toucan,
+        Hen,
     }
 }

@@ -234,9 +234,8 @@
   `PetDefinition.SellFactor`, `PlayerProgress.SellFactor` passé à `FishShop.PriceOf` / `Sell` / `SellAll`, prix montré
   sur la carte de prise et chez le marchand), **crocodile** (500 pièces, prises plus grosses : `PetMath.SizeRoll`, tirage
   de taille penché vers le haut, `SizeBias` 1,8), **grosse araignée** mygale aux genoux orange (400 pièces, zone de
-  réussite du QTE × 1,2 sans dépasser 60 % : `PetMath.ZoneWidth`, pas contre les légendes). Achat chez le vendeur
-  (`UI/PetShopMenu`, objet « Partie », canvas ordre 13) : devant le comptoir « E : parler au vendeur », une carte par
-  animal (portrait, bonus, prix ou « Avec toi ») et une carte « Aucun animal », sur deux rangées de 4 ;
+  réussite du QTE × 1,2 sans dépasser 60 % : `PetMath.ZoneWidth`, pas contre les légendes), **tortue** (350 pièces, curseur du combat × 0,8 : `PetDefinition.CursorFactor`), **chauve-souris** qui vole (400 pièces, la nuit rares et plus × 2 : `NightRareMultiplier`), **toucan** qui vole (450 pièces, bouteilles et fragments × 1,6 : `SurpriseFactor`, dans `FishingController.RollSurprise`), **poule** rousse (250 pièces, trouve 2 à 4 appâts de la boutique en marchant, une chance sur 60 par seconde, bulle `BubbleArt.Worm` : `BaitChancePerSecond`, `PetFollower.FindBait`). Achat chez le vendeur
+  (`UI/PetShopMenu`, objet « Partie », canvas ordre 13) : devant le comptoir « E : parler au vendeur », une carte par animal (portrait, bonus, prix ou « Avec toi ») et une carte « Aucun animal », sur deux rangées de 6 ;
   Gauche / Droite (Haut / Bas : rangée), E ou Espace : acheter (il accompagne aussitôt le joueur) ou reprendre un animal
   déjà à soi, Échap : fermer. Un seul animal à la fois (`PetCollection`, testée : achat, choix, rechargement), gardé
   dans `PlayerProgress.Pets` et sauvegardé (`SaveData.Pets`, `EquippedPet`). Il suit le joueur (`Pets/PetFollower`,

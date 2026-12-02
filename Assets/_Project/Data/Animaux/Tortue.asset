@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Tortue
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: tortue
+  _displayName: Tortue
+  _kind: 6
+  _price: 350
+  _bonusText: 'Calme comme tout : pendant le combat, le curseur va moins vite.'
+  _biteWaitFactor: 1
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 0.8
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _down:
+  - {fileID: 21300000, guid: fa01d94a9a446cd4d98b5f1daa981129, type: 3}
+  - {fileID: 21300000, guid: d95e0dd767f2ad54e9a63f31883723f3, type: 3}
+  - {fileID: 21300000, guid: 8ab59d1b1c36bc94f850c4d331065b31, type: 3}
+  _up:
+  - {fileID: 21300000, guid: b4bccd5f0d279e941803bc5724fb6ad7, type: 3}
+  - {fileID: 21300000, guid: 4e5b53250f4dfda448be281844841663, type: 3}
+  - {fileID: 21300000, guid: 63e10389c58c04d419e8203a43c7bbc4, type: 3}
+  _side:
+  - {fileID: 21300000, guid: 89dd59ca8d0bf5d49934d6404bb96f53, type: 3}
+  - {fileID: 21300000, guid: 9c11983d4d872ea4780530ce01324fde, type: 3}
+  - {fileID: 21300000, guid: c488b8119fe079740a748427596fd84f, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: 14809fd0b50e54e41affe8d8baf22516, type: 3}
+  - {fileID: 21300000, guid: 70ebb9f068f0eec40aa2e14156735180, type: 3}
+  _flies: 0

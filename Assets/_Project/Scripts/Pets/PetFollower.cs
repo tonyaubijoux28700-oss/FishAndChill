@@ -32,6 +32,7 @@ namespace FishAndChill.Pets
         [SerializeField, Tooltip("La pêche : l'animal s'assoit pendant qu'on pêche et réagit aux prises.")] private FishingController _fishing;
         [SerializeField, Tooltip("Pour s'asseoir sur la terre ferme, pas dans l'eau.")] private WorldMap _map;
         [SerializeField, Tooltip("Bulle avec une pièce : le bouledogue a trouvé des pièces.")] private Sprite _coinBubble;
+        [SerializeField, Tooltip("Bulle avec un ver : la poule a trouvé des appâts.")] private Sprite _baitBubble;
         [SerializeField, Tooltip("Bulle avec un cœur : une caresse, une belle prise.")] private Sprite _heartBubble;
 
         private readonly List<Vector2> _trail = new List<Vector2>();
@@ -204,6 +205,7 @@ namespace FishAndChill.Pets
             _renderer.sortingOrder = perching ? 11 : 10;
             UpdateBubble();
             FindCoins(pet, moving);
+            FindBait(pet, moving);
         }
 
         /// <summary>Avance vers <paramref name="target"/> ; vrai s'il marche encore.</summary>
@@ -248,6 +250,23 @@ namespace FishAndChill.Pets
             _bubble.transform.localPosition = new Vector3(0f, 1.05f + Mathf.Round(Mathf.Sin(Time.time * 4f) * 1.5f) / 16f, 0f);
             _bubble.transform.rotation = Quaternion.identity;
             if (_bubbleTimer <= 0f) _bubble.gameObject.SetActive(false);
+        }
+
+        /// <summary>La poule picore en marchant : parfois un paquet de 2 à 4 appâts (un appât de la boutique, pas le leurre de légende).</summary>
+        private void FindBait(PetDefinition pet, bool moving)
+        {
+            if (_progress.BaitCatalog == null) return;
+            int found = PetMath.FoundCoins(_random, Time.deltaTime, moving, pet.BaitChancePerSecond, 2, 4);
+            if (found <= 0) return;
+            var choices = new List<Gear.Bait>();
+            foreach (Gear.Bait bait in _progress.BaitCatalog.Baits)
+            {
+                if (bait != null && !bait.Unlimited && !bait.Universal) choices.Add(bait);
+            }
+
+            if (choices.Count == 0) return;
+            _progress.Baits.Add(choices[_random.Next(choices.Count)].Id, found);
+            ShowBubble(_baitBubble != null ? _baitBubble : _coinBubble);
         }
 
         /// <summary>Le bouledogue (ou tout animal qui a cette chance) trouve parfois des pièces en marchant.</summary>

@@ -59,6 +59,34 @@ namespace FishAndChill.Editor
         /// Bulle avec un cœur rouge (l'animal est content : on le caresse, ou une belle prise), 12×15, même pivot que
         /// <see cref="Exclamation"/>.
         /// </summary>
+        /// <summary>Bulle avec un ver de terre rose (la poule a trouvé des appâts), 12×15, même pivot que <see cref="Exclamation"/>.</summary>
+        public static Color[,] Worm()
+        {
+            Color[,] p = Bubble(12, 15);
+            var pink = new Color(0.94f, 0.52f, 0.56f);
+            var dark = new Color(0.66f, 0.28f, 0.34f);
+            string[] rows =
+            {
+                "......##",
+                ".....#pp",
+                "..##.#p.",
+                ".#pp#p#.",
+                "#p..pp..",
+                "#p......",
+            };
+            for (int r = 0; r < rows.Length; r++)
+            {
+                for (int c = 0; c < rows[r].Length; c++)
+                {
+                    int x = 2 + c, y = 12 - r;
+                    if (rows[r][c] == '#') p[x, y] = dark;
+                    else if (rows[r][c] == 'p') p[x, y] = pink;
+                }
+            }
+
+            return p;
+        }
+
         public static Color[,] Heart()
         {
             Color[,] p = Bubble(12, 15);

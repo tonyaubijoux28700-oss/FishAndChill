@@ -16,7 +16,7 @@ namespace FishAndChill.Editor
         public const int Height = 18;
         public static readonly Vector2 Pivot = new Vector2(0.5f, 1.5f / Height);
 
-        public enum Kind { Cat, Dog, Parrot, Penguin, Crocodile, Spider }
+        public enum Kind { Cat, Dog, Parrot, Penguin, Crocodile, Spider, Turtle, Bat, Toucan, Hen }
         public enum Facing { Down, Up, Side }
 
         private static Color C(float r, float g, float b, float a = 1f) => new Color(r, g, b, a);
@@ -53,13 +53,17 @@ namespace FishAndChill.Editor
                 case Kind.Penguin: Penguin(cv, facing, frame); break;
                 case Kind.Crocodile: Crocodile(cv, facing, frame); break;
                 case Kind.Spider: Spider(cv, facing, frame); break;
+                case Kind.Turtle: Turtle(cv, facing, frame); break;
+                case Kind.Bat: Bat(cv, facing, frame); break;
+                case Kind.Toucan: Toucan(cv, facing, frame); break;
+                case Kind.Hen: Hen(cv, facing, frame); break;
                 default: Parrot(cv, facing, frame); break;
             }
 
             Color[,] p = cv.Finish(C(0.14f, 0.09f, 0.08f), 0.6f);
 
             // Ombre douce au sol (le perroquet vole : son ombre est plus petite).
-            float rx = kind == Kind.Parrot ? 3f : kind == Kind.Crocodile || kind == Kind.Spider ? 8f : 6f;
+            float rx = Flier(kind) ? 3f : kind == Kind.Crocodile || kind == Kind.Spider ? 8f : 6f;
             for (int x = 0; x < Width; x++)
             {
                 for (int y = 0; y < 2; y++)
@@ -224,6 +228,57 @@ namespace FishAndChill.Editor
                     break;
                 }
 
+                case Kind.Turtle:
+                {
+                    // Elle se repose, puis rentre la tête dans sa carapace (on ne voit plus que ses yeux).
+                    TurtleLegs(cv, 0, 0);
+                    cv.Piece((x, y) => Ellipse(10f, 9.4f, 6f, 4.2f)(x, y) && y < 12.8f, TurtleShell, 2.5f, TurtlePlates);
+                    cv.Piece(Capsule(4.5f, 12.4f, 15.5f, 12.4f, 0.8f), TurtleBelly, 1f);
+                    if (!act) TurtleHead(cv, 10f, 14.3f);
+                    if (act)
+                    {
+                        cv.Piece(Ellipse(10f, 13.4f, 1.6f, 0.8f), Darker(TurtleSkin, 0.6f), 0.6f);
+                        cv.Dot(9, 13, Eye);
+                        cv.Dot(11, 13, Eye);
+                    }
+
+                    break;
+                }
+
+                case Kind.Bat:
+                {
+                    // Perchée, enroulée dans ses ailes ; puis elle en déplie une et bâille.
+                    cv.Piece(Capsule(9f, 14.5f, 9f, 16f, 0.5f), C(0.50f, 0.50f, 0.54f), 0.6f);
+                    cv.Piece(Capsule(11f, 14.5f, 11f, 16f, 0.5f), C(0.50f, 0.50f, 0.54f), 0.6f);
+                    if (act) cv.Piece(Union(Ellipse(5.5f, 9f, 3.4f, 2.4f), Ellipse(3f, 7f, 2f, 1.8f)), BatWing, 1.2f, BatFingers);
+                    cv.Piece(Ellipse(10f, 10.8f, 3.3f, 4.3f), BatWing, 2f, (x, y, c) => x == 10 ? Darker(c, 0.75f) : c);
+                    BatHead(cv, 10f, 6.2f, act);
+                    break;
+                }
+
+                case Kind.Toucan:
+                {
+                    // Perché, ailes repliées ; il claque du bec, la tête penchée.
+                    float tilt = act ? 1f : 0f;
+                    cv.Piece(Capsule(10f, 12f, 10f, 17f, 1.3f), ToucanBlack, 1f);
+                    cv.Piece(Capsule(6.8f, 8f, 6.8f, 13f, 1.6f), Darker(ToucanBlack, 1.3f), 1.5f);
+                    cv.Piece(Capsule(13.2f, 8f, 13.2f, 13f, 1.6f), Darker(ToucanBlack, 1.3f), 1.5f);
+                    cv.Piece(Ellipse(10f, 10.5f, 3.5f, 4f), ToucanBlack, 2.5f);
+                    cv.Piece(Ellipse(10f, 8.6f, 2.2f, 1.9f), ToucanThroat, 1.5f);
+                    cv.Dot(10, 14, ToucanRed);
+                    cv.Piece(Capsule(9f, 14.5f, 9f, 16f, 0.5f), C(0.40f, 0.48f, 0.70f), 0.6f);
+                    cv.Piece(Capsule(11f, 14.5f, 11f, 16f, 0.5f), C(0.40f, 0.48f, 0.70f), 0.6f);
+                    ToucanFace(cv, 10f + tilt, 5f, act);
+                    break;
+                }
+
+                case Kind.Hen:
+                {
+                    // Debout, puis elle picore le sol.
+                    HenFront(cv, act ? 5.5f : 0f, 0, 0);
+                    break;
+                }
+
                 default:
                 {
                     // L'araignée se frotte les pattes avant, levées devant elle.
@@ -258,7 +313,7 @@ namespace FishAndChill.Editor
             }
 
             Color[,] p = cv.Finish(C(0.14f, 0.09f, 0.08f), 0.6f);
-            if (kind == Kind.Parrot) return p;   // perché sur la tête du pêcheur : pas d'ombre au sol
+            if (Flier(kind)) return p;   // perché sur la tête du pêcheur : pas d'ombre au sol
             float rx = kind == Kind.Crocodile || kind == Kind.Spider || kind == Kind.Dog ? 8f : 6f;
             for (int x = 0; x < Width; x++)
             {
@@ -270,6 +325,236 @@ namespace FishAndChill.Editor
             }
 
             return p;
+        }
+
+        private static bool Flier(Kind kind) => kind == Kind.Parrot || kind == Kind.Bat || kind == Kind.Toucan;
+
+        private static readonly Color TurtleShell = C(0.42f, 0.48f, 0.24f);
+        private static readonly Color TurtleSkin = C(0.58f, 0.68f, 0.40f);
+        private static readonly Color TurtleBelly = C(0.86f, 0.78f, 0.50f);
+        private static readonly Color BatFur = C(0.40f, 0.30f, 0.26f);
+        private static readonly Color BatWing = C(0.26f, 0.19f, 0.22f);
+        private static readonly Color ToucanBlack = C(0.13f, 0.13f, 0.17f);
+        private static readonly Color ToucanThroat = C(0.99f, 0.90f, 0.52f);
+        private static readonly Color ToucanBeak = C(0.99f, 0.58f, 0.14f);
+        private static readonly Color ToucanRing = C(0.40f, 0.82f, 0.62f);
+        private static readonly Color ToucanRed = C(0.88f, 0.18f, 0.18f);
+        private static readonly Color HenFeather = C(0.80f, 0.46f, 0.22f);
+        private static readonly Color HenTail = C(0.34f, 0.22f, 0.16f);
+        private static readonly Color HenComb = C(0.92f, 0.20f, 0.18f);
+        private static readonly Color HenBeak = C(0.99f, 0.80f, 0.30f);
+        private static readonly Color HenLeg = C(0.96f, 0.66f, 0.22f);
+
+        private static Color TurtlePlates(int x, int y, Color c) => (x + (y / 3) % 2 * 2) % 4 == 0 || y % 3 == 0 ? Darker(c, 0.78f) : c;
+
+        private static Color BatFingers(int x, int y, Color c) => (x + y) % 4 == 0 ? Darker(c, 0.7f) : c;
+
+        // ---------- Tortue (lente, carapace aux écailles, pattes courtes) ----------
+
+        private static void TurtleLegs(VolumeCanvas cv, int lift1, int lift2)
+        {
+            cv.Piece(Capsule(5f, 12.5f, 4f, 15.5f - lift1, 1.1f), TurtleSkin, 1f);
+            cv.Piece(Capsule(15f, 12.5f, 16f, 15.5f - lift2, 1.1f), TurtleSkin, 1f);
+        }
+
+        private static void TurtleHead(VolumeCanvas cv, float x, float y)
+        {
+            cv.Piece(Ellipse(x, y, 2.4f, 2f), TurtleSkin, 1.6f);
+            cv.Piece(Ellipse(x, y + 1.2f, 1.2f, 0.5f), Darker(TurtleSkin, 1.15f), 0.5f);
+            cv.Dot(Mathf.RoundToInt(x - 1f), Mathf.RoundToInt(y - 0.5f), Eye);
+            cv.Dot(Mathf.RoundToInt(x + 1f), Mathf.RoundToInt(y - 0.5f), Eye);
+        }
+
+        private static void Turtle(VolumeCanvas cv, Facing facing, int frame)
+        {
+            int lift1 = frame == 1 ? 1 : 0, lift2 = frame == 2 ? 1 : 0;
+            if (facing == Facing.Side)
+            {
+                foreach ((float lx, int lift, bool far) in new[] { (6.5f, lift2, true), (13f, lift1, true), (8f, lift1, false), (14.5f, lift2, false) })
+                {
+                    cv.Piece(Capsule(lx, 12.5f, lx, 15.5f - lift, 1f), far ? Darker(TurtleSkin, 0.75f) : TurtleSkin, 1f);
+                }
+
+                cv.Piece(Capsule(4.5f, 12.5f, 2.6f, 13.6f, 0.6f), TurtleSkin, 0.8f);
+                cv.Piece(Union(Capsule(14.5f, 12f, 16.6f, 10.8f, 1.1f), Ellipse(17.2f, 10.6f, 1.8f, 1.4f)), TurtleSkin, 1.4f);
+                cv.Dot(17, 10, Eye);
+                cv.Piece((x, y) => Ellipse(10f, 10.6f, 6f, 3.8f)(x, y) && y < 12.8f, TurtleShell, 2.5f, TurtlePlates);
+                cv.Piece(Capsule(4.4f, 12.6f, 15.6f, 12.6f, 0.8f), TurtleBelly, 1f);
+                return;
+            }
+
+            bool back = facing == Facing.Up;
+            TurtleLegs(cv, lift1, lift2);
+            if (back) cv.Piece(Capsule(10f, 13.5f, 10f, 15.3f, 0.6f), TurtleSkin, 0.8f);
+            cv.Piece((x, y) => Ellipse(10f, 9.4f, 6f, 4.2f)(x, y) && y < 12.8f, TurtleShell, 2.5f, TurtlePlates);
+            cv.Piece(Capsule(4.5f, 12.4f, 15.5f, 12.4f, 0.8f), TurtleBelly, 1f);
+            if (!back) TurtleHead(cv, 10f, 14.3f);
+        }
+
+        // ---------- Chauve-souris (vole à hauteur d'épaule, grandes ailes membraneuses) ----------
+
+        private static void BatHead(VolumeCanvas cv, float x, float y, bool yawn)
+        {
+            foreach (float side in new[] { -1f, 1f })
+            {
+                float ex = x + side * 1.6f;
+                cv.Piece((px, py) => py > y - 4f && py < y - 1f && Mathf.Abs(px - ex) < (py - y + 4f) * 0.45f, BatFur, 1f);
+                cv.Dot(Mathf.RoundToInt(ex), Mathf.RoundToInt(y - 2f), Pink);
+            }
+
+            cv.Piece(Ellipse(x, y, 2.2f, 1.9f), BatFur, 1.8f);
+            int ix = Mathf.RoundToInt(x), iy = Mathf.RoundToInt(y);
+            cv.Dot(ix - 1, iy - 1, Eye);
+            cv.Dot(ix + 1, iy - 1, Eye);
+            if (yawn) cv.Dot(ix, iy + 1, Pink);
+            else cv.Dot(ix, iy + 1, White);   // un petit croc
+        }
+
+        private static void Bat(VolumeCanvas cv, Facing facing, int frame)
+        {
+            float lift = frame == 1 ? -1f : 0f;
+            bool up = frame == 1;
+            if (facing == Facing.Side)
+            {
+                cv.Piece(up ? Union(Ellipse(8f, 4.5f + lift, 3f, 2.2f), Ellipse(5f, 3f + lift, 2.4f, 1.5f))
+                    : Union(Ellipse(8f, 11f + lift, 3.4f, 2f), Ellipse(4.6f, 12f + lift, 2.4f, 1.5f)), BatWing, 1.2f, BatFingers);
+                cv.Piece(Ellipse(10f, 9f + lift, 2.8f, 2.4f), BatFur, 2f);
+                cv.Piece((x, y) => y > 3f + lift && y < 6f + lift && Mathf.Abs(x - 12.4f) < (y - 3f - lift) * 0.45f, BatFur, 1f);
+                cv.Piece(Ellipse(13f, 7.2f + lift, 1.9f, 1.7f), BatFur, 1.6f);
+                cv.Dot(13, Mathf.RoundToInt(6.5f + lift), Eye);
+                cv.Dot(15, Mathf.RoundToInt(7.5f + lift), Darker(BatFur, 0.6f));
+                return;
+            }
+
+            bool back = facing == Facing.Up;
+            foreach (float side in new[] { -1f, 1f })
+            {
+                float wy = 8.5f + lift + (up ? -2.5f : 0.5f);
+                cv.Piece(Union(Ellipse(10f + side * 4.4f, wy, 3.2f, 2.2f), Ellipse(10f + side * 7.3f, wy + (up ? -1.5f : 1f), 2.3f, 1.7f)),
+                    back ? Darker(BatWing, 0.85f) : BatWing, 1.2f, BatFingers);
+            }
+
+            cv.Piece(Ellipse(10f, 9.5f + lift, 2.2f, 2.8f), BatFur, 2f);
+            if (back)
+            {
+                cv.Piece(Ellipse(10f, 6f + lift, 2.1f, 1.8f), BatFur, 1.6f);
+                return;
+            }
+
+            BatHead(cv, 10f, 6.2f + lift, false);
+        }
+
+        // ---------- Toucan (vole à hauteur d'épaule, noir, gorge jaune, bec orange géant) ----------
+
+        private static void ToucanFace(VolumeCanvas cv, float x, float y, bool open)
+        {
+            cv.Piece(Ellipse(x, y, 2.6f, 2.3f), ToucanBlack, 2f);
+            int ix = Mathf.RoundToInt(x), iy = Mathf.RoundToInt(y);
+            foreach (int ex in new[] { ix - 2, ix + 1 })
+            {
+                cv.Dot(ex, iy - 1, ToucanRing);
+                cv.Dot(ex + 1, iy - 1, ToucanRing);
+                cv.Dot(ex + (ex < ix ? 1 : 0), iy - 1, Eye);
+            }
+
+            // Le grand bec vu de face : il descend sur la gorge, pointe noire ; ouvert, les deux moitiés s'écartent.
+            float gap = open ? 0.9f : 0f;
+            cv.Piece(Capsule(x - gap, y + 1.4f, x - gap * 1.6f, y + 6f, 1.7f), ToucanBeak, 1.2f, (px, py, c) => py >= y + 6.3f ? ToucanBlack : py <= y + 1.6f ? C(0.70f, 0.86f, 0.30f) : c);
+            if (open) cv.Piece(Capsule(x + gap, y + 1.2f, x + gap * 1.6f, y + 4.5f, 1f), Darker(ToucanBeak, 0.85f), 1f);
+        }
+
+        private static void Toucan(VolumeCanvas cv, Facing facing, int frame)
+        {
+            float lift = frame == 1 ? -1f : 0f;
+            bool wingsUp = frame == 1;
+            if (facing == Facing.Side)
+            {
+                cv.Piece(Capsule(6f, 9.5f + lift, 2.5f, 12.5f + lift, 1.1f), ToucanBlack, 1f);
+                cv.Piece(Ellipse(9.2f, 8.8f + lift, 3.8f, 3f), ToucanBlack, 2.5f);
+                cv.Dot(7, Mathf.RoundToInt(11f + lift), ToucanRed);
+                cv.Piece(Ellipse(11.6f, 8f + lift, 1.6f, 1.9f), ToucanThroat, 1.5f);
+                cv.Piece(wingsUp ? Capsule(9f, 7.5f + lift, 6f, 2.5f + lift, 1.6f) : Capsule(9f, 8.5f + lift, 6.5f, 11.5f + lift, 1.8f), Darker(ToucanBlack, 1.3f), 1.5f);
+                cv.Piece(Ellipse(12.2f, 5.8f + lift, 2.4f, 2.2f), ToucanBlack, 2f);
+                cv.Dot(12, Mathf.RoundToInt(5f + lift), ToucanRing);
+                cv.Dot(13, Mathf.RoundToInt(5f + lift), Eye);
+                cv.Piece((x, y) => x > 13.6f && x < 19.6f && y > 4.4f + lift + (x - 13.6f) * 0.2f && y < 7.8f + lift - (x - 13.6f) * 0.32f,
+                    ToucanBeak, 1.2f, (x, y, c) => x >= 18 ? ToucanBlack : y <= 5 + lift + (x - 13.6f) * 0.2f ? C(0.70f, 0.86f, 0.30f) : c);
+                return;
+            }
+
+            bool back = facing == Facing.Up;
+            cv.Piece(Capsule(10f, 10f + lift, 10f, 14f + lift, 1.4f), ToucanBlack, 1f);
+            foreach (float side in new[] { -1f, 1f })
+            {
+                cv.Piece(Capsule(10f + side * 3f, 7f + lift, 10f + side * (wingsUp ? 6.5f : 4.5f), wingsUp ? 3f + lift : 11f + lift, 1.5f), Darker(ToucanBlack, 1.3f), 1.5f);
+            }
+
+            cv.Piece(Ellipse(10f, 8.8f + lift, 3.4f, 3.6f), ToucanBlack, 2.5f);
+            if (back)
+            {
+                cv.Piece(Ellipse(10f, 5f + lift, 2.6f, 2.3f), ToucanBlack, 2f);
+                cv.Dot(10, Mathf.RoundToInt(12f + lift), ToucanRed);
+                return;
+            }
+
+            cv.Piece(Ellipse(10f, 8.4f + lift, 2.2f, 1.9f), ToucanThroat, 1.5f);
+            ToucanFace(cv, 10f, 4.8f + lift, false);
+        }
+
+        // ---------- Poule (rousse, crête rouge ; la tête va et vient en marchant) ----------
+
+        /// <summary>La poule de face ; <paramref name="peck"/> abaisse la tête vers le sol (elle picore).</summary>
+        private static void HenFront(VolumeCanvas cv, float peck, int lift1, int lift2)
+        {
+            foreach ((float lx, int lift) in new[] { (8.5f, lift1), (11.5f, lift2) })
+            {
+                cv.Piece(Capsule(lx, 13.5f, lx, 16f - lift, 0.5f), HenLeg, 0.6f);
+                cv.Piece(Capsule(lx - 0.8f, 16f - lift, lx + 0.8f, 16f - lift, 0.45f), HenLeg, 0.5f);
+            }
+
+            cv.Piece(Ellipse(10f, 6.5f, 2.2f, 2.4f), HenTail, 1.5f);   // la queue dépasse derrière
+            foreach (float side in new[] { -1f, 1f }) cv.Piece(Ellipse(10f + side * 3.6f, 11f, 1.4f, 2.4f), Darker(HenFeather, 0.8f), 1.2f);
+            cv.Piece(Ellipse(10f, 10.8f, 3.9f, 3.5f), HenFeather, 2.5f, (x, y, c) => (x + y * 2) % 5 == 0 ? Darker(c, 0.88f) : c);
+            float hy = 6f + peck;
+            cv.Piece(Union(Ellipse(9.5f, hy - 2.3f, 0.8f, 0.9f), Ellipse(10.6f, hy - 2.6f, 0.8f, 1f)), HenComb, 1f);
+            cv.Piece(Ellipse(10f, hy, 2.1f, 2f), HenFeather, 1.8f);
+            cv.Dot(9, Mathf.RoundToInt(hy - 0.5f), Eye);
+            cv.Dot(11, Mathf.RoundToInt(hy - 0.5f), Eye);
+            cv.Piece(Ellipse(10f, hy + 1.1f, 0.8f, 0.7f), HenBeak, 0.8f);
+            cv.Dot(10, Mathf.RoundToInt(hy + 2f), HenComb);
+        }
+
+        private static void Hen(VolumeCanvas cv, Facing facing, int frame)
+        {
+            int lift1 = frame == 1 ? 1 : 0, lift2 = frame == 2 ? 1 : 0;
+            float bob = frame == 1 ? 1f : 0f;
+            if (facing == Facing.Side)
+            {
+                cv.Piece(Capsule(9f, 13f, 9f + lift1 * 0.8f, 16f - lift1, 0.5f), HenLeg, 0.6f);
+                cv.Piece(Capsule(11f, 13f, 11f + lift2 * 0.8f, 16f - lift2, 0.5f), HenLeg, 0.6f);
+                cv.Piece(Union(Capsule(6f, 10f, 3.5f, 5f, 1.2f), Capsule(6.5f, 10f, 5f, 4.5f, 1f)), HenTail, 1.2f);
+                cv.Piece(Ellipse(9.5f, 10.5f, 4.5f, 3.4f), HenFeather, 2.5f, (x, y, c) => (x + y * 2) % 5 == 0 ? Darker(c, 0.88f) : c);
+                cv.Piece(Ellipse(9f, 10.6f, 2.6f, 1.7f), Darker(HenFeather, 0.8f), 1.2f);
+                float hx = 13.5f + bob, hy = 6.2f + bob * 0.5f;
+                cv.Piece(Union(Ellipse(hx - 0.6f, hy - 2.2f, 0.8f, 0.9f), Ellipse(hx + 0.6f, hy - 2.4f, 0.8f, 0.9f)), HenComb, 1f);
+                cv.Piece(Ellipse(hx, hy, 2f, 2f), HenFeather, 1.8f);
+                cv.Piece((x, y) => x > hx + 1.6f && x < hx + 3.6f - Mathf.Abs(y - hy - 0.2f) * 1.6f && Mathf.Abs(y - hy - 0.2f) < 0.9f, HenBeak, 0.8f);
+                cv.Dot(Mathf.RoundToInt(hx + 1f), Mathf.RoundToInt(hy + 1.8f), HenComb);
+                cv.Dot(Mathf.RoundToInt(hx + 0.5f), Mathf.RoundToInt(hy - 0.5f), Eye);
+                return;
+            }
+
+            if (facing == Facing.Down)
+            {
+                HenFront(cv, bob * 0.5f, lift1, lift2);
+                return;
+            }
+
+            foreach ((float lx, int lift) in new[] { (8.5f, lift1), (11.5f, lift2) }) cv.Piece(Capsule(lx, 13.5f, lx, 16f - lift, 0.5f), HenLeg, 0.6f);
+            cv.Piece(Ellipse(10f, 5.6f + bob * 0.5f, 2f, 1.9f), HenFeather, 1.6f);
+            cv.Piece(Ellipse(10f, 3.6f + bob * 0.5f, 0.9f, 0.8f), HenComb, 1f);
+            cv.Piece(Ellipse(10f, 10.8f, 3.9f, 3.5f), HenFeather, 2.5f, (x, y, c) => (x + y * 2) % 5 == 0 ? Darker(c, 0.88f) : c);
+            cv.Piece(Union(Capsule(9f, 10f, 8.5f, 5.5f, 1.2f), Capsule(11f, 10f, 11.5f, 5.5f, 1.2f)), HenTail, 1.2f);
         }
 
         // ---------- Chat ----------

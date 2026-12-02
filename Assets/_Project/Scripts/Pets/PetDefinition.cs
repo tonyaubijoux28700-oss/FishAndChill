@@ -7,7 +7,9 @@ namespace FishAndChill.Pets
     /// 1 et 2 en marche ; la gauche est le miroir du profil). Généré par <c>Editor/PetSetup</c> dans <c>Data/Animaux/</c>.
     /// Bonus : <see cref="BiteWaitFactor"/> (moins de 1 : les poissons mordent plus vite), <see cref="RareMultiplier"/>
     /// (chances des espèces rares et plus), pièces trouvées en se promenant (<see cref="CoinChancePerSecond"/>), prix du
-    /// marchand (<see cref="SellFactor"/>), poissons plus gros (<see cref="SizeBias"/>), zone du QTE élargie (<see cref="ZoneFactor"/>).
+    /// marchand (<see cref="SellFactor"/>), poissons plus gros (<see cref="SizeBias"/>), zone du QTE élargie (<see cref="ZoneFactor"/>), curseur
+    /// plus lent (<see cref="CursorFactor"/>), rares la nuit (<see cref="NightRareMultiplier"/>), bouteilles et fragments
+    /// (<see cref="SurpriseFactor"/>), appâts trouvés en se promenant (<see cref="BaitChancePerSecond"/>).
     /// </summary>
     [CreateAssetMenu(menuName = "FishAndChill/Animal de compagnie", fileName = "Animal")]
     public sealed class PetDefinition : ScriptableObject
@@ -27,6 +29,10 @@ namespace FishAndChill.Pets
         [SerializeField, Range(1f, 2f), Tooltip("Le marchand paie les poissons plus cher.")] private float _sellFactor = 1f;
         [SerializeField, Range(1f, 3f), Tooltip("Plus de 1 : les poissons attrapés sont plus souvent gros.")] private float _sizeBias = 1f;
         [SerializeField, Range(1f, 2f), Tooltip("Zone de réussite du QTE élargie.")] private float _zoneFactor = 1f;
+        [SerializeField, Range(0.5f, 1f), Tooltip("Moins de 1 : le curseur du combat va moins vite.")] private float _cursorFactor = 1f;
+        [SerializeField, Range(1f, 3f), Tooltip("La nuit seulement : chances des espèces rares et plus.")] private float _nightRareMultiplier = 1f;
+        [SerializeField, Range(1f, 3f), Tooltip("Bouteilles et fragments d'artefact plus fréquents.")] private float _surpriseFactor = 1f;
+        [SerializeField, Range(0f, 0.2f), Tooltip("Chance par seconde de marche de trouver des appâts.")] private float _baitChancePerSecond;
 
         [Header("Images")]
         [SerializeField] private Sprite[] _down = new Sprite[3];
@@ -48,6 +54,10 @@ namespace FishAndChill.Pets
         public float SellFactor => _sellFactor;
         public float SizeBias => _sizeBias;
         public float ZoneFactor => _zoneFactor;
+        public float CursorFactor => _cursorFactor;
+        public float NightRareMultiplier => _nightRareMultiplier;
+        public float SurpriseFactor => _surpriseFactor;
+        public float BaitChancePerSecond => _baitChancePerSecond;
         public Sprite[] Down => _down;
         public Sprite[] Up => _up;
         public Sprite[] Side => _side;

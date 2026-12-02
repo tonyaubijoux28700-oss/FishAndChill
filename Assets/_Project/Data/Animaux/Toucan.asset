@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Toucan
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: toucan
+  _displayName: Toucan
+  _kind: 8
+  _price: 450
+  _bonusText: "Rep\xE8re ce qui flotte : plus de bouteilles et de fragments d'artefact."
+  _biteWaitFactor: 1
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1.6
+  _baitChancePerSecond: 0
+  _down:
+  - {fileID: 21300000, guid: 03c7f9dea1734c9478154f29a81b6527, type: 3}
+  - {fileID: 21300000, guid: 12abb767269c8824baa151c885a9d456, type: 3}
+  - {fileID: 21300000, guid: 6d80f37faed04e8499056153f528ad39, type: 3}
+  _up:
+  - {fileID: 21300000, guid: ee62d4c681654e34c9da7930863ff189, type: 3}
+  - {fileID: 21300000, guid: 75967293e4b81d448bbe9625dcd355bf, type: 3}
+  - {fileID: 21300000, guid: 47b11b88e8be783459e9a6aeb29089e2, type: 3}
+  _side:
+  - {fileID: 21300000, guid: 85d1b53ee9d39c844ad9b3cd87906d93, type: 3}
+  - {fileID: 21300000, guid: 4fb7f39078dfc7940965bdc6681b2970, type: 3}
+  - {fileID: 21300000, guid: 7ec649a696bd05f4d9f9230732e69334, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: 8e975b6c18f163b448dafa77c90cea68, type: 3}
+  - {fileID: 21300000, guid: b271247527474d2478f737a3d8d2bab8, type: 3}
+  _flies: 1
