@@ -108,7 +108,9 @@ namespace FishAndChill.World
             if (!IsPlayerInside)
             {
                 bool atDoor = Mathf.Abs(feet.x - Door.x) < 0.7f && feet.y < Door.y && feet.y > Door.y - 0.75f;
-                if (atDoor && input.y > 0.5f)
+                // L'arrivée sur Mahana : le conservateur mène à l'aquarium, les autres portes restent fermées.
+                bool closed = FishAndChill.Story.IntroScene.Playing && !(this is AquariumBuilding);
+                if (atDoor && input.y > 0.5f && !closed)
                 {
                     Enter();
                 }

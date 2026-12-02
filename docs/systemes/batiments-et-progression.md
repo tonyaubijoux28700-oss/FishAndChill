@@ -44,7 +44,7 @@
 - **Boutique** (`ShopBuilding`, objet « Boutique », placée dans les terres par `MapSetup.FindShopSite`) :
   infranchissable ; on entre en poussant vers la porte (`PlayerMovement.LastInput`), on sort en redescendant sur
   le paillasson. L'intérieur est une pièce hors de l'île (`_interiorOrigin`, sol ajouté via
-  `WorldMap.AddWalkableArea`), la caméra s'y cale (`CameraFollow.SetBoundsOverride`). **Pas de pêche dedans**
+  `WorldMap.AddWalkableArea`), la caméra s'y cale (`CameraFollow.SetBoundsOverride`), et quatre caches de la couleur du fond recouvrent ce qui dépasse quand la pièce est plus petite que l'écran. **Pas de pêche dedans**
   (`FishingController.CanFishHere`).
 - **Marchand** (`UI/ShopMenu`) : grande fenêtre 1520×940 (canvas ordre 13) ; E devant le comptoir ouvre le menu (joueur `Locked`), cinq rayons
   (**Tab** / Maj + Tab, gâchettes) : « Vendre » (liste du sac : 1, 2, 3… vend un poisson, V vend tout), puis « Cannes »,
@@ -384,7 +384,8 @@
   de l'aquarium, à moins de 60 pas de sa porte), le pêcheur gît sur le ventre, la tête vers la mer et tout le corps sur le
   sable (le sprite de dos tourné d'un quart de tour), deux bernard-l'hermite trottinent autour. Fondu de 6 s. Pendant
   toute la scène : pas de pêche (Espace ne lance rien, la canne n'est pas encore donnée) et pas d'interface (sac, carte,
-  journal, infos du prototype masqués et leurs touches coupées, rendus par `Finish`). Le conservateur part hors champ
+  journal, index, infos du prototype masqués et leurs touches coupées, rendus par `Finish`), aucune porte ne s'ouvre sauf
+celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservateur marche à 3,8 cases/s. Le conservateur part hors champ
   (une demi-largeur d'écran + 4 cases) : on le voit arriver par le chemin (`Villager.BeginScript` / `ScriptWalk` / `EndScript`), les crabes filent, il le réveille (scène
   `DialogueBox.OpenScene` : un orateur et un portrait par réplique, orateur vide = pensée du pêcheur sans bandeau), puis
   l'emmène jusqu'à l'aquarium en s'arrêtant quand le joueur est à plus de 4,5 cases ; il entre le premier, et dans le hall

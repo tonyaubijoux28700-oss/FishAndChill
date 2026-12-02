@@ -206,6 +206,7 @@ namespace FishAndChill.Villagers
         }
 
         private bool _scripted;
+        private const float ScriptSpeed = 3.8f;
         private bool _scriptHidden;
         private Vector2? _scriptTarget;
 
@@ -306,7 +307,8 @@ namespace FishAndChill.Villagers
         {
             Vector2 position = transform.position;
             Vector2 toTarget = target - position;
-            float step = (_profile != null ? _profile.Speed : 1.6f) * dt;
+            // Mené par une scène (l'arrivée), il marche d'un bon pas, presque comme le joueur.
+            float step = (_scripted ? ScriptSpeed : _profile != null ? _profile.Speed : 1.6f) * dt;
             if (toTarget.magnitude <= Mathf.Max(step, 0.05f))
             {
                 if (_map == null || _map.CanStandAt(target, BodyRadius)) transform.position = target;   // jamais un dernier pas sur l'eau

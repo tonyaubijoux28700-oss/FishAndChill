@@ -87,6 +87,51 @@ namespace FishAndChill.World
 
             _lastShake = shake;
             transform.position = basePosition + shake;
+            UpdateMask();
+        }
+
+        // ---------- Cache autour d'un intérieur ----------
+        // Quand la pièce est plus petite que l'écran, la caméra montrerait ce qui l'entoure (la mer, d'autres pièces) :
+        // quatre grands rectangles de la couleur du fond recouvrent tout ce qui dépasse des limites.
+
+        private const float MaskSize = 400f;
+        private SpriteRenderer[] _mask;
+
+        private void UpdateMask()
+        {
+            bool shown = _boundsOverride.HasValue && _camera != null;
+            if (_mask == null)
+            {
+                if (!shown) return;
+                var sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 4f, 4f), Vector2.zero, 4f);
+                Shader unlit = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");   // pas assombri la nuit
+                Material material = unlit != null ? new Material(unlit) : null;
+                _mask = new SpriteRenderer[4];
+                for (int i = 0; i < 4; i++)
+                {
+                    var part = new GameObject("Cache de l'intérieur").AddComponent<SpriteRenderer>();
+                    part.sprite = sprite;
+                    part.sortingOrder = short.MaxValue;
+                    if (material != null) part.sharedMaterial = material;
+                    _mask[i] = part;
+                }
+            }
+
+            foreach (SpriteRenderer part in _mask) part.enabled = shown;
+            if (!shown) return;
+            Rect r = _boundsOverride.Value;
+            Color color = _camera.backgroundColor;
+            Place(_mask[0], new Rect(r.xMin - MaskSize, r.yMin - MaskSize, MaskSize, r.height + MaskSize * 2f), color);   // gauche
+            Place(_mask[1], new Rect(r.xMax, r.yMin - MaskSize, MaskSize, r.height + MaskSize * 2f), color);              // droite
+            Place(_mask[2], new Rect(r.xMin, r.yMin - MaskSize, r.width, MaskSize), color);                                // bas
+            Place(_mask[3], new Rect(r.xMin, r.yMax, r.width, MaskSize), color);                                           // haut
+        }
+
+        private static void Place(SpriteRenderer part, Rect area, Color color)
+        {
+            part.transform.position = new Vector3(area.xMin, area.yMin, 0f);
+            part.transform.localScale = new Vector3(area.width, area.height, 1f);
+            part.color = color;
         }
 
         /// <summary>Place la caméra directement sur la cible, sans glissement.</summary>

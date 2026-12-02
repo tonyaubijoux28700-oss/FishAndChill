@@ -130,7 +130,7 @@ namespace FishAndChill.UI
 
         private bool CanOpenNow()
         {
-            if (_travel == null || !_travel.PlayerAtDock)
+            if (_travel == null || !_travel.PlayerAtDock || FishAndChill.Story.IntroScene.Playing)
             {
                 return false;
             }

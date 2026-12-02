@@ -214,7 +214,7 @@ namespace FishAndChill.Story
 
         private static readonly string[] HiddenCanvases =
         {
-            "Interface (prototype)", "Interface du sac", "Carte (minimap)", "Journal de quêtes - Interface",
+            "Interface (prototype)", "Interface du sac", "Carte (minimap)", "Journal de quêtes - Interface", "Interface de l'index",
         };
 
         private readonly List<GameObject> _hiddenCanvases = new List<GameObject>();
@@ -230,7 +230,7 @@ namespace FishAndChill.Story
                 _hiddenCanvases.Add(canvas.gameObject);
             }
 
-            foreach (Behaviour ui in new Behaviour[] { FindAnyObjectByType<InventoryHud>(), FindAnyObjectByType<QuestJournal>(), FindAnyObjectByType<Minimap>() })
+            foreach (Behaviour ui in new Behaviour[] { FindAnyObjectByType<InventoryHud>(), FindAnyObjectByType<QuestJournal>(), FindAnyObjectByType<Minimap>(), FindAnyObjectByType<FishIndex>() })
             {
                 if (ui == null || !ui.enabled) continue;
                 ui.enabled = false;
