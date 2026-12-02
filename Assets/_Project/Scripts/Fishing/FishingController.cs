@@ -744,7 +744,8 @@ namespace FishAndChill.Fishing
             Pets.PetDefinition pet = _progress.EquippedPet;
             float more = pet != null ? pet.SurpriseFactor : 1f;   // le toucan repère bouteilles et fragments
             if (_random.NextDouble() < _bottleChance * more) return Surprise.Bottle;
-            LegendFish legend = LegendOfZone;
+            // Pas de fragment d'artefact avant la fin de la quête « Introduction ».
+            LegendFish legend = FishAndChill.Story.IntroQuest.Active ? null : LegendOfZone;
             return legend != null && FragmentRules.ShouldDrop(_random, Mathf.Min(1f, legend.FragmentChance * more),_progress.Legends.CanFindMore(legend.Id, legend.FragmentCount))
                 ? Surprise.Fragment
                 : Surprise.None;

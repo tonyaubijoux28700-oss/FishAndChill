@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using FishAndChill.Collection;
 using FishAndChill.Player;
+using FishAndChill.Story;
 using FishAndChill.World;
 using UnityEngine;
 
@@ -427,61 +428,91 @@ namespace FishAndChill.Villagers
 
         public void EndTalk() => _talking = false;
 
-        /// <summary>Le conservateur : il installe les nouvelles espèces du sac dans leurs bassins, puis dit où en est l'aquarium.</summary>
+        /// <summary>
+        /// Le conservateur : il installe les nouvelles espèces du sac dans leurs bassins, puis dit où en est l'aquarium ;
+        /// pendant la quête « Introduction » (<see cref="IntroQuest"/>), il guide le pêcheur étape par étape.
+        /// </summary>
         private void CuratorLines(List<string> pages, bool firstMeeting)
         {
-            if (_progress.Bag.Count == 0) return;
+            int need = IntroQuest.Species;
             int before = _aquarium.TotalProgress(out _);
-            DepositResult result = _aquarium.Deposit();
-            if (!firstMeeting) pages.Clear();
+            var lines = new List<string>();
             var names = new List<string>();
-            foreach (CaughtFish fish in result.NewSpecies)
+            bool deposited = _progress.Bag.Count > 0;
+            if (deposited)
             {
-                if (fish.Species != null) names.Add(fish.Species.CommonName);
-            }
+                DepositResult result = _aquarium.Deposit();
+                foreach (CaughtFish fish in result.NewSpecies)
+                {
+                    if (fish.Species != null) names.Add(fish.Species.CommonName);
+                }
 
-            if (names.Count == 1)
-            {
-                pages.Add($"Oh ! Une nouvelle espèce : {result.NewSpecies[0].Species.Definite()}. Je l'installe tout de suite dans son bassin.");
-            }
-            else if (names.Count > 1)
-            {
-                pages.Add($"{names.Count} nouvelles espèces ! {string.Join(", ", names)}. Je les installe tout de suite dans leurs bassins.");
-            }
-            else
-            {
-                pages.Add("Hmm... Toutes ces espèces sont déjà dans nos bassins.");
-            }
+                if (names.Count == 1) lines.Add($"Oh ! Une nouvelle espèce : {result.NewSpecies[0].Species.Definite()}. Je l'installe tout de suite dans son bassin.");
+                else if (names.Count > 1) lines.Add($"{names.Count} nouvelles espèces ! {string.Join(", ", names)}. Je les installe tout de suite dans leurs bassins.");
+                else lines.Add("Hmm... Toutes ces espèces sont déjà dans nos bassins.");
 
-            if (result.LeftInBag > 0)
-            {
-                pages.Add(result.LeftInBag > 1
-                    ? $"Les {result.LeftInBag} autres poissons, garde-les : le marchand t'en donnera un bon prix."
-                    : "L'autre poisson, garde-le : le marchand t'en donnera un bon prix.");
+                if (result.LeftInBag > 0)
+                {
+                    lines.Add(result.LeftInBag > 1
+                        ? $"Les {result.LeftInBag} autres poissons, garde-les : le marchand t'en donnera un bon prix."
+                        : "L'autre poisson, garde-le : le marchand t'en donnera un bon prix.");
+                }
             }
 
             int shown = _aquarium.TotalProgress(out int total);
-            int intro = AquariumBuilding.IntroSpecies;
-            if (names.Count > 0 && shown < intro)
+            string bait = IntroQuest.SecondBaitName(_progress);
+            if (IntroQuest.Active)
             {
-                // Quête « Introduction » en cours.
-                int missing = intro - shown;
-                pages.Add(missing > 1 ? $"Encore {missing} espèces différentes, et ce hall reprendra vie." : "Plus qu'une espèce différente, et ce hall reprendra vie !");
-                return;
+                if (shown < need)
+                {
+                    // Étape 1 : les premières espèces.
+                    int missing = need - shown;
+                    if (deposited) lines.Add(missing > 1 ? $"Encore {missing} espèces différentes, et ce hall reprendra vie." : "Plus qu'une espèce différente, et ce hall reprendra vie !");
+                }
+                else if (before < need)
+                {
+                    lines.Add("Trois espèces ! Regarde-moi ce hall : on dirait qu'il respire à nouveau.");
+                    if (!IntroQuest.BaitBought)
+                    {
+                        // Étape 2 : les doublons et le marchand.
+                        lines.Add("Écoute bien : quand tu pêcheras une espèce que j'ai déjà, ne la relâche pas. Va voir le marchand, à la boutique : il rachète les doublons.");
+                        lines.Add($"Avec tes pièces, achète-toi un nouvel appât : « {bait} », le deuxième de sa vitrine. Puis reviens me voir.");
+                        lines.Add($"(Nouvel objectif : acheter « {bait} » au marchand.)");
+                    }
+                    else
+                    {
+                        Finale(lines, bait);
+                    }
+                }
+                else if (!IntroQuest.BaitBought)
+                {
+                    lines.Add($"Le marchand t'attend, à la boutique : vends-lui tes doublons, et achète-lui « {bait} ». Puis reviens me voir.");
+                }
+                else
+                {
+                    Finale(lines, bait);
+                }
+            }
+            else if (names.Count > 0)
+            {
+                lines.Add(shown >= total
+                    ? "Et voilà... L'aquarium est complet. Toutes les espèces du monde, ici, à Mahana. Merci."
+                    : $"L'aquarium compte maintenant {shown} espèces sur {total}.");
             }
 
-            if (names.Count > 0 && before < intro)
-            {
-                pages.Add("Trois espèces ! Regarde-moi ce hall : on dirait qu'il respire à nouveau.");
-                pages.Add("Tu as le coup de main, toi. Alors je vais te demander bien plus : remplir tout l'aquarium. Chaque salle, chaque bassin, chaque espèce du monde.");
-                pages.Add("Il faudra voyager loin, bien au-delà de Mahana. Mais je sais que tu en es capable.");
-                pages.Add("(Quête terminée : Introduction.   Nouvelle quête : Remplir l'aquarium.)");
-                return;
-            }
+            if (lines.Count == 0) return;
+            if (!firstMeeting) pages.Clear();
+            pages.AddRange(lines);
+        }
 
-            if (names.Count > 0) pages.Add(shown >= total
-                ? "Et voilà... L'aquarium est complet. Toutes les espèces du monde, ici, à Mahana. Merci."
-                : $"L'aquarium compte maintenant {shown} espèces sur {total}.");
+        /// <summary>Fin de la quête « Introduction » : il lance « Remplir l'aquarium ».</summary>
+        private static void Finale(List<string> lines, string bait)
+        {
+            lines.Add($"Alors, « {bait} » ? Tu vois : quelques doublons, un peu de matériel, et tout devient possible.");
+            lines.Add("Tu as le coup de main, toi. Alors je vais te demander bien plus : remplir tout l'aquarium. Chaque salle, chaque bassin, chaque espèce du monde.");
+            lines.Add("Il faudra voyager loin, bien au-delà de Mahana. Mais je sais que tu en es capable.");
+            lines.Add("(Quête terminée : Introduction.   Nouvelle quête : Remplir l'aquarium.)");
+            IntroQuest.MarkDone();
         }
 
         /// <summary>Le cartographe : la pelle la première fois, puis où en sont les trésors, et le leurre de légende pour les dix.</summary>

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using FishAndChill.Collection;
 using FishAndChill.Fishing;
+using FishAndChill.Story;
 using FishAndChill.Villagers;
 using FishAndChill.World;
 using UnityEngine;
@@ -18,7 +19,7 @@ namespace FishAndChill.UI
         {
             var list = new List<QuestEntry>();
             if (progress == null || fishing == null) return list;
-            AddAquarium(list);
+            AddAquarium(list, progress);
             foreach (LegendFish legend in fishing.Legends)
             {
                 if (legend == null) continue;
@@ -50,7 +51,7 @@ namespace FishAndChill.UI
         }
 
         /// <summary>Remplir l'aquarium, dès qu'on a rencontré le conservateur : une étape par salle.</summary>
-        private static void AddAquarium(List<QuestEntry> list)
+        private static void AddAquarium(List<QuestEntry> list, PlayerProgress progress)
         {
             if (!VillagerMemory.HasMet("conservateur")) return;
             AquariumBuilding aquarium = Object.FindAnyObjectByType<AquariumBuilding>();
@@ -62,17 +63,25 @@ namespace FishAndChill.UI
                 if (villager.DisplayName == "Le conservateur") portrait = villager.Portrait;
             }
 
-            // D'abord l'introduction : trois espèces différentes ; ensuite seulement tout l'aquarium.
-            bool introDone = shown >= AquariumBuilding.IntroSpecies;
+            // D'abord l'introduction : trois espèces, le deuxième appât, puis retour au conservateur ; ensuite tout l'aquarium.
+            int need = IntroQuest.Species;
+            bool species = shown >= need;
+            bool bait = IntroQuest.BaitBought;
+            bool introDone = IntroQuest.Done;
             var intro = new QuestEntry
             {
                 Title = "Introduction",
                 Where = "Aquarium de Mahana",
                 Picture = portrait,
                 Done = introDone,
-                Note = introDone ? "Le hall reprend vie. Le conservateur compte sur toi pour la suite." : "Le conservateur t'attend dans le grand hall de l'aquarium.",
+                Note = introDone ? "Le hall reprend vie. Le conservateur compte sur toi pour la suite."
+                    : !species ? "Le conservateur t'attend dans le grand hall de l'aquarium."
+                    : !bait ? "Vends tes doublons au marchand, puis achète-lui cet appât (« Acheter », rayon « Leurres »)."
+                    : "Le conservateur t'attend dans le grand hall de l'aquarium.",
             };
-            intro.Step($"Rapporter {AquariumBuilding.IntroSpecies} espèces différentes au conservateur   {Mathf.Min(shown, AquariumBuilding.IntroSpecies)} / {AquariumBuilding.IntroSpecies}", introDone);
+            intro.Step($"Rapporter {need} espèces différentes au conservateur   {Mathf.Min(shown, need)} / {need}", species)
+                .Step($"Acheter « {IntroQuest.SecondBaitName(progress)} » au marchand", bait, species)
+                .Step("Retourner voir le conservateur", introDone, species && bait);
             if (!introDone)
             {
                 list.Add(intro);

@@ -81,7 +81,16 @@ namespace FishAndChill.UI
         private Text _feedback;
         private Text _help;
 
-        public bool IsOpen => _panel != null && _panel.activeSelf;
+        public bool IsOpen => (_panel != null && _panel.activeSelf) || (_choice != null && _choice.activeSelf);
+
+        // Le choix en parlant au marchand : Vendre (le rayon de la vente seul), Acheter (les quatre vitrines), Partir.
+        private static readonly string[] ChoiceTitles = { "Vendre", "Acheter", "Partir" };
+        private GameObject _choice;
+        private Image[] _choiceButtons;
+        private Text _choiceLine;
+        private int _choiceIndex;
+        private int _choiceFrame = -1;
+        private bool _buying;
 
         public Tab CurrentTab { get; private set; }
 
@@ -132,17 +141,24 @@ namespace FishAndChill.UI
                 return;
             }
 
+            if (_choice.activeSelf)
+            {
+                UpdateChoice();
+                return;
+            }
+
             _showcase.Animate(Time.unscaledTime);
-            int tabStep = TabStepPressed();
+            int tabStep = _buying ? TabStepPressed() : 0;
             if (tabStep != 0)
             {
-                ShowTab((Tab)(((int)CurrentTab + tabStep + TabCount) % TabCount));
+                // Les vitrines seulement (Cannes, Hameçons, Leurres, Sacs) : la vente a son propre menu.
+                ShowTab((Tab)(((int)CurrentTab - 1 + tabStep + (TabCount - 1)) % (TabCount - 1) + 1));
                 return;
             }
 
             if (InteractInput.PressedThisFrame() || (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame))
             {
-                Close();
+                ShowChoice();
                 return;
             }
 
@@ -238,7 +254,7 @@ namespace FishAndChill.UI
 
             if (!Over(_panelRect, at))
             {
-                Close();
+                ShowChoice();
                 return false;
             }
 
@@ -280,24 +296,116 @@ namespace FishAndChill.UI
             _sellAll.color = _hoverSellAll ? Color.Lerp(Color.white, Gold, 0.55f) : Color.white;
         }
 
+        /// <summary>Parler au marchand : d'abord le choix Vendre / Acheter / Partir.</summary>
         public void Open()
         {
-            _panel.SetActive(true);
             _prompt.gameObject.SetActive(false);
             if (_player != null)
             {
                 _player.Locked = true;
             }
 
+            ShowChoice();
+        }
+
+        /// <summary>Le menu de la vente seul (le sac, 1, 2, 3… et « Tout vendre »).</summary>
+        public void OpenSell()
+        {
+            _choice.SetActive(false);
+            _panel.SetActive(true);
+            _buying = false;
+            LayoutTabs();
             ShowTab(Tab.Sell);
+        }
+
+        /// <summary>Les vitrines (Cannes, Hameçons, Leurres, Sacs) ; pendant l'introduction, directement les leurres.</summary>
+        public void OpenBuy()
+        {
+            _choice.SetActive(false);
+            _panel.SetActive(true);
+            _buying = true;
+            LayoutTabs();
+            bool introBait = FishAndChill.Story.IntroQuest.Active && !FishAndChill.Story.IntroQuest.BaitBought;
+            ShowTab(introBait ? Tab.Baits : Tab.Rods);
+            if (introBait && _entries.Count > 1) Select(1);   // l'appât que demande le conservateur (le deuxième de la vitrine)
         }
 
         public void Close()
         {
             _panel.SetActive(false);
+            _choice.SetActive(false);
             if (_player != null)
             {
                 _player.Locked = false;
+            }
+        }
+
+        private void ShowChoice()
+        {
+            _panel.SetActive(false);
+            _choice.SetActive(true);
+            _choiceIndex = 0;
+            _choiceFrame = Time.frameCount;
+            bool introBait = FishAndChill.Story.IntroQuest.Active && !FishAndChill.Story.IntroQuest.BaitBought;
+            _choiceLine.text = introBait
+                ? "« Ah, c'est toi que le conservateur m'envoie ? Vends-moi tes doublons, et je te montrerai mes leurres ! »"
+                : "« Bienvenue à la boutique ! Qu'est-ce qui t'amène aujourd'hui ? »";
+            ApplyChoice(-1);
+        }
+
+        /// <summary>Gauche / Droite (ou 1, 2, 3, ou la souris) pour choisir, Espace ou E pour valider, Échap pour partir.</summary>
+        private void UpdateChoice()
+        {
+            if (Time.frameCount == _choiceFrame) return;   // la touche E qui vient d'ouvrir
+            int hover = -1;
+            Mouse mouse = Mouse.current;
+            if (mouse != null)
+            {
+                Vector2 at = mouse.position.ReadValue();
+                for (int i = 0; i < _choiceButtons.Length; i++)
+                {
+                    if (Over(_choiceButtons[i].rectTransform, at)) hover = i;
+                }
+
+                if (hover >= 0 && mouse.leftButton.wasPressedThisFrame)
+                {
+                    Choose(hover);
+                    return;
+                }
+            }
+
+            int step = ItemStepPressed();
+            if (step != 0) _choiceIndex = (_choiceIndex + step + ChoiceTitles.Length) % ChoiceTitles.Length;
+            ApplyChoice(hover);
+            int slot = FishingInput.SlotPressedThisFrame();
+            if (slot >= 0 && slot < ChoiceTitles.Length) Choose(slot);
+            else if (ConfirmPressed() || InteractInput.PressedThisFrame()) Choose(_choiceIndex);
+            else if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close();
+        }
+
+        private void Choose(int index)
+        {
+            if (index == 0) OpenSell();
+            else if (index == 1) OpenBuy();
+            else Close();
+        }
+
+        private void ApplyChoice(int hover)
+        {
+            for (int i = 0; i < _choiceButtons.Length; i++)
+            {
+                _choiceButtons[i].color = i == _choiceIndex ? Color.white : i == hover ? new Color(1f, 0.95f, 0.8f, 0.85f) : new Color(1f, 1f, 1f, 0.45f);
+            }
+        }
+
+        /// <summary>Vente : aucun rayon affiché ; achat : les quatre vitrines, centrées.</summary>
+        private void LayoutTabs()
+        {
+            for (int i = 0; i < _tabs.Length; i++)
+            {
+                bool shown = _buying && i > 0;
+                _tabs[i].gameObject.SetActive(shown);
+                if (shown) _tabs[i].rectTransform.anchoredPosition = new Vector2(-405f + (i - 1) * 270f, 384f);
             }
         }
 
@@ -310,7 +418,7 @@ namespace FishAndChill.UI
             _sellAll.gameObject.SetActive(tab == Tab.Sell);
             ApplyHover();
 
-            const string end = "   •   Tab ou clic : rayon   •   Échap : sortir";
+            string end = _buying ? "   •   Tab ou clic : rayon   •   Échap : retour" : "   •   Échap : retour";
             string browse = $"{KeyNames.Of(Key.A, "Q")} / {KeyNames.Of(Key.D, "D")} ou molette : objet précédent / suivant   •   Espace ou clic : acheter";
             switch (tab)
             {
@@ -468,6 +576,7 @@ namespace FishAndChill.UI
 
             if (_progress.BuyBait(bait))
             {
+                if (bait == FishAndChill.Story.IntroQuest.SecondBait(_progress)) FishAndChill.Story.IntroQuest.MarkBaitBought();
                 Say($"« Bonne pêche ! » À ta ligne : {bait.DisplayName}", Good);
                 return true;
             }
@@ -844,6 +953,33 @@ namespace FishAndChill.UI
             _help = AddText(panel.rectTransform, "Aide", 24, TextAnchor.MiddleCenter);
             _help.color = Muted;
             Place(_help.rectTransform, new Vector2(0f, -418f), new Vector2(1400f, 40f));
+
+            BuildChoice(root);
+        }
+
+        /// <summary>Le choix en parlant au marchand, en bas de l'écran comme une boîte de dialogue.</summary>
+        private void BuildChoice(RectTransform root)
+        {
+            Image box = UiFactory.Sliced(root, "Choix du marchand", _skin != null ? _skin.Panel : null, _skin != null ? Color.white : PanelColor);
+            _choice = box.gameObject;
+            UiFactory.Place(box.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-90f, 150f), new Vector2(1260f, 270f));   // au-dessus des icônes, à gauche de la minimap
+            UiFactory.TitlePlaque(box.rectTransform, _skin, "Le marchand", 30, new Vector2(-410f, 135f), new Vector2(360f, 64f), out _);
+
+            _choiceLine = UiFactory.Label(box.rectTransform, "Réplique", 30, TextAnchor.UpperLeft, new Color(0.96f, 0.94f, 0.88f));
+            _choiceLine.horizontalOverflow = HorizontalWrapMode.Wrap;
+            UiFactory.Center(_choiceLine.rectTransform, new Vector2(0f, 45f), new Vector2(1130f, 90f));
+
+            _choiceButtons = new Image[ChoiceTitles.Length];
+            for (int i = 0; i < ChoiceTitles.Length; i++)
+            {
+                UiFactory.TitlePlaque(box.rectTransform, _skin, $"{i + 1}. {ChoiceTitles[i]}", 30, new Vector2(-380f + i * 380f, -45f), new Vector2(320f, 64f), out RectTransform button);
+                _choiceButtons[i] = button.GetComponent<Image>();
+            }
+
+            Text help = UiFactory.Label(box.rectTransform, "Aide", 22, TextAnchor.MiddleCenter, new Color(0.70f, 0.76f, 0.82f));
+            help.text = $"{KeyNames.Of(Key.A, "Q")} / {KeyNames.Of(Key.D, "D")} : choisir   •   Espace ou clic : valider   •   Échap : partir";
+            UiFactory.Center(help.rectTransform, new Vector2(0f, -108f), new Vector2(1130f, 30f));
+            _choice.SetActive(false);
         }
 
         private void EnsureSellRows(int count)

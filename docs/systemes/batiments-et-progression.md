@@ -46,8 +46,11 @@
   le paillasson. L'intérieur est une pièce hors de l'île (`_interiorOrigin`, sol ajouté via
   `WorldMap.AddWalkableArea`), la caméra s'y cale (`CameraFollow.SetBoundsOverride`), et quatre caches de la couleur du fond recouvrent ce qui dépasse quand la pièce est plus petite que l'écran. **Pas de pêche dedans**
   (`FishingController.CanFishHere`).
-- **Marchand** (`UI/ShopMenu`) : grande fenêtre 1520×940 (canvas ordre 13) ; E devant le comptoir ouvre le menu (joueur `Locked`), cinq rayons
-  (**Tab** / Maj + Tab, gâchettes) : « Vendre » (liste du sac : 1, 2, 3… vend un poisson, V vend tout), puis « Cannes »,
+- **Marchand** (`UI/ShopMenu`) : E devant le comptoir ouvre d'abord un **choix** en bas de l'écran (bandeau « Le
+  marchand », une réplique, boutons « 1. Vendre », « 2. Acheter », « 3. Partir » ; Q / D, 1 2 3 ou souris, Espace / E
+  valide, Échap part). « Vendre » ouvre la fenêtre sur la vente seule (pas de rayons), « Acheter » sur les quatre
+  vitrines seules (Tab les parcourt) ; Échap ou un clic à côté revient au choix. Grande fenêtre 1520×940 (canvas ordre
+  13, joueur `Locked`), cinq rayons en tout : « Vendre » (liste du sac : 1, 2, 3… vend un poisson, V vend tout), puis « Cannes »,
   « Hameçons », « Appâts », « Sacs » en **vitrine** (`UI/ShopShowcase`, objets `ShowcaseEntry`, calculs `ShowcaseMath`
   testés) : un objet à la fois, en grand dans une scène éclairée (fond, socle à coussin de velours, râtelier où la canne
   se tient debout, flèches : dessins en volume `Editor/ShopDisplayArt`, `Art/UI/Vitrine/`, affichés ×3 ; l'objet flotte
@@ -193,7 +196,7 @@
   fermer ; `QuestJournal.Open(onglet)` pour les tests ; le sac ne s'ouvre pas par-dessus, `QuestJournal.Busy`). Trois
   onglets, chacun listant à gauche **seulement les quêtes récupérées** (en cours d'abord, terminées ensuite) et à droite
   la fiche de celle choisie (image, étapes cochées en or, « ??? » pour celles pas encore atteintes, note) ; modèle commun
-  `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = « Introduction » dès qu'on a rencontré le conservateur (rapporter `AquariumBuilding.IntroSpecies` = 3 espèces différentes ; le conservateur compte ce qui manque, puis annonce la suite), puis « Remplir l'aquarium » (une étape par salle, n / m espèces, sur deux colonnes au-delà de 6 étapes : `QuestJournal.PlaceStep`), puis les légendes (une quête par légende dès son premier
+  `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = « Introduction » dès qu'on a rencontré le conservateur (`Story/IntroQuest` : rapporter 3 espèces différentes, acheter le deuxième appât de la vitrine, « Asticots », avec l'argent des doublons, puis retourner voir le conservateur ; étapes gardées dans `VillagerMemory` ; pas de fragment d'artefact tant qu'elle est en cours ; à l'étape de l'appât, « Acheter » s'ouvre directement sur lui), puis « Remplir l'aquarium » (une étape par salle, n / m espèces, sur deux colonnes au-delà de 6 étapes : `QuestJournal.PlaceStep`), puis les légendes (une quête par légende dès son premier
   fragment : fragments, socle, réveil, combat) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
   étapes et la rangée des 10 perles) et « Les trésors du cartographe » dès qu'il a donné sa pelle (pelle, cartes n / 10, trésors n / 10, les lui montrer) ; **quotidiennes** = les commandes des
   habitants dès qu'on les a écoutées (poisson et zone, l'apporter, récompense ; servie : la suivante le lendemain).
