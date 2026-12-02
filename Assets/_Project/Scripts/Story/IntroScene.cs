@@ -194,6 +194,10 @@ namespace FishAndChill.Story
                 Curator, "Mais toi, la mer t'a amené ici. Et un pêcheur sur Mahana, ça ne s'était pas vu depuis longtemps.",
                 Curator, "Tiens, prends ma vieille canne. Elle dormait dans un placard... Elle sera mieux entre tes mains.",
                 null, "(Tu reçois une canne à pêche.)",
+                Curator, "Il te faudra aussi de quoi ranger tes prises et ton matériel. Prends ce vieux sac : il en a vu, des marées.",
+                null, "(Tu reçois un sac.)",
+                Curator, "Et voici une carte de l'île. Garde-la sur toi, comme ça tu ne te perdras pas.",
+                null, "(Tu reçois une carte de l'île.)",
                 Curator, "Si tu attrapes quelque chose, rapporte-le-moi : je l'installerai dans son bassin. Chaque poisson compte.",
                 null, "(Nouvelle quête : Remplir l'aquarium.)");
             _curator.EndScript(hall);
