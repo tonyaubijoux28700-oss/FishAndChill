@@ -151,7 +151,7 @@ namespace FishAndChill.UI
                     _bigPicture.color = Color.white;
                     UiFactory.Center(_bigPicture.rectTransform, new Vector2(0f, 120f), new Vector2(370f, 290f));
                     _name.text = "Carte au trésor";
-                    _note.text = "Trouve l'endroit de la croix, puis creuse : Espace, dos à l'eau. Si la terre sonne creux, tu n'es plus très loin.";
+                    _note.text = "Compare la carte au paysage : à l'endroit du trésor, une croix rouge est peinte au sol. Creuse dessus.";
                     break;
                 default:
                     _bigPicture.sprite = Dig != null ? Dig.TreasureSprite(_selected) : null;

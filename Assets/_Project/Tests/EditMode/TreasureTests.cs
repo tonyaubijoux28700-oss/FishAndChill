@@ -70,20 +70,32 @@ namespace FishAndChill.Tests
         }
 
         [Test]
-        public void Dig_FoundWarmOrNothing()
+        public void CanDig_OnlyOnTheCross()
         {
             Vector2 spot = new Vector2(10f, 10f);
-            Assert.AreEqual(DigOutcome.Found, TreasureRules.Dig(new Vector2(10.5f, 10.5f), spot));
-            Assert.AreEqual(DigOutcome.Warm, TreasureRules.Dig(new Vector2(14f, 10f), spot));
-            Assert.AreEqual(DigOutcome.Nothing, TreasureRules.Dig(new Vector2(30f, 10f), spot));
+            Assert.IsTrue(TreasureRules.CanDig(new Vector2(10.5f, 10.5f), spot));
+            Assert.IsTrue(TreasureRules.CanDig(new Vector2(11.2f, 10f), spot));
+            Assert.IsFalse(TreasureRules.CanDig(new Vector2(12f, 10f), spot));
+            Assert.IsFalse(TreasureRules.CanDig(new Vector2(30f, 10f), spot));
         }
 
         [Test]
-        public void Direction_InWords()
+        public void Shovel_PushesThenLifts_EachStroke()
         {
-            Assert.AreEqual("au nord", TreasureRules.Direction(Vector2.zero, new Vector2(0f, 5f)));
-            Assert.AreEqual("au sud-ouest", TreasureRules.Direction(Vector2.zero, new Vector2(-3f, -3f)));
-            Assert.AreEqual("à l'est", TreasureRules.Direction(Vector2.zero, new Vector2(4f, 0.5f)));
+            Assert.IsFalse(TreasureRules.ShovelLifted(0f));
+            Assert.IsTrue(TreasureRules.ShovelLifted(TreasureRules.StrokeSeconds * 0.6f));
+            Assert.IsFalse(TreasureRules.ShovelLifted(TreasureRules.StrokeSeconds * 1.1f));
+        }
+
+        [Test]
+        public void Hole_DeepensStrokeByStroke_AndIsFullAtTheEnd()
+        {
+            float first = TreasureRules.HoleDepth(0f);
+            Assert.Greater(first, 0f);
+            Assert.Less(first, 1f);
+            Assert.AreEqual(first, TreasureRules.HoleDepth(TreasureRules.StrokeSeconds * 0.9f));
+            Assert.Greater(TreasureRules.HoleDepth(TreasureRules.StrokeSeconds * 1.1f), first);
+            Assert.AreEqual(1f, TreasureRules.HoleDepth(TreasureRules.DigSeconds));
         }
     }
 }

@@ -11,8 +11,8 @@ namespace FishAndChill.World
     /// <summary>
     /// La chasse au trésor sur le terrain. Chaque zone cache un coffre à un endroit de terre ferme qu'on rejoint à pied
     /// depuis le ponton, tiré une fois pour toutes d'après la carte (toujours le même pour une même carte). Avec la carte
-    /// de la zone en poche, l'action (dos à l'eau) donne un coup de pelle : le coffre si l'on est sur la croix, sinon un
-    /// indice de direction quand on est tout près, ou rien. Sert aussi les dessins (cartes, trésors) à l'interface.
+    /// de la zone en poche, une croix rouge est peinte au sol à cet endroit ; dessus, « E : creuser » lance trois secondes
+    /// de pelletage, puis le coffre sort. On ne creuse nulle part ailleurs. Sert aussi les dessins (cartes, trésors) à l'interface.
     /// </summary>
     public sealed class TreasureDig : MonoBehaviour
     {
@@ -26,12 +26,13 @@ namespace FishAndChill.World
         [SerializeField] private Sprite _hole;
         [SerializeField] private Sprite _chestClosed;
         [SerializeField] private Sprite _chestOpen;
-        [SerializeField, Min(0.2f)] private float _digSeconds = 0.9f;
+        [SerializeField, Tooltip("La croix rouge peinte au sol, à l'endroit du trésor (visible avec la carte de la zone).")] private Sprite _markSprite;
 
         private readonly Dictionary<string, Vector2?> _spots = new Dictionary<string, Vector2?>();
         private readonly Dictionary<string, Sprite> _mapSprites = new Dictionary<string, Sprite>();
         private readonly List<GameObject> _holes = new List<GameObject>();
         private bool _digging;
+        private SpriteRenderer _mark;
 
         public static TreasureDig Instance { get; private set; }
 
@@ -41,12 +42,6 @@ namespace FishAndChill.World
 
         private void Start()
         {
-            if (_fishing != null)
-            {
-                Func<bool> before = _fishing.NoWaterAhead;
-                _fishing.NoWaterAhead = () => TryDig() || (before != null && before());
-            }
-
             if (_travel != null) _travel.Traveled += ClearHoles;
         }
 
@@ -166,66 +161,85 @@ namespace FishAndChill.World
             return sprite;
         }
 
-        // ---------- Le coup de pelle ----------
+        // ---------- La croix rouge et le pelletage ----------
 
         private string HereZone => _travel != null ? _travel.CurrentZoneId : null;
 
-        private bool TryDig()
+        /// <summary>L'endroit du trésor de la zone où l'on est, si l'on a sa carte et qu'il n'est pas encore déterré.</summary>
+        private Vector2? MarkedSpotHere()
         {
-            if (_digging || _player == null || _progress == null || _map == null || InteriorBuilding.Occupied != null) return false;
+            if (_progress == null || _map == null) return null;
             string zone = HereZone;
-            if (_progress.Treasures.StateOf(zone) != TreasureState.Mapped) return false;
-            Vector2 feet = _player.transform.position;
-            if (_map.IsWater(feet) || (_ice != null && _ice.IsIce(feet))) return false;
-            Vector2? spot = SpotOf(zone);
-            if (!spot.HasValue) return false;
-            StartCoroutine(Dig(zone, feet, spot.Value));
-            return true;
+            if (string.IsNullOrEmpty(zone) || _progress.Treasures.StateOf(zone) != TreasureState.Mapped) return null;
+            return SpotOf(zone);
         }
 
-        private IEnumerator Dig(string zone, Vector2 feet, Vector2 spot)
+        /// <summary>Le joueur est sur la croix rouge et peut creuser (E).</summary>
+        public bool PlayerCanDig
+        {
+            get
+            {
+                if (_digging || _player == null || _player.Locked || InteriorBuilding.Occupied != null) return false;
+                Vector2? spot = MarkedSpotHere();
+                return spot.HasValue && TreasureRules.CanDig(_player.transform.position, spot.Value);
+            }
+        }
+
+        private void Update()
+        {
+            // La croix rouge peinte au sol : seulement avec la carte de la zone, jusqu'à ce que le coffre soit sorti.
+            Vector2? spot = _digging ? null : MarkedSpotHere();
+            if (spot.HasValue && _markSprite != null && InteriorBuilding.Occupied == null)
+            {
+                if (_mark == null) _mark = NewSprite("Croix du trésor", spot.Value, _markSprite, -9);
+                _mark.transform.position = spot.Value;
+                _mark.gameObject.SetActive(true);
+            }
+            else if (_mark != null)
+            {
+                _mark.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>E sur la croix : le pêcheur creuse pendant quelques secondes, puis le coffre sort.</summary>
+        public void Dig()
+        {
+            if (!PlayerCanDig) return;
+            string zone = HereZone;
+            StartCoroutine(DigRoutine(zone, _player.transform.position));
+        }
+
+        private IEnumerator DigRoutine(string zone, Vector2 feet)
         {
             _digging = true;
             _player.Locked = true;
+            if (_mark != null) _mark.gameObject.SetActive(false);
+            PlayerAnimator animator = _player.GetComponent<PlayerAnimator>();
             Vector2 facing = _player.Facing.sqrMagnitude > 0f ? _player.Facing.normalized : Vector2.down;
             Vector2 at = feet + facing * 0.55f;
             SpriteRenderer hole = NewSprite("Trou de pelle", at, _hole, -8);
             _holes.Add(hole.gameObject);
-            if (_holes.Count > 10)
-            {
-                Destroy(_holes[0]);
-                _holes.RemoveAt(0);
-            }
 
-            // La pelle s'enfonce par à-coups : le trou se creuse en trois temps.
-            for (float t = 0f; t < _digSeconds; t += Time.deltaTime)
+            // Coups de pelle : enfoncée, puis levée avec sa motte ; le trou se creuse d'un cran à chaque coup.
+            for (float t = 0f; t < TreasureRules.DigSeconds; t += Time.deltaTime)
             {
-                float step = Mathf.Floor(t / _digSeconds * 3f + 1f) / 3f;
-                hole.transform.localScale = Vector3.one * Mathf.Lerp(0.4f, 1f, step) * (1f + Mathf.Sin(t * 30f) * 0.04f);
+                if (animator != null) animator.ActionPose = TreasureRules.ShovelLifted(t) ? FishingPose.DigLift : FishingPose.DigPush;
+                float depth = TreasureRules.HoleDepth(t);
+                hole.transform.localScale = Vector3.one * Mathf.Lerp(0.3f, 1f, depth) * (1f + Mathf.Sin(t * 30f) * 0.03f);
                 yield return null;
             }
 
+            if (animator != null) animator.ActionPose = FishingPose.None;
             hole.transform.localScale = Vector3.one;
-            DigOutcome outcome = TreasureRules.Dig(feet, spot);
-            if (outcome == DigOutcome.Found)
-            {
-                SpriteRenderer chest = NewSprite("Coffre déterré", at + new Vector2(0f, 0.1f), _chestClosed, 0);
-                _holes.Add(chest.gameObject);
-                yield return new WaitForSeconds(0.6f);
-                chest.sprite = _chestOpen;
-                yield return new WaitForSeconds(0.4f);
-                _progress.Treasures.DigUp(zone);
-                _player.Locked = false;
-                _digging = false;
-                _fishing.AnnounceTreasure(TreasureLore.IndexOf(zone));
-                yield break;
-            }
-
+            SpriteRenderer chest = NewSprite("Coffre déterré", at + new Vector2(0f, 0.1f), _chestClosed, 0);
+            _holes.Add(chest.gameObject);
+            yield return new WaitForSeconds(0.6f);
+            chest.sprite = _chestOpen;
+            yield return new WaitForSeconds(0.4f);
+            _progress.Treasures.DigUp(zone);
             _player.Locked = false;
             _digging = false;
-            _fishing.ShowIdleMessage(outcome == DigOutcome.Warm
-                ? $"La terre sonne creux par ici... la croix doit être un peu plus loin, {TreasureRules.Direction(feet, spot)}."
-                : $"Rien que de la terre. Compare ta carte au paysage ({UI.KeyNames.Of(UnityEngine.InputSystem.Key.E, "E")} : sac, onglet Trésors).");
+            _fishing.AnnounceTreasure(TreasureLore.IndexOf(zone));
         }
 
         private SpriteRenderer NewSprite(string label, Vector2 at, Sprite sprite, int order)

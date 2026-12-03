@@ -236,10 +236,17 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   (`UI/TreasureMapArt`) est tracée au runtime d'après la vraie côte : parchemin, terre hachurée, ponton, rose des vents,
   croix rouge. **L'endroit du coffre** est tiré au runtime par `TreasureDig.FindSpot` : terre ferme accessible à pied
   depuis le ponton (parcours case par case), à plus de 10 cases de l'arrivée, de préférence à 2 à 4 cases d'une rive,
-  jamais sur la glace de la banquise ; graine = la zone (toujours le même pour une même carte). **Creuser** : carte de la
-  zone en poche, l'action sans eau devant soi donne un coup de pelle (chaîné avec le perçage de la glace) ; à
-  ≤ 1,1 case de la croix le coffre sort (fermé puis ouvert) et le trésor rejoint la collection (`AnnounceTreasure` →
-  carte « Trésor déterré ! ») ; à ≤ 6 cases, « la terre sonne creux » et la direction (« au nord-est ») ; sinon rien.
+  jamais sur la glace de la banquise ; graine = la zone (toujours le même pour une même carte). **Croix rouge au sol** :
+  carte de la zone en poche (trésor pas encore déterré), une grande croix rouge de pirate est peinte par terre à
+  l'endroit du coffre (`TreasureArt.TreasureMark`, `Croix_Tresor.png`, champ `_markSprite`, montrée par
+  `TreasureDig.Update`). **Creuser** : on ne creuse **que sur la croix** (≤ 1,3 case, `TreasureRules.CanDig`) ;
+  l'aide « E : creuser » s'affiche (`InventoryHud.UpdatePrompt`, avant la caresse de l'animal et le sac) et E lance
+  **3 s de pelletage** (`TreasureRules.DigSeconds`) : le pêcheur alterne pelle enfoncée et pelle levée avec sa motte
+  (`FishingPose.DigPush` / `DigLift`, dessinées par `CharacterPainter.DrawDigFront` / `DrawDigSide` dans les 4
+  directions, posées par `PlayerAnimator.ActionPose` qui passe avant les poses de pêche), un coup toutes les 0,75 s, et
+  le trou se creuse d'un cran à chaque coup ; puis le coffre sort (fermé puis ouvert) et le trésor rejoint la
+  collection (`AnnounceTreasure` → carte « Trésor déterré ! »). Plus de coup de pelle à l'aveugle ni d'indice
+  « la terre sonne creux ».
   Les **10 trésors** (un par zone) : pendentif tiki en or (Mahana), pièce française en argent (Annecy), écaille de Yara
   (Amazone), oeuf de Jorogumo (Izu), corail préhistorique (Grande Barrière), poudre d'or (Maldives), crâne de monstre
   (Squelettes), violon Hardanger de Fossegrim (Fjords), queue du dragon (Ha Long), fossile gelé (Banquise). Onglet

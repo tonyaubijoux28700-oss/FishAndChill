@@ -115,7 +115,7 @@ namespace FishAndChill.Player
 
         // ---------- Toile : couleur de base + lumière par pixel (y compté depuis le HAUT) ----------
 
-        private enum Part { None, Hat, Hair, Skin, Shirt, Shorts, Sandal }
+        private enum Part { None, Hat, Hair, Skin, Shirt, Shorts, Sandal, Tool }
 
         private sealed class Canvas
         {
@@ -315,6 +315,10 @@ namespace FishAndChill.Player
                 // Les deux bras tendus au-dessus de la tête.
                 DrawArmRaised(c, p, 2, -0.7f);
                 DrawArmRaised(c, p, 13, 0.7f);
+            }
+            else if (pose == FishingPose.DigLift || pose == FishingPose.DigPush)
+            {
+                DrawDigFront(c, p, pose == FishingPose.DigLift, back);
             }
             else if (pose != FishingPose.None)
             {
@@ -1198,6 +1202,10 @@ namespace FishAndChill.Player
             {
                 DrawArmSide(c, p, frame);
             }
+            else if (pose == FishingPose.DigLift || pose == FishingPose.DigPush)
+            {
+                DrawDigSide(c, p, pose == FishingPose.DigLift);
+            }
             else if (pose != FishingPose.Cast)
             {
                 DrawFishingArmSide(c, p, pose);
@@ -1234,6 +1242,96 @@ namespace FishAndChill.Player
             }
 
             return image;
+        }
+
+        private static readonly Color ShovelWood = new Color(0.60f, 0.42f, 0.24f);
+        private static readonly Color ShovelIron = new Color(0.70f, 0.72f, 0.76f);
+        private static readonly Color DugEarth = new Color(0.48f, 0.34f, 0.20f);
+
+        /// <summary>Un pixel de pelle (bois, fer ou terre) ; de dos, seulement là où le corps ne le cache pas.</summary>
+        private static void Tool(Canvas c, int x, int y, Color color, float light, bool behind = false)
+        {
+            if (behind && c.Filled(x, y)) return;
+            c.Set(x, y, color, Part.Tool, light);
+        }
+
+        /// <summary>
+        /// De face (ou de dos), la pelle tenue à droite du corps à deux mains : enfoncée dans le sol (lame aux pieds,
+        /// mains sur le manche) ou levée avec sa motte de terre (lame à hauteur de ventre). De dos, on ne voit dépasser
+        /// que le haut du manche au-dessus de l'épaule et les coudes.
+        /// </summary>
+        private static void DrawDigFront(Canvas c, Palette p, bool lift, bool back)
+        {
+            int shift = lift ? -4 : 0;   // tout remonte quand la pelle se lève
+            DrawArmShort(c, p, 2, back ? 15 : 16 + shift / 2, -0.7f, false);
+            DrawArmShort(c, p, 13, back ? 14 : 15 + shift / 2, 0.7f, !back);
+            if (back)
+            {
+                for (int y = 9 + shift; y <= 12; y++) Tool(c, 13, y, ShovelWood, y == 9 + shift ? 1.1f : 0.9f, behind: true);
+                Tool(c, 12, 9 + shift, ShovelWood, 1f, behind: true);
+                Tool(c, 14, 9 + shift, ShovelWood, 0.8f, behind: true);
+                return;
+            }
+
+            // Le manche, sa poignée en T et la lame de fer.
+            for (int y = 12 + shift; y <= 20 + shift; y++) Tool(c, 14, y, ShovelWood, 0.95f);
+            Tool(c, 13, 12 + shift, ShovelWood, 1.05f);
+            Tool(c, 15, 12 + shift, ShovelWood, 0.85f);
+            for (int y = 21 + shift; y <= 23 + shift && y <= 23; y++)
+            {
+                for (int x = 13; x <= 15; x++) Tool(c, x, y, ShovelIron, x == 13 ? 1.15f : x == 15 ? 0.8f : 1f);
+            }
+
+            if (lift)
+            {
+                // La motte de terre posée sur la lame.
+                foreach (int x in new[] { 13, 14, 15 }) Tool(c, x, 16, DugEarth, x == 14 ? 1.1f : 0.9f);
+                Tool(c, 14, 15, DugEarth, 1.05f);
+            }
+
+            // La main gauche traverse devant le ventre pour tenir le bas du manche.
+            int handY = 17 + shift / 2;
+            for (int x = 3; x <= 13; x++) c.Set(x, x < 6 ? handY - 1 : handY, p.Skin, Part.Skin, x > 11 ? 1.1f : 0.95f);
+        }
+
+        /// <summary>
+        /// De profil (regard vers la droite), la pelle devant soi : enfoncée en biais dans le sol, ou levée en avant avec
+        /// sa motte de terre au bout. Les deux mains tiennent le manche.
+        /// </summary>
+        private static void DrawDigSide(Canvas c, Palette p, bool lift)
+        {
+            bool bareArms = p.Top == TopTank;
+            c.Cylinder(7, 13, 8, 15, bareArms ? p.Skin : p.Shirt, bareArms ? Part.Skin : Part.Shirt, roundTop: true, lightOffset: 0.05f);
+            if (!lift)
+            {
+                // Le manche en biais, de la poignée près du menton à la lame plantée devant les pieds.
+                int[,] handle = { { 11, 12 }, { 12, 13 }, { 12, 14 }, { 12, 15 }, { 13, 16 }, { 13, 17 }, { 13, 18 }, { 14, 19 }, { 14, 20 } };
+                for (int i = 0; i < handle.GetLength(0); i++) Tool(c, handle[i, 0], handle[i, 1], ShovelWood, 1f - i * 0.02f);
+                Tool(c, 10, 12, ShovelWood, 1.05f);
+                Tool(c, 12, 12, ShovelWood, 0.9f);
+                for (int y = 21; y <= 23; y++)
+                {
+                    for (int x = 13; x <= 15; x++) Tool(c, x, y, ShovelIron, x == 13 ? 1.15f : 0.9f);
+                }
+
+                c.Set(9, 15, p.Skin, Part.Skin, 1f);
+                c.Set(10, 15, p.Skin, Part.Skin, 1.05f);
+                c.Set(11, 14, p.Skin, Part.Skin, 1.1f);   // main du haut
+                c.Set(12, 17, p.Skin, Part.Skin, 0.9f);   // main du bas
+                return;
+            }
+
+            // Pelle levée : manche presque à plat vers l'avant, lame en l'air chargée de terre.
+            int[,] lifted = { { 9, 16 }, { 10, 15 }, { 11, 15 }, { 12, 14 }, { 13, 14 }, { 14, 13 } };
+            for (int i = 0; i < lifted.GetLength(0); i++) Tool(c, lifted[i, 0], lifted[i, 1], ShovelWood, 1f);
+            for (int y = 11; y <= 13; y++) Tool(c, 15, y, ShovelIron, 1.1f);
+            Tool(c, 14, 12, ShovelIron, 1f);
+            Tool(c, 15, 10, DugEarth, 1.1f);
+            Tool(c, 14, 11, DugEarth, 1f);
+            Tool(c, 14, 10, DugEarth, 0.95f);
+            c.Set(9, 15, p.Skin, Part.Skin, 1f);
+            c.Set(10, 14, p.Skin, Part.Skin, 1.05f);   // main du bas
+            c.Set(12, 13, p.Skin, Part.Skin, 1.1f);    // main du haut
         }
 
         /// <summary>De profil, la canne tenue devant : bras tendu, la main au niveau du ventre ; en tournant le moulinet,

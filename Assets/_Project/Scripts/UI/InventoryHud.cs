@@ -203,8 +203,9 @@ namespace FishAndChill.UI
                 }
                 else if (!IsOpen && InteractInput.PressedThisFrame() && CanOpenNow())
                 {
-                    // Tourné vers son animal, E le caresse ; sinon E ouvre le sac.
-                    if (_pet != null && _pet.PlayerCanPet) _pet.Pet();
+                    // Sur la croix d'un trésor, E creuse ; tourné vers son animal, E le caresse ; sinon E ouvre le sac.
+                    if (TreasureDig.Instance != null && TreasureDig.Instance.PlayerCanDig) TreasureDig.Instance.Dig();
+                    else if (_pet != null && _pet.PlayerCanPet) _pet.Pet();
                     else Open();
                 }
                 else if (IsOpen)
@@ -532,6 +533,11 @@ namespace FishAndChill.UI
             {
                 _prompt.gameObject.SetActive(true);
                 _prompt.text = "Haut : regarder de près";
+            }
+            else if (TreasureDig.Instance != null && TreasureDig.Instance.PlayerCanDig && !IsOpen && _toastTimer <= 0f && CanOpenNow())
+            {
+                _prompt.gameObject.SetActive(true);
+                _prompt.text = $"{KeyNames.Of(Key.E, "E")} : creuser";
             }
             else if (_pet != null && _pet.PlayerCanPet && !IsOpen && _toastTimer <= 0f && CanOpenNow())
             {

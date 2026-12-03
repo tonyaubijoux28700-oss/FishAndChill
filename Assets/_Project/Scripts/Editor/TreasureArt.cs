@@ -354,6 +354,28 @@ namespace FishAndChill.Editor
             return cv.Finish(C(0.12f, 0.08f, 0.04f), 0.4f);
         }
 
+        /// <summary>
+        /// La marque du trésor, visible au sol seulement avec la carte de la zone : une grande croix rouge peinte par terre,
+        /// comme sur les cartes de pirates.
+        /// </summary>
+        public static Color[,] TreasureMark()
+        {
+            // Deux grands coups de peinture rouge en croix, vus un peu à plat, aux bords irréguliers comme un pinceau.
+            var cv = new VolumeCanvas(32, 22);
+            Color red = C(0.80f, 0.12f, 0.10f);
+            Func<float, float, bool> Stroke(float x0, float y0, float x1, float y1) => (x, y) =>
+            {
+                Vector2 a = new Vector2(x0, y0), b = new Vector2(x1, y1), q = new Vector2(x, y);
+                float t = Mathf.Clamp01(Vector2.Dot(q - a, b - a) / (b - a).sqrMagnitude);
+                float width = 2.4f - Mathf.Abs(t - 0.5f) * 1.6f + (Hash(Mathf.RoundToInt(x), Mathf.RoundToInt(y), 3) - 0.5f) * 0.9f;
+                return Vector2.Distance(q, Vector2.Lerp(a, b, t)) < width;
+            };
+            Color Brush(int x, int y, Color c) => Hash(x, y, 5) > 0.82f ? VolumeCanvas.Darker(c, 0.82f) : Hash(x, y, 8) > 0.9f ? C(0.92f, 0.26f, 0.20f) : c;
+            cv.Piece(Stroke(4f, 4f, 28f, 18f), red, 1.2f, Brush, castShadow: 0f);
+            cv.Piece(Stroke(28f, 4f, 4f, 18f), red, 1.2f, Brush, castShadow: 0f);
+            return cv.Finish(C(0.40f, 0.06f, 0.05f), 0.4f);   // liseré rouge sombre : de la peinture, pas un objet
+        }
+
         /// <summary>La pelle du cartographe : manche de bois en poignée en T, lame de fer usée.</summary>
         public static Color[,] Shovel()
         {

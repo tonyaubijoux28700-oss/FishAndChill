@@ -40,10 +40,11 @@ namespace FishAndChill.Player
             }
 
             SpriteDirection direction = DirectionOf(_movement.Facing);
-            if (Pose != FishingPose.None && _fishing != null && _fishing[(int)direction][(int)Pose] != null)
+            FishingPose shown = ActionPose != FishingPose.None ? ActionPose : Pose;
+            if (shown != FishingPose.None && _fishing != null && _fishing[(int)direction][(int)shown] != null)
             {
-                // En train de pêcher : la pose donnée par l'affichage de la pêche remplace la marche et l'attente.
-                _renderer.sprite = _fishing[(int)direction][(int)Pose];
+                // En train de pêcher ou de creuser : la pose remplace la marche et l'attente.
+                _renderer.sprite = _fishing[(int)direction][(int)shown];
                 _walkTime = 0f;
                 _idleTime = 0f;
                 return;
@@ -76,6 +77,9 @@ namespace FishAndChill.Player
 
         /// <summary>Pose de pêche à montrer (<see cref="FishingPose.None"/> : marche et attente habituelles).</summary>
         public FishingPose Pose { get; set; }
+
+        /// <summary>Pose d'une action hors pêche (la pelle de la chasse au trésor) : passe avant <see cref="Pose"/>, que la pêche réécrit à chaque image.</summary>
+        public FishingPose ActionPose { get; set; }
 
         /// <summary>Apparence actuelle (null tant que le pêcheur n'est pas habillé).</summary>
         public CharacterLook Look { get; private set; }

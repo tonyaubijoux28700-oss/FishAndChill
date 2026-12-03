@@ -217,7 +217,7 @@ namespace FishAndChill.Editor
                         {
                             "Prends ma pelle. Mes vieux bras ne creusent plus.",
                             "Mes cartes, je les ai jetées à la mer, roulées dans des bouteilles. Pêche-les : une par pays, une croix sur chacune.",
-                            "Va à la croix, dos à l'eau, et creuse. Si la terre sonne creux, tu chauffes. Rapporte-moi les dix trésors.",
+                            "Là où est le trésor, les vieux pirates ont peint une croix rouge par terre. Creuse dessus. Rapporte-moi les dix trésors.",
                         },
                         Daily = new[]
                         {

@@ -73,7 +73,7 @@ namespace FishAndChill.Fishing
             UiFactory.Center(_picture.rectTransform, new Vector2(0f, 95f), new Vector2(528f, 330f));
             _halo.gameObject.SetActive(false);
             _name.text = zoneName;
-            _note.text = "Roulée dans la bouteille, une carte de la zone avec une croix rouge. Va à la croix et creuse : Espace, dos à l'eau.";
+            _note.text = "Roulée dans la bouteille, une carte de la zone avec une croix rouge. Sur place, la même croix est peinte au sol : creuse dessus.";
             _footer.text = (coins > 0 ? $"+{coins} pièces   •   " : string.Empty) + "Rangée dans ton sac (onglet Trésors)   •   Espace : continuer";
             Open();
         }

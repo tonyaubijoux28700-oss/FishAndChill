@@ -8,7 +8,8 @@ using UnityEngine;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// La chasse au trésor dans la scène : dessins des dix trésors, du coffre et du trou de pelle (<c>Art/UI/Tresors/</c>),
+    /// La chasse au trésor dans la scène : dessins des dix trésors, du coffre, du trou de pelle et de la croix rouge peinte
+    /// au sol (<c>Art/UI/Tresors/</c>),
     /// et le <see cref="TreasureDig"/> sur l'objet « Partie », relié à la pêche, au joueur, à la carte, au voyage et à la
     /// banquise (où l'on ne creuse que dans la neige).
     /// </summary>
@@ -28,6 +29,7 @@ namespace FishAndChill.Editor
             Sprite hole = PixelArt.Save($"{Folder}/Trou_Pelle.png", TreasureArt.DugHole(), VolumeCanvas.PixelsPerUnit, new Vector2(0.43f, 0.4f));
             Sprite closed = PixelArt.Save($"{Folder}/Coffre_Ferme.png", TreasureArt.Chest(false), VolumeCanvas.PixelsPerUnit, new Vector2(0.5f, 0.08f));
             Sprite open = PixelArt.Save($"{Folder}/Coffre_Ouvert.png", TreasureArt.Chest(true), VolumeCanvas.PixelsPerUnit, new Vector2(0.5f, 0.08f));
+            Sprite mark = PixelArt.Save($"{Folder}/Croix_Tresor.png", TreasureArt.TreasureMark(), VolumeCanvas.PixelsPerUnit, new Vector2(0.5f, 0.5f));
 
             var dig = partie.GetComponent<TreasureDig>();
             if (dig == null) dig = partie.AddComponent<TreasureDig>();
@@ -44,6 +46,7 @@ namespace FishAndChill.Editor
             so.FindProperty("_hole").objectReferenceValue = hole;
             so.FindProperty("_chestClosed").objectReferenceValue = closed;
             so.FindProperty("_chestOpen").objectReferenceValue = open;
+            so.FindProperty("_markSprite").objectReferenceValue = mark;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
     }
