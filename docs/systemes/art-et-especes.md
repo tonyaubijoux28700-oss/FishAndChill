@@ -16,7 +16,7 @@
     sable (coquillage, étoile de mer), herbe (hibiscus, frangipanier), variantes choisies par `CellHash` ;
     cocotiers 32×40 sur la Tilemap `Décor` en tri individuel, même ordre que le joueur ;
   - tri par profondeur : Renderer2D en *Custom Axis* (0, 1, 0) — plus au nord = dessiné derrière ;
-  - pêcheur 16×24, pivot **aux pieds**, 4 directions × 3 images (`CharacterArt.cs` → `Art/Characters/`), animé par `PlayerAnimator`.
+  - pêcheur 16×24, pivot **aux pieds**, 4 directions × 3 images (`CharacterArt.cs` → `Art/Characters/`), animé par `PlayerAnimator`. **Poses de pêche** (`Player/FishingPose`, `CharacterPainter.Fishing`, construites pour le joueur seul par `CharacterSprites.BuildFishing`) : canne tenue, bras levé au début du lancer, moulinet sur deux images (penché en arrière de profil), joie de face pendant la carte de prise et 1,2 s après ; choisies par `Fishing/FishingPoseRules` (testé) et posées par `FishingPrototypeView` sur `PlayerAnimator.Pose`.
     Même style que les poissons : formes rondes éclairées par paliers (`DetailedFish.Shade`), contour sélectif
     partagé (`PixelArt.SelectiveOutline`), ombre douce au sol. Le marchand est dessiné de la même façon
     (`CharacterArt.Merchant`, appelé par `ShopArt.Merchant`). Nouveau personnage = même `Canvas` de `CharacterArt` ;

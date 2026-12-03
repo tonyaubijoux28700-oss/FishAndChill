@@ -39,7 +39,17 @@ namespace FishAndChill.Player
                 return;
             }
 
-            Sprite[] frames = FramesFor(DirectionOf(_movement.Facing));
+            SpriteDirection direction = DirectionOf(_movement.Facing);
+            if (Pose != FishingPose.None && _fishing != null && _fishing[(int)direction][(int)Pose] != null)
+            {
+                // En train de pêcher : la pose donnée par l'affichage de la pêche remplace la marche et l'attente.
+                _renderer.sprite = _fishing[(int)direction][(int)Pose];
+                _walkTime = 0f;
+                _idleTime = 0f;
+                return;
+            }
+
+            Sprite[] frames = FramesFor(direction);
             if (frames == null || frames.Length == 0)
             {
                 return;
@@ -62,6 +72,11 @@ namespace FishAndChill.Player
             if (_movement.IsMoving || _movement.LastInput != Vector2.zero) _idleTime = 0f;
         }
 
+        private Sprite[][] _fishing;
+
+        /// <summary>Pose de pêche à montrer (<see cref="FishingPose.None"/> : marche et attente habituelles).</summary>
+        public FishingPose Pose { get; set; }
+
         /// <summary>Apparence actuelle (null tant que le pêcheur n'est pas habillé).</summary>
         public CharacterLook Look { get; private set; }
 
@@ -75,6 +90,7 @@ namespace FishAndChill.Player
             _left = sprites.Left;
             _right = sprites.Right;
             _idle = sprites.Idle;
+            _fishing = CharacterSprites.BuildFishing(look);
             if (_renderer == null)
             {
                 _renderer = GetComponent<SpriteRenderer>();

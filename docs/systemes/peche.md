@@ -17,7 +17,7 @@
   éclaboussures du combat). **Eau vivante** (`Fishing/WaterSplashes`, grains d'un pixel) : au plouf, gerbe de gouttes et
   bouchon qui s'enfonce puis rebondit ; posé, il flotte à moitié sous une ligne d'eau claire ; à la touche, il plonge
   d'un coup avec bulles et éclaboussure ; au combat, sillage d'écume en V, petites gerbes, canne qui plie en arc et fil
-  qui vibre (`PixelPolyline.DrawCurve`, `vibration`), plus fort et rougissant avec la tension d'un poisson lourd. Jauge du QTE avec la charte (cadre, bandeau « Ferre-le ! », barre d'eau, zone verte,
+  qui vibre (`PixelPolyline.DrawCurve`, `vibration`), plus fort et rougissant avec la tension d'un poisson lourd. Le pêcheur prend des poses de pêche (voir `art-et-especes.md`). Jauge du QTE avec la charte (cadre, bandeau « Ferre-le ! », barre d'eau, zone verte,
   aiguille, pastilles réussites/ratés, flash et secousse), placée du côté opposé au bouchon.
 - **Première pêche guidée** (quête « Introduction », `Story/IntroQuest.Guiding` : sac et aquarium vides, rien encore
   pêché) : un cadre en bas de l'écran, entre les icônes et la minimap (`FishingPrototypeView.BuildGuide` / `UpdateGuide`),

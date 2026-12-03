@@ -44,6 +44,28 @@ namespace FishAndChill.Player
             return result;
         }
 
+        /// <summary>
+        /// Les poses de pêche du pêcheur (<see cref="FishingPose"/>), seulement pour le joueur : [direction][pose],
+        /// direction dans l'ordre de <see cref="SpriteDirection"/>, pose 0 (<see cref="FishingPose.None"/>) laissée vide.
+        /// </summary>
+        public static Sprite[][] BuildFishing(CharacterLook look)
+        {
+            var directions = (SpriteDirection[])System.Enum.GetValues(typeof(SpriteDirection));
+            var poses = (FishingPose[])System.Enum.GetValues(typeof(FishingPose));
+            var result = new Sprite[directions.Length][];
+            foreach (SpriteDirection direction in directions)
+            {
+                result[(int)direction] = new Sprite[poses.Length];
+                foreach (FishingPose pose in poses)
+                {
+                    if (pose == FishingPose.None) continue;
+                    result[(int)direction][(int)pose] = ToSprite(CharacterPainter.Fishing(look, direction, pose), $"Peche_{direction}_{pose}");
+                }
+            }
+
+            return result;
+        }
+
         /// <summary>Une image (tableau [x, y], y depuis le bas) en sprite.</summary>
         public static Sprite ToSprite(Color[,] pixels, string name)
         {

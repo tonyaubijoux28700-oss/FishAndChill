@@ -270,7 +270,28 @@ namespace FishAndChill.Player
         /// <summary>Une pose d'attente, de face (<see cref="IdleLookLeft"/>…).</summary>
         public static Color[,] Idle(CharacterLook look, NpcExtras extras, int pose) => DrawFront(new Palette(look) { Extras = extras }, 0, false, pose);
 
-        private static Color[,] DrawFront(Palette p, int frame, bool back, int idle = -1)
+        /// <summary>
+        /// Une pose de pêche (<see cref="FishingPose"/>) dans une direction : la canne est tenue à droite du corps de face
+        /// et de dos, devant lui de profil. La joie d'une prise se fait toujours de face.
+        /// </summary>
+        public static Color[,] Fishing(CharacterLook look, SpriteDirection direction, FishingPose pose)
+        {
+            var p = new Palette(look);
+            if (pose == FishingPose.Cheer || direction == SpriteDirection.Down)
+            {
+                return DrawFront(p, 0, false, -1, pose);
+            }
+
+            if (direction == SpriteDirection.Up)
+            {
+                return DrawFront(p, 0, true, -1, pose);
+            }
+
+            Color[,] side = DrawSide(p, 0, pose);
+            return direction == SpriteDirection.Left ? PixelShading.MirrorX(side) : side;
+        }
+
+        private static Color[,] DrawFront(Palette p, int frame, bool back, int idle = -1, FishingPose pose = FishingPose.None)
         {
             var c = new Canvas();
 
@@ -295,6 +316,10 @@ namespace FishAndChill.Player
                 DrawArmRaised(c, p, 2, -0.7f);
                 DrawArmRaised(c, p, 13, 0.7f);
             }
+            else if (pose != FishingPose.None)
+            {
+                DrawFishingArmsFront(c, p, pose, back);
+            }
             else
             {
                 DrawArmFront(c, p, 2, frame == 1 ? -1 : 0, -0.7f);
@@ -312,11 +337,29 @@ namespace FishAndChill.Player
             {
                 c.Ellipse(8f, 10.2f, 3.75f, 3.1f, p.Skin, Part.Skin);
                 DrawFace(c, p, idle);
+                if (pose == FishingPose.Cheer)
+                {
+                    // Yeux plissés de joie et bouche grande ouverte.
+                    foreach (int x in new[] { 6, 9 })
+                    {
+                        c.Flat(x, 9, p.Skin, Part.Skin);
+                        c.Flat(x, 10, Color.Lerp(p.Skin, Eye, 0.75f), Part.Skin);
+                    }
+
+                    c.Flat(7, 12, new Color(0.40f, 0.12f, 0.12f), Part.Skin);
+                    c.Flat(8, 12, new Color(0.40f, 0.12f, 0.12f), Part.Skin);
+                }
+
                 DecorateTopFront(c, p);
                 DrawHairFront(c, p);
             }
 
             DrawHatFront(c, p, back);
+            if (pose == FishingPose.Cast || pose == FishingPose.Cheer)
+            {
+                DrawArmRaised(c, p, 13, 0.7f);   // le bras levé passe devant le bord du chapeau
+            }
+
             if (idle == IdleStretch)
             {
                 // Les bras tendus passent devant le bord du chapeau.
@@ -751,6 +794,65 @@ namespace FishAndChill.Player
             }
         }
 
+        /// <summary>
+        /// Bras de face (ou de dos) pendant la pêche. La canne est tenue à droite : bras plié (main à hauteur de ventre),
+        /// ou levé pour armer le lancer et de joie. En tournant le moulinet, la main gauche passe devant le ventre et
+        /// monte et descend d'un pixel ; de dos, on ne voit que les coudes qui bougent.
+        /// </summary>
+        private static void DrawFishingArmsFront(Canvas c, Palette p, FishingPose pose, bool back)
+        {
+            bool reeling = pose == FishingPose.ReelA || pose == FishingPose.ReelB;
+            if (pose == FishingPose.Cast || pose == FishingPose.Cheer)
+            {
+                DrawArmRaised(c, p, 13, 0.7f);
+            }
+            else
+            {
+                DrawArmShort(c, p, 13, back ? 15 : 16, 0.7f, !back);
+            }
+
+            if (!reeling)
+            {
+                DrawArmFront(c, p, 2, 0, -0.7f);
+                return;
+            }
+
+            int crank = pose == FishingPose.ReelA ? 0 : 1;
+            if (back)
+            {
+                DrawArmShort(c, p, 2, 15 - crank, -0.7f, false);
+                return;
+            }
+
+            DrawArmShort(c, p, 2, 15, -0.7f, false);
+            int[] forearm = { 3, 4, 5, 6, 7, 8, 9, 10 };
+            foreach (int x in forearm)
+            {
+                c.Set(x, x < 5 ? 16 : 17, p.Skin, Part.Skin, 0.95f);
+            }
+
+            c.Set(11, 16 + crank, p.Skin, Part.Skin, 1.1f);   // la main sur la manivelle
+            c.Set(12, 16 + crank, p.Skin, Part.Skin, 1f);
+        }
+
+        /// <summary>Bras plié vers l'avant : plus court, la main (si on la voit) à la rangée <paramref name="handY"/>.</summary>
+        private static void DrawArmShort(Canvas c, Palette p, int x, int handY, float side, bool showHand)
+        {
+            bool bareArms = p.Top == TopTank;
+            for (int y = 13; y <= handY; y++)
+            {
+                bool sleeve = y <= 15 && !bareArms;
+                bool hand = showHand && y == handY;
+                float light = side < 0 ? (hand ? 1.1f : 1f) : (hand ? 0.9f : 0.72f);
+                c.Set(x, y, sleeve ? p.Shirt : p.Skin, sleeve ? Part.Shirt : Part.Skin, light);
+            }
+
+            if (!bareArms && handY >= 15)
+            {
+                c.Paint(x, 15, Color.Lerp(p.Shirt, Color.white, 0.25f), Part.Shirt);
+            }
+        }
+
         private static void DrawLegFront(Canvas c, Palette p, int x, bool lifted, bool strapRight)
         {
             int bottom = lifted ? 22 : 23;
@@ -1023,7 +1125,7 @@ namespace FishAndChill.Player
 
         // ---------- Profil (regarde vers la droite) ----------
 
-        private static Color[,] DrawSide(Palette p, int frame)
+        private static Color[,] DrawSide(Palette p, int frame, FishingPose pose = FishingPose.None)
         {
             var c = new Canvas();
 
@@ -1092,7 +1194,15 @@ namespace FishAndChill.Player
                 c.Paint(9, 13, Color.Lerp(p.Shirt, Color.white, 0.4f), Part.Shirt);
             }
 
-            DrawArmSide(c, p, frame);
+            if (pose == FishingPose.None)
+            {
+                DrawArmSide(c, p, frame);
+            }
+            else if (pose != FishingPose.Cast)
+            {
+                DrawFishingArmSide(c, p, pose);
+            }
+
             if (p.Top == TopStriped)
             {
                 Stripes(c, p);
@@ -1112,7 +1222,80 @@ namespace FishAndChill.Player
             }
 
             DrawHatSide(c, p);
-            return Finish(c, p, side: true, back: false);
+            if (pose == FishingPose.Cast)
+            {
+                DrawCastArmSide(c, p);   // le bras levé derrière la tête passe devant le chapeau
+            }
+
+            Color[,] image = Finish(c, p, side: true, back: false);
+            if (pose == FishingPose.ReelA || pose == FishingPose.ReelB)
+            {
+                LeanBack(image);
+            }
+
+            return image;
+        }
+
+        /// <summary>De profil, la canne tenue devant : bras tendu, la main au niveau du ventre ; en tournant le moulinet,
+        /// la main du fond passe d'un pixel à l'autre sous la canne.</summary>
+        private static void DrawFishingArmSide(Canvas c, Palette p, FishingPose pose)
+        {
+            bool bareArms = p.Top == TopTank;
+            for (int y = 13; y <= 15; y++)
+            {
+                c.Darken(6, y, 0.15f);
+            }
+
+            c.Cylinder(7, 13, 8, 15, bareArms ? p.Skin : p.Shirt, bareArms ? Part.Skin : Part.Shirt, roundTop: true, lightOffset: 0.05f);
+            if (!bareArms)
+            {
+                c.Paint(7, 15, Color.Lerp(p.Shirt, Color.white, 0.25f), Part.Shirt);
+                c.Paint(8, 15, Color.Lerp(p.Shirt, Color.white, 0.25f), Part.Shirt);
+            }
+
+            c.Set(9, 15, p.Skin, Part.Skin, 1f);
+            c.Set(10, 15, p.Skin, Part.Skin, 1.05f);
+            c.Set(11, 14, p.Skin, Part.Skin, 1.1f);
+            if (pose == FishingPose.ReelA)
+            {
+                c.Set(9, 16, p.Skin, Part.Skin, 0.8f);
+            }
+            else if (pose == FishingPose.ReelB)
+            {
+                c.Set(10, 17, p.Skin, Part.Skin, 0.8f);
+            }
+        }
+
+        /// <summary>De profil, le bras levé en arrière au-dessus de l'épaule pour armer le lancer.</summary>
+        private static void DrawCastArmSide(Canvas c, Palette p)
+        {
+            bool bareArms = p.Top == TopTank;
+            Color sleeve = bareArms ? p.Skin : p.Shirt;
+            Part sleevePart = bareArms ? Part.Skin : Part.Shirt;
+            c.Set(7, 13, sleeve, sleevePart, 1f);
+            c.Set(8, 13, sleeve, sleevePart, 0.85f);
+            c.Set(7, 12, sleeve, sleevePart, 1f);
+            for (int y = 4; y <= 11; y++)
+            {
+                c.Set(y >= 9 ? 7 : 6, y, p.Skin, Part.Skin, y < 7 ? 1.1f : 1f);
+            }
+
+            c.Set(5, 3, p.Skin, Part.Skin, 1.1f);   // la main, au-dessus du chapeau
+            c.Set(6, 3, p.Skin, Part.Skin, 1.1f);
+        }
+
+        /// <summary>Penché en arrière (profil vers la droite) : le haut du corps recule d'un pixel, les pieds restent.</summary>
+        private static void LeanBack(Color[,] image)
+        {
+            for (int y = 6; y < Height; y++)
+            {
+                for (int x = 0; x < Width - 1; x++)
+                {
+                    image[x, y] = image[x + 1, y];
+                }
+
+                image[Width - 1, y] = Color.clear;
+            }
         }
 
         private static void DrawHairSide(Canvas c, Palette p)

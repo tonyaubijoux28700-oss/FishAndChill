@@ -219,6 +219,9 @@ namespace FishAndChill.Fishing
         private float _landAge = 99f;
         private float _wakeTimer;
         private WaterSplashes _splashes;
+        private PlayerAnimator _playerAnimator;
+        private bool _cheering;   // une prise vient d'être faite : le pêcheur se réjouit tant que la carte est là
+        private float _cheerTimer;
         private FishingState _lastState;
         private static readonly Color TenseLine = new Color(0.95f, 0.32f, 0.28f, 0.95f);
 
@@ -237,6 +240,7 @@ namespace FishAndChill.Fishing
             }
 
             _playerMovement = _player.GetComponent<PlayerMovement>();
+            _playerAnimator = _player.GetComponent<PlayerAnimator>();
 
             _rod = new PixelPolyline(transform, "Canne", 11);
             _lineDots = new PixelPolyline(transform, "Fil", 11);
@@ -261,7 +265,9 @@ namespace FishAndChill.Fishing
         {
             facing = _playerMovement != null ? _playerMovement.Facing : Vector2.up;
             side = Mathf.Abs(facing.x) < 0.5f ? Vector2.right * 0.35f : Vector2.zero;
-            return (Vector2)_player.position + Vector2.up * 0.7f + facing * 0.2f + side;
+            // Hauteur de la main qui tient la canne sur les poses de pêche : bras plié de face, tendu de profil.
+            float height = facing.y < -0.5f ? 0.5f : Mathf.Abs(facing.x) >= 0.5f ? 0.6f : 0.7f;
+            return (Vector2)_player.position + Vector2.up * height + facing * 0.2f + side;
         }
 
         private void UpdateWorld()
@@ -275,6 +281,24 @@ namespace FishAndChill.Fishing
 
             UpdateRipples(Time.deltaTime);
             _splashes.Update(Time.deltaTime);
+
+            // La pose du pêcheur suit le moment de la pêche (bras levé, canne tenue, moulinet, joie).
+            // La carte de prise cache le pêcheur : il garde sa joie un instant après l'avoir refermée (sauf s'il repart).
+            if (state == FishingState.Idle && _cheering)
+            {
+                _cheerTimer = 1.2f;
+            }
+
+            if (state == FishingState.Idle || state == FishingState.Casting)
+            {
+                _cheering = false;
+            }
+
+            _cheerTimer = state == FishingState.Idle && (_playerMovement == null || !_playerMovement.IsMoving) ? _cheerTimer - Time.deltaTime : 0f;
+            if (_playerAnimator != null)
+            {
+                _playerAnimator.Pose = _cheerTimer > 0f ? FishingPose.Cheer : FishingPoseRules.For(state, _controller.PhaseProgress, Time.time, _cheering);
+            }
 
             bool lineOut = state == FishingState.Casting || state == FishingState.Waiting || state == FishingState.Bite || state == FishingState.Reeling;
             _bobber.gameObject.SetActive(lineOut);
@@ -1223,6 +1247,7 @@ namespace FishAndChill.Fishing
             _treasureCard.Hide();
             _victoryCard.Show(legend, coins);
             _cardWasBagFull = false;
+            _cheering = true;
         }
 
         private void OnFishCaught(CaughtFish fish, bool isNew, bool bagFull)
@@ -1234,6 +1259,7 @@ namespace FishAndChill.Fishing
             }
 
             ShowCatch(fish, isNew, bagFull);
+            _cheering = true;
         }
 
         private void OnEggFound(CaughtFish egg, bool kept)
@@ -1244,6 +1270,7 @@ namespace FishAndChill.Fishing
             PlayerProgress progress = _controller.Progress;
             _catchCard.ShowEgg(kept, progress != null ? progress.Bag.Count : 0, progress != null ? progress.Bag.Capacity : 0);
             _cardWasBagFull = !kept;
+            _cheering = true;
         }
 
         private void ShowCatch(CaughtFish fish, bool isNew, bool bagFull)
