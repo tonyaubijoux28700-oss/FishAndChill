@@ -4,25 +4,37 @@ using FishAndChill.Pets;
 using FishAndChill.Player;
 using FishAndChill.World;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace FishAndChill.UI
 {
     /// <summary>
-    /// La boutique du vendeur de l'animalerie : devant le comptoir, « E : parler au vendeur » ouvre une fenêtre avec une
-    /// carte par animal (portrait, nom, bonus, prix ou « Avec toi ») et une carte « Aucun animal ». Gauche / Droite (Haut / Bas : rangée) pour
-    /// choisir, E ou Espace : acheter (il accompagne aussitôt le joueur) ou prendre avec soi un animal déjà acheté,
-    /// Échap : fermer. Le sac ne s'ouvre pas pendant ce temps (<see cref="Busy"/>).
+    /// La boutique du vendeur de l'animalerie : devant le comptoir, « E : parler au vendeur » ouvre une fenêtre avec, à
+    /// gauche, la liste des animaux (icône, nom, prix ou « À toi » / « Avec toi ») et « Aucun animal » ; à droite, la
+    /// fiche de l'animal choisi (grand portrait animé, état, bonus, bouton d'action) ; les pièces du joueur en haut.
+    /// Haut / Bas, molette ou survol et clic pour choisir, E, Espace ou clic sur le bouton : acheter (il accompagne
+    /// aussitôt le joueur) ou prendre avec soi un animal déjà acheté, Échap ou clic à côté : fermer.
+    /// Le sac ne s'ouvre pas pendant ce temps (<see cref="Busy"/>).
     /// </summary>
     public sealed class PetShopMenu : MonoBehaviour
     {
-        private const float CardWidth = 270f;
-        private const float CardHeight = 350f;
-        private const int PerRow = 6;
+        private const float ListHeight = 770f;
+        private const float RowWidth = 600f;
+        private const float FrameSeconds = 0.35f;
 
         private static readonly Color Gold = new Color(1.00f, 0.84f, 0.30f);
         private static readonly Color Muted = new Color(0.66f, 0.72f, 0.78f);
         private static readonly Color Good = new Color(0.55f, 0.95f, 0.55f);
+        private static readonly Color Bad = new Color(1f, 0.55f, 0.45f);
+        private static readonly Color RowIdle = new Color(0.62f, 0.66f, 0.72f, 0.25f);
+        private static readonly Color RowHover = new Color(0.85f, 0.90f, 1f, 0.55f);
+
+        /// <summary>Portrait animé : la pose, le geste, puis quelques pas sur place (Attente 0 / 1, Face 0 / 1 / 2).</summary>
+        private static readonly (bool idle, int frame)[] Showcase =
+        {
+            (true, 0), (true, 0), (true, 1), (true, 0), (true, 0), (true, 1), (false, 1), (false, 0), (false, 2), (false, 0),
+        };
 
         [SerializeField] private UiSkin _skin;
         [SerializeField] private PlayerMovement _player;
@@ -31,17 +43,33 @@ namespace FishAndChill.UI
 
         private Text _prompt;
         private GameObject _window;
+        private RectTransform _windowRect;
         private Text _message;
-        private readonly List<Card> _cards = new List<Card>();
+        private Text _coins;
+        private RectTransform _list;
+        private readonly List<Row> _rows = new List<Row>();
+        private Image _portrait;
+        private Text _name;
+        private Image _badge;
+        private Text _badgeText;
+        private Text _bonusTitle;
+        private Text _bonus;
+        private Text _description;
+        private Image _button;
+        private Text _buttonText;
+        private Text _note;
+        private Sprite _paw;
         private int _selected;
+        private int _hover = -1;
+        private bool _hoverButton;
         private int _openedFrame = -1;
+        private float _animTime;
 
-        private sealed class Card
+        private sealed class Row
         {
-            public Image Frame;
-            public Image Portrait;
+            public Image Background;
+            public Image Icon;
             public Text Name;
-            public Text Bonus;
             public Text Price;
         }
 
@@ -55,7 +83,14 @@ namespace FishAndChill.UI
 
         private IReadOnlyList<PetDefinition> Pets => _progress != null && _progress.PetCatalog != null ? _progress.PetCatalog.Pets : new PetDefinition[0];
 
-        private void Start() => BuildUi();
+        private PetDefinition SelectedPet => _selected < Pets.Count ? Pets[_selected] : null;
+
+        private void Start()
+        {
+            var hud = GetComponent<InventoryHud>();
+            _paw = hud != null ? hud.PetPaw : null;
+            BuildUi();
+        }
 
         private void OnDisable() => Busy = false;
 
@@ -65,6 +100,7 @@ namespace FishAndChill.UI
             {
                 Busy = true;
                 _prompt.gameObject.SetActive(false);
+                AnimatePortrait();
                 if (Time.frameCount == _openedFrame) return;
                 if (PauseInput.TogglePressedThisFrame() || PauseInput.BackPressedThisFrame())
                 {
@@ -72,12 +108,11 @@ namespace FishAndChill.UI
                     return;
                 }
 
-                (int dx, int dy) = IndexInput.NavigationThisFrame();
-                int step = dx != 0 ? dx : -dy * PerRow;
-                if (step != 0)
+                if (!HandleMouse()) return;
+                (_, int dy) = IndexInput.NavigationThisFrame();
+                if (dy != 0)
                 {
-                    _selected = Mathf.Clamp(_selected + step, 0, Pets.Count);
-                    Refresh();
+                    Select(_selected - dy);
                 }
                 else if (InteractInput.PressedThisFrame() || PauseInput.ConfirmPressedThisFrame())
                 {
@@ -105,12 +140,12 @@ namespace FishAndChill.UI
         {
             _progress.EnsureCreated();
             _selected = 0;
+            _animTime = 0f;
             _openedFrame = Time.frameCount;
             _window.SetActive(true);
             if (_player != null) _player.Locked = true;
             Busy = true;
-            _message.text = "Bienvenue ! Un compagnon pour tes parties de pêche ?";
-            _message.color = Muted;
+            Say("« Bienvenue ! Un compagnon pour tes parties de pêche ? »", Muted);
             Refresh();
         }
 
@@ -120,30 +155,40 @@ namespace FishAndChill.UI
             if (_player != null) _player.Locked = false;
         }
 
-        /// <summary>Achète ou prend avec soi l'animal choisi ; la dernière carte laisse l'animal à la maison.</summary>
+        /// <summary>Choisit une ligne de la liste (bornée), public pour les tests.</summary>
+        public void Select(int index)
+        {
+            int clamped = Mathf.Clamp(index, 0, Pets.Count);
+            if (clamped != _selected) _animTime = 0f;
+            _selected = clamped;
+            Refresh();
+        }
+
+        /// <summary>Achète ou prend avec soi l'animal choisi ; la dernière ligne laisse l'animal à la maison.</summary>
         public void Choose()
         {
             PetCollection pets = _progress.Pets;
-            if (_selected >= Pets.Count)
+            PetDefinition pet = SelectedPet;
+            if (pet == null)
             {
                 pets.Equip(null);
-                Say("Ton compagnon t'attendra à la maison.", Muted);
+                Say("« Ton compagnon t'attendra ici, bien au chaud. »", Muted);
+            }
+            else if (pets.Equipped == pet.Id)
+            {
+                Say($"« {pet.DisplayName} est déjà avec toi ! »", Muted);
+            }
+            else if (pets.Owns(pet.Id))
+            {
+                pets.Equip(pet.Id);
+                Say($"« {pet.DisplayName} t'accompagne ! »", Good);
             }
             else
             {
-                PetDefinition pet = Pets[_selected];
-                if (pets.Owns(pet.Id))
+                switch (pets.TryBuy(pet.Id, pet.Price, _progress.Wallet))
                 {
-                    pets.Equip(pet.Id);
-                    Say($"{pet.DisplayName} t'accompagne !", Good);
-                }
-                else
-                {
-                    switch (pets.TryBuy(pet.Id, pet.Price, _progress.Wallet))
-                    {
-                        case PetPurchase.Bought: Say($"Prends bien soin de {pet.DisplayName} ! Il te suit déjà.", Good); break;
-                        case PetPurchase.NotEnoughCoins: Say($"Il te manque {pet.Price - _progress.Wallet.Coins} pièces.", new Color(1f, 0.55f, 0.45f)); break;
-                    }
+                    case PetPurchase.Bought: Say($"« Prends-en bien soin ! {pet.DisplayName} te suit déjà. »", Good); break;
+                    case PetPurchase.NotEnoughCoins: Say($"« Il te manque {pet.Price - _progress.Wallet.Coins} pièces. »", Bad); break;
                 }
             }
 
@@ -156,61 +201,210 @@ namespace FishAndChill.UI
             _message.color = color;
         }
 
+        private static bool Over(RectTransform rect, Vector2 screen) =>
+            rect != null && rect.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(rect, screen, null);
+
+        /// <summary>
+        /// Souris : survol d'une ligne ou du bouton mis en valeur, clic sur une ligne pour la choisir, sur le bouton pour
+        /// acheter ou prendre, molette pour passer d'un animal à l'autre, clic à côté de la fenêtre pour sortir.
+        /// Renvoie faux si le menu vient d'être fermé ou si le clic a déjà servi.
+        /// </summary>
+        private bool HandleMouse()
+        {
+            Mouse mouse = Mouse.current;
+            int hover = -1;
+            bool hoverButton = false;
+            if (mouse != null)
+            {
+                Vector2 at = mouse.position.ReadValue();
+                for (int i = 0; i < _rows.Count; i++)
+                {
+                    if (Over(_rows[i].Background.rectTransform, at)) hover = i;
+                }
+
+                hoverButton = Over(_button.rectTransform, at);
+                if (hover != _hover || hoverButton != _hoverButton)
+                {
+                    _hover = hover;
+                    _hoverButton = hoverButton;
+                    Refresh();
+                }
+
+                float wheel = mouse.scroll.ReadValue().y;
+                if (wheel != 0f) Select(_selected + (wheel > 0f ? -1 : 1));
+
+                if (mouse.leftButton.wasPressedThisFrame)
+                {
+                    if (!Over(_windowRect, at))
+                    {
+                        Close();
+                        return false;
+                    }
+
+                    if (hover >= 0)
+                    {
+                        Select(hover);
+                        return false;
+                    }
+
+                    if (hoverButton)
+                    {
+                        Choose();
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+
+        private void AnimatePortrait()
+        {
+            PetDefinition pet = SelectedPet;
+            if (pet == null) return;
+            _animTime += Time.unscaledDeltaTime;
+            (bool idle, int frame) = Showcase[(int)(_animTime / FrameSeconds) % Showcase.Length];
+            Sprite[] frames = idle ? pet.Idle : pet.Down;
+            Sprite sprite = frames != null && frame < frames.Length ? frames[frame] : null;
+            _portrait.sprite = sprite != null ? sprite : pet.Portrait;
+        }
+
         private void Refresh()
         {
             int count = Pets.Count + 1;
-            while (_cards.Count < count) _cards.Add(CreateCard(_cards.Count, count));
+            if (_rows.Count != count) BuildRows(count);
             PetCollection owned = _progress.Pets;
-            for (int i = 0; i < _cards.Count; i++)
+            int coins = _progress.Wallet.Coins;
+            _coins.text = $"Tes pièces : {coins}";
+
+            for (int i = 0; i < count; i++)
             {
-                Card card = _cards[i];
-                card.Frame.gameObject.SetActive(i < count);
-                card.Frame.color = i == _selected ? Gold : new Color(0.62f, 0.66f, 0.72f);
+                Row row = _rows[i];
+                bool selected = i == _selected;
+                row.Background.color = selected ? Gold : i == _hover ? RowHover : RowIdle;
+                row.Name.color = selected ? Gold : Color.white;
                 if (i >= Pets.Count)
                 {
-                    card.Portrait.enabled = false;
-                    card.Name.text = "Aucun animal";
-                    card.Bonus.text = "Ton compagnon reste à la maison.";
-                    card.Price.text = owned.Equipped == null ? "Choisi" : "Gratuit";
-                    card.Price.color = owned.Equipped == null ? Good : Muted;
+                    row.Icon.sprite = _paw;
+                    row.Icon.enabled = _paw != null;
+                    row.Icon.color = new Color(0.62f, 0.48f, 0.34f, 0.85f);
+                    row.Name.text = "Aucun animal";
+                    row.Price.text = owned.Equipped == null ? "Choisi" : "Gratuit";
+                    row.Price.color = owned.Equipped == null ? Good : Muted;
                     continue;
                 }
 
                 PetDefinition pet = Pets[i];
-                card.Portrait.enabled = pet.Portrait != null;
-                card.Portrait.sprite = pet.Portrait;
-                card.Name.text = pet.DisplayName;
-                card.Bonus.text = pet.BonusText;
-                bool has = owned.Owns(pet.Id);
-                card.Price.text = owned.Equipped == pet.Id ? "Avec toi" : has ? "À toi : le prendre" : $"{pet.Price} pièces";
-                card.Price.color = owned.Equipped == pet.Id ? Good : has ? Color.white : Gold;
+                row.Icon.sprite = pet.Portrait;
+                row.Icon.enabled = pet.Portrait != null;
+                row.Icon.color = Color.white;
+                row.Name.text = pet.DisplayName;
+                if (owned.Equipped == pet.Id) SetText(row.Price, "Avec toi", Good);
+                else if (owned.Owns(pet.Id)) SetText(row.Price, "À toi", Color.white);
+                else SetText(row.Price, $"{pet.Price} pièces", coins >= pet.Price ? Gold : Bad);
             }
+
+            RefreshDetail(owned, coins);
         }
 
-        private Card CreateCard(int index, int count)
+        private void RefreshDetail(PetCollection owned, int coins)
         {
-            int row = index / PerRow, inRow = Mathf.Min(PerRow, count - row * PerRow);
-            float x = (index % PerRow - (inRow - 1) * 0.5f) * (CardWidth + 24f);
-            float y = 180f - row * (CardHeight + 24f);
-            var card = new Card();
-            card.Frame = UiFactory.Sliced(_window.GetComponent<RectTransform>(), $"Animal {index + 1}", _skin != null ? _skin.Slot : null, Color.white);
-            RectTransform rect = card.Frame.rectTransform;
-            UiFactory.Center(rect, new Vector2(x, y), new Vector2(CardWidth, CardHeight));
-            Image backdrop = UiFactory.Sliced(rect, "Fond", _skin != null ? _skin.WaterBackdrop : null, new Color(1f, 1f, 1f, 0.4f));
-            UiFactory.Center(backdrop.rectTransform, new Vector2(0f, 75f), new Vector2(210f, 150f));
-            card.Portrait = UiFactory.Plain(rect, "Portrait", Color.white);
-            card.Portrait.preserveAspect = true;
-            UiFactory.Center(card.Portrait.rectTransform, new Vector2(0f, 73f), new Vector2(190f, 150f));
-            card.Name = UiFactory.Label(rect, "Nom", 30, TextAnchor.MiddleCenter, Gold);
-            UiFactory.Bold(card.Name);
-            UiFactory.Center(card.Name.rectTransform, new Vector2(0f, -26f), new Vector2(250f, 40f));
-            card.Bonus = UiFactory.Label(rect, "Bonus", 21, TextAnchor.UpperCenter, Color.white);
-            card.Bonus.horizontalOverflow = HorizontalWrapMode.Wrap;
-            UiFactory.Center(card.Bonus.rectTransform, new Vector2(0f, -88f), new Vector2(250f, 96f));
-            card.Price = UiFactory.Label(rect, "Prix", 26, TextAnchor.MiddleCenter, Gold);
-            UiFactory.Bold(card.Price);
-            UiFactory.Center(card.Price.rectTransform, new Vector2(0f, -156f), new Vector2(250f, 36f));
-            return card;
+            PetDefinition pet = SelectedPet;
+            bool active;
+            if (pet == null)
+            {
+                _portrait.sprite = _paw;
+                _portrait.enabled = _paw != null;
+                _portrait.color = new Color(0.62f, 0.48f, 0.34f, 0.85f);
+                UiFactory.Center(_portrait.rectTransform, new Vector2(120f, 90f), new Vector2(200f, 200f));
+                _name.text = "Aucun animal";
+                bool none = owned.Equipped == null;
+                Badge(none ? "Choisi" : null, Good);
+                _bonusTitle.enabled = false;
+                _bonus.text = "Ton compagnon reste à la maison.";
+                _description.text = string.Empty;
+                _buttonText.text = none ? "Personne ne t'accompagne" : "Le laisser à la maison";
+                _note.text = "Tu pourras reprendre ton compagnon ici à tout moment, gratuitement.";
+                active = !none;
+            }
+            else
+            {
+                _portrait.enabled = true;
+                _portrait.color = Color.white;
+                UiFactory.Center(_portrait.rectTransform, new Vector2(120f, 72f), new Vector2(440f, 396f));
+                if (_portrait.sprite == null || _animTime == 0f) _portrait.sprite = pet.Portrait;
+                _name.text = pet.DisplayName;
+                _bonusTitle.enabled = true;
+                _bonus.text = pet.BonusText;
+                _description.text = pet.Flies
+                    ? "Vole à hauteur d'épaule et se pose près de toi quand tu pêches."
+                    : "Te suit partout et s'assoit à côté de toi quand tu pêches.";
+                _note.text = "Un seul compagnon à la fois : ceux que tu as déjà achetés t'attendent ici, tu peux les reprendre gratuitement.";
+                if (owned.Equipped == pet.Id)
+                {
+                    Badge("Avec toi", Good);
+                    _buttonText.text = "Avec toi en ce moment";
+                    active = false;
+                }
+                else if (owned.Owns(pet.Id))
+                {
+                    Badge("À toi", Color.white);
+                    _buttonText.text = "Prendre avec toi";
+                    active = true;
+                }
+                else if (coins >= pet.Price)
+                {
+                    Badge("À vendre", Gold);
+                    _buttonText.text = $"Acheter : {pet.Price} pièces";
+                    active = true;
+                }
+                else
+                {
+                    Badge("Trop cher", Bad);
+                    _buttonText.text = $"Il te manque {pet.Price - coins} pièces";
+                    active = false;
+                }
+            }
+
+            _button.color = !active ? new Color(0.62f, 0.60f, 0.56f) : _hoverButton ? new Color(1f, 1f, 0.82f) : Color.white;
+            _buttonText.color = active ? UiSkin.PlaqueText : new Color(0.30f, 0.27f, 0.24f);
+        }
+
+        private void Badge(string text, Color color)
+        {
+            _badge.gameObject.SetActive(text != null);
+            if (text == null) return;
+            _badge.color = new Color(color.r, color.g, color.b, 0.9f);
+            SetText(_badgeText, text, color);
+        }
+
+        private static void SetText(Text label, string text, Color color)
+        {
+            label.text = text;
+            label.color = color;
+        }
+
+        private void BuildRows(int count)
+        {
+            foreach (Row old in _rows) Destroy(old.Background.gameObject);
+            _rows.Clear();
+            float pitch = Mathf.Min(68f, (ListHeight - 22f) / count);
+            for (int i = 0; i < count; i++)
+            {
+                var row = new Row();
+                row.Background = UiFactory.Sliced(_list, $"Ligne {i + 1}", _skin != null ? _skin.Slot : null, RowIdle);
+                RectTransform rect = row.Background.rectTransform;
+                UiFactory.Center(rect, new Vector2(0f, ListHeight * 0.5f - 11f - pitch * (i + 0.5f)), new Vector2(RowWidth, pitch - 4f));
+                row.Icon = UiFactory.Plain(rect, "Icône", Color.white);
+                row.Icon.preserveAspect = true;
+                UiFactory.Center(row.Icon.rectTransform, new Vector2(-RowWidth * 0.5f + 46f, 0f), new Vector2(60f, 54f));
+                row.Name = UiFactory.Label(rect, "Nom", 27, TextAnchor.MiddleLeft, Color.white);
+                UiFactory.Center(row.Name.rectTransform, new Vector2(-58f, 0f), new Vector2(300f, pitch - 4f));
+                row.Price = UiFactory.Label(rect, "Prix", 24, TextAnchor.MiddleRight, Gold);
+                UiFactory.Bold(row.Price);
+                UiFactory.Center(row.Price.rectTransform, new Vector2(168f, 0f), new Vector2(220f, pitch - 4f));
+                _rows.Add(row);
+            }
         }
 
         private void BuildUi()
@@ -228,19 +422,60 @@ namespace FishAndChill.UI
             var root = canvasObject.GetComponent<RectTransform>();
 
             _prompt = UiFactory.Label(root, "Invite", 30, TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.60f));
-            _prompt.text = "E : parler au vendeur";
+            _prompt.text = $"{KeyNames.Of(Key.E, "E")} : parler au vendeur";
             UiFactory.Center(_prompt.rectTransform, new Vector2(0f, -395f), new Vector2(1200f, 50f));
             _prompt.gameObject.SetActive(false);
 
             Image window = UiFactory.Sliced(root, "Fenêtre de l'animalerie", _skin != null ? _skin.Panel : null, _skin != null ? Color.white : new Color(0.08f, 0.12f, 0.19f));
             _window = window.gameObject;
-            UiFactory.Center(window.rectTransform, new Vector2(0f, 0f), new Vector2(1820f, 960f));
-            UiFactory.TitlePlaque(window.rectTransform, _skin, "Animalerie", 30, new Vector2(0f, 480f), new Vector2(420f, 64f), out _);
-            _message = UiFactory.Label(window.rectTransform, "Message", 24, TextAnchor.MiddleCenter, Muted);
-            UiFactory.Center(_message.rectTransform, new Vector2(0f, 405f), new Vector2(1400f, 34f));
-            Text help = UiFactory.Label(window.rectTransform, "Aide", 22, TextAnchor.MiddleCenter, Muted);
-            help.text = "Gauche / Droite / Haut / Bas : choisir   •   E ou Espace : acheter ou prendre avec toi   •   Échap : fermer";
-            UiFactory.Center(help.rectTransform, new Vector2(0f, -440f), new Vector2(1400f, 30f));
+            _windowRect = window.rectTransform;
+            UiFactory.Center(_windowRect, Vector2.zero, new Vector2(1820f, 960f));
+            UiFactory.TitlePlaque(_windowRect, _skin, "Animalerie", 30, new Vector2(0f, 480f), new Vector2(420f, 64f), out _);
+            _coins = UiFactory.TitlePlaque(_windowRect, _skin, "Tes pièces : 0", 28, new Vector2(680f, 400f), new Vector2(340f, 60f), out _);
+            _message = UiFactory.Label(_windowRect, "Message", 24, TextAnchor.MiddleLeft, Muted);
+            UiFactory.Center(_message.rectTransform, new Vector2(-250f, 400f), new Vector2(1200f, 40f));
+
+            // La liste, à gauche.
+            Image list = UiFactory.Sliced(_windowRect, "Liste des animaux", _skin != null ? _skin.Slot : null, Color.white);
+            UiFactory.Center(list.rectTransform, new Vector2(-540f, -30f), new Vector2(640f, ListHeight));
+            _list = list.rectTransform;
+
+            // La fiche de l'animal choisi, à droite.
+            Image detail = UiFactory.Sliced(_windowRect, "Fiche", _skin != null ? _skin.Slot : null, Color.white);
+            UiFactory.Center(detail.rectTransform, new Vector2(335f, -30f), new Vector2(1050f, ListHeight));
+            Image water = UiFactory.Sliced(_windowRect, "Fond", _skin != null ? _skin.WaterBackdrop : null, Color.white);
+            UiFactory.Center(water.rectTransform, new Vector2(120f, 90f), new Vector2(520f, 450f));
+            _portrait = UiFactory.Plain(_windowRect, "Portrait", Color.white);
+            _portrait.preserveAspect = true;
+            UiFactory.Center(_portrait.rectTransform, new Vector2(120f, 72f), new Vector2(440f, 396f));
+
+            _name = UiFactory.Label(_windowRect, "Nom", 60, TextAnchor.MiddleLeft, Gold);
+            UiFactory.Bold(_name);
+            UiFactory.Center(_name.rectTransform, new Vector2(650f, 265f), new Vector2(460f, 90f));
+            _badge = UiFactory.Sliced(_windowRect, "État", _skin != null ? _skin.Slot : null, Good);
+            UiFactory.Center(_badge.rectTransform, new Vector2(537f, 185f), new Vector2(226f, 50f));
+            _badgeText = UiFactory.Label(_badge.rectTransform, "Texte", 26, TextAnchor.MiddleCenter, Good);
+            UiFactory.Bold(_badgeText);
+            UiFactory.Stretch(_badgeText.rectTransform);
+            _bonusTitle = UiFactory.Label(_windowRect, "Titre du bonus", 22, TextAnchor.MiddleLeft, Muted);
+            _bonusTitle.text = "Bonus";
+            UiFactory.Center(_bonusTitle.rectTransform, new Vector2(624f, 113f), new Vector2(400f, 34f));
+            _bonus = UiFactory.Label(_windowRect, "Bonus", 28, TextAnchor.UpperLeft, Color.white);
+            _bonus.horizontalOverflow = HorizontalWrapMode.Wrap;
+            UiFactory.Center(_bonus.rectTransform, new Vector2(624f, 40f), new Vector2(400f, 110f));
+            _description = UiFactory.Label(_windowRect, "Description", 22, TextAnchor.UpperLeft, Muted);
+            _description.horizontalOverflow = HorizontalWrapMode.Wrap;
+            UiFactory.Center(_description.rectTransform, new Vector2(624f, -70f), new Vector2(400f, 90f));
+
+            _buttonText = UiFactory.TitlePlaque(_windowRect, _skin, string.Empty, 34, new Vector2(350f, -222f), new Vector2(820f, 84f), out RectTransform button);
+            _button = button.GetComponent<Image>();
+            _note = UiFactory.Label(_windowRect, "Note", 21, TextAnchor.MiddleCenter, Muted);
+            _note.horizontalOverflow = HorizontalWrapMode.Wrap;
+            UiFactory.Center(_note.rectTransform, new Vector2(335f, -325f), new Vector2(950f, 70f));
+
+            Text help = UiFactory.Label(_windowRect, "Aide", 22, TextAnchor.MiddleCenter, Muted);
+            help.text = $"Haut / Bas, molette ou souris : choisir   •   {KeyNames.Of(Key.E, "E")}, Espace ou clic : acheter ou prendre avec toi   •   Échap : fermer";
+            UiFactory.Center(help.rectTransform, new Vector2(0f, -440f), new Vector2(1600f, 30f));
             _window.SetActive(false);
         }
     }

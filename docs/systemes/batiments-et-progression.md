@@ -266,9 +266,16 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   sur la carte de prise et chez le marchand), **crocodile** (500 pièces, prises plus grosses : `PetMath.SizeRoll`, tirage
   de taille penché vers le haut, `SizeBias` 1,8), **grosse araignée** mygale aux genoux orange (400 pièces, zone de
   réussite du QTE × 1,2 sans dépasser 60 % : `PetMath.ZoneWidth`, pas contre les légendes), **tortue** (350 pièces, curseur du combat × 0,8 : `PetDefinition.CursorFactor`), **chauve-souris** qui vole (400 pièces, la nuit rares et plus × 2 : `NightRareMultiplier`), **toucan** qui vole (450 pièces, bouteilles et fragments × 1,6 : `SurpriseFactor`, dans `FishingController.RollSurprise`), **poule** rousse (250 pièces, trouve 2 à 4 appâts de la boutique en marchant, une chance sur 60 par seconde, bulle `BubbleArt.Worm` : `BaitChancePerSecond`, `PetFollower.FindBait`). Achat chez le vendeur
-  (`UI/PetShopMenu`, objet « Partie », canvas ordre 13) : devant le comptoir « E : parler au vendeur », une carte par animal (portrait, bonus, prix ou « Avec toi ») et une carte « Aucun animal », sur deux rangées de 6 ;
-  Gauche / Droite (Haut / Bas : rangée), E ou Espace : acheter (il accompagne aussitôt le joueur) ou reprendre un animal
-  déjà à soi, Échap : fermer. Un seul animal à la fois (`PetCollection`, testée : achat, choix, rechargement), gardé
+  (`UI/PetShopMenu`, objet « Partie », canvas ordre 13) : devant le comptoir « E : parler au vendeur ». Fenêtre en
+  deux parties, les pièces du joueur en bandeau en haut à droite : **à gauche, la liste** des animaux puis « Aucun
+  animal » (icône, nom, prix en or, en rouge si trop cher, ou « À toi » / « Avec toi » ; empreinte
+  `InventoryHud.PetPaw` pour « Aucun ») ; **à droite, la fiche** de l'animal choisi : grand portrait **animé** sur fond
+  d'eau (pose et geste `Idle`, puis quelques pas de face `Down`, 0,35 s par image), nom, badge d'état (« À vendre »,
+  « Trop cher », « À toi », « Avec toi »), bonus, une phrase (vole ou marche) et un bouton bandeau (« Acheter : N
+  pièces », « Il te manque N pièces » grisé, « Prendre avec toi », « Avec toi en ce moment »). Haut / Bas ou molette :
+  choisir ; souris : survol mis en valeur, clic sur une ligne pour la choisir, sur le bouton pour acheter ou prendre ;
+  E, Espace : acheter (il accompagne aussitôt le joueur) ou reprendre un animal déjà à soi ; Échap ou clic à côté de
+  la fenêtre : fermer. Un seul animal à la fois (`PetCollection`, testée : achat, choix, rechargement), gardé
   dans `PlayerProgress.Pets` et sauvegardé (`SaveData.Pets`, `EquippedPet`). Il suit le joueur (`Pets/PetFollower`,
   objet « Animal de compagnie ») le long de son chemin à une case derrière lui (`PetMath.FollowPoint`), s'arrête avec
   lui et le rejoint d'un coup après une porte ou un voyage (plus de 5 cases d'écart). **Pendant la pêche**, il vient

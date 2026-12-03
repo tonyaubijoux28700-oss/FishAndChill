@@ -129,6 +129,9 @@ namespace FishAndChill.UI
         /// <summary>La fenêtre d'inventaire est-elle ouverte ?</summary>
         public bool IsOpen => _window != null && _window.activeSelf;
 
+        /// <summary>Empreinte de patte (emplacement sans animal), reprise par l'animalerie pour « Aucun animal ».</summary>
+        public Sprite PetPaw => _petPaw;
+
         private bool Choosing => _fishing != null && _fishing.State == FishingState.BagFull;
 
         private void Start()
