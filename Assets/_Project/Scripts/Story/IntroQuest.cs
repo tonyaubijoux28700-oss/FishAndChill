@@ -97,6 +97,38 @@ namespace FishAndChill.Story
         public static bool KeyGiven => VillagerMemory.HasMet(KeyFlag);
         public static void MarkKeyGiven() => VillagerMemory.MarkMet(KeyFlag);
 
+        private const string FlagPrefix = "quete-introduction:";
+
+        /// <summary>Aquarium assez rempli pour qu'une partie sans étape d'introduction date d'avant elle.</summary>
+        public const int OldSaveSpecies = 20;
+
+        /// <summary>
+        /// Une partie commencée avant que l'introduction existe : aucune de ses étapes, mais déjà des fragments de légende
+        /// (impossibles pendant l'introduction) ou un aquarium bien rempli.
+        /// </summary>
+        public static bool IsOldSave(System.Collections.Generic.IEnumerable<string> flags, bool legendProgress, int aquariumSpecies)
+        {
+            if (flags != null)
+            {
+                foreach (string flag in flags)
+                {
+                    if (flag != null && flag.StartsWith(FlagPrefix)) return false;
+                }
+            }
+
+            return legendProgress || aquariumSpecies >= OldSaveSpecies;
+        }
+
+        /// <summary>Une ancienne partie saute l'introduction : terminée, clé de la maison donnée.</summary>
+        public static void SkipForOldSave()
+        {
+            foreach (string flag in new[] { BaitFlag, NightFishFlag, GrannyAskedFlag, GrannyVisitedFlag, GrannyServedFlag, OrdersFlag,
+                         LighthouseFlag, LegendSeenFlag, LegendToldFlag, FirstCatchFlag, DoneFlag, KeyFlag })
+            {
+                VillagerMemory.MarkMet(flag);
+            }
+        }
+
         /// <summary>La maison reste fermée tant que le conservateur n'en a pas donné la clé.</summary>
         public static bool HouseLocked => VillagerMemory.HasMet(Curator) && !KeyGiven;
 

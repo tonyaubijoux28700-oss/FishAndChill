@@ -54,6 +54,15 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void OldSave_WithoutIntroSteps_SkipsTheIntro()
+        {
+            Assert.That(FishAndChill.Story.IntroQuest.IsOldSave(new[] { "conservateur" }, true, 5), Is.True);
+            Assert.That(FishAndChill.Story.IntroQuest.IsOldSave(new[] { "conservateur" }, false, 40), Is.True);
+            Assert.That(FishAndChill.Story.IntroQuest.IsOldSave(new[] { "conservateur" }, false, 3), Is.False);
+            Assert.That(FishAndChill.Story.IntroQuest.IsOldSave(new[] { "conservateur", "quete-introduction:appat" }, true, 40), Is.False);
+        }
+
+        [Test]
         public void DayStartsInTheMorning()
         {
             Assert.That(HomeTank.DayOf(5.9), Is.EqualTo(HomeTank.DayOf(-1.0 + 24.0 - 18.0)));

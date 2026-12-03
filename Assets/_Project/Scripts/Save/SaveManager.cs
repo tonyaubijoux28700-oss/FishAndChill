@@ -413,6 +413,18 @@ namespace FishAndChill.Save
             }
 
             Villagers.VillagerMemory.Load(data.MetVillagers);
+            // Partie d'avant l'introduction : elle la saute (sinon maison fermée, pas d'oeuf ni de fragment).
+            bool legendProgress = false;
+            foreach (SaveData.Legend legend in data.Legends)
+            {
+                if (legend != null && (legend.Fragments > 0 || legend.State > 0)) legendProgress = true;
+            }
+
+            if (Story.IntroQuest.IsOldSave(data.MetVillagers, legendProgress, _progress.Aquarium.SpeciesCount))
+            {
+                Story.IntroQuest.SkipForOldSave();
+            }
+
             Villagers.VillagerRequests.Load(data.VillagerRequests);
             _progress.Pets.Load(data.Pets, data.EquippedPet);
             _progress.RestoreNet(data.HasNet);
