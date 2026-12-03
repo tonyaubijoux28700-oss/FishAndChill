@@ -175,6 +175,10 @@ namespace FishAndChill.Save
                 return;
             }
 
+            // Partie lancée : la sauvegarde automatique tourne toujours, même si le composant de la scène est arrivé
+            // éteint (l'écran titre l'éteint ; dans l'éditeur, sans rechargement de domaine, cet état pouvait rester
+            // collé à la scène et plus aucune partie ne s'enregistrait toute seule).
+            enabled = true;
             Load();
             _progress.Changed += MarkDirty;
             _progress.HomeTank.Changed += MarkDirty;
