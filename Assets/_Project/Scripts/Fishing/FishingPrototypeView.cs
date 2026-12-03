@@ -46,6 +46,7 @@ namespace FishAndChill.Fishing
         private float _tailTimer;
         private int _tailFrame = 1;
         private Sprite _bobberSprite;
+        private Sprite _floatingBobberSprite;   // à moitié dans l'eau, avec la ligne d'eau
 
         private Transform _bobber;
         private SpriteRenderer _shadow;
@@ -62,7 +63,8 @@ namespace FishAndChill.Fishing
             _square = CreateSquareSprite();
             // Silhouettes du poisson sous l'eau : 18, 26 et 36 pixels de long.
             _fishShadows = new FishShadowSprites(18, 26, 36, 72);   // la dernière taille : les légendes
-            _bobberSprite = CreateBobberSprite();
+            _bobberSprite = CreateBobberSprite(false);
+            _floatingBobberSprite = CreateBobberSprite(true);
         }
 
         private void OnEnable()
@@ -214,7 +216,11 @@ namespace FishAndChill.Fishing
         private float _nibbleTimer;
         private float _biteAge;
         private float _splashTimer;
+        private float _landAge = 99f;
+        private float _wakeTimer;
+        private WaterSplashes _splashes;
         private FishingState _lastState;
+        private static readonly Color TenseLine = new Color(0.95f, 0.32f, 0.28f, 0.95f);
 
         private void BuildWorld()
         {
@@ -238,6 +244,7 @@ namespace FishAndChill.Fishing
             _bobberRenderer = CreateSprite("Bouchon", _bobberSprite, Color.white, Vector2.zero, Vector2.one, 9);
             _bobber = _bobberRenderer.transform;
 
+            _splashes = new WaterSplashes(transform, 8);
             _rippleSprite = CreateRippleSprite();
             for (int i = 0; i < _ripples.Length; i++)
             {
@@ -267,6 +274,7 @@ namespace FishAndChill.Fishing
             }
 
             UpdateRipples(Time.deltaTime);
+            _splashes.Update(Time.deltaTime);
 
             bool lineOut = state == FishingState.Casting || state == FishingState.Waiting || state == FishingState.Bite || state == FishingState.Reeling;
             _bobber.gameObject.SetActive(lineOut);
@@ -331,6 +339,16 @@ namespace FishAndChill.Fishing
                 case FishingState.Waiting:
                     // Le bouchon dodeline ; à chaque titillement il plonge un instant et tressaille.
                     bobber += new Vector2(0f, Mathf.Sin(time * 2f) * 0.03f);
+                    // Juste après le plouf : il s'enfonce de 3 pixels, remonte un peu trop, puis se pose.
+                    _landAge += Time.deltaTime;
+                    if (_landAge < 0.5f)
+                    {
+                        float dip = _landAge < 0.12f ? -_landAge / 0.12f
+                            : _landAge < 0.32f ? Mathf.Lerp(-1f, 0.35f, (_landAge - 0.12f) / 0.2f)
+                            : Mathf.Lerp(0.35f, 0f, (_landAge - 0.32f) / 0.18f);
+                        bobber += Vector2.up * dip * (3f / 16f);
+                    }
+
                     if (_nibbleTimer > 0f)
                     {
                         _nibbleTimer -= Time.deltaTime;
@@ -358,11 +376,11 @@ namespace FishAndChill.Fishing
 
                 case FishingState.Bite:
                 {
-                    // Ça mord : le bouchon est tiré sous l'eau et disparaît peu à peu.
+                    // Ça mord : le bouchon est tiré d'un coup sous l'eau (bulles et éclaboussure au moment de la touche).
                     _biteAge += Time.deltaTime;
-                    float sink = Mathf.Clamp01(_biteAge / 0.3f);
-                    bobber += new Vector2(Mathf.Sin(time * 55f) * 0.04f * (1f - sink), -0.22f * sink);
-                    bobberAlpha = Mathf.Lerp(1f, 0.25f, sink);
+                    float sink = Mathf.Clamp01(_biteAge / 0.12f);
+                    bobber += new Vector2(Mathf.Sin(time * 55f) * 0.04f * (1f - sink), -0.3f * sink);
+                    bobberAlpha = Mathf.Lerp(1f, 0.15f, sink);
                     shadow = MoveFish(_fishAnchor + new Vector2(Mathf.Sin(time * 20f) * 0.06f, 0f), 3f, _fishAnchor);
                     tip = restTip + Vector2.down * 0.12f * sink;   // la canne plie un peu
                     sag = 0.02f;
@@ -380,13 +398,23 @@ namespace FishAndChill.Fishing
                     if (_splashTimer <= 0f)
                     {
                         SpawnRipple(shadow, 0.6f);
+                        _splashes.Splash(shadow, 6, 0.8f);
                         _splashTimer = 0.45f;
+                    }
+
+                    // Sillage d'écume en V derrière le poisson qui file.
+                    _wakeTimer -= Time.deltaTime;
+                    if (_wakeTimer <= 0f)
+                    {
+                        _splashes.Wake(shadow, _fishHeading);
+                        _wakeTimer = 0.05f;
                     }
 
                     break;
             }
 
             _bobber.position = bobber;
+            _bobberRenderer.sprite = state == FishingState.Casting ? _bobberSprite : _floatingBobberSprite;
             _bobberRenderer.color = new Color(1f, 1f, 1f, bobberAlpha);
             // Silhouette dessinée dans la bonne direction (pas de rotation de sprite), calée au pixel.
             bool fighting = state == FishingState.Reeling || state == FishingState.Bite;
@@ -406,11 +434,23 @@ namespace FishAndChill.Fishing
 
             // La canne en main : celle qui est équipée, avec ses couleurs, son épaisseur et sa longueur.
             RodLook rodLook = RodLooks[Mathf.Clamp(_controller.Progress != null ? _controller.Progress.Gear.Level(FishAndChill.Gear.GearCategory.Rod) : 0, 0, RodLooks.Length - 1)];
-            Vector2 rodTip = hand + (tip - hand) * rodLook.Length;
-            _rod.DrawCurve(hand, rodTip, 0.04f, t => t < rodLook.GripEnd ? rodLook.Grip : t < rodLook.GripEnd + 0.07f ? rodLook.Reel : t > 0.9f ? rodLook.Tip : rodLook.Blank, thickness: rodLook.Thickness);
+            // Pendant le combat, la canne plie en arc (plus fort quand la ligne se tend) et le fil vibre et rougit avec la tension.
+            float strain = 0f;
+            float tension = 0f;
+            if (state == FishingState.Reeling)
+            {
+                QteChallenge challenge = _controller.Challenge;
+                tension = challenge != null && challenge.UsesTension ? challenge.Tension : 0f;
+                strain = 0.35f + 0.65f * tension;
+            }
+
+            Vector2 rodTip = hand + (tip - hand) * rodLook.Length + Vector2.down * 0.12f * strain;
+            _rod.DrawCurve(hand, rodTip, 0.04f + 0.22f * strain, t => t < rodLook.GripEnd ? rodLook.Grip : t < rodLook.GripEnd + 0.07f ? rodLook.Reel : t > 0.9f ? rodLook.Tip : rodLook.Blank, thickness: rodLook.Thickness);
             // Le fil part du scion et va jusqu'au bouchon (ou au poisson), plus ou moins détendu.
             float lineSag = sag * Mathf.Clamp01(Vector2.Distance(rodTip, bobber) / 3f);
-            _lineDots.DrawCurve(rodTip, bobber, lineSag, _ => LineTint);
+            Color lineColor = Color.Lerp(LineTint, TenseLine, tension);
+            float vibration = state == FishingState.Reeling ? Mathf.Sin(time * 60f) * (0.04f + 0.06f * tension) : 0f;
+            _lineDots.DrawCurve(rodTip, bobber, lineSag, _ => lineColor, vibration: vibration);
         }
 
         // ---------- Le poisson reste dans l'eau ----------
@@ -516,20 +556,25 @@ namespace FishAndChill.Fishing
         {
             if (state == FishingState.Waiting && previous == FishingState.Casting)
             {
-                // Plouf : le bouchon touche l'eau.
+                // Plouf : le bouchon touche l'eau, une gerbe de gouttes jaillit, il s'enfonce puis rebondit.
                 SpawnRipple(_castPoint, 1f);
                 SpawnRipple(_castPoint, 0.6f);
+                _splashes.Splash(_castPoint, 9, 1f);
+                _landAge = 0f;
             }
 
             if (state == FishingState.Bite)
             {
                 _biteAge = 0f;
                 SpawnRipple(_castPoint, 1.2f);
+                _splashes.Splash(_castPoint, 6, 0.8f);
+                _splashes.Bubbles(_castPoint + Vector2.down * 0.2f, 6);
             }
 
             if (state == FishingState.Reeling)
             {
                 _splashTimer = 0f;
+                _wakeTimer = 0f;
             }
         }
 
@@ -1304,18 +1349,31 @@ namespace FishAndChill.Fishing
             return Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), WorldPixelsPerUnit);
         }
 
-        /// <summary>Bouchon en pixel art : antenne, dôme rouge avec reflet, bande blanche.</summary>
-        private static Sprite CreateBobberSprite()
+        /// <summary>
+        /// Bouchon en pixel art : antenne, dôme rouge avec reflet, bande blanche. <paramref name="floating"/> : posé sur
+        /// l'eau, une ligne d'eau claire le coupe et le bas est vu à travers l'eau (pâle, transparent).
+        /// </summary>
+        private static Sprite CreateBobberSprite(bool floating)
         {
-            string[] rows =
-            {
-                "..K..",
-                ".RRR.",
-                "RHRRR",
-                "RRRRR",
-                "WWWWW",
-                ".WWW.",
-            };
+            string[] rows = floating
+                ? new[]
+                {
+                    "...K...",
+                    "..RRR..",
+                    ".RHRRR.",
+                    ".RRRRR.",
+                    "LLLLLLL",
+                    "..www..",
+                }
+                : new[]
+                {
+                    "...K...",
+                    "..RRR..",
+                    ".RHRRR.",
+                    ".RRRRR.",
+                    ".WWWWW.",
+                    "..WWW..",
+                };
 
             int height = rows.Length;
             int width = rows[0].Length;
@@ -1331,6 +1389,9 @@ namespace FishAndChill.Fishing
                         case 'R': c = new Color(0.90f, 0.18f, 0.16f); break;
                         case 'H': c = new Color(1.00f, 0.60f, 0.55f); break;
                         case 'W': c = new Color(0.97f, 0.97f, 0.95f); break;
+                        case 'w': c = new Color(0.80f, 0.90f, 0.93f, 0.45f); break;   // sous l'eau
+                        case 'L': c = new Color(0.78f, 0.93f, 0.97f, 0.9f); break;    // ligne d'eau
+
                         default: c = Color.clear; break;
                     }
 

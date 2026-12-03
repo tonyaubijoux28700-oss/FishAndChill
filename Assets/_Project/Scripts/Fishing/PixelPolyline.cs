@@ -44,15 +44,23 @@ namespace FishAndChill.Fishing
         /// de <paramref name="sag"/> unités vers le bas au milieu. <paramref name="colorAt"/> donne la couleur selon la
         /// position le long du trait (0 = début, 1 = fin), <paramref name="thickness"/> l'épaisseur en pixels.
         /// </summary>
-        public void DrawCurve(Vector2 from, Vector2 to, float sag, System.Func<float, Color> colorAt, int thickness = 1)
+        /// <paramref name="vibration"/> : amplitude (en unités) d'une vibration en travers du trait, nulle aux deux bouts.
+        public void DrawCurve(Vector2 from, Vector2 to, float sag, System.Func<float, Color> colorAt, int thickness = 1, float vibration = 0f)
         {
             Vector2 control = (from + to) * 0.5f + Vector2.down * sag;
             float length = Vector2.Distance(from, control) + Vector2.Distance(control, to);
             int steps = Mathf.Max(2, Mathf.CeilToInt(length * PixelsPerUnit * 1.5f));
+            Vector2 chord = to - from;
+            Vector2 across = chord.sqrMagnitude > 0.0001f ? new Vector2(-chord.y, chord.x).normalized : Vector2.up;
             for (int i = 0; i <= steps; i++)
             {
                 float t = i / (float)steps;
                 Vector2 point = (1 - t) * (1 - t) * from + 2 * (1 - t) * t * control + t * t * to;
+                if (vibration != 0f)
+                {
+                    point += across * vibration * Mathf.Sin(t * Mathf.PI * 6f) * Mathf.Sin(t * Mathf.PI);
+                }
+
                 Color color = colorAt(t);
                 Plot(point, color);
                 if (thickness > 1)
