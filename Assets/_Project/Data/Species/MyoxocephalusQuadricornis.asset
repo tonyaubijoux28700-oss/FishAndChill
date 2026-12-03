@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: MyoxocephalusQuadricornis
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: myoxocephalus-quadricornis
+  _commonName: "Chaboisseau \xE0 quatre cornes"
+  _scientificName: Myoxocephalus quadricornis
+  _rarity: 1
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 4
+  _sizeRangeCm: {x: 15, y: 40}
+  _basePrice: 18
+  _placeholderColor: {r: 0.41568628, g: 0.3764706, b: 0.21960784, a: 1}
+  _description: "Quatre bosses osseuses lui poussent sur le cr\xE2ne comme des petites cornes. Il guette au fond, sous la glace, pos\xE9 sur ses grandes nageoires en \xE9ventail."
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 72d91d44226886942b01305dc0e26772, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 7bfdb6d9c2fd8604fa82b9b33f58397c, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 7bfdb6d9c2fd8604fa82b9b33f58397c, type: 3}
+  - {fileID: 21300000, guid: a457f40ace494764396f6c8734e197fb, type: 3}
+  - {fileID: 21300000, guid: 2071dea4fbc53564ea1d535d630ffebf, type: 3}
+  - {fileID: 21300000, guid: 9d1ec5546a97a58438c507a24e456159, type: 3}
+  _lures: 00000000i
+  _hooks: 0000000001000000i

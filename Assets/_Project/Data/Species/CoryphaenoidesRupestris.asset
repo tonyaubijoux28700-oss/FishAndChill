@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: CoryphaenoidesRupestris
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: coryphaenoides-rupestris
+  _commonName: Grenadier de roche
+  _scientificName: Coryphaenoides rupestris
+  _rarity: 3
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.75
+    _zoneWidth: 0.13
+    _requiredHits: 4
+    _maxMisses: 1
+  _fightStyle: 4
+  _sizeRangeCm: {x: 40, y: 100}
+  _basePrice: 100
+  _placeholderColor: {r: 0.47843137, g: 0.4627451, b: 0.45490196, a: 1}
+  _description: Un oeil immense pour voir dans le noir des grands fonds, et un corps qui finit en longue queue de rat. Il peut vivre plus de cinquante ans.
+  _activeTime: 2
+  _weather: 3
+  _sprite: {fileID: 21300000, guid: 655c3a407681ace4083465f5a7b3e3e2, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 6317a0168e961f64c83552889c43c118, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 6317a0168e961f64c83552889c43c118, type: 3}
+  - {fileID: 21300000, guid: f06dde804c67dbc47b1e0db4417e1ad6, type: 3}
+  - {fileID: 21300000, guid: f0de792854c52904a92deacf1247b628, type: 3}
+  - {fileID: 21300000, guid: 359a74d734ada1a44898ba048f06fb7b, type: 3}
+  _lures: 06000000i
+  _hooks: 0300000002000000i

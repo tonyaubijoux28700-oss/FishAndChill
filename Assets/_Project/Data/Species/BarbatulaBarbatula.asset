@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: BarbatulaBarbatula
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: barbatula-barbatula
+  _commonName: Loche franche
+  _scientificName: Barbatula barbatula
+  _rarity: 1
+  _kind: 0
+  _method: 0
+  _feminine: 1
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 2
+  _sizeRangeCm: {x: 8, y: 14}
+  _basePrice: 18
+  _placeholderColor: {r: 0.47843137, g: 0.4392157, b: 0.28235295, a: 1}
+  _description: "Six barbillons autour de la bouche pour fouiller les graviers des torrents qui descendent dans le lac. Elle ne sort qu'\xE0 la nuit."
+  _activeTime: 2
+  _weather: 1
+  _sprite: {fileID: 21300000, guid: 7c45cbeffd99306459e0eff00c87d84b, type: 3}
+  _miniSprite: {fileID: 21300000, guid: a53dbf3f4d3ab4a46a22c024694b3d68, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: a53dbf3f4d3ab4a46a22c024694b3d68, type: 3}
+  - {fileID: 21300000, guid: 6b7e824babed4704f98fa4f576ea1b47, type: 3}
+  - {fileID: 21300000, guid: ca0fb86129f680e49afdb3232c1f022d, type: 3}
+  - {fileID: 21300000, guid: d5a66b75cf55f9644a67f93d3d47caca, type: 3}
+  _lures: 00000000i
+  _hooks: 00000000i

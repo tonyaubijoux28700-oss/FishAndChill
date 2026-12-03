@@ -67,7 +67,7 @@
 - **Toutes les espèces sont dans `Assets/_Project/Data/Especes.csv`** : une ligne par espèce, séparateur `;`, s'ouvre
   dans un tableur (Excel, LibreOffice). Lue par `Collection/SpeciesTable` (testé) → `SpeciesRow`, puis le menu de
   génération crée les `FishSpecies`, remplit les zones (colonne Zone = nom de l'asset de zone : IleMahana, LacAnnecy,
-  FleuveAmazone, BaieJaponaise, GrandeBarriere, Maldives, CoteDesSquelettes, FjordsNorvege, BaieHaLong), les types de leurres (colonne Appats : naturel, cuillere, ondulante, nageur, souple, surface, jig, turlutte, traine, mouche) et les hameçons (colonne Hamecons : aberdeen, triple, circulaire, forge, texan, mouche), voir `LureRules`. Dernière colonne **Engin** (canne ou épuisette ; vide = canne pour un poisson, épuisette pour le reste, `CreatureKindExtensions.DefaultMethod`). Colonne **Genre** après Engin : « f » pour un nom féminin (accords des messages : « ta perche », « vendue », `Collection/SpeciesGrammar`) ; vide = masculin. Zone `Reserve` = espèces gardées pour plus tard (aucune fiche créée).
+  FleuveAmazone, BaieJaponaise, GrandeBarriere, Maldives, CoteDesSquelettes, FjordsNorvege, BaieHaLong, GrotteHaLong, Banquise), les types de leurres (colonne Appats : naturel, cuillere, ondulante, nageur, souple, surface, jig, turlutte, traine, mouche) et les hameçons (colonne Hamecons : aberdeen, triple, circulaire, forge, texan, mouche), voir `LureRules`. Dernière colonne **Engin** (canne ou épuisette ; vide = canne pour un poisson, épuisette pour le reste, `CreatureKindExtensions.DefaultMethod`). Colonne **Genre** après Engin : « f » pour un nom féminin (accords des messages : « ta perche », « vendue », `Collection/SpeciesGrammar`) ; vide = masculin. Zone `Reserve` = espèces gardées pour plus tard (aucune fiche créée).
   Erreurs de la table (valeur inconnue, nombre mal écrit) affichées dans la console, la ligne est sautée.
 - Valeurs en français, sans souci des accents : Rarete (commune, peu commune, rare, épique, légendaire), Nature
   (poisson, crustacé, reptile, amphibien, céphalopode, mollusque, échinoderme, cnidaire ou méduse, ver, limule), Forme (ombre sous l'eau : poisson, crabe, langouste, tortue,
@@ -109,6 +109,14 @@
   et ses épines, ranchu et sa bosse, poisson-ruban et sa crête, guppy et sa queue en éventail, carpe koï) ; dans
   `SharkArt` : requin-renard pélagique (queue en fouet), requin-tapis barbu (frange), poisson-scie ; raie-guitare géante
   vue de dessus dans `RayArt.GiantGuitarfish` (d'après photo : museau pointu, bords piquetés de blanc) et requin-tapis barbu vu de dessus (`RayArt.TasselledWobbegong`) ; ranchu d'après photo (blanc nacré, bonnet rouge).
+  **Poissons étonnants** (`Editor/OddFishArt`, branché en tête des fiches détaillées de `FishArt.Generate`) : 15 espèces
+  réelles aux formes curieuses, ajoutées aux zones les moins remplies (décembre 2026). Banquise : chaboisseau à quatre
+  cornes (bosses osseuses sur le crâne), poisson-alligator arctique (cuirasse de plaques), liparis des glaces (gélatineux,
+  ventouse), lycode polaire (anguille rayée), grenadier de roche (oeil immense, queue de rat). Baie d'Ha Long :
+  périophtalme (yeux sur le dessus, pectorales en bras), plotose rayé (deux bandes blanches, barbillons), poisson-pierre
+  (verrues, gueule vers le haut), pégase dragon (ailes, queue en anneaux, museau en tube). Annecy : chabot, épinoche
+  (épines libres, gorge rouge), loche franche (six barbillons). Fjords : chimère commune (oeil vert, queue en fouet).
+  Amazonie : poisson-feuille, poisson-hachette (ventre en lame).
   **Plus aucun poisson ne passe par `FishArchetypes`** : chacun a sa fiche (la plupart dans `NewDetailedFishArt`, avec des
   modèles partagés : `Gadoid` pour la famille de la morue, `Clupeid` pour hareng, pilchard et anchois, `Moray`, `Croaker`,
   `Anglerfish`). Beaucoup sont refaits d'après les photos du propriétaire.

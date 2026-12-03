@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: SynanceiaVerrucosa
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: synanceia-verrucosa
+  _commonName: Poisson-pierre
+  _scientificName: Synanceia verrucosa
+  _rarity: 2
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.5
+    _zoneWidth: 0.17
+    _requiredHits: 4
+    _maxMisses: 2
+  _fightStyle: 4
+  _sizeRangeCm: {x: 20, y: 40}
+  _basePrice: 45
+  _placeholderColor: {r: 0.43137255, g: 0.3529412, b: 0.30588236, a: 1}
+  _description: "Couvert de verrues et d'algues, on le prend pour un caillou. Ses \xE9pines dorsales sont parmi les plus venimeuses de la mer : on ne le d\xE9croche qu'avec des gants."
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: fcded1a226564fe479c133fb14a1e1f6, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 61db1e78fb985e34e9842f6c437da1f8, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 61db1e78fb985e34e9842f6c437da1f8, type: 3}
+  - {fileID: 21300000, guid: 2925af59c91885246a66726e663aae48, type: 3}
+  - {fileID: 21300000, guid: 3e61293785633124790d740aaf197b0f, type: 3}
+  - {fileID: 21300000, guid: 3ce8dc119b337904dadd6dd8b24875c8, type: 3}
+  _lures: 0000000003000000i
+  _hooks: 0300000002000000i

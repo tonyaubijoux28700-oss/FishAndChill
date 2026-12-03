@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: PlotosusLineatus
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: plotosus-lineatus
+  _commonName: "Plotose ray\xE9"
+  _scientificName: Plotosus lineatus
+  _rarity: 1
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 2
+  _sizeRangeCm: {x: 10, y: 32}
+  _basePrice: 18
+  _placeholderColor: {r: 0.22745098, g: 0.18039216, b: 0.13333334, a: 1}
+  _description: "Les jeunes nagent serr\xE9s en une boule qui roule sur le fond comme un seul animal. Attention, ses \xE9pines sont venimeuses."
+  _activeTime: 2
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: d805c0bba4c500049b7ad44ac1f612c9, type: 3}
+  _miniSprite: {fileID: 21300000, guid: dbc07500c7cf77540bd750b9ef5b6323, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: dbc07500c7cf77540bd750b9ef5b6323, type: 3}
+  - {fileID: 21300000, guid: 22eaa193e2742594ea0b767ac9528b10, type: 3}
+  - {fileID: 21300000, guid: 33fadc7b26cfd07469ccfb6f92bb9be0, type: 3}
+  - {fileID: 21300000, guid: 5f957c1f42357a74399e004c7f276231, type: 3}
+  _lures: 00000000i
+  _hooks: 0000000001000000i
