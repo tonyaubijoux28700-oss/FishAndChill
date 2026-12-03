@@ -23,6 +23,7 @@ namespace FishAndChill.Fishing
         private readonly Image _fishImage;
         private readonly Text _name;
         private readonly Text _size;
+        private readonly Text _usualSize;
         private readonly Text _coins;
         private readonly Text _line;
         private readonly List<Confetto> _confetti = new List<Confetto>();
@@ -82,15 +83,18 @@ namespace FishAndChill.Fishing
 
             _name = UiFactory.Label(_panel, "Nom", 46, TextAnchor.MiddleCenter, Gold);
             UiFactory.Bold(_name);
-            UiFactory.Center(_name.rectTransform, new Vector2(0f, -88f), new Vector2(900f, 60f));
+            UiFactory.Center(_name.rectTransform, new Vector2(0f, -80f), new Vector2(900f, 56f));
             _size = UiFactory.Label(_panel, "Taille", 28, TextAnchor.MiddleCenter, Color.white);
-            UiFactory.Center(_size.rectTransform, new Vector2(0f, -136f), new Vector2(900f, 40f));
+            UiFactory.Center(_size.rectTransform, new Vector2(0f, -122f), new Vector2(900f, 34f));
+            // Taille habituelle de l'espèce, sur sa propre ligne plus petite : collée à la taille, elle dépassait du cadre.
+            _usualSize = UiFactory.Label(_panel, "Taille habituelle", 22, TextAnchor.MiddleCenter, new Color(0.78f, 0.84f, 0.90f));
+            UiFactory.Center(_usualSize.rectTransform, new Vector2(0f, -151f), new Vector2(900f, 28f));
 
             Image paper = UiFactory.Plain(_panel, "Papier", new Color(0.96f, 0.91f, 0.76f));
-            UiFactory.Center(paper.rectTransform, new Vector2(0f, -210f), new Vector2(820f, 90f));
+            UiFactory.Center(paper.rectTransform, new Vector2(0f, -218f), new Vector2(820f, 84f));
             _line = UiFactory.Label(paper.rectTransform, "Phrase", 25, TextAnchor.MiddleCenter, Ink, shadow: false);
             _line.horizontalOverflow = HorizontalWrapMode.Wrap;
-            UiFactory.Center(_line.rectTransform, Vector2.zero, new Vector2(780f, 84f));
+            UiFactory.Center(_line.rectTransform, Vector2.zero, new Vector2(780f, 80f));
 
             _coins = UiFactory.Label(_panel, "Pièces", 34, TextAnchor.MiddleCenter, Gold);
             UiFactory.Bold(_coins);
@@ -128,9 +132,10 @@ namespace FishAndChill.Fishing
             FishSpecies species = legend.Species;
             _fishImage.sprite = legend.Art;
             _name.text = legend.Title;
-            _size.text = species != null
-                ? $"{legend.KindName} — {legend.SizeCm:0} cm   ({SpeciesGrammar.Lower(species.CommonName)} : {species.SizeRangeCm.y:0} cm au plus d'habitude)"
-                : $"{legend.KindName} — {legend.SizeCm:0} cm";
+            _size.text = $"{legend.KindName} — {legend.SizeCm:0} cm";
+            _usualSize.text = species != null
+                ? $"({SpeciesGrammar.Lower(species.CommonName)} : {species.SizeRangeCm.y:0} cm au plus d'habitude)"
+                : string.Empty;
             _line.text = $"L'artefact « {legend.ArtifactName} » repose, apaisé. Le Dr Hina Teva n'en croira pas ses yeux !";
             _coins.text = coins > 0 ? $"+{coins} pièces" : string.Empty;
             _age = 0f;
