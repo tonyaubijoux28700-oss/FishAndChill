@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f77fefeb66a7b4748ad33f80ac678b78
+guid: 83e363ee4fabd4149b00d3aa3c232dad
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4365544765984126881
-    second: Booster_0
+      213: 8740417047933196144
+    second: Booster_Abysses_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Booster_0
+      name: Booster_Abysses_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1a7bc83c5d7859c30800000000000000
-      internalID: 4365544765984126881
+      spriteID: 07793d21ff23c4970800000000000000
+      internalID: 8740417047933196144
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Booster_0: 4365544765984126881
+      Booster_Abysses_0: 8740417047933196144
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -10,10 +10,10 @@ namespace FishAndChill.Tests
         public void Chances_AddUpToOne_LegendsRarest()
         {
             double sum = 0.0;
-            foreach (double c in CardRules.RarityChances) sum += c;
+            foreach (double c in CardRules.Basic.Chances) sum += c;
             Assert.AreEqual(1.0, sum, 1e-9);
-            Assert.AreEqual(6, CardRules.RarityChances.Length);
-            for (int i = 1; i < CardRules.RarityChances.Length; i++) Assert.Less(CardRules.RarityChances[i], CardRules.RarityChances[i - 1]);
+            Assert.AreEqual(6, CardRules.Basic.Chances.Length);
+            for (int i = 1; i < CardRules.Basic.Chances.Length; i++) Assert.Less(CardRules.Basic.Chances[i], CardRules.Basic.Chances[i - 1]);
         }
 
         [Test]
@@ -62,6 +62,39 @@ namespace FishAndChill.Tests
             }
 
             Assert.That(common, Is.InRange(900, 1100));
+        }
+
+        [Test]
+        public void Boosters_PricierMeansRarer()
+        {
+            Assert.AreEqual(3, CardRules.Boosters.Length);
+            for (int b = 0; b < CardRules.Boosters.Length; b++)
+            {
+                CardRules.Booster booster = CardRules.Boosters[b];
+                double sum = 0.0;
+                foreach (double c in booster.Chances) sum += c;
+                Assert.AreEqual(1.0, sum, 1e-9, booster.Name);
+                Assert.AreEqual(6, booster.Chances.Length);
+                if (b == 0) continue;
+                CardRules.Booster cheaper = CardRules.Boosters[b - 1];
+                Assert.Greater(booster.Price, cheaper.Price);
+                Assert.Greater(booster.RareOrBetter, cheaper.RareOrBetter);
+                Assert.Greater(booster.Chances[(int)CardRarity.Legend], cheaper.Chances[(int)CardRarity.Legend]);
+                Assert.Greater(booster.ShinyChance, cheaper.ShinyChance);
+            }
+        }
+
+        [Test]
+        public void AbyssBooster_NeverGivesCommons()
+        {
+            CardRules.Booster abyss = CardRules.Boosters[2];
+            var cards = new List<CardRarity>();
+            foreach (CardRarity r in System.Enum.GetValues(typeof(CardRarity))) cards.Add(r);
+            var random = new System.Random(11);
+            for (int i = 0; i < 500; i++)
+            {
+                Assert.AreNotEqual(CardRarity.Common, cards[CardRules.Draw(random, cards, abyss.Chances)]);
+            }
         }
 
         [Test]

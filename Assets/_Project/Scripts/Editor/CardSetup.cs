@@ -31,7 +31,13 @@ namespace FishAndChill.Editor
 
             Sprite back = PixelArt.Save($"{ArtFolder}/Dos.png", CardArt.Back(), 32, new Vector2(0.5f, 0.5f));
             Sprite shine = PixelArt.Save($"{ArtFolder}/Reflet.png", CardArt.Shine(), 32, new Vector2(0.5f, 0.5f));
-            Sprite booster = PixelArt.Save($"{ArtFolder}/Booster.png", CardArt.Booster(), 32, new Vector2(0.5f, 0.5f));
+            string[] boosterNames = { "Lagon", "Profondeurs", "Abysses" };
+            var boosters = new Sprite[CardRules.Boosters.Length];
+            for (int i = 0; i < boosters.Length; i++)
+            {
+                boosters[i] = PixelArt.Save($"{ArtFolder}/Booster_{boosterNames[Mathf.Min(i, boosterNames.Length - 1)]}.png", CardArt.Booster(i), 32, new Vector2(0.5f, 0.5f));
+            }
+
             Sprite glow = PixelArt.Save($"{ArtFolder}/Halo.png", CardArt.Glow(), 32, new Vector2(0.5f, 0.5f));
             Sprite critter = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/Epuisette/Bestiole_0.png");
 
@@ -73,7 +79,7 @@ namespace FishAndChill.Editor
                 AssetDatabase.CreateAsset(catalog, CatalogPath);
             }
 
-            catalog.Configure(cards, frames, back, shine, booster, glow, critter);
+            catalog.Configure(cards, frames, back, shine, boosters, glow, critter);
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
             Debug.Log($"[FishAndChill] Catalogue des cartes : {cards.Count} cartes ({legends.Count} légendes).");

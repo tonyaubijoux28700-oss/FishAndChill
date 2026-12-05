@@ -1542,6 +1542,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 77bda536cf6d2cd40bb0a31fd2121bd8, type: 3}
   _back: {fileID: 21300000, guid: f265060f9a5824a4b89ee4bbf04d2141, type: 3}
   _shine: {fileID: 21300000, guid: fb10ed2ded7424541a6ee30017a18fa5, type: 3}
-  _booster: {fileID: 21300000, guid: f77fefeb66a7b4748ad33f80ac678b78, type: 3}
+  _boosters:
+  - {fileID: 21300000, guid: b4c89cfe0b412fc448bde4acf191ce42, type: 3}
+  - {fileID: 21300000, guid: 46f751b4498d47c46bd74d38be697282, type: 3}
+  - {fileID: 21300000, guid: 83e363ee4fabd4149b00d3aa3c232dad, type: 3}
   _glow: {fileID: 21300000, guid: 4233d2831878adf4e9a310f2c1edef71, type: 3}
   _critter: {fileID: 21300000, guid: 436069b06fbdd1e41b93ab1ee63dbb24, type: 3}

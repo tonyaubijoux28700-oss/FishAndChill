@@ -75,7 +75,7 @@ namespace FishAndChill.Collection
         [SerializeField, Tooltip("Cadre de chaque rareté, dans l'ordre de CardRarity.")] private Sprite[] _frames = new Sprite[0];
         [SerializeField] private Sprite _back;
         [SerializeField] private Sprite _shine;
-        [SerializeField] private Sprite _booster;
+        [SerializeField, Tooltip("Dessin de chaque sorte de booster, dans l'ordre de CardRules.Boosters.")] private Sprite[] _boosters = new Sprite[0];
         [SerializeField, Tooltip("Halo doux derrière une carte retournée (teinté de la couleur de sa rareté).")] private Sprite _glow;
         [SerializeField, Tooltip("Dessin de remplacement d'une bête sans dessin (épuisette).")] private Sprite _critter;
 
@@ -85,7 +85,7 @@ namespace FishAndChill.Collection
         public IReadOnlyList<Card> Cards => _cards;
         public Sprite Back => _back;
         public Sprite Shine => _shine;
-        public Sprite Booster => _booster;
+        public Sprite Booster(int kind) => _boosters != null && kind >= 0 && kind < _boosters.Length ? _boosters[kind] : null;
         public Sprite Glow => _glow;
         public Sprite Critter => _critter;
 
@@ -106,7 +106,7 @@ namespace FishAndChill.Collection
         }
 
         /// <summary>Tire une carte au hasard selon les chances des raretés (<see cref="CardRules"/>).</summary>
-        public Card Draw(System.Random random)
+        public Card Draw(System.Random random, CardRules.Booster booster = null)
         {
             if (_rarities == null || _rarities.Count != _cards.Count)
             {
@@ -114,17 +114,17 @@ namespace FishAndChill.Collection
                 foreach (Card card in _cards) _rarities.Add(card.Rarity);
             }
 
-            int index = CardRules.Draw(random, _rarities);
+            int index = CardRules.Draw(random, _rarities, (booster ?? CardRules.Basic).Chances);
             return index >= 0 ? _cards[index] : null;
         }
 
-        public void Configure(List<Card> cards, Sprite[] frames, Sprite back, Sprite shine, Sprite booster, Sprite glow, Sprite critter)
+        public void Configure(List<Card> cards, Sprite[] frames, Sprite back, Sprite shine, Sprite[] boosters, Sprite glow, Sprite critter)
         {
             _cards = cards;
             _frames = frames;
             _back = back;
             _shine = shine;
-            _booster = booster;
+            _boosters = boosters;
             _glow = glow;
             _critter = critter;
             _rarities = null;

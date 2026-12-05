@@ -314,19 +314,28 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
     carte (`CardRarity`) = celle de l'espèce, et au-dessus **Légende** pour les dix boss. Toutes sont dans les boosters
     dès le début, même les espèces jamais pêchées. Carte 72×100 px (`CardLayout`, dessins `Editor/CardArt`) : cadre de la
     couleur de la rareté (gris, vert, bleu, violet, or ; noir à griffes dorées et abysses rougeoyants pour une légende),
-    pierres de rareté en bas, nom en haut, plaque du bas sur deux lignes : nom scientifique (genre de bête pour une
-    légende), puis « Zone  •  10 à 20 cm ». Dos bleu nuit à losanges dorés.
-  - **Booster** (`Collection/CardRules`, testé) : 3 cartes pour 25 pièces. Chances par carte : Commun 50 %, Peu commun
-    27 %, Rare 14 %, Épique 6,5 %, Légendaire 2,2 %, Légende 0,3 % (sans carte de la rareté tirée : la plus proche en
-    dessous). Une carte sur 20 est **brillante** (reflet arc-en-ciel qui glisse dessus, `CardView.Tick`).
-  - **Ouverture** (`UI/CardShopMenu`, canvas ordre 14) : devant le comptoir, « E : acheter un booster (25 pièces) ». Les
+    pierres de rareté en bas, nom en haut, grande plaque du bas (25 px de haut, fenêtre du dessin réduite à 40 px) sur
+    deux lignes séparées d'un filet : nom scientifique (genre de bête pour une légende), puis « Zone  •  10 à 20 cm ».
+    Dos bleu nuit à losanges dorés.
+  - **Boosters** (`Collection/CardRules.Boosters`, testé) : trois sortes de 3 cartes, plus chères et plus généreuses
+    (dessins `CardArt.Booster(kind)`, `Art/UI/Cartes/Booster_Lagon` / `_Profondeurs` / `_Abysses`). Chances par carte
+    (Commun / Peu commun / Rare / Épique / Légendaire / Légende ; brillante) :
+    - **Booster du lagon** (bleu, poisson doré), 25 pièces : 50 / 27 / 14 / 6,5 / 2,2 / 0,3 % ; brillante 5 %.
+    - **Booster des profondeurs** (violet étoilé, poisson argenté), 150 pièces : 15 / 30 / 32 / 16 / 6 / 1 % ; 8 %.
+    - **Booster des abysses** (noir et rouge, braises, bords dorés), 600 pièces : 0 / 8 / 32 / 36 / 19 / 5 % ; 12 %.
+    Sans carte de la rareté tirée : la plus proche en dessous. Brillante : reflet arc-en-ciel qui glisse dessus
+    (`CardView.Tick`).
+  - **Vitrine** : devant le comptoir, « E : choisir un booster ». Les trois boosters côte à côte, chacun avec un
+    panneau (nom, prix, « Rare ou mieux : X % par carte », « Légende : X %  •  Brillante : X % ») ; celui choisi
+    rebondit sous un halo. Gauche / Droite ou souris pour choisir, E, Espace ou clic pour acheter, Échap pour sortir.
+  - **Ouverture** (`UI/CardShopMenu`, canvas ordre 14, cartes ×5) : titre au nom du booster acheté. Les
     cartes sont tirées et rangées dans l'album **dès l'achat** (fermer ne fait rien perdre). Le booster arrive en
     rebondissant et se balance ; clic ou Espace : il tremble, sa bande du haut s'arrache et s'envole (deux `Image`
     remplies du même dessin), éclair blanc ; trois cartes face cachée jaillissent et se posent. Clic sur une carte (Espace
     ou E : la suivante) : elle se soulève, s'aplatit, change de face et s'élargit ; halo de la couleur de sa rareté,
     étincelles à partir de Rare (et pour une brillante), éclair doré pour une Légendaire, rouge et tremblement pour une
     légende ; « Nouvelle ! » / « Brillante ! » au-dessus. Ensuite : clic ou Espace range les cartes (elles filent vers
-    le bas), E rouvre un booster. Échap retourne tout d'un coup. Il manque des pièces : la vendeuse le dit.
+    le bas), E rachète un booster de la même sorte. Échap retourne tout d'un coup. Il manque des pièces : la vendeuse le dit.
   - **Album** : onglet « Cartes » du sac (`UI/CardAlbumPage`) : zones et légendes à gauche avec leur compte (Haut / Bas
     ou clic), 18 cartes par page au milieu (molette ou « Page suivante »), manquantes en silhouette sous un cadre
     terne ; la carte survolée en grand à droite avec sa rareté, ses exemplaires (dont brillants) et la description de

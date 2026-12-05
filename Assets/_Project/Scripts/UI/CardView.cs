@@ -62,7 +62,7 @@ namespace FishAndChill.UI
             _name = Text(_face, "Nom", CardLayout.Name, 0.7f);
             RectInt info = CardLayout.Info;
             _first = Text(_face, "Nom scientifique", new RectInt(info.x + 1, info.y + 1, info.width - 2, info.height / 2 - 1), 0.85f);
-            _second = Text(_face, "Zone et taille", new RectInt(info.x + 1, info.y + info.height / 2, info.width - 2, info.height / 2 - 1), 0.85f);
+            _second = Text(_face, "Zone et taille", new RectInt(info.x + 1, info.y + info.height / 2 + 1, info.width - 2, info.height / 2 - 1), 0.85f);
             _first.fontStyle = FontStyle.Italic;
 
             // Reflet des brillantes : une bande qui glisse, coupée aux bords de la carte.

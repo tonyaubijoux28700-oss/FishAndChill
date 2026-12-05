@@ -86,7 +86,7 @@ namespace FishAndChill.Editor
 
             // Plaque des informations (zone, taille), lignes gravées.
             cv.Piece(Box(info.xMin, info.yMin, info.xMax, info.yMax), plate, 1.2f,
-                (x, y, c) => (y - info.yMin) % 7 == 6 ? Darker(c, 0.9f) : c);
+                (x, y, c) => y == info.yMin + info.height / 2 && x > info.xMin + 3 && x < info.xMax - 3 ? Darker(c, 0.88f) : c);
 
             // Pierres de rareté en bas : une par rang (6 rubis pour une légende).
             int gems = (int)rarity + 1;
@@ -182,39 +182,58 @@ namespace FishAndChill.Editor
         public const int BoosterWidth = 56;
         public const int BoosterHeight = 80;
 
-        /// <summary>Le booster de 3 cartes : sachet bleu nuit brillant, bords sertis, poisson doré et trois cartes en éventail.</summary>
-        public static Color[,] Booster()
+        /// <summary>Un booster de 3 cartes (une des trois sortes) : sachet métallisé, bords sertis, grand poisson et trois cartes en éventail.</summary>
+        public static Color[,] Booster(int kind = 0)
         {
+            // 0 : lagon (bleu, poisson doré) ; 1 : profondeurs (violet, poisson d'argent, étoiles) ;
+            // 2 : abysses (noir et rouge, bords dorés, poisson doré à l'oeil rouge, lueurs de braise).
+            kind = Mathf.Clamp(kind, 0, 2);
+            Color foil = new[] { C(0.22f, 0.36f, 0.72f), C(0.44f, 0.26f, 0.66f), C(0.16f, 0.08f, 0.10f) }[kind];
+            Color top = new[] { C(0.36f, 0.62f, 0.94f), C(0.66f, 0.46f, 0.90f), C(0.46f, 0.10f, 0.10f) }[kind];
+            Color bottom = new[] { C(0.12f, 0.14f, 0.38f), C(0.14f, 0.08f, 0.30f), C(0.04f, 0.02f, 0.04f) }[kind];
+            Color wave = new[] { C(0.60f, 0.86f, 0.98f), C(0.84f, 0.70f, 1.00f), C(0.90f, 0.36f, 0.22f) }[kind];
+            Color crimpTint = kind == 2 ? Gold : Color.white;
+            Color fish = kind == 1 ? C(0.86f, 0.90f, 0.98f) : Gold;
+            Color badge = new[] { C(0.88f, 0.30f, 0.30f), Gold, C(0.80f, 0.12f, 0.12f) }[kind];
+
             var cv = new VolumeCanvas(BoosterWidth, BoosterHeight);
-            Color foil = C(0.22f, 0.36f, 0.72f);
             cv.Piece(Box(2, 2, BoosterWidth - 2, BoosterHeight - 2), foil, 3f,
                 (x, y, c) =>
                 {
                     bool crimp = y < 9 || y > BoosterHeight - 10;
-                    if (crimp) return x % 3 == 0 ? Darker(c, 0.7f) : Color.Lerp(c, Color.white, 0.35f);
-                    Color body = Color.Lerp(C(0.36f, 0.62f, 0.94f), C(0.12f, 0.14f, 0.38f), (y - 9f) / (BoosterHeight - 19f));
-                    if (Mathf.Abs((x - y * 0.5f) % 18f) < 1.5f) body = Color.Lerp(body, Color.white, 0.25f);   // reflet du papier métallisé
-                    if (y > 54 && y < 58 + Mathf.Sin(x * 0.4f) * 1.5f) body = Color.Lerp(body, C(0.60f, 0.86f, 0.98f), 0.5f);   // vague
+                    if (crimp) return x % 3 == 0 ? Darker(Color.Lerp(c, crimpTint, 0.4f), 0.7f) : Color.Lerp(c, crimpTint, 0.45f);
+                    Color body = Color.Lerp(top, bottom, (y - 9f) / (BoosterHeight - 19f));
+                    if (Mathf.Abs((x - y * 0.5f) % 18f) < 1.5f) body = Color.Lerp(body, Color.white, kind == 2 ? 0.12f : 0.25f);   // reflet métallisé
+                    if (y > 54 && y < 58 + Mathf.Sin(x * 0.4f) * 1.5f) body = Color.Lerp(body, wave, 0.5f);                             // vague
+                    if (kind == 1 && (x * 7 + y * 13) % 53 == 0) body = C(1f, 0.96f, 0.80f);                                         // étoiles
+                    if (kind == 2 && (x * 5 + y * 11) % 41 == 0 && y > 36) body = C(1f, 0.50f, 0.22f);                              // braises
                     return body;
                 });
 
-            // Trois cartes en éventail qui dépassent du haut du dessin.
+            // Trois cartes en éventail (pour les abysses : épique, légende, légendaire).
+            Color[][] fans =
+            {
+                new[] { C(0.38f, 0.74f, 0.44f), C(0.88f, 0.30f, 0.30f), C(0.34f, 0.58f, 0.94f) },
+                new[] { C(0.34f, 0.58f, 0.94f), C(0.62f, 0.38f, 0.88f), Gold },
+                new[] { C(0.62f, 0.38f, 0.88f), C(0.16f, 0.10f, 0.12f), Gold },
+            };
             for (int i = 0; i < 3; i++)
             {
                 float cx = 18f + i * 10f;
-                Color frame = new[] { C(0.38f, 0.74f, 0.44f), C(0.88f, 0.30f, 0.30f), C(0.34f, 0.58f, 0.94f) }[i];
                 cv.Piece(Box(cx - 6, 14 + Mathf.Abs(i - 1) * 3, cx + 6, 34), Paper, 2f);
-                cv.Piece(Box(cx - 4, 16 + Mathf.Abs(i - 1) * 3, cx + 4, 26), frame, 1.5f);
+                cv.Piece(Box(cx - 4, 16 + Mathf.Abs(i - 1) * 3, cx + 4, 26), fans[kind][i], 1.5f,
+                    (x, y, c) => kind == 2 && i == 1 && Mathf.Abs(x - cx) + Mathf.Abs(y - 21f) < 2.5f ? C(0.86f, 0.16f, 0.18f) : c);
             }
 
-            // Grand poisson doré.
-            cv.Piece(Union(Ellipse(26f, 44f, 13f, 7f), (x, y) => x > 37f && x < 47f && Mathf.Abs(y - 44f) < (x - 37f) * 0.8f), Gold, 3f,
+            // Grand poisson (doré, d'argent pour les profondeurs).
+            cv.Piece(Union(Ellipse(26f, 44f, 13f, 7f), (x, y) => x > 37f && x < 47f && Mathf.Abs(y - 44f) < (x - 37f) * 0.8f), fish, 3f,
                 (x, y, c) => x < 22 && x > 18 ? Darker(c, 0.85f) : c);
-            cv.Dot(18, 42, Ink);
+            cv.Dot(18, 42, kind == 2 ? C(0.95f, 0.15f, 0.12f) : Ink);
 
-            // Le « 3 » en bas, dans une pastille rouge.
-            cv.Piece(Ellipse(28f, 64f, 7f, 7f), C(0.88f, 0.30f, 0.30f), 2.5f,
-                (x, y, c) => ((y == 61 || y == 64 || y == 67) && x > 25 && x < 31) || (x == 30 && y > 60 && y < 68) ? Paper : c);
+            // Le « 3 » en bas, dans une pastille (cerclée d'or pour les abysses).
+            if (kind == 2) cv.Piece(Ellipse(28f, 64f, 8.5f, 8.5f), Gold, 2.5f);
+            cv.Piece(Ellipse(28f, 64f, 7f, 7f), badge, 2.5f,
+                (x, y, c) => ((y == 61 || y == 64 || y == 67) && x > 25 && x < 31) || (x == 30 && y > 60 && y < 68) ? (kind == 1 ? Ink : Paper) : c);
 
             return cv.Finish(Ink, 0.5f);
         }

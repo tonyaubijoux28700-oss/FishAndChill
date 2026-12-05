@@ -19,8 +19,8 @@ namespace FishAndChill.UI
     /// </summary>
     public sealed class CardShopMenu : MonoBehaviour
     {
-        private const float CardScale = 4.2f;
-        private const float CardSpacing = 390f;
+        private const float CardScale = 5f;
+        private const float CardSpacing = 440f;
         private const float BoosterScale = 6f;
 
         private static readonly Color Gold = new Color(1.00f, 0.84f, 0.30f);
@@ -34,7 +34,17 @@ namespace FishAndChill.UI
         [SerializeField] private PlayerProgress _progress;
         [SerializeField] private CardShopBuilding _shop;
 
-        private enum Phase { Closed, Appear, Waiting, Tear, Deal, Reveal, Done, Leave }
+        private enum Phase { Closed, Choose, Appear, Waiting, Tear, Deal, Reveal, Done, Leave }
+
+        private sealed class Offer
+        {
+            public RectTransform Root;
+            public Image Glow;
+            public Image Pack;
+            public Text Name;
+            public Text Price;
+            public Text Odds;
+        }
 
         private sealed class Slot
         {
@@ -62,6 +72,10 @@ namespace FishAndChill.UI
         private readonly System.Random _random = new System.Random();
         private readonly List<Slot> _slots = new List<Slot>();
         private readonly List<Spark> _sparks = new List<Spark>();
+        private readonly List<Offer> _offers = new List<Offer>();
+        private GameObject _chooser;
+        private int _choice;
+        private int _kind;
         private Text _prompt;
         private Text _say;
         private float _sayTimer;
@@ -115,7 +129,7 @@ namespace FishAndChill.UI
             bool atCounter = AtCounter();
             Busy = atCounter;
             _prompt.gameObject.SetActive(atCounter);
-            if (atCounter && InteractInput.PressedThisFrame()) Buy();
+            if (atCounter && InteractInput.PressedThisFrame()) OpenChooser();
         }
 
         private bool AtCounter()
@@ -131,25 +145,81 @@ namespace FishAndChill.UI
             _say.color = color;
             _say.gameObject.SetActive(true);
             _sayTimer = 3f;
+            _say.transform.SetAsLastSibling();
         }
 
         /// <summary>Achète un booster et lance son ouverture (public pour les tests) ; faux s'il manque des pièces.</summary>
-        public bool Buy()
+        public bool Buy() => Buy(0);
+
+        /// <summary>Ouvre la vitrine des trois boosters (public pour les tests).</summary>
+        public void OpenChooser()
+        {
+            _progress.EnsureCreated();
+            if (Catalog == null || Catalog.Cards.Count == 0) return;
+            _overlay.SetActive(true);
+            _chooser.SetActive(true);
+            _boosterBody.gameObject.SetActive(false);
+            _boosterTop.gameObject.SetActive(false);
+            _halo.gameObject.SetActive(false);
+            foreach (Slot slot in _slots)
+            {
+                slot.View.Root.gameObject.SetActive(false);
+                slot.Glow.gameObject.SetActive(false);
+                slot.Badge.gameObject.SetActive(false);
+            }
+
+            _shade.color = new Color(0.02f, 0.03f, 0.08f, 0.78f);
+            _flash.color = Color.clear;
+            _title.text = "Quel booster ?";
+            if (_player != null) _player.Locked = true;
+            _openedFrame = Time.frameCount;
+            Busy = true;
+            Enter(Phase.Choose);
+            SelectOffer(_choice);
+        }
+
+        private static string Percent(double chance)
+        {
+            double value = chance * 100.0;
+            string text = value >= 10.0 || value == System.Math.Floor(value) ? value.ToString("0") : value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',');
+            return $"{text} %";
+        }
+
+        private void SelectOffer(int index)
+        {
+            _choice = Mathf.Clamp(index, 0, _offers.Count - 1);
+            int coins = _progress.Wallet.Coins;
+            for (int i = 0; i < _offers.Count; i++)
+            {
+                Offer offer = _offers[i];
+                bool selected = i == _choice;
+                CardRules.Booster booster = CardRules.BoosterAt(i);
+                offer.Glow.gameObject.SetActive(selected);
+                offer.Name.color = selected ? Gold : Color.white;
+                offer.Price.color = coins >= booster.Price ? Gold : Bad;
+                offer.Pack.color = selected ? Color.white : new Color(0.75f, 0.75f, 0.8f);
+            }
+        }
+
+        /// <summary>Achète un booster de la sorte donnée (0 lagon, 1 profondeurs, 2 abysses) et lance son ouverture ; faux s'il manque des pièces.</summary>
+        public bool Buy(int kind)
         {
             _progress.EnsureCreated();
             CardCatalog catalog = Catalog;
             if (catalog == null || catalog.Cards.Count == 0) return false;
-            if (!_progress.Wallet.TrySpend(CardRules.BoosterPrice))
+            CardRules.Booster booster = CardRules.BoosterAt(kind);
+            _kind = kind;
+            if (!_progress.Wallet.TrySpend(booster.Price))
             {
-                Say($"« Il te manque {CardRules.BoosterPrice - _progress.Wallet.Coins} pièces pour un booster. »", Bad);
+                Say($"« Il te manque {booster.Price - _progress.Wallet.Coins} pièces pour ce booster. »", Bad);
                 return false;
             }
 
             // Les cartes sont tirées et rangées tout de suite : fermer l'ouverture ne fait rien perdre.
             foreach (Slot slot in _slots)
             {
-                slot.Card = catalog.Draw(_random);
-                slot.Shiny = CardRules.RollShiny(_random.NextDouble());
+                slot.Card = catalog.Draw(_random, booster);
+                slot.Shiny = CardRules.RollShiny(_random.NextDouble(), booster);
                 slot.IsNew = _progress.Cards.Add(slot.Card.Id, slot.Shiny);
                 slot.Revealed = false;
                 slot.FlipTime = -1f;
@@ -168,7 +238,9 @@ namespace FishAndChill.UI
             _boosterTop.rectTransform.localRotation = Quaternion.identity;
             _boosterTop.color = Color.white;
             _boosterBody.color = Color.white;
-            _title.text = "Booster de 3 cartes";
+            _title.text = booster.Name;
+            _boosterBody.sprite = _boosterTop.sprite = catalog.Booster(kind);
+            _chooser.SetActive(false);
             if (_player != null) _player.Locked = true;
             _openedFrame = Time.frameCount;
             Busy = true;
@@ -182,10 +254,11 @@ namespace FishAndChill.UI
             _time = 0f;
             switch (phase)
             {
+                case Phase.Choose: _help.text = $"Gauche / Droite ou souris : choisir   •   {KeyNames.Of(Key.E, "E")}, Espace ou clic : acheter   •   Échap : sortir"; break;
                 case Phase.Waiting: _help.text = "Clic ou Espace : ouvrir le booster"; break;
                 case Phase.Reveal: _help.text = "Clic sur une carte : la retourner   •   Espace : la suivante   •   Échap : tout retourner"; break;
                 case Phase.Done:
-                    _help.text = $"Clic ou Espace : ranger les cartes dans l'album   •   {KeyNames.Of(Key.E, "E")} : un autre booster ({CardRules.BoosterPrice} pièces)";
+                    _help.text = $"Clic ou Espace : ranger les cartes dans l'album   •   {KeyNames.Of(Key.E, "E")} : un autre ({CardRules.BoosterAt(_kind).Price} pièces)";
                     break;
                 default: _help.text = string.Empty; break;
             }
@@ -202,6 +275,36 @@ namespace FishAndChill.UI
             bool confirm = PauseInput.ConfirmPressedThisFrame() || Clicked();
             switch (_phase)
             {
+                case Phase.Choose:
+                {
+                    if (escape)
+                    {
+                        CloseNow();
+                        break;
+                    }
+
+                    (int dx, _) = IndexInput.NavigationThisFrame();
+                    if (dx != 0) SelectOffer(_choice + dx);
+                    Vector2 at = Mouse.current != null ? Mouse.current.position.ReadValue() : new Vector2(-1f, -1f);
+                    int hover = -1;
+                    for (int i = 0; i < _offers.Count; i++)
+                    {
+                        if (Over(_offers[i].Root, at)) hover = i;
+                    }
+
+                    if (hover >= 0 && hover != _choice && Mouse.current != null && Mouse.current.delta.ReadValue() != Vector2.zero) SelectOffer(hover);
+                    if ((Clicked() && hover >= 0) || PauseInput.ConfirmPressedThisFrame() || InteractInput.PressedThisFrame())
+                    {
+                        if (hover >= 0 && Clicked()) SelectOffer(hover);
+                        Buy(_choice);
+                    }
+                    else if (Clicked())
+                    {
+                        CloseNow();
+                    }
+
+                    break;
+                }
                 case Phase.Waiting:
                     if (confirm) Enter(Phase.Tear);
                     else if (escape) RevealAllNow();
@@ -244,7 +347,7 @@ namespace FishAndChill.UI
                     if (InteractInput.PressedThisFrame())
                     {
                         CloseNow();
-                        Buy();
+                        Buy(_kind);
                     }
                     else if (confirm || escape)
                     {
@@ -352,6 +455,22 @@ namespace FishAndChill.UI
             RectTransform top = _boosterTop.rectTransform;
             switch (_phase)
             {
+                case Phase.Choose:
+                {
+                    // Le booster choisi flotte et grossit un peu, les autres restent posés.
+                    for (int i = 0; i < _offers.Count; i++)
+                    {
+                        bool selected = i == _choice;
+                        RectTransform pack = _offers[i].Pack.rectTransform;
+                        float target = selected ? 1.08f : 0.94f;
+                        pack.localScale = Vector3.Lerp(pack.localScale, Vector3.one * target, dt * 12f);
+                        pack.anchoredPosition = new Vector2(0f, 60f + (selected ? Mathf.Sin(_time * 3f) * 8f : 0f));
+                        pack.localRotation = Quaternion.Euler(0f, 0f, selected ? Mathf.Sin(_time * 2.2f) * 3f : 0f);
+                        _offers[i].Glow.color = new Color(1f, 0.86f, 0.45f, 0.35f + Mathf.Sin(_time * 2.4f) * 0.1f);
+                    }
+
+                    break;
+                }
                 case Phase.Appear:
                 {
                     float t = Mathf.Clamp01(_time / 0.55f);
@@ -574,7 +693,7 @@ namespace FishAndChill.UI
             var canvasRect = canvasObject.GetComponent<RectTransform>();
 
             _prompt = UiFactory.Label(canvasRect, "Invite", 30, TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.60f));
-            _prompt.text = $"{KeyNames.Of(Key.E, "E")} : acheter un booster ({CardRules.BoosterPrice} pièces)";
+            _prompt.text = $"{KeyNames.Of(Key.E, "E")} : choisir un booster";
             UiFactory.Center(_prompt.rectTransform, new Vector2(0f, -395f), new Vector2(1200f, 50f));
             _prompt.gameObject.SetActive(false);
             _say = UiFactory.Label(canvasRect, "Vendeuse", 28, TextAnchor.MiddleCenter, Bad);
@@ -598,6 +717,46 @@ namespace FishAndChill.UI
             UiFactory.Center(_halo.rectTransform, Vector2.zero, boosterSize * 1.25f);
             _boosterBody = Booster("Sachet", catalog, boosterSize, 0);
             _boosterTop = Booster("Haut du sachet", catalog, boosterSize, 1);
+
+            // La vitrine des trois boosters : dessin, nom, prix et chances de chacun.
+            var chooserObject = new GameObject("Choix du booster", typeof(RectTransform));
+            var chooser = chooserObject.GetComponent<RectTransform>();
+            chooser.SetParent(_root, false);
+            UiFactory.Stretch(chooser);
+            _chooser = chooserObject;
+            for (int i = 0; i < CardRules.Boosters.Length; i++)
+            {
+                CardRules.Booster kind = CardRules.Boosters[i];
+                var offer = new Offer();
+                var rootObject = new GameObject(kind.Name, typeof(RectTransform));
+                offer.Root = rootObject.GetComponent<RectTransform>();
+                offer.Root.SetParent(chooser, false);
+                UiFactory.Center(offer.Root, new Vector2((i - 1) * 540f, -10f), new Vector2(460f, 700f));
+                Vector2 pack = new Vector2(BoosterPixelsWide, BoosterPixelsHigh) * 3.6f;
+                offer.Glow = UiFactory.Plain(offer.Root, "Halo", Color.clear);
+                offer.Glow.sprite = catalog != null ? catalog.Glow : null;
+                UiFactory.Center(offer.Glow.rectTransform, new Vector2(0f, 60f), pack * 1.4f);
+                offer.Pack = UiFactory.Plain(offer.Root, "Booster", Color.white);
+                offer.Pack.sprite = catalog != null ? catalog.Booster(i) : null;
+                UiFactory.Center(offer.Pack.rectTransform, new Vector2(0f, 60f), pack);
+                Image plate = UiFactory.Sliced(offer.Root, "Panneau", _skin != null ? _skin.Panel : null, new Color(1f, 1f, 1f, 0.96f));
+                UiFactory.Center(plate.rectTransform, new Vector2(0f, -208f), new Vector2(470f, 205f));
+                offer.Name = UiFactory.Label(offer.Root, "Nom", 34, TextAnchor.MiddleCenter, Color.white);
+                UiFactory.Bold(offer.Name);
+                offer.Name.text = kind.Name;
+                UiFactory.Center(offer.Name.rectTransform, new Vector2(0f, -140f), new Vector2(460f, 44f));
+                offer.Price = UiFactory.Label(offer.Root, "Prix", 32, TextAnchor.MiddleCenter, Gold);
+                UiFactory.Bold(offer.Price);
+                offer.Price.text = $"{kind.Price} pièces";
+                UiFactory.Center(offer.Price.rectTransform, new Vector2(0f, -188f), new Vector2(460f, 40f));
+                offer.Odds = UiFactory.Label(offer.Root, "Chances", 24, TextAnchor.UpperCenter, Muted);
+                offer.Odds.text = $"Rare ou mieux : {Percent(kind.RareOrBetter)} par carte\n"
+                    + $"Légende : {Percent(kind.Chances[(int)CardRarity.Legend])}   •   Brillante : {Percent(kind.ShinyChance)}";
+                UiFactory.Center(offer.Odds.rectTransform, new Vector2(0f, -258f), new Vector2(460f, 70f));
+                _offers.Add(offer);
+            }
+
+            _chooser.SetActive(false);
 
             for (int i = 0; i < CardRules.CardsPerBooster; i++)
             {
@@ -627,7 +786,7 @@ namespace FishAndChill.UI
         private Image Booster(string label, CardCatalog catalog, Vector2 size, int part)
         {
             Image image = UiFactory.Plain(_root, label, Color.white);
-            image.sprite = catalog != null ? catalog.Booster : null;
+            image.sprite = catalog != null ? catalog.Booster(0) : null;
             image.type = Image.Type.Filled;
             image.fillMethod = Image.FillMethod.Vertical;
             image.fillOrigin = part == 0 ? (int)Image.OriginVertical.Bottom : (int)Image.OriginVertical.Top;
