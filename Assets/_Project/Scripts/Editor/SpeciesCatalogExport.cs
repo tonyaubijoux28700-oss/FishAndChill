@@ -20,7 +20,7 @@ namespace FishAndChill.Editor
         private const string OutputPath = "docs/catalogue-especes.html";
 
         /// <summary>Les zones dans l'ordre du jeu, puis la grotte de Chiyo.</summary>
-        private static readonly string[] ZoneOrder = { "IleMahana", "LacAnnecy", "FleuveAmazone", "BaieJaponaise", "GrandeBarriere", "Maldives", "CoteDesSquelettes", "FjordsNorvege", "BaieHaLong", "GrotteHaLong" };
+        private static readonly string[] ZoneOrder = { "IleMahana", "LacAnnecy", "FleuveAmazone", "BaieJaponaise", "GrandeBarriere", "Maldives", "CoteDesSquelettes", "FjordsNorvege", "BaieHaLong", "GrotteHaLong", "Banquise" };
 
         private static readonly Dictionary<Rarity, string> RarityColors = new Dictionary<Rarity, string>
         {
