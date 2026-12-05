@@ -288,8 +288,15 @@ namespace FishAndChill.Editor
                 taken.Add(site.Value);
             }
 
+            // Le magasin de cartes : en haut de l'île, à droite de la tour de l'aquarium (elle monte jusqu'à 20 cases au-dessus
+            // de sa porte : jamais derrière elle), avant la maison d'habitant du nord-est, à 8 cases au moins des autres.
+            Vector2Int aquariumFoot = aquariumCell;
+            Vector2Int cardShopCell = FindBuildingSite(terrain, center + new Vector2Int(10, 19), null, 0, halfWidth: 3, front: 4, back: 5, anyDirection: true,
+                alsoAvoid: taken.ToArray(), spacing: 8,
+                allowed: (x, y) => !(Mathf.Abs(x - aquariumFoot.x) <= 9 && y >= aquariumFoot.y - 9 && y <= aquariumFoot.y + 24));
+
             // Parvis, chemins pavés et décor autour des bâtiments.
-            TownLayout.Result town = TownLayout.Build(terrain, spawn, shopCell, aquariumCell, houseCell, labCell, petShopCell, villagerCells, seed);
+            TownLayout.Result town = TownLayout.Build(terrain, spawn, shopCell, aquariumCell, houseCell, labCell, petShopCell, cardShopCell, villagerCells, seed);
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => town.Paved[x, y], tiles.PavingEdges, tiles.PavingFull, seed + 5);
             // Pied de chaque élément de décor et tronc de chaque cocotier : infranchissables.
             var staticObstacles = new List<Rect>();
@@ -306,7 +313,8 @@ namespace FishAndChill.Editor
                     bool nearAquarium = Mathf.Abs(x - aquariumCell.x) <= 8 && y >= aquariumCell.y - 7 && y <= aquariumCell.y + 11;
                     bool nearHouse = Mathf.Abs(x - houseCell.x) <= 5 && y >= houseCell.y - 4 && y <= houseCell.y + 6
                         || Mathf.Abs(x - labCell.x) <= 5 && y >= labCell.y - 4 && y <= labCell.y + 6
-                        || Mathf.Abs(x - petShopCell.x) <= 5 && y >= petShopCell.y - 4 && y <= petShopCell.y + 6;
+                        || Mathf.Abs(x - petShopCell.x) <= 5 && y >= petShopCell.y - 4 && y <= petShopCell.y + 6
+                        || Mathf.Abs(x - cardShopCell.x) <= 5 && y >= cardShopCell.y - 4 && y <= cardShopCell.y + 6;
                     bool nearLighthouse = Mathf.Abs(x - lighthouseCell.x) <= 3 && Mathf.Abs(y - lighthouseCell.y) <= 3;
                     if (terrain[x, y] != TerrainType.Grass || nearSpawn || nearShop || nearAquarium || nearHouse || nearLighthouse || town.Reserved[x, y]
                         || IslandGenerator.CellHash(x, y, seed + 1) > 0.045f)
@@ -519,6 +527,10 @@ namespace FishAndChill.Editor
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 
+            // Magasin de cartes, en haut de l'île : intérieur au-dessus de la grotte de Chiyo.
+            var cardShopPosition = new Vector3(bounds.xMin + cardShopCell.x + 0.5f, bounds.yMin + cardShopCell.y, 0f);
+            CardShopBuilding cardShop = BuildCardShop(cardShopPosition, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 11 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             for (int i = villagerCells.Count; i < 8; i++)
             {
                 foreach (string name in new[] { $"Maison d'habitant {i + 1}", $"Maison d'habitant {i + 1} - Intérieur" })
@@ -528,7 +540,7 @@ namespace FishAndChill.Editor
                 }
             }
 
-            BuildMinimap(worldMap, decorMap, player.transform, tiles, lakeTiles, amazonTiles, japanTiles, reefTiles, atollTiles, skeletonTiles, fjordTiles, haLongTiles, shop, aquarium, house.transform, lighthouse.transform, lab.transform, petShop.transform, new[] { islandDock.Marker, lakeDock.Marker, amazonDock.Marker, japanDock.Marker, reefDock.Marker, atollDock.Marker, skeletonDock.Marker, fjordDock.Marker, haLongDock.Marker, iceDock.Marker });
+            BuildMinimap(worldMap, decorMap, player.transform, tiles, lakeTiles, amazonTiles, japanTiles, reefTiles, atollTiles, skeletonTiles, fjordTiles, haLongTiles, shop, aquarium, house.transform, lighthouse.transform, lab.transform, petShop.transform, cardShop.transform, new[] { islandDock.Marker, lakeDock.Marker, amazonDock.Marker, japanDock.Marker, reefDock.Marker, atollDock.Marker, skeletonDock.Marker, fjordDock.Marker, haLongDock.Marker, iceDock.Marker });
             return new Buildings
             {
                 Shop = shop, Aquarium = aquarium, Lab = lab,
@@ -2966,15 +2978,16 @@ namespace FishAndChill.Editor
         /// et au moins à <paramref name="minDistance"/> cases d'un autre bâtiment (<paramref name="avoid"/>).
         /// </summary>
         private static Vector2Int FindBuildingSite(TerrainType[,] terrain, Vector2Int spawn, Vector2Int? avoid, int minDistance, int halfWidth = 7, int front = 8, int back = 8, bool anyDirection = false,
-            Vector2Int[] alsoAvoid = null)
+            Vector2Int[] alsoAvoid = null, int spacing = 12, System.Func<int, int, bool> allowed = null)
         {
             bool Land(int x, int y) => !IslandGenerator.IsWater(terrain, x, y);
             bool FarFromOthers(int x, int y)
             {
-                // Les autres bâtiments (plus petits que l'aquarium) : au moins 12 cases.
+                // Les autres bâtiments (plus petits que l'aquarium) : au moins 12 cases (ou spacing).
+                if (allowed != null && !allowed(x, y)) return false;
                 foreach (Vector2Int other in alsoAvoid ?? new Vector2Int[0])
                 {
-                    if (Mathf.Max(Mathf.Abs(x - other.x), Mathf.Abs(y - other.y)) < 12) return false;
+                    if (Mathf.Max(Mathf.Abs(x - other.x), Mathf.Abs(y - other.y)) < spacing) return false;
                 }
 
                 return true;
@@ -3450,6 +3463,48 @@ namespace FishAndChill.Editor
             screenList.arraySize = screens.Count;
             for (int i = 0; i < screens.Count; i++) screenList.GetArrayElementAtIndex(i).objectReferenceValue = screens[i];
             roomSo.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>
+        /// Le magasin de cartes : façade en haut de l'île ; pièce intérieure (classeurs, mur de cartes, table de jeu) hors
+        /// de l'île ; comptoir vitré et vendeuse en sprites à part pour passer devant ou derrière le joueur.
+        /// </summary>
+        private static CardShopBuilding BuildCardShop(Vector3 position, Vector2 interiorOrigin, WorldMap map, PlayerMovement player, CameraFollow follow)
+        {
+            const string folder = "Assets/_Project/Art/Buildings";
+            int ppu = VolumeCanvas.PixelsPerUnit;
+            Sprite exterior = PixelArt.Save($"{folder}/Magasin_Cartes.png", CardShopArt.Exterior(), ppu, CardShopArt.ExteriorPivot);
+            Sprite interior = PixelArt.Save($"{folder}/Magasin_Cartes_Interieur.png", CardShopArt.Interior(), ppu, Vector2.zero);
+            Sprite counter = PixelArt.Save($"{folder}/Magasin_Cartes_Comptoir.png", CardShopArt.Counter(), ppu, CardShopArt.CounterPivot);
+            Sprite keeper = PixelArt.Save("Assets/_Project/Art/Characters/Vendeuse_Cartes.png", CharacterArt.CardKeeper(), TileArt.Size, CharacterArt.Pivot);
+
+            GameObject go = EnsureObject("Magasin de cartes", null);
+            go.transform.position = position;
+            SetSprite(go, exterior, 10);
+            var shop = go.GetComponent<CardShopBuilding>();
+            if (shop == null) shop = go.AddComponent<CardShopBuilding>();
+
+            var so = new SerializedObject(shop);
+            so.FindProperty("_player").objectReferenceValue = player;
+            so.FindProperty("_map").objectReferenceValue = map;
+            so.FindProperty("_camera").objectReferenceValue = follow;
+            so.FindProperty("_footprint").vector2Value = new Vector2(4.8f, 2.6f);
+            so.FindProperty("_interiorOrigin").vector2Value = interiorOrigin;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            GameObject room = EnsureObject("Magasin de cartes - Intérieur", null);
+            room.transform.position = interiorOrigin;
+            GameObject floor = EnsureObject("Sol et murs", room.transform);
+            floor.transform.localPosition = Vector3.zero;
+            SetSprite(floor, interior, -5).spriteSortPoint = SpriteSortPoint.Center;
+
+            GameObject counterObject = EnsureObject("Comptoir", room.transform);
+            counterObject.transform.position = shop.CounterSpot;
+            SetSprite(counterObject, counter, 10);
+            GameObject keeperObject = EnsureObject("Vendeuse", room.transform);
+            keeperObject.transform.position = shop.KeeperSpot;
+            SetSprite(keeperObject, keeper, 10);
+            return shop;
         }
 
         /// <summary>
@@ -4459,7 +4514,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Petite carte (coin) et grande carte (M) : couleurs par tuile, point du joueur.</summary>
-        private static void BuildMinimap(WorldMap worldMap, Tilemap decorMap, Transform player, TileSet tiles, TileSet lakeTiles, TileSet amazonTiles, TileSet japanTiles, TileSet reefTiles, TileSet atollTiles, TileSet skeletonTiles, TileSet fjordTiles, TileSet haLongTiles, ShopBuilding shop, AquariumBuilding aquarium, Transform house, Transform lighthouse, Transform lab, Transform petShop, Transform[] docks)
+        private static void BuildMinimap(WorldMap worldMap, Tilemap decorMap, Transform player, TileSet tiles, TileSet lakeTiles, TileSet amazonTiles, TileSet japanTiles, TileSet reefTiles, TileSet atollTiles, TileSet skeletonTiles, TileSet fjordTiles, TileSet haLongTiles, ShopBuilding shop, AquariumBuilding aquarium, Transform house, Transform lighthouse, Transform lab, Transform petShop, Transform cardShop, Transform[] docks)
         {
             Sprite shopIcon = PixelArt.Save("Assets/_Project/Art/UI/IconeBoutique.png", ShopArt.Icon(), TileArt.Size, Vector2.one * 0.5f);
             Sprite aquariumIcon = PixelArt.Save("Assets/_Project/Art/UI/IconeAquarium.png", AquariumArt.Icon(), TileArt.Size, Vector2.one * 0.5f);
@@ -4597,7 +4652,7 @@ namespace FishAndChill.Editor
                 block.FindPropertyRelative("Mountain").boolValue = MinimapBlocks[i].Mountain;
             }
             SerializedProperty landmarks = so.FindProperty("_landmarks");
-            landmarks.arraySize = 6 + docks.Length;
+            landmarks.arraySize = 7 + docks.Length;
             SetLandmark(landmarks.GetArrayElementAtIndex(0), "Boutique", shop.transform, shopIcon);
             SetLandmark(landmarks.GetArrayElementAtIndex(1), "Aquarium", aquarium.transform, aquariumIcon);
             SetLandmark(landmarks.GetArrayElementAtIndex(2), "Maison", house, PixelArt.Save("Assets/_Project/Art/UI/IconeMaison.png", HouseArt.Icon(), TileArt.Size, Vector2.one * 0.5f));
@@ -4611,6 +4666,8 @@ namespace FishAndChill.Editor
                 PixelArt.Save("Assets/_Project/Art/UI/IconeLaboratoire.png", LabArt.Icon(), TileArt.Size, Vector2.one * 0.5f));
             SetLandmark(landmarks.GetArrayElementAtIndex(5 + docks.Length), "Animalerie", petShop,
                 PixelArt.Save("Assets/_Project/Art/UI/IconeAnimalerie.png", PetShopArt.Icon(), TileArt.Size, Vector2.one * 0.5f));
+            SetLandmark(landmarks.GetArrayElementAtIndex(6 + docks.Length), "Magasin de cartes", cardShop,
+                PixelArt.Save("Assets/_Project/Art/UI/IconeCartes.png", CardShopArt.Icon(), TileArt.Size, Vector2.one * 0.5f));
             so.FindProperty("_waterColor").colorValue = new Color(0.14f, 0.54f, 0.67f);
             so.FindProperty("_pixelsPerCell").intValue = 6;
 

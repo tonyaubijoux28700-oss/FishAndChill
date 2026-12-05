@@ -88,6 +88,11 @@ namespace FishAndChill.Save
         public List<string> TreasuresDug = new List<string>();
         public bool TreasureReward;
 
+        // Album de cartes : une entrée par carte possédée (exemplaires, dont brillants).
+        public List<string> CardIds = new List<string>();
+        public List<int> CardCounts = new List<int>();
+        public List<int> CardShiny = new List<int>();
+
         /// <summary>Jour de la dernière prise dans la flaque de la grotte (-1 : jamais).</summary>
         public int CaveDay = -1;
 

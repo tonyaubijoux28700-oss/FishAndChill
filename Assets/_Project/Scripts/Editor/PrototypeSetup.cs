@@ -882,6 +882,9 @@ namespace FishAndChill.Editor
             // Animaux de compagnie : celui qui suit le joueur, et la boutique du vendeur de l'animalerie.
             PetSetup.Place(partie, movement, progress, skin);
 
+            // Magasin de cartes, en haut de l'île : catalogue des cartes, boosters et leur ouverture.
+            CardSetup.Install(partie, movement, progress, skin);
+
             // Vue de près des bassins de l'aquarium (Haut devant la vitre).
             var closeUp = partie.GetComponent<UI.AquariumCloseUp>();
             if (closeUp == null) closeUp = partie.AddComponent<UI.AquariumCloseUp>();

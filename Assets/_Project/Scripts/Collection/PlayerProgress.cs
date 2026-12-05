@@ -20,6 +20,9 @@ namespace FishAndChill.Collection
         [SerializeField, Tooltip("Les animaux de compagnie vendus à l'animalerie.")]
         private PetCatalog _petCatalog;
 
+        [SerializeField, Tooltip("Toutes les cartes à collectionner, vendues en boosters au magasin de cartes.")]
+        private CardCatalog _cardCatalog;
+
         public event Action Changed;
 
         public Inventory Bag { get; private set; }
@@ -34,6 +37,11 @@ namespace FishAndChill.Collection
         public PetCollection Pets { get; private set; }
 
         public PetCatalog PetCatalog => _petCatalog;
+
+        public CardCatalog CardCatalog => _cardCatalog;
+
+        /// <summary>L'album de cartes : exemplaires de chaque carte, dont les brillants.</summary>
+        public CardAlbum Cards { get; } = new CardAlbum();
 
         /// <summary>A-t-on une épuisette (pour la pêche à pied dans les coins à bulles) ?</summary>
         public bool HasNet { get; private set; }
@@ -127,6 +135,7 @@ namespace FishAndChill.Collection
             Legends.Changed += RaiseChanged;
             Pearls.Changed += RaiseChanged;   // perle trouvée ou enfilée : l'interface et la sauvegarde suivent
             Treasures.Changed += RaiseChanged;
+            Cards.Changed += RaiseChanged;
             if (_baitCatalog != null && _baitCatalog.Default != null)
             {
                 Baits.Add(_baitCatalog.Default.Id, 0); // l'appât de départ, toujours là

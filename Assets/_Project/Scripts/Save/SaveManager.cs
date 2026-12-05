@@ -286,6 +286,12 @@ namespace FishAndChill.Save
             data.TreasureMaps = new List<string>(_progress.Treasures.Maps);
             data.TreasuresDug = new List<string>(_progress.Treasures.Dug);
             data.TreasureReward = _progress.Treasures.RewardGiven;
+            foreach (string id in _progress.Cards.Ids)
+            {
+                data.CardIds.Add(id);
+                data.CardCounts.Add(_progress.Cards.CountOf(id));
+                data.CardShiny.Add(_progress.Cards.ShinyCountOf(id));
+            }
             data.CaveDay = _progress.CaveDay;
             data.TankSpecies = _progress.HomeTank.SpeciesId;
             data.TankEggZone = _progress.HomeTank.EggZone;
@@ -430,6 +436,7 @@ namespace FishAndChill.Save
             _progress.RestoreNet(data.HasNet);
             _progress.Pearls.Restore(data.PearlsFound, data.PearlsThreaded);
             _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
+            _progress.Cards.Restore(data.CardIds, data.CardCounts, data.CardShiny);
             _progress.CaveDay = data.CaveDay;
             _progress.HomeTank.Restore(data.TankSpecies, data.TankEggZone, data.TankEggDay, data.TankFedDays, data.TankLastFedDay);
             if (_weather != null && data.Weather >= 0 && System.Enum.IsDefined(typeof(Weather), data.Weather))

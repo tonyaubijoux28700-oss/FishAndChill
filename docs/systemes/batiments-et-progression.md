@@ -301,6 +301,36 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   la patte, le bouledogue se couche et bâille, le manchot bat des ailerons le bec au ciel, le crocodile ouvre grand la
   gueule, l'araignée se frotte les pattes avant, et le **perroquet vient se poser sur le chapeau du pêcheur** (perché,
   il passe devant lui : ordre 11) ; il redécolle dès qu'on bouge.
+- **Magasin de cartes** (`World/CardShopBuilding`, objet « Magasin de cartes », dessins `Editor/CardShopArt`, style en
+  volume) : **en haut de l'île**, à droite de la tour de l'aquarium (`MapSetup` : site cherché autour du centre + (10, 19),
+  après les maisons d'habitants, à 8 cases des autres bâtiments et jamais dans la colonne de la tour, qui monte à 20
+  cases au-dessus de sa porte et le cacherait ; chemin, cour pavée, deux lampadaires et massifs par `TownLayout`),
+  icône sur la minicarte. Façade bleu nuit à filets dorés, toit d'ardoise prune, enseigne en éventail de trois cartes,
+  vitrines de cartes épinglées. Intérieur 11×8 (au-dessus de la grotte de Chiyo, hors de l'île) : rayon de classeurs,
+  mur de cartes encadrées, affiche de booster, table de jeu à tapis vert ; comptoir vitré plein de boosters et vendeuse
+  (`CharacterArt.CardKeeper` : chignon, lunettes rondes dorées, sweat prune) en sprites à part.
+  - **Cartes** (`Collection/CardCatalog`, généré par `Editor/CardSetup` dans `Data/Cartes/Catalogue_Cartes.asset`) : une
+    carte par espèce de chaque zone (canne et épuisette, grotte de Chiyo comprise) et les dix légendes. Rareté de la
+    carte (`CardRarity`) = celle de l'espèce, et au-dessus **Légende** pour les dix boss. Toutes sont dans les boosters
+    dès le début, même les espèces jamais pêchées. Carte 72×100 px (`CardLayout`, dessins `Editor/CardArt`) : cadre de la
+    couleur de la rareté (gris, vert, bleu, violet, or ; noir à griffes dorées et abysses rougeoyants pour une légende),
+    pierres de rareté en bas, nom en haut, plaque du bas sur deux lignes : nom scientifique (genre de bête pour une
+    légende), puis « Zone  •  10 à 20 cm ». Dos bleu nuit à losanges dorés.
+  - **Booster** (`Collection/CardRules`, testé) : 3 cartes pour 25 pièces. Chances par carte : Commun 50 %, Peu commun
+    27 %, Rare 14 %, Épique 6,5 %, Légendaire 2,2 %, Légende 0,3 % (sans carte de la rareté tirée : la plus proche en
+    dessous). Une carte sur 20 est **brillante** (reflet arc-en-ciel qui glisse dessus, `CardView.Tick`).
+  - **Ouverture** (`UI/CardShopMenu`, canvas ordre 14) : devant le comptoir, « E : acheter un booster (25 pièces) ». Les
+    cartes sont tirées et rangées dans l'album **dès l'achat** (fermer ne fait rien perdre). Le booster arrive en
+    rebondissant et se balance ; clic ou Espace : il tremble, sa bande du haut s'arrache et s'envole (deux `Image`
+    remplies du même dessin), éclair blanc ; trois cartes face cachée jaillissent et se posent. Clic sur une carte (Espace
+    ou E : la suivante) : elle se soulève, s'aplatit, change de face et s'élargit ; halo de la couleur de sa rareté,
+    étincelles à partir de Rare (et pour une brillante), éclair doré pour une Légendaire, rouge et tremblement pour une
+    légende ; « Nouvelle ! » / « Brillante ! » au-dessus. Ensuite : clic ou Espace range les cartes (elles filent vers
+    le bas), E rouvre un booster. Échap retourne tout d'un coup. Il manque des pièces : la vendeuse le dit.
+  - **Album** : onglet « Cartes » du sac (`UI/CardAlbumPage`) : zones et légendes à gauche avec leur compte (Haut / Bas
+    ou clic), 18 cartes par page au milieu (molette ou « Page suivante »), manquantes en silhouette sous un cadre
+    terne ; la carte survolée en grand à droite avec sa rareté, ses exemplaires (dont brillants) et la description de
+    l'espèce. Les doubles s'empilent, sans autre usage. Sauvegarde : `SaveData.CardIds` / `CardCounts` / `CardShiny`.
 - **Aquarium** (`AquariumBuilding`, objet « Aquarium ») : un des plus grands bâtiments du jeu, **une tour**. Façade
   `AquariumArt.TowerExterior` (192×320 px, pivot `TowerPivot`) : en bas l'ancien bâtiment sans son dôme (perron,
   colonnes, 4 vitrines, rosace), au-dessus 4 étages de carreaux et de bandeaux de laiton, hublots où nagent des poissons,

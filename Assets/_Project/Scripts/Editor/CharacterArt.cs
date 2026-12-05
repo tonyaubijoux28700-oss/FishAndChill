@@ -515,5 +515,69 @@ namespace FishAndChill.Editor
             c.Paint(8, 11, Color.Lerp(KeeperSkin, Lips, 0.6f));
             return c.Render();
         }
+
+        private static readonly Color CardSkin = new Color(0.78f, 0.56f, 0.40f);
+        private static readonly Color CardHair = new Color(0.14f, 0.12f, 0.22f);
+        private static readonly Color CardHoodie = new Color(0.52f, 0.32f, 0.66f);
+        private static readonly Color CardTrousers = new Color(0.20f, 0.24f, 0.40f);
+        private static readonly Color CardGold = new Color(0.96f, 0.78f, 0.30f);
+
+        /// <summary>
+        /// La vendeuse du magasin de cartes, de face, 16×24 : chignon noir bleuté, grosses lunettes rondes dorées, sweat
+        /// prune à capuche marqué d'une carte, pantalon bleu nuit.
+        /// </summary>
+        public static Color[,] CardKeeper()
+        {
+            var c = new Canvas();
+
+            c.Cylinder(5, 21, 6, 22, CardTrousers, Part.Shorts);
+            c.Cylinder(9, 21, 10, 22, CardTrousers, Part.Shorts);
+            c.Cylinder(5, 23, 6, 23, Boot, Part.Sandal);
+            c.Cylinder(9, 23, 10, 23, Boot, Part.Sandal);
+
+            // Sweat prune, capuche posée sur les épaules, petite carte dorée et rouge sur la poitrine.
+            c.Cylinder(3, 13, 12, 20, CardHoodie, Part.Shirt, roundTop: true);
+            for (int x = 4; x <= 11; x++) c.Set(x, 13, Color.Lerp(CardHoodie, Color.black, 0.25f), Part.Shirt, 0.9f);
+            for (int y = 15; y <= 18; y++)
+            {
+                for (int x = 7; x <= 9; x++) c.Paint(x, y, y == 15 || y == 18 || x != 8 ? CardGold : new Color(0.88f, 0.30f, 0.30f), Part.Shirt);
+            }
+
+            foreach ((int x, float light) in new[] { (2, 1f), (13, 0.72f) })
+            {
+                for (int y = 13; y <= 18; y++)
+                {
+                    bool sleeve = y <= 17;
+                    c.Set(x, y, sleeve ? CardHoodie : CardSkin, sleeve ? Part.Shirt : Part.Skin, y == 18 ? light + 0.1f : light);
+                }
+            }
+
+            // Tête : visage, cheveux tirés en chignon, lunettes rondes, petit sourire.
+            c.Ellipse(8f, 9.8f, 3.75f, 3.1f, CardSkin, Part.Skin);
+            for (int x = 5; x <= 10; x++)
+            {
+                for (int y = 8; y <= 11; y++)
+                {
+                    if (c.Is(x, y, Part.Skin)) c.Light[x, y] = Mathf.Max(c.Light[x, y], 1f);
+                }
+            }
+
+            c.Ellipse(8f, 6.3f, 4.0f, 2.2f, CardHair, Part.Hair);
+            c.Ellipse(8f, 2.8f, 1.8f, 1.5f, CardHair, Part.Hair);   // chignon
+            c.Set(4, 8, CardHair, Part.Hair, 0.9f);
+            c.Set(11, 8, CardHair, Part.Hair, 0.7f);
+
+            c.Flat(5, 9, CardGold, Part.Skin);    // monture des lunettes
+            c.Flat(7, 9, CardGold, Part.Skin);
+            c.Flat(8, 9, CardGold, Part.Skin);
+            c.Flat(10, 9, CardGold, Part.Skin);
+            c.Flat(6, 9, Eye, Part.Skin);
+            c.Flat(9, 9, Eye, Part.Skin);
+            c.Paint(6, 11, Color.Lerp(CardSkin, Blush, 0.35f));
+            c.Paint(9, 11, Color.Lerp(CardSkin, Blush, 0.35f));
+            c.Paint(7, 11, Color.Lerp(CardSkin, Lips, 0.5f));
+            c.Paint(8, 11, Color.Lerp(CardSkin, Lips, 0.5f));
+            return c.Render();
+        }
     }
 }
