@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: PlataxTeira
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: platax-teira
+  _commonName: Poisson-chauve-souris
+  _scientificName: Platax teira
+  _rarity: 1
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 30, y: 60}
+  _basePrice: 18
+  _placeholderColor: {r: 0.78431374, g: 0.76862746, b: 0.6901961, a: 1}
+  _description: "Tr\xE8s haut et tout plat, avec de longues nageoires en ailes. Les jeunes d\xE9rivent couch\xE9s sur le c\xF4t\xE9, d\xE9guis\xE9s en feuilles mortes de pal\xE9tuvier."
+  _activeTime: 1
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 5e80246933fc28646806210755c2f68b, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 9fd7e4fa790a17b41849aa08eac6784f, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 9fd7e4fa790a17b41849aa08eac6784f, type: 3}
+  - {fileID: 21300000, guid: dddb8abff03758747964082c444b6616, type: 3}
+  - {fileID: 21300000, guid: e77bc9a096ce87348aff9d7774488d95, type: 3}
+  - {fileID: 21300000, guid: 95018b6aed9780449a5a8ff280adde3a, type: 3}
+  _lures: 00000000i
+  _hooks: 00000000i

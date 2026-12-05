@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: XiphiasGladius
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: xiphias-gladius
+  _commonName: Espadon
+  _scientificName: Xiphias gladius
+  _rarity: 3
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.75
+    _zoneWidth: 0.13
+    _requiredHits: 4
+    _maxMisses: 1
+  _fightStyle: 3
+  _sizeRangeCm: {x: 150, y: 450}
+  _basePrice: 100
+  _placeholderColor: {r: 0.22745098, g: 0.22745098, b: 0.3137255, a: 1}
+  _description: "Son \xE9p\xE9e plate tranche les calmars. La nuit, il plonge \xE0 des centaines de m\xE8tres et r\xE9chauffe ses yeux gr\xE2ce \xE0 un muscle sp\xE9cial."
+  _activeTime: 2
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: e23375ca46fdcab4b89295b1920fbcf0, type: 3}
+  _miniSprite: {fileID: 21300000, guid: fc9bb3f84f53a8c40a6c681b946c6b6d, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: fc9bb3f84f53a8c40a6c681b946c6b6d, type: 3}
+  - {fileID: 21300000, guid: 84d460b6cb8d37747a79187bf637dc16, type: 3}
+  - {fileID: 21300000, guid: 16de14b9a9b0ec14aa53e006f69e156e, type: 3}
+  - {fileID: 21300000, guid: c522756039cab2148af46284870a27a1, type: 3}
+  _lures: 0800000000000000i
+  _hooks: 0300000002000000i

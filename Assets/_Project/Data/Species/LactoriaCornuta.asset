@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: LactoriaCornuta
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: lactoria-cornuta
+  _commonName: "Poisson-vache \xE0 cornes"
+  _scientificName: Lactoria cornuta
+  _rarity: 1
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 15, y: 46}
+  _basePrice: 18
+  _placeholderColor: {r: 0.84705883, g: 0.7529412, b: 0.2509804, a: 1}
+  _description: "Enferm\xE9 dans une bo\xEEte d'os, il porte deux cornes sur le front et deux sous la queue. Il avance doucement en battant ses petites nageoires."
+  _activeTime: 1
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 337caee445afee94db98b3d574d7ec16, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 27b2b64bcf469a445a2596f9c2532334, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 27b2b64bcf469a445a2596f9c2532334, type: 3}
+  - {fileID: 21300000, guid: b5dfd3eb8899a684ba25aa4b4b8896f9, type: 3}
+  - {fileID: 21300000, guid: 5ffed87e066341d4dab2c4c2c1a6bfb7, type: 3}
+  - {fileID: 21300000, guid: f78f66fe3d614ca4f9a25b20c76ad802, type: 3}
+  _lures: 00000000i
+  _hooks: 00000000i

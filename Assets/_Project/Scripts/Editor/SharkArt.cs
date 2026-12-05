@@ -36,6 +36,10 @@ namespace FishAndChill.Editor
                 case "alopias-pelagicus": fish = Thresher(); return true;
                 case "eucrossorhinus-dasypogon": fish = Wobbegong(); return true;
                 case "pristis-zijsron": fish = Sawfish(); return true;
+                case "carcharhinus-longimanus": fish = OceanicWhitetip(); return true;
+                case "mitsukurina-owstoni": fish = Goblin(); return true;
+                case "poroderma-africanum": fish = Pyjama(); return true;
+                case "cetorhinus-maximus": fish = Basking(); return true;
                 default: fish = null; return false;
             }
         }
@@ -185,6 +189,193 @@ namespace FishAndChill.Editor
                 int ny = Mathf.RoundToInt(f.CenterY - f.LowerAt(nx) + 1.5f);
                 if (f.InBody(nx, ny)) p[nx, ny] = Color.Lerp(p[nx, ny], Color.black, 0.5f);
             });
+        }
+
+        // ---------- Requins ajoutés avec les trente nouvelles espèces ----------
+
+        /// <summary>Requin océanique : trapu, museau court et arrondi, aileron haut au bout arrondi, immenses pectorales en pagaie ; toutes les pointes marbrées de blanc.</summary>
+        private static DetailedFish OceanicWhitetip()
+        {
+            Spec s = Body(C(0.42f, 0.42f, 0.38f), C(0.58f, 0.57f, 0.52f), C(0.93f, 0.92f, 0.88f), C(0.46f, 0.45f, 0.41f), 1.1f, -4f, 421);
+            s.Tip = C(0.96f, 0.95f, 0.92f);
+            s.TipRadius = 4.4f;
+            s.Fins.Add(Dorsal(s, 84f, 66f, 14f, 3f, 2.4f, -0.4f));
+            s.Fins.Add(Dorsal(s, 38f, 33f, 3.5f, 2.5f, 0.4f, -0.5f));
+            s.Fins.Add(Ventral(s, 52f, 46f, 4f, 3f));
+            s.Fins.Add(Ventral(s, 36f, 32f, 3f, 2f));
+            Tail(s, new Vector2(2f, 15f), new Vector2(10f, -9f));
+            SharkFin pectoral = Pectoral(s, 90f, 26f, 11f, 8f);
+            pectoral.LeadBulge = 2.6f;
+            pectoral.TrailBulge = 0.6f;
+            s.Fins.Add(pectoral);
+            Face(s, new[] { 86, 88, 90, 92, 94 }, 101, 108, 1f);
+            s.Fins[1].Tipped = false; s.Fins[2].Tipped = false; s.Fins[3].Tipped = false;
+            return Finish(s);
+        }
+
+        /// <summary>
+        /// Requin-lutin : corps mou rose pâle aux nageoires bleutées, long museau plat en lame au-dessus d'une mâchoire
+        /// projetée vers l'avant, hérissée de dents fines ; dorsales basses et rondes, queue longue et basse sans lobe du bas.
+        /// </summary>
+        private static DetailedFish Goblin()
+        {
+            Spec s = Body(C(0.80f, 0.58f, 0.58f), C(0.90f, 0.70f, 0.68f), C(0.96f, 0.86f, 0.84f), C(0.66f, 0.62f, 0.76f), 0.9f, -2f, 422);
+            s.Fish.Width = 136;
+            s.Fish.EyeRadius = 1;
+            s.Fish.EyeX = 106;
+            s.Fish.Iris = C(0.30f, 0.30f, 0.34f);
+            s.Fish.OutlineColor = C(0.24f, 0.10f, 0.12f);
+            s.Fins.Add(Dorsal(s, 76f, 66f, 5f, 2f, 1.6f, -0.2f));
+            s.Fins.Add(Dorsal(s, 56f, 48f, 4.5f, 2f, 1.6f, -0.2f));
+            s.Fins.Add(Ventral(s, 62f, 54f, 4f, 2f));
+            s.Fins.Add(Ventral(s, 46f, 36f, 4f, 2f));
+            Tail(s, new Vector2(2f, 5f), new Vector2(0f, 1f), 6f, -1f);
+            s.Fins.Add(Pectoral(s, 90f, 9f, 3f, 5f));
+            Face(s, new[] { 88, 90, 92, 94, 96 }, 102, 103, 1f);
+            s.Fish.Details.Add((f, p) =>
+            {
+                // Peau translucide : vaisseaux rouges qui transparaissent sur les flancs.
+                var random = new System.Random(4221);
+                for (int i = 0; i < 40; i++)
+                {
+                    int x = random.Next(30, 104), y = random.Next(0, f.Height);
+                    if (f.InBody(x, y) && f.BodyT(x, y) > 0.25f && f.BodyT(x, y) < 0.7f) p[x, y] = Color.Lerp(p[x, y], C(0.80f, 0.34f, 0.36f), 0.45f);
+                }
+            });
+            s.Fish.Overlays.Add((f, p) =>
+            {
+                // Le museau en lame : long, plat, qui file droit devant le front.
+                float y0 = f.CenterY + 2f;
+                for (int x = 110; x <= 133; x++)
+                {
+                    float k = Mathf.InverseLerp(110f, 133f, x);
+                    float half = Mathf.Lerp(2.6f, 1.2f, k);
+                    for (int y = Mathf.FloorToInt(y0 - half); y <= Mathf.CeilToInt(y0 + half); y++)
+                    {
+                        if (x >= f.Width || y < 0 || y >= f.Height) continue;
+                        float v = (y - y0) / half;
+                        if (Mathf.Abs(v) > 1f) continue;
+                        Color c = Color.Lerp(C(0.92f, 0.74f, 0.72f), C(0.98f, 0.88f, 0.86f), k * 0.5f);
+                        p[x, y] = Shade(c, 1f + v * 0.16f);
+                    }
+                }
+
+                // La mâchoire projetée vers l'avant, sous le museau, avec ses dents en aiguilles.
+                float jy = f.CenterY - 4.5f;
+                for (int x = 100; x <= 117; x++)
+                {
+                    float k = Mathf.InverseLerp(100f, 117f, x);
+                    int top = Mathf.RoundToInt(jy + 1.5f - k * 1.2f);
+                    int bottom = Mathf.RoundToInt(jy - 3f + k * 1.6f);
+                    for (int y = bottom; y <= top; y++)
+                    {
+                        if (y < 0 || y >= f.Height) continue;
+                        bool gum = y == top || y == bottom;
+                        p[x, y] = gum ? C(0.86f, 0.42f, 0.44f) : C(0.36f, 0.10f, 0.14f);
+                    }
+
+                    if (x % 2 == 0 && x < 116)
+                    {
+                        PixelArt.Set(p, x, top - 1, C(0.96f, 0.94f, 0.88f));
+                        PixelArt.Set(p, x, bottom + 1, C(0.96f, 0.94f, 0.88f));
+                    }
+                }
+            });
+            return Finish(s);
+        }
+
+        /// <summary>Requin-pyjama : petite roussette trapue gris sable, rayée sur toute sa longueur de bandes noires parallèles ; dorsales reculées, queue basse et longue.</summary>
+        private static DetailedFish Pyjama()
+        {
+            var fish = new DetailedFish
+            {
+                Width = 116, Height = 36, CenterY = 17.5f,
+                Upper = V((6, 1.2f), (22, 3f), (40, 5f), (60, 7.2f), (80, 7.6f), (96, 6.6f), (106, 4.4f), (112, 2.2f)),
+                Lower = V((6, 1.2f), (22, 2.8f), (40, 4.6f), (60, 6.2f), (80, 6.6f), (96, 6f), (106, 4.4f), (111, 2.6f)),
+                Back = C(0.50f, 0.48f, 0.42f), Flank = C(0.66f, 0.63f, 0.54f), Belly = C(0.92f, 0.90f, 0.82f),
+                FlankStart = 0.4f, BellyStart = 0.7f, ScaleTexture = false,
+                EyeX = 103, EyeYOffset = 2f, EyeRadius = 1, Iris = C(0.66f, 0.62f, 0.34f),
+                OutlineColor = C(0.08f, 0.08f, 0.07f), Seed = 423,
+            };
+            var s = new Spec { Fish = fish, Fin = C(0.52f, 0.50f, 0.44f) };
+            s.Fins.Add(new SharkFin { Front = new Vector2(48f, Top(fish, 48f) - 1.5f), Rear = new Vector2(40f, Top(fish, 40f) - 1.5f), Apex = new Vector2(38f, Top(fish, 38f) + 5f), LeadBulge = 1f, TrailBulge = -0.8f, Light = 1.05f });
+            s.Fins.Add(new SharkFin { Front = new Vector2(33f, Top(fish, 33f) - 1.5f), Rear = new Vector2(27f, Top(fish, 27f) - 1.5f), Apex = new Vector2(26f, Top(fish, 26f) + 3.5f), LeadBulge = 0.8f, TrailBulge = -0.6f, Light = 1.05f });
+            s.Fins.Add(Ventral(s, 64f, 56f, 4f, 2f));
+            s.Fins.Add(Ventral(s, 44f, 36f, 3f, 2f));
+            s.Fins.Add(new SharkFin { Front = new Vector2(22f, Bottom(fish, 22f) + 1f), Rear = new Vector2(4f, fish.CenterY), Apex = new Vector2(12f, fish.CenterY - 4.5f), LeadBulge = 0.5f, TrailBulge = 0.5f, Light = 0.9f });
+            s.Fins.Add(new SharkFin { Front = new Vector2(22f, Top(fish, 22f) - 1f), Rear = new Vector2(4f, fish.CenterY), Apex = new Vector2(10f, fish.CenterY + 2.5f), LeadBulge = 0.4f, TrailBulge = 0.3f, Light = 1.02f });
+            s.Fins.Add(Pectoral(s, 86f, 11f, 4f, 7f));
+            s.Fins[s.Fins.Count - 1].LeadBulge = 2f;
+            Face(s, new[] { 86, 88, 90, 92, 94 }, 102, 108, 1f);
+            // Les bandes du pyjama : cinq ou six rayures noires qui suivent le corps du museau à la queue.
+            fish.BodyPatterns.Add((x, y, t, c) =>
+            {
+                float wave = Mathf.Sin(x * 0.08f) * 0.012f;
+                foreach (float band in new[] { 0.08f, 0.22f, 0.36f, 0.50f, 0.64f })
+                {
+                    if (Mathf.Abs(t - band - wave) < 0.045f) return Color.Lerp(c, C(0.12f, 0.11f, 0.10f), 0.85f);
+                }
+
+                return c;
+            });
+            fish.Overlays.Add((f, p) =>
+            {
+                // Deux petits barbillons sous le museau.
+                int y = Mathf.RoundToInt(f.CenterY - f.LowerAt(106f));
+                PixelArt.Set(p, 106, y - 1, C(0.56f, 0.52f, 0.44f));
+                PixelArt.Set(p, 106, y - 2, C(0.56f, 0.52f, 0.44f));
+            });
+            return Finish(s);
+        }
+
+        /// <summary>
+        /// Requin pèlerin : énorme, gris-brun, museau conique et pointu, gueule immense grande ouverte (on voit les
+        /// branchies blanches au fond), cinq fentes des ouïes qui font presque le tour du cou ; grand aileron, queue en croissant.
+        /// </summary>
+        private static DetailedFish Basking()
+        {
+            Spec s = Body(C(0.36f, 0.36f, 0.34f), C(0.50f, 0.50f, 0.48f), C(0.74f, 0.74f, 0.72f), C(0.38f, 0.38f, 0.36f), 1.2f, 1.5f, 424);
+            s.Fish.Iris = C(0.12f, 0.12f, 0.14f);
+            s.Fins.Add(Dorsal(s, 78f, 62f, 14f, 6f));
+            s.Fins.Add(Dorsal(s, 38f, 33f, 3.5f, 2.5f, 0.4f, -0.5f));
+            s.Fins.Add(Ventral(s, 52f, 46f, 4f, 3f));
+            s.Fins.Add(Ventral(s, 36f, 32f, 3f, 2f));
+            Tail(s, new Vector2(2f, 16f), new Vector2(5f, -13f));
+            s.Fins.Add(Pectoral(s, 80f, 17f, 7f, 6f));
+            s.Fish.Details.Add((f, p) =>
+            {
+                // Les fentes des ouïes, très longues : du haut du dos jusque sous la gorge.
+                foreach (int gx in new[] { 78, 82, 86, 90, 94 })
+                {
+                    float yTop = f.CenterY + f.UpperAt(gx) * 0.85f;
+                    float yBottom = f.CenterY - f.LowerAt(gx) * 0.85f;
+                    for (int y = Mathf.RoundToInt(yBottom); y <= Mathf.RoundToInt(yTop); y++)
+                    {
+                        int x = gx + Mathf.RoundToInt(Mathf.Sin(Mathf.InverseLerp(yBottom, yTop, y) * Mathf.PI) * 1.5f);
+                        if (f.InBody(x, y)) p[x, y] = Color.Lerp(p[x, y], Color.black, 0.5f);
+                        if (f.InBody(x + 1, y)) p[x + 1, y] = Color.Lerp(p[x + 1, y], Color.white, 0.14f);
+                    }
+                }
+
+                // La gueule grande ouverte : un grand trou sombre sous le museau, branchies blanches au fond.
+                float cy = f.CenterY - 1f;
+                for (int x = 98; x <= 116; x++)
+                {
+                    float k = Mathf.InverseLerp(98f, 116f, x);
+                    float half = Mathf.Lerp(4.5f, 1.2f, k * k);
+                    for (int y = Mathf.FloorToInt(cy - half - 1f); y <= Mathf.CeilToInt(cy + half - 1f); y++)
+                    {
+                        if (!f.InBody(x, y)) continue;
+                        float v = Mathf.Abs(y - (cy - 1f)) / half;
+                        if (v > 1f) continue;
+                        bool rim = v > 0.78f;
+                        bool raker = !rim && x < 103 && (y % 2 == 0);
+                        p[x, y] = rim ? C(0.72f, 0.50f, 0.50f) : raker ? C(0.88f, 0.86f, 0.82f) : C(0.14f, 0.08f, 0.10f);
+                    }
+                }
+            });
+            s.Fish.BodyPatterns.Add((x, y, t, c) => Mathf.PerlinNoise(x * 0.12f, y * 0.2f) > 0.66f && t < 0.6f ? Color.Lerp(c, C(0.28f, 0.28f, 0.26f), 0.4f) : c);
+            return Finish(s);
         }
 
         private static DetailedFish Finish(Spec s)

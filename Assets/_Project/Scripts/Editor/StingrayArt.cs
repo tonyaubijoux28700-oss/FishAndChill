@@ -274,6 +274,51 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
+        /// Raie arctique : disque en losange au museau court et pointu, brun-noir velouté uni, une rangée serrée de
+        /// grosses épines claires sur le dos jusqu'au bout de la queue, deux plaques épineuses près des yeux.
+        /// </summary>
+        public static Color[,] ArcticRay()
+        {
+            var p = new Color[Width, Height];
+            const float cx = 60f, front = 30f, rear = 24f, half = 31f;
+            bool Inside(float x, float y)
+            {
+                float u = x >= cx ? (x - cx) / front : (cx - x) / rear;
+                float v = Mathf.Abs(y - Cy) / half;
+                float k = x >= cx ? 1.0f : 1.5f;
+                return Mathf.Pow(u, k) + Mathf.Pow(v, 1.15f) <= 1f;
+            }
+
+            Tail(p, cx - rear + 4f, 6f, 2.8f, 1.2f, C(0.24f, 0.22f, 0.22f), 1f);
+            CreatureArt.Blob(p, 18f, TailY(Mathf.InverseLerp(cx - rear + 4f, 6f, 18f), 1f) + 1.5f, 2.6f, 1.6f, C(0.22f, 0.20f, 0.20f));
+            CreatureArt.Blob(p, 12f, TailY(Mathf.InverseLerp(cx - rear + 4f, 6f, 12f), 1f) + 1.5f, 2.4f, 1.5f, C(0.22f, 0.20f, 0.20f));
+            Disc(p, Inside, (x, y) => Mathf.PerlinNoise(x * 0.15f + 3f, y * 0.15f) > 0.62f ? C(0.20f, 0.19f, 0.20f) : C(0.30f, 0.28f, 0.29f), 0.8f, cx - rear, cx + front);
+            // La rangée d'épines du milieu du dos, du cou au bout de la queue.
+            Color thornLight = C(0.88f, 0.86f, 0.80f), thornDark = C(0.50f, 0.48f, 0.44f);
+            for (float x = 10f; x < cx + 14f; x += 3f)
+            {
+                float y = x < cx - rear + 4f ? TailY(Mathf.InverseLerp(cx - rear + 4f, 6f, x), 1f) : Cy;
+                PixelArt.Set(p, Mathf.RoundToInt(x), Mathf.RoundToInt(y), thornLight);
+                PixelArt.Set(p, Mathf.RoundToInt(x) - 1, Mathf.RoundToInt(y), thornDark);
+            }
+
+            // Deux rangées plus courtes de part et d'autre, sur l'épaule, et les épines près des yeux.
+            for (float x = cx - 10f; x < cx + 6f; x += 4f)
+            {
+                PixelArt.Set(p, Mathf.RoundToInt(x), Mathf.RoundToInt(Cy + 5f), thornLight);
+                PixelArt.Set(p, Mathf.RoundToInt(x), Mathf.RoundToInt(Cy - 5f), thornLight);
+            }
+
+            foreach (Vector2 thorn in new[] { new Vector2(cx + 16, Cy + 8), new Vector2(cx + 16, Cy - 8), new Vector2(cx + 18, Cy + 7), new Vector2(cx + 18, Cy - 7) })
+            {
+                PixelArt.Set(p, (int)thorn.x, (int)thorn.y, thornLight);
+            }
+
+            Eyes(p, cx + 13f, 5f, C(0.46f, 0.50f, 0.44f));
+            return CreatureArt.Finish(p, C(0.04f, 0.04f, 0.04f));
+        }
+
+        /// <summary>
         /// Torpille noire (raie électrique) : disque presque rond, épais et mou, brun chocolat uni presque noir, queue
         /// courte et charnue à deux dorsales et vraie nageoire caudale ; deux organes électriques en haricot de part et d'autre de la tête.
         /// </summary>

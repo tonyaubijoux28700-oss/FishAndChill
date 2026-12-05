@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: MegalopsCyprinoides
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: megalops-cyprinoides
+  _commonName: Tarpon indo-pacifique
+  _scientificName: Megalops cyprinoides
+  _rarity: 2
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.5
+    _zoneWidth: 0.17
+    _requiredHits: 4
+    _maxMisses: 2
+  _fightStyle: 2
+  _sizeRangeCm: {x: 25, y: 55}
+  _basePrice: 45
+  _placeholderColor: {r: 0.72156864, g: 0.78431374, b: 0.8156863, a: 1}
+  _description: "Couvert de grosses \xE9cailles d'argent comme des miroirs. Il remonte gober de l'air \xE0 la surface et bondit tr\xE8s haut une fois ferr\xE9."
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: bb98db9551f02954d8f4edd2ef4b8015, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 00ff162533b7a51409dab37b8090f494, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 00ff162533b7a51409dab37b8090f494, type: 3}
+  - {fileID: 21300000, guid: b218483434a5c82458da9c4ae93162b2, type: 3}
+  - {fileID: 21300000, guid: 0b8a1a8f1ceb55f47a658fc0e4c47ba5, type: 3}
+  - {fileID: 21300000, guid: d0b449f348cb68b43acd89bec2bc3446, type: 3}
+  _lures: 0300000005000000i
+  _hooks: 0100000002000000i

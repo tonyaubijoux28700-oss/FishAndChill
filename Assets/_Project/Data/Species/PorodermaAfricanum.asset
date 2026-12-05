@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: PorodermaAfricanum
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: poroderma-africanum
+  _commonName: Requin-pyjama
+  _scientificName: Poroderma africanum
+  _rarity: 1
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 4
+  _sizeRangeCm: {x: 60, y: 100}
+  _basePrice: 18
+  _placeholderColor: {r: 0.6039216, g: 0.5647059, b: 0.4392157, a: 1}
+  _description: "Ray\xE9 de longues bandes noires comme un pyjama. Le jour, il dort cach\xE9 dans les grottes et sous les for\xEAts de kelp."
+  _activeTime: 2
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: bc7cd32984e2d9a46b8fd4abeeab513f, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 017a4c4636e733742ae2b3114ab09443, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 017a4c4636e733742ae2b3114ab09443, type: 3}
+  - {fileID: 21300000, guid: 6ea5978f33f5ace44a150e77714cf3c7, type: 3}
+  - {fileID: 21300000, guid: 5c9fdd12d332a25468a1b6635d715614, type: 3}
+  - {fileID: 21300000, guid: df5ae243c64f7ea4aa3c64a07c825b0a, type: 3}
+  _lures: 00000000i
+  _hooks: 03000000i

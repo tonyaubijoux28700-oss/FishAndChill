@@ -117,6 +117,20 @@
   (verrues, gueule vers le haut), pégase dragon (ailes, queue en anneaux, museau en tube). Annecy : chabot, épinoche
   (épines libres, gorge rouge), loche franche (six barbillons). Fjords : chimère commune (oeil vert, queue en fouet).
   Amazonie : poisson-feuille, poisson-hachette (ventre en lame).
+  **Poissons étonnants et géants rares** (`Editor/WonderFishArt`, juste après `OddFishArt` dans `FishArt.Generate` ;
+  quatre requins dans `SharkArt`, la raie arctique dans `StingrayArt` via `CreatureArt`) : 30 espèces de plus, trois par
+  zone (décembre 2026). Mahana : poisson-grenouille géant (canne et leurre sur le front), rascasse feuille (voile dorsale),
+  voilier (immense voile bleue). Grande Barrière : poisson-chauve-souris (disque haut, nageoires en faux),
+  poisson-crocodile (tête plate, oeil en dentelle), thon à dents de chien (crocs visibles). Maldives : poisson-fantôme
+  arlequin (nageoires en éventail), poisson-lime à taches orange, requin océanique (pectorales en pagaie à pointes
+  blanches). Japon : poisson-pomme de pin (plaques jaunes, lanterne à la mâchoire), poisson-démon (yeux en tourelles,
+  doigts libres), requin-lutin (museau en lame, mâchoire projetée). Ha Long : poisson-lézard, poisson-vache à cornes,
+  tarpon indo-pacifique (écailles en miroir, filament). Banquise : petite lompe épineuse (boule à cônes, ventouse), raie
+  arctique, taimen (queue rouge, croix noires). Côte des Squelettes : requin-pyjama (bandes noires), Saint-Pierre (tache
+  noire cerclée, filaments), espadon (épée plate). Fjords : grondin rouge (doigts libres), vieille commune (grosses
+  lèvres), requin pèlerin (gueule ouverte, ouïes en collier). Amazonie : poisson-couteau fantôme noir (sans dorsale,
+  anneaux blancs), quatre-yeux (oeil coupé en deux), piraiba (barbillons immenses). Annecy : bouvière (bande bleu-vert,
+  oeil rouge), perche-soleil (tache de l'ouïe, joues rayées de bleu), sandre (bandes, crocs, dorsale tachetée).
   **Plus aucun poisson ne passe par `FishArchetypes`** : chacun a sa fiche (la plupart dans `NewDetailedFishArt`, avec des
   modèles partagés : `Gadoid` pour la famille de la morue, `Clupeid` pour hareng, pilchard et anchois, `Moray`, `Croaker`,
   `Anglerfish`). Beaucoup sont refaits d'après les photos du propriétaire.

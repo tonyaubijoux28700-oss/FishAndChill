@@ -32,6 +32,7 @@ namespace FishAndChill.Editor
                 case "taeniura-lymma": pixels = StingrayArt.BlueSpottedRibbontail(); return true;
                 case "potamotrygon-motoro": pixels = StingrayArt.Motoro(); return true;
                 case "raja-clavata": pixels = StingrayArt.ThornbackRay(); return true;
+                case "amblyraja-hyperborea": pixels = StingrayArt.ArcticRay(); return true;
                 case "tetronarce-nobiliana": pixels = StingrayArt.ElectricRay(); return true;
                 case "octopus-cyanea": pixels = CephalopodArt.DayOctopus(); return true;
                 case "enteroctopus-dofleini": pixels = CephalopodArt.GiantPacificOctopus(); return true;

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: CetorhinusMaximus
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: cetorhinus-maximus
+  _commonName: "Requin p\xE8lerin"
+  _scientificName: Cetorhinus maximus
+  _rarity: 3
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.75
+    _zoneWidth: 0.13
+    _requiredHits: 4
+    _maxMisses: 1
+  _fightStyle: 4
+  _sizeRangeCm: {x: 400, y: 1000}
+  _basePrice: 100
+  _placeholderColor: {r: 0.41568628, g: 0.43137255, b: 0.4392157, a: 1}
+  _description: "Le deuxi\xE8me plus grand poisson du monde. Il filtre le plancton en nageant gueule grande ouverte, ses grandes fentes des ou\xEFes autour du cou comme un collier."
+  _activeTime: 1
+  _weather: 4
+  _sprite: {fileID: 21300000, guid: 66e74582d12712c4e8c51dda4786a85c, type: 3}
+  _miniSprite: {fileID: 21300000, guid: da97b7b0675da7046aba653aed7db240, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: da97b7b0675da7046aba653aed7db240, type: 3}
+  - {fileID: 21300000, guid: f56f4d54f70afc84e8dea6235398e6ba, type: 3}
+  - {fileID: 21300000, guid: f8426e1b3ae52564087f09300f76d874, type: 3}
+  - {fileID: 21300000, guid: fdb4b829f378a3945952647be65a699d, type: 3}
+  _lures: 00000000i
+  _hooks: 0300000002000000i

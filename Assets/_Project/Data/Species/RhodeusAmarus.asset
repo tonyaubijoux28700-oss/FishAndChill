@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: RhodeusAmarus
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: rhodeus-amarus
+  _commonName: "Bouvi\xE8re"
+  _scientificName: Rhodeus amarus
+  _rarity: 0
+  _kind: 0
+  _method: 0
+  _feminine: 1
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 0.85
+    _zoneWidth: 0.28
+    _requiredHits: 2
+    _maxMisses: 2
+  _fightStyle: 1
+  _sizeRangeCm: {x: 5, y: 9}
+  _basePrice: 6
+  _placeholderColor: {r: 0.6901961, g: 0.72156864, b: 0.7529412, a: 1}
+  _description: "La femelle pond ses oeufs \xE0 l'int\xE9rieur d'une moule d'eau douce, gr\xE2ce \xE0 un long tube. Au printemps, le m\xE2le se pare de reflets violets et rouges."
+  _activeTime: 1
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 3a2913e8b7f872d4391649809e15be53, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 614c1d34d5e63424c9695dec6711c1df, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 614c1d34d5e63424c9695dec6711c1df, type: 3}
+  - {fileID: 21300000, guid: a5d5b304e5e3d7048aefbd1338cd890b, type: 3}
+  - {fileID: 21300000, guid: c64a67ab8681fb5479302eea7a0f09c7, type: 3}
+  - {fileID: 21300000, guid: ac22c4d42aa04504f98119c8446d9496, type: 3}
+  _lures: 0000000009000000i
+  _hooks: 00000000i

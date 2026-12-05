@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: AnablepsAnableps
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: anableps-anableps
+  _commonName: Quatre-yeux
+  _scientificName: Anableps anableps
+  _rarity: 1
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 1
+  _sizeRangeCm: {x: 15, y: 32}
+  _basePrice: 18
+  _placeholderColor: {r: 0.72156864, g: 0.6901961, b: 0.5647059, a: 1}
+  _description: "Il nage juste sous la surface. Chaque oeil est coup\xE9 en deux : le haut regarde dans l'air, le bas sous l'eau, en m\xEAme temps."
+  _activeTime: 1
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: eba519fa4704fbd4e8dcfcff38b3b01f, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 1d87c5f25596ab646ad49ab451ae863e, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 1d87c5f25596ab646ad49ab451ae863e, type: 3}
+  - {fileID: 21300000, guid: 213927d2b12a7df4f8e6ba51a24b764b, type: 3}
+  - {fileID: 21300000, guid: 77d95f059a36c1d46bf55846133e0afc, type: 3}
+  - {fileID: 21300000, guid: f73ca87aeb4f31b4ab03cee2a13ba3a6, type: 3}
+  _lures: 0500000009000000i
+  _hooks: 00000000i

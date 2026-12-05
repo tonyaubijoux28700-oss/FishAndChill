@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: MitsukurinaOwstoni
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: mitsukurina-owstoni
+  _commonName: Requin-lutin
+  _scientificName: Mitsukurina owstoni
+  _rarity: 3
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.75
+    _zoneWidth: 0.13
+    _requiredHits: 4
+    _maxMisses: 1
+  _fightStyle: 4
+  _sizeRangeCm: {x: 200, y: 400}
+  _basePrice: 100
+  _placeholderColor: {r: 0.84705883, g: 0.65882355, b: 0.627451, a: 1}
+  _description: "Rose p\xE2le, avec un long museau plat comme une lame. Pour mordre, il projette toute sa m\xE2choire hors de sa bouche d'un seul coup."
+  _activeTime: 2
+  _weather: 3
+  _sprite: {fileID: 21300000, guid: 02c8ff231e800534eaf7b69ffcdcaf16, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 5408c2de329fb714dab3e69ccacd680a, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 5408c2de329fb714dab3e69ccacd680a, type: 3}
+  - {fileID: 21300000, guid: be6ea208c15064e498a08172b5b53125, type: 3}
+  - {fileID: 21300000, guid: 951ff9dd4523276479d1c6f43a7667a0, type: 3}
+  - {fileID: 21300000, guid: 0cb971efd96c52747be9990be0bb26cb, type: 3}
+  _lures: 0000000006000000i
+  _hooks: 03000000i

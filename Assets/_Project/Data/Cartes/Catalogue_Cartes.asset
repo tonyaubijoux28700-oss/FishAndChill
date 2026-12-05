@@ -113,6 +113,21 @@ MonoBehaviour:
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: 7ea8dcc9fb1ff8c4382048a784d597fd, type: 2}
     _rarity: 1
+  - _id: antennarius-commerson
+    _species: {fileID: 11400000, guid: cc36fcfd4fbcc724c9decd3ea38ce52b, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 7ea8dcc9fb1ff8c4382048a784d597fd, type: 2}
+    _rarity: 2
+  - _id: taenianotus-triacanthus
+    _species: {fileID: 11400000, guid: a9d9fe4726aaef44e8d67fb2bc09f809, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 7ea8dcc9fb1ff8c4382048a784d597fd, type: 2}
+    _rarity: 1
+  - _id: istiophorus-platypterus
+    _species: {fileID: 11400000, guid: 2d16c3d960931ca438044099e2f5dd09, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 7ea8dcc9fb1ff8c4382048a784d597fd, type: 2}
+    _rarity: 3
   - _id: scylla-serrata
     _species: {fileID: 11400000, guid: 780246b68e2c9a6418ae26cb14406f0b, type: 2}
     _legend: {fileID: 0}
@@ -258,6 +273,21 @@ MonoBehaviour:
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: e71143147af136242879c044a37974a4, type: 2}
     _rarity: 1
+  - _id: rhodeus-amarus
+    _species: {fileID: 11400000, guid: 112b0c7e3e5c8e346acacf7f0f33faba, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: e71143147af136242879c044a37974a4, type: 2}
+    _rarity: 0
+  - _id: lepomis-gibbosus
+    _species: {fileID: 11400000, guid: e6da6bd73d1e3f643b1d80163b28cd94, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: e71143147af136242879c044a37974a4, type: 2}
+    _rarity: 0
+  - _id: sander-lucioperca
+    _species: {fileID: 11400000, guid: add0cbe85b486184e9725de87e80878b, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: e71143147af136242879c044a37974a4, type: 2}
+    _rarity: 2
   - _id: pacifastacus-leniusculus
     _species: {fileID: 11400000, guid: bc46845ef1e23874793514f9243b417e, type: 2}
     _legend: {fileID: 0}
@@ -408,6 +438,21 @@ MonoBehaviour:
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: 8a5236730c657e747b4596b02007df66, type: 2}
     _rarity: 0
+  - _id: apteronotus-albifrons
+    _species: {fileID: 11400000, guid: 624993be89847a94e97440029fed981b, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 8a5236730c657e747b4596b02007df66, type: 2}
+    _rarity: 1
+  - _id: anableps-anableps
+    _species: {fileID: 11400000, guid: f6296db62fd6d5141974ee54d9bd4f02, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 8a5236730c657e747b4596b02007df66, type: 2}
+    _rarity: 1
+  - _id: brachyplatystoma-filamentosum
+    _species: {fileID: 11400000, guid: 6c1f0e6aade35814f8d3c8101173c471, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 8a5236730c657e747b4596b02007df66, type: 2}
+    _rarity: 3
   - _id: chelus-fimbriata
     _species: {fileID: 11400000, guid: 925f53e9934866b429e6a45c89bbe28e, type: 2}
     _legend: {fileID: 0}
@@ -558,6 +603,21 @@ MonoBehaviour:
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: 1f23c7bcb94141241a3822bb70be8c18, type: 2}
     _rarity: 4
+  - _id: monocentris-japonica
+    _species: {fileID: 11400000, guid: 9cc284cb717967c4186ed61fc741065b, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 1f23c7bcb94141241a3822bb70be8c18, type: 2}
+    _rarity: 1
+  - _id: inimicus-japonicus
+    _species: {fileID: 11400000, guid: 6e83a281d07dc014c831e1b701d1353c, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 1f23c7bcb94141241a3822bb70be8c18, type: 2}
+    _rarity: 2
+  - _id: mitsukurina-owstoni
+    _species: {fileID: 11400000, guid: c3c292402823085479bd6d0b6da93518, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 1f23c7bcb94141241a3822bb70be8c18, type: 2}
+    _rarity: 3
   - _id: macrocheira-kaempferi
     _species: {fileID: 11400000, guid: c5e09989912d91e4e9e43cfb8b64ea95, type: 2}
     _legend: {fileID: 0}
@@ -713,6 +773,21 @@ MonoBehaviour:
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}
     _rarity: 2
+  - _id: platax-teira
+    _species: {fileID: 11400000, guid: 355338fe19cc8dd4cb68f9c816638979, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}
+    _rarity: 1
+  - _id: cymbacephalus-beauforti
+    _species: {fileID: 11400000, guid: 49bd61fe03026344b821a859e21f6c44, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}
+    _rarity: 2
+  - _id: gymnosarda-unicolor
+    _species: {fileID: 11400000, guid: 20b144a46eeef7c4fbe7969f194963ed, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}
+    _rarity: 3
   - _id: sepia-latimanus
     _species: {fileID: 11400000, guid: cc1d36893b16b664d8894eb22743a778, type: 2}
     _legend: {fileID: 0}
@@ -873,6 +948,21 @@ MonoBehaviour:
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}
     _rarity: 2
+  - _id: solenostomus-paradoxus
+    _species: {fileID: 11400000, guid: ebd2c8ecf84196e44af1e79c7c339d63, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}
+    _rarity: 2
+  - _id: oxymonacanthus-longirostris
+    _species: {fileID: 11400000, guid: 91a6568aa5fc69741ba47edbaf6e97f2, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}
+    _rarity: 0
+  - _id: carcharhinus-longimanus
+    _species: {fileID: 11400000, guid: 974015535a8554245b1ce6756c0a5c10, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}
+    _rarity: 3
   - _id: diadema-setosum
     _species: {fileID: 11400000, guid: f19b2f82428ebbd4aae6ef65f4910f45, type: 2}
     _legend: {fileID: 0}
@@ -1013,6 +1103,21 @@ MonoBehaviour:
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: 27bf4c31fbfd77b4fb3b24008c86517e, type: 2}
     _rarity: 3
+  - _id: poroderma-africanum
+    _species: {fileID: 11400000, guid: a761862b659b36748858182f559c0755, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 27bf4c31fbfd77b4fb3b24008c86517e, type: 2}
+    _rarity: 1
+  - _id: zeus-faber
+    _species: {fileID: 11400000, guid: 0594717b0a293d14bb7378c306f911f0, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 27bf4c31fbfd77b4fb3b24008c86517e, type: 2}
+    _rarity: 2
+  - _id: xiphias-gladius
+    _species: {fileID: 11400000, guid: e80c914b3a66cb74998ce68fc3bbada2, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 27bf4c31fbfd77b4fb3b24008c86517e, type: 2}
+    _rarity: 3
   - _id: octopus-vulgaris
     _species: {fileID: 11400000, guid: 39d7fc5ccd60ab54da4d67882092fbdb, type: 2}
     _legend: {fileID: 0}
@@ -1140,6 +1245,21 @@ MonoBehaviour:
     _rarity: 1
   - _id: chimaera-monstrosa
     _species: {fileID: 11400000, guid: ab8e66535742b9d49865d8dfd834adea, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 8bcd8d84eef02ef4da0fef7bccc6df31, type: 2}
+    _rarity: 3
+  - _id: chelidonichthys-cuculus
+    _species: {fileID: 11400000, guid: 73e95e4cbeebe7c4c882445decda6024, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 8bcd8d84eef02ef4da0fef7bccc6df31, type: 2}
+    _rarity: 1
+  - _id: labrus-bergylta
+    _species: {fileID: 11400000, guid: 97820ae1ec715454886f63ed40d17187, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 8bcd8d84eef02ef4da0fef7bccc6df31, type: 2}
+    _rarity: 0
+  - _id: cetorhinus-maximus
+    _species: {fileID: 11400000, guid: 7490771d90cdf844d89aca4a61b5b93c, type: 2}
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: 8bcd8d84eef02ef4da0fef7bccc6df31, type: 2}
     _rarity: 3
@@ -1278,6 +1398,21 @@ MonoBehaviour:
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
     _rarity: 3
+  - _id: saurida-undosquamis
+    _species: {fileID: 11400000, guid: f4f035c793c7aa34eb34e3975c6eb5bd, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
+    _rarity: 0
+  - _id: lactoria-cornuta
+    _species: {fileID: 11400000, guid: 97596a87c53bfda41a68a360cb7f7501, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
+    _rarity: 1
+  - _id: megalops-cyprinoides
+    _species: {fileID: 11400000, guid: 1bf898317ebc62e4dae7029004f2adb8, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
+    _rarity: 2
   - _id: portunus-pelagicus
     _species: {fileID: 11400000, guid: cc62d2c73b7faad478b6a85f15cd9156, type: 2}
     _legend: {fileID: 0}
@@ -1415,6 +1550,21 @@ MonoBehaviour:
     _rarity: 1
   - _id: coryphaenoides-rupestris
     _species: {fileID: 11400000, guid: 4cd1e16a1c7a44f4185ed2d8ec6b18e2, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
+    _rarity: 3
+  - _id: eumicrotremus-spinosus
+    _species: {fileID: 11400000, guid: 73bb38e5767aea049bbc4004171e9f74, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
+    _rarity: 1
+  - _id: amblyraja-hyperborea
+    _species: {fileID: 11400000, guid: bbaab8bcc37d5874082f997e60dbca74, type: 2}
+    _legend: {fileID: 0}
+    _zone: {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
+    _rarity: 2
+  - _id: hucho-taimen
+    _species: {fileID: 11400000, guid: 66d5a9762c0eb544a9b68f83159212e5, type: 2}
     _legend: {fileID: 0}
     _zone: {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
     _rarity: 3
