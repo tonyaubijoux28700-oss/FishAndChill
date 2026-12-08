@@ -15,7 +15,7 @@ namespace FishAndChill.Editor
         public static readonly string[] Ids =
         {
             "leedsichthys-problematicus", "xiphactinus-audax", "otodus-megalodon", "helicoprion-bessonowi", "redlichia-chinensis",
-            "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "megapiranha-paranensis", "dactylioceras-commune",
+            "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "stupendemys-geographica", "dactylioceras-commune",
         };
 
         /// <summary>Nombre de morceaux de fossile à trouver pour reconstituer l'espèce.</summary>
@@ -27,7 +27,7 @@ namespace FishAndChill.Editor
                 case "dactylioceras-commune": return 1;
                 case "helicoprion-bessonowi":
                 case "pterygotus-anglicus":
-                case "megapiranha-paranensis": return 2;
+                case "stupendemys-geographica": return 2;
                 default: return 3;
             }
         }
@@ -98,6 +98,7 @@ namespace FishAndChill.Editor
             {
                 case "redlichia-chinensis": return Trilobite();
                 case "pterygotus-anglicus": return Eurypterid();
+                case "stupendemys-geographica": return Stupendemys();
                 case "dactylioceras-commune": return Ammonite();
                 default: return null;
             }
@@ -113,7 +114,6 @@ namespace FishAndChill.Editor
                 case "helicoprion-bessonowi": return Helicoprion();
                 case "tiktaalik-roseae": return Tiktaalik();
                 case "mawsonia-gigas": return Mawsonia();
-                case "megapiranha-paranensis": return Megapiranha();
                 default: return null;
             }
         }
@@ -1155,47 +1155,6 @@ namespace FishAndChill.Editor
             }
         }
 
-        /// <summary>Megapiranha : piranha géant au corps haut, gris argent pailleté, gorge et ventre rouge vif, mâchoire puissante aux dents en zigzag, nageoires bordées de noir.</summary>
-        private static DetailedFish Megapiranha()
-        {
-            var fin = C(0.36f, 0.38f, 0.40f);
-            var ray = C(0.20f, 0.20f, 0.22f);
-            var edge = C(0.10f, 0.10f, 0.12f);
-            var fish = new DetailedFish
-            {
-                Width = 100, Height = 70, CenterY = 34f,
-                Upper = V((14, 3f), (22, 9f), (34, 17f), (48, 22f), (62, 23f), (74, 21f), (84, 16f), (90, 10f), (94, 4f)),
-                Lower = V((14, 3f), (22, 8f), (34, 16f), (48, 22f), (62, 24f), (74, 23f), (84, 18f), (90, 12f), (94, 6f)),
-                Back = C(0.30f, 0.34f, 0.36f), Flank = C(0.62f, 0.64f, 0.62f), Belly = C(0.80f, 0.26f, 0.16f), FlankStart = 0.3f, BellyStart = 0.62f,
-                Caudal = new Tail { Shape = TailShape.Truncate, XTip = 1, XBase = 15, Span = 16f, Base = fin, Ray = ray, Edge = edge },
-                EyeX = 82, EyeYOffset = 6f, EyeRadius = 2, Iris = C(0.86f, 0.36f, 0.16f),
-                GillX = 72, GillStrength = 0.45f, MouthXStart = 0, MouthXEnd = 0, Seed = 7901,
-                OutlineColor = C(0.10f, 0.08f, 0.08f),
-            };
-            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 44, XFront = 56, HeightRear = 3f, HeightFront = 9f, Shape = FinShape.Linear, Base = fin, Ray = ray, Edge = edge });
-            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 26, XFront = 30, HeightRear = 3f, HeightFront = 2f, Shape = FinShape.Rounded, Base = fin, Ray = ray, Edge = edge });
-            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 22, XFront = 44, HeightRear = 6f, HeightFront = 5f, Shape = FinShape.Linear, Base = C(0.60f, 0.20f, 0.14f), Ray = ray, Edge = edge });
-            fish.PectoralFins.Add(new Pectoral { BaseX = 72, BaseYOffset = -8f, Length = 8, Width = 3f, Slope = 0.5f, Base = C(0.70f, 0.30f, 0.20f), Ray = ray, Edge = edge });
-            fish.Details.Add(Spots(50, 22, 78, 0.15f, 0.6f, C(0.82f, 0.84f, 0.84f), null, 7911, 0.1f));
-            fish.Overlays.Add((f, p) =>
-            {
-                // La mâchoire massive avancée, dents en zigzag sur deux rangées.
-                float cy = f.CenterY;
-                for (int x = 84; x <= 97; x++)
-                {
-                    float k = Mathf.InverseLerp(84f, 97f, x);
-                    int top = Mathf.RoundToInt(cy - 1f - k * 1f), bottom = Mathf.RoundToInt(cy - 7f + k * 2f);
-                    for (int y = bottom; y <= top; y++) PixelArt.Set(p, x, y, C(0.32f, 0.08f, 0.08f));
-                    PixelArt.Set(p, x, bottom - 1, C(0.70f, 0.30f, 0.22f));
-                    PixelArt.Set(p, x, bottom - 2, C(0.56f, 0.22f, 0.16f));
-                    bool up = x % 2 == 0;
-                    PixelArt.Set(p, x, top - (up ? 0 : 1), C(0.98f, 0.96f, 0.90f));
-                    PixelArt.Set(p, x, bottom + (up ? 1 : 0), C(0.98f, 0.96f, 0.90f));
-                }
-            });
-            return fish;
-        }
-
         /// <summary>
         /// Trilobite (Redlichia), vu de dessus, tête en haut : corps ovale gris, bouclier céphalique arrondi aux yeux sombres en
         /// croissant, glabelle bombée ; segments du thorax arqués, chacun terminé par une pointe recourbée vers l'arrière, rose
@@ -1433,6 +1392,135 @@ namespace FishAndChill.Editor
             return v.Finish(C(52, 32, 18), 0.5f);
         }
 
+        /// <summary>
+        /// Stupendemys, la tortue d'eau douce géante d'Amazonie, de trois quarts (vue d'un peu au-dessus, tête à droite) :
+        /// grande carapace bombée gris brun en écailles discrètes, bord de marginales festonné à l'arrière, deux courtes cornes
+        /// à l'avant de part et d'autre du cou ; long cou, tête gris foncé tachée de rouge, pattes palmées griffues, petite
+        /// queue (parties molles : pas sur le fossile).
+        /// </summary>
+        private static Color[,] Stupendemys(bool soft = true)
+        {
+            var v = new VolumeCanvas(264, 150);
+            Color shell = C(124, 114, 100), seam = C(72, 64, 56), skin = C(88, 82, 80), claw = C(206, 196, 180), red = C(170, 72, 62);
+            Color Skin(int x, int y, Color c)
+            {
+                if (Mathf.PerlinNoise(x * 0.3f, y * 0.3f) > 0.68f) return Darker(c, 0.8f);
+                return Hash(x, y, 23) > 0.9f ? Shade(c, 1.1f) : c;
+            }
+
+            // Une patte palmée : bras, puis palette ovale dans l'axe, griffes au bout.
+            void Flipper(Vector2 a, Vector2 b, float r0, float r1, float paddle)
+            {
+                v.Piece(Taper(a, b, r0, r1), skin, 4f, Skin);
+                Vector2 dir = (b - a).normalized, side = new Vector2(-dir.y, dir.x);
+                var center = b + dir * (paddle * 0.5f);
+                float ang = Mathf.Atan2(dir.y, dir.x), co = Mathf.Cos(ang), si = Mathf.Sin(ang);
+                v.Piece((x, y) =>
+                {
+                    float dx = x - center.x, dy = y - center.y;
+                    float u = (dx * co + dy * si) / paddle, t = (-dx * si + dy * co) / (paddle * 0.62f);
+                    return u * u + t * t <= 1f;
+                }, skin, 3f, (x, y, c) => Skin(x, y, Mathf.Abs(Vector2.Dot(new Vector2(x, y) - center, side)) % 3.5f < 0.8f ? Darker(c, 0.86f) : c));
+                for (int k = -2; k <= 2; k++)
+                {
+                    var root = center + dir * (paddle * 0.85f) + side * (k * paddle * 0.22f);
+                    v.Piece(Taper(root, root + (dir + side * k * 0.2f).normalized * 5f, 1.2f, 0.4f), claw, 1f);
+                }
+            }
+
+            if (soft)
+            {
+                // Côté éloigné, à moitié caché par la carapace : patte avant et patte arrière.
+                Flipper(new Vector2(184f, 40f), new Vector2(204f, 26f), 7f, 5.5f, 11f);
+                Flipper(new Vector2(46f, 42f), new Vector2(26f, 32f), 7f, 5.5f, 9f);
+                // La queue.
+                v.Piece(Taper(new Vector2(30f, 76f), new Vector2(8f, 86f), 6f, 0.8f), skin, 3f, Skin);
+                // Le long cou qui sort de sous la carapace.
+                v.Piece(Taper(new Vector2(182f, 68f), new Vector2(222f, 90f), 14f, 10f), skin, 6f, (x, y, c) => Skin(x, y, (x + y) % 7 == 0 ? Darker(c, 0.85f) : c));
+            }
+
+            // Les cornes : deux courtes pointes à l'avant, de part et d'autre du cou (la plus loin à moitié cachée).
+            v.Piece(Taper(new Vector2(182f, 42f), new Vector2(212f, 36f), 7f, 1f), Darker(shell, 0.9f), 5f);
+
+            // La carapace : dessus bombé (écailles vu en perspective) et, dessous, la jupe des marginales.
+            const float tcx = 110f, tcy = 56f, trx = 92f, try_ = 46f;
+            float TopR(float x, float y) { float u = (x - tcx) / trx, t = (y - tcy) / try_; return Mathf.Sqrt(u * u + t * t); }
+            float SkirtR(float x, float y)
+            {
+                float u = (x - tcx) / (trx + 3f), t = (y - tcy - 8f) / (try_ + 1f);
+                float scallop = x < 80f ? 0.03f * Mathf.Abs(Mathf.Sin(x * 0.42f)) : 0f;
+                return Mathf.Sqrt(u * u + t * t) + scallop;
+            }
+
+            var centers = new System.Collections.Generic.List<Vector2>();
+            for (int i = 0; i < 5; i++) centers.Add(new Vector2(50f + i * 30f, 52f - Mathf.Sin(i / 4f * Mathf.PI) * 4f));
+            for (int j = 0; j < 4; j++) centers.Add(new Vector2(62f + j * 34f, 76f - Mathf.Sin(j / 3f * Mathf.PI) * 2f));
+            for (int j = 0; j < 4; j++) centers.Add(new Vector2(66f + j * 32f, 30f));
+            v.Piece((x, y) => TopR(x, y) <= 1f || (SkirtR(x, y) <= 1f && y > tcy), shell, 26f, (x, y, c) =>
+            {
+                float r = TopR(x, y);
+                // Le dôme : clair en haut à gauche, qui s'assombrit vers le bas et le bord.
+                float dome = 1.14f - 0.3f * r * r - 0.16f * Mathf.Clamp((y - tcy) / try_, -1f, 1f) + 0.06f * Mathf.Clamp((tcx - x) / trx, -1f, 1f);
+                c = Shade(c, Mathf.Round(dome * 10f) / 10f);
+                if (r > 1f)
+                {
+                    // La jupe : marginales vues de côté, plus sombres.
+                    float seg = Mathf.Repeat(x / 11f, 1f);
+                    if (seg < 0.1f) return seam;
+                    return Hash(x, y, 7) > 0.9f ? Darker(c, 0.7f) : Darker(c, 0.78f);
+                }
+
+                if (r > 0.9f)
+                {
+                    float ang = Mathf.Atan2((y - tcy) / try_, (x - tcx) / trx) / (Mathf.PI * 2f) * 30f;
+                    if (Mathf.Abs(Mathf.Repeat(ang, 1f) - 0.5f) > 0.44f || Mathf.Abs(r - 0.905f) < 0.01f) return seam;
+                    return Hash(x, y, 8) > 0.88f ? Darker(c, 0.9f) : Shade(c, 1.04f);
+                }
+
+                float d1 = 999f, d2 = 999f;
+                foreach (var ce in centers)
+                {
+                    float dx = x - ce.x, dy = (y - ce.y) * 1.6f;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    if (d < d1) { d2 = d1; d1 = d; }
+                    else if (d < d2) d2 = d;
+                }
+
+                float gap = d2 - d1;
+                if (gap < 1.6f) return seam;
+                if (Mathf.Repeat(gap, 5f) < 0.8f && gap < 14f) return Darker(c, 0.9f);
+                return Hash(x, y, 11) > 0.92f ? Darker(c, 0.9f) : (gap > 14f ? Shade(c, 1.04f) : c);
+            });
+
+            if (soft)
+            {
+                // Côté proche, devant la carapace : patte avant et patte arrière.
+                // La corne proche, devant la base du cou.
+                v.Piece(Taper(new Vector2(188f, 76f), new Vector2(218f, 72f), 8f, 1f), shell, 5f, (x, y, c) => x > 208 ? Shade(c, 1.1f) : c);
+                Flipper(new Vector2(168f, 100f), new Vector2(190f, 122f), 11f, 9f, 16f);
+                Flipper(new Vector2(64f, 102f), new Vector2(52f, 124f), 11f, 9f, 14f);
+                // La tête, un peu penchée : museau arrondi, œil, tache rougeâtre sur le dessus.
+                var head = new Vector2(238f, 96f);
+                v.Piece((x, y) =>
+                {
+                    float dx = x - head.x, dy = y - head.y;
+                    float u = (dx * 0.94f + dy * 0.34f) / 19f, t = (-dx * 0.34f + dy * 0.94f) / 12f;
+                    return u * u + t * t <= 1f;
+                }, skin, 6f, (x, y, c) =>
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), head + new Vector2(-3f, -5f)) / 9f;
+                    float k = Mathf.Clamp01(1f - d) * (0.55f + 0.45f * Mathf.PerlinNoise(x * 0.5f + 4f, y * 0.5f));
+                    if (k > 0.12f) return Skin(x, y, Color.Lerp(c, red, Mathf.Round(k * 4f) / 4f));
+                    return Skin(x, y, c);
+                });
+                v.Piece(Ellipse(244f, 92f, 3f, 2.6f), C(30, 26, 22), 1.5f, (x, y, c) => Hash(x, y, 2) > 0.7f ? C(150, 130, 70) : c);
+                for (int x = 236; x < 254; x++) v.Dot(x, Mathf.RoundToInt(101f + (x - 236) * 0.34f), C(40, 34, 32));
+                v.Dot(254, 98, C(30, 26, 22));
+            }
+
+            return v.Finish(C(34, 30, 28), 0.5f);
+        }
+
         /// <summary>Ammonite (Dactylioceras), de profil : coquille plate enroulée où se voient tous les tours, côtes serrées qui se dédoublent, crème à bandes brun-roux ; à l'ouverture, le capuchon, l'œil et une couronne de bras.</summary>
         private static Color[,] Ammonite(bool soft = true)
         {
@@ -1494,7 +1582,8 @@ namespace FishAndChill.Editor
             else if (fish != null) slab = FishSlab(fish);
             else
             {
-                slab = CreatureSlab(id == "redlichia-chinensis" ? Trilobite(false) : id == "dactylioceras-commune" ? Ammonite(false) : Revived(id), id == "dactylioceras-commune");
+                slab = CreatureSlab(id == "redlichia-chinensis" ? Trilobite(false) : id == "dactylioceras-commune" ? Ammonite(false)
+                    : id == "stupendemys-geographica" ? Stupendemys(false) : Revived(id), id == "dactylioceras-commune");
                 vertical = id == "pterygotus-anglicus";
             }
 
