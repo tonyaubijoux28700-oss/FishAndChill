@@ -1521,44 +1521,132 @@ namespace FishAndChill.Editor
             return v.Finish(C(34, 30, 28), 0.5f);
         }
 
-        /// <summary>Ammonite (Dactylioceras), de profil : coquille plate enroulée où se voient tous les tours, côtes serrées qui se dédoublent, crème à bandes brun-roux ; à l'ouverture, le capuchon, l'œil et une couronne de bras.</summary>
+        /// <summary>
+        /// Ammonite (Dactylioceras), de profil, grand format : coquille enroulée où se voient tous les tours, chaque tour bombé
+        /// comme un tube et barré de grosses côtes arquées, or et crème sur les crêtes, olive sombre dans les creux ; à
+        /// l'ouverture (en bas), le capuchon olive grenu, la tête orangée au gros œil et une gerbe de bras roses qui ondulent
+        /// vers l'arrière-droite (parties molles : pas sur le fossile).
+        /// </summary>
         private static Color[,] Ammonite(bool soft = true)
         {
-            var v = new VolumeCanvas(124, 96);
-            var c = new Vector2(48f, 48f);
-            const float rMax = 42f;
-            float grow = Mathf.Log(1.55f);   // chaque tour est 1,55 fois plus large que le précédent
-            Func<float, float, float> phase = (x, y) =>
+            var v = new VolumeCanvas(244, 192);
+            var c = new Vector2(86f, 78f);
+            const float rMax = 70f;
+            float grow = Mathf.Log(1.9f);                     // chaque tour est 1,9 fois plus large que le précédent
+            float end = Mathf.PI * 0.5f + 0.2f;               // l'ouverture : en bas, un peu à gauche du centre
+            float twoPi = Mathf.PI * 2f;
+            Color gold = C(198, 158, 64), cream = C(236, 222, 170), olive = C(50, 54, 32), seamCol = C(24, 24, 16);
+            Color skin = C(220, 120, 96), skinLight = C(244, 168, 146), skinDark = C(168, 78, 64);
+
+            // Position dans l'enroulement : partie entière = numéro du tour (0 = le dernier), partie décimale = place dans le
+            // tube (0 = bord extérieur... 1 = bord intérieur) ; f = avancement le long du tour.
+            void Spiral(float x, float y, out float ph, out float f)
             {
                 float r = Mathf.Max(0.5f, Vector2.Distance(new Vector2(x, y), c));
-                float a = Mathf.Repeat(Mathf.Atan2(y - c.y, x - c.x), Mathf.PI * 2f) / (Mathf.PI * 2f);
-                return Mathf.Log(rMax / r) / grow - (1f - a);   // entier aux coutures entre deux tours
-            };
-
-            // Les bras, devant l'ouverture (à droite), puis le capuchon.
-            for (int i = 0; i < (soft ? 6 : 0); i++)
-            {
-                var from = new Vector2(92f, 50f + i * 2.6f);
-                var to = new Vector2(116f - Mathf.Abs(i - 2.5f) * 3f, 46f + i * 6f);
-                v.Piece(Taper(from, to, 2.2f, 0.8f), C(214, 150, 120), 1.5f, (x, y, col) => (x % 4 == 0) ? Darker(col, 0.9f) : col, 0.85f);
+                float th = Mathf.Atan2(y - c.y, x - c.x);
+                f = Mathf.Repeat(end - th, twoPi) / twoPi;
+                ph = Mathf.Log(rMax / r) / grow - (1f - f);
             }
 
-            if (soft) v.Piece(Ellipse(90f, 46f, 9f, 10f), C(176, 104, 80), 5f, (x, y, col) => Hash(x, y, 11) > 0.86f ? C(230, 190, 160) : col);
-            // La coquille.
-            v.Piece((x, y) => Vector2.Distance(new Vector2(x, y), c) <= rMax && Vector2.Distance(new Vector2(x, y), c) > 2.5f, C(226, 204, 164), 12f, (x, y, col) =>
+            // Un bras : chemin ondulant, épais à la base, effilé, bout un peu élargi en spatule.
+            void Arm(Vector2 from, Vector2 to, float wave, float phaseShift, float r0, Color col)
             {
-                float ph = phase(x, y);
-                float within = Mathf.Repeat(ph, 1f);
-                if (within < 0.08f || within > 0.95f) return C(110, 70, 40);                   // la couture entre deux tours
-                float a = Mathf.Atan2(y - c.y, x - c.x);
+                Vector2 d = to - from, n = new Vector2(-d.y, d.x).normalized;
+                const int steps = 12;
+                Vector2 prev = from;
+                for (int k = 1; k <= steps; k++)
+                {
+                    float t = k / (float)steps;
+                    Vector2 q = from + d * t + n * (Mathf.Sin(t * Mathf.PI * 1.6f + phaseShift) * wave * t);
+                    float ra = Mathf.Lerp(r0, 0.9f, (k - 1f) / steps), rb = Mathf.Lerp(r0, 0.9f, t);
+                    var a = prev;
+                    v.Piece(Taper(a, q, ra, rb), col, 1.8f, (x, y, cc) =>
+                    {
+                        // Dessus plus sombre, dessous clair piqué de ventouses.
+                        float side = Vector2.Dot(new Vector2(x, y) - a, n);
+                        if (side > ra * 0.4f) return Hash(x, y, 41) > 0.93f ? skinLight : Shade(cc, 1.1f);
+                        if (side < -ra * 0.4f) return Darker(cc, 0.82f);
+                        return Hash(x, y, 43) > 0.96f ? Darker(cc, 0.9f) : cc;
+                    }, 0.88f);
+                    prev = q;
+                }
+
+                v.Piece(Ellipse(prev.x, prev.y, 2.4f, 1.8f), col, 1.5f);
+            }
+
+            if (soft)
+            {
+                // Bras du fond, plus sombres.
+                var backEnds = new[] { new Vector2(188f, 112f), new Vector2(216f, 132f), new Vector2(234f, 160f) };
+                for (int i = 0; i < backEnds.Length; i++)
+                    Arm(new Vector2(116f, 122f + i * 5f), backEnds[i], 12f, i * 1.7f, 4.5f, skinDark);
+            }
+
+            // La coquille : chaque tour est un tube (clair au milieu, sombre aux coutures) barré de côtes arquées.
+            v.Piece((x, y) =>
+            {
+                float r = Vector2.Distance(new Vector2(x, y), c);
+                if (r < 2f) return false;
+                Spiral(x, y, out float ph, out _);
+                return ph >= 0f;
+            }, gold, 3f, (x, y, col) =>
+            {
+                Spiral(x, y, out float ph, out float f);
                 int turn = Mathf.FloorToInt(ph);
-                float ribs = Mathf.Sin(a * (34f - turn * 6f) + within * (within > 0.55f ? 4f : 0f));
-                Color band = Mathf.Repeat(a * 3f / Mathf.PI + turn * 0.5f, 2f) < 0.7f ? C(186, 112, 60) : col;   // bandes brun-roux
-                return ribs > 0.45f ? Darker(band, 0.78f) : band;
+                float within = ph - turn;
+                if (within < 0.02f || within > 0.985f) return seamCol;
+                if (turn == 0 && f > 0.985f) return Shade(cream, 0.6f + 0.5f * Mathf.Sin(within * Mathf.PI));   // le bord de l'ouverture
+                float tube = Mathf.Sin(within * Mathf.PI);          // 0 aux coutures, 1 au milieu du tube
+                float ribsPerTurn = 26f - turn * 2f;
+                float rib = Mathf.Repeat(f * ribsPerTurn + (within - 0.5f) * (within - 0.5f) * 3f + turn * 0.37f, 1f);
+                float crest = 1f - Mathf.Abs(rib - 0.4f) * 2.5f;     // > 0 : sur la côte
+                Color baseCol;
+                if (crest > 0.55f) baseCol = Color.Lerp(gold, cream, Mathf.Clamp01((crest - 0.55f) * 2.5f) * (0.4f + 0.6f * tube));
+                else if (crest > 0.25f) baseCol = gold;
+                else if (crest > -0.05f) baseCol = Color.Lerp(gold, olive, 0.55f);
+                else baseCol = olive;
+                // Le volume du tube, et un peu d'usure.
+                float light = 0.62f + 0.5f * tube - (within > 0.6f ? 0.1f : 0f);
+                Color result = Shade(baseCol, Mathf.Round(light * 8f) / 8f);
+                if (Hash(x, y, 13) > 0.94f) result = Darker(result, 0.85f);
+                return result;
             });
-            if (soft) v.Piece(Ellipse(94f, 42f, 2.4f, 2.4f), C(26, 20, 18), 1.5f);
-            if (soft) v.Dot(93, 41, new Color(0.85f, 0.85f, 0.8f));
-            return v.Finish(C(80, 48, 26), 0.5f);
+
+            if (soft)
+            {
+                // La tête, d'un seul tenant avec l'ouverture : aussi haute que la loge à l'arrière, collée au bord de la coquille
+                // (le corps continue dedans), puis elle s'affine vers les bras.
+                float Face(float y) => Mathf.Lerp(78.7f, 72.1f, Mathf.InverseLerp(114.3f, 146.6f, y));   // le bord de l'ouverture
+                bool Head(float x, float y)
+                {
+                    if (x < Face(y) - 1f) return false;
+                    float k = Mathf.InverseLerp(76f, 122f, x);
+                    float mid = Mathf.Lerp(130.5f, 128.5f, k), half = Mathf.Lerp(16.5f, 9.5f, 1f - (1f - k) * (1f - k));
+                    if (x > 122f) { float u = (x - 122f) / 9f, t = (y - 128.5f) / 9.5f; return u * u + t * t <= 1f; }
+                    return Mathf.Abs(y - mid) <= half;
+                }
+
+                v.Piece(Head, skin, 6f, (x, y, cc) =>
+                {
+                    Color col = Hash(x, y, 47) > 0.86f ? skinLight : (Hash(x, y, 48) > 0.92f ? skinDark : cc);
+                    float shadow = Mathf.InverseLerp(Face(y) + 8f, Face(y), x);   // l'ombre de la coquille sur le corps qui en sort
+                    return shadow > 0f ? Darker(col, 1f - 0.4f * shadow) : col;
+                });
+                // Le capuchon olive grenu, qui sort de la loge par-dessus la tête.
+                v.Piece((x, y) => { if (x > 104f || !Head(x, y)) return false; float k = Mathf.InverseLerp(76f, 122f, x); float top = Mathf.Lerp(130.5f, 128.5f, k) - Mathf.Lerp(16.5f, 9.5f, 1f - (1f - k) * (1f - k)); return y < top + Mathf.Lerp(6f, 2f, Mathf.InverseLerp(80f, 104f, x)); }, C(150, 136, 58), 3f,
+                    (x, y, cc) => Hash(x, y, 51) > 0.6f ? Darker(cc, 0.82f) : (Hash(x, y, 52) > 0.85f ? Shade(cc, 1.15f) : cc));
+                // Le gros œil : orbite claire, iris doré, pupille en W.
+                v.Piece(Ellipse(108f, 126f, 7f, 6.5f), C(236, 206, 180), 2f);
+                v.Piece(Ellipse(108.5f, 126f, 5f, 4.6f), C(170, 120, 40), 1.5f);
+                for (int x = 106; x <= 111; x++) v.Dot(x, x % 2 == 0 ? 127 : 128, C(16, 12, 10));
+                v.Dot(107, 125, C(250, 248, 240));
+                // Bras du devant, plus clairs, en gerbe ondulante.
+                var frontEnds = new[] { new Vector2(214f, 142f), new Vector2(234f, 172f), new Vector2(208f, 184f), new Vector2(174f, 182f) };
+                for (int i = 0; i < frontEnds.Length; i++)
+                    Arm(new Vector2(120f, 124f + i * 3.5f), frontEnds[i], 14f - i * 2f, 2.4f + i * 1.4f, 5f, i % 2 == 0 ? skin : Color.Lerp(skin, skinLight, 0.3f));
+            }
+
+            return v.Finish(C(30, 26, 16), 0.5f);
         }
 
         // =====================================================================
@@ -1717,9 +1805,27 @@ namespace FishAndChill.Editor
             return p;
         }
 
+        /// <summary>Recadre un dessin sur ses pixels visibles, avec une petite marge.</summary>
+        private static Color[,] Crop(Color[,] p, int pad)
+        {
+            int w = p.GetLength(0), h = p.GetLength(1), x0 = w, y0 = h, x1 = -1, y1 = -1;
+            for (int x = 0; x < w; x++)
+            for (int y = 0; y < h; y++)
+            {
+                if (p[x, y].a < 0.5f) continue;
+                x0 = Mathf.Min(x0, x); x1 = Mathf.Max(x1, x); y0 = Mathf.Min(y0, y); y1 = Mathf.Max(y1, y);
+            }
+
+            if (x1 < 0) return p;
+            x0 = Mathf.Max(0, x0 - pad); y0 = Mathf.Max(0, y0 - pad); x1 = Mathf.Min(w - 1, x1 + pad); y1 = Mathf.Min(h - 1, y1 + pad);
+            var r = new Color[x1 - x0 + 1, y1 - y0 + 1];
+            for (int x = x0; x <= x1; x++) for (int y = y0; y <= y1; y++) r[x - x0, y - y0] = p[x, y];
+            return r;
+        }
         /// <summary>Fossile d'une bête à carapace : sa forme passée dans la pierre, teinte d'os ou de nacre selon la lumière du dessin.</summary>
         private static Color[,] CreatureSlab(Color[,] alive, bool nacre)
         {
+            alive = Crop(alive, 3);
             int aw = alive.GetLength(0), ah = alive.GetLength(1);
             int w = aw + Margin * 2, h = ah + Margin * 2;
             Color[,] p = BlankSlab(w, h, aw + ah);
