@@ -67,6 +67,16 @@ namespace FishAndChill.World
             return d != null && d.Zone != null ? d.Zone.DisplayName : zoneId;
         }
 
+        /// <summary>Place de la zone sur la carte du monde (0 à 1, y vers le haut), pour la carte au trésor du sac.</summary>
+        public Vector2 MapPositionOf(string zoneId)
+        {
+            ZoneTravel.Destination d = DestinationOf(zoneId);
+            return d != null && d.Zone != null ? d.Zone.MapPosition : new Vector2(0.5f, 0.5f);
+        }
+
+        /// <summary>La croix rouge peinte au sol (reprise sur la carte au trésor du sac).</summary>
+        public Sprite MarkSprite => _markSprite;
+
         /// <summary>L'endroit du coffre dans cette zone (null : pas de terre ferme accessible).</summary>
         public Vector2? SpotOf(string zoneId)
         {

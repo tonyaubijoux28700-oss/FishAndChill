@@ -250,8 +250,16 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   Les **10 trésors** (un par zone) : pendentif tiki en or (Mahana), pièce française en argent (Annecy), écaille de Yara
   (Amazone), oeuf de Jorogumo (Izu), corail préhistorique (Grande Barrière), poudre d'or (Maldives), crâne de monstre
   (Squelettes), violon Hardanger de Fossegrim (Fjords), queue du dragon (Ha Long), fossile gelé (Banquise). Onglet
-  **« Trésors »** du sac (`UI/TreasurePage`) : 10 étiquettes (trésor en couleur, carte en miniature, silhouette sinon)
-  et une grande étiquette (objet et note, ou la carte en grand). Les dix rapportés, le cartographe donne le **leurre de
+  **« Trésors »** du sac (`UI/TreasurePage`) : une **carte au trésor du monde** (`UI/TreasureChartArt`, dessinée au
+  lancement, 280×130 ×4 : les continents de `WorldChart` à la plume sur un vieux parchemin, terre hachurée, mer aux
+  vaguelettes, bords brûlés, rose des vents en bas à droite) dans un cadre doré. Les 10 zones à leur vraie place
+  (`TreasureDig.MapPositionOf`), reliées d'ouest en est par une route rouge en pointillés (`UI/TreasureChartLayout`,
+  testé). Trésor déterré : son dessin dans un médaillon doré en volume ; carte trouvée : la croix rouge du sol
+  (`TreasureDig.MarkSprite`), qui bat ; inconnu : un « ? » à l'encre. Sous chaque repère, le nom de la zone sur une
+  étiquette de papier, posée dessous, dessus ou sur le côté pour ne rien couvrir (`TreasureChartLayout.LabelSides` :
+  Norvège passe au-dessus d'Annecy). Anneau doré qui respire sous la zone choisie (souris, ou Haut / Bas le long de la
+  route). À droite, un **billet** de parchemin un peu de travers, cacheté de cire rouge : l'objet et sa note
+  (« Zone  •  déterré »), ou la carte de la zone en grand (« carte en poche ») et comment creuser, ou « ??? ». Les dix rapportés, le cartographe donne le **leurre de
   légende** (`Bait.Universal` : tout mord, sans condition de leurre ni d'hameçon ; jamais vendu, `BaitSetup`).
   Sauvegarde : `HasShovel`, `TreasureMaps`, `TreasuresDug`, `TreasureReward`.
 - **Animalerie** (`World/PetShopBuilding`, objet « Animalerie », dessins `Editor/PetShopArt`, style en volume 32 px
