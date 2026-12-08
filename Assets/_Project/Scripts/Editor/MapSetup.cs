@@ -3515,7 +3515,7 @@ namespace FishAndChill.Editor
         {
             const string folder = "Assets/_Project/Art/Buildings";
             int ppu = VolumeCanvas.PixelsPerUnit;
-            Sprite exterior = PixelArt.Save($"{folder}/Animalerie.png", PetShopArt.Exterior(), ppu, PetShopArt.ExteriorPivot);
+            Sprite exterior = PixelArt.Save($"{folder}/Animalerie.png", PetShopFacadeArt.Exterior(), ppu, PetShopFacadeArt.Pivot);
             Sprite interior = PixelArt.Save($"{folder}/Animalerie_Interieur.png", PetShopArt.Interior(), ppu, Vector2.zero);
             Sprite counter = PixelArt.Save($"{folder}/Animalerie_Comptoir.png", PetShopArt.Counter(), ppu, PetShopArt.CounterPivot);
             Sprite keeper = PixelArt.Save("Assets/_Project/Art/Characters/Vendeur_Animalerie.png", CharacterArt.PetKeeper(), TileArt.Size, CharacterArt.Pivot);

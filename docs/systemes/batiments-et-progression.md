@@ -265,11 +265,12 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   (« Zone  •  déterré »), ou la carte de la zone en grand (« carte en poche ») et comment creuser, ou « ??? ». Les dix rapportés, le cartographe donne le **leurre de
   légende** (`Bait.Universal` : tout mord, sans condition de leurre ni d'hameçon ; jamais vendu, `BaitSetup`).
   Sauvegarde : `HasShovel`, `TreasureMaps`, `TreasuresDug`, `TreasureReward`.
-- **Animalerie** (`World/PetShopBuilding`, objet « Animalerie », dessins `Editor/PetShopArt`, style en volume 32 px
-  par case) : au sud-ouest de l'île, entre la maison et la plage, loin du laboratoire (`MapSetup`, site cherché depuis
+- **Animalerie** (`World/PetShopBuilding`, objet « Animalerie », façade `Editor/PetShopFacadeArt`, intérieur `Editor/PetShopArt`, style en
+  volume 32 px par case) : au sud-ouest de l'île, entre la maison et la plage, loin du laboratoire (`MapSetup`, site cherché depuis
   centre + (-16, -12)), petite cour pavée et chemin vers le chemin principal (`TownLayout.DecoratePetShop` : massifs,
-  buisson, un lampadaire). Façade 160×144 px : bardage crème, toit de tuiles corail, enseigne ronde à la patte, vitrines
-  avec un chiot et un chat roux, porte vert d'eau, paillasson à pattes. Intérieur 11×8 cases (hors de l'île, au-dessus
+  buisson, un lampadaire). Façade 160×144 px : bardage crème, toit de tuiles corail à deux pans avec une lucarne d'où regarde un
+  chiot, enseigne en os suspendue au-dessus de la porte (perruche posée dessus), long auvent rayé vert d'eau, vitrines (chiot ; chat
+  roux, bocal et cage à canari), porte vert d'eau, niche avec un chien qui dort, gamelle, os, paillasson à pattes. Intérieur 11×8 cases (hors de l'île, au-dessus
   de celui du laboratoire) : papier peint à pattes, parquet, rayon de croquettes, perroquet en cage, colliers et laisses,
   arbre à chat, clapier, panier du chien ; comptoir (`Animalerie_Comptoir.png`, chat endormi) et vendeur roux au tablier
   vert d'eau (`CharacterArt.PetKeeper`). Obstacles : `PetShopBuilding.Counter` / `Shelf` / `CatTree` / `Hutch` /
