@@ -660,48 +660,195 @@ namespace FishAndChill.Editor
             return Vector2.Distance(p, a + ab * t);
         }
 
-        /// <summary>Helicoprion : long poisson brun gris à la tête de chimère ; sous la mâchoire, sa célèbre spirale de dents enroulée comme une scie circulaire.</summary>
+        /// <summary>Centre et rayon de la spirale de dents sur le dessin de l'Helicoprion (à la pointe de la mâchoire du bas).</summary>
+        private static readonly Vector2 WhorlOffset = new Vector2(268f, -27f);
+        private const float WhorlRadius = 14f;
+
+        /// <summary>Helicoprion : requin élancé gris bleu au long rostre pointu ; à la pointe de la mâchoire du bas, sa célèbre spirale de dents enroulée.</summary>
         private static DetailedFish Helicoprion()
         {
-            var fin = C(0.40f, 0.38f, 0.42f);
-            var ray = C(0.28f, 0.26f, 0.30f);
-            var edge = C(0.58f, 0.56f, 0.58f);
+            var fin = C(0.60f, 0.58f, 0.56f);
+            var ray = C(0.54f, 0.52f, 0.50f);
+            var edge = C(0.72f, 0.70f, 0.66f);
+            var tailFin = C(0.30f, 0.32f, 0.34f);
+            var white = C(0.91f, 0.91f, 0.87f);
+            var gum = C(0.62f, 0.54f, 0.54f);
             var fish = new DetailedFish
             {
-                Width = 142, Height = 56, CenterY = 32f,
-                Upper = V((16, 2f), (30, 6f), (60, 10f), (90, 11.5f), (112, 10.5f), (126, 8.5f), (134, 6f), (139, 3f)),
-                Lower = V((16, 2f), (30, 5f), (60, 8f), (90, 9.5f), (112, 9.5f), (126, 8.5f), (134, 6.5f), (139, 3f)),
-                Back = C(0.30f, 0.28f, 0.32f), Flank = C(0.48f, 0.46f, 0.50f), Belly = C(0.80f, 0.78f, 0.74f), FlankStart = 0.32f, BellyStart = 0.68f, ScaleTexture = false,
-                Caudal = new Tail { Shape = TailShape.Lunate, XTip = 1, XBase = 18, Span = 15f, Base = fin, Ray = ray, Edge = edge },
-                EyeX = 128, EyeYOffset = 3f, EyeRadius = 2, Iris = C(0.40f, 0.70f, 0.66f),
-                GillX = 118, GillStrength = 0.4f, MouthXStart = 0, MouthXEnd = 0, Seed = 7401,
-                OutlineColor = C(0.10f, 0.08f, 0.10f),
+                Width = 300, Height = 130, CenterY = 64f,
+                Upper = V((66, 5f), (80, 9f), (100, 17f), (125, 25f), (150, 30f), (175, 31f), (200, 29f), (222, 24f), (240, 18f), (255, 13f), (268, 9f), (280, 6f), (290, 3.5f), (298, 2f)),
+                Lower = V((66, 5f), (80, 8f), (100, 15f), (125, 22f), (150, 27f), (175, 29f), (200, 27f), (222, 22f), (234, 19f), (240, 13f), (246, 5f), (256, 1.5f), (270, 0.5f), (285, 0f), (298, -0.5f)),
+                LowerCanRise = true,
+                Back = C(0.38f, 0.48f, 0.52f), Flank = C(0.56f, 0.65f, 0.67f), Belly = white, FlankStart = 0.3f, BellyStart = 0.62f, ScaleTexture = false,
+                Caudal = null,
+                EyeX = 246, EyeYOffset = 8f, EyeRadius = 2, Iris = C(0.10f, 0.10f, 0.10f),
+                GillX = 0, MouthXStart = 0, MouthXEnd = 0, Seed = 7401,
+                OutlineColor = C(0.10f, 0.12f, 0.14f),
             };
-            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 86, XFront = 98, HeightRear = 2f, HeightFront = 9f, Shape = FinShape.Falcate, Base = fin, Ray = ray, Edge = edge });
-            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 40, XFront = 50, HeightRear = 1f, HeightFront = 4f, Shape = FinShape.Linear, Base = fin, Ray = ray, Edge = edge });
-            fish.PectoralFins.Add(new Pectoral { BaseX = 110, BaseYOffset = -5f, Length = 14, Width = 4f, Slope = 0.5f, Base = fin, Ray = ray, Edge = edge });
-            fish.Details.Add(Spots(30, 30, 120, 0.05f, 0.5f, C(0.58f, 0.56f, 0.60f), null, 7411, 0.2f));
-            fish.Overlays.Add((f, p) => ToothWhorl(p, new Vector2(124f, f.CenterY - 13f), 9.5f));
+
+            // Dos gris bleu parcouru d'un fin réseau plus sombre, ventre blanc à la limite irrégulière.
+            fish.BodyPatterns.Add((x, y, t, c) =>
+            {
+                float line = 0.56f + 0.04f * Mathf.Sin(x * 0.18f) + 0.025f * Mathf.Sin(x * 0.51f) - Mathf.InverseLerp(215f, 260f, x) * 0.12f;
+                if (t > line + 0.04f) return white;
+                if (t > line) return Color.Lerp(c, white, 0.55f);
+                float gx = x * 0.16f, gy = y * 0.26f;
+                int ix = Mathf.FloorToInt(gx), iy = Mathf.FloorToInt(gy);
+                float d1 = 9f, d2 = 9f;
+                for (int i = -1; i <= 1; i++)
+                for (int j = -1; j <= 1; j++)
+                {
+                    float px = ix + i + Hash(ix + i, iy + j, 41), py = iy + j + Hash(ix + i, iy + j, 43);
+                    float d = (px - gx) * (px - gx) + (py - gy) * (py - gy);
+                    if (d < d1) { d2 = d1; d1 = d; }
+                    else if (d < d2) d2 = d;
+                }
+
+                float net = Mathf.Sqrt(d2) - Mathf.Sqrt(d1);
+                if (net < 0.13f && t < line - 0.05f) return Color.Lerp(c, Darker(c, 0.72f), 1f - t / line * 0.6f);
+                return c;
+            });
+
+            fish.Details.Add((f, p) =>
+            {
+                float cy = f.CenterY;
+                // Cinq fentes branchiales, petites et courbes, derrière la bouche.
+                for (int i = 0; i < 5; i++)
+                {
+                    float x0 = 214f + i * 4f;
+                    for (float y = cy - 14f + i * 0.5f; y <= cy + 2f - i * 0.5f; y += 0.5f)
+                    {
+                        int x = Mathf.RoundToInt(x0 - Mathf.Pow((y - cy + 6f) / 9f, 2f) * 2f), yy = Mathf.RoundToInt(y);
+                        if (f.InBody(x, yy)) p[x, yy] = Color.Lerp(p[x, yy], C(0.20f, 0.22f, 0.26f), 0.7f);
+                    }
+                }
+
+                // Le rostre : clair dessous, piqué de pores sombres.
+                for (int x = 250; x < 298; x++)
+                for (int y = Mathf.RoundToInt(cy - 1f); y < Mathf.RoundToInt(cy + f.UpperAt(x)); y++)
+                {
+                    if (!f.InBody(x, y)) continue;
+                    if (y < cy + 2f) p[x, y] = Color.Lerp(p[x, y], white, 0.6f);
+                    else if (Hash(x, y, 77) > 0.93f) p[x, y] = Darker(p[x, y], 0.62f);
+                }
+
+                PixelArt.Set(p, 287, Mathf.RoundToInt(cy + 3f), C(0.14f, 0.15f, 0.18f));
+                PixelArt.Set(p, 288, Mathf.RoundToInt(cy + 3f), C(0.14f, 0.15f, 0.18f));
+            });
+
+            // Les nageoires derrière le corps : queue en croissant au long lobe du haut sombre, dorsale haute, pelvienne, anale.
+            fish.Overlays.Add((f, p) =>
+            {
+                float cy = f.CenterY;
+                var tail = CreatureShapes.Poly(
+                    new Vector2(70f, cy + 5f), new Vector2(58f, cy + 20f), new Vector2(44f, cy + 40f), new Vector2(26f, cy + 63f),
+                    new Vector2(34f, cy + 44f), new Vector2(44f, cy + 22f), new Vector2(50f, cy + 6f), new Vector2(49f, cy - 4f),
+                    new Vector2(43f, cy - 14f), new Vector2(36f, cy - 28f), new Vector2(48f, cy - 20f), new Vector2(60f, cy - 10f), new Vector2(70f, cy - 5f));
+                FinFan(f, p, tail, new Vector2(72f, cy), tailFin, Darker(tailFin, 0.9f), C(0.44f, 0.46f, 0.48f), 0.2f, false);
+                FinFan(f, p, CreatureShapes.Poly(new Vector2(186f, cy + 28f), new Vector2(172f, cy + 44f), new Vector2(156f, cy + 60f), new Vector2(150f, cy + 61f),
+                        new Vector2(150f, cy + 48f), new Vector2(146f, cy + 28f)),
+                    new Vector2(166f, cy + 28f), fin, ray, edge, 0.25f, false);
+                FinFan(f, p, CreatureShapes.Poly(new Vector2(138f, cy - 22f), new Vector2(126f, cy - 31f), new Vector2(112f, cy - 40f), new Vector2(114f, cy - 30f), new Vector2(118f, cy - 20f)),
+                    new Vector2(128f, cy - 22f), fin, ray, edge, 0.2f, false);
+                FinFan(f, p, CreatureShapes.Poly(new Vector2(98f, cy - 14f), new Vector2(90f, cy - 22f), new Vector2(83f, cy - 23f), new Vector2(85f, cy - 12f)),
+                    new Vector2(91f, cy - 14f), fin, ray, edge, 0.2f, false);
+            });
+
+            // La bouche entrouverte sous le rostre, et la mâchoire du bas qui porte la spirale de dents.
+            fish.Overlays.Add((f, p) =>
+            {
+                float cy = f.CenterY;
+                var corner = new Vector2(236f, cy - 9f);
+                var jawTip = new Vector2(264f, cy - 14f);
+                var jaw = CreatureShapes.Poly(corner, new Vector2(250f, cy - 12f), jawTip, new Vector2(268f, cy - 18f),
+                    new Vector2(262f, cy - 25f), new Vector2(248f, cy - 25f), new Vector2(234f, cy - 22f), new Vector2(226f, cy - 18f));
+                var gape = CreatureShapes.Poly(corner, new Vector2(246f, cy - 5f), new Vector2(258f, cy - 1.5f), new Vector2(270f, cy - 1f), jawTip, new Vector2(250f, cy - 12f));
+                for (int x = 220; x < 280; x++)
+                for (int y = 0; y < f.Height; y++)
+                {
+                    if (jaw(x + 0.5f, y + 0.5f))
+                    {
+                        Color c = y > cy - 15f ? Color.Lerp(fish.Flank, white, 0.4f) : white;
+                        if (y < cy - 22f) c = Darker(c, 0.9f);
+                        if (p[x, y].a > 0.5f && x < 238) c = Color.Lerp(p[x, y], c, Mathf.InverseLerp(226f, 238f, x));
+                        p[x, y] = c;
+                    }
+                    else if (gape(x + 0.5f, y + 0.5f))
+                    {
+                        float d = Mathf.Min(Mathf.Abs(y - (cy - 1.5f)), DistToSegment(new Vector2(x, y), corner, jawTip));
+                        p[x, y] = d < 2.5f ? Color.Lerp(gum, Darker(gum, 0.7f), d / 2.5f) : PixelArt.Clear;
+                    }
+                }
+
+                // Quelques petites dents sous le rostre.
+                for (int i = 0; i < 6; i++)
+                {
+                    int x = 244 + i * 4;
+                    int y = Mathf.RoundToInt(cy - 3f + Mathf.InverseLerp(244f, 266f, x) * 1.5f);
+                    PixelArt.Set(p, x, y, C(0.96f, 0.95f, 0.90f));
+                    PixelArt.Set(p, x, y - 1, C(0.86f, 0.84f, 0.78f));
+                }
+
+                ToothWhorl(p, new Vector2(WhorlOffset.x, cy + WhorlOffset.y), WhorlRadius,
+                    C(0.98f, 0.97f, 0.92f), C(0.80f, 0.78f, 0.72f), C(0.84f, 0.78f, 0.76f), C(0.40f, 0.36f, 0.36f), Mathf.PI * 0.85f);
+            });
+
+            // La pectorale, par-dessus : grande faux pointée vers l'arrière.
+            fish.Overlays.Add((f, p) =>
+            {
+                float cy = f.CenterY;
+                FinFan(f, p, CreatureShapes.Poly(new Vector2(216f, cy - 15f), new Vector2(204f, cy - 28f), new Vector2(188f, cy - 44f), new Vector2(170f, cy - 57f),
+                        new Vector2(178f, cy - 45f), new Vector2(192f, cy - 29f), new Vector2(200f, cy - 18f)),
+                    new Vector2(208f, cy - 17f), fin, ray, edge, 0.3f, true);
+            });
             return fish;
         }
 
-        /// <summary>La spirale de dents de l'Helicoprion : une volute de dents triangulaires, les plus petites au centre.</summary>
-        private static void ToothWhorl(Color[,] p, Vector2 c, float rMax)
+        /// <summary>
+        /// La spirale de dents de l'Helicoprion : une bande de racines enroulée (environ trois tours) d'où sortent des dents
+        /// triangulaires pointées vers l'extérieur, de plus en plus petites vers le centre.
+        /// </summary>
+        private static void ToothWhorl(Color[,] p, Vector2 c, float rMax, Color enamel, Color enamelShade, Color root, Color seam, float start = Mathf.PI * 0.5f)
         {
-            Disc(p, c.x, c.y, rMax - 2.5f, C(0.62f, 0.40f, 0.40f));
-            const float turns = 2.6f;
-            for (float a = 0f; a < turns * Mathf.PI * 2f; a += 0.05f)
+            const float k = 0.11f;
+            const float teethPerTurn = 13f;
+            float twoPi = Mathf.PI * 2f;
+            float reach = rMax * 1.25f;
+            for (int x = Mathf.FloorToInt(c.x - reach); x <= Mathf.CeilToInt(c.x + reach); x++)
+            for (int y = Mathf.FloorToInt(c.y - reach); y <= Mathf.CeilToInt(c.y + reach); y++)
             {
-                float r = rMax * Mathf.Exp(-0.18f * a) - 1f;
-                if (r < 1.2f) break;
-                var at = c + new Vector2(Mathf.Cos(-a + 1.2f), Mathf.Sin(-a + 1.2f)) * r;
-                PixelArt.Set(p, Mathf.RoundToInt(at.x), Mathf.RoundToInt(at.y), C(0.88f, 0.84f, 0.74f));
-                // Une dent tous les quelques pas, pointée vers l'extérieur.
-                if (Mathf.Repeat(a, 0.55f) < 0.05f)
+                if (x < 0 || y < 0 || x >= p.GetLength(0) || y >= p.GetLength(1)) continue;
+                float dx = x + 0.5f - c.x, dy = y + 0.5f - c.y;
+                float d = Mathf.Sqrt(dx * dx + dy * dy);
+                // Paramètre de la spirale (sens horaire depuis l'angle de départ) pour ce point.
+                float a0 = Mathf.Repeat(start - Mathf.Atan2(dy, dx), twoPi);
+                for (int n = 0; n < 6; n++)
                 {
-                    var dir = (at - c).normalized;
-                    PixelArt.Set(p, Mathf.RoundToInt(at.x + dir.x * 1.2f), Mathf.RoundToInt(at.y + dir.y * 1.2f), C(0.99f, 0.97f, 0.90f));
-                    if (r > 4f) PixelArt.Set(p, Mathf.RoundToInt(at.x + dir.x * 2.2f), Mathf.RoundToInt(at.y + dir.y * 2.2f), C(0.99f, 0.97f, 0.90f));
+                    float aOut = a0 + twoPi * n, aIn = aOut + twoPi;
+                    float rOut = rMax * Mathf.Exp(-k * aOut), rIn = rMax * Mathf.Exp(-k * aIn);
+                    if (rOut < 1.6f) break;
+                    float band = rOut - rIn;
+                    if (d > rOut + band * 0.55f) break;
+                    if (d > rOut)
+                    {
+                        // Couronne d'une dent de ce tour, au-delà de sa racine.
+                        float h = (d - rOut) / (band * 0.55f);
+                        float s = aOut * teethPerTurn / twoPi + h * 0.35f;
+                        float fr = Mathf.Repeat(s, 1f);
+                        if (Mathf.Abs(fr - 0.5f) * 2f < 1f - h)
+                            p[x, y] = fr < 0.5f ? enamel : enamelShade;
+                        break;
+                    }
+
+                    if (d > rIn + band * 0.55f || n == 5 || rIn < 1.6f)
+                    {
+                        // La racine de ce tour, avec la jointure entre deux dents.
+                        float fr = Mathf.Repeat(aOut * teethPerTurn / twoPi, 1f);
+                        Color col = fr < 0.12f ? seam : Color.Lerp(root, Darker(root, 0.85f), Mathf.InverseLerp(rOut, rIn, d));
+                        if (d > rOut - 0.9f) col = Darker(col, 0.8f);
+                        p[x, y] = col;
+                        break;
+                    }
                 }
             }
         }
@@ -953,7 +1100,8 @@ namespace FishAndChill.Editor
             bool vertical = false;
             DetailedFish fish = Fish(id);
             if (id == "otodus-megalodon") slab = MegalodonSlab();
-            else if (fish != null) slab = FishSlab(fish, id == "helicoprion-bessonowi");
+            else if (id == "helicoprion-bessonowi") slab = HelicoprionSlab();
+            else if (fish != null) slab = FishSlab(fish);
             else
             {
                 slab = CreatureSlab(id == "redlichia-chinensis" ? Trilobite(false) : id == "dactylioceras-commune" ? Ammonite(false) : Revived(id), id == "dactylioceras-commune");
@@ -1015,7 +1163,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Squelette fossile d'un poisson : empreinte du corps, crâne en plaques, colonne, côtes et épines, rayons des nageoires.</summary>
-        private static Color[,] FishSlab(DetailedFish f, bool whorl)
+        private static Color[,] FishSlab(DetailedFish f)
         {
             Color[,] alive = f.Draw();
             int w = f.Width + Margin * 2, h = f.Height + Margin * 2;
@@ -1086,14 +1234,6 @@ namespace FishAndChill.Editor
                     if (Vector2.Distance(new Vector2(x, y), eye) <= r && OnSlab(p, x, y)) p[x, y] = Darker(Stone, 0.7f);
             }
 
-            if (whorl)
-            {
-                // La spirale de dents, l'os le mieux conservé de l'Helicoprion.
-                var tmp = new Color[w, h];
-                ToothWhorl(tmp, new Vector2(124f + Margin, f.CenterY - 13f + Margin), 9.5f);
-                for (int x = 0; x < w; x++) for (int y = 0; y < h; y++) if (tmp[x, y].a > 0.5f && OnSlab(p, x, y)) p[x, y] = tmp[x, y].grayscale > 0.7f ? BoneLight : BoneColor;
-            }
-
             PixelArt.SelectiveOutline(p, C(0.30f, 0.24f, 0.18f), 0.5f);
             return p;
         }
@@ -1120,6 +1260,40 @@ namespace FishAndChill.Editor
             return p;
         }
 
+        /// <summary>
+        /// L'Helicoprion, au squelette de cartilage, ne laisse que sa spirale de dents : une grande volute couchée dans la
+        /// pierre, avec l'empreinte du cartilage de la mâchoire qui la portait.
+        /// </summary>
+        private static Color[,] HelicoprionSlab()
+        {
+            const int w = 170, h = 104;
+            Color[,] p = BlankSlab(w, h, 37);
+            var c = new Vector2(88f, 50f);
+            // L'empreinte de la mâchoire : une bande sombre qui part de la spirale vers l'arrière.
+            var jaw = CreatureShapes.Poly(new Vector2(20f, 70f), new Vector2(60f, 74f), new Vector2(84f, 70f), new Vector2(92f, 60f),
+                new Vector2(80f, 58f), new Vector2(54f, 62f), new Vector2(22f, 62f));
+            for (int x = 0; x < w; x++)
+            for (int y = 0; y < h; y++)
+                if (jaw(x + 0.5f, y + 0.5f) && OnSlab(p, x, y))
+                    p[x, y] = Darker(p[x, y], Mathf.PerlinNoise(x * 0.2f, y * 0.2f) > 0.55f ? 0.8f : 0.86f);
+
+            // Une ombre douce sous la spirale, puis la spirale en os et en émail fossilisés.
+            for (int x = 0; x < w; x++)
+            for (int y = 0; y < h; y++)
+            {
+                float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), c + new Vector2(1.5f, -1.5f));
+                if (d < 46f && OnSlab(p, x, y)) p[x, y] = Darker(p[x, y], Mathf.Lerp(0.82f, 1f, d / 46f));
+            }
+
+            var tmp = new Color[w, h];
+            ToothWhorl(tmp, c, 37f, C(0.84f, 0.66f, 0.44f), C(0.64f, 0.48f, 0.30f), BoneColor, C(0.26f, 0.18f, 0.12f));
+            for (int x = 0; x < w; x++)
+            for (int y = 0; y < h; y++)
+                if (tmp[x, y].a > 0.5f && OnSlab(p, x, y)) p[x, y] = tmp[x, y];
+
+            PixelArt.SelectiveOutline(p, C(0.30f, 0.24f, 0.18f), 0.5f);
+            return p;
+        }
         /// <summary>Le mégalodon ne laisse presque que ses dents (cartilage) : une dent géante, un morceau de mâchoire garni de dents, une rangée de vertèbres en disques.</summary>
         private static Color[,] MegalodonSlab()
         {
