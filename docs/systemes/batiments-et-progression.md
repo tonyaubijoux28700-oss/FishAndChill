@@ -363,8 +363,9 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
 - **Aquarium** (`AquariumBuilding`, objet « Aquarium ») : un des plus grands bâtiments du jeu, **une tour**. Façade
   en volume `VolumeTownArt.AquariumTower` (384×640 px à 32 px par case, pivot `AquariumPivot`) : en bas le pavillon d'entrée
   (perron, colonnes, rosace, enseigne au poisson, porte vitrée en arc) et ses ailes à 4 vitrines en arc (eau, algues, poissons),
-  au-dessus 4 étages à bandeaux de carreaux et corniches de laiton, hublots où nagent des poissons, gaine d'ascenseur vitrée
-  avec sa cabine éclairée, et le dôme de verre à nervures, sa lanterne et sa girouette en poisson au sommet. Emprise au sol 11,2×5,2,
+  au-dessus une tour **d'un seul tenant, sans étages visibles** (choix du propriétaire : des étages marqués font un
+  bâtiment trop long) : de chaque côté de la gaine d'ascenseur vitrée et de sa cabine éclairée, une grande baie cintrée monte
+  du pied jusqu'au dôme comme une colonne d'eau (algues, poissons, raie, bulles), une seule corniche sous le dôme, et le dôme de verre à nervures, sa lanterne et sa girouette en poisson au sommet. Emprise au sol 11,2×5,2,
   site cherché autour du centre de l'île avec 9 cases de marge, la boutique à ≥ 14 cases.
   **Un étage par zone** (`AquariumBuilding.Floors`, ordre des zones dans `_floorZones`) : rez-de-chaussée = grand hall du
   lagon (30 cases : bassin tropical, allée en mosaïque, médaillon, une colonne à méduses, bancs), étage 1 = salle du lac

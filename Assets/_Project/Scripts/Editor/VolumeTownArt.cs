@@ -227,8 +227,6 @@ namespace FishAndChill.Editor
         /// <summary>Pied du perron, au milieu de la façade (la porte) : 4 px sur 640, comme 2 sur 320 avant.</summary>
         public static readonly Vector2 AquariumPivot = new Vector2(0.5f, 4f / AquariumHeight);
 
-        private const int AquariumFloors = 4;
-
         private static readonly Color Plaster = C(0.95f, 0.93f, 0.87f);
         private static readonly Color Ashlar = C(0.84f, 0.82f, 0.77f);
         private static readonly Color Teal = C(0.18f, 0.56f, 0.62f);
@@ -240,23 +238,109 @@ namespace FishAndChill.Editor
 
         /// <summary>
         /// La tour des bassins : pavillon d'entrée à colonnes, ailes à vitrines en arc (eau, algues, poissons), toits de
-        /// tuiles turquoise ; derrière, la tour enduite de quatre étages à hublots cerclés de laiton, la gaine vitrée de
-        /// l'ascenseur et sa cabine, le dôme de verre à nervures et sa lanterne, couronnée d'une girouette en poisson.
+        /// tuiles turquoise ; derrière, une tour enduite d'un seul tenant, sans étages visibles : de chaque côté de la gaine
+        /// vitrée de l'ascenseur, une grande baie cintrée monte du pied jusqu'au dôme comme une colonne d'eau (algues,
+        /// poissons, raie, bulles) ; une seule corniche, sous le dôme de verre à nervures, sa lanterne et sa girouette.
         /// </summary>
         public static Color[,] AquariumTower()
         {
             var cv = new VolumeCanvas(AquariumWidth, AquariumHeight);
             const float cx = 192f;
-            const int towerLeft = 80, towerRight = 304, towerTop = 148, towerBottom = 530, floorBase = 468, floorHeight = 80;
+            const int towerLeft = 80, towerRight = 304, towerTop = 148, towerBottom = 530;
 
-            // Lanterne et girouette au sommet du dôme.
-            cv.Piece(Capsule(cx, 4f, cx, 30f, 1.4f), C(0.30f, 0.30f, 0.34f), 1.2f);
-            FishShape(cv, cx, 10f, 11f, 4.5f, 1, Brass);
-            cv.Piece(Box(cx - 14, 38, cx + 14, 62), C(1f, 0.92f, 0.62f), 3f, (x, y, c) => (x - (int)cx) % 7 == 0 ? Brass : c);
-            cv.Piece((x, y) => y < 40f && Ellipse(cx, 40f, 18f, 12f)(x, y), Teal, 6f);
+            AquariumDome(cv, cx, towerTop + 2);
 
-            // Dôme de verre à nervures de laiton.
-            const float domeRx = 104f, domeRy = 92f, domeBase = towerTop + 2;
+            // Corps de la tour enduit, à larges cannelures ; une corniche de carreaux et de laiton sous le dôme.
+            cv.Piece(Box(towerLeft, towerTop - 2, towerRight, towerBottom), Plaster, 10f,
+                (x, y, c) => (x - towerLeft) % 28 == 0 ? Color.Lerp(c, Ashlar, 0.5f) : (x * 7 + y * 3) % 29 == 0 ? Darker(c, 0.95f) : c);
+            cv.Piece(Box(towerLeft - 6, towerTop - 1, towerRight + 6, towerTop + 12), Teal, 2.5f,
+                (x, y, c) => y < towerTop + 3 ? Brass : ((x / 8) + (y - towerTop) / 4) % 2 == 0 ? c : TealDark);
+
+            // Deux colonnes d'eau, du pied jusqu'au dôme.
+            WaterColumn(cv, 96, towerTop + 40, 168, towerBottom - 8, 3);
+            WaterColumn(cv, 216, towerTop + 40, 288, towerBottom - 8, 7);
+
+            // Pilastres d'angle.
+            foreach (int px in new[] { towerLeft - 2, towerRight - 10 })
+            {
+                cv.Piece(Box(px, towerTop + 12, px + 12, towerBottom), Ashlar, 3f, (x, y, c) => (x - px) % 4 == 0 ? Darker(c, 0.9f) : c);
+            }
+
+            // Gaine vitrée de l'ascenseur et sa cabine éclairée.
+            ElevatorShaft(cv, cx, towerTop + 12, towerBottom, towerTop + 150);
+
+            AquariumEntrance(cv);
+
+            Color[,] p = cv.Finish(C(0.07f, 0.10f, 0.14f));
+            ShadowBand(p, 4, 5);
+            return p;
+        }
+
+        /// <summary>Gaine vitrée de l'ascenseur (montants de laiton, eau, reflets) et sa cabine éclairée.</summary>
+        private static void ElevatorShaft(VolumeCanvas cv, float cx, int top, int bottom, int cabin)
+        {
+            cv.Piece(Box(cx - 18, top, cx + 18, bottom), WaterDeep, 3f, (x, y, c) =>
+            {
+                if (x == (int)cx - 18 + 1 || x == (int)cx + 18 - 1) return Brass;
+                if ((x - (int)cx + 18) % 12 == 0) return C(0.62f, 0.45f, 0.16f);
+                Color water = Color.Lerp(WaterDeep, WaterTop, Mathf.InverseLerp(bottom, top, y) * 0.6f + 0.2f);
+                return (x + y) % 41 < 3 ? Color.Lerp(water, Color.white, 0.4f) : water;
+            });
+            cv.Piece(Box(cx - 14, cabin, cx + 14, cabin + 38), Brass, 3f);
+            cv.Piece(Box(cx - 9, cabin + 8, cx + 9, cabin + 26), C(1f, 0.92f, 0.62f), 2f, null, 0.8f, 0.85f);
+        }
+
+        /// <summary>Haute baie cintrée pleine d'eau : dégradé doux, algues, poissons, raie, bulles ; montants verticaux de laiton.</summary>
+        private static void WaterColumn(VolumeCanvas cv, int x0, int top, int x1, int bottom, int seed)
+        {
+            float mid = (x0 + x1) / 2f, half = (x1 - x0) / 2f;
+            Color waterTop = C(0.52f, 0.86f, 0.90f), waterDeep = C(0.08f, 0.30f, 0.50f);
+            cv.Piece(Union(Box(x0 - 4, top + half, x1 + 4, bottom + 4), Ellipse(mid, top + half, half + 4f, half + 4f)), Brass, 3f);
+            cv.Piece(Union(Box(x0, top + half, x1, bottom), Ellipse(mid, top + half, half, half)), waterDeep, 4f, (x, y, c) =>
+            {
+                float v = Mathf.InverseLerp(top, bottom, y);
+                Color water = Color.Lerp(waterTop, waterDeep, Mathf.Round(v * 16f) / 16f);
+                if (Mathf.Abs(x - mid) < 1f || Mathf.Abs(x - (mid - half * 0.5f)) < 0.6f || Mathf.Abs(x - (mid + half * 0.5f)) < 0.6f) return Brass;
+                if (y > bottom - 8 + Mathf.Sin(x * 0.4f) * 2f) return (x * 3 + y) % 5 == 0 ? Darker(Sand, 0.85f) : Sand;
+                foreach (float kx in new[] { x0 + 8f, x1 - 10f, mid + 14f })
+                {
+                    float sway = Mathf.Sin(y * 0.12f + kx) * 3f;
+                    if (Mathf.Abs(x - kx - sway) < 1.8f && y > bottom - 120 + (int)kx % 40) return (y / 4) % 2 == 0 ? C(0.26f, 0.60f, 0.34f) : C(0.34f, 0.70f, 0.40f);
+                }
+
+                int d = (x - x0) - (y - top) / 3;
+                return d > 4 && d < 8 ? Color.Lerp(water, Color.white, 0.3f) : water;
+            });
+
+            var random = new System.Random(seed);
+            Color[] colors = { C(1f, 0.56f, 0.22f), C(1f, 0.86f, 0.30f), C(0.96f, 0.50f, 0.58f), C(0.55f, 0.75f, 1f), C(0.95f, 0.95f, 0.98f) };
+            for (int k = 0; k < 7; k++)
+            {
+                float fy = top + 30f + k * (bottom - top - 60f) / 7f + (float)random.NextDouble() * 12f;
+                float fx = x0 + 12f + (float)random.NextDouble() * (x1 - x0 - 24f);
+                float size = 0.8f + (float)random.NextDouble() * 0.6f;
+                FishShape(cv, fx, fy, 6f * size, 2.8f * size, random.Next(2) == 0 ? 1 : -1, colors[random.Next(colors.Length)]);
+            }
+
+            // Une raie qui plane, et des bulles qui montent.
+            float ry = top + (bottom - top) * 0.45f, rx = mid + (seed % 2 == 0 ? -6f : 6f);
+            cv.Piece(Union((x, y) => Mathf.Abs(y - ry) < 6f - Mathf.Abs(x - rx) * 0.4f, Capsule(rx, ry, rx, ry + 14f, 0.6f)), C(0.40f, 0.46f, 0.56f), 2.5f);
+            for (int k = 0; k < 6; k++)
+            {
+                cv.Piece(Ellipse(x1 - 8f + (k % 2) * 2f, top + 40f + k * 22f, 1.6f, 1.6f), C(0.88f, 0.97f, 1f), 1.2f);
+            }
+        }
+
+        /// <summary>Dôme de verre à nervures de laiton posé sur <paramref name="domeBase"/>, sa lanterne et sa girouette en poisson.</summary>
+        private static void AquariumDome(VolumeCanvas cv, float cx, float domeBase)
+        {
+            float b = domeBase;
+            cv.Piece(Capsule(cx, b - 146f, cx, b - 120f, 1.4f), C(0.30f, 0.30f, 0.34f), 1.2f);
+            FishShape(cv, cx, b - 140f, 11f, 4.5f, 1, Brass);
+            cv.Piece(Box(cx - 14, b - 112, cx + 14, b - 88), C(1f, 0.92f, 0.62f), 3f, (x, y, c) => (x - (int)cx) % 7 == 0 ? Brass : c);
+            cv.Piece((x, y) => y < b - 110f && Ellipse(cx, b - 110f, 18f, 12f)(x, y), Teal, 6f);
+
+            const float domeRx = 104f, domeRy = 92f;
             cv.Piece((x, y) => y < domeBase && Ellipse(cx, domeBase, domeRx, domeRy)(x, y), C(0.44f, 0.72f, 0.86f), 22f, (x, y, c) =>
             {
                 float v = (domeBase - y) / domeRy;
@@ -270,42 +354,15 @@ namespace FishAndChill.Editor
                 int d = x - y;
                 return ((d % 37) + 37) % 37 < 3 && u < 0f ? Color.Lerp(glass, Color.white, 0.5f) : glass;
             });
+        }
 
-            // Corps de la tour en pierre de taille enduite.
-            cv.Piece(Box(towerLeft, towerTop - 2, towerRight, towerBottom), Plaster, 10f,
-                (x, y, c) => (y - towerTop) % 20 == 0 || (x + ((y - towerTop) / 20) % 2 * 18) % 36 == 0 ? Color.Lerp(c, Ashlar, 0.6f) : c);
-
-            // Étages : bandeau de carreaux et corniche de laiton, hublots pleins d'eau.
-            for (int f = 0; f < AquariumFloors; f++)
-            {
-                int top = floorBase - (f + 1) * floorHeight;
-                cv.Piece(Box(towerLeft - 6, top - 1, towerRight + 6, top + 12), Teal, 2.5f,
-                    (x, y, c) => y < top + 3 ? Brass : ((x / 8) + (y - top) / 4) % 2 == 0 ? c : TealDark);
-                foreach (float hx in new[] { 116f, 150f, 234f, 268f })
-                {
-                    Porthole(cv, hx, top + 46f, 14f, f * 7 + (int)hx);
-                }
-            }
-
-            // Pilastres d'angle.
-            foreach (int px in new[] { towerLeft - 2, towerRight - 10 })
-            {
-                cv.Piece(Box(px, towerTop + 8, px + 12, towerBottom), Ashlar, 3f, (x, y, c) => y % 20 == 0 ? Darker(c, 0.86f) : c);
-            }
-
-            // Gaine vitrée de l'ascenseur et sa cabine éclairée.
-            cv.Piece(Box(cx - 18, towerTop, cx + 18, towerBottom), WaterDeep, 3f, (x, y, c) =>
-            {
-                if (x == (int)cx - 18 + 1 || x == (int)cx + 18 - 1 || (floorBase - y) % floorHeight == 0) return Brass;
-                if ((x - (int)cx + 18) % 12 == 0) return C(0.62f, 0.45f, 0.16f);
-                Color water = Color.Lerp(WaterDeep, WaterTop, Mathf.InverseLerp(towerBottom, towerTop, y) * 0.6f + 0.2f);
-                return (x + y) % 41 < 3 ? Color.Lerp(water, Color.white, 0.4f) : water;
-            });
-            int cabin = floorBase - floorHeight * 3 + 14;
-            cv.Piece(Box(cx - 14, cabin, cx + 14, cabin + 38), Brass, 3f);
-            cv.Piece(Box(cx - 9, cabin + 8, cx + 9, cabin + 26), C(1f, 0.92f, 0.62f), 2f, null, 0.8f, 0.85f);
-
-            // ---------- Pavillon d'entrée et ailes, par-dessus la tour ----------
+        /// <summary>
+        /// Pavillon d'entrée et ailes, au pied de la tour (coordonnées d'un dessin de 640 px de haut, perron à y = 636) :
+        /// toits de tuiles turquoise, vitrines en arc, colonnes, rosace, enseigne au poisson, porte vitrée, perron, palmiers.
+        /// </summary>
+        private static void AquariumEntrance(VolumeCanvas cv)
+        {
+            const float cx = 192f;
 
             // Toits des ailes.
             foreach ((int x0, int x1) in new[] { (14, 132), (252, 370) })
@@ -385,35 +442,6 @@ namespace FishAndChill.Editor
                     cv.Piece(Capsule(px + 1f, 578f, px + 1f + Mathf.Cos(r) * 14f, 578f - Mathf.Sin(r) * 8f + 4f, 2.4f), C(0.30f, 0.62f, 0.28f), 2f);
                 }
             }
-
-            Color[,] p = cv.Finish(C(0.07f, 0.10f, 0.14f));
-            ShadowBand(p, 4, 5);
-            return p;
-        }
-
-        /// <summary>Hublot rond plein d'eau : anneau de laiton riveté, sable, poisson, bulles, reflet.</summary>
-        private static void Porthole(VolumeCanvas cv, float cx, float cy, float r, int seed)
-        {
-            var random = new System.Random(seed);
-            Color[] colors = { C(1f, 0.56f, 0.22f), C(1f, 0.86f, 0.30f), C(0.96f, 0.50f, 0.58f), C(0.55f, 0.75f, 1f) };
-            Color fish = colors[random.Next(colors.Length)];
-            float fishX = cx + (float)(random.NextDouble() * 8 - 4), fishY = cy + (float)(random.NextDouble() * 6 - 4);
-            int dir = random.Next(2) == 0 ? 1 : -1;
-
-            cv.Piece(Ellipse(cx, cy, r + 4f, r + 4f), Brass, 4f, (x, y, c) =>
-            {
-                float a = Mathf.Atan2(y - cy, x - cx);
-                return Mathf.Repeat(a * 10f / (Mathf.PI * 2f), 1f) < 0.16f ? Color.Lerp(c, Color.white, 0.45f) : c;
-            });
-            cv.Piece(Ellipse(cx, cy, r, r), WaterDeep, 5f, (x, y, c) =>
-            {
-                if (y > cy + r - 5f) return (x % 3 == 0) ? Darker(Sand, 0.85f) : Sand;
-                Color water = Color.Lerp(WaterTop, WaterDeep, Mathf.Round(Mathf.InverseLerp(cy - r, cy + r, y) * 4f) / 4f);
-                if (x == (int)(cx + r * 0.45f) && (y == (int)(cy - 3) || y == (int)(cy - 7))) return C(0.86f, 0.97f, 1f);
-                int d = (x - (int)cx) + (y - (int)cy);
-                return d > -(int)r + 2 && d < -(int)r + 5 ? Color.Lerp(water, Color.white, 0.4f) : water;
-            });
-            FishShape(cv, fishX, fishY, 6f, 3f, dir, fish);
         }
 
         /// <summary>Vitrine en arc de laiton : eau en dégradé, algues, poisson.</summary>
