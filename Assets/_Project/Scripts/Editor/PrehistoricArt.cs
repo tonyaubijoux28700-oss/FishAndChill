@@ -1678,7 +1678,7 @@ namespace FishAndChill.Editor
             return Split(slab, PieceCount(id), vertical, id.Length * 31);
         }
 
-        /// <summary>La plaque de calcaire : rectangle aux bords irréguliers, strates, petit relief de bord.</summary>
+        /// <summary>La plaque de calcaire de départ (rectangle), taillée ensuite en bloc irrégulier par <see cref="Rock"/>.</summary>
         private static Color[,] BlankSlab(int w, int h, int seed)
         {
             var p = new Color[w, h];
@@ -1696,10 +1696,7 @@ namespace FishAndChill.Editor
             for (int y = 0; y < h; y++)
             {
                 if (!inside[x, y]) continue;
-                float n = Mathf.PerlinNoise(x * 0.08f + seed, y * 0.08f);
-                float strata = Mathf.Sin(y * 0.9f + Mathf.PerlinNoise(x * 0.05f, seed) * 6f) > 0.86f ? 0.94f : 1f;
-                Color c = Color.Lerp(Darker(Stone, 0.9f), Stone, n) * strata;
-                if (Hash(x, y, seed) > 0.96f) c = Darker(c, 0.85f);
+                Color c = StoneAt(x, y, seed);
                 // Bord : éclairé en haut et à gauche, ombré en bas et à droite.
                 bool edgeTop = y + 1 < h && !inside[x, y + 1], edgeLeft = x > 0 && !inside[x - 1, y];
                 bool edgeBottom = y > 0 && !inside[x, y - 1], edgeRight = x + 1 < w && !inside[x + 1, y];
@@ -1712,6 +1709,94 @@ namespace FishAndChill.Editor
             return p;
         }
 
+        /// <summary>Le grain du calcaire en un point : marbrure douce, fines strates, quelques grains sombres.</summary>
+        private static Color StoneAt(int x, int y, int seed)
+        {
+            float n = Mathf.PerlinNoise(x * 0.08f + seed, y * 0.08f);
+            float strata = Mathf.Sin(y * 0.9f + Mathf.PerlinNoise(x * 0.05f, seed) * 6f) > 0.86f ? 0.94f : 1f;
+            Color c = Color.Lerp(Darker(Stone, 0.9f), Stone, n) * strata;
+            if (Hash(x, y, seed) > 0.96f) c = Darker(c, 0.85f);
+            c.a = 1f;
+            return c;
+        }
+
+        private const int RockPad = 40;
+        private const float RockClose = 34f;
+
+        /// <summary>
+        /// Taille la plaque en bloc de pierre irrégulier : on garde une bordure de roche de 7 à 18 pixels autour de tout ce
+        /// qui a été dessiné (les creux étroits sont comblés), aux bords cassés, éclairés en haut à gauche.
+        /// </summary>
+        private static Color[,] Rock(Color[,] p, Color[,] blank, int seed)
+        {
+            int w0 = p.GetLength(0), h0 = p.GetLength(1), w = w0 + RockPad * 2, h = h0 + RockPad * 2;
+            var drawn = new bool[w, h];
+            for (int x = 0; x < w0; x++)
+            for (int y = 0; y < h0; y++)
+                drawn[x + RockPad, y + RockPad] = p[x, y].a > 0.5f && p[x, y] != blank[x, y];
+
+            // Fermeture : gonfler de RockClose, puis ronger d'un peu moins pour laisser la bordure de roche.
+            float[,] toDrawn = DistanceTo(drawn);
+            var outside = new bool[w, h];
+            for (int x = 0; x < w; x++) for (int y = 0; y < h; y++) outside[x, y] = toDrawn[x, y] > RockClose;
+            float[,] toOutside = DistanceTo(outside);
+
+            var keep = new bool[w, h];
+            for (int x = 0; x < w; x++)
+            for (int y = 0; y < h; y++)
+            {
+                float border = 7f + Mathf.PerlinNoise(x * 0.035f + seed, y * 0.035f + 3f) * 9f + Mathf.PerlinNoise(x * 0.15f, y * 0.15f + seed) * 2.5f;
+                keep[x, y] = toOutside[x, y] > RockClose - border;
+            }
+
+            var r = new Color[w, h];
+            for (int x = 0; x < w; x++)
+            for (int y = 0; y < h; y++)
+            {
+                if (!keep[x, y]) continue;
+                int ox = x - RockPad, oy = y - RockPad;
+                Color c = drawn[x, y] ? p[ox, oy] : StoneAt(ox, oy, seed);
+                bool lit = (y + 1 < h && !keep[x, y + 1]) || (x > 0 && !keep[x - 1, y]);
+                bool shaded = (y > 0 && !keep[x, y - 1]) || (x + 1 < w && !keep[x + 1, y]);
+                if (!drawn[x, y])
+                {
+                    if (lit) c = Shade(c, 1.15f);
+                    else if (shaded) c = Shade(c, 0.72f);
+                }
+
+                c.a = 1f;
+                r[x, y] = c;
+            }
+
+            return Crop(r, 0);
+        }
+
+        /// <summary>Distance (approchée, en pixels) de chaque case à la case marquée la plus proche.</summary>
+        private static float[,] DistanceTo(bool[,] target)
+        {
+            int w = target.GetLength(0), h = target.GetLength(1);
+            const float diag = 1.4142f;
+            var d = new float[w, h];
+            for (int x = 0; x < w; x++) for (int y = 0; y < h; y++) d[x, y] = target[x, y] ? 0f : 1e6f;
+            void Relax(int x, int y, int nx, int ny, float step)
+            {
+                if (nx >= 0 && ny >= 0 && nx < w && ny < h && d[nx, ny] + step < d[x, y]) d[x, y] = d[nx, ny] + step;
+            }
+
+            for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                Relax(x, y, x - 1, y, 1f); Relax(x, y, x, y - 1, 1f); Relax(x, y, x - 1, y - 1, diag); Relax(x, y, x + 1, y - 1, diag);
+            }
+
+            for (int y = h - 1; y >= 0; y--)
+            for (int x = w - 1; x >= 0; x--)
+            {
+                Relax(x, y, x + 1, y, 1f); Relax(x, y, x, y + 1, 1f); Relax(x, y, x + 1, y + 1, diag); Relax(x, y, x - 1, y + 1, diag);
+            }
+
+            return d;
+        }
         private static bool OnSlab(Color[,] p, int x, int y) => x >= 0 && y >= 0 && x < p.GetLength(0) && y < p.GetLength(1) && p[x, y].a > 0.5f;
 
         private static void Bone(Color[,] p, int x, int y, bool light = false)
@@ -1735,6 +1820,7 @@ namespace FishAndChill.Editor
             Color[,] alive = f.Draw();
             int w = f.Width + Margin * 2, h = f.Height + Margin * 2;
             Color[,] p = BlankSlab(w, h, f.Seed % 50);
+            var blank = (Color[,])p.Clone();
             int x0 = f.Upper[0].x > 0 ? Mathf.RoundToInt(f.Upper[0].x) : 0;
             int x1 = Mathf.RoundToInt(f.Upper[f.Upper.Length - 1].x);
             int skull = f.GillX > 0 ? f.GillX : Mathf.RoundToInt(Mathf.Lerp(x0, x1, 0.82f));
@@ -1801,6 +1887,7 @@ namespace FishAndChill.Editor
                     if (Vector2.Distance(new Vector2(x, y), eye) <= r && OnSlab(p, x, y)) p[x, y] = Darker(Stone, 0.7f);
             }
 
+            p = Rock(p, blank, w + h);
             PixelArt.SelectiveOutline(p, C(0.30f, 0.24f, 0.18f), 0.5f);
             return p;
         }
@@ -1829,6 +1916,7 @@ namespace FishAndChill.Editor
             int aw = alive.GetLength(0), ah = alive.GetLength(1);
             int w = aw + Margin * 2, h = ah + Margin * 2;
             Color[,] p = BlankSlab(w, h, aw + ah);
+            var blank = (Color[,])p.Clone();
             Color dark = nacre ? C(0.44f, 0.30f, 0.16f) : C(0.30f, 0.22f, 0.16f);
             Color light = nacre ? C(0.90f, 0.70f, 0.38f) : C(0.66f, 0.52f, 0.38f);
             for (int x = 0; x < aw; x++)
@@ -1841,6 +1929,7 @@ namespace FishAndChill.Editor
                 p[px, py] = Color.Lerp(dark, light, lum);
             }
 
+            p = Rock(p, blank, w + h);
             PixelArt.SelectiveOutline(p, C(0.30f, 0.24f, 0.18f), 0.5f);
             return p;
         }
@@ -1853,6 +1942,7 @@ namespace FishAndChill.Editor
         {
             const int w = 170, h = 104;
             Color[,] p = BlankSlab(w, h, 37);
+            var blank = (Color[,])p.Clone();
             var c = new Vector2(88f, 50f);
             // L'empreinte de la mâchoire : une bande sombre qui part de la spirale vers l'arrière.
             var jaw = CreatureShapes.Poly(new Vector2(20f, 70f), new Vector2(60f, 74f), new Vector2(84f, 70f), new Vector2(92f, 60f),
@@ -1876,6 +1966,7 @@ namespace FishAndChill.Editor
             for (int y = 0; y < h; y++)
                 if (tmp[x, y].a > 0.5f && OnSlab(p, x, y)) p[x, y] = tmp[x, y];
 
+            p = Rock(p, blank, w + h);
             PixelArt.SelectiveOutline(p, C(0.30f, 0.24f, 0.18f), 0.5f);
             return p;
         }
@@ -1884,6 +1975,7 @@ namespace FishAndChill.Editor
         {
             const int w = 166, h = 80;
             Color[,] p = BlankSlab(w, h, 17);
+            var blank = (Color[,])p.Clone();
             Color enamel = C(0.30f, 0.32f, 0.34f), enamelLight = C(0.52f, 0.54f, 0.56f), root = C(0.42f, 0.30f, 0.20f);
 
             // La dent géante, à gauche : triangle aux bords en dents de scie, racine brune.
@@ -1951,6 +2043,7 @@ namespace FishAndChill.Editor
                 }
             }
 
+            p = Rock(p, blank, w + h);
             PixelArt.SelectiveOutline(p, C(0.30f, 0.24f, 0.18f), 0.5f);
             return p;
         }
