@@ -9,8 +9,9 @@
   actif seulement en partie en Play mode ; les pièces sont sauvegardées comme de vraies pièces.
 - Chaque prise va dans le sac. Sac plein → état `FishingState.BagFull` : 1/2/3 relâche ce poisson du sac
   (`ChooseReplace`), Espace relâche le nouveau (`ChooseRelease`).
-- **Maison du joueur** (`World/HouseBuilding`, objet « Maison », dessins `HouseArt` : enduit à colombages, toit de tuiles,
-  volets bleus) : celle du vieux Marco, parti de l'île ; **fermée à clé** jusqu'à ce que le conservateur en donne la clé (`IntroQuest.HouseLocked`)
+- **Maison du joueur** (`World/HouseBuilding`, objet « Maison », façade en volume `VolumeTownArt.PlayerHouse`, 160×160 px : enduit à colombages, toit de tuiles
+  rondes, volets bleus, jardinières, et la vie du pêcheur : girouette en poisson, filet à flotteurs sous l'avant-toit, boîte aux
+  lettres, bouée, casier, rames ; icône de minimap `HouseArt.Icon`) : celle du vieux Marco, parti de l'île ; **fermée à clé** jusqu'à ce que le conservateur en donne la clé (`IntroQuest.HouseLocked`)
   (`InteriorBuilding.DoorLocked`, message « C'est fermé à clé. » en poussant la porte, `OnDoorClosed`) : il
   la donne une fois l'Introduction terminée. Elle est dans la prairie de l'ouest (`MapSetup.FindBuildingSite` autour du centre - 24 cases), cour pavée et
   chemin jusqu'au chemin principal (`TownLayout`, `DecorateHouse`). Intérieur 9×7 (`VolumeHouseArt` : lit à la taille du pêcheur, chevet
@@ -35,7 +36,9 @@
   espèce au hasard de sa zone (`HomeTank.Hatchable` : poisson de la canne, jamais une légende) ; chaque repas le fait
   grandir (3 repas : adulte, `HomeTank.SizeFactor`), l'espèce se révèle au premier. Dans la pièce, il nage dans le bac
   du meuble. Ne rapporte rien pour l'instant. Sauvegardé (`SaveData.Tank*`).
-- **Phare** (`World/Lighthouse`, objet « Phare », dessin `LighthouseArt`) : sur la pointe nord (`FindLighthouseSite`),
+- **Phare** (`World/Lighthouse`, objet « Phare », façade en volume `VolumeTownArt.Lighthouse`, 64×192 px : rochers moussus,
+  tour rayée qui s'affine, porte en arc, bouée, galerie où se pose une mouette, lanterne allumée, dôme rouge ; centre de la lanterne
+  `VolumeTownArt.LanternOffset` ; icône `LighthouseArt.Icon`) : sur la pointe nord (`FindLighthouseSite`),
   pied solide. La nuit (`DayCycleMath.LampLevel`), lanterne allumée (`Light2D`) et double faisceau qui tourne
   (sprite créé en jeu, matériau *Sprite-Unlit-Default*). Maison et phare ont leur icône sur la minimap.
   **Haut du phare** (`World/LighthouseTop`, intérieur posé par `Editor/LookoutSetup.BuildTop`, dessins `LighthouseTopArt`) :
@@ -357,9 +360,10 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
     et la description de l'espèce. Les textes de la fiche s'empilent à leur hauteur réelle. Les doubles s'empilent,
     sans autre usage. Sauvegarde : `SaveData.CardIds` / `CardCounts` / `CardShiny`.
 - **Aquarium** (`AquariumBuilding`, objet « Aquarium ») : un des plus grands bâtiments du jeu, **une tour**. Façade
-  `AquariumArt.TowerExterior` (192×320 px, pivot `TowerPivot`) : en bas l'ancien bâtiment sans son dôme (perron,
-  colonnes, 4 vitrines, rosace), au-dessus 4 étages de carreaux et de bandeaux de laiton, hublots où nagent des poissons,
-  cage d'ascenseur vitrée au milieu avec sa cabine, et le dôme de verre et sa lanterne au sommet. Emprise au sol 11,2×5,2,
+  en volume `VolumeTownArt.AquariumTower` (384×640 px à 32 px par case, pivot `AquariumPivot`) : en bas le pavillon d'entrée
+  (perron, colonnes, rosace, enseigne au poisson, porte vitrée en arc) et ses ailes à 4 vitrines en arc (eau, algues, poissons),
+  au-dessus 4 étages à bandeaux de carreaux et corniches de laiton, hublots où nagent des poissons, gaine d'ascenseur vitrée
+  avec sa cabine éclairée, et le dôme de verre à nervures, sa lanterne et sa girouette en poisson au sommet. Emprise au sol 11,2×5,2,
   site cherché autour du centre de l'île avec 9 cases de marge, la boutique à ≥ 14 cases.
   **Un étage par zone** (`AquariumBuilding.Floors`, ordre des zones dans `_floorZones`) : rez-de-chaussée = grand hall du
   lagon (30 cases : bassin tropical, allée en mosaïque, médaillon, une colonne à méduses, bancs), étage 1 = salle du lac

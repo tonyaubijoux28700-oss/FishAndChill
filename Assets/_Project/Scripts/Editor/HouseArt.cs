@@ -3,16 +3,12 @@ using UnityEngine;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Pixel art de la maison du joueur (16 px par case, y depuis le bas) : façade 80×80 (5 cases de large, enduit
-    /// blanc à colombages, toit de tuiles rouges, cheminée, volets bleus, jardinières), intérieur 144×112 (9×7 cases :
+    /// Pixel art de la maison du joueur (16 px par case, y depuis le bas ; la façade est dans VolumeTownArt.PlayerHouse) :
+    /// intérieur 144×112 (9×7 cases :
     /// parquet, papier peint, fenêtre sur la mer, lit, tapis, table, coffre, plante) et icône 16×16 pour la minimap.
     /// </summary>
     public static class HouseArt
     {
-        public const int ExteriorWidth = 80;
-        public const int ExteriorHeight = 80;
-        public static readonly Vector2 ExteriorPivot = new Vector2(0.5f, 3f / ExteriorHeight);
-
         public const int InteriorWidth = 144;
         public const int InteriorHeight = 112;
 
@@ -38,157 +34,6 @@ namespace FishAndChill.Editor
         private static readonly Color Gold = C(1.00f, 0.82f, 0.30f);
         private static readonly Color Leaf = C(0.32f, 0.62f, 0.30f);
         private static readonly Color LeafDark = C(0.20f, 0.44f, 0.22f);
-
-        // ---------- Façade ----------
-
-        public static Color[,] Exterior()
-        {
-            var p = new Color[ExteriorWidth, ExteriorHeight];
-
-            // Ombre au sol et paillasson.
-            PixelArt.Rect(p, 2, 0, 77, 3, C(0.05f, 0.15f, 0.08f, 0.35f));
-            PixelArt.Rect(p, 33, 0, 46, 2, C(0.70f, 0.52f, 0.30f));
-            PixelArt.Rect(p, 34, 1, 45, 1, C(0.84f, 0.66f, 0.40f));
-
-            // Murs : enduit, colombages, soubassement en pierre.
-            for (int x = 4; x <= 75; x++)
-            {
-                for (int y = 3; y <= 38; y++)
-                {
-                    p[x, y] = (x * 7 + y * 13) % 23 == 0 ? PlasterShade : Plaster;
-                }
-            }
-
-            for (int y = 34; y <= 38; y++)
-            {
-                for (int x = 4; x <= 75; x++)
-                {
-                    p[x, y] = PlasterShade;   // ombre sous l'avant-toit
-                }
-            }
-
-            PixelArt.Rect(p, 4, 3, 75, 6, Stone);
-            for (int x = 4; x <= 75; x += 6)
-            {
-                PixelArt.Rect(p, x, 3, x, 6, C(0.52f, 0.50f, 0.48f));
-            }
-
-            PixelArt.Rect(p, 4, 7, 6, 38, Beam);
-            PixelArt.Rect(p, 73, 7, 75, 38, BeamDark);
-            PixelArt.Rect(p, 4, 27, 75, 28, Beam);
-            for (int k = 0; k < 8; k++)
-            {
-                PixelArt.Set(p, 8 + k, 29 + k / 2, Beam);       // croix de Saint-André
-                PixelArt.Set(p, 71 - k, 29 + k / 2, BeamDark);
-            }
-
-            // Fenêtres à volets et jardinières.
-            DrawWindow(p, 13, 12);
-            DrawWindow(p, 53, 12);
-
-            // Porte en bois cintrée, poignée, petite lanterne.
-            PixelArt.Rect(p, 33, 4, 46, 25, WoodDark);
-            for (int x = 35; x <= 44; x++)
-            {
-                for (int y = 5; y <= 24; y++)
-                {
-                    bool arch = y >= 22 && (x == 35 || x == 44) || y == 24 && (x == 36 || x == 43);
-                    p[x, y] = arch ? WoodDark : (x - 35) % 3 == 0 ? Wood : WoodLight;
-                }
-            }
-
-            PixelArt.Rect(p, 37, 17, 42, 21, Glass);
-            PixelArt.Rect(p, 39, 17, 40, 21, WoodDark);
-            PixelArt.Set(p, 42, 12, Gold);
-            PixelArt.Rect(p, 48, 18, 50, 23, BeamDark);
-            PixelArt.Rect(p, 48, 19, 50, 21, C(1f, 0.86f, 0.45f));
-
-            // Toit de tuiles : rangées décalées, faîtière, bord de l'avant-toit sombre.
-            for (int y = 39; y <= 70; y++)
-            {
-                int inset = (y - 39) * 2 / 3;
-                int row = (y - 39) / 4;
-                for (int x = inset; x < ExteriorWidth - inset; x++)
-                {
-                    int inRow = (y - 39) % 4;
-                    Color c = inRow == 0 ? TileDark : inRow == 3 ? TileLight : Tile;
-                    if ((x + (row % 2) * 3) % 6 == 0 && inRow != 0)
-                    {
-                        c = TileDark;
-                    }
-
-                    if (x > ExteriorWidth - inset - 4)
-                    {
-                        c = Color.Lerp(c, TileDark, 0.45f);   // côté droit à l'ombre
-                    }
-
-                    p[x, y] = c;
-                }
-            }
-
-            for (int x = 0; x < ExteriorWidth; x++)
-            {
-                p[x, 39] = TileDark;
-            }
-
-            for (int x = 22; x < ExteriorWidth - 22; x++)
-            {
-                p[x, 70] = TileLight;
-                p[x, 71] = TileLight;
-            }
-
-            // Cheminée en briques.
-            for (int x = 54; x <= 61; x++)
-            {
-                for (int y = 60; y <= 77; y++)
-                {
-                    p[x, y] = (y % 3 == 0 || (x + (y / 3) * 2) % 4 == 0) ? C(0.52f, 0.24f, 0.18f) : Brick;
-                }
-            }
-
-            PixelArt.Rect(p, 53, 76, 62, 78, C(0.40f, 0.36f, 0.34f));
-
-            PixelArt.Outline(p, Outline);
-            return p;
-        }
-
-        private static void DrawWindow(Color[,] p, int x0, int y0)
-        {
-            const int w = 14, h = 11;
-            PixelArt.Rect(p, x0 - 1, y0 - 1, x0 + w, y0 + h, Beam);
-            for (int x = x0; x < x0 + w; x++)
-            {
-                for (int y = y0; y < y0 + h; y++)
-                {
-                    Color c = Color.Lerp(GlassDark, Glass, (y - y0) / (float)h);
-                    if (x - x0 - (y - y0) == 2 || x - x0 - (y - y0) == 3)
-                    {
-                        c = C(0.92f, 0.98f, 1f);   // reflet
-                    }
-
-                    p[x, y] = c;
-                }
-            }
-
-            PixelArt.Rect(p, x0 + w / 2, y0, x0 + w / 2, y0 + h - 1, Beam);
-            PixelArt.Rect(p, x0, y0 + h / 2, x0 + w - 1, y0 + h / 2, Beam);
-
-            // Volets.
-            PixelArt.Rect(p, x0 - 5, y0 - 1, x0 - 2, y0 + h, Shutter);
-            PixelArt.Rect(p, x0 + w + 1, y0 - 1, x0 + w + 4, y0 + h, Shutter);
-            for (int y = y0; y < y0 + h; y += 2)
-            {
-                PixelArt.Rect(p, x0 - 5, y, x0 - 2, y, ShutterDark);
-                PixelArt.Rect(p, x0 + w + 1, y, x0 + w + 4, y, ShutterDark);
-            }
-
-            // Jardinière fleurie.
-            PixelArt.Rect(p, x0 - 1, y0 - 4, x0 + w, y0 - 2, Wood);
-            for (int x = x0 - 1; x <= x0 + w; x++)
-            {
-                p[x, y0 - 1] = x % 3 == 0 ? C(0.96f, 0.36f, 0.42f) : x % 3 == 1 ? Leaf : C(1f, 0.86f, 0.30f);
-            }
-        }
 
         // ---------- Intérieur ----------
 
