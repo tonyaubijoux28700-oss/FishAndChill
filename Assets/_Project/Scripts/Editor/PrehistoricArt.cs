@@ -1329,46 +1329,108 @@ namespace FishAndChill.Editor
             return v.Finish(C(36, 36, 32), 0.5f);
         }
 
-        /// <summary>Euryptéride (Pterygotus), le scorpion de mer géant, vu de dessus, tête en haut : prosome arrondi aux deux gros yeux, longues pinces dentées tendues devant, palettes de nage, abdomen segmenté qui s'effile, telson en palette.</summary>
+        /// <summary>
+        /// Euryptéride, le scorpion de mer géant, vu de dessus, tête en haut : carapace dorée bosselée, pattes rouge orangé ; prosome carré
+        /// aux gros yeux sur les coins avant ; trois paires de pattes ravisseuses hérissées de longues épines tendues vers
+        /// l'avant, une patte marcheuse et deux grandes palettes de nage ; abdomen de douze segments qui s'effile ; telson
+        /// en longue pointe.
+        /// </summary>
         private static Color[,] Eurypterid()
         {
-            var v = new VolumeCanvas(110, 172);
-            Color shell = C(150, 78, 48), light = C(186, 112, 70), dark = C(96, 46, 28);
-            // Le telson en palette, avec son arête.
-            v.Piece((x, y) => { float u = (x - 55f) / 9f, t = (y - 156f) / 13f; return u * u + t * t <= 1f; }, shell, 4f, (x, y, c) => Mathf.Abs(x - 55f) < 1f ? light : c);
-            // Les pattes marcheuses et les deux palettes de nage.
+            const float cx = 80f;
+            var v = new VolumeCanvas(160, 240);
+            Color shell = C(160, 124, 74), light = C(198, 166, 112), dark = C(92, 64, 38), spine = C(232, 196, 156);
+            Color leg = C(184, 96, 58), legLight = C(222, 140, 92);
+            Color Bumps(int x, int y, Color c)
+            {
+                float h = Hash(x, y, 17);
+                if (h > 0.9f) return Shade(c, 1.14f);
+                if (h < 0.08f) return Darker(c, 0.82f);
+                return c;
+            }
+
+            // Une patte articulée : segments qui s'affinent, articulations sombres, épines sur un côté.
+            void Leg(Vector2[] joints, float r0, float r1, int spineSide, float spineLength, float spacing)
+            {
+                for (int i = 0; i + 1 < joints.Length; i++)
+                {
+                    float ra = Mathf.Lerp(r0, r1, i / (float)(joints.Length - 1)), rb = Mathf.Lerp(r0, r1, (i + 1f) / (joints.Length - 1));
+                    var a = joints[i];
+                    var b = joints[i + 1];
+                    if (spineSide != 0 && spineLength > 0f)
+                    {
+                        Vector2 d = (b - a).normalized, n = new Vector2(-d.y, d.x) * spineSide;
+                        float len = Vector2.Distance(a, b);
+                        for (float t = 2f; t < len - 1f; t += spacing)
+                        {
+                            var root = a + d * t;
+                            float l = spineLength * Mathf.Lerp(0.7f, 1.1f, t / len);
+                            v.Piece(Taper(root, root + (n * 0.9f + d * 0.45f).normalized * l, 0.9f, 0.3f), spine, 1f);
+                        }
+                    }
+
+                    v.Piece(Taper(a, b, ra, rb), leg, 2f, (x, y, c) =>
+                    {
+                        if (Vector2.Distance(new Vector2(x, y), b) < rb + 0.8f && i + 2 < joints.Length) return Darker(leg, 0.6f);
+                        return Bumps(x, y, Vector2.Distance(new Vector2(x, y), a) < ra + 1f ? legLight : c);
+                    });
+                }
+            }
+
             foreach (int s in new[] { -1, 1 })
             {
-                for (int i = 0; i < 3; i++) v.Piece(Taper(new Vector2(55f + s * 14f, 40f + i * 6f), new Vector2(55f + s * (26f + i * 2f), 46f + i * 8f), 1.6f, 0.8f), dark, 1.5f);
-                v.Piece(Taper(new Vector2(55f + s * 16f, 60f), new Vector2(55f + s * 34f, 74f), 2.4f, 1.4f), shell, 2f);
-                v.Piece(Ellipse(55f + s * 38f, 80f, 7f, 10f), light, 4f, (x, y, c) => Hash(x, y, 7) > 0.9f ? Darker(c, 0.85f) : c);
+                Vector2 P(float x, float y) => new Vector2(cx + s * x, y);
+                // Les palettes de nage, à l'arrière du prosome : patte épaisse puis grande palette ovale segmentée.
+                Leg(new[] { P(22f, 68f), P(40f, 78f), P(50f, 90f) }, 4.5f, 4f, 0, 0f, 0f);
+                v.Piece((x, y) => { var q = new Vector2(x, y) - P(55f, 104f); float u = (q.x * 0.94f + q.y * 0.34f * s) / 9f, t = (-q.x * 0.34f * s + q.y * 0.94f) / 15f; return u * u + t * t <= 1f; },
+                    leg, 4f, (x, y, c) => Bumps(x, y, Mathf.Abs((y - 92) % 7) < 1 ? Darker(c, 0.78f) : c));
+                // La patte marcheuse, sur le côté.
+                Leg(new[] { P(24f, 62f), P(42f, 62f), P(58f, 70f), P(68f, 82f) }, 3f, 1.6f, -1, 3f, 4f);
+                // Les trois paires de pattes ravisseuses, tendues vers l'avant, hérissées de longues épines.
+                Leg(new[] { P(22f, 54f), P(42f, 46f), P(58f, 36f), P(70f, 22f) }, 3f, 1.4f, s, 8f, 3f);
+                Leg(new[] { P(20f, 46f), P(36f, 32f), P(48f, 18f), P(56f, 4f) }, 3f, 1.4f, s, 9f, 3f);
+                Leg(new[] { P(16f, 40f), P(24f, 24f), P(30f, 10f), P(34f, 1.5f) }, 2.6f, 1.2f, s, 7f, 3f);
             }
 
-            // L'abdomen : douze segments qui s'effilent.
-            for (int i = 0; i < 12; i++)
+            // Le telson : longue pointe effilée avec son arête.
+            v.Piece(Taper(new Vector2(cx, 184f), new Vector2(cx, 238f), 6f, 0.5f), shell, 3f, (x, y, c) => Mathf.Abs(x - cx) < 1f ? light : Bumps(x, y, c));
+            // L'abdomen : sept larges segments, puis cinq étroits ; posés de l'arrière vers l'avant pour que chacun recouvre le suivant.
+            for (int i = 11; i >= 0; i--)
             {
-                float y = 58f + i * 7.6f, half = i < 6 ? 22f - i * 0.6f : 18f - (i - 6) * 2.2f;
-                v.Piece((x, yy) => yy > y && yy < y + 7.3f && Mathf.Abs(x - 55f) < half, shell, 3f,
-                    (x, yy, c) => yy < y + 1.4f ? dark : (Mathf.PerlinNoise(x * 0.3f, yy * 0.3f) > 0.66f ? light : c), 0.75f);
+                float y0 = i < 7 ? 70f + i * 9f : 133f + (i - 7) * 10f;
+                float h = i < 7 ? 9.6f : 10.6f;
+                float half = i < 7 ? 28f + 4f * Mathf.Sin(i / 6f * Mathf.PI * 0.8f) - Mathf.Max(0, i - 3) * 3f : 15f - (i - 7) * 1.2f;
+                float yy0 = y0, hh = h, hf = half;
+                v.Piece((x, y) => y > yy0 && y < yy0 + hh && Mathf.Abs(x - cx) < hf - (y - yy0) * 0.15f, shell, 3f,
+                    (x, y, c) =>
+                    {
+                        if (y < yy0 + 1.6f) return dark;
+                        if (y < yy0 + 3f) return Bumps(x, y, light);
+                        if (Mathf.Abs(Mathf.Abs(x - cx) - hf * 0.45f) < 0.8f && hf > 18f) return Darker(c, 0.85f);
+                        return Bumps(x, y, c);
+                    }, 0.75f);
+                // Petites épines au coin arrière des segments étroits.
+                if (i >= 7)
+                    foreach (int s in new[] { -1, 1 })
+                        v.Piece(Taper(new Vector2(cx + s * (hf - 2f), yy0 + hh - 2f), new Vector2(cx + s * (hf + 1.5f), yy0 + hh + 3f), 1.4f, 0.3f), shell, 1f);
             }
 
-            // Le prosome et ses deux gros yeux en haricot, au bord.
-            v.Piece((x, y) => { float u = (x - 55f) / 20f, t = (y - 44f) / 22f; return Mathf.Pow(Mathf.Abs(u), 2.6f) + Mathf.Pow(Mathf.Abs(t), 2.6f) <= 1f && y >= 26f && y <= 62f; }, shell, 7f,
-                (x, y, c) => Hash(x, y, 9) > 0.9f ? Darker(c, 0.85f) : c);
-            foreach (int s in new[] { -1, 1 }) v.Piece(Ellipse(55f + s * 14f, 32f, 4f, 3f), C(40, 24, 18), 2f, (x, y, c) => Hash(x, y, 2) > 0.7f ? C(90, 60, 40) : c);
-            // Les grandes pinces : bras articulé puis pince dentée ouverte.
+            // Le prosome : grande plaque presque carrée aux coins arrondis, bosselée.
+            v.Piece((x, y) =>
+            {
+                float half = Mathf.Lerp(23f, 28f, Mathf.InverseLerp(28f, 72f, y));
+                float u = Mathf.Abs(x - cx) / half, t = Mathf.Abs(y - 51f) / 22f;
+                return Mathf.Pow(u, 4f) + Mathf.Pow(t, 4f) <= 1f;
+            }, shell, 7f, (x, y, c) => Bumps(x, y, y > 70f ? Darker(c, 0.85f) : c));
+            // Les gros yeux composés sur les coins avant, et les deux petits ocelles au centre.
             foreach (int s in new[] { -1, 1 })
             {
-                var shoulder = new Vector2(55f + s * 10f, 28f);
-                var elbow = new Vector2(55f + s * 28f, 18f);
-                var wrist = new Vector2(55f + s * 30f, 4f);
-                v.Piece(Taper(shoulder, elbow, 3f, 2.4f), shell, 2f);
-                v.Piece(Taper(elbow, wrist + new Vector2(0f, 4f), 2.6f, 3f), shell, 2f);
-                v.Piece(Taper(wrist + new Vector2(0f, 6f), wrist + new Vector2(-s * 4f, -2f), 2f, 0.6f), light, 1.5f, (x, y, c) => (y % 2 == 0) ? C(236, 220, 190) : c);
-                v.Piece(Taper(wrist + new Vector2(s * 3f, 6f), wrist + new Vector2(s * 4f, -2f), 1.8f, 0.6f), light, 1.5f, (x, y, c) => (y % 2 == 1) ? C(236, 220, 190) : c);
+                v.Piece(Ellipse(cx + s * 16f, 37f, 6f, 5f), light, 3f);
+                v.Piece(Ellipse(cx + s * 16.5f, 37f, 4.2f, 3.6f), C(46, 32, 22), 2f, (x, y, c) => Hash(x, y, 4) > 0.7f ? C(110, 80, 56) : c);
+                v.Dot(Mathf.RoundToInt(cx + s * 2.5f), 47, C(46, 30, 20));
             }
 
-            return v.Finish(C(56, 24, 14), 0.5f);
+            return v.Finish(C(52, 32, 18), 0.5f);
         }
 
         /// <summary>Ammonite (Dactylioceras), de profil : coquille plate enroulée où se voient tous les tours, côtes serrées qui se dédoublent, crème à bandes brun-roux ; à l'ouverture, le capuchon, l'œil et une couronne de bras.</summary>
