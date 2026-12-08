@@ -853,33 +853,120 @@ namespace FishAndChill.Editor
             }
         }
 
-        /// <summary>Tiktaalik : poisson aplati presque amphibien, tête de crocodile aux yeux sur le dessus, sans dorsale, nageoires pectorales et pelviennes charnues en pattes, écailles brun olive marbrées.</summary>
+        /// <summary>
+        /// Tiktaalik : long poisson presque amphibien, tête plate de crocodile aux yeux sur le dessus, sans dorsale ; écailles
+        /// brun olive tachetées de brun sombre, ventre jaune ; pectorales et pelviennes charnues en pattes terminées par un
+        /// éventail de rayons ; queue effilée bordée d'une frange de nageoire.
+        /// </summary>
         private static DetailedFish Tiktaalik()
         {
-            var fin = C(0.50f, 0.46f, 0.30f);
-            var ray = C(0.36f, 0.32f, 0.20f);
-            var edge = C(0.66f, 0.62f, 0.44f);
+            var fin = C(0.50f, 0.42f, 0.24f);
+            var ray = C(0.40f, 0.32f, 0.18f);
+            var edge = C(0.72f, 0.62f, 0.38f);
+            var spot = C(0.20f, 0.14f, 0.08f);
+            var lip = C(0.90f, 0.72f, 0.26f);
             var fish = new DetailedFish
             {
-                Width = 144, Height = 46, CenterY = 24f,
-                Upper = V((16, 2f), (32, 5f), (60, 8f), (90, 9f), (110, 8.5f), (124, 7f), (134, 5f), (140, 2.5f)),
-                Lower = V((16, 2f), (32, 4f), (60, 7f), (90, 8.5f), (110, 8.5f), (124, 7f), (134, 4.5f), (140, 2.5f)),
-                Back = C(0.30f, 0.30f, 0.18f), Flank = C(0.48f, 0.44f, 0.26f), Belly = C(0.80f, 0.74f, 0.52f), FlankStart = 0.3f, BellyStart = 0.7f,
-                Caudal = new Tail { Shape = TailShape.Round, XTip = 2, XBase = 18, Span = 8f, Base = fin, Ray = ray, Edge = edge },
-                EyeX = 126, EyeYOffset = 5.5f, EyeRadius = 1, Iris = C(0.90f, 0.76f, 0.30f),
-                GillX = 0, MouthXStart = 126, MouthXEnd = 140, MouthYOffset = -1.5f, MouthSlope = 0f, Seed = 7601,
-                OutlineColor = C(0.12f, 0.10f, 0.04f),
+                Width = 300, Height = 104, CenterY = 54f,
+                Upper = V((16, 1.2f), (40, 3f), (70, 5.5f), (100, 8.5f), (130, 12f), (160, 15.5f), (190, 18.5f), (215, 20f), (232, 19.5f), (244, 17.5f), (252, 17f), (258, 15.5f), (266, 11f), (276, 8f), (287, 5f), (296, 2f)),
+                Lower = V((16, 1.2f), (40, 2.5f), (70, 4.5f), (100, 7.5f), (130, 11f), (160, 14.5f), (190, 17.5f), (215, 18.5f), (232, 16.5f), (250, 13f), (265, 10f), (280, 7f), (292, 4f), (296, 2f)),
+                Back = C(0.30f, 0.24f, 0.13f), Flank = C(0.48f, 0.37f, 0.20f), Belly = C(0.86f, 0.70f, 0.38f), FlankStart = 0.32f, BellyStart = 0.72f,
+                Caudal = null,
+                EyeX = 253, EyeYOffset = 13f, EyeRadius = 2, Iris = C(0.62f, 0.46f, 0.16f),
+                GillX = 0, MouthXStart = 0, MouthXEnd = 0, Seed = 7601,
+                OutlineColor = C(0.12f, 0.08f, 0.04f),
             };
-            fish.Fins.Add(new Fin { Side = FinSide.Up, XRear = 16, XFront = 44, HeightRear = 4f, HeightFront = 1f, Shape = FinShape.Rounded, Base = fin, Ray = ray, Edge = edge });
-            fish.Fins.Add(new Fin { Side = FinSide.Down, XRear = 16, XFront = 40, HeightRear = 4f, HeightFront = 1f, Shape = FinShape.Rounded, Base = fin, Ray = ray, Edge = edge });
-            // Les « pattes » : pectorales et pelviennes charnues, pointées vers le sol.
-            fish.PectoralFins.Add(new Pectoral { BaseX = 106, BaseYOffset = -6f, Length = 14, Width = 5f, Slope = 1.4f, Base = C(0.46f, 0.42f, 0.26f), Ray = ray, Edge = edge });
-            fish.PectoralFins.Add(new Pectoral { BaseX = 58, BaseYOffset = -5f, Length = 9, Width = 4f, Slope = 1.4f, Base = C(0.46f, 0.42f, 0.26f), Ray = ray, Edge = edge });
-            fish.BodyPatterns.Add((x, y, t, c) => Mathf.PerlinNoise(x * 0.18f, y * 0.3f) > 0.62f && t < 0.6f ? Color.Lerp(c, C(0.20f, 0.18f, 0.10f), 0.45f) : c);
+
+            // Grandes taches brun sombre, irrégulières, comme un léopard étiré ; plus serrées sur le dos.
+            fish.BodyPatterns.Add((x, y, t, c) =>
+            {
+                if (t > 0.74f) return c;
+                float gx = x * 0.07f, gy = y * 0.15f;
+                int ix = Mathf.FloorToInt(gx), iy = Mathf.FloorToInt(gy);
+                float d1 = 9f;
+                for (int i = -1; i <= 1; i++)
+                for (int j = -1; j <= 1; j++)
+                {
+                    float px = ix + i + Hash(ix + i, iy + j, 51), py = iy + j + Hash(ix + i, iy + j, 53);
+                    d1 = Mathf.Min(d1, (px - gx) * (px - gx) + (py - gy) * (py - gy));
+                }
+
+                float wobble = Mathf.PerlinNoise(x * 0.25f, y * 0.25f) * 0.22f - 0.06f;
+                float size = Mathf.Lerp(0.2f, 0.1f, t);
+                if (d1 + wobble < size) return Color.Lerp(c, spot, 0.8f);
+                if (d1 + wobble < size + 0.04f) return Color.Lerp(c, spot, 0.4f);
+                return c;
+            });
+
+            fish.Details.Add((f, p) =>
+            {
+                float cy = f.CenterY;
+                // La gueule : longue fente presque droite, lèvre jaune dessous, quelques petites dents.
+                for (int x = 248; x <= 295; x++)
+                {
+                    float y = cy - 3f - Mathf.InverseLerp(295f, 248f, x) * 2.5f;
+                    int yy = Mathf.RoundToInt(y);
+                    if (!f.InBody(x, yy)) continue;
+                    p[x, yy] = C(0.16f, 0.10f, 0.06f);
+                    if (f.InBody(x, yy - 1)) p[x, yy - 1] = lip;
+                    if (f.InBody(x, yy - 2) && x > 256) p[x, yy - 2] = Color.Lerp(p[x, yy - 2], lip, 0.5f);
+                    if (x % 5 == 0 && f.InBody(x, yy + 1)) p[x, yy + 1] = C(0.92f, 0.88f, 0.76f);
+                }
+
+                // Le crâne plat : bourrelets autour de l'œil, petites plaques, narine au bout.
+                for (int x = 236; x < 296; x++)
+                for (int y = Mathf.RoundToInt(cy); y < cy + 18f; y++)
+                {
+                    if (!f.InBody(x, y)) continue;
+                    float n = Mathf.PerlinNoise(x * 0.4f + 3f, y * 0.4f);
+                    if (Mathf.Abs(n - 0.5f) < 0.03f) p[x, y] = Darker(p[x, y], 0.75f);
+                }
+
+                PixelArt.Set(p, 292, Mathf.RoundToInt(cy + 1f), C(0.14f, 0.10f, 0.06f));
+                PixelArt.Set(p, 291, Mathf.RoundToInt(cy + 1f), C(0.14f, 0.10f, 0.06f));
+            });
+
+            // La frange de nageoire autour de la queue effilée.
             fish.Overlays.Add((f, p) =>
             {
-                // Le crâne plat : une bosse sur l'œil et le narine au bout du museau.
-                PixelArt.Set(p, 138, Mathf.RoundToInt(f.CenterY + 1f), C(0.14f, 0.12f, 0.06f));
+                float cy = f.CenterY;
+                var fringe = CreatureShapes.Poly(
+                    new Vector2(124f, cy + 11f), new Vector2(100f, cy + 14f), new Vector2(72f, cy + 15f), new Vector2(44f, cy + 12f), new Vector2(20f, cy + 6f), new Vector2(2f, cy + 1f),
+                    new Vector2(20f, cy - 5f), new Vector2(44f, cy - 10f), new Vector2(70f, cy - 12f), new Vector2(92f, cy - 11f), new Vector2(108f, cy - 8f));
+                FinFan(f, p, fringe, new Vector2(80f, cy), fin, ray, edge, 0.2f, false);
+            });
+
+            // Les nageoires-pattes : lobe charnu tacheté, puis éventail de rayons en palette, couchés vers l'arrière.
+            void Limb(Color[,] p, DetailedFish f, Vector2 shoulder, Vector2 elbow, Vector2 wrist, float r0, float r1, Func<float, float, bool> fan, Vector2 fanOrigin)
+            {
+                FinFan(f, p, fan, fanOrigin, fin, ray, edge, 0.2f, true);
+                foreach (var (a, b, ra, rb) in new[] { (shoulder, elbow, r0, (r0 + r1) * 0.5f), (elbow, wrist, (r0 + r1) * 0.5f, r1) })
+                {
+                    var shape = Taper(a, b, ra, rb);
+                    for (int x = Mathf.FloorToInt(Mathf.Min(a.x, b.x) - ra - 1); x <= Mathf.CeilToInt(Mathf.Max(a.x, b.x) + ra + 1); x++)
+                    for (int y = Mathf.FloorToInt(Mathf.Min(a.y, b.y) - ra - 1); y <= Mathf.CeilToInt(Mathf.Max(a.y, b.y) + ra + 1); y++)
+                    {
+                        if (!shape(x + 0.5f, y + 0.5f)) continue;
+                        float d = DistToSegment(new Vector2(x + 0.5f, y + 0.5f), a, b) / Mathf.Max(ra, rb);
+                        Color c = Shade(fish.Flank, Mathf.Lerp(1.12f, 0.72f, Mathf.Clamp01(d + (y < (a.y + b.y) * 0.5f ? 0.3f : -0.2f))));
+                        if (Hash(x / 3, y / 3, 71) > 0.72f) c = Color.Lerp(c, spot, 0.6f);
+                        if (Hash(x, y, 72) > 0.9f) c = Darker(c, 0.88f);
+                        PixelArt.Set(p, x, y, c);
+                    }
+                }
+            }
+
+            fish.Overlays.Add((f, p) =>
+            {
+                float cy = f.CenterY;
+                // Pelvienne, plus petite, vers l'arrière.
+                Limb(p, f, new Vector2(126f, cy - 8f), new Vector2(120f, cy - 12f), new Vector2(114f, cy - 16f), 5f, 3f,
+                    CreatureShapes.Poly(new Vector2(118f, cy - 13f), new Vector2(104f, cy - 20f), new Vector2(94f, cy - 25f), new Vector2(102f, cy - 27f), new Vector2(114f, cy - 23f), new Vector2(120f, cy - 17f)),
+                    new Vector2(114f, cy - 16f));
+                // Pectorale : épaule, coude plié, poignet, et l'éventail de rayons au bout.
+                Limb(p, f, new Vector2(226f, cy - 9f), new Vector2(218f, cy - 17f), new Vector2(210f, cy - 24f), 7f, 4f,
+                    CreatureShapes.Poly(new Vector2(214f, cy - 20f), new Vector2(200f, cy - 28f), new Vector2(186f, cy - 35f), new Vector2(178f, cy - 40f), new Vector2(190f, cy - 41f), new Vector2(204f, cy - 37f), new Vector2(214f, cy - 30f), new Vector2(218f, cy - 24f)),
+                    new Vector2(210f, cy - 24f));
             });
             return fish;
         }
