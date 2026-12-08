@@ -6,9 +6,8 @@ using static FishAndChill.Editor.CreatureShapes;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Laboratoire de biologie marine, dans le style en volume (<see cref="VolumeCanvas"/>, 32 px par case) : façade
-    /// (murs blanchis, toit de tôle bleue, coupole d'observation, antenne, hublots, porte vitrée, enseigne au squelette
-    /// de poisson), intérieur 11×8 cases (carrelage, aquarium d'étude, étagères à bocaux, grande carte, affiche du
+    /// Laboratoire de biologie marine, dans le style en volume (<see cref="VolumeCanvas"/>, 32 px par case ; la façade est
+    /// dans LabFacadeArt) : intérieur 11×8 cases (carrelage, aquarium d'étude, étagères à bocaux, grande carte, affiche du
     /// poisson de légende), bureau, socle de pierre et plante, chacun en sprite à part pour passer devant le joueur.
     /// Disposition calée sur les obstacles de <see cref="World.LabBuilding"/>. y compté depuis le haut.
     /// </summary>
@@ -23,107 +22,7 @@ namespace FishAndChill.Editor
         private static readonly Color Stone = C(0.62f, 0.60f, 0.56f);
         private static readonly Color Wood = C(0.56f, 0.38f, 0.22f);
         private static readonly Color WoodDark = C(0.38f, 0.24f, 0.13f);
-        private static readonly Color Orange = C(1f, 0.58f, 0.20f);
         private static readonly Color Leaf = C(0.30f, 0.62f, 0.32f);
-
-        // ---------- Façade ----------
-
-        public const int ExteriorWidth = 256;   // bâtiment principal (160 px) + aile des spécimens à droite
-        public const int ExteriorHeight = 144;
-
-        /// <summary>Pied de la façade (la porte).</summary>
-        public static readonly Vector2 ExteriorPivot = new Vector2(80f / ExteriorWidth, 6f / ExteriorHeight);
-
-        public static Color[,] Exterior()
-        {
-            var cv = new VolumeCanvas(ExteriorWidth, ExteriorHeight);
-
-            // Murs blanchis à la chaux, grain léger ; soubassement de pierre.
-            cv.Piece(Box(8, 62, 152, 134), White, 2.5f,
-                (x, y, c) => (x * 7 + y * 13) % 23 == 0 ? Darker(c, 0.92f) : y > 124 ? Darker(c, 0.95f) : c);
-            cv.Piece(Box(6, 128, 154, 138), Stone, 2.5f, (x, y, c) => x % 16 == 0 || y == 133 ? Darker(c, 0.75f) : c);
-            cv.Piece(Union(Box(6, 62, 12, 136), Box(148, 62, 154, 136)), C(0.80f, 0.82f, 0.84f), 2f);
-
-            // Hublots : deux ronds cerclés de laiton ; à gauche, un poisson orange nage derrière la vitre.
-            foreach (float hx in new[] { 32f, 128f })
-            {
-                cv.Piece(Ellipse(hx, 94f, 15f, 15f), C(0.86f, 0.68f, 0.30f), 4f);
-                float cx = hx;
-                cv.Piece(Ellipse(hx, 94f, 11f, 11f), Glass, 5f,
-                    (x, y, c) =>
-                    {
-                        float d = (x - cx) + (y - 94f);
-                        return d > -9f && d < -5f ? C(0.92f, 0.98f, 1f) : Color.Lerp(c, C(0.24f, 0.52f, 0.70f), Mathf.Clamp01((y - 86f) / 16f));
-                    });
-            }
-
-            cv.Piece(Union(Ellipse(30f, 97f, 5f, 3f), (x, y) => x > 34 && x < 38 && Mathf.Abs(y - 97f) < (x - 34) * 0.9f), Orange, 2.5f);
-            cv.Dot(27, 96, C(0.08f, 0.06f, 0.08f));
-
-            // Porte vitrée à deux battants, encadrement métal, poignées.
-            cv.Piece(Box(62, 82, 98, 136), Metal, 2f);
-            cv.Piece((x, y) => Box(65, 85, 95, 134)(x, y) && Mathf.Abs(x - 80) > 1, Glass, 3f,
-                (x, y, c) =>
-                {
-                    int d = (x - 65) - (134 - y) / 2;
-                    return (d > 3 && d < 6) || (d > 18 && d < 20) ? C(0.92f, 0.98f, 1f) : Color.Lerp(Darker(c, 0.82f), c, (134 - y) / 50f);
-                });
-            cv.Dot(77, 110, C(0.40f, 0.42f, 0.46f));
-            cv.Dot(83, 110, C(0.40f, 0.42f, 0.46f));
-
-            // Enseigne bleue au squelette de poisson.
-            cv.Piece(Box(54, 64, 106, 80), C(0.20f, 0.42f, 0.66f), 3f);
-            cv.Piece(Capsule(64f, 72f, 90f, 72f, 1.2f), White, 1f);
-            for (int i = 0; i < 4; i++)
-            {
-                float rx = 70f + i * 5f;
-                cv.Piece(Capsule(rx, 67.5f, rx, 76.5f, 0.7f), White, 0.8f);
-            }
-
-            cv.Piece((x, y) => x > 90 && x < 97 && Mathf.Abs(y - 72f) < (x - 90) * 0.8f, White, 1f);
-            cv.Piece(Ellipse(62f, 72f, 3.5f, 3.5f), White, 2f);
-            cv.Dot(61, 71, C(0.20f, 0.42f, 0.66f));
-
-            // Toit de tôle ondulée bleue, débordant.
-            cv.Piece((x, y) => y > 38 && y < 64 && Mathf.Abs(x - 80f) < 78f - (64f - y) * 0.35f, Steel, 5f,
-                (x, y, c) => x % 6 == 0 ? Darker(c, 0.74f) : x % 6 == 1 ? Darker(c, 1.14f) : y > 60 ? Darker(c, 0.85f) : c);
-
-            // Coupole d'observation, à droite, avec sa fente et sa lunette.
-            cv.Piece((x, y) => Ellipse(118f, 42f, 24f, 22f)(x, y) && y < 44, Metal, 10f,
-                (x, y, c) => Mathf.Abs(x - 118f) < 3f && y < 40 ? C(0.16f, 0.20f, 0.28f) : (x + y) % 9 == 0 ? Darker(c, 0.9f) : c);
-            cv.Piece(Capsule(118f, 24f, 132f, 10f, 2.4f), C(0.30f, 0.32f, 0.36f), 2f);
-            cv.Piece(Box(92, 40, 144, 46), C(0.56f, 0.58f, 0.62f), 2f);
-
-            // Antenne parabolique, à gauche.
-            cv.Piece(Capsule(36f, 40f, 36f, 18f, 1.2f), C(0.50f, 0.52f, 0.56f), 1f);
-            cv.Piece(Ellipse(32f, 18f, 10f, 6f), White, 5f, (x, y, c) => x > 34 ? Darker(c, 0.85f) : c);
-            cv.Piece(Capsule(32f, 18f, 42f, 12f, 0.8f), C(0.50f, 0.52f, 0.56f), 0.8f);
-            cv.Piece(Ellipse(43f, 11f, 1.8f, 1.8f), C(0.95f, 0.30f, 0.26f), 1.5f);
-
-            // Aile des spécimens, accolée à droite : verrière bombée où luisent les tubes, hublots, cuve et tuyaux.
-            SpecimenLabArt.Wing(cv, 160f, 250f);
-
-            Color[,] p = cv.Finish(C(0.12f, 0.14f, 0.20f));
-
-            // Ombre au sol et paillasson bleu sous la porte (y depuis le bas).
-            for (int x = 2; x < ExteriorWidth - 2; x++)
-            {
-                for (int y = 0; y < 6; y++)
-                {
-                    if (p[x, y].a < 0.01f) p[x, y] = C(0.05f, 0.15f, 0.08f, 0.3f);
-                }
-            }
-
-            for (int x = 64; x <= 96; x++)
-            {
-                for (int y = 0; y <= 4; y++)
-                {
-                    p[x, y] = y == 0 || y == 4 ? C(0.14f, 0.28f, 0.46f) : (x + y) % 3 == 0 ? C(0.40f, 0.66f, 0.86f) : C(0.22f, 0.44f, 0.68f);
-                }
-            }
-
-            return p;
-        }
 
         // ---------- Intérieur (352×256 = 11×8 cases) ----------
 

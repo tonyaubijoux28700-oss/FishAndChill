@@ -2,8 +2,9 @@
 
 > Détail du projet, sorti de CLAUDE.md pour l'alléger. À lire quand on travaille sur ce domaine.
 
-- **Laboratoire** (`World/LabBuilding`, objet « Laboratoire », dessins `LabArt` en volume : murs blanchis, toit de tôle
-  bleue, coupole, antenne, hublots ; scientifique `CharacterArt.Scientist`) : dans les terres de l'est
+- **Laboratoire** (`World/LabBuilding`, objet « Laboratoire », façade en volume `LabFacadeArt` : station marine en pierre de taille
+  gris-bleu, toit de cuivre vert-de-gris, fronton à oculus au nautile, porte cintrée entre deux lanternes, fenêtres à bocaux,
+  anémomètre ; intérieur `LabArt` ; scientifique `CharacterArt.Scientist`) : dans les terres de l'est
   (`FindBuildingSite` autour du centre + 22 cases, `alsoAvoid` = boutique et maison), cour pavée, chemin et décor
   (`TownLayout.DecorateLab`), icône sur la minimap. Intérieur 13×8 à `bounds.xMax + 20, yMin + 20` (au-dessus de la
   maison) : aquarium d'étude, étagères à bocaux, carte, affiche du poisson de légende, bureau, socle de pierre et plante
@@ -15,7 +16,8 @@
   des **poissons de légende** (boss) : fragments d'artefact pêchés → artefact complet donné à la scientifique → boss
   invoqué dans sa zone, combat en 3 phases.
 - **Labo redessiné et aile des spécimens** : façade de 256 px (bâtiment principal de 160 px, porte à x = 80, et
-  **aile des spécimens** à droite : verrière bombée où luisent les tubes, hublots, cuve, cheminée ; `SpecimenLabArt.Wing`),
+  **aile des spécimens** à droite : serre de verre et de fer blanc en berceau où luisent les tubes, sur un muret de pierre,
+  plantes en pot ; dessinée avec la façade dans `LabFacadeArt.Exterior`),
   emprise 7,8 cases décalée de 1,5 à droite (`InteriorBuilding._footprintShift`), place réservée plus large
   (`TownLayout.Block`, `FindBuildingSite` halfWidth 7). Pièce du labo élargie à **13×8** (paillasson toujours à x = 5,5,
   `EntranceX`) : enduit bleu des grands fonds, lambris sombre et main courante de laiton, tuyau de cuivre au plafond,

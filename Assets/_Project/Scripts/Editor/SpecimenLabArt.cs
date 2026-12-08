@@ -444,44 +444,5 @@ namespace FishAndChill.Editor
             cv.Piece(Union(Capsule(cx - 8f, 66f, cx + 8f, 66f, 1f), Capsule(cx, 58f, cx, 74f, 1f)), Pipe, 1.5f);
             cv.Piece(Ellipse(x1 + 9f, 30f, 2.4f, 2.4f), C(0.40f, 1f, 0.60f), 2f);   // voyant vert
         }
-
-        // ---------- L'aile, vue de dehors ----------
-
-        /// <summary>Aile des spécimens accolée à droite de la façade (x en pixels de la façade, y depuis le haut).</summary>
-        public static void Wing(VolumeCanvas cv, float x0, float x1)
-        {
-            // Bloc de béton clair, soubassement de pierre, bande jaune et noire.
-            cv.Piece(Box(x0, 64, x1, 134), C(0.80f, 0.82f, 0.80f), 2.5f, (x, y, c) => (x - (int)x0) % 24 == 0 ? Darker(c, 0.85f) : (x * 5 + y * 3) % 29 == 0 ? Darker(c, 0.94f) : c);
-            cv.Piece(Box(x0 - 2, 128, x1 + 2, 138), C(0.62f, 0.60f, 0.56f), 2.5f, (x, y, c) => x % 16 == 0 ? Darker(c, 0.75f) : c);
-            cv.Piece(Box(x0, 122, x1, 128), Hazard, 1.5f, (x, y, c) => ((x + y) / 5) % 2 == 0 ? c : C(0.12f, 0.12f, 0.12f));
-
-            // Grande verrière bombée sur le toit : on devine les tubes qui luisent dessous.
-            cv.Piece((x, y) => Ellipse((x0 + x1) * 0.5f, 66f, (x1 - x0) * 0.5f - 2f, 30f)(x, y) && y < 66, C(0.40f, 0.70f, 0.70f), 8f, (x, y, c) =>
-            {
-                if ((x - (int)x0) % 16 == 0 || y % 10 == 0) return C(0.40f, 0.44f, 0.46f);   // armature
-                float glow = Mathf.Repeat((x - x0) / 26f, 1f);
-                return glow > 0.3f && glow < 0.6f ? Color.Lerp(c, GlowGreen, 0.5f) : c;
-            });
-            cv.Piece(Box(x0 - 2, 62, x1 + 2, 68), C(0.44f, 0.46f, 0.50f), 2f);
-
-            // Bandeau de hublots lumineux où l'on voit les tubes.
-            for (int k = 0; k < 3; k++)
-            {
-                float hx = x0 + 18f + k * ((x1 - x0 - 36f) / 2f);
-                cv.Piece(Box(hx - 9f, 78, hx + 9f, 112), C(0.34f, 0.36f, 0.40f), 2f);
-                cv.Piece(Box(hx - 7f, 80, hx + 7f, 110), C(0.12f, 0.40f, 0.36f), 2f, (x, y, c) =>
-                {
-                    if (Mathf.Abs(x - hx) < 4f && y > 84 && y < 108) return Color.Lerp(Liquid, GlowGreen, (108 - y) / 30f);
-                    return x < hx - 4 && y < 92 ? C(0.80f, 1f, 0.94f) : c;
-                });
-            }
-
-            // Cuve extérieure et tuyaux qui relient au bâtiment principal.
-            cv.Piece(Capsule(x1 - 10f, 96f, x1 - 10f, 120f, 9f), C(0.70f, 0.72f, 0.74f), 6f, (x, y, c) => y % 8 == 0 ? Darker(c, 0.8f) : c);
-            cv.Piece(Box(x0 - 8, 74, x0 + 4, 80), Pipe, 2f);
-            cv.Piece(Box(x0 - 8, 100, x0 + 4, 104), Copper, 2f);
-            cv.Piece(Capsule(x1 - 24f, 40f, x1 - 24f, 18f, 2.5f), Pipe, 2f);   // cheminée d'aération
-            cv.Piece(Ellipse(x1 - 24f, 16f, 6f, 3f), C(0.40f, 0.42f, 0.46f), 3f);
-        }
     }
 }

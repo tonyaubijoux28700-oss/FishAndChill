@@ -3150,7 +3150,7 @@ namespace FishAndChill.Editor
         {
             const string folder = "Assets/_Project/Art/Buildings";
             int ppu = VolumeCanvas.PixelsPerUnit;
-            Sprite exterior = PixelArt.Save($"{folder}/Laboratoire.png", LabArt.Exterior(), ppu, LabArt.ExteriorPivot);
+            Sprite exterior = PixelArt.Save($"{folder}/Laboratoire.png", LabFacadeArt.Exterior(), ppu, LabFacadeArt.Pivot);
             Sprite interior = PixelArt.Save($"{folder}/Laboratoire_Interieur.png", LabArt.Interior(), ppu, Vector2.zero);
             Sprite desk = PixelArt.Save($"{folder}/Laboratoire_Bureau.png", LabArt.DeskArt(), ppu, LabArt.DeskPivot);
             Sprite pedestal = PixelArt.Save($"{folder}/Laboratoire_Socle.png", LabArt.PedestalArt(), ppu, LabArt.PedestalPivot);
