@@ -36,9 +36,10 @@
   espèce au hasard de sa zone (`HomeTank.Hatchable` : poisson de la canne, jamais une légende) ; chaque repas le fait
   grandir (3 repas : adulte, `HomeTank.SizeFactor`), l'espèce se révèle au premier. Dans la pièce, il nage dans le bac
   du meuble. Ne rapporte rien pour l'instant. Sauvegardé (`SaveData.Tank*`).
-- **Phare** (`World/Lighthouse`, objet « Phare », façade en volume `VolumeTownArt.Lighthouse`, 64×192 px : rochers moussus,
-  tour rayée qui s'affine, porte en arc, bouée, galerie où se pose une mouette, lanterne allumée, dôme rouge ; centre de la lanterne
-  `VolumeTownArt.LanternOffset` ; icône `LighthouseArt.Icon`) : sur la pointe nord (`FindLighthouseSite`),
+- **Phare** (`World/Lighthouse`, objet « Phare », façade en volume `LighthouseFacadeArt`, 64×192 px : phare de granit,
+  tour en blocs qui s'affine, bandeau rouge, fenêtres éclairées le long de l'escalier, porte en arc et ses marches, rochers moussus
+  et ancre, galerie sur consoles de pierre à balustrade de fer forgé, lanterne à vitres en losanges, coupole de cuivre vert-de-gris
+  et girouette ; centre de la lanterne `LighthouseFacadeArt.LanternOffset` ; icône `LighthouseArt.Icon`) : sur la pointe nord (`FindLighthouseSite`),
   pied solide. La nuit (`DayCycleMath.LampLevel`), lanterne allumée (`Light2D`) et double faisceau qui tourne
   (sprite créé en jeu, matériau *Sprite-Unlit-Default*). Maison et phare ont leur icône sur la minimap.
   **Haut du phare** (`World/LighthouseTop`, intérieur posé par `Editor/LookoutSetup.BuildTop`, dessins `LighthouseTopArt`) :

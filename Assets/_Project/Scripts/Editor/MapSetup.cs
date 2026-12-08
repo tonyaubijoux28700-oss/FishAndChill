@@ -3666,7 +3666,7 @@ namespace FishAndChill.Editor
         /// <summary>Le phare, au pied de sa case : la nuit, sa lanterne s'allume et un faisceau balaie la mer.</summary>
         private static Lighthouse BuildLighthouse(Vector3 position)
         {
-            Sprite sprite = PixelArt.Save("Assets/_Project/Art/Buildings/Phare.png", VolumeTownArt.Lighthouse(), VolumeCanvas.PixelsPerUnit, VolumeTownArt.LighthousePivot);
+            Sprite sprite = PixelArt.Save("Assets/_Project/Art/Buildings/Phare.png", LighthouseFacadeArt.Exterior(), VolumeCanvas.PixelsPerUnit, LighthouseFacadeArt.Pivot);
             GameObject go = EnsureObject("Phare", null);
             go.transform.position = position;
             SetSprite(go, sprite, 10);
@@ -3677,7 +3677,7 @@ namespace FishAndChill.Editor
             }
 
             var so = new SerializedObject(lighthouse);
-            so.FindProperty("_lanternOffset").vector2Value = VolumeTownArt.LanternOffset;
+            so.FindProperty("_lanternOffset").vector2Value = LighthouseFacadeArt.LanternOffset;
             so.FindProperty("_glowMaterial").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>(
                 "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
             so.ApplyModifiedPropertiesWithoutUndo();

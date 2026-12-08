@@ -156,6 +156,7 @@
   `Finish`), à **32 px par case** (`VolumeCanvas.PixelsPerUnit`) : deux fois plus fin, même taille à l'écran.
 - Déjà passés dans ce style : cocotiers, rochers et façade de la boutique (`Editor/VolumeIslandArt`), intérieur de la
   maison (`Editor/VolumeHouseArt`, même disposition que les obstacles de `HouseBuilding`, rideaux, lambris, lampe, livres),
-  façades de la maison du joueur, du phare et de la tour de l'aquarium (`Editor/VolumeTownArt`).
+  façades de la maison du joueur et de la tour de l'aquarium (`Editor/VolumeTownArt`), du phare (`Editor/LighthouseFacadeArt`),
+  du labo (`Editor/LabFacadeArt`) et de l'animalerie (`Editor/PetShopFacadeArt`).
   À faire ensuite : pêcheur et marchand (avec toutes les options de personnalisation),
   décor (buissons, haies, lampadaires…), puis sol et côtes, puis les autres zones.

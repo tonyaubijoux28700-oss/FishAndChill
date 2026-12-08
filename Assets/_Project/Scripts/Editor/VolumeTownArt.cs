@@ -7,7 +7,7 @@ namespace FishAndChill.Editor
 {
     /// <summary>
     /// Façades de l'île dans le style en volume (<see cref="VolumeCanvas"/>, 32 px par case, y depuis le HAUT pendant le
-    /// dessin) : maison du joueur 160×160 (5 × 5 cases), phare 64×192 (2 × 6 cases), tour de l'aquarium 384×640
+    /// dessin) : maison du joueur 160×160 (5 × 5 cases), tour de l'aquarium 384×640
     /// (12 × 20 cases). Mêmes empreintes et mêmes pieds que les anciens dessins à 16 px.
     /// </summary>
     public static class VolumeTownArt
@@ -130,90 +130,6 @@ namespace FishAndChill.Editor
 
             Color[,] p = cv.Finish(C(0.14f, 0.09f, 0.07f));
             ShadowBand(p, 4, 7);
-            return p;
-        }
-
-        // ======================================================================
-        // Phare
-        // ======================================================================
-
-        public const int LighthouseWidth = 64;
-        public const int LighthouseHeight = 192;
-
-        /// <summary>Pied du phare (8 px sur 192, comme 4 px sur 96 avant).</summary>
-        public static readonly Vector2 LighthousePivot = new Vector2(0.5f, 8f / LighthouseHeight);
-
-        private const float LanternCenterY = 38f;
-
-        /// <summary>Centre de la lanterne, en unités au-dessus du pivot.</summary>
-        public static readonly Vector2 LanternOffset = new Vector2(0f, (LighthouseHeight - 8f - LanternCenterY) / PixelsPerUnit);
-
-        /// <summary>
-        /// Phare : socle de rochers moussus, tour ronde rayée rouge et blanc qui s'affine, porte en arc, hublots,
-        /// bouée au mur, galerie à balustrade où se pose une mouette, lanterne vitrée allumée, dôme rouge et sa pointe.
-        /// </summary>
-        public static Color[,] Lighthouse()
-        {
-            var cv = new VolumeCanvas(LighthouseWidth, LighthouseHeight);
-            Color red = C(0.86f, 0.22f, 0.22f), dark = C(0.22f, 0.24f, 0.28f);
-
-            // Tour : un cylindre qui s'affine, rayé.
-            const float baseY = 168f, topY = 62f;
-            cv.Piece((x, y) => y > topY && y < baseY && Mathf.Abs(x - 32f) < Mathf.Lerp(13f, 20f, (y - topY) / (baseY - topY)), White, 12f,
-                (x, y, c) => ((int)(baseY - y) / 18) % 2 == 0 ? red : (x * 5 + y * 3) % 29 == 0 ? Darker(c, 0.92f) : c);
-
-            // Porte en arc et hublots.
-            cv.Piece(Union(Box(24, 146, 40, 170), Ellipse(32f, 146f, 8f, 7f)), C(0.36f, 0.24f, 0.16f), 2f);
-            cv.Piece(Union(Box(27, 148, 37, 170), Ellipse(32f, 148f, 5f, 5f)), C(0.56f, 0.36f, 0.22f), 2f, (x, y, c) => x == 32 ? Darker(c, 0.75f) : c);
-            foreach (float wy in new[] { 118f, 86f })
-            {
-                cv.Piece(Ellipse(32f, wy, 4.5f, 5.5f), C(0.30f, 0.30f, 0.34f), 2f);
-                cv.Piece(Ellipse(32f, wy, 3f, 4f), C(0.24f, 0.42f, 0.62f), 2f, (x, y, c) => x == 31 && y < wy ? Glass : c);
-            }
-
-            Buoy(cv, 46f, 140f, 5f, 2.1f);
-
-            // Rochers au pied, moussus.
-            foreach ((float cx, float cy, float rx, float ry) in new[] { (14f, 176f, 14f, 10f), (50f, 177f, 14f, 9f), (32f, 180f, 18f, 8f), (5f, 182f, 6f, 5f) })
-            {
-                cv.Piece(Ellipse(cx, cy, rx, ry), Stone, 5f,
-                    (x, y, c) => (x * 3 + y * 7) % 13 == 0 ? Darker(c, 0.72f) : (x * 5 + y) % 11 == 0 ? Darker(c, 1.1f) : c);
-            }
-
-            cv.Piece((x, y) => Union(Ellipse(12f, 168f, 7f, 2.4f), Ellipse(52f, 169.5f, 6f, 2f))(x, y) && (int)(x * 1.7f) % 3 != 0, C(0.40f, 0.62f, 0.30f), 1.5f);
-
-            // Galerie : plateau, balustrade.
-            cv.Piece(Box(4, 59, 60, 64), dark, 2f);
-
-            // Lanterne vitrée allumée, montants.
-            cv.Piece(Box(17, 20, 47, 58), C(1f, 0.92f, 0.58f), 4f,
-                (x, y, c) => (x - 17) % 10 == 0 ? dark : Color.Lerp(c, C(1f, 0.99f, 0.85f), 1f - Mathf.Abs(y - LanternCenterY) / 18f), 0.8f, 0.85f);
-            cv.Piece(Box(15, 54, 49, 59), dark, 1.5f);
-
-            // Balustrade devant la lanterne.
-            var rails = new List<Func<float, float, bool>> { Box(4, 44, 60, 47) };
-            for (int x = 7; x <= 57; x += 10)
-            {
-                rails.Add(Box(x - 0.8f, 44, x + 0.8f, 59));
-            }
-
-            cv.Piece(Union(rails.ToArray()), C(0.34f, 0.38f, 0.44f), 1f, null, 0.5f);
-
-            // Mouette posée sur la rambarde.
-            cv.Piece(Ellipse(52f, 40f, 5f, 3.4f), White, 2.5f);
-            cv.Piece(Ellipse(55.5f, 36.5f, 2.6f, 2.4f), White, 2f);
-            cv.Piece(Capsule(47f, 40f, 53f, 38.5f, 1.6f), C(0.62f, 0.66f, 0.72f), 1.5f);
-            cv.Piece(Box(57.5f, 36.5f, 60.5f, 38f), C(1f, 0.78f, 0.24f), 0.8f);
-            cv.Dot(56, 36, C(0.1f, 0.08f, 0.08f));
-
-            // Dôme rouge, pointe et boule.
-            cv.Piece((x, y) => y < 22f && Ellipse(32f, 22f, 18f, 14f)(x, y), red, 8f);
-            cv.Piece(Box(12, 20, 52, 24), Darker(red, 0.8f), 1.5f);
-            cv.Piece(Capsule(32f, 2f, 32f, 9f, 1.1f), dark, 1f);
-            cv.Piece(Ellipse(32f, 3f, 2f, 2f), C(0.95f, 0.78f, 0.32f), 1.5f);
-
-            Color[,] p = cv.Finish(C(0.12f, 0.08f, 0.09f));
-            AddGroundShadow(p, 32f, 5f, 30f, 4f);
             return p;
         }
 
@@ -507,22 +423,6 @@ namespace FishAndChill.Editor
                 for (int y = 0; y < height; y++)
                 {
                     if (p[x, y].a < 0.01f)
-                    {
-                        p[x, y] = GroundShadow;
-                    }
-                }
-            }
-        }
-
-        /// <summary>Ombre ovale au pied d'un dessin (y depuis le bas), seulement là où il n'y a rien.</summary>
-        private static void AddGroundShadow(Color[,] p, float cx, float cy, float rx, float ry)
-        {
-            for (int x = 0; x < p.GetLength(0); x++)
-            {
-                for (int y = 0; y < p.GetLength(1); y++)
-                {
-                    float u = (x + 0.5f - cx) / rx, v = (y + 0.5f - cy) / ry;
-                    if (u * u + v * v <= 1f && p[x, y].a < 0.01f)
                     {
                         p[x, y] = GroundShadow;
                     }
