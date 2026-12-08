@@ -959,46 +959,137 @@ namespace FishAndChill.Editor
             return fish;
         }
 
-        /// <summary>Trilobite (Redlichia), vu de dessus, tête en haut : bouclier céphalique en croissant aux longues pointes génales, yeux en arcs, glabelle bombée ; thorax de segments à trois lobes ; petit pygidium ; antennes et pattes fines qui dépassent.</summary>
+        /// <summary>
+        /// Trilobite (Redlichia), vu de dessus, tête en haut : corps ovale gris, bouclier céphalique arrondi aux yeux sombres en
+        /// croissant, glabelle bombée ; segments du thorax arqués, chacun terminé par une pointe recourbée vers l'arrière, rose
+        /// au bout ; petit pygidium ; longues antennes sombres.
+        /// </summary>
         private static Color[,] Trilobite(bool soft = true)
         {
-            var v = new VolumeCanvas(84, 118);
-            Color shell = C(136, 84, 52), axis = C(164, 108, 66), dark = C(90, 52, 32);
-            // Antennes et pattes, dessous (parties molles : pas sur le fossile).
-            foreach (int s in soft ? new[] { -1, 1 } : new int[0])
+            const float cx = 70f;
+            var v = new VolumeCanvas(140, 200);
+            Color grey = C(132, 134, 122), light = C(168, 168, 154), dark = C(70, 72, 66), axisCol = C(146, 144, 132);
+            Color pink = C(206, 120, 116), red = C(150, 66, 72);
+            Color Grain(int x, int y, Color c)
             {
-                v.Piece(Taper(new Vector2(42f + s * 6f, 14f), new Vector2(42f + s * 22f, 2f), 0.9f, 0.5f), C(170, 120, 80), 1f);
-                for (int i = 0; i < 9; i++)
+                float h = Hash(x, y, 11);
+                if (h > 0.88f) return Shade(c, 1.1f);
+                if (h < 0.12f) return Darker(c, 0.9f);
+                return c;
+            }
+
+            const float top = 66f, bottom = 168f;
+            const int segments = 14;
+            float step = (bottom - top) / segments;
+            // Demi-largeur du thorax : un ovale qui s'arrondit vers l'arrière.
+            float Half(float y) { float t = Mathf.InverseLerp(top - 10f, bottom + 14f, y); return 50f * Mathf.Sqrt(Mathf.Clamp01(1f - Mathf.Pow(t * 1.05f, 2.2f))) + 2f; }
+            // Les segments sont arqués : leurs bords reculent vers les côtés.
+            float Bend(float d) => 12f * Mathf.Pow(d / 50f, 1.6f);
+
+            if (soft)
+            {
+                // Les longues antennes sombres, qui s'écartent en ondulant.
+                foreach (int s in new[] { -1, 1 })
                 {
-                    float y = 40f + i * 6.5f, half = 26f - i * 1.2f;
-                    v.Piece(Taper(new Vector2(42f + s * half, y), new Vector2(42f + s * (half + 5f), y + 3f), 0.8f, 0.5f), C(170, 120, 80), 1f);
+                    var p0 = new Vector2(cx + s * 7f, 24f);
+                    var p1 = new Vector2(cx + s * 16f, 10f);
+                    var p2 = new Vector2(cx + s * 30f, 4f);
+                    var p3 = new Vector2(cx + s * 50f, 1.5f);
+                    v.Piece(Taper(p0, p1, 1.4f, 1.1f), dark, 1f);
+                    v.Piece(Taper(p1, p2, 1.1f, 0.9f), dark, 1f);
+                    v.Piece(Taper(p2, p3, 0.9f, 0.5f), dark, 1f);
                 }
             }
 
-            // Les pointes génales.
-            foreach (int s in new[] { -1, 1 }) v.Piece(Taper(new Vector2(42f + s * 26f, 30f), new Vector2(42f + s * 32f, 62f), 3f, 0.6f), shell, 2f);
-            // Le thorax : segments séparés, plus étroits vers l'arrière.
-            for (int i = 0; i < 12; i++)
+            // Les pointes pleurales : une par segment, qui sort du flanc et se recourbe vers l'arrière, rose puis rouge au bout.
+            for (int i = 0; i < segments; i++)
             {
-                float y = 36f + i * 5.6f, half = 28f - i * 1.4f;
-                v.Piece((x, yy) => yy > y && yy < y + 5.2f && Mathf.Abs(x - 42f) < half - (yy - y) * 0.2f, shell, 2.5f,
-                    (x, yy, c) => Mathf.Abs(x - 42f) < 7f ? axis : (Mathf.Abs(Mathf.Abs(x - 42f) - 7.5f) < 1f ? dark : c), 0.75f);
-                foreach (int s in new[] { -1, 1 }) v.Piece(Taper(new Vector2(42f + s * (half - 1f), y + 2.5f), new Vector2(42f + s * (half + 3f), y + 5f), 1.6f, 0.4f), shell, 1f);
+                float y = top + (i + 0.5f) * step, half = Half(y);
+                foreach (int s in new[] { -1, 1 })
+                {
+                    var a = new Vector2(cx + s * (half - 6f), y + Bend(half) - 1f);
+                    var m = new Vector2(cx + s * (half + 8f), y + Bend(half) + 3f + i * 0.2f);
+                    var b = new Vector2(cx + s * (half + 13f - i * 0.4f), y + Bend(half) + 12f + i * 0.5f);
+                    Color Tip(int x, int yy, Color c)
+                    {
+                        float k = Mathf.InverseLerp(half - 1f, half + 13f, Mathf.Abs(x - cx));
+                        return Grain(x, yy, k < 0.35f ? grey : k < 0.8f ? pink : red);
+                    }
+
+                    v.Piece(Taper(a, m, 3.2f, 2.2f), pink, 1.5f, Tip);
+                    v.Piece(Taper(m, b, 2.2f, 0.3f), pink, 1.2f, Tip);
+                }
             }
 
-            // Le pygidium.
-            v.Piece(Ellipse(42f, 106f, 10f, 5f), shell, 3f, (x, y, c) => Mathf.Abs(x - 42f) < 4f ? axis : c);
-            // Le bouclier céphalique en croissant, la glabelle bombée, les yeux en arcs.
-            v.Piece((x, y) => { float u = (x - 42f) / 30f, t = (y - 36f) / 26f; return u * u + t * t <= 1f && y <= 37f; }, shell, 6f,
-                (x, y, c) => Hash(x, y, 3) > 0.92f ? Darker(c, 0.85f) : c);
-            v.Piece(Ellipse(42f, 24f, 7f, 12f), axis, 5f, (x, y, c) => (y == 20 || y == 26) ? Darker(c, 0.8f) : c);
+            // Le pygidium, petit, aux bords dentelés.
+            v.Piece((x, y) =>
+            {
+                float u = (x - cx) / 16f, t = (y - (bottom + 2f)) / 10f;
+                float r = Mathf.Sqrt(u * u + t * t);
+                float teeth = 1f + 0.12f * Mathf.Sin(Mathf.Atan2(t, u) * 9f);
+                return r <= teeth && y > bottom - 6f;
+            }, grey, 4f, (x, y, c) => Grain(x, y, Mathf.Abs(x - cx) < 5f ? axisCol : c), 0.8f);
+
+            // Le thorax : une seule carapace bombée, rythmée de segments arqués (crête claire, sillon sombre).
+            v.Piece((x, y) => y > top - 4f && y < bottom + 2f && Mathf.Abs(x - cx) < Half(y), grey, 7f,
+                (x, y, c) =>
+                {
+                    float d = Mathf.Abs(x - cx);
+                    float local = (y - Bend(d) - top) / step;
+                    if (local < 0f) local = 0f;
+                    float f = Mathf.Repeat(local, 1f);
+                    float axisHalf = 15f - local * 0.5f;
+                    Color baseCol = d < axisHalf ? axisCol : grey;
+                    if (Mathf.Abs(d - axisHalf) < 1.2f) return Darker(c, 0.7f);   // les sillons de l'axe
+                    if (f > 0.84f) baseCol = Darker(baseCol, 0.7f);              // le sillon entre deux segments
+                    else if (f < 0.3f) baseCol = Shade(baseCol, 1.12f);          // la crête de devant, claire
+                    // Le sillon pleural, en biais sur chaque côté.
+                    if (d > axisHalf + 3f && Mathf.Abs(f - (0.42f + (d - axisHalf) * 0.006f)) < 0.07f) baseCol = Darker(baseCol, 0.84f);
+                    return Grain(x, y, baseCol);
+                }, 0.75f);
+
+            // Le bouclier céphalique arrondi, aux courtes pointes génales.
+            foreach (int s in new[] { -1, 1 })
+                v.Piece(Taper(new Vector2(cx + s * 46f, 62f), new Vector2(cx + s * 52f, 80f), 4f, 0.6f), grey, 2f, Grain);
+            v.Piece((x, y) =>
+            {
+                float u = (x - cx) / 51f, t = (y - 66f) / 48f;
+                return u * u + Mathf.Pow(Mathf.Abs(t), 2.3f) <= 1f && y <= 70f - 6f * (x - cx) * (x - cx) / 2600f;
+            }, grey, 8f, (x, y, c) =>
+            {
+                float u = (x - cx) / 51f, t = (y - 66f) / 48f;
+                float r = u * u + Mathf.Pow(Mathf.Abs(t), 2.3f);
+                if (r > 0.86f) return Grain(x, y, light);           // le rebord
+                if (r > 0.80f) return Darker(c, 0.82f);
+                return Grain(x, y, c);
+            });
+
+            // Les joues bombées, puis la glabelle à lobes arrondis.
+            foreach (int s in new[] { -1, 1 }) v.Piece(Ellipse(cx + s * 27f, 52f, 16f, 12f), grey, 6f, Grain, 0.9f);
+            v.Piece(Union(Ellipse(cx, 38f, 14f, 11f), (x, y) => y > 38f && y < 66f && Mathf.Abs(x - cx) < 14f - (y - 38f) * 0.12f), axisCol, 7f,
+                (x, y, c) =>
+                {
+                    float d = Mathf.Abs(x - cx);
+                    foreach (float fy in new[] { 42f, 50f, 57f })
+                        if (Mathf.Abs(y - (fy + d * 0.25f)) < 0.8f && d > 5f) return Darker(c, 0.74f);
+                    return Grain(x, y, c);
+                });
+
+            // Les yeux : grands croissants sombres et luisants, bordés d'un lobe clair côté glabelle.
             foreach (int s in new[] { -1, 1 })
             {
-                v.Piece((x, y) => { float d = Vector2.Distance(new Vector2(x, y), new Vector2(42f + s * 11f, 26f)); return d > 6f && d < 9f && (x - 42f) * s > 13f && y < 32f; }, C(60, 40, 30), 2f,
-                    (x, y, c) => Hash(x, y, 5) > 0.5f ? C(90, 70, 50) : c);
+                var eyeC = new Vector2(cx + s * 12f, 44f);
+                bool Arc(float x, float y, float r0, float r1)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), eyeC);
+                    return d > r0 && d < r1 && (x - cx) * s > 17f && y > 30f && y < 58f;
+                }
+
+                v.Piece((x, y) => Arc(x, y, 10.5f, 13.5f), light, 1.5f, Grain);
+                v.Piece((x, y) => Arc(x, y, 13.5f, 18.5f), C(40, 38, 42), 3f, (x, y, c) => Hash(x, y, 5) > 0.85f ? C(96, 96, 104) : c);
             }
 
-            return v.Finish(C(52, 28, 16), 0.5f);
+            return v.Finish(C(36, 36, 32), 0.5f);
         }
 
         /// <summary>Euryptéride (Pterygotus), le scorpion de mer géant, vu de dessus, tête en haut : prosome arrondi aux deux gros yeux, longues pinces dentées tendues devant, palettes de nage, abdomen segmenté qui s'effile, telson en palette.</summary>
