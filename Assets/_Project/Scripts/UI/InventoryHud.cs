@@ -765,7 +765,7 @@ namespace FishAndChill.UI
             BuildGearPanel();
             _relics = new RelicChestPage(_relicPage, _skin, _relicChest, _jewelBox, _roundTag, _progress, _fishing);
             _treasures = new TreasurePage(_treasurePage, _skin, _roundTag, _progress);
-            _cards = new CardAlbumPage(_cardPage, _skin, _progress);
+            _cards = new CardAlbumPage(_cardPage, _skin, _progress, _roundTag, _roundCard);
 
             _fishTitle = UiFactory.Label(_bagPage, "Titre poissons", 32, TextAnchor.MiddleLeft, Gold);
             UiFactory.Bold(_fishTitle);

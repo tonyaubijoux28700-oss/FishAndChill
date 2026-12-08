@@ -122,5 +122,20 @@ namespace FishAndChill.Tests
             Assert.IsFalse(album.Has("b"));
             Assert.AreEqual(1, album.DistinctCount);
         }
+
+        [Test]
+        public void Filter_MissingShinyAndRarity()
+        {
+            Assert.IsTrue(CardFilter.Matches(CardFilter.Kind.All, CardRarity.Rare, 0, 0));
+            Assert.IsTrue(CardFilter.Matches(CardFilter.Kind.Missing, CardRarity.Rare, 0, 0));
+            Assert.IsFalse(CardFilter.Matches(CardFilter.Kind.Missing, CardRarity.Rare, 2, 0));
+            Assert.IsTrue(CardFilter.Matches(CardFilter.Kind.Shiny, CardRarity.Common, 3, 1));
+            Assert.IsFalse(CardFilter.Matches(CardFilter.Kind.Shiny, CardRarity.Common, 3, 0));
+            Assert.IsTrue(CardFilter.Matches(CardFilter.Kind.Epic, CardRarity.Epic, 1, 0));
+            Assert.IsFalse(CardFilter.Matches(CardFilter.Kind.Epic, CardRarity.Rare, 1, 0));
+            // Une carte manquante ne trahit pas sa rareté.
+            Assert.IsFalse(CardFilter.Matches(CardFilter.Kind.Epic, CardRarity.Epic, 0, 0));
+            Assert.AreEqual(CardRarity.Legendary, CardFilter.RarityOf(CardFilter.Kind.Legendary));
+        }
     }
 }

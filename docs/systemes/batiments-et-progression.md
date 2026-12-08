@@ -336,10 +336,18 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
     étincelles à partir de Rare (et pour une brillante), éclair doré pour une Légendaire, rouge et tremblement pour une
     légende ; « Nouvelle ! » / « Brillante ! » au-dessus. Ensuite : clic ou Espace range les cartes (elles filent vers
     le bas), E rachète un booster de la même sorte. Échap retourne tout d'un coup. Il manque des pièces : la vendeuse le dit.
-  - **Album** : onglet « Cartes » du sac (`UI/CardAlbumPage`) : zones et légendes à gauche avec leur compte (Haut / Bas
-    ou clic), 18 cartes par page au milieu (molette ou « Page suivante »), manquantes en silhouette sous un cadre
-    terne ; la carte survolée en grand à droite avec sa rareté, ses exemplaires (dont brillants) et la description de
-    l'espèce. Les doubles s'empilent, sans autre usage. Sauvegarde : `SaveData.CardIds` / `CardCounts` / `CardShiny`.
+  - **Album** : onglet « Cartes » du sac (`UI/CardAlbumPage`) : zones et légendes à gauche, chacune avec son compte et
+    une barre de progression dorée, la zone choisie sous un liseré doré (Haut / Bas ou clic ; les noms longs
+    rapetissent pour tenir sur une ligne). Au-dessus des cartes, des **pastilles de filtre** (`Collection/CardFilter`,
+    testé) : Tout, Manquantes, Brillantes, puis une par rareté (Commun à Légendaire, seulement les cartes déjà
+    obtenues : une manquante ne trahit pas sa rareté) ; clic, ou gâchettes à la manette ; un filtre vide dit
+    « Aucune carte… ». Au milieu, **10 cartes par page** (5 × 2, ×1,7) avec, dessous, leur nom en grand (sur deux lignes
+    s'il le faut) et leur rareté en couleur (« Rare  •  x2 ») ; manquantes en silhouette sous un cadre terne, « ??? ».
+    Molette ou « Page suivante » (cachées s'il n'y a qu'une page). À droite, une **fiche sur parchemin**
+    (`_roundTag` du sac) : la carte survolée en grand, à côté son nom, son nom scientifique, ses pierres de rareté (une
+    par cran, couleur de la rareté), sa rareté et ses exemplaires (dont brillants) ; sous un filet, « Zone  •  taille »
+    et la description de l'espèce. Les textes de la fiche s'empilent à leur hauteur réelle. Les doubles s'empilent,
+    sans autre usage. Sauvegarde : `SaveData.CardIds` / `CardCounts` / `CardShiny`.
 - **Aquarium** (`AquariumBuilding`, objet « Aquarium ») : un des plus grands bâtiments du jeu, **une tour**. Façade
   `AquariumArt.TowerExterior` (192×320 px, pivot `TowerPivot`) : en bas l'ancien bâtiment sans son dôme (perron,
   colonnes, 4 vitrines, rosace), au-dessus 4 étages de carreaux et de bandeaux de laiton, hublots où nagent des poissons,
