@@ -491,27 +491,27 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
-        /// Mégalodon (grand format, 300 px) : requin colossal et trapu, gris ardoise dessus, ventre blanc à la limite
+        /// Mégalodon (grand format, 300 px) : requin colossal au dos presque plat, gris dessus, ventre blanc à la limite
         /// irrégulière ; museau conique qui déborde au-dessus d'une gueule grande ouverte (mâchoire du bas abaissée),
         /// gencives rouges, rangées de grandes dents triangulaires blanches, gorge noire ; petit œil noir, cinq fentes
         /// branchiales ; haute dorsale triangulaire, grandes pectorales en faux, queue en croissant au grand lobe du haut.
         /// </summary>
         private static DetailedFish Megalodon()
         {
-            var fin = C(0.40f, 0.44f, 0.48f);
-            var ray = C(0.37f, 0.41f, 0.45f);
-            var edge = C(0.50f, 0.54f, 0.58f);
+            var fin = C(0.34f, 0.36f, 0.38f);
+            var ray = C(0.31f, 0.33f, 0.35f);
+            var edge = C(0.44f, 0.46f, 0.48f);
             var white = C(0.92f, 0.92f, 0.90f);
             var gum = C(0.40f, 0.38f, 0.40f);
             var fish = new DetailedFish
             {
                 Width = 300, Height = 140, CenterY = 72f,
-                Upper = V((56, 5f), (72, 10f), (100, 20f), (130, 30f), (160, 36f), (190, 39f), (215, 39f), (240, 37f), (258, 34f), (272, 30f), (284, 25f), (292, 20f), (298, 13f)),
-                Lower = V((56, 5f), (72, 8f), (100, 16f), (130, 24f), (160, 31f), (190, 35f), (215, 36f), (232, 37f), (238, 30f), (241, 4f), (262, -1f), (284, -5f), (292, -8f), (298, -10f)),
+                Upper = V((56, 5f), (72, 10f), (100, 18f), (130, 24f), (160, 28f), (190, 30f), (215, 31f), (240, 31f), (258, 30f), (272, 28.5f), (284, 26f), (292, 23f), (298, 18f)),
+                Lower = V((56, 5f), (72, 8f), (100, 16f), (130, 24f), (160, 31f), (190, 35f), (215, 36f), (232, 37f), (238, 30f), (241, 6f), (262, 3f), (284, -2f), (292, -6f), (298, -11f)),
                 LowerCanRise = true,
-                Back = C(0.25f, 0.31f, 0.42f), Flank = C(0.44f, 0.50f, 0.60f), Belly = white, FlankStart = 0.3f, BellyStart = 0.56f, ScaleTexture = false,
+                Back = C(0.38f, 0.40f, 0.42f), Flank = C(0.58f, 0.60f, 0.62f), Belly = white, FlankStart = 0.3f, BellyStart = 0.56f, ScaleTexture = false,
                 Caudal = null,
-                EyeX = 277, EyeYOffset = 17f, EyeRadius = 2, Iris = C(0.06f, 0.06f, 0.08f),
+                EyeX = 277, EyeYOffset = 20f, EyeRadius = 2, Iris = C(0.06f, 0.06f, 0.08f),
                 GillX = 0, MouthXStart = 0, MouthXEnd = 0, Seed = 7301,
                 OutlineColor = C(0.08f, 0.10f, 0.12f),
             };
@@ -519,7 +519,7 @@ namespace FishAndChill.Editor
             // La limite gris / blanc, irrégulière, qui remonte vers la gueule.
             fish.BodyPatterns.Add((x, y, t, c) =>
             {
-                float line = 0.5f + 0.05f * Mathf.Sin(x * 0.21f) + 0.03f * Mathf.Sin(x * 0.57f) - Mathf.InverseLerp(220f, 286f, x) * 0.25f;
+                float line = 0.5f + 0.05f * Mathf.Sin(x * 0.21f) + 0.03f * Mathf.Sin(x * 0.57f) - Mathf.InverseLerp(220f, 286f, x) * 0.06f;
                 if (t > line + 0.04f) return white;
                 if (t > line) return Color.Lerp(c, white, 0.6f);
                 return Mathf.PerlinNoise(x * 0.12f, y * 0.2f) > 0.68f ? Darker(c, 0.93f) : c;
@@ -540,10 +540,28 @@ namespace FishAndChill.Editor
                 }
 
                 // La narine, sur le museau.
-                PixelArt.Set(p, 291, Mathf.RoundToInt(cy + 13f), C(0.14f, 0.15f, 0.18f));
-                PixelArt.Set(p, 292, Mathf.RoundToInt(cy + 13f), C(0.14f, 0.15f, 0.18f));
+                PixelArt.Set(p, 291, Mathf.RoundToInt(cy + 16f), C(0.14f, 0.15f, 0.18f));
+                PixelArt.Set(p, 292, Mathf.RoundToInt(cy + 16f), C(0.14f, 0.15f, 0.18f));
             });
 
+            // Les couleurs de la photo : un gris neutre (sans reflets bleus ni dorés), et un ventre bien blanc sous la limite.
+            fish.Overlays.Add((f, p) =>
+            {
+                float cy = f.CenterY;
+                for (int x = 0; x < f.Width; x++)
+                {
+                    float top = cy + f.UpperAt(x), bottom = cy - f.LowerAt(x);
+                    float line = 0.5f + 0.05f * Mathf.Sin(x * 0.21f) + 0.03f * Mathf.Sin(x * 0.57f) - Mathf.InverseLerp(220f, 286f, x) * 0.06f;
+                    for (int y = 0; y < f.Height; y++)
+                    {
+                        if (!f.InBody(x, y) || p[x, y].a < 0.5f) continue;
+                        float t = (top - y) / Mathf.Max(1f, top - bottom);
+                        float g = p[x, y].grayscale;
+                        g = t > line + 0.04f ? Mathf.Lerp(0.74f, 0.96f, Mathf.InverseLerp(0.3f, 0.9f, g)) : Mathf.Lerp(0.30f, 0.66f, Mathf.InverseLerp(0.2f, 0.9f, g));
+                        p[x, y] = new Color(g * 1.0f, g * 1.0f, g * 1.02f, 1f);
+                    }
+                }
+            });
             // Les nageoires, derrière le corps.
             fish.Overlays.Add((f, p) =>
             {
@@ -554,8 +572,8 @@ namespace FishAndChill.Editor
                     new Vector2(36f, cy - 8f), new Vector2(28f, cy - 24f), new Vector2(20f, cy - 41f), new Vector2(36f, cy - 28f),
                     new Vector2(50f, cy - 16f), new Vector2(62f, cy - 6f));
                 FinFan(f, p, tail, new Vector2(64f, cy), fin, ray, edge, 0.25f, false);
-                FinFan(f, p, CreatureShapes.Poly(new Vector2(186f, cy + 36f), new Vector2(170f, cy + 50f), new Vector2(152f, cy + 64f), new Vector2(150f, cy + 56f), new Vector2(152f, cy + 44f), new Vector2(146f, cy + 33f)),
-                    new Vector2(166f, cy + 36f), fin, ray, edge, 0.25f, false);
+                FinFan(f, p, CreatureShapes.Poly(new Vector2(186f, cy + 28f), new Vector2(170f, cy + 42f), new Vector2(152f, cy + 57f), new Vector2(150f, cy + 49f), new Vector2(152f, cy + 37f), new Vector2(146f, cy + 25f)),
+                    new Vector2(166f, cy + 28f), fin, ray, edge, 0.25f, false);
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(90f, cy + 17f), new Vector2(82f, cy + 25f), new Vector2(76f, cy + 25f), new Vector2(77f, cy + 14f)),
                     new Vector2(84f, cy + 16f), fin, ray, edge, 0.2f, false);
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(132f, cy - 24f), new Vector2(120f, cy - 34f), new Vector2(113f, cy - 35f), new Vector2(116f, cy - 22f)),
@@ -569,7 +587,7 @@ namespace FishAndChill.Editor
             {
                 float cy = f.CenterY;
                 var corner = new Vector2(238f, cy - 4f);
-                var upperFront = new Vector2(286f, cy + 6f);
+                var upperFront = new Vector2(286f, cy + 8f);
                 var lowerFront = new Vector2(276f, cy - 33f);
                 var jaw = CreatureShapes.Poly(
                     new Vector2(230f, cy - 37f), new Vector2(246f, cy - 40f), new Vector2(260f, cy - 42f), new Vector2(271f, cy - 41f),
