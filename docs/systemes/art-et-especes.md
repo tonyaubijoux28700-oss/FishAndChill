@@ -16,7 +16,8 @@
     sable (coquillage, étoile de mer), herbe (hibiscus, frangipanier), variantes choisies par `CellHash` ; sur l'île
     principale, sable, herbe, pavés, lagon et mer du large animée sont en volume à 32 px (`VolumeGroundArt`, motifs
     périodiques sur 32 px ; houle identique sur les variantes pour se raccorder) ; le lagon s'y fond dans le large par un
-    dégradé tramé (`TransitionArt.Style.Fade`, trame de Bayer 4×4) au lieu d'un liseré net ;
+    dégradé tramé des deux côtés de la frontière (`TransitionArt.Style.Fade`, trame de Bayer 4×4, teinte à mi-chemin
+    entre lagon et large) au lieu d'un liseré net ;
     cocotiers 80×112 en volume (2,5 × 3,5 cases, `VolumeIslandArt.Palm` : palmes en arcs à folioles pendantes, tronc
     à cicatrices en chevrons, noix de coco ; aussi sur l'Atoll) sur la Tilemap `Décor` en tri individuel, même ordre que le joueur ;
   - tri par profondeur : Renderer2D en *Custom Axis* (0, 1, 0) — plus au nord = dessiné derrière ;

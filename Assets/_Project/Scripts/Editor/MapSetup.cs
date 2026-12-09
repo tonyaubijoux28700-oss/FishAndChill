@@ -4288,7 +4288,7 @@ namespace FishAndChill.Editor
             {
                 Fill = VolumeGroundArt.Lagoon(0),
                 InnerBand = 0f, InnerColor = new Color(0.40f, 0.82f, 0.84f), InnerBlend = 0f,
-                OuterBand = 0f, OuterColor = new Color(0.17f, 0.58f, 0.70f), Fade = 0.32f, // dégradé tramé vers le bleu du large
+                OuterBand = 0f, OuterColor = new Color(0.13f, 0.51f, 0.65f), Fade = 0.44f, // dégradé tramé vers le bleu du large
             };
             var sand = new TransitionArt.Style
             {
