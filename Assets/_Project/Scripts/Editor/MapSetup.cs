@@ -4270,9 +4270,9 @@ namespace FishAndChill.Editor
 
             for (int i = 0; i < 2; i++)
             {
-                set.Deep[i] = SaveAnimatedWater($"Eau_{i}", f => TileArt.DeepWater(i, f));
+                set.Deep[i] = SaveAnimatedWater($"Eau_{i}", f => VolumeGroundArt.DeepWater(i, f));
                 // Le lagon est dessiné par les transitions : sa tuile logique a l'aspect du large en dessous.
-                set.Shallow[i] = SaveAnimatedWater($"Lagon_{i}", f => TileArt.DeepWater(i, f)); // tuile distincte : couleur du lagon sur la minimap
+                set.Shallow[i] = SaveAnimatedWater($"Lagon_{i}", f => VolumeGroundArt.DeepWater(i, f)); // tuile distincte : couleur du lagon sur la minimap
             }
 
             for (int i = 0; i < 3; i++)
@@ -4287,8 +4287,8 @@ namespace FishAndChill.Editor
             var lagoon = new TransitionArt.Style
             {
                 Fill = VolumeGroundArt.Lagoon(0),
-                InnerBand = 0.06f, InnerColor = new Color(0.40f, 0.82f, 0.84f), InnerBlend = 0.6f,
-                OuterBand = 0.07f, OuterColor = new Color(0.24f, 0.66f, 0.74f), DitherOuter = true,
+                InnerBand = 0f, InnerColor = new Color(0.40f, 0.82f, 0.84f), InnerBlend = 0f,
+                OuterBand = 0f, OuterColor = new Color(0.17f, 0.58f, 0.70f), Fade = 0.32f, // dégradé tramé vers le bleu du large
             };
             var sand = new TransitionArt.Style
             {
@@ -4450,7 +4450,8 @@ namespace FishAndChill.Editor
             var sprites = new Sprite[4];
             for (int f = 0; f < sprites.Length; f++)
             {
-                sprites[f] = PixelArt.Save($"{TilesFolder}/{tileName}_f{f}.png", frame(f), TileArt.Size, Vector2.one * 0.5f);
+                Color[,] pixels = frame(f);
+                sprites[f] = PixelArt.Save($"{TilesFolder}/{tileName}_f{f}.png", pixels, pixels.GetLength(0), Vector2.one * 0.5f); // 16 px, ou 32 px (île principale)
             }
 
             string tilePath = $"{TilesFolder}/{tileName}.asset";

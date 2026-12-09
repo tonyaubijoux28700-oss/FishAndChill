@@ -27,7 +27,19 @@ namespace FishAndChill.Editor
 
             /// <summary>Le liseré extérieur est tramé (un pixel sur deux) pour un fondu doux.</summary>
             public bool DitherOuter;
+
+            /// <summary>
+            /// Dégradé (en unités de champ, 0 = aucun) : au-delà de la frontière, la matière s'efface peu à peu en trame
+            /// ordonnée, en virant vers <see cref="OuterColor"/> ; à la place du liseré net.
+            /// </summary>
+            public float Fade;
         }
+
+        /// <summary>Seuils de trame ordonnée 4×4 (Bayer), entre 0 et 1.</summary>
+        private static readonly float[] Bayer =
+        {
+            0.03f, 0.53f, 0.16f, 0.66f, 0.78f, 0.28f, 0.91f, 0.41f, 0.22f, 0.72f, 0.09f, 0.59f, 0.97f, 0.47f, 0.84f, 0.34f,
+        };
 
         public static Color[,] Build(int mask, Style style)
         {
@@ -53,6 +65,15 @@ namespace FishAndChill.Editor
                         }
 
                         p[x, y] = c;
+                    }
+                    else if (style.Fade > 0f && f >= t - style.Fade)
+                    {
+                        float k = (f - (t - style.Fade)) / style.Fade; // 1 contre la frontière, 0 au bout du dégradé
+                        if (k > Bayer[(x % 4) * 4 + y % 4])
+                        {
+                            Color edge = style.OuterColor ?? style.Fill[x, y];
+                            p[x, y] = Color.Lerp(edge, style.Fill[x, y], k * 0.6f);
+                        }
                     }
                     else if (style.OuterColor.HasValue && f >= t - style.OuterBand && mask != 0)
                     {

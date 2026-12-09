@@ -3,8 +3,8 @@ using UnityEngine;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Sol de l'île principale dans le style en volume (32 px par case, comme <see cref="VolumeCanvas"/>) : herbe, sable,
-    /// pavés et lagon. Tableaux [x, y], y = 0 en bas ; tous les motifs sont périodiques sur 32 pixels pour que les tuiles
+    /// Sol et mer de l'île principale dans le style en volume (32 px par case, comme <see cref="VolumeCanvas"/>) : herbe, sable,
+    /// pavés, lagon et mer du large animée. Tableaux [x, y], y = 0 en bas ; tous les motifs sont périodiques sur 32 pixels pour que les tuiles
     /// se raccordent sans couture (les touffes, fleurs et coquillages qui débordent reviennent de l'autre côté).
     /// Les autres zones gardent leurs tuiles à 16 px (<see cref="TileArt"/>).
     /// </summary>
@@ -259,6 +259,63 @@ namespace FishAndChill.Editor
                 }
             }
 
+            return p;
+        }
+
+        // ---------- Mer du large ----------
+
+        /// <summary>
+        /// Mer du large, image <paramref name="frame"/> (0 à 3) : houle en bandes ondulées (deux par case) qui avancent de
+        /// 4 px par image ; creux sombre, pente éclairée, crête claire coupée par endroits, ombre juste derrière la crête ;
+        /// plaques de teinte et reflets qui s'allument tour à tour. Périodique sur 32 px et sur 4 images.
+        /// </summary>
+        public static Color[,] DeepWater(int variant, int frame)
+        {
+            Color trough = C(0.11f, 0.46f, 0.61f);
+            Color deep = C(0.13f, 0.51f, 0.65f);
+            Color slope = C(0.17f, 0.58f, 0.70f);
+            Color lit = C(0.27f, 0.68f, 0.78f);
+            Color crest = C(0.56f, 0.86f, 0.90f);
+            Color sparkle = C(0.94f, 0.99f, 1f);
+            var p = new Color[Size, Size];
+            int phase = variant * 9;
+            float a = Mathf.PI * 2f / Size;
+
+            for (int x = 0; x < Size; x++)
+            {
+                // Houle identique sur toutes les variantes : les bandes se raccordent d'une case à l'autre.
+                float wave = Mathf.Sin(x * a) * 1.8f + Mathf.Sin(x * 2 * a + 1f) * 0.7f;
+                for (int y = 0; y < Size; y++)
+                {
+                    float band = Mathf.Repeat(y + wave - frame * 4, 16f);
+                    Color c;
+                    if (band < 1.5f) c = Shade(trough, 0.9f);     // ombre derrière la crête
+                    else if (band < 7f) c = trough;
+                    else if (band < 10f) c = deep;
+                    else if (band < 12.5f) c = slope;
+                    else if (band < 14f) c = lit;
+                    else
+                    {
+                        bool broken = Mathf.Repeat(x + phase + frame * 4 + (y / 16) * 7, 16f) >= 11f;
+                        c = broken ? lit : crest;
+                    }
+
+                    if (Patches(x, y, 3 + variant) > 0.72f && band < 12.5f)
+                    {
+                        c = Color.Lerp(c, slope, 0.5f); // plaques plus claires, comme un fond qui remonte
+                    }
+
+                    p[x, y] = c;
+                }
+            }
+
+            // Reflets qui s'allument tour à tour (une petite croix sur la crête).
+            int sx = frame % 2 == 0 ? (6 + phase) % Size : (22 + phase) % Size;
+            int sy = frame % 2 == 0 ? (24 + variant * 3) % Size : (9 + variant * 5) % Size;
+            Set(p, sx, sy, sparkle);
+            Set(p, sx - 1, sy, Color.Lerp(sparkle, lit, 0.5f));
+            Set(p, sx + 1, sy, Color.Lerp(sparkle, lit, 0.5f));
+            Set(p, sx, sy + 1, Color.Lerp(sparkle, lit, 0.5f));
             return p;
         }
 

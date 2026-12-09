@@ -14,8 +14,9 @@
     frame)`, `MapSetup.SaveAnimatedWater` ; île et lac) ; **reflets qui scintillent** sur l'eau autour du joueur
     (`AmbientLife._glint`, `LakeLifeArt.Glint`, ordre -17 donc seulement sur l'eau) ;
     sable (coquillage, étoile de mer), herbe (hibiscus, frangipanier), variantes choisies par `CellHash` ; sur l'île
-    principale, sable, herbe, pavés et lagon sont en volume à 32 px (`VolumeGroundArt`, motifs périodiques sur 32 px) ;
-    la mer du large y reste à 16 px pour l'instant ;
+    principale, sable, herbe, pavés, lagon et mer du large animée sont en volume à 32 px (`VolumeGroundArt`, motifs
+    périodiques sur 32 px ; houle identique sur les variantes pour se raccorder) ; le lagon s'y fond dans le large par un
+    dégradé tramé (`TransitionArt.Style.Fade`, trame de Bayer 4×4) au lieu d'un liseré net ;
     cocotiers 80×112 en volume (2,5 × 3,5 cases, `VolumeIslandArt.Palm` : palmes en arcs à folioles pendantes, tronc
     à cicatrices en chevrons, noix de coco ; aussi sur l'Atoll) sur la Tilemap `Décor` en tri individuel, même ordre que le joueur ;
   - tri par profondeur : Renderer2D en *Custom Axis* (0, 1, 0) — plus au nord = dessiné derrière ;
@@ -164,5 +165,5 @@
   (`Editor/VillageFacadeArt`) et du magasin de cartes (`Editor/CardShopArt`) : toute l'île principale.
   Décor de l'île aussi (`Editor/VolumeDecorArt` : haies, buissons, massif, lampadaire, tonneau, caisses, panneau).
   Personnages : le propriétaire garde le pêcheur actuel à 16 px (deux essais en volume refusés, dont un corps de base
-  habillé par couches : « terrifiant »). Sol aussi (`Editor/VolumeGroundArt` : herbe, sable, pavés, lagon).
-  À faire ensuite : côtes et mer du large, puis les autres zones.
+  habillé par couches : « terrifiant »). Sol et mer aussi (`Editor/VolumeGroundArt` : herbe, sable, pavés, lagon, mer du large).
+  À faire ensuite : les autres zones, une par une.
