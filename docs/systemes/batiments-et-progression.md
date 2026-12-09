@@ -36,7 +36,7 @@
   espèce au hasard de sa zone (`HomeTank.Hatchable` : poisson de la canne, jamais une légende) ; chaque repas le fait
   grandir (3 repas : adulte, `HomeTank.SizeFactor`), l'espèce se révèle au premier. Dans la pièce, il nage dans le bac
   du meuble. Ne rapporte rien pour l'instant. Sauvegardé (`SaveData.Tank*`).
-- **Phare** (`World/Lighthouse`, objet « Phare », façade en volume `LighthouseFacadeArt`, 64×192 px : phare de granit,
+- **Phare** (`World/Lighthouse`, objet « Phare », façade en volume `LighthouseFacadeArt`, 80×240 px (grille de 64×192 agrandie de 1,25) : phare de granit,
   tour en blocs qui s'affine, bandeau rouge, fenêtres éclairées le long de l'escalier, porte en arc et ses marches, rochers moussus
   et ancre, galerie sur consoles de pierre à balustrade de fer forgé, lanterne à vitres en losanges, coupole de cuivre vert-de-gris
   et girouette ; centre de la lanterne `LighthouseFacadeArt.LanternOffset` ; icône `LighthouseArt.Icon`) : sur la pointe nord (`FindLighthouseSite`),

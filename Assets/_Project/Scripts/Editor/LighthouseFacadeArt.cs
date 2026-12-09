@@ -6,14 +6,17 @@ using static FishAndChill.Editor.VolumeCanvas;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Façade du phare en volume (64×192, 2 × 6 cases, 32 px par case, y depuis le haut) : pied à 8 px du bas, centre de
-    /// la lanterne à y = 38 (le faisceau de nuit en part).
+    /// Façade du phare en volume (80×240, 2,5 × 7,5 cases, 32 px par case, y depuis le haut) : dessinée sur une grille de
+    /// 64×192 agrandie de 1,25 ; pied à 10 px du bas, centre de la lanterne à 47,5 px du haut (le faisceau de nuit en part).
     /// </summary>
     public static class LighthouseFacadeArt
     {
-        public const int Width = 64;
-        public const int Height = 192;
+        /// <summary>Le dessin est fait sur une grille de 64×192 puis agrandi de ce facteur (les formes, pas les pixels).</summary>
+        private const float Scale = 1.25f;
+        public const int Width = 80;
+        public const int Height = 240;
         private const float LanternY = 38f;
+        private const float Foot = 10f;
 
         private static Color C(float r, float g, float b, float a = 1f) => new Color(r, g, b, a);
 
@@ -23,11 +26,11 @@ namespace FishAndChill.Editor
         private static readonly Color Light = C(1f, 0.92f, 0.58f);
         private static readonly Color Stone = C(0.64f, 0.62f, 0.58f);
 
-        /// <summary>Pied du phare (8 px sur 192).</summary>
-        public static readonly Vector2 Pivot = new Vector2(0.5f, 8f / Height);
+        /// <summary>Pied du phare (10 px sur 240).</summary>
+        public static readonly Vector2 Pivot = new Vector2(0.5f, Foot / Height);
 
         /// <summary>Centre de la lanterne, en unités au-dessus du pivot.</summary>
-        public static readonly Vector2 LanternOffset = new Vector2(0f, (Height - 8f - LanternY) / PixelsPerUnit);
+        public static readonly Vector2 LanternOffset = new Vector2(0f, (Height - Foot - LanternY * Scale) / PixelsPerUnit);
 
         /// <summary>
         /// Phare de granit : tour en blocs qui s'affine, bandeau rouge sous la galerie, fenêtres éclairées en quinconce le
@@ -37,7 +40,7 @@ namespace FishAndChill.Editor
         /// </summary>
         public static Color[,] Exterior()
         {
-            var cv = new VolumeCanvas(Width, Height);
+            var cv = new ScaledCanvas(new VolumeCanvas(Width, Height), Scale);
             Color granite = C(0.74f, 0.72f, 0.68f), copper = C(0.38f, 0.68f, 0.60f), red = C(0.78f, 0.24f, 0.22f);
             const float baseY = 170f, topY = 66f;
             float Half(float y) => Mathf.Lerp(14f, 20f, (y - topY) / (baseY - topY));
@@ -98,14 +101,14 @@ namespace FishAndChill.Editor
 
         // ======================================================================
 
-        private static void Lantern(VolumeCanvas cv, Color glow, Func<int, int, Color, Color> glazing)
+        private static void Lantern(ScaledCanvas cv, Color glow, Func<int, int, Color, Color> glazing)
         {
             cv.Piece(Box(17, 20, 47, 58), glow, 4f, (x, y, c) =>
                 glazing(x, y, Color.Lerp(c, C(1f, 0.99f, 0.85f), 1f - Mathf.Abs(y - LanternY) / 18f)), 0.8f, 0.85f);
             cv.Piece(Box(15, 54, 49, 59), Iron, 1.5f);
         }
 
-        private static void Railing(VolumeCanvas cv, Color color, bool curls)
+        private static void Railing(ScaledCanvas cv, Color color, bool curls)
         {
             var parts = new List<Func<float, float, bool>> { Box(3, 44, 61, 47) };
             for (int x = 7; x <= 57; x += 10)
@@ -125,7 +128,7 @@ namespace FishAndChill.Editor
             cv.Piece(Union(parts.ToArray()), color, 1f, null, 0.5f);
         }
 
-        private static void Rocks(VolumeCanvas cv)
+        private static void Rocks(ScaledCanvas cv)
         {
             foreach ((float cx, float cy, float rx, float ry) in new[] { (12f, 178f, 13f, 9f), (52f, 179f, 12f, 8f), (32f, 182f, 18f, 7f), (4f, 183f, 6f, 5f), (60f, 182f, 5f, 4f) })
             {
@@ -136,19 +139,41 @@ namespace FishAndChill.Editor
             cv.Piece((x, y) => Union(Ellipse(10f, 170.5f, 7f, 2.2f), Ellipse(54f, 172f, 6f, 2f))(x, y) && (int)(x * 1.7f) % 3 != 0, C(0.40f, 0.62f, 0.30f), 1.5f);
         }
 
-        private static Color[,] Finish(VolumeCanvas cv)
+        private static Color[,] Finish(ScaledCanvas cv)
         {
-            Color[,] p = cv.Finish(C(0.12f, 0.08f, 0.09f));
+            Color[,] p = cv.Canvas.Finish(C(0.12f, 0.08f, 0.09f));
             for (int x = 0; x < Width; x++)
             {
-                for (int y = 0; y < 9; y++)
+                for (int y = 0; y < 11; y++)
                 {
-                    float u = (x + 0.5f - 32f) / 30f, v = (y + 0.5f - 5f) / 4f;
+                    float u = (x + 0.5f - 40f) / 37f, v = (y + 0.5f - 6f) / 5f;
                     if (u * u + v * v <= 1f && p[x, y].a < 0.01f) p[x, y] = C(0.05f, 0.14f, 0.08f, 0.32f);
                 }
             }
 
             return p;
+        }
+
+        /// <summary>Toile agrandie : formes et textures reçoivent les coordonnées de la grille de départ.</summary>
+        private sealed class ScaledCanvas
+        {
+            private readonly float _scale;
+
+            public ScaledCanvas(VolumeCanvas canvas, float scale)
+            {
+                Canvas = canvas;
+                _scale = scale;
+            }
+
+            public VolumeCanvas Canvas { get; }
+
+            public void Piece(Func<float, float, bool> inside, Color baseColor, float bulge,
+                Func<int, int, Color, Color> texture = null, float castShadow = 0.8f, float minLight = 0.42f)
+            {
+                float s = _scale;
+                Canvas.Piece((x, y) => inside(x / s, y / s), baseColor, bulge * s,
+                    texture == null ? null : (x, y, c) => texture(Mathf.FloorToInt((x + 0.5f) / s), Mathf.FloorToInt((y + 0.5f) / s), c), castShadow, minLight);
+            }
         }
     }
 }
