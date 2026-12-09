@@ -1523,14 +1523,15 @@ namespace FishAndChill.Editor
             var set = new TileSet { Deep = new Tile[2], Shallow = new Tile[2], Sand = new Tile[3], Grass = new Tile[3] };
             for (int i = 0; i < 2; i++)
             {
-                set.Deep[i] = SaveAnimatedWater($"Recif_Eau_{i}", f => ReefArt.Water(TileArt.DeepWater(i, f)));
+                int variant = i;
+                set.Deep[i] = SaveAnimatedWater($"Recif_Eau_{i}", f => VolumeReefArt.Water(variant, f));
                 set.Shallow[i] = set.Deep[i];
             }
 
             for (int i = 0; i < 3; i++)
             {
-                set.Sand[i] = SaveTile($"Recif_Sable_{i}", ReefArt.Sand(TileArt.Sand(i)), Vector2.one * 0.5f, TileArt.Size);
-                set.Grass[i] = SaveTile($"Recif_Brousse_{i}", ReefArt.Bush(TileArt.Grass(i)), Vector2.one * 0.5f, TileArt.Size);
+                set.Sand[i] = SaveTile($"Recif_Sable_{i}", VolumeReefArt.Sand(0), Vector2.one * 0.5f, VolumeReefArt.Size);
+                set.Grass[i] = SaveTile($"Recif_Brousse_{i}", VolumeReefArt.Bush(i), Vector2.one * 0.5f, VolumeReefArt.Size);
             }
 
             set.Palm = SaveTile("Eucalyptus", ReefTerrainArt.Eucalyptus(0), ReefTerrainArt.EucalyptusPivot, VolumeCanvas.PixelsPerUnit);
@@ -1541,27 +1542,26 @@ namespace FishAndChill.Editor
             };
             set.Lilies = new[]
             {
-                SaveTile("Decor/Corail_0", ReefArt.Coral(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Corail_1", ReefArt.Coral(1), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Corail_2", ReefArt.Coral(2), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Corail_3", ReefArt.Coral(3), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Decor/Recif_Corail_0", VolumeReefArt.Coral(0), Vector2.one * 0.5f, VolumeReefArt.Size),
+                SaveTile("Decor/Recif_Corail_1", VolumeReefArt.Coral(1), Vector2.one * 0.5f, VolumeReefArt.Size),
+                SaveTile("Decor/Recif_Corail_2", VolumeReefArt.Coral(2), Vector2.one * 0.5f, VolumeReefArt.Size),
+                SaveTile("Decor/Recif_Corail_3", VolumeReefArt.Coral(3), Vector2.one * 0.5f, VolumeReefArt.Size),
             };
 
             var shallow = new TransitionArt.Style
             {
-                Fill = ReefArt.Water(TileArt.ShallowWater(0)),
-                InnerBand = 0.06f, InnerColor = ReefArt.Water(new Color(0.46f, 0.88f, 0.86f)), InnerBlend = 0.6f,
-                OuterBand = 0.07f, OuterColor = ReefArt.Water(new Color(0.28f, 0.72f, 0.78f)), DitherOuter = true,
+                Fill = VolumeReefArt.Shallow(0),
+                Fade = 0.48f, InnerFade = 0.15f, // l'eau claire du récif s'efface en transparence dans la mer
             };
             var sand = new TransitionArt.Style
             {
-                Fill = ReefArt.Sand(TileArt.Sand(0)),
+                Fill = VolumeReefArt.Sand(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.80f, 0.80f, 0.76f), InnerBlend = 1f,     // sable mouillé
                 OuterBand = 0.07f, OuterColor = new Color(0.94f, 0.98f, 1.00f), DitherOuter = false, // écume
             };
             var bush = new TransitionArt.Style
             {
-                Fill = ReefArt.Bush(TileArt.Grass(0)),
+                Fill = VolumeReefArt.Bush(0),
                 InnerBand = 0.06f, InnerColor = ReefArt.Bush(new Color(0.24f, 0.50f, 0.24f)), InnerBlend = 1f,
                 OuterBand = 0.06f, OuterColor = ReefArt.Bush(new Color(0.40f, 0.68f, 0.34f)), DitherOuter = true,
             };
@@ -1569,12 +1569,12 @@ namespace FishAndChill.Editor
             set.LagoonEdges = SaveEdges("RecifEau", shallow);
             set.SandEdges = SaveEdges("RecifSable", sand);
             set.GrassEdges = SaveEdges("RecifBrousse", bush);
-            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/RecifEau_15b", ReefArt.Water(TileArt.ShallowWater(1)), Vector2.one * 0.5f, TileArt.Size) };
+            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/RecifEau_15b", VolumeReefArt.Shallow(1), Vector2.one * 0.5f, VolumeReefArt.Size) };
             set.SandFull = new[]
             {
                 set.SandEdges[15],
-                SaveTile("Bords/RecifSable_15b", ReefArt.Sand(TileArt.Sand(1)), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/RecifSable_15c", ReefArt.Sand(TileArt.Sand(2)), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/RecifSable_15b", VolumeReefArt.Sand(1), Vector2.one * 0.5f, VolumeReefArt.Size), // coquillage
+                SaveTile("Bords/RecifSable_15c", VolumeReefArt.Sand(2), Vector2.one * 0.5f, VolumeReefArt.Size), // étoile de mer
             };
             set.GrassFull = new[] { set.GrassEdges[15], set.GrassEdges[15], set.GrassEdges[15] };
             return set;
@@ -1623,12 +1623,12 @@ namespace FishAndChill.Editor
             // Piste de terre rouge (double grille, couche des pavés).
             var redEarth = new TransitionArt.Style
             {
-                Fill = ReefTerrainArt.TrackFill(0),
+                Fill = VolumeReefArt.Track(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.56f, 0.26f, 0.14f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = ReefArt.Bush(new Color(0.40f, 0.68f, 0.34f)), DitherOuter = true,
             };
             Tile[] trackEdges = SaveEdges("RecifPiste", redEarth);
-            Tile[] trackFull = { trackEdges[15], SaveTile("Bords/RecifPiste_15b", ReefTerrainArt.TrackFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] trackFull = { trackEdges[15], SaveTile("Bords/RecifPiste_15b", VolumeReefArt.Track(1), Vector2.one * 0.5f, VolumeReefArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Track[x, y], trackEdges, trackFull, seed + 5, false);
 
             // Ponton au bout de la piste, vers le sud (BuildDock essaie d'abord 3 cases à droite du point donné).
@@ -1636,7 +1636,7 @@ namespace FishAndChill.Editor
 
             // Passerelle de planches sur la crique de mangrove : on y marche comme sur le ponton.
             RectInt b = plan.Bridge;
-            Sprite boardwalk = PixelArt.Save($"{TilesFolder}/Recif_Passerelle.png", AtollLandmarkArt.Boardwalk(b.width, b.height), TileArt.Size, new Vector2(0f, 6f / (b.height * 16 + 6)));
+            Sprite boardwalk = PixelArt.Save($"{TilesFolder}/Recif_Passerelle.png", VolumeReefArt.Boardwalk(b.width, b.height), VolumeReefArt.Size, new Vector2(0f, 12f / (b.height * VolumeReefArt.Size + 12)));
             GameObject bridgeObject = EnsureObject("Passerelle de la mangrove", mapRoot);
             bridgeObject.transform.position = World(b.xMin, b.yMin);
             SetSprite(bridgeObject, boardwalk, -9).spriteSortPoint = SpriteSortPoint.Center;
@@ -1724,11 +1724,11 @@ namespace FishAndChill.Editor
                 else if (kind != ReefPlan.Plant.Wattle) obstacles.Add(TownLayout.PalmFootprint(World(cell.x + 0.5f, cell.y + 0.5f)));
             }
 
-            Tile[] flowers = { SaveTile("Decor/Recif_Immortelles", ReefTerrainArt.Flowers(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Recif_PatteDeKangourou", ReefTerrainArt.Flowers(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] flowers = { SaveTile("Decor/Recif_Immortelles", VolumeReefArt.Flowers(0), Vector2.one * 0.5f, VolumeReefArt.Size),
+                SaveTile("Decor/Recif_PatteDeKangourou", VolumeReefArt.Flowers(1), Vector2.one * 0.5f, VolumeReefArt.Size) };
             foreach (Vector2Int f in plan.Flowers) decorMap.SetTile(Cell(f.x, f.y), flowers[(f.x + f.y) % 2]);
-            Tile[] shells = { SaveTile("Decor/Atoll_Coquillages", AtollTerrainArt.Shells(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Atoll_CorailBlanchi", AtollTerrainArt.Shells(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] shells = { SaveTile("Decor/Recif_Coquillages", VolumeReefArt.Shells(0), Vector2.one * 0.5f, VolumeReefArt.Size),
+                SaveTile("Decor/Recif_CorailBlanchi", VolumeReefArt.Shells(1), Vector2.one * 0.5f, VolumeReefArt.Size) };
             foreach (Vector2Int s in plan.Shells) decorMap.SetTile(Cell(s.x, s.y), shells[(s.x + s.y) % 2]);
 
             return dock;
@@ -1753,6 +1753,17 @@ namespace FishAndChill.Editor
                 return sprites;
             }
 
+            Sprite[] Volume(string name, int count, System.Func<int, Color[,]> draw)
+            {
+                var sprites = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sprites[i] = PixelArt.Save($"{folder}/Recif_{name}_{i}.png", draw(i), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+                }
+
+                return sprites;
+            }
+
             GameObject go = EnsureObject("Vie du récif", root);
             var life = go.GetComponent<AmbientLife>();
             if (life == null) life = go.AddComponent<AmbientLife>();
@@ -1764,17 +1775,17 @@ namespace FishAndChill.Editor
             so.FindProperty("_avoid").rectValue = new Rect(dock.xMin - 1.5f, dock.yMin - 1f, dock.width + 4f, dock.height + 2f);
             SerializedProperty swimmers = so.FindProperty("_swimmers");
             swimmers.arraySize = 1;
-            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Frames("TortueDeMer", 2, ReefLifeArt.SeaTurtle), 4, 0.4f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Volume("TortueDeMer", 2, VolumeReefLifeArt.SeaTurtle), 4, 0.4f);
             swimmers.GetArrayElementAtIndex(0).FindPropertyRelative("Order").intValue = -17; // sous l'eau
             SerializedProperty walkers = so.FindProperty("_walkers");
             walkers.arraySize = 1;
-            SetSwimmer(walkers.GetArrayElementAtIndex(0), Frames("Kangourou", 2, ReefLifeArt.Kangaroo), 3, 0.6f);
-            SetSprites(so.FindProperty("_dragonfly"), Frames("Morpho", 2, AmazonLifeArt.Morpho)); // papillon Ulysse, bleu lui aussi
+            SetSwimmer(walkers.GetArrayElementAtIndex(0), Volume("Kangourou", 2, VolumeReefLifeArt.Kangaroo), 3, 0.6f);
+            SetSprites(so.FindProperty("_dragonfly"), Volume("Ulysse", 2, VolumeAmazonLifeArt.Morpho)); // papillon Ulysse, bleu comme le morpho
             so.FindProperty("_dragonflies").intValue = 2;
             SetSprites(so.FindProperty("_jumpingFish"), Frames("PoissonSaute", 3, LakeLifeArt.JumpingFish));
             SetSprites(so.FindProperty("_ring"), Frames("Rond", 3, LakeLifeArt.Ring));
-            SetSprites(so.FindProperty("_passer"), Frames("Pelican", 2, ReefLifeArt.Pelican));
-            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Pelican_Ombre.png", ReefLifeArt.PelicanShadow(), TileArt.Size, Vector2.one * 0.5f);
+            SetSprites(so.FindProperty("_passer"), Volume("Pelican", 2, VolumeReefLifeArt.Pelican));
+            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Recif_Pelican_Ombre.png", VolumeReefLifeArt.PelicanShadow(), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
             so.FindProperty("_cloud").objectReferenceValue = PixelArt.Save($"{folder}/OmbreNuage.png", LakeLifeArt.CloudShadow(), TileArt.Size, Vector2.one * 0.5f);
             so.FindProperty("_clouds").intValue = 4;
             SetNightLife(so, Frames);
@@ -1800,7 +1811,14 @@ namespace FishAndChill.Editor
             }
 
             set.Palm = island.Palm;
-            set.Lilies = reef.Lilies;
+            // Coraux encore à 16 px à l'atoll (le récif a les siens en volume, Decor/Recif_Corail_*).
+            set.Lilies = new[]
+            {
+                SaveTile("Decor/Corail_0", ReefArt.Coral(0), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Decor/Corail_1", ReefArt.Coral(1), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Decor/Corail_2", ReefArt.Coral(2), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Decor/Corail_3", ReefArt.Coral(3), Vector2.one * 0.5f, TileArt.Size),
+            };
 
             var lagoon = new TransitionArt.Style
             {
@@ -4624,6 +4642,7 @@ namespace FishAndChill.Editor
             foreach (Tile t in atollTiles.Deep) entries.Add((t, new Color(0.08f, 0.34f, 0.66f)));
             foreach (Tile t in atollTiles.Sand) entries.Add((t, new Color(0.98f, 0.97f, 0.92f)));
             foreach (Tile t in atollTiles.Grass) entries.Add((t, new Color(0.30f, 0.62f, 0.30f)));
+            foreach (Tile t in atollTiles.Lilies) entries.Add((t, new Color(0.90f, 0.56f, 0.56f)));
             foreach (Tile t in skeletonTiles.Deep) entries.Add((t, new Color(0.16f, 0.24f, 0.26f)));
             foreach (Tile t in skeletonTiles.Sand) entries.Add((t, new Color(0.76f, 0.72f, 0.64f)));
             foreach (Tile t in skeletonTiles.Grass) entries.Add((t, new Color(0.58f, 0.46f, 0.34f)));

@@ -175,7 +175,10 @@
   `Editor/VolumeAmazonLifeArt` : dauphin rose, caïman, morpho, ara).
   Baie japonaise entière (`Editor/VolumeJapanArt` : mer, eau peu profonde, sable volcanique, mousse, dalles, terre, pont rouge ;
   arbres et décor de `JapanTerrainArt` à l'échelle 2 ; `Editor/VolumeJapanLifeArt` : canard mandarin, grue, pétale ;
-  les repères de `JapanLandmarkArt` l'étaient déjà). Un dessin en volume à 16 px passe à 32 px sans être
+  les repères de `JapanLandmarkArt` l'étaient déjà).
+  Grande Barrière entière (`Editor/VolumeReefArt` : mer, eau du récif, sable, brousse, piste, coraux, passerelle, fleurs,
+  laisse de mer ; `Editor/VolumeReefLifeArt` : tortue, kangourou, pélican ; papillon = morpho en volume ; arbres et
+  repères déjà en volume). Fichiers à part (`Recif_*`) : l'atoll garde ses coraux, coquillages, passerelle et tortue à 16 px. Un dessin en volume à 16 px passe à 32 px sans être
   réécrit avec `new VolumeCanvas(largeur, hauteur, 2)` (contours et volumes fins, textures au grain d'origine).
   Personnages : le propriétaire garde le pêcheur actuel à 16 px (deux essais en volume refusés, dont un corps de base
   habillé par couches : « terrifiant »). Sol et mer aussi (`Editor/VolumeGroundArt` : herbe, sable, pavés, lagon, mer du large).

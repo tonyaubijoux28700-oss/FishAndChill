@@ -80,10 +80,11 @@
   fougères arborescentes) ; **cap de granit rose** à l'est ; **maison Queenslander** sur pilotis (véranda, auvent rayé,
   toit de tôle rouge, citerne) ; **tour des sauveteurs** et drapeaux rouge et jaune sur la plage ; **barque en alu** ;
   **plateforme de plongée** amarrée sur le récif ; **piste de terre rouge** qui relie tout au ponton), à `ReefGap` = 20
-  cases à l'est de la baie, `MapSetup.BuildReef` (tuiles `ReefArt` : mer de corail, sable de silice, herbe sèche, coraux
-  aussi utilisés par l'atoll ; arbres, termitières, granit, panneau, fleurs et piste dans `ReefTerrainArt` ; repères
-  dans `ReefLandmarkArt` ; passerelle de l'atoll réutilisée, cocotiers de l'atoll en haut de plage). Arbres, termitières,
-  granit et repères solides, acacias non. `ReefGenerator` n'est plus utilisé. Vie (`BuildReefLife`, `ReefLifeArt`) : tortues de mer sous l'eau,
+  cases à l'est de la baie, `MapSetup.BuildReef` (tout en volume à 32 px : mer de corail, eau du récif, sable de silice,
+  herbe sèche, piste rouge, coraux `Decor/Recif_Corail_*`, passerelle, fleurs et laisse de mer dans `VolumeReefArt` ;
+  arbres, termitières, granit et panneau dans `ReefTerrainArt` ; repères dans `ReefLandmarkArt` ; cocotiers de l'atoll en
+  haut de plage ; l'atoll garde ses propres coraux `Decor/Corail_*` à 16 px). Arbres, termitières,
+  granit et repères solides, acacias non. `ReefGenerator` n'est plus utilisé. Vie (`BuildReefLife`, dessins en volume `VolumeReefLifeArt` → `Art/Ambient/Recif_*`, papillon = morpho en volume) : tortues de mer sous l'eau,
   kangourous sur la plage, papillons Ulysse, pélicans. **Première zone faite uniquement par la table** : 14 espèces
   dessinées par `FishArchetypes` (poisson-clown, barramundi, saumonée, requin à pointes noires, Napoléon, mérou géant
   légendaire…). Salle Grande Barrière à l'aquarium (voir Aquarium).
