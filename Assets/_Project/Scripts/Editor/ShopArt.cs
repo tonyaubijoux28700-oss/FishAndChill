@@ -3,21 +3,14 @@ using UnityEngine;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Pixel art de la boutique (16 px par case) : façade 80×64 (5 cases de large), intérieur 160×112 (10×7 cases),
-    /// comptoir 80×22, marchand 16×24 et icône 16×16 pour la minimap.
+    /// Pixel art de la boutique (16 px par case) : façade 80×64 (5 cases de large), marchand 16×24 et icône 16×16 pour
+    /// la minimap. L'intérieur et le comptoir sont en volume (<see cref="VolumeShopArt"/>).
     /// </summary>
     public static class ShopArt
     {
         public const int ExteriorWidth = 80;
         public const int ExteriorHeight = 64;
         public static readonly Vector2 ExteriorPivot = new Vector2(0.5f, 3f / ExteriorHeight);
-
-        public const int InteriorWidth = 160;
-        public const int InteriorHeight = 112;
-
-        public const int CounterWidth = 80;
-        public const int CounterHeight = 22;
-        public static readonly Vector2 CounterPivot = new Vector2(0.5f, 0f);
 
         private static Color C(float r, float g, float b, float a = 1f) => new Color(r, g, b, a);
 
@@ -157,115 +150,6 @@ namespace FishAndChill.Editor
                 PixelArt.Rect(p, x1 - 7, y0 + 1, x1 - 4, y0 + 5, C(0.95f, 0.75f, 0.35f));
                 PixelArt.Rect(p, x1 - 3, y0 + 1, x1 - 1, y0 + 4, C(0.55f, 0.85f, 0.55f));
             }
-        }
-
-        // ---------- Intérieur ----------
-
-        public static Color[,] Interior()
-        {
-            var p = new Color[InteriorWidth, InteriorHeight];
-            Color floor = C(0.62f, 0.45f, 0.30f);
-            Color floorDark = C(0.50f, 0.35f, 0.22f);
-            Color floorLight = C(0.70f, 0.52f, 0.35f);
-            Color wall = C(0.90f, 0.82f, 0.64f);
-            Color wallShade = C(0.82f, 0.73f, 0.55f);
-
-            // Parquet (planches de 6 px, joints décalés).
-            for (int y = 0; y < 72; y++)
-            {
-                for (int x = 0; x < InteriorWidth; x++)
-                {
-                    int row = y / 6;
-                    Color c = y % 6 == 0 ? floorDark : y % 6 == 5 ? floorLight : floor;
-                    if ((x + row * 23) % 40 == 0)
-                    {
-                        c = floorDark;
-                    }
-
-                    p[x, y] = c;
-                }
-            }
-
-            // Mur du fond avec lambris.
-            for (int y = 72; y < InteriorHeight; y++)
-            {
-                for (int x = 0; x < InteriorWidth; x++)
-                {
-                    p[x, y] = y < 82 ? ((x % 8 == 0) ? WoodDark : PlankDark) : (x % 16 == 0 ? wallShade : wall);
-                }
-            }
-
-            PixelArt.Rect(p, 0, 82, InteriorWidth - 1, 83, WoodDark);
-
-            // Étagères avec bocaux d'appâts et boîtes.
-            DrawShelf(p, 10, 88, 58, seed: 3);
-            DrawShelf(p, 10, 100, 58, seed: 5);
-            DrawShelf(p, 102, 88, 150, seed: 7);
-            DrawShelf(p, 102, 100, 150, seed: 9);
-
-            // Trophées : poissons montés sur planchettes.
-            PixelArt.Rect(p, 66, 92, 94, 106, WoodDark);
-            PixelArt.Rect(p, 67, 93, 93, 105, Plank);
-            DrawFishIcon(p, 76, 99, C(0.30f, 0.70f, 0.66f));
-            DrawFishIcon(p, 86, 99, C(1.00f, 0.60f, 0.25f));
-
-            // Murs latéraux.
-            PixelArt.Rect(p, 0, 0, 5, InteriorHeight - 1, WoodDark);
-            PixelArt.Rect(p, InteriorWidth - 6, 0, InteriorWidth - 1, InteriorHeight - 1, WoodDark);
-
-            // Paillasson de sortie.
-            PixelArt.Rect(p, 66, 0, 93, 7, Red);
-            PixelArt.Rect(p, 68, 2, 91, 5, C(0.95f, 0.55f, 0.30f));
-
-            // Tapis devant le comptoir.
-            PixelArt.Rect(p, 46, 30, 113, 46, C(0.20f, 0.50f, 0.55f));
-            PixelArt.Rect(p, 48, 32, 111, 44, C(0.28f, 0.62f, 0.64f));
-            for (int x = 50; x < 110; x += 6)
-            {
-                PixelArt.Rect(p, x, 37, x + 2, 39, C(0.95f, 0.85f, 0.55f));
-            }
-
-            return p;
-        }
-
-        private static void DrawShelf(Color[,] p, int x0, int y, int x1, int seed)
-        {
-            var random = new System.Random(seed);
-            PixelArt.Rect(p, x0, y, x1, y + 1, WoodDark);
-            Color[] jars = { C(0.95f, 0.75f, 0.35f), C(0.55f, 0.85f, 0.55f), C(0.85f, 0.45f, 0.40f), C(0.55f, 0.70f, 0.95f), C(0.90f, 0.88f, 0.80f) };
-            for (int x = x0 + 2; x < x1 - 4; x += 7)
-            {
-                Color jar = jars[random.Next(jars.Length)];
-                int height = 4 + random.Next(0, 4);
-                PixelArt.Rect(p, x, y + 2, x + 4, y + 1 + height, jar);
-                PixelArt.Rect(p, x + 1, y + 2 + height - 1, x + 3, y + 2 + height - 1, Color.Lerp(jar, Color.white, 0.4f));
-                PixelArt.Set(p, x, y + 2, Color.Lerp(jar, Color.black, 0.3f));
-            }
-        }
-
-        // ---------- Comptoir ----------
-
-        public static Color[,] Counter()
-        {
-            var p = new Color[CounterWidth, CounterHeight];
-            PixelArt.Rect(p, 1, 0, 78, 13, PlankDark);
-            for (int x = 1; x <= 78; x += 6)
-            {
-                PixelArt.Rect(p, x, 0, x, 13, WoodDark);
-            }
-
-            PixelArt.Rect(p, 0, 14, 79, 18, Plank);          // plateau
-            PixelArt.Rect(p, 0, 14, 79, 14, PlankLight);
-
-            // Caisse enregistreuse et poisson sur le comptoir.
-            PixelArt.Rect(p, 56, 15, 68, 21, C(0.30f, 0.32f, 0.36f));
-            PixelArt.Rect(p, 58, 18, 66, 20, C(0.55f, 0.85f, 0.60f));
-            DrawCoin(p, 20, 17);
-            DrawCoin(p, 24, 16);
-            DrawFishIcon(p, 38, 17, C(0.85f, 0.85f, 0.80f));
-
-            OutlineOpaque(p, Outline);
-            return p;
         }
 
         // ---------- Marchand ----------

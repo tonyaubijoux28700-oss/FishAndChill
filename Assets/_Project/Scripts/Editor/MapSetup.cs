@@ -3697,8 +3697,8 @@ namespace FishAndChill.Editor
         {
             const string folder = "Assets/_Project/Art/Buildings";
             Sprite exterior = PixelArt.Save($"{folder}/Boutique.png", VolumeIslandArt.ShopExterior(), VolumeCanvas.PixelsPerUnit, VolumeIslandArt.ShopPivot);
-            Sprite interior = PixelArt.Save($"{folder}/Boutique_Interieur.png", ShopArt.Interior(), TileArt.Size, Vector2.zero);
-            Sprite counter = PixelArt.Save($"{folder}/Boutique_Comptoir.png", ShopArt.Counter(), TileArt.Size, ShopArt.CounterPivot);
+            Sprite interior = PixelArt.Save($"{folder}/Boutique_Interieur.png", VolumeShopArt.Interior(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite counter = PixelArt.Save($"{folder}/Boutique_Comptoir.png", VolumeShopArt.Counter(), VolumeCanvas.PixelsPerUnit, VolumeShopArt.CounterPivot);
             Sprite merchant = PixelArt.Save("Assets/_Project/Art/Characters/Marchand.png", ShopArt.Merchant(), TileArt.Size, CharacterArt.Pivot);
 
             GameObject go = EnsureObject("Boutique", null);
