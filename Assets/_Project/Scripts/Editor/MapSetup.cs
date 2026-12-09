@@ -4277,28 +4277,28 @@ namespace FishAndChill.Editor
 
             for (int i = 0; i < 3; i++)
             {
-                set.Sand[i] = SaveTile($"Sable_{i}", TileArt.Sand(i), Vector2.one * 0.5f, TileArt.Size);
-                set.Grass[i] = SaveTile($"Herbe_{i}", TileArt.Grass(i), Vector2.one * 0.5f, TileArt.Size);
+                set.Sand[i] = SaveTile($"Sable_{i}", VolumeGroundArt.Sand(i), Vector2.one * 0.5f, VolumeGroundArt.Size);
+                set.Grass[i] = SaveTile($"Herbe_{i}", VolumeGroundArt.Grass(i), Vector2.one * 0.5f, VolumeGroundArt.Size);
             }
 
             set.Palm = SaveTile("Cocotier", VolumeIslandArt.Palm(), VolumeIslandArt.PalmPivot, VolumeCanvas.PixelsPerUnit);
 
-            // Transitions arrondies.
+            // Transitions arrondies (sol en volume, 32 px par case : VolumeGroundArt).
             var lagoon = new TransitionArt.Style
             {
-                Fill = TileArt.ShallowWater(0),
+                Fill = VolumeGroundArt.Lagoon(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.40f, 0.82f, 0.84f), InnerBlend = 0.6f,
                 OuterBand = 0.07f, OuterColor = new Color(0.24f, 0.66f, 0.74f), DitherOuter = true,
             };
             var sand = new TransitionArt.Style
             {
-                Fill = TileArt.Sand(0),
+                Fill = VolumeGroundArt.Sand(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.84f, 0.74f, 0.54f), InnerBlend = 1f, // sable mouillé
                 OuterBand = 0.07f, OuterColor = new Color(0.95f, 0.99f, 0.99f), DitherOuter = false,  // écume
             };
             var grass = new TransitionArt.Style
             {
-                Fill = TileArt.Grass(0),
+                Fill = VolumeGroundArt.Grass(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.24f, 0.50f, 0.24f), InnerBlend = 1f,      // lisière
                 OuterBand = 0.06f, OuterColor = new Color(0.40f, 0.68f, 0.34f), DitherOuter = true,   // brins
             };
@@ -4307,29 +4307,29 @@ namespace FishAndChill.Editor
             set.SandEdges = SaveEdges("Sable", sand);
             set.GrassEdges = SaveEdges("Herbe", grass);
 
-            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/Lagon_15b", TileArt.ShallowWater(1), Vector2.one * 0.5f, TileArt.Size) };
+            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/Lagon_15b", VolumeGroundArt.Lagoon(1), Vector2.one * 0.5f, VolumeGroundArt.Size) };
             set.SandFull = new[]
             {
                 set.SandEdges[15],
-                SaveTile("Bords/Sable_15b", TileArt.Sand(1), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/Sable_15c", TileArt.Sand(2), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/Sable_15b", VolumeGroundArt.Sand(1), Vector2.one * 0.5f, VolumeGroundArt.Size),
+                SaveTile("Bords/Sable_15c", VolumeGroundArt.Sand(2), Vector2.one * 0.5f, VolumeGroundArt.Size),
             };
             set.GrassFull = new[]
             {
                 set.GrassEdges[15],
-                SaveTile("Bords/Herbe_15b", TileArt.Grass(1), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/Herbe_15c", TileArt.Grass(2), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/Herbe_15b", VolumeGroundArt.Grass(1), Vector2.one * 0.5f, VolumeGroundArt.Size),
+                SaveTile("Bords/Herbe_15c", VolumeGroundArt.Grass(2), Vector2.one * 0.5f, VolumeGroundArt.Size),
             };
 
             var paving = new TransitionArt.Style
             {
-                Fill = DecorArt.Paving(0),
+                Fill = VolumeGroundArt.Paving(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.58f, 0.54f, 0.47f), InnerBlend = 1f,         // bordure de pierres
                 OuterBand = 0.06f, OuterColor = new Color(0.36f, 0.56f, 0.28f), DitherOuter = true,    // herbe foulée
             };
             set.PavingEdges = SaveEdges("Paves", paving);
             // Pavés propres presque partout ; quelques brins d'herbe entre les pierres, rarement (5 %).
-            Tile pavingGrassy = SaveTile("Bords/Paves_15b", DecorArt.Paving(1), Vector2.one * 0.5f, TileArt.Size);
+            Tile pavingGrassy = SaveTile("Bords/Paves_15b", VolumeGroundArt.Paving(1), Vector2.one * 0.5f, VolumeGroundArt.Size);
             set.PavingFull = new[] { set.PavingEdges[15], set.PavingEdges[15], pavingGrassy };
 
             CreateDecorTiles(set);
@@ -4342,7 +4342,7 @@ namespace FishAndChill.Editor
             var tiles = new Tile[16];
             for (int mask = 1; mask < 16; mask++)
             {
-                tiles[mask] = SaveTile($"Bords/{name}_{mask:00}", TransitionArt.Build(mask, style), Vector2.one * 0.5f, TileArt.Size);
+                tiles[mask] = SaveTile($"Bords/{name}_{mask:00}", TransitionArt.Build(mask, style), Vector2.one * 0.5f, style.Fill.GetLength(0));
             }
 
             return tiles;

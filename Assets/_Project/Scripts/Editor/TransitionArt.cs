@@ -13,7 +13,7 @@ namespace FishAndChill.Editor
     {
         public sealed class Style
         {
-            /// <summary>Texture de la matière (16×16, périodique).</summary>
+            /// <summary>Texture de la matière (carrée, 16 ou 32 px, périodique).</summary>
             public Color[,] Fill;
 
             /// <summary>Largeur (en unités de champ) de la bordure intérieure, et sa couleur.</summary>
@@ -31,7 +31,7 @@ namespace FishAndChill.Editor
 
         public static Color[,] Build(int mask, Style style)
         {
-            int size = TileArt.Size;
+            int size = style.Fill.GetLength(0); // 16 px (zones) ou 32 px (île principale, en volume)
             var p = new Color[size, size];
             SmoothTerrain.MaskCorners(mask, out float bl, out float br, out float tl, out float tr);
 

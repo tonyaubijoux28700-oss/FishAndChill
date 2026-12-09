@@ -13,7 +13,9 @@
     **eau du large animée** (`World/AnimatedWaterTile`, une `Tile` qui enchaîne 4 images de houle, `TileArt.DeepWater(variant,
     frame)`, `MapSetup.SaveAnimatedWater` ; île et lac) ; **reflets qui scintillent** sur l'eau autour du joueur
     (`AmbientLife._glint`, `LakeLifeArt.Glint`, ordre -17 donc seulement sur l'eau) ;
-    sable (coquillage, étoile de mer), herbe (hibiscus, frangipanier), variantes choisies par `CellHash` ;
+    sable (coquillage, étoile de mer), herbe (hibiscus, frangipanier), variantes choisies par `CellHash` ; sur l'île
+    principale, sable, herbe, pavés et lagon sont en volume à 32 px (`VolumeGroundArt`, motifs périodiques sur 32 px) ;
+    la mer du large y reste à 16 px pour l'instant ;
     cocotiers 32×40 sur la Tilemap `Décor` en tri individuel, même ordre que le joueur ;
   - tri par profondeur : Renderer2D en *Custom Axis* (0, 1, 0) — plus au nord = dessiné derrière ;
   - pêcheur 16×24, pivot **aux pieds**, 4 directions × 3 images (`CharacterArt.cs` → `Art/Characters/`), animé par `PlayerAnimator`. **Poses de pêche** (`Player/FishingPose`, `CharacterPainter.Fishing`, construites pour le joueur seul par `CharacterSprites.BuildFishing`) : canne tenue, bras levé au début du lancer, moulinet sur deux images (penché en arrière de profil), joie de face pendant la carte de prise et 1,2 s après ; choisies par `Fishing/FishingPoseRules` (testé) et posées par `FishingPrototypeView` sur `PlayerAnimator.Pose`.
@@ -161,4 +163,5 @@
   (`Editor/VillageFacadeArt`) et du magasin de cartes (`Editor/CardShopArt`) : toute l'île principale.
   Décor de l'île aussi (`Editor/VolumeDecorArt` : haies, buissons, massif, lampadaire, tonneau, caisses, panneau).
   Personnages : le propriétaire garde le pêcheur actuel à 16 px (deux essais en volume refusés, dont un corps de base
-  habillé par couches : « terrifiant »). À faire ensuite : sol et côtes, puis les autres zones.
+  habillé par couches : « terrifiant »). Sol aussi (`Editor/VolumeGroundArt` : herbe, sable, pavés, lagon).
+  À faire ensuite : côtes et mer du large, puis les autres zones.

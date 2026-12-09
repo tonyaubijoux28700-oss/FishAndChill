@@ -14,7 +14,8 @@
 - **Côtes sans angles (double grille)** : le rendu passe par 3 couches décalées d'une demi-case
   (`Rendu - Lagon`, `Rendu - Sable`, `Rendu - Herbe`) ; chaque tuile lit ses 4 coins (16 masques) et dessine une
   frontière en biseau (`SmoothTerrain`, interpolation bilinéaire, seuil 0,5) avec écume, sable mouillé, lisière.
-  Tuiles dans `Art/Tiles/Bords/` (`TransitionArt.cs`).
+  Tuiles dans `Art/Tiles/Bords/` (`TransitionArt.cs`, à la taille de la texture de remplissage : 32 px pour l'île
+  principale, 16 px ailleurs).
 - `WorldMap.IsLand` utilise **le même champ lissé** : on marche et on vise exactement selon la côte dessinée.
   Pour retoucher l'île à la main, peindre sur `Terre` puis relancer le remplissage des couches de rendu
   (à faire : un menu dédié qui ne régénère que le rendu).

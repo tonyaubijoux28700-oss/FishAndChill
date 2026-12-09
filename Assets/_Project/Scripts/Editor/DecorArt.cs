@@ -4,8 +4,8 @@ namespace FishAndChill.Editor
 {
     /// <summary>
     /// Décor qui « incruste » les bâtiments dans l'île (16 px par case, même style que les personnages :
-    /// formes rondes éclairées par paliers et contour sélectif) : pavés des parvis et chemins, et le petit rocher des
-    /// lacs. Haies, buissons, massifs, lampadaires, tonneaux, caisses et panneau sont passés en volume (<see cref="VolumeDecorArt"/>).
+    /// formes rondes éclairées par paliers et contour sélectif) : le petit rocher des lacs. Le reste
+    /// du décor de l'île est passé en volume (<see cref="VolumeDecorArt"/>, pavés : <see cref="VolumeGroundArt"/>).
     /// </summary>
     public static class DecorArt
     {
@@ -13,7 +13,6 @@ namespace FishAndChill.Editor
 
         private static readonly Color Outline = C(0.08f, 0.10f, 0.08f);
         private static readonly Color Leaf = C(0.27f, 0.60f, 0.28f);
-        private static readonly Color LeafDark = C(0.17f, 0.42f, 0.22f);
         private static readonly Color StoneGrey = C(0.66f, 0.66f, 0.64f);
 
         /// <summary>Lumière d'en haut à gauche, comme les personnages.</summary>
@@ -52,48 +51,6 @@ namespace FishAndChill.Editor
         private static Color[,] Finish(Color[,] p)
         {
             PixelArt.SelectiveOutline(p, Outline, 0.55f);
-            return p;
-        }
-
-        // ---------- Pavés ----------
-
-        /// <summary>Pavés irréguliers beige-gris (16×16, périodique) ; variante 1 avec quelques brins d'herbe.</summary>
-        public static Color[,] Paving(int variant)
-        {
-            var p = new Color[16, 16];
-            Color grout = C(0.55f, 0.52f, 0.46f);
-            Color[] stones = { C(0.82f, 0.78f, 0.70f), C(0.77f, 0.73f, 0.66f), C(0.86f, 0.83f, 0.76f) };
-
-            // Rangées de pavés de 8×5 environ, décalées d'une rangée à l'autre.
-            for (int x = 0; x < 16; x++)
-            {
-                for (int y = 0; y < 16; y++)
-                {
-                    int row = y / 4;
-                    int shifted = (x + (row % 2) * 4) % 16;
-                    int column = shifted / 8;
-                    int lx = shifted % 8;
-                    int ly = y % 4;
-                    bool joint = lx == 7 || ly == 3;
-                    if (joint)
-                    {
-                        p[x, y] = grout;
-                        continue;
-                    }
-
-                    Color stone = stones[(row * 3 + column + variant) % stones.Length];
-                    float light = ly == 2 || lx == 0 ? 1.12f : ly == 0 || lx == 6 ? 0.88f : 1f; // arêtes éclairées
-                    p[x, y] = DetailedFish.Shade(stone, light);
-                }
-            }
-
-            if (variant == 1)
-            {
-                PixelArt.Set(p, 7, 3, Leaf);
-                PixelArt.Set(p, 8, 4, LeafDark);
-                PixelArt.Set(p, 3, 11, Leaf);
-            }
-
             return p;
         }
 
