@@ -64,10 +64,11 @@
   torii et lanternes, le **mont Fuji** dressé juste derrière lui (13 cases sur 5, collines de pins à son pied, solide),
   **torii dans l'eau** dans le même axe, hameau de deux
   maisons de pêcheurs (la première est la cabane de Chiyo, où l'on entre) et une barque, **onsen** fumant, bambouseraie, érables autour du sanctuaire, cerisiers, pins noirs,
-  rochers mariés dans la mer), à `JapanGap` = 20 cases à l'est du fleuve, `MapSetup.BuildJapan` (tuiles `JapanArt` : mer,
-  sable volcanique, mousse et pétales ; arbres, lanternes `Lampadaire_ToroPierre` allumées la nuit, rochers, fleurs, dalles
-  et terre dans `JapanTerrainArt` ; repères dans `JapanLandmarkArt`). Ponton au
-  bout d'un petit chemin, vers le sud. `BayGenerator` n'est plus utilisé. Vie (`BuildJapanLife`, `JapanLifeArt`) : canards mandarins, pétales de cerisier, grues du Japon. 14 espèces
+  rochers mariés dans la mer), à `JapanGap` = 20 cases à l'est du fleuve, `MapSetup.BuildJapan` (tout en volume à 32 px :
+  mer, eau peu profonde, sable volcanique, mousse et pétales, dalles, terre du chemin et pont rouge dans `VolumeJapanArt` ;
+  arbres, lanternes `Lampadaire_ToroPierre` allumées la nuit, rochers et fleurs dans `JapanTerrainArt`, rendus à l'échelle 2 ;
+  repères dans `JapanLandmarkArt`). Ponton au
+  bout d'un petit chemin, vers le sud. `BayGenerator` n'est plus utilisé. Vie (`BuildJapanLife`, dessins en volume `VolumeJapanLifeArt` → `Art/Ambient/Baie_*`) : canards mandarins, pétales de cerisier, grues du Japon. 14 espèces
   (table des espèces, dessins `JapanFishArt`, crabe-araignée géant dans `JapanCreatureArt`), thon rouge
   légendaire. Salle Japon à l'aquarium (voir Aquarium).
 - **Grande Barrière** (5e zone, région 4, Queensland) : plan dessiné `World/ReefPlan` (90×64 cases, testé : mer de Corail

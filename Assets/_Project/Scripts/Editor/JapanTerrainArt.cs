@@ -4,8 +4,8 @@ using static FishAndChill.Editor.VolumeCanvas;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Sols et végétation de la baie redessinée (16 px par case comme le sol ; arbres dessinés avec
-    /// <see cref="VolumeCanvas"/>, y depuis le haut pendant le dessin) : dalles de pierre de l'allée, terre claire du
+    /// Sols et végétation de la baie redessinée (16 px par case ; arbres dessinés avec <see cref="VolumeCanvas"/>, y depuis
+    /// le haut pendant le dessin, et rendus à 32 px par case dans la baie grâce à leur paramètre d'échelle) : dalles de pierre de l'allée, terre claire du
     /// chemin côtier, cerisiers, pins noirs tordus, érables rouges, touffes de bambous, lanternes de pierre, rochers de la
     /// côte, iris et camélias.
     /// </summary>
@@ -75,11 +75,12 @@ namespace FishAndChill.Editor
         private static Color[,] FinishTree(VolumeCanvas cv)
         {
             Color[,] p = cv.Finish(Ink, 0.5f);
-            for (int x = 0; x < TreeWidth; x++)
+            int k = cv.Scale;
+            for (int x = 0; x < TreeWidth * k; x++)
             {
-                for (int y = 0; y < 10; y++)
+                for (int y = 0; y < 10 * k; y++)
                 {
-                    float u = (x + 0.5f - 25f) / 13f, v = (y + 0.5f - 5f) / 3.5f;
+                    float u = ((x + 0.5f) / k - 25f) / 13f, v = ((y + 0.5f) / k - 5f) / 3.5f;
                     if (u * u + v * v <= 1f && p[x, y].a < 0.01f) p[x, y] = C(0.04f, 0.10f, 0.06f, 0.38f);
                 }
             }
@@ -87,10 +88,19 @@ namespace FishAndChill.Editor
             return p;
         }
 
-        /// <summary>Cerisier en fleurs : tronc sombre qui se divise, couronne en nuages roses, fleurs blanches, pétales au sol.</summary>
-        public static Color[,] Sakura()
+        /// <summary>Pose un pixel du dessin à 16 px (pétale tombé) : un bloc de <paramref name="scale"/>² pixels.</summary>
+        private static void Set(Color[,] p, int x, int y, Color c, int scale)
         {
-            var cv = new VolumeCanvas(TreeWidth, TreeHeight);
+            for (int i = 0; i < scale; i++)
+            {
+                for (int j = 0; j < scale; j++) PixelArt.Set(p, x * scale + i, y * scale + j, c);
+            }
+        }
+
+        /// <summary>Cerisier en fleurs : tronc sombre qui se divise, couronne en nuages roses, fleurs blanches, pétales au sol. <paramref name="scale"/> 2 = rendu à 32 px par case.</summary>
+        public static Color[,] Sakura(int scale = 1)
+        {
+            var cv = new VolumeCanvas(TreeWidth, TreeHeight, scale);
             cv.Piece(Union(Capsule(24f, 50f, 23f, 32f, 2.4f), Capsule(23f, 34f, 14f, 24f, 1.5f), Capsule(24f, 34f, 34f, 22f, 1.5f)), Bark, 2f,
                 (x, y, c) => (x + y * 2) % 7 == 0 ? Darker(c, 0.75f) : c);
             Color pink = C(0.96f, 0.72f, 0.80f);
@@ -102,14 +112,14 @@ namespace FishAndChill.Editor
             cv.Piece(Union(Ellipse(24f, 18f, 15f, 10f), Ellipse(11f, 23f, 9f, 7f), Ellipse(37f, 22f, 9f, 7f), Ellipse(18f, 9f, 9f, 6f), Ellipse(31f, 10f, 9f, 6f)), pink, 6f, blossom);
             cv.Piece(Ellipse(16f, 14f, 6f, 4f), C(1f, 0.84f, 0.90f), 3f, blossom);
             Color[,] p = FinishTree(cv);
-            for (int i = 0; i < 9; i++) PixelArt.Set(p, 10 + (i * 7) % 28, 1 + (i * 3) % 7, i % 2 == 0 ? pink : C(1f, 0.92f, 0.94f));   // pétales tombés
+            for (int i = 0; i < 9; i++) Set(p, 10 + (i * 7) % 28, 1 + (i * 3) % 7, i % 2 == 0 ? pink : C(1f, 0.92f, 0.94f), scale);   // pétales tombés
             return p;
         }
 
         /// <summary>Pin noir : tronc tordu penché, plateaux de feuillage vert sombre étagés à l'horizontale.</summary>
-        public static Color[,] BlackPine(int variant)
+        public static Color[,] BlackPine(int variant, int scale = 1)
         {
-            var cv = new VolumeCanvas(TreeWidth, TreeHeight);
+            var cv = new VolumeCanvas(TreeWidth, TreeHeight, scale);
             float lean = variant == 0 ? 1f : -1f;
             cv.Piece(Union(Capsule(24f, 50f, 24f + lean * 4f, 36f, 2.4f), Capsule(24f + lean * 4f, 36f, 24f - lean * 2f, 22f, 2f), Capsule(24f - lean * 2f, 22f, 24f + lean * 6f, 10f, 1.6f),
                 Capsule(24f + lean * 3f, 32f, 24f + lean * 16f, 28f, 1.3f)), C(0.36f, 0.26f, 0.22f), 2f, (x, y, c) => (x * 3 + y) % 5 == 0 ? Darker(c, 0.7f) : c);
@@ -124,9 +134,9 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Érable du Japon : tronc fin, couronne étalée rouge vif et orangée, feuilles en étoile.</summary>
-        public static Color[,] Maple()
+        public static Color[,] Maple(int scale = 1)
         {
-            var cv = new VolumeCanvas(TreeWidth, TreeHeight);
+            var cv = new VolumeCanvas(TreeWidth, TreeHeight, scale);
             cv.Piece(Union(Capsule(24f, 50f, 24f, 30f, 1.8f), Capsule(24f, 32f, 14f, 22f, 1.2f), Capsule(24f, 32f, 34f, 22f, 1.2f)), C(0.38f, 0.28f, 0.24f), 2f);
             Color red = C(0.84f, 0.22f, 0.14f);
             System.Func<int, int, Color, Color> leaves = (x, y, c) =>
@@ -136,7 +146,7 @@ namespace FishAndChill.Editor
             };
             cv.Piece(Union(Ellipse(24f, 20f, 18f, 9f), Ellipse(12f, 24f, 9f, 6f), Ellipse(36f, 24f, 9f, 6f), Ellipse(24f, 12f, 12f, 6f)), red, 5f, leaves);
             Color[,] p = FinishTree(cv);
-            for (int i = 0; i < 7; i++) PixelArt.Set(p, 12 + (i * 5) % 24, 1 + (i * 3) % 6, i % 2 == 0 ? red : C(0.98f, 0.56f, 0.18f));
+            for (int i = 0; i < 7; i++) Set(p, 12 + (i * 5) % 24, 1 + (i * 3) % 6, i % 2 == 0 ? red : C(0.98f, 0.56f, 0.18f), scale);
             return p;
         }
 
@@ -145,9 +155,9 @@ namespace FishAndChill.Editor
         public static readonly Vector2 BambooPivot = new Vector2(16f / BambooWidth, 4f / BambooHeight);
 
         /// <summary>Touffe de bambous (32×64) : cinq tiges vert tendre à nœuds, feuilles fines en éventail.</summary>
-        public static Color[,] Bamboo(int variant)
+        public static Color[,] Bamboo(int variant, int scale = 1)
         {
-            var cv = new VolumeCanvas(BambooWidth, BambooHeight);
+            var cv = new VolumeCanvas(BambooWidth, BambooHeight, scale);
             Color cane = variant == 0 ? C(0.52f, 0.70f, 0.30f) : C(0.60f, 0.72f, 0.32f);
             float[] xs = variant == 0 ? new[] { 9f, 13f, 17f, 21f, 25f } : new[] { 8f, 12.5f, 16f, 20.5f, 24f };
             for (int i = 0; i < xs.Length; i++)
@@ -170,11 +180,11 @@ namespace FishAndChill.Editor
             }
 
             Color[,] p = cv.Finish(Ink, 0.45f);
-            for (int x = 4; x < 28; x++)
+            for (int x = 4 * scale; x < 28 * scale; x++)
             {
-                for (int y = 0; y < 7; y++)
+                for (int y = 0; y < 7 * scale; y++)
                 {
-                    float u = (x + 0.5f - 16.5f) / 11f, v = (y + 0.5f - 3.5f) / 3f;
+                    float u = ((x + 0.5f) / scale - 16.5f) / 11f, v = ((y + 0.5f) / scale - 3.5f) / 3f;
                     if (u * u + v * v <= 1f && p[x, y].a < 0.01f) p[x, y] = C(0.04f, 0.10f, 0.06f, 0.35f);
                 }
             }
@@ -189,9 +199,9 @@ namespace FishAndChill.Editor
         public static readonly Vector2 LanternPivot = new Vector2(0.5f, 2f / LanternHeight);
 
         /// <summary>Lanterne de pierre (tōrō) : socle, fût, boîte à lumière ajourée et chaude, toit recourbé, pointe.</summary>
-        public static Color[,] StoneLantern()
+        public static Color[,] StoneLantern(int scale = 1)
         {
-            var cv = new VolumeCanvas(LanternWidth, LanternHeight);
+            var cv = new VolumeCanvas(LanternWidth, LanternHeight, scale);
             Color stone = C(0.66f, 0.66f, 0.62f);
             cv.Piece(Box(3, 25, 13, 30), stone, 1.5f);
             cv.Piece(Box(6, 17, 10, 26), stone, 1.5f);
@@ -200,19 +210,21 @@ namespace FishAndChill.Editor
             cv.Piece((x, y) => y > 5 && y < 10 && Mathf.Abs(x - 8f) < 8f - (10f - y) * 0.9f + (y > 8 ? 0.5f : 0f), stone, 1.5f, (x, y, c) => (x + y) % 4 == 0 ? C(0.40f, 0.52f, 0.32f) : c);
             cv.Piece(Ellipse(8f, 4.5f, 1.6f, 2f), stone, 1f);
             Color[,] p = cv.Finish(Ink, 0.5f);
-            for (int x = 2; x < 14; x++)
+            for (int x = 2 * scale; x < 14 * scale; x++)
             {
-                if (p[x, 0].a < 0.01f) p[x, 0] = C(0.04f, 0.10f, 0.06f, 0.35f);
-                if (p[x, 1].a < 0.01f) p[x, 1] = C(0.04f, 0.10f, 0.06f, 0.35f);
+                for (int y = 0; y < 2 * scale; y++)
+                {
+                    if (p[x, y].a < 0.01f) p[x, y] = C(0.04f, 0.10f, 0.06f, 0.35f);
+                }
             }
 
             return p;
         }
 
         /// <summary>Rocher de la côte (16×16) : roche volcanique sombre, mousse et lichen clair ; <paramref name="variant"/> change la forme.</summary>
-        public static Color[,] CoastRock(int variant)
+        public static Color[,] CoastRock(int variant, int scale = 1)
         {
-            var cv = new VolumeCanvas(16, 16);
+            var cv = new VolumeCanvas(16, 16, scale);
             Color rock = C(0.36f, 0.34f, 0.36f);
             System.Func<float, float, bool> shape = variant == 0
                 ? Union(Ellipse(8f, 9f, 6.5f, 5.5f), Ellipse(5f, 11f, 4f, 3.5f))
@@ -222,9 +234,9 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Touffe de fleurs (16×16) : iris violets (0) ou camélias rouges sur feuillage sombre (1).</summary>
-        public static Color[,] Flowers(int variant)
+        public static Color[,] Flowers(int variant, int scale = 1)
         {
-            var cv = new VolumeCanvas(16, 16);
+            var cv = new VolumeCanvas(16, 16, scale);
             if (variant == 0)
             {
                 cv.Piece((x, y) => y > 4 && y < 15 && (Mathf.Abs(x - (4f + (15 - y) * 0.15f)) < 0.8f || Mathf.Abs(x - 8f) < 0.8f || Mathf.Abs(x - (12f - (15 - y) * 0.15f)) < 0.8f), C(0.30f, 0.54f, 0.26f), 1f);

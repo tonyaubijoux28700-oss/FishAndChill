@@ -1288,14 +1288,15 @@ namespace FishAndChill.Editor
             var set = new TileSet { Deep = new Tile[2], Shallow = new Tile[2], Sand = new Tile[3], Grass = new Tile[3] };
             for (int i = 0; i < 2; i++)
             {
-                set.Deep[i] = SaveAnimatedWater($"Baie_Eau_{i}", f => JapanArt.Water(TileArt.DeepWater(i, f)));
+                int variant = i;
+                set.Deep[i] = SaveAnimatedWater($"Baie_Eau_{i}", f => VolumeJapanArt.Water(variant, f));
                 set.Shallow[i] = set.Deep[i];
             }
 
             for (int i = 0; i < 3; i++)
             {
-                set.Sand[i] = SaveTile($"Baie_Sable_{i}", JapanArt.Sand(TileArt.Sand(i)), Vector2.one * 0.5f, TileArt.Size);
-                set.Grass[i] = SaveTile($"Baie_Mousse_{i}", JapanArt.Moss(TileArt.Grass(i)), Vector2.one * 0.5f, TileArt.Size);
+                set.Sand[i] = SaveTile($"Baie_Sable_{i}", VolumeJapanArt.Sand(0), Vector2.one * 0.5f, VolumeJapanArt.Size);
+                set.Grass[i] = SaveTile($"Baie_Mousse_{i}", VolumeJapanArt.Moss(0), Vector2.one * 0.5f, VolumeJapanArt.Size);
             }
 
             set.Palm = SaveTile("Sakura", JapanArt.Sakura(), JapanArt.TreePivot, TileArt.Size);
@@ -1310,19 +1311,18 @@ namespace FishAndChill.Editor
 
             var shallow = new TransitionArt.Style
             {
-                Fill = JapanArt.Water(TileArt.ShallowWater(0)),
-                InnerBand = 0.06f, InnerColor = JapanArt.Water(new Color(0.40f, 0.82f, 0.84f)), InnerBlend = 0.6f,
-                OuterBand = 0.07f, OuterColor = JapanArt.Water(new Color(0.24f, 0.66f, 0.74f)), DitherOuter = true,
+                Fill = VolumeJapanArt.Shallow(0),
+                Fade = 0.48f, InnerFade = 0.15f, // l'eau peu profonde s'efface en transparence dans la mer
             };
             var sand = new TransitionArt.Style
             {
-                Fill = JapanArt.Sand(TileArt.Sand(0)),
+                Fill = VolumeJapanArt.Sand(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.40f, 0.40f, 0.40f), InnerBlend = 1f,      // sable mouillé
                 OuterBand = 0.07f, OuterColor = new Color(0.90f, 0.94f, 0.96f), DitherOuter = false,  // écume
             };
             var moss = new TransitionArt.Style
             {
-                Fill = JapanArt.Moss(TileArt.Grass(0)),
+                Fill = VolumeJapanArt.Moss(0),
                 InnerBand = 0.06f, InnerColor = JapanArt.Moss(new Color(0.24f, 0.50f, 0.24f)), InnerBlend = 1f,
                 OuterBand = 0.06f, OuterColor = JapanArt.Moss(new Color(0.40f, 0.68f, 0.34f)), DitherOuter = true,
             };
@@ -1330,18 +1330,18 @@ namespace FishAndChill.Editor
             set.LagoonEdges = SaveEdges("BaieEau", shallow);
             set.SandEdges = SaveEdges("BaieSable", sand);
             set.GrassEdges = SaveEdges("BaieMousse", moss);
-            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/BaieEau_15b", JapanArt.Water(TileArt.ShallowWater(1)), Vector2.one * 0.5f, TileArt.Size) };
+            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/BaieEau_15b", VolumeJapanArt.Shallow(1), Vector2.one * 0.5f, VolumeJapanArt.Size) };
             set.SandFull = new[]
             {
                 set.SandEdges[15],
-                SaveTile("Bords/BaieSable_15b", JapanArt.Sand(TileArt.Sand(0)), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/BaieSable_15c", JapanArt.Sand(TileArt.Sand(1)), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/BaieSable_15b", VolumeJapanArt.Sand(1), Vector2.one * 0.5f, VolumeJapanArt.Size), // galets noirs
+                SaveTile("Bords/BaieSable_15c", VolumeJapanArt.Sand(2), Vector2.one * 0.5f, VolumeJapanArt.Size), // algue séchée
             };
             set.GrassFull = new[]
             {
                 set.GrassEdges[15],
-                SaveTile("Bords/BaieMousse_15b", JapanArt.PetalGrass(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/BaieMousse_15c", JapanArt.PetalGrass(1), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/BaieMousse_15b", VolumeJapanArt.Moss(1), Vector2.one * 0.5f, VolumeJapanArt.Size), // pétales tombés
+                SaveTile("Bords/BaieMousse_15c", VolumeJapanArt.Moss(2), Vector2.one * 0.5f, VolumeJapanArt.Size),
             };
             return set;
         }
@@ -1388,21 +1388,21 @@ namespace FishAndChill.Editor
             // Chemin côtier de terre claire, puis allée et parvis de dalles (double grille, couche des pavés).
             var earth = new TransitionArt.Style
             {
-                Fill = JapanTerrainArt.EarthFill(0),
+                Fill = VolumeJapanArt.Earth(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.58f, 0.50f, 0.40f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = JapanArt.Moss(new Color(0.30f, 0.52f, 0.26f)), DitherOuter = true,
             };
             Tile[] earthEdges = SaveEdges("BaieChemin", earth);
-            Tile[] earthFull = { earthEdges[15], SaveTile("Bords/BaieChemin_15b", JapanTerrainArt.EarthFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] earthFull = { earthEdges[15], SaveTile("Bords/BaieChemin_15b", VolumeJapanArt.Earth(1), Vector2.one * 0.5f, VolumeJapanArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Path[x, y], earthEdges, earthFull, seed + 5, false);
             var slabs = new TransitionArt.Style
             {
-                Fill = JapanTerrainArt.StoneFill(0),
+                Fill = VolumeJapanArt.Stone(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.44f, 0.44f, 0.44f), InnerBlend = 1f,
                 OuterBand = 0.05f, OuterColor = JapanArt.Moss(new Color(0.30f, 0.52f, 0.26f)), DitherOuter = true,
             };
             Tile[] slabEdges = SaveEdges("BaieDalles", slabs);
-            Tile[] slabFull = { slabEdges[15], SaveTile("Bords/BaieDalles_15b", JapanTerrainArt.StoneFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] slabFull = { slabEdges[15], SaveTile("Bords/BaieDalles_15b", VolumeJapanArt.Stone(1), Vector2.one * 0.5f, VolumeJapanArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Stone[x, y], slabEdges, slabFull, seed + 6, false);
 
             // Ponton au bout du petit chemin, vers le sud (BuildDock essaie d'abord 3 cases à droite du point donné).
@@ -1411,8 +1411,8 @@ namespace FishAndChill.Editor
             // Pont rouge sur le ruisseau : on y marche comme sur le ponton.
             if (plan.Bridge.width > 0)
             {
-                Sprite bridge = PixelArt.Save($"{TilesFolder}/Baie_PontRouge.png", JapanLandmarkArt.RedBridge(plan.Bridge.width, plan.Bridge.height), TileArt.Size,
-                    new Vector2(3f / (plan.Bridge.width * 16 + 6), 4f / (plan.Bridge.height * 16 + 8)));
+                Sprite bridge = PixelArt.Save($"{TilesFolder}/Baie_PontRouge.png", VolumeJapanArt.RedBridge(plan.Bridge.width, plan.Bridge.height), VolumeJapanArt.Size,
+                    new Vector2(6f / (plan.Bridge.width * VolumeJapanArt.Size + 12), 8f / (plan.Bridge.height * VolumeJapanArt.Size + 16)));
                 GameObject bridgeObject = EnsureObject("Pont rouge de la baie", mapRoot);
                 bridgeObject.transform.position = World(plan.Bridge.xMin, plan.Bridge.yMin);
                 SetSprite(bridgeObject, bridge, -9).spriteSortPoint = SpriteSortPoint.Center;
@@ -1476,31 +1476,33 @@ namespace FishAndChill.Editor
             Landmark("Rochers mariés", $"{TilesFolder}/Baie_RochersMaries.png", JapanLandmarkArt.WeddedRocks(), new Vector2(0.5f, 0.1f), plan.WeddedRocks.x + 0.5f, plan.WeddedRocks.y);
 
             // Lanternes de pierre (le nom contient « Lampadaire » : elles s'allument la nuit), rochers, fleurs, arbres.
-            Tile lantern = SaveTile("Decor/Lampadaire_ToroPierre", JapanTerrainArt.StoneLantern(), JapanTerrainArt.LanternPivot, TileArt.Size);
+            // Décor et arbres de JapanTerrainArt rendus à 32 px par case (échelle 2).
+            const int ppu = VolumeCanvas.PixelsPerUnit;
+            Tile lantern = SaveTile("Decor/Lampadaire_ToroPierre", JapanTerrainArt.StoneLantern(2), JapanTerrainArt.LanternPivot, ppu);
             foreach (Vector2Int l in plan.Lanterns)
             {
                 decorMap.SetTile(Cell(l.x, l.y), lantern);
                 Solid(l.x + 0.5f, l.y + 0.1f, 0.7f, 0.4f);
             }
 
-            Tile[] rocks = { SaveTile("Decor/Baie_Rocher_0", JapanTerrainArt.CoastRock(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Baie_Rocher_1", JapanTerrainArt.CoastRock(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] rocks = { SaveTile("Decor/Baie_Rocher_0", JapanTerrainArt.CoastRock(0, 2), Vector2.one * 0.5f, ppu),
+                SaveTile("Decor/Baie_Rocher_1", JapanTerrainArt.CoastRock(1, 2), Vector2.one * 0.5f, ppu) };
             foreach (Vector2Int r in plan.Rocks)
             {
                 decorMap.SetTile(Cell(r.x, r.y), rocks[(r.x + r.y) % 2]);
                 if (terrain[r.x, r.y] != TerrainType.Water) Solid(r.x + 0.5f, r.y + 0.15f, 0.8f, 0.5f);
             }
 
-            Tile[] flowers = { SaveTile("Decor/Iris", JapanTerrainArt.Flowers(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Camelias", JapanTerrainArt.Flowers(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] flowers = { SaveTile("Decor/Iris", JapanTerrainArt.Flowers(0, 2), Vector2.one * 0.5f, ppu),
+                SaveTile("Decor/Camelias", JapanTerrainArt.Flowers(1, 2), Vector2.one * 0.5f, ppu) };
             foreach (Vector2Int f in plan.Flowers) decorMap.SetTile(Cell(f.x, f.y), flowers[(f.x + f.y) % 2]);
 
-            Tile sakura = SaveTile("Baie_Cerisier", JapanTerrainArt.Sakura(), JapanTerrainArt.TreePivot, TileArt.Size);
-            Tile maple = SaveTile("Baie_Erable", JapanTerrainArt.Maple(), JapanTerrainArt.TreePivot, TileArt.Size);
-            Tile[] pines = { SaveTile("Baie_PinNoir_0", JapanTerrainArt.BlackPine(0), JapanTerrainArt.TreePivot, TileArt.Size),
-                SaveTile("Baie_PinNoir_1", JapanTerrainArt.BlackPine(1), JapanTerrainArt.TreePivot, TileArt.Size) };
-            Tile[] bamboo = { SaveTile("Baie_Bambous_0", JapanTerrainArt.Bamboo(0), JapanTerrainArt.BambooPivot, TileArt.Size),
-                SaveTile("Baie_Bambous_1", JapanTerrainArt.Bamboo(1), JapanTerrainArt.BambooPivot, TileArt.Size) };
+            Tile sakura = SaveTile("Baie_Cerisier", JapanTerrainArt.Sakura(2), JapanTerrainArt.TreePivot, ppu);
+            Tile maple = SaveTile("Baie_Erable", JapanTerrainArt.Maple(2), JapanTerrainArt.TreePivot, ppu);
+            Tile[] pines = { SaveTile("Baie_PinNoir_0", JapanTerrainArt.BlackPine(0, 2), JapanTerrainArt.TreePivot, ppu),
+                SaveTile("Baie_PinNoir_1", JapanTerrainArt.BlackPine(1, 2), JapanTerrainArt.TreePivot, ppu) };
+            Tile[] bamboo = { SaveTile("Baie_Bambous_0", JapanTerrainArt.Bamboo(0, 2), JapanTerrainArt.BambooPivot, ppu),
+                SaveTile("Baie_Bambous_1", JapanTerrainArt.Bamboo(1, 2), JapanTerrainArt.BambooPivot, ppu) };
             foreach ((Vector2Int cell, BayPlan.Plant kind) in plan.Trees)
             {
                 Tile tile = kind == BayPlan.Plant.Sakura ? sakura : kind == BayPlan.Plant.Maple ? maple
@@ -2287,6 +2289,17 @@ namespace FishAndChill.Editor
                 return sprites;
             }
 
+            Sprite[] Volume(string name, int count, System.Func<int, Color[,]> draw)
+            {
+                var sprites = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sprites[i] = PixelArt.Save($"{folder}/Baie_{name}_{i}.png", draw(i), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+                }
+
+                return sprites;
+            }
+
             GameObject go = EnsureObject("Vie de la baie", root);
             var life = go.GetComponent<AmbientLife>();
             if (life == null)
@@ -2301,14 +2314,14 @@ namespace FishAndChill.Editor
             so.FindProperty("_avoid").rectValue = new Rect(dock.xMin - 1.5f, dock.yMin - 1f, dock.width + 4f, dock.height + 2f);
             SerializedProperty swimmers = so.FindProperty("_swimmers");
             swimmers.arraySize = 1;
-            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Frames("CanardMandarin", 2, JapanLifeArt.MandarinDuck), 5, 0.5f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Volume("CanardMandarin", 2, VolumeJapanLifeArt.MandarinDuck), 5, 0.5f);
             so.FindProperty("_walkers").arraySize = 0;
-            SetSprites(so.FindProperty("_dragonfly"), Frames("PetaleSakura", 2, JapanLifeArt.Petal));
+            SetSprites(so.FindProperty("_dragonfly"), Volume("PetaleSakura", 2, VolumeJapanLifeArt.Petal));
             so.FindProperty("_dragonflies").intValue = 5;
             SetSprites(so.FindProperty("_jumpingFish"), Frames("PoissonSaute", 3, LakeLifeArt.JumpingFish));
             SetSprites(so.FindProperty("_ring"), Frames("Rond", 3, LakeLifeArt.Ring));
-            SetSprites(so.FindProperty("_passer"), Frames("Grue", 2, JapanLifeArt.Crane));
-            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Grue_Ombre.png", JapanLifeArt.CraneShadow(), TileArt.Size, Vector2.one * 0.5f);
+            SetSprites(so.FindProperty("_passer"), Volume("Grue", 2, VolumeJapanLifeArt.Crane));
+            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Baie_Grue_Ombre.png", VolumeJapanLifeArt.CraneShadow(), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
             so.FindProperty("_cloud").objectReferenceValue = PixelArt.Save($"{folder}/OmbreNuage.png", LakeLifeArt.CloudShadow(), TileArt.Size, Vector2.one * 0.5f);
             so.FindProperty("_clouds").intValue = 5;
             SetNightLife(so, Frames);
