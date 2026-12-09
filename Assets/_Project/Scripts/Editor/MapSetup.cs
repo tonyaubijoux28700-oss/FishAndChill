@@ -2427,31 +2427,31 @@ namespace FishAndChill.Editor
             var set = new TileSet { Deep = new Tile[2], Shallow = new Tile[2], Sand = new Tile[3], Grass = new Tile[3] };
             for (int i = 0; i < 2; i++)
             {
-                set.Deep[i] = SaveAnimatedWater($"Fjord_Eau_{i}", f => FjordArt.Deep(TileArt.DeepWater(i, f)));
+                int variant = i;
+                set.Deep[i] = SaveAnimatedWater($"Fjord_Eau_{i}", f => VolumeFjordArt.Deep(variant, f));
                 set.Shallow[i] = set.Deep[i];
             }
 
             for (int i = 0; i < 3; i++)
             {
-                set.Sand[i] = SaveTile($"Fjord_Galets_{i}", FjordArt.Pebbles(TileArt.Sand(i)), Vector2.one * 0.5f, TileArt.Size);
-                set.Grass[i] = SaveTile($"Fjord_Toundra_{i}", FjordArt.Tundra(TileArt.Grass(i)), Vector2.one * 0.5f, TileArt.Size);
+                set.Sand[i] = SaveTile($"Fjord_Galets_{i}", VolumeFjordArt.Pebbles(0), Vector2.one * 0.5f, VolumeFjordArt.Size);
+                set.Grass[i] = SaveTile($"Fjord_Toundra_{i}", VolumeFjordArt.Tundra(i), Vector2.one * 0.5f, VolumeFjordArt.Size);
             }
 
             var shallow = new TransitionArt.Style
             {
-                Fill = FjordArt.Shallow(TileArt.ShallowWater(0)),
-                InnerBand = 0.06f, InnerColor = FjordArt.Shallow(new Color(0.46f, 0.88f, 0.86f)), InnerBlend = 0.6f,
-                OuterBand = 0.07f, OuterColor = FjordArt.Shallow(new Color(0.24f, 0.70f, 0.80f)), DitherOuter = true,
+                Fill = VolumeFjordArt.Shallow(0),
+                Fade = 0.48f, InnerFade = 0.15f, // l'eau peu profonde s'efface en transparence dans le fjord
             };
             var pebbles = new TransitionArt.Style
             {
-                Fill = FjordArt.Pebbles(TileArt.Sand(0)),
+                Fill = VolumeFjordArt.Pebbles(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.40f, 0.42f, 0.42f), InnerBlend = 1f,     // galets mouillés
                 OuterBand = 0.07f, OuterColor = new Color(0.86f, 0.90f, 0.92f), DitherOuter = false, // écume
             };
             var tundra = new TransitionArt.Style
             {
-                Fill = FjordArt.Tundra(TileArt.Grass(0)),
+                Fill = VolumeFjordArt.Tundra(0),
                 InnerBand = 0.06f, InnerColor = FjordArt.Tundra(new Color(0.22f, 0.50f, 0.24f)), InnerBlend = 1f,
                 OuterBand = 0.06f, OuterColor = FjordArt.Tundra(new Color(0.40f, 0.70f, 0.34f)), DitherOuter = true,
             };
@@ -2459,12 +2459,12 @@ namespace FishAndChill.Editor
             set.LagoonEdges = SaveEdges("FjordEau", shallow);
             set.SandEdges = SaveEdges("FjordGalets", pebbles);
             set.GrassEdges = SaveEdges("FjordToundra", tundra);
-            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/FjordEau_15b", FjordArt.Shallow(TileArt.ShallowWater(1)), Vector2.one * 0.5f, TileArt.Size) };
+            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/FjordEau_15b", VolumeFjordArt.Shallow(1), Vector2.one * 0.5f, VolumeFjordArt.Size) };
             set.SandFull = new[]
             {
                 set.SandEdges[15],
-                SaveTile("Bords/FjordGalets_15b", FjordArt.Pebbles(TileArt.Sand(1)), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/FjordGalets_15c", FjordArt.Pebbles(TileArt.Sand(2)), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/FjordGalets_15b", VolumeFjordArt.Pebbles(1), Vector2.one * 0.5f, VolumeFjordArt.Size), // algue échouée
+                SaveTile("Bords/FjordGalets_15c", VolumeFjordArt.Pebbles(2), Vector2.one * 0.5f, VolumeFjordArt.Size), // coquille de moule
             };
             set.GrassFull = new[] { set.GrassEdges[15], set.GrassEdges[15], set.GrassEdges[15] };
             return set;
@@ -2513,12 +2513,12 @@ namespace FishAndChill.Editor
             // Chemin de gravier du village (double grille, couche des pavés).
             var path = new TransitionArt.Style
             {
-                Fill = FjordArt.PathFill(0),
+                Fill = VolumeFjordArt.Path(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.42f, 0.40f, 0.36f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = FjordArt.Tundra(new Color(0.40f, 0.66f, 0.32f)), DitherOuter = true,
             };
             Tile[] pathEdges = SaveEdges("FjordChemin", path);
-            Tile[] pathFull = { pathEdges[15], SaveTile("Bords/FjordChemin_15b", FjordArt.PathFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] pathFull = { pathEdges[15], SaveTile("Bords/FjordChemin_15b", VolumeFjordArt.Path(1), Vector2.one * 0.5f, VolumeFjordArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Path[x, y], pathEdges, pathFull, seed + 6, false);
 
             // Ponton dans l'anse, vers le sud (BuildDock essaie d'abord 3 cases à droite du point donné).
@@ -2660,6 +2660,17 @@ namespace FishAndChill.Editor
                 return sprites;
             }
 
+            Sprite[] Volume(string name, int count, System.Func<int, Color[,]> draw)
+            {
+                var sprites = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sprites[i] = PixelArt.Save($"{folder}/Fjord_{name}_{i}.png", draw(i), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+                }
+
+                return sprites;
+            }
+
             GameObject go = EnsureObject("Vie des fjords", root);
             var life = go.GetComponent<AmbientLife>();
             if (life == null) life = go.AddComponent<AmbientLife>();
@@ -2671,17 +2682,17 @@ namespace FishAndChill.Editor
             so.FindProperty("_avoid").rectValue = new Rect(dock.xMin - 1.5f, dock.yMin - 1f, dock.width + 4f, dock.height + 2f);
             SerializedProperty swimmers = so.FindProperty("_swimmers");
             swimmers.arraySize = 1;
-            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Frames("OtarieSousLEau", 2, SkeletonLifeArt.SealSwimming), 3, 0.6f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Volume("Phoque", 2, VolumeFjordLifeArt.Seal), 3, 0.6f);
             swimmers.GetArrayElementAtIndex(0).FindPropertyRelative("Order").intValue = -17; // sous l'eau
             SerializedProperty walkers = so.FindProperty("_walkers");
             walkers.arraySize = 1;
-            SetSwimmer(walkers.GetArrayElementAtIndex(0), Frames("Macareux", 2, FjordLifeArt.Puffin), 8, 0.3f);
+            SetSwimmer(walkers.GetArrayElementAtIndex(0), Volume("Macareux", 2, VolumeFjordLifeArt.Puffin), 8, 0.3f);
             SetSprites(so.FindProperty("_dragonfly"), new Sprite[0]);
             so.FindProperty("_dragonflies").intValue = 0;
             SetSprites(so.FindProperty("_jumpingFish"), Frames("PoissonSaute", 3, LakeLifeArt.JumpingFish));
             SetSprites(so.FindProperty("_ring"), Frames("Rond", 3, LakeLifeArt.Ring));
-            SetSprites(so.FindProperty("_passer"), Frames("Pygargue", 2, FjordLifeArt.Eagle));
-            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Pygargue_Ombre.png", FjordLifeArt.EagleShadow(), TileArt.Size, Vector2.one * 0.5f);
+            SetSprites(so.FindProperty("_passer"), Volume("Pygargue", 2, VolumeFjordLifeArt.Eagle));
+            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Fjord_Pygargue_Ombre.png", VolumeFjordLifeArt.EagleShadow(), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
             so.FindProperty("_cloud").objectReferenceValue = PixelArt.Save($"{folder}/OmbreNuage.png", LakeLifeArt.CloudShadow(), TileArt.Size, Vector2.one * 0.5f);
             so.FindProperty("_clouds").intValue = 5;
             SetNightLife(so, Frames);

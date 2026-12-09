@@ -134,10 +134,10 @@
   bouleaux et un **grenier au toit d'herbe** sur pilotis de pierre ; une **passerelle de bois** praticable au fond du
   fjord relie les deux rives (`FjordBridgeArea`, rangée `BridgeRow`) ; rives de galets gris, toundra, blocs de granit au
   lichen, bruyère, plaques de neige au pied des falaises). Ponton des voyages dans l'anse, vers le sud. À `FjordGap` =
-  20 cases à l'est de la Côte des Squelettes, `MapSetup.BuildFjord` (tuiles `FjordArt` : eau du fjord, galets, toundra,
-  gravier ; arbres, rochers, bruyère et neige dans `FjordTerrainArt` ; repères, passerelle, falaises et cascade dans
+  20 cases à l'est de la Côte des Squelettes, `MapSetup.BuildFjord` (tout en volume à 32 px : eau du fjord, eau froide,
+  galets, toundra, gravier dans `VolumeFjordArt` ; arbres, rochers, bruyère et neige dans `FjordTerrainArt` ; repères, passerelle, falaises et cascade dans
   `FjordLandmarkArt`). Lumière froide et bleutée (`SetGloom`), climat changeant et pluvieux. Vie (`BuildFjordLife`,
-  `FjordLifeArt`) : phoques sous l'eau, macareux sur les galets, pygargue à queue blanche qui plane. 16 espèces faites par
+  dessins en volume `VolumeFjordLifeArt` → `Art/Ambient/Fjord_*`) : phoques sous l'eau, macareux sur les galets, pygargue à queue blanche qui plane. 16 espèces faites par
   la table (`Zone` = `FjordsNorvege` : hareng, maquereau, lieu noir, églefin, plie, lompe, lingue, morue, saumon
   atlantique, sébaste du Nord, baudroie commune, calmar veiné, loup de mer, flétan, **crabe royal** mis de côté pour la plongée (dessin du crabe-araignée
   recoloré, `CreatureArt.KingCrab`), **requin du Groenland** légendaire). **Salle des fjords** à l'aquarium (8e étage,

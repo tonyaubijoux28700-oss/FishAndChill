@@ -5207,8 +5207,8 @@ MonoBehaviour:
     height: 8
   _swimmers:
   - Frames:
-    - {fileID: 21300000, guid: cc2916d2517d8ce42b41afe240009010, type: 3}
-    - {fileID: 21300000, guid: 864c231d43bbd4f45bb2ef9e5d591f43, type: 3}
+    - {fileID: 21300000, guid: b8b3899c782b2cb4e9a1eebf34b337c7, type: 3}
+    - {fileID: 21300000, guid: 6d15765c40be6034fb1984c62ee99bb1, type: 3}
     Count: 3
     Speed: 0.6
     Order: -17
@@ -5228,15 +5228,15 @@ MonoBehaviour:
   _jumpSeconds: 0.6
   _walkers:
   - Frames:
-    - {fileID: 21300000, guid: 40f1d7967efdd6f4fbf0ea9a3db6c82a, type: 3}
-    - {fileID: 21300000, guid: 9949655b851254a418a6d02f78df1d11, type: 3}
+    - {fileID: 21300000, guid: c85df5a50b722eb4e9acf3f21c1be516, type: 3}
+    - {fileID: 21300000, guid: 50792e86733f2624298539f21d0218ea, type: 3}
     Count: 8
     Speed: 0.3
     Order: 0
   _passer:
-  - {fileID: 21300000, guid: 2254963ac81063a44846a15ba83b2f98, type: 3}
-  - {fileID: 21300000, guid: fef8a615ab7e76941a50e315028dbec0, type: 3}
-  _passerShadow: {fileID: 21300000, guid: c97901dbd4f10ba44be1ab201fc3d75d, type: 3}
+  - {fileID: 21300000, guid: 7c6be51bdcc8c6a448ce21df8c8ce165, type: 3}
+  - {fileID: 21300000, guid: 35f5ad8c3f9557d4eaad4bc36f7c0bf0, type: 3}
+  _passerShadow: {fileID: 21300000, guid: f05d30105b389524784cc7c81a09c2d9, type: 3}
   _passerInterval: {x: 6, y: 14}
   _cloud: {fileID: 21300000, guid: 90834ea7bb0c08c408fdf1e97a221676, type: 3}
   _clouds: 5
@@ -7241,15 +7241,15 @@ MonoBehaviour:
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
   _tanks:
   - {fileID: 26758889}
-  - {fileID: 2046593193}
-  - {fileID: 1324183801}
-  - {fileID: 1098986844}
-  - {fileID: 1412032831}
-  - {fileID: 1088656230}
-  - {fileID: 148596318}
   - {fileID: 1574226455}
+  - {fileID: 1088656230}
   - {fileID: 360895268}
+  - {fileID: 148596318}
   - {fileID: 1244758331}
+  - {fileID: 1412032831}
+  - {fileID: 2046593193}
+  - {fileID: 1098986844}
+  - {fileID: 1324183801}
 --- !u!114 &332295287
 MonoBehaviour:
   m_ObjectHideFlags: 0
