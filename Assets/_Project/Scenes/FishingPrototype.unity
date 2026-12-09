@@ -7240,15 +7240,15 @@ MonoBehaviour:
   _camera: {fileID: 519420033}
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
   _tanks:
-  - {fileID: 26758889}
-  - {fileID: 1574226455}
-  - {fileID: 1088656230}
-  - {fileID: 360895268}
-  - {fileID: 148596318}
-  - {fileID: 1244758331}
-  - {fileID: 1412032831}
   - {fileID: 2046593193}
   - {fileID: 1098986844}
+  - {fileID: 360895268}
+  - {fileID: 1088656230}
+  - {fileID: 26758889}
+  - {fileID: 1244758331}
+  - {fileID: 148596318}
+  - {fileID: 1412032831}
+  - {fileID: 1574226455}
   - {fileID: 1324183801}
 --- !u!114 &332295287
 MonoBehaviour:
@@ -47335,8 +47335,8 @@ MonoBehaviour:
     height: 8
   _swimmers:
   - Frames:
-    - {fileID: 21300000, guid: cc2916d2517d8ce42b41afe240009010, type: 3}
-    - {fileID: 21300000, guid: 864c231d43bbd4f45bb2ef9e5d591f43, type: 3}
+    - {fileID: 21300000, guid: 7cc2fd7d9cc15724d81dd1a237edfba7, type: 3}
+    - {fileID: 21300000, guid: 596b3f7dda62b844e83b5a6dc9d6a50c, type: 3}
     Count: 4
     Speed: 0.6
     Order: -17
@@ -47356,15 +47356,15 @@ MonoBehaviour:
   _jumpSeconds: 0.6
   _walkers:
   - Frames:
-    - {fileID: 21300000, guid: 558214d303e34f6488858f1b9f4a84d4, type: 3}
-    - {fileID: 21300000, guid: 1d8fb49c1ba175c429359b06fae58d95, type: 3}
+    - {fileID: 21300000, guid: 31dc73c77354c2443b51bf34a3485dc6, type: 3}
+    - {fileID: 21300000, guid: cac170e4c9f5e794aabcd103bd971c32, type: 3}
     Count: 6
     Speed: 0.25
     Order: 0
   _passer:
-  - {fileID: 21300000, guid: b023a0377a4663e4e91db70c1351febf, type: 3}
-  - {fileID: 21300000, guid: d9272d93a0ac3de49a77244f90340ad5, type: 3}
-  _passerShadow: {fileID: 21300000, guid: a1b1e6b66bc270840a5fa401de36fd3f, type: 3}
+  - {fileID: 21300000, guid: d29edd6c3882e5146ac69fd92fb16db2, type: 3}
+  - {fileID: 21300000, guid: e1b7eca739e73a945afe46df9672cafd, type: 3}
+  _passerShadow: {fileID: 21300000, guid: 24c859d56ba715b428e33e281fa81270, type: 3}
   _passerInterval: {x: 6, y: 14}
   _cloud: {fileID: 21300000, guid: 90834ea7bb0c08c408fdf1e97a221676, type: 3}
   _clouds: 6

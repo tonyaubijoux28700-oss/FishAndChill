@@ -113,10 +113,10 @@
   rivière à sec** bordé d'**arbres morts**, **piste de 4x4** jusqu'au ponton ; **cargo échoué** à moitié ensablé (coque
   éventrée, château aux vitres brisées), **chalutier couché** dans les vagues, **squelette de baleine**, **cabane de
   prospecteur** en tôle rouillée et éolienne cassée, fûts et ancre, welwitschias, touffes sèches, os blanchis), à
-  `SkeletonGap` = 20 cases à l'est de l'atoll, `MapSetup.BuildSkeleton` (tuiles `SkeletonArt` ; décor `SkeletonTerrainArt` ;
+  `SkeletonGap` = 20 cases à l'est de l'atoll, `MapSetup.BuildSkeleton` (tout en volume à 32 px : eau, sable, graviers, lit à sec, piste, touffes et os dans `VolumeSkeletonArt` ; décor `SkeletonTerrainArt` ;
   repères `SkeletonLandmarkArt`). **Réglage sombre** : lumière grise de la zone et brume toujours présente
   (`FishingZone._ambient` / `_minimumFog`, `PrototypeSetup.SetGloom`, voir `jour-nuit-et-minimap.md`), climat très
-  brumeux (brouillard 45 %, orages). Vie (`BuildSkeletonLife`, `SkeletonLifeArt`) : otaries sur la plage et sous l'eau,
+  brumeux (brouillard 45 %, orages). Vie (`BuildSkeletonLife`, dessins en volume `VolumeSkeletonLifeArt` → `Art/Ambient/Squelettes_*`) : otaries sur la plage et sous l'eau,
   vautours, pas de papillons. 14 espèces faites par la table (`Zone` = `CoteDesSquelettes` : chinchard et pilchard du
   Cap, galjoen, tassergal, thyrsite, courbine du Benguela, merlu du Cap, poisson-sabre, baudroie, requin plat-nez, requin
   cuivre, grand requin blanc légendaire…). **Salle Côte des Squelettes** à l'aquarium (7e étage, `AquariumSkeletonArt`,

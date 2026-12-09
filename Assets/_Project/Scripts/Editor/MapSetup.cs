@@ -2019,31 +2019,31 @@ namespace FishAndChill.Editor
             var set = new TileSet { Deep = new Tile[2], Shallow = new Tile[2], Sand = new Tile[3], Grass = new Tile[3] };
             for (int i = 0; i < 2; i++)
             {
-                set.Deep[i] = SaveAnimatedWater($"Squelettes_Eau_{i}", f => SkeletonArt.Ocean(TileArt.DeepWater(i, f)));
+                int variant = i;
+                set.Deep[i] = SaveAnimatedWater($"Squelettes_Eau_{i}", f => VolumeSkeletonArt.Ocean(variant, f));
                 set.Shallow[i] = set.Deep[i];
             }
 
             for (int i = 0; i < 3; i++)
             {
-                set.Sand[i] = SaveTile($"Squelettes_Sable_{i}", SkeletonArt.Sand(TileArt.Sand(i)), Vector2.one * 0.5f, TileArt.Size);
-                set.Grass[i] = SaveTile($"Squelettes_Graviers_{i}", SkeletonArt.Gravel(TileArt.Grass(i)), Vector2.one * 0.5f, TileArt.Size);
+                set.Sand[i] = SaveTile($"Squelettes_Sable_{i}", VolumeSkeletonArt.Sand(0), Vector2.one * 0.5f, VolumeSkeletonArt.Size);
+                set.Grass[i] = SaveTile($"Squelettes_Graviers_{i}", VolumeSkeletonArt.Gravel(i == 2 ? 1 : 0), Vector2.one * 0.5f, VolumeSkeletonArt.Size);
             }
 
             var shallow = new TransitionArt.Style
             {
-                Fill = SkeletonArt.Shallow(TileArt.ShallowWater(0)),
-                InnerBand = 0.06f, InnerColor = SkeletonArt.Shallow(new Color(0.46f, 0.88f, 0.86f)), InnerBlend = 0.6f,
-                OuterBand = 0.07f, OuterColor = SkeletonArt.Shallow(new Color(0.24f, 0.70f, 0.80f)), DitherOuter = true,
+                Fill = VolumeSkeletonArt.Shallow(0),
+                Fade = 0.48f, InnerFade = 0.15f, // l'eau laiteuse s'efface en transparence dans l'océan
             };
             var sand = new TransitionArt.Style
             {
-                Fill = SkeletonArt.Sand(TileArt.Sand(0)),
+                Fill = VolumeSkeletonArt.Sand(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.58f, 0.56f, 0.50f), InnerBlend = 1f,      // sable mouillé
                 OuterBand = 0.07f, OuterColor = new Color(0.84f, 0.88f, 0.86f), DitherOuter = false,  // écume grise
             };
             var gravel = new TransitionArt.Style
             {
-                Fill = SkeletonArt.Gravel(TileArt.Grass(0)),
+                Fill = VolumeSkeletonArt.Gravel(0),
                 InnerBand = 0.06f, InnerColor = SkeletonArt.Gravel(new Color(0.22f, 0.50f, 0.24f)), InnerBlend = 1f,
                 OuterBand = 0.06f, OuterColor = SkeletonArt.Gravel(new Color(0.40f, 0.70f, 0.34f)), DitherOuter = true,
             };
@@ -2051,12 +2051,12 @@ namespace FishAndChill.Editor
             set.LagoonEdges = SaveEdges("SquelettesEau", shallow);
             set.SandEdges = SaveEdges("SquelettesSable", sand);
             set.GrassEdges = SaveEdges("SquelettesGraviers", gravel);
-            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/SquelettesEau_15b", SkeletonArt.Shallow(TileArt.ShallowWater(1)), Vector2.one * 0.5f, TileArt.Size) };
+            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/SquelettesEau_15b", VolumeSkeletonArt.Shallow(1), Vector2.one * 0.5f, VolumeSkeletonArt.Size) };
             set.SandFull = new[]
             {
                 set.SandEdges[15],
-                SaveTile("Bords/SquelettesSable_15b", SkeletonArt.Sand(TileArt.Sand(1)), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/SquelettesSable_15c", SkeletonArt.Sand(TileArt.Sand(2)), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/SquelettesSable_15b", VolumeSkeletonArt.Sand(1), Vector2.one * 0.5f, VolumeSkeletonArt.Size),
+                SaveTile("Bords/SquelettesSable_15c", VolumeSkeletonArt.Sand(2), Vector2.one * 0.5f, VolumeSkeletonArt.Size),
             };
             set.GrassFull = new[] { set.GrassEdges[15], set.GrassEdges[15], set.GrassEdges[15] };
             return set;
@@ -2104,21 +2104,21 @@ namespace FishAndChill.Editor
             // Lit de rivière à sec puis piste de 4x4 (double grille, couche des pavés).
             var riverbed = new TransitionArt.Style
             {
-                Fill = SkeletonTerrainArt.RiverbedFill(0),
+                Fill = VolumeSkeletonArt.Riverbed(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.56f, 0.54f, 0.50f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = SkeletonArt.Gravel(new Color(0.40f, 0.66f, 0.32f)), DitherOuter = true,
             };
             Tile[] bedEdges = SaveEdges("SquelettesLitSec", riverbed);
-            Tile[] bedFull = { bedEdges[15], SaveTile("Bords/SquelettesLitSec_15b", SkeletonTerrainArt.RiverbedFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] bedFull = { bedEdges[15], SaveTile("Bords/SquelettesLitSec_15b", VolumeSkeletonArt.Riverbed(1), Vector2.one * 0.5f, VolumeSkeletonArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Riverbed[x, y], bedEdges, bedFull, seed + 5, false);
             var track = new TransitionArt.Style
             {
-                Fill = SkeletonTerrainArt.TrackFill(0),
+                Fill = VolumeSkeletonArt.Track(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.40f, 0.36f, 0.30f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = SkeletonArt.Gravel(new Color(0.40f, 0.66f, 0.32f)), DitherOuter = true,
             };
             Tile[] trackEdges = SaveEdges("SquelettesPiste", track);
-            Tile[] trackFull = { trackEdges[15], SaveTile("Bords/SquelettesPiste_15b", SkeletonTerrainArt.TrackFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] trackFull = { trackEdges[15], SaveTile("Bords/SquelettesPiste_15b", VolumeSkeletonArt.Track(1), Vector2.one * 0.5f, VolumeSkeletonArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Track[x, y], trackEdges, trackFull, seed + 6, false);
 
             // Ponton au bout de la piste, vers le sud (BuildDock essaie d'abord 3 cases à droite du point donné).
@@ -2179,8 +2179,8 @@ namespace FishAndChill.Editor
             Tile[] deadTrees = { SaveTile("Squelettes_ArbreMort_0", SkeletonTerrainArt.DeadTree(0), SkeletonTerrainArt.TreePivot, VolumeCanvas.PixelsPerUnit),
                 SaveTile("Squelettes_ArbreMort_1", SkeletonTerrainArt.DeadTree(1), SkeletonTerrainArt.TreePivot, VolumeCanvas.PixelsPerUnit) };
             Tile welwitschia = SaveTile("Decor/Welwitschia", SkeletonTerrainArt.Welwitschia(), SkeletonTerrainArt.WelwitschiaPivot, VolumeCanvas.PixelsPerUnit);
-            Tile[] tufts = { SaveTile("Decor/Squelettes_Touffe_0", SkeletonTerrainArt.Tuft(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Squelettes_Touffe_1", SkeletonTerrainArt.Tuft(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] tufts = { SaveTile("Decor/Squelettes_Touffe_0", VolumeSkeletonArt.Tuft(0), Vector2.one * 0.5f, VolumeCanvas.PixelsPerUnit),
+                SaveTile("Decor/Squelettes_Touffe_1", VolumeSkeletonArt.Tuft(1), Vector2.one * 0.5f, VolumeCanvas.PixelsPerUnit) };
             foreach ((Vector2Int cell, SkeletonPlan.Plant kind, int variant) in plan.Plants)
             {
                 switch (kind)
@@ -2194,8 +2194,8 @@ namespace FishAndChill.Editor
                 }
             }
 
-            Tile[] bones = { SaveTile("Decor/Squelettes_Crane", SkeletonTerrainArt.Bones(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Squelettes_Os", SkeletonTerrainArt.Bones(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] bones = { SaveTile("Decor/Squelettes_Crane", VolumeSkeletonArt.Bones(0), Vector2.one * 0.5f, VolumeCanvas.PixelsPerUnit),
+                SaveTile("Decor/Squelettes_Os", VolumeSkeletonArt.Bones(1), Vector2.one * 0.5f, VolumeCanvas.PixelsPerUnit) };
             foreach (Vector2Int b in plan.Bones) decorMap.SetTile(Cell(b.x, b.y), bones[(b.x + b.y) % 2]);
 
             return dock;
@@ -2217,6 +2217,17 @@ namespace FishAndChill.Editor
                 return sprites;
             }
 
+            Sprite[] SkeletonVolume(string name, int count, System.Func<int, Color[,]> draw)
+            {
+                var sprites = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sprites[i] = PixelArt.Save($"{folder}/Squelettes_{name}_{i}.png", draw(i), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+                }
+
+                return sprites;
+            }
+
             GameObject go = EnsureObject("Vie de la Côte des Squelettes", root);
             var life = go.GetComponent<AmbientLife>();
             if (life == null) life = go.AddComponent<AmbientLife>();
@@ -2228,17 +2239,17 @@ namespace FishAndChill.Editor
             so.FindProperty("_avoid").rectValue = new Rect(dock.xMin - 1.5f, dock.yMin - 1f, dock.width + 4f, dock.height + 2f);
             SerializedProperty swimmers = so.FindProperty("_swimmers");
             swimmers.arraySize = 1;
-            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Frames("OtarieSousLEau", 2, SkeletonLifeArt.SealSwimming), 4, 0.6f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(0), SkeletonVolume("OtarieSousLEau", 2, VolumeSkeletonLifeArt.SealSwimming), 4, 0.6f);
             swimmers.GetArrayElementAtIndex(0).FindPropertyRelative("Order").intValue = -17; // sous l'eau
             SerializedProperty walkers = so.FindProperty("_walkers");
             walkers.arraySize = 1;
-            SetSwimmer(walkers.GetArrayElementAtIndex(0), Frames("Otarie", 2, SkeletonLifeArt.Seal), 6, 0.25f);
+            SetSwimmer(walkers.GetArrayElementAtIndex(0), SkeletonVolume("Otarie", 2, VolumeSkeletonLifeArt.Seal), 6, 0.25f);
             SetSprites(so.FindProperty("_dragonfly"), new Sprite[0]);
             so.FindProperty("_dragonflies").intValue = 0;
             SetSprites(so.FindProperty("_jumpingFish"), Frames("PoissonSaute", 3, LakeLifeArt.JumpingFish));
             SetSprites(so.FindProperty("_ring"), Frames("Rond", 3, LakeLifeArt.Ring));
-            SetSprites(so.FindProperty("_passer"), Frames("Vautour", 2, SkeletonLifeArt.Vulture));
-            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Vautour_Ombre.png", SkeletonLifeArt.VultureShadow(), TileArt.Size, Vector2.one * 0.5f);
+            SetSprites(so.FindProperty("_passer"), SkeletonVolume("Vautour", 2, VolumeSkeletonLifeArt.Vulture));
+            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Squelettes_Vautour_Ombre.png", VolumeSkeletonLifeArt.VultureShadow(), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
             so.FindProperty("_cloud").objectReferenceValue = PixelArt.Save($"{folder}/OmbreNuage.png", LakeLifeArt.CloudShadow(), TileArt.Size, Vector2.one * 0.5f);
             so.FindProperty("_clouds").intValue = 6;
             SetNightLife(so, Frames);
