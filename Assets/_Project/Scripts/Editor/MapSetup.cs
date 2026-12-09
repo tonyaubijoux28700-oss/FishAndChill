@@ -1800,41 +1800,41 @@ namespace FishAndChill.Editor
             var set = new TileSet { Deep = new Tile[2], Shallow = new Tile[2], Sand = new Tile[3], Grass = new Tile[3] };
             for (int i = 0; i < 2; i++)
             {
-                set.Deep[i] = SaveAnimatedWater($"Atoll_Eau_{i}", f => AtollArt.Ocean(TileArt.DeepWater(i, f)));
+                int variant = i;
+                set.Deep[i] = SaveAnimatedWater($"Atoll_Eau_{i}", f => VolumeAtollArt.Ocean(variant, f));
                 set.Shallow[i] = set.Deep[i];
             }
 
             for (int i = 0; i < 3; i++)
             {
-                set.Sand[i] = SaveTile($"Atoll_Sable_{i}", AtollArt.Sand(TileArt.Sand(i)), Vector2.one * 0.5f, TileArt.Size);
-                set.Grass[i] = SaveTile($"Atoll_Herbe_{i}", AtollArt.Green(TileArt.Grass(i)), Vector2.one * 0.5f, TileArt.Size);
+                set.Sand[i] = SaveTile($"Atoll_Sable_{i}", VolumeAtollArt.Sand(0), Vector2.one * 0.5f, VolumeAtollArt.Size);
+                set.Grass[i] = SaveTile($"Atoll_Herbe_{i}", VolumeAtollArt.Green(i), Vector2.one * 0.5f, VolumeAtollArt.Size);
             }
 
             set.Palm = island.Palm;
-            // Coraux encore à 16 px à l'atoll (le récif a les siens en volume, Decor/Recif_Corail_*).
+            // Coraux en volume, les mêmes dessins que le récif (fichiers à part).
             set.Lilies = new[]
             {
-                SaveTile("Decor/Corail_0", ReefArt.Coral(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Corail_1", ReefArt.Coral(1), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Corail_2", ReefArt.Coral(2), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Corail_3", ReefArt.Coral(3), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Decor/Corail_0", VolumeReefArt.Coral(0), Vector2.one * 0.5f, VolumeReefArt.Size),
+                SaveTile("Decor/Corail_1", VolumeReefArt.Coral(1), Vector2.one * 0.5f, VolumeReefArt.Size),
+                SaveTile("Decor/Corail_2", VolumeReefArt.Coral(2), Vector2.one * 0.5f, VolumeReefArt.Size),
+                SaveTile("Decor/Corail_3", VolumeReefArt.Coral(3), Vector2.one * 0.5f, VolumeReefArt.Size),
             };
 
             var lagoon = new TransitionArt.Style
             {
-                Fill = AtollArt.Lagoon(TileArt.ShallowWater(0)),
-                InnerBand = 0.06f, InnerColor = AtollArt.Lagoon(new Color(0.46f, 0.92f, 0.88f)), InnerBlend = 0.6f,
-                OuterBand = 0.07f, OuterColor = AtollArt.Lagoon(new Color(0.24f, 0.70f, 0.80f)), DitherOuter = true,
+                Fill = VolumeAtollArt.Lagoon(0),
+                Fade = 0.48f, InnerFade = 0.15f, // le lagon s'efface en transparence dans l'océan
             };
             var sand = new TransitionArt.Style
             {
-                Fill = AtollArt.Sand(TileArt.Sand(0)),
+                Fill = VolumeAtollArt.Sand(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.84f, 0.84f, 0.80f), InnerBlend = 1f,      // sable mouillé
                 OuterBand = 0.07f, OuterColor = new Color(0.96f, 0.99f, 1.00f), DitherOuter = false,  // écume
             };
             var green = new TransitionArt.Style
             {
-                Fill = AtollArt.Green(TileArt.Grass(0)),
+                Fill = VolumeAtollArt.Green(0),
                 InnerBand = 0.06f, InnerColor = AtollArt.Green(new Color(0.22f, 0.50f, 0.24f)), InnerBlend = 1f,
                 OuterBand = 0.06f, OuterColor = AtollArt.Green(new Color(0.40f, 0.70f, 0.34f)), DitherOuter = true,
             };
@@ -1842,12 +1842,12 @@ namespace FishAndChill.Editor
             set.LagoonEdges = SaveEdges("AtollLagon", lagoon);
             set.SandEdges = SaveEdges("AtollSable", sand);
             set.GrassEdges = SaveEdges("AtollHerbe", green);
-            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/AtollLagon_15b", AtollArt.Lagoon(TileArt.ShallowWater(1)), Vector2.one * 0.5f, TileArt.Size) };
+            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/AtollLagon_15b", VolumeAtollArt.Lagoon(1), Vector2.one * 0.5f, VolumeAtollArt.Size) };
             set.SandFull = new[]
             {
                 set.SandEdges[15],
-                SaveTile("Bords/AtollSable_15b", AtollArt.Sand(TileArt.Sand(1)), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/AtollSable_15c", AtollArt.Sand(TileArt.Sand(2)), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/AtollSable_15b", VolumeAtollArt.Sand(1), Vector2.one * 0.5f, VolumeAtollArt.Size), // coquillage
+                SaveTile("Bords/AtollSable_15c", VolumeAtollArt.Sand(2), Vector2.one * 0.5f, VolumeAtollArt.Size), // étoile de mer
             };
             set.GrassFull = new[] { set.GrassEdges[15], set.GrassEdges[15], set.GrassEdges[15] };
             return set;
@@ -1895,12 +1895,12 @@ namespace FishAndChill.Editor
             // Chemin de sable corallien à travers la cocoteraie (double grille, couche des pavés).
             var coralSand = new TransitionArt.Style
             {
-                Fill = AtollTerrainArt.PathFill(0),
+                Fill = VolumeAtollArt.Path(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.84f, 0.80f, 0.70f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = AtollArt.Green(new Color(0.40f, 0.66f, 0.32f)), DitherOuter = true,
             };
             Tile[] pathEdges = SaveEdges("AtollChemin", coralSand);
-            Tile[] pathFull = { pathEdges[15], SaveTile("Bords/AtollChemin_15b", AtollTerrainArt.PathFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] pathFull = { pathEdges[15], SaveTile("Bords/AtollChemin_15b", VolumeAtollArt.Path(1), Vector2.one * 0.5f, VolumeAtollArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Path[x, y], pathEdges, pathFull, seed + 5, false);
 
             // Ponton des voyages au bout du chemin, vers le sud (BuildDock essaie d'abord 3 cases à droite du point donné).
@@ -1910,7 +1910,7 @@ namespace FishAndChill.Editor
             AtollJetty.Clear();
             void Boardwalk(string name, string file, RectInt r)
             {
-                Sprite sprite = PixelArt.Save($"{TilesFolder}/{file}.png", AtollLandmarkArt.Boardwalk(r.width, r.height), TileArt.Size, new Vector2(0f, 6f / (r.height * 16 + 6)));
+                Sprite sprite = PixelArt.Save($"{TilesFolder}/{file}.png", VolumeReefArt.Boardwalk(r.width, r.height), VolumeReefArt.Size, new Vector2(0f, 12f / (r.height * VolumeReefArt.Size + 12)));
                 GameObject go = EnsureObject(name, mapRoot);
                 go.transform.position = World(r.xMin, r.yMin);
                 SetSprite(go, sprite, -9).spriteSortPoint = SpriteSortPoint.Center;
@@ -1957,7 +1957,7 @@ namespace FishAndChill.Editor
             MinimapBlocks.Add((new Rect(bounds.xMin + plan.Dhoni.x + 0.5f - 2f, bounds.yMin + plan.Dhoni.y + 0.1f, 4f, 0.8f), new Color(0.62f, 0.42f, 0.26f), false));
 
             // Torches de bambou (le nom contient « Lampadaire » : elles s'allument la nuit).
-            Tile torch = SaveTile("Decor/Lampadaire_TorcheAtoll", AtollLandmarkArt.Torch(), AtollLandmarkArt.TorchPivot, TileArt.Size);
+            Tile torch = SaveTile("Decor/Lampadaire_TorcheAtoll", VolumeAtollArt.Torch(), VolumeAtollArt.TorchPivot, VolumeCanvas.PixelsPerUnit);
             foreach (Vector2Int t in plan.Torches)
             {
                 decorMap.SetTile(Cell(t.x, t.y), torch);
@@ -1998,11 +1998,11 @@ namespace FishAndChill.Editor
                 if (kind != AtollPlan.Plant.Bush) obstacles.Add(TownLayout.PalmFootprint(World(cell.x + 0.5f, cell.y + 0.5f)));
             }
 
-            Tile[] flowers = { SaveTile("Decor/Hibiscus", AtollTerrainArt.Flowers(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Ipomee", AtollTerrainArt.Flowers(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] flowers = { SaveTile("Decor/Hibiscus", VolumeAtollArt.Flowers(0), Vector2.one * 0.5f, VolumeAtollArt.Size),
+                SaveTile("Decor/Ipomee", VolumeAtollArt.Flowers(1), Vector2.one * 0.5f, VolumeAtollArt.Size) };
             foreach (Vector2Int f in plan.Flowers) decorMap.SetTile(Cell(f.x, f.y), flowers[(f.x + f.y) % 2]);
-            Tile[] shells = { SaveTile("Decor/Atoll_Coquillages", AtollTerrainArt.Shells(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/Atoll_CorailBlanchi", AtollTerrainArt.Shells(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] shells = { SaveTile("Decor/Atoll_Coquillages", VolumeReefArt.Shells(0), Vector2.one * 0.5f, VolumeReefArt.Size),
+                SaveTile("Decor/Atoll_CorailBlanchi", VolumeReefArt.Shells(1), Vector2.one * 0.5f, VolumeReefArt.Size) };
             foreach (Vector2Int s in plan.Shells) decorMap.SetTile(Cell(s.x, s.y), shells[(s.x + s.y) % 2]);
 
             return dock;
@@ -2261,6 +2261,18 @@ namespace FishAndChill.Editor
                 return sprites;
             }
 
+            // Dessins en volume, partagés avec l'île (Mahana_*) et le récif (Recif_*) : mêmes fichiers, redessinés à l'identique.
+            Sprite[] Volume(string file, int count, System.Func<int, Color[,]> draw)
+            {
+                var sprites = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sprites[i] = PixelArt.Save($"{folder}/{file}_{i}.png", draw(i), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+                }
+
+                return sprites;
+            }
+
             GameObject go = EnsureObject("Vie de l'atoll", root);
             var life = go.GetComponent<AmbientLife>();
             if (life == null) life = go.AddComponent<AmbientLife>();
@@ -2272,19 +2284,19 @@ namespace FishAndChill.Editor
             so.FindProperty("_avoid").rectValue = new Rect(dock.xMin - 1.5f, dock.yMin - 1f, dock.width + 4f, dock.height + 2f);
             SerializedProperty swimmers = so.FindProperty("_swimmers");
             swimmers.arraySize = 2;
-            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Frames("Raie", 2, MahanaLifeArt.Ray), 4, 0.45f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Volume("Mahana_Raie", 2, VolumeIslandLifeArt.Ray), 4, 0.45f);
             swimmers.GetArrayElementAtIndex(0).FindPropertyRelative("Order").intValue = -17; // sous l'eau
-            SetSwimmer(swimmers.GetArrayElementAtIndex(1), Frames("TortueDeMer", 2, ReefLifeArt.SeaTurtle), 3, 0.4f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(1), Volume("Recif_TortueDeMer", 2, VolumeReefLifeArt.SeaTurtle), 3, 0.4f);
             swimmers.GetArrayElementAtIndex(1).FindPropertyRelative("Order").intValue = -17;
             SerializedProperty walkers = so.FindProperty("_walkers");
             walkers.arraySize = 1;
-            SetSwimmer(walkers.GetArrayElementAtIndex(0), Frames("BernardLErmite", 2, MahanaLifeArt.HermitCrab), 4, 0.3f);
-            SetSprites(so.FindProperty("_dragonfly"), Frames("Papillon", 2, MahanaLifeArt.Butterfly));
+            SetSwimmer(walkers.GetArrayElementAtIndex(0), Volume("Mahana_BernardLermite", 2, VolumeIslandLifeArt.HermitCrab), 4, 0.3f);
+            SetSprites(so.FindProperty("_dragonfly"), Volume("Mahana_Papillon", 2, VolumeIslandLifeArt.Butterfly));
             so.FindProperty("_dragonflies").intValue = 3;
-            SetSprites(so.FindProperty("_jumpingFish"), Frames("PoissonVolant", 3, MahanaLifeArt.FlyingFish));
+            SetSprites(so.FindProperty("_jumpingFish"), Volume("Mahana_PoissonVolant", 3, VolumeIslandLifeArt.FlyingFish));
             SetSprites(so.FindProperty("_ring"), Frames("Rond", 3, LakeLifeArt.Ring));
-            SetSprites(so.FindProperty("_passer"), Frames("Fregate", 2, MahanaLifeArt.Frigatebird));
-            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Fregate_Ombre.png", MahanaLifeArt.FrigatebirdShadow(), TileArt.Size, Vector2.one * 0.5f);
+            SetSprites(so.FindProperty("_passer"), Volume("Mahana_Fregate", 2, VolumeIslandLifeArt.Frigatebird));
+            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Mahana_Fregate_Ombre.png", VolumeIslandLifeArt.FrigatebirdShadow(), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
             so.FindProperty("_cloud").objectReferenceValue = PixelArt.Save($"{folder}/OmbreNuage.png", LakeLifeArt.CloudShadow(), TileArt.Size, Vector2.one * 0.5f);
             so.FindProperty("_clouds").intValue = 3;
             SetNightLife(so, Frames);
