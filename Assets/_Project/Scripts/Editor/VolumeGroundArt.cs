@@ -21,7 +21,7 @@ namespace FishAndChill.Editor
         private static void Set(Color[,] p, int x, int y, Color c) => p[Wrap(x), Wrap(y)] = c;
 
         /// <summary>Bruit doux périodique sur 32 px (entre -1 et 1), pour des plaques de teinte.</summary>
-        private static float Patches(int x, int y, int seed)
+        internal static float Patches(int x, int y, int seed)
         {
             float a = Mathf.PI * 2f / Size;
             return (Mathf.Sin((x + seed * 3) * a) * Mathf.Cos((y - seed) * a)
@@ -29,7 +29,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Petite boule éclairée d'en haut à gauche (fleur, galet, coquillage), avec une ombre portée au sol.</summary>
-        private static void Ball(Color[,] p, float cx, float cy, float rx, float ry, Color color, bool shadow = true)
+        internal static void Ball(Color[,] p, float cx, float cy, float rx, float ry, Color color, bool shadow = true)
         {
             if (shadow)
             {
@@ -118,7 +118,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Fleur à cinq pétales ronds éclairés, cœur coloré.</summary>
-        private static void Flower(Color[,] p, int x, int y, Color petal, Color heart)
+        internal static void Flower(Color[,] p, int x, int y, Color petal, Color heart)
         {
             for (int i = 0; i < 5; i++)
             {

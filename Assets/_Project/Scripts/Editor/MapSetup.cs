@@ -568,39 +568,41 @@ namespace FishAndChill.Editor
 
         // ---------- Lac d'Annecy et pontons ----------
 
-        /// <summary>Tuiles du lac : celles de l'île recolorées (eau alpine, galets, prés) et des sapins.</summary>
+        /// <summary>Tuiles du lac en volume (32 px) : eau calme, hauts-fonds, galets, pré alpin, sapins, roseaux, nénuphars, rochers.</summary>
         private static TileSet CreateLakeTiles()
         {
+            // Sol en volume à 32 px (VolumeLakeArt) : eau calme, galets, pré alpin, sapins.
+            int ppu = VolumeLakeArt.Size;
             var set = new TileSet { Deep = new Tile[2], Shallow = new Tile[2], Sand = new Tile[3], Grass = new Tile[3] };
             for (int i = 0; i < 2; i++)
             {
-                set.Deep[i] = SaveAnimatedWater($"Lac_Eau_{i}", f => LakeArt.Water(TileArt.DeepWater(i, f)));
+                int variant = i;
+                set.Deep[i] = SaveAnimatedWater($"Lac_Eau_{i}", f => VolumeLakeArt.Water(variant, f));
                 set.Shallow[i] = set.Deep[i];
             }
 
             for (int i = 0; i < 3; i++)
             {
-                set.Sand[i] = SaveTile($"Lac_Galets_{i}", LakeArt.Gravel(TileArt.Sand(i)), Vector2.one * 0.5f, TileArt.Size);
-                set.Grass[i] = SaveTile($"Lac_Pre_{i}", LakeArt.Meadow(TileArt.Grass(i)), Vector2.one * 0.5f, TileArt.Size);
+                set.Sand[i] = SaveTile($"Lac_Galets_{i}", VolumeLakeArt.Gravel(i), Vector2.one * 0.5f, ppu);
+                set.Grass[i] = SaveTile($"Lac_Pre_{i}", VolumeLakeArt.Meadow(0), Vector2.one * 0.5f, ppu);
             }
 
-            set.Palm = SaveTile("Sapin", LakeArt.Pine(), LakeArt.PinePivot, TileArt.Size);
+            set.Palm = SaveTile("Sapin", VolumeLakeArt.Pine(), VolumeLakeArt.TreePivot, ppu);
 
             var shallow = new TransitionArt.Style
             {
-                Fill = LakeArt.Water(TileArt.ShallowWater(0)),
-                InnerBand = 0.06f, InnerColor = LakeArt.Water(new Color(0.40f, 0.82f, 0.84f)), InnerBlend = 0.6f,
-                OuterBand = 0.07f, OuterColor = LakeArt.Water(new Color(0.24f, 0.66f, 0.74f)), DitherOuter = true,
+                Fill = VolumeLakeArt.Shallow(0),
+                Fade = 0.48f, InnerFade = 0.15f, // les hauts-fonds s'effacent en transparence dans l'eau profonde
             };
             var gravel = new TransitionArt.Style
             {
-                Fill = LakeArt.Gravel(TileArt.Sand(0)),
+                Fill = VolumeLakeArt.Gravel(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.38f, 0.39f, 0.38f), InnerBlend = 1f,      // galets mouillés
-                OuterBand = 0.07f, OuterColor = new Color(0.78f, 0.86f, 0.88f), DitherOuter = false,  // clapot
+                OuterBand = 0.07f, OuterColor = new Color(0.78f, 0.88f, 0.88f), DitherOuter = false,  // clapot
             };
             var meadow = new TransitionArt.Style
             {
-                Fill = LakeArt.Meadow(TileArt.Grass(0)),
+                Fill = VolumeLakeArt.Meadow(0),
                 InnerBand = 0.06f, InnerColor = LakeArt.Meadow(new Color(0.24f, 0.50f, 0.24f)), InnerBlend = 1f,
                 OuterBand = 0.06f, OuterColor = LakeArt.Meadow(new Color(0.40f, 0.68f, 0.34f)), DitherOuter = true,
             };
@@ -608,24 +610,25 @@ namespace FishAndChill.Editor
             set.LagoonEdges = SaveEdges("LacEau", shallow);
             set.SandEdges = SaveEdges("LacGalets", gravel);
             set.GrassEdges = SaveEdges("LacPre", meadow);
-            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/LacEau_15b", LakeArt.Water(TileArt.ShallowWater(1)), Vector2.one * 0.5f, TileArt.Size) };
+            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/LacEau_15b", VolumeLakeArt.Shallow(1), Vector2.one * 0.5f, ppu) };
             set.SandFull = new[]
             {
                 set.SandEdges[15],
-                SaveTile("Bords/LacGalets_15b", LakeArt.Gravel(TileArt.Sand(1)), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/LacGalets_15c", LakeArt.Gravel(TileArt.Sand(2)), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/LacGalets_15b", VolumeLakeArt.Gravel(1), Vector2.one * 0.5f, ppu),
+                SaveTile("Bords/LacGalets_15c", VolumeLakeArt.Gravel(2), Vector2.one * 0.5f, ppu),
             };
             set.GrassFull = new[]
             {
                 set.GrassEdges[15],
-                SaveTile("Bords/LacPre_15b", LakeArt.FlowerMeadow(0), Vector2.one * 0.5f, TileArt.Size), // gentianes
-                SaveTile("Bords/LacPre_15c", LakeArt.FlowerMeadow(1), Vector2.one * 0.5f, TileArt.Size), // marguerites
+                SaveTile("Bords/LacPre_15b", VolumeLakeArt.Meadow(1), Vector2.one * 0.5f, ppu), // gentianes
+                SaveTile("Bords/LacPre_15c", VolumeLakeArt.Meadow(2), Vector2.one * 0.5f, ppu), // marguerites
             };
 
             // Décor du lac : roseaux au bord de l'eau, nénuphars, rochers.
-            set.Reeds = new[] { SaveTile("Decor/Roseaux_0", LakeArt.Reeds(0), new Vector2(0.5f, 0.17f), TileArt.Size), SaveTile("Decor/Roseaux_1", LakeArt.Reeds(1), new Vector2(0.5f, 0.17f), TileArt.Size) };
-            set.Lilies = new[] { SaveTile("Decor/Nenuphar_0", LakeArt.Lily(0), Vector2.one * 0.5f, TileArt.Size), SaveTile("Decor/Nenuphar_1", LakeArt.Lily(1), Vector2.one * 0.5f, TileArt.Size), SaveTile("Decor/Nenuphar_2", LakeArt.Lily(2), Vector2.one * 0.5f, TileArt.Size) };
-            set.Rocks = new[] { SaveTile("Decor/Lac_Rocher_0", LakeArt.Gravel(DecorArt.Rock(0)), new Vector2(0.5f, 0.4f), TileArt.Size), SaveTile("Decor/Lac_Rocher_1", DecorArt.Rock(1), new Vector2(0.5f, 0.4f), TileArt.Size) };
+            set.Reeds = new[] { SaveTile("Decor/Roseaux_0", VolumeLakeArt.Reeds(0), new Vector2(0.5f, 8f / 48f), ppu), SaveTile("Decor/Roseaux_1", VolumeLakeArt.Reeds(1), new Vector2(0.5f, 8f / 48f), ppu) };
+            set.Lilies = new[] { SaveTile("Decor/Nenuphar_0", VolumeLakeArt.Lily(0), Vector2.one * 0.5f, ppu), SaveTile("Decor/Nenuphar_1", VolumeLakeArt.Lily(1), Vector2.one * 0.5f, ppu), SaveTile("Decor/Nenuphar_2", VolumeLakeArt.Lily(2), Vector2.one * 0.5f, ppu) };
+            Vector2 rockPivot = new Vector2(0.5f, 0.4f / (VolumeIslandArt.RockHeight / (float)ppu));
+            set.Rocks = new[] { SaveTile("Decor/Lac_Rocher_0", LakeArt.Gravel(VolumeIslandArt.Rock(0)), rockPivot, ppu), SaveTile("Decor/Lac_Rocher_1", VolumeIslandArt.Rock(1), rockPivot, ppu) };
             return set;
         }
 
@@ -709,6 +712,17 @@ namespace FishAndChill.Editor
                 return sprites;
             }
 
+            Sprite[] Volume(string name, int count, System.Func<int, Color[,]> draw)
+            {
+                var sprites = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sprites[i] = PixelArt.Save($"{folder}/Lac_{name}_{i}.png", draw(i), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+                }
+
+                return sprites;
+            }
+
             GameObject go = EnsureObject("Vie du lac", root);
             var life = go.GetComponent<AmbientLife>();
             if (life == null)
@@ -723,10 +737,10 @@ namespace FishAndChill.Editor
             so.FindProperty("_avoid").rectValue = new Rect(dock.xMin - 1.5f, dock.yMin - 1f, dock.width + 4f, dock.height + 2f);
             SerializedProperty swimmers = so.FindProperty("_swimmers");
             swimmers.arraySize = 2;
-            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Frames("Cygne", 2, LakeLifeArt.Swan), 3, 0.35f);
-            SetSwimmer(swimmers.GetArrayElementAtIndex(1), Frames("Canard", 2, LakeLifeArt.Duck), 6, 0.6f);
-            SetSprites(so.FindProperty("_dragonfly"), Frames("Libellule", 2, LakeLifeArt.Dragonfly));
-            SetSprites(so.FindProperty("_jumpingFish"), Frames("PoissonSaute", 3, LakeLifeArt.JumpingFish));
+            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Volume("Cygne", 2, VolumeLakeLifeArt.Swan), 3, 0.35f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(1), Volume("Canard", 2, VolumeLakeLifeArt.Duck), 6, 0.6f);
+            SetSprites(so.FindProperty("_dragonfly"), Volume("Libellule", 2, VolumeLakeLifeArt.Dragonfly));
+            SetSprites(so.FindProperty("_jumpingFish"), Volume("PoissonSaute", 3, VolumeLakeLifeArt.JumpingFish));
             SetSprites(so.FindProperty("_ring"), Frames("Rond", 3, LakeLifeArt.Ring));
             so.FindProperty("_cloud").objectReferenceValue = PixelArt.Save($"{folder}/OmbreNuage.png", LakeLifeArt.CloudShadow(), TileArt.Size, Vector2.one * 0.5f);
             SetNightLife(so, Frames);
@@ -879,25 +893,25 @@ namespace FishAndChill.Editor
             // Chemin de terre battue (double grille, sur la couche des pavés de l'île).
             var dirt = new TransitionArt.Style
             {
-                Fill = LakeTerrainArt.DirtFill(0),
+                Fill = VolumeLakeArt.Dirt(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.50f, 0.37f, 0.24f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = LakeArt.Meadow(new Color(0.30f, 0.52f, 0.26f)), DitherOuter = true,
             };
             Tile[] dirtEdges = SaveEdges("LacChemin", dirt);
-            Tile[] dirtFull = { dirtEdges[15], SaveTile("Bords/LacChemin_15b", LakeTerrainArt.DirtFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] dirtFull = { dirtEdges[15], SaveTile("Bords/LacChemin_15b", VolumeLakeArt.Dirt(1), Vector2.one * 0.5f, VolumeLakeArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Path[x, y], dirtEdges, dirtFull, seed + 5, false);
 
             // Falaise au pied des montagnes (couche « Rendu - Falaises », au-dessus du sol) et cascade animée.
             Tilemap cliffLayer = EnsureTilemap(mapRoot, "Rendu - Falaises", -10, TilemapRenderer.Mode.Chunk);
             cliffLayer.ClearAllTiles();
             cliffLayer.transform.localPosition = Vector3.zero;
-            var cliffTop = SaveTile("Lac_Falaise_Haut", LakeTerrainArt.CliffTop(LakeArt.Meadow(TileArt.Grass(0))), Vector2.one * 0.5f, TileArt.Size);
+            var cliffTop = SaveTile("Lac_Falaise_Haut", VolumeLakeArt.CliffTop(), Vector2.one * 0.5f, VolumeLakeArt.Size);
             var faces = new Tile[3];
             var bases = new Tile[3];
             for (int i = 0; i < 3; i++)
             {
-                faces[i] = SaveTile($"Lac_Falaise_Paroi_{i}", LakeTerrainArt.CliffFace(i), Vector2.one * 0.5f, TileArt.Size);
-                bases[i] = SaveTile($"Lac_Falaise_Pied_{i}", LakeTerrainArt.CliffBase(i), Vector2.one * 0.5f, TileArt.Size);
+                faces[i] = SaveTile($"Lac_Falaise_Paroi_{i}", VolumeLakeArt.CliffFace(i), Vector2.one * 0.5f, VolumeLakeArt.Size);
+                bases[i] = SaveTile($"Lac_Falaise_Pied_{i}", VolumeLakeArt.CliffBase(i), Vector2.one * 0.5f, VolumeLakeArt.Size);
             }
 
             var waterfall = new Tile[3, 3];
@@ -906,7 +920,7 @@ namespace FishAndChill.Editor
                 for (int r = 0; r < 3; r++)
                 {
                     int column = c, row = r;
-                    waterfall[c, r] = SaveAnimatedWater($"Lac_Cascade_{c}_{r}", f => LakeTerrainArt.Waterfall(column, row, f));
+                    waterfall[c, r] = SaveAnimatedWater($"Lac_Cascade_{c}_{r}", f => VolumeLakeArt.Waterfall(column, row, f));
                 }
             }
 
@@ -944,7 +958,7 @@ namespace FishAndChill.Editor
             // Passerelle sur le torrent : on y marche comme sur le ponton.
             if (plan.Bridge.width > 0)
             {
-                Sprite bridge = PixelArt.Save($"{TilesFolder}/Lac_Passerelle.png", LakeLandmarkArt.Bridge(plan.Bridge.width, plan.Bridge.height), TileArt.Size, new Vector2(0f, 2f / (plan.Bridge.height * 16 + 4)));
+                Sprite bridge = PixelArt.Save($"{TilesFolder}/Lac_Passerelle.png", VolumeLakeArt.Bridge(plan.Bridge.width, plan.Bridge.height), VolumeLakeArt.Size, new Vector2(0f, 4f / (plan.Bridge.height * VolumeLakeArt.Size + 8)));
                 GameObject bridgeObject = EnsureObject("Passerelle du lac", mapRoot);
                 bridgeObject.transform.position = World(plan.Bridge.xMin, plan.Bridge.yMin);
                 SetSprite(bridgeObject, bridge, -9).spriteSortPoint = SpriteSortPoint.Center;
@@ -978,13 +992,13 @@ namespace FishAndChill.Editor
                 MinimapBlocks.Add((new Rect(foot.x - 5f, foot.y, 10f, 6f), new Color(0.52f, 0.54f, 0.60f), true));
             }
 
-            Tile[] flowerClumps = { SaveTile("Lac_Fleurs_0", LakeTerrainArt.FlowerClump(0), new Vector2(0.5f, 1f / 16f), TileArt.Size),
-                SaveTile("Lac_Fleurs_1", LakeTerrainArt.FlowerClump(1), new Vector2(0.5f, 1f / 16f), TileArt.Size),
-                SaveTile("Lac_Fleurs_2", LakeTerrainArt.FlowerClump(2), new Vector2(0.5f, 1f / 16f), TileArt.Size) };
-            Tile[] broadleaves = { SaveTile("Lac_Hetre", LakeTerrainArt.Broadleaf(0), LakeTerrainArt.TreePivot, TileArt.Size),
-                SaveTile("Lac_Bouleau", LakeTerrainArt.Broadleaf(1), LakeTerrainArt.TreePivot, TileArt.Size) };
-            Tile[] tallGrass = { SaveTile("Lac_HerbesHautes_0", LakeTerrainArt.TallGrass(0), new Vector2(0.5f, 1f / 16f), TileArt.Size),
-                SaveTile("Lac_HerbesHautes_1", LakeTerrainArt.TallGrass(1), new Vector2(0.5f, 1f / 16f), TileArt.Size) };
+            Tile[] flowerClumps = { SaveTile("Lac_Fleurs_0", VolumeLakeArt.FlowerClump(0), new Vector2(0.5f, 2f / 32f), VolumeLakeArt.Size),
+                SaveTile("Lac_Fleurs_1", VolumeLakeArt.FlowerClump(1), new Vector2(0.5f, 2f / 32f), VolumeLakeArt.Size),
+                SaveTile("Lac_Fleurs_2", VolumeLakeArt.FlowerClump(2), new Vector2(0.5f, 2f / 32f), VolumeLakeArt.Size) };
+            Tile[] broadleaves = { SaveTile("Lac_Hetre", VolumeLakeArt.Broadleaf(0), VolumeLakeArt.TreePivot, VolumeLakeArt.Size),
+                SaveTile("Lac_Bouleau", VolumeLakeArt.Broadleaf(1), VolumeLakeArt.TreePivot, VolumeLakeArt.Size) };
+            Tile[] tallGrass = { SaveTile("Lac_HerbesHautes_0", VolumeLakeArt.TallGrass(0), new Vector2(0.5f, 2f / 32f), VolumeLakeArt.Size),
+                SaveTile("Lac_HerbesHautes_1", VolumeLakeArt.TallGrass(1), new Vector2(0.5f, 2f / 32f), VolumeLakeArt.Size) };
             for (int y = 1; y < height - 1; y++)
             {
                 for (int x = 1; x < width - 1; x++)

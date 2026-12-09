@@ -169,6 +169,8 @@
   (`Editor/VillageFacadeArt`) et du magasin de cartes (`Editor/CardShopArt`) : toute l'île principale.
   Décor de l'île aussi (`Editor/VolumeDecorArt` : haies, buissons, massif, lampadaire, tonneau, caisses, panneau).
   Animaux de l'île aussi (`Editor/VolumeIslandLifeArt` : raie, poisson volant, papillon, bernard-l'ermite, frégate).
+  Lac d'Annecy entier (`Editor/VolumeLakeArt` : eau calme, galets, pré alpin, chemin, falaise, cascade, passerelle,
+  sapin, hêtre, bouleau, roseaux, nénuphars, fleurs ; `Editor/VolumeLakeLifeArt` : cygne, colvert, libellule, poisson qui saute).
   Personnages : le propriétaire garde le pêcheur actuel à 16 px (deux essais en volume refusés, dont un corps de base
   habillé par couches : « terrifiant »). Sol et mer aussi (`Editor/VolumeGroundArt` : herbe, sable, pavés, lagon, mer du large).
   À faire ensuite : les autres zones, une par une.

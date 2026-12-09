@@ -33,13 +33,12 @@
   (80×60 cases : montagnes enneigées au nord sur un plateau inaccessible, falaise, cascade animée et torrent franchi par
   une passerelle praticable, lac en trois bassins, presqu'île avec chalet savoyard, îlot et son sapin, rive de galets,
   chemin de terre qui fait le tour, prairie fleurie, forêts de sapins mêlés de hêtres et bouleaux), à `LakeGap` = 200 cases
-  à l'est de l'île (au-delà des intérieurs), construit par `MapSetup.BuildLake` dans les mêmes Tilemaps (tuiles de l'île
-  recolorées par `LakeArt` ; falaise, cascade, chemin, fleurs, feuillus dans `LakeTerrainArt` ; chalet, montagnes et
-  passerelle dans `LakeLandmarkArt`). 13 espèces : 11 poissons (`AnnecyFishArt` + `ExtraFishArt`), écrevisse signal et grenouille rieuse
+  à l'est de l'île (au-delà des intérieurs), construit par `MapSetup.BuildLake` dans les mêmes Tilemaps (tout en volume à 32 px :
+  sol, eau, falaise, cascade, passerelle, arbres et plantes dans `VolumeLakeArt` ; chalet et montagnes dans `LakeLandmarkArt`). 13 espèces : 11 poissons (`AnnecyFishArt` + `ExtraFishArt`), écrevisse signal et grenouille rieuse
   (`FreshwaterCreatureArt`). Sur place, **pêche seulement** (aquarium et marchand à Mahana).
   **Décor** (`BuildLake`) : roseaux sur la rive au bord de l'eau, nénuphars à 2-4 cases du bord, rochers solides,
   prés fleuris (gentianes, marguerites ; `LakeArt`). **Vie** (`World/AmbientLife`, objet « Vie du lac », dessins
-  `LakeLifeArt` → `Art/Ambient/`) : cygnes et canards qui nagent en eau libre (hors ponton), libellules autour du
+  en volume `VolumeLakeLifeArt` → `Art/Ambient/Lac_*` ; les autres zones gardent `LakeLifeArt` à 16 px) : cygnes et canards qui nagent en eau libre (hors ponton), libellules autour du
   joueur, poissons qui sautent près de lui avec un rond dans l'eau, ombres de nuages qui dérivent ; ne tourne que
   dans sa région (`WorldMap.RegionBounds`), purement décoratif. Calculs dans `AmbientMath` (testés).
   **Vie de l'île** (même `AmbientLife`, objet « Vie de l'île », `MapSetup.BuildIslandLife`, dessins en volume à 32 px
