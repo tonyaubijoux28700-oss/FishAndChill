@@ -168,6 +168,27 @@ namespace FishAndChill.Editor
                 }
             }
 
+            // Deux guirlandes de fanions aux couleurs des raretés sous l'avant-toit.
+            float Garland(float x) => 69f + 5f * Mathf.Sin((x < 80f ? x - 14f : x - 100f) / 46f * Mathf.PI);
+            cv.Piece((x, y) => x > 14 && x < 146 && (x < 60 || x > 100) && Mathf.Abs(y - Garland(x)) < 0.6f, WoodDark, 0.5f, null, 0.4f);
+            for (int i = 0; i < 12; i++)
+            {
+                float fx = 19f + i * 11f, fy = Garland(fx);
+                if (fx > 60 && fx < 100) continue;
+                Color flag = CardColors[(i + 1) % CardColors.Length];
+                cv.Piece((x, y) => y > fy && y < fy + 7f && Mathf.Abs(x - fx) < (fy + 7f - y) * 0.45f, flag, 1.2f);
+            }
+
+            // Étoiles dorées autour des cartes de l'enseigne.
+            foreach ((float sx, float sy, float r) in new[] { (48f, 30f, 7f), (114f, 26f, 6f), (56f, 10f, 5f), (106f, 8f, 4.5f) })
+            {
+                cv.Piece((x, y) => Mathf.Pow(Mathf.Abs(x - sx) / r, 0.5f) + Mathf.Pow(Mathf.Abs(y - sy) / r, 0.5f) < 1f, C(1f, 0.88f, 0.42f), 1.5f);
+            }
+
+            // Pot de lavande à droite de la porte.
+            cv.Piece((x, y) => y > 132 && y < 143 && Mathf.Abs(x - 106f) < 5.5f - (y - 132f) * 0.12f, Plum, 2.5f, (x, y, c) => y == 134 ? Gold : c);
+            cv.Piece(Ellipse(106f, 128f, 6f, 6f), C(0.36f, 0.64f, 0.32f), 3f, (x, y, c) => (x + y) % 3 == 0 ? Violet : c);
+
             Color[,] p = cv.Finish(C(0.10f, 0.08f, 0.14f));
 
             // Ombre au sol et paillasson prune sous la porte (y depuis le bas).

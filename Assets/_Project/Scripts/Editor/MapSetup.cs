@@ -3604,7 +3604,7 @@ namespace FishAndChill.Editor
         private static readonly int[] VillagerLooks = { 0, 1, 3 };
 
         /// <summary>
-        /// Une maison d'habitant : façade sur l'île (<see cref="VillageArt"/>), pièce hors de l'île (<see cref="HomeArt"/>)
+        /// Une maison d'habitant : façade sur l'île (<see cref="VillageFacadeArt"/>), pièce hors de l'île (<see cref="HomeArt"/>)
         /// avec ses habitants debout ; meubles et habitants infranchissables.
         /// </summary>
         private static void BuildVillagerHouse(int index, Vector3 position, Vector2 interiorOrigin, WorldMap map, PlayerMovement player, CameraFollow follow,
@@ -3614,7 +3614,7 @@ namespace FishAndChill.Editor
             PixelArt.EnsureFolder(folder);
             int ppu = VolumeCanvas.PixelsPerUnit;
             int look = lookOverride >= 0 ? lookOverride : VillagerLooks[index % VillagerLooks.Length];
-            Sprite facade = facadeOverride != null ? facadeOverride : PixelArt.Save($"{folder}/Maison_{look}_0.png", VillageArt.House(look), ppu, VillageArt.Pivot);
+            Sprite facade = facadeOverride != null ? facadeOverride : PixelArt.Save($"{folder}/Maison_{look}_0.png", VillageFacadeArt.House(look), ppu, VillageFacadeArt.Pivot);
             Sprite interior = PixelArt.Save($"{folder}/Maison_{look}_Interieur.png", HomeArt.Interior(look), ppu, Vector2.zero);
 
             GameObject go = EnsureObject($"Maison d'habitant {index + 1}", null);

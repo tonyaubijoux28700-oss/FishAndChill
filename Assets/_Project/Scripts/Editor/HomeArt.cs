@@ -4,7 +4,7 @@ using static FishAndChill.Editor.VolumeCanvas;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Intérieurs des maisons d'habitants (<see cref="VillageArt"/>), style en volume (32 px par case), 288×224 px
+    /// Intérieurs des maisons d'habitants (<see cref="VillageFacadeArt"/>), style en volume (32 px par case), 288×224 px
     /// (9×7 cases) : le mobilier est peint contre le mur du fond et dans les coins, le milieu de la pièce reste libre.
     /// 0 cabane du pêcheur (planches bleu-gris, poêle, filet, trophée, tonneaux, table au poisson grillé),
     /// 1 maison pastel (carrelage, canapé, bibliothèque, jouets de l'enfant, table fleurie),

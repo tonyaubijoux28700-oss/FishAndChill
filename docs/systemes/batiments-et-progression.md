@@ -318,8 +318,8 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   volume) : **en haut de l'île**, à droite de la tour de l'aquarium (`MapSetup` : site cherché autour du centre + (10, 19),
   après les maisons d'habitants, à 8 cases des autres bâtiments et jamais dans la colonne de la tour, qui monte à 20
   cases au-dessus de sa porte et le cacherait ; chemin, cour pavée, deux lampadaires et massifs par `TownLayout`),
-  icône sur la minicarte. Façade bleu nuit à filets dorés, toit d'ardoise prune, enseigne en éventail de trois cartes,
-  vitrines de cartes épinglées. Intérieur 11×8 (au-dessus de la grotte de Chiyo, hors de l'île) : rayon de classeurs,
+  icône sur la minicarte. Façade bleu nuit à filets dorés, toit d'ardoise prune, enseigne en éventail de trois cartes
+  entourée d'étoiles dorées, vitrines de cartes épinglées, guirlandes de fanions aux couleurs des raretés, pot de lavande. Intérieur 11×8 (au-dessus de la grotte de Chiyo, hors de l'île) : rayon de classeurs,
   mur de cartes encadrées, affiche de booster, table de jeu à tapis vert ; comptoir vitré plein de boosters et vendeuse
   (`CharacterArt.CardKeeper` : chignon, lunettes rondes dorées, sweat prune) en sprites à part.
   - **Cartes** (`Collection/CardCatalog`, généré par `Editor/CardSetup` dans `Data/Cartes/Catalogue_Cartes.asset`) : une

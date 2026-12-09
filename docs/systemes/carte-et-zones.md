@@ -200,20 +200,23 @@
   caisses de la boutique, panneau indicateur, buissons et rochers. Les cocotiers évitent tout ça (`Result.Reserved`).
   **Décor et troncs de cocotiers sont solides** : leur pied (`TownLayout.Footprint` / `PalmFootprint`) est enregistré
   dans `WorldMap._staticObstacles` à la génération ; `CanStandAt` teste la boîte du joueur contre chaque obstacle.
-- **Maisons des habitants** (`World/VillagerHouseBuilding`, façades `Editor/VillageArt` 128×128 px, intérieurs
+- **Maisons des habitants** (`World/VillagerHouseBuilding`, façades `Editor/VillageFacadeArt` 128×128 px, intérieurs
   `Editor/HomeArt` 288×224 px = 9×7 cases, style en volume) : **trois**, éparpillées aux coins libres de l'île par
   `MapSetup.FindVillagerSite` (départs nord-ouest, nord-est, sud-est ; 14 cases au moins de l'aquarium, 12 des autres
   bâtiments, 22 entre elles), posées par `MapSetup.BuildVillagerHouse` (modèles `VillagerLooks` = 0, 1, 3). On y entre
   comme dans les autres bâtiments ; pièces hors de l'île, espacées de 14 cases (la caméra voit plus haut qu'une pièce de
   7 cases). Meubles peints dans le décor, pieds infranchissables (`HomeArt.Obstacles` → `_furniture`), habitants
   debout chez eux la nuit (`HomeArt.Residents`, objets « Habitant id ») :
-  - cabane du pêcheur (planches bleues, toit de palmes) : poêle, poisson empaillé, filet, bouée, tonneaux, table au
-    poisson grillé ; **le vieux pêcheur** (ciré jaune, bonnet à pompon, barbe grise) ;
-  - maison pastel (enduit pêche, tuiles) : canapé, bibliothèque, table fleurie, jouets ; **la maman** (robe rouge à
+  - cabane du pêcheur (façade : planches bleues délavées, toit de palmes à faîtage lié, filet à flotteurs sous l'avant-toit,
+    volets rouille, casier à crabes, rames, bouée, canne, lanterne de marin, mouette sur le toit ; dedans : poêle, poisson empaillé, filet, bouée, tonneaux, table au
+    poisson grillé) ; **le vieux pêcheur** (ciré jaune, bonnet à pompon, barbe grise) ;
+  - maison pastel (façade : enduit pêche, tuiles rondes, oeil-de-boeuf, porte en arc sous un fronton, jardinières, ballon,
+    seau et pelle, cerf-volant coincé sur le toit, bougainvillée ; dedans : canapé, bibliothèque, table fleurie, jouets) ; **la maman** (robe rouge à
     fleurs, hibiscus) et **l'enfant** (t-shirt rayé) ;
-  - chaumière de pierre : cheminée et chaudron, fauteuil à bascule, petit lit à courtepointe, chat endormi ; **la
+  - chaumière de pierre (façade : moellons variés, lucarne éclairée dans le chaume, porte ronde à pentures, dentelle,
+    roses trémières, arrosoir, lierre, chat sur la marche ; dedans : cheminée et chaudron, fauteuil à bascule, petit lit à courtepointe, chat endormi) ; **la
     grand-mère** (chignon blanc, lunettes, gilet violet).
-  Leur vie (balade, retour le soir, dialogues) : voir « Habitants » dans `batiments-et-progression.md`. `VillageArt` a aussi la maison jaune à véranda (modèle 2) et une maison pastel
-  lavande (`tint` 1), pas encore posées. Chaque maison a sa petite cour pavée, un chemin vers le pavé le plus proche
+  Leur vie (balade, retour le soir, dialogues) : voir « Habitants » dans `batiments-et-progression.md`.
+  Chaque maison a sa petite cour pavée, un chemin vers le pavé le plus proche
   (`TownLayout.PavePaths`) et un buisson à côté (`DecorateVillagers`).
 
