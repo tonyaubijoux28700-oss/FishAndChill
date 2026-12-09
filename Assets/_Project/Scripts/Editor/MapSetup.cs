@@ -648,6 +648,17 @@ namespace FishAndChill.Editor
                 return sprites;
             }
 
+            Sprite[] Volume(string name, int count, System.Func<int, Color[,]> draw)
+            {
+                var sprites = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sprites[i] = PixelArt.Save($"{folder}/Mahana_{name}_{i}.png", draw(i), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+                }
+
+                return sprites;
+            }
+
             GameObject go = EnsureObject("Vie de l'île", root);
             var life = go.GetComponent<AmbientLife>();
             if (life == null)
@@ -662,20 +673,20 @@ namespace FishAndChill.Editor
             so.FindProperty("_avoid").rectValue = new Rect(dock.xMin - 1.5f, dock.yMin - 1f, dock.width + 4f, dock.height + 2f);
             SerializedProperty swimmers = so.FindProperty("_swimmers");
             swimmers.arraySize = 1;
-            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Frames("Raie", 2, MahanaLifeArt.Ray), 4, 0.45f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Volume("Raie", 2, VolumeIslandLifeArt.Ray), 4, 0.45f);
             swimmers.GetArrayElementAtIndex(0).FindPropertyRelative("Order").intValue = -17; // sous l'eau
             SerializedProperty walkers = so.FindProperty("_walkers");
             walkers.arraySize = 1;
-            SetSwimmer(walkers.GetArrayElementAtIndex(0), Frames("BernardLermite", 2, MahanaLifeArt.HermitCrab), 7, 0.35f);
-            SetSprites(so.FindProperty("_dragonfly"), Frames("Papillon", 2, MahanaLifeArt.Butterfly));
+            SetSwimmer(walkers.GetArrayElementAtIndex(0), Volume("BernardLermite", 2, VolumeIslandLifeArt.HermitCrab), 7, 0.35f);
+            SetSprites(so.FindProperty("_dragonfly"), Volume("Papillon", 2, VolumeIslandLifeArt.Butterfly));
             so.FindProperty("_dragonflies").intValue = 2;
-            SetSprites(so.FindProperty("_jumpingFish"), Frames("PoissonVolant", 3, MahanaLifeArt.FlyingFish));
+            SetSprites(so.FindProperty("_jumpingFish"), Volume("PoissonVolant", 3, VolumeIslandLifeArt.FlyingFish));
             SetSprites(so.FindProperty("_ring"), Frames("Rond", 3, LakeLifeArt.Ring));
             so.FindProperty("_jumpLength").floatValue = 3f;   // le poisson volant plane loin
             so.FindProperty("_jumpHeight").floatValue = 0.9f;
             so.FindProperty("_jumpSeconds").floatValue = 1.1f;
-            SetSprites(so.FindProperty("_passer"), Frames("Fregate", 2, MahanaLifeArt.Frigatebird));
-            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Fregate_Ombre.png", MahanaLifeArt.FrigatebirdShadow(), TileArt.Size, Vector2.one * 0.5f);
+            SetSprites(so.FindProperty("_passer"), Volume("Fregate", 2, VolumeIslandLifeArt.Frigatebird));
+            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Mahana_Fregate_Ombre.png", VolumeIslandLifeArt.FrigatebirdShadow(), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
             so.FindProperty("_cloud").objectReferenceValue = PixelArt.Save($"{folder}/OmbreNuage.png", LakeLifeArt.CloudShadow(), TileArt.Size, Vector2.one * 0.5f);
             so.FindProperty("_clouds").intValue = 5;
             SetNightLife(so, Frames);
