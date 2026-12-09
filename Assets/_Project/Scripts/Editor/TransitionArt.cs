@@ -29,11 +29,14 @@ namespace FishAndChill.Editor
             public bool DitherOuter;
 
             /// <summary>
-            /// Dégradé (en unités de champ de part et d'autre de la frontière, 0 = aucun) : une teinte à mi-chemin entre la
-            /// matière et <see cref="OuterColor"/>, de plus en plus dense en trame ordonnée en approchant de la frontière,
-            /// puis de plus en plus clairsemée au-delà ; aucune ligne nette. Remplace le liseré et la bordure intérieure.
+            /// Fondu en transparence (en unités de champ, 0 = aucun) : la matière s'efface jusqu'à
+            /// <see cref="Fade"/> au-delà de la frontière et commence à s'effacer <see cref="InnerFade"/> avant elle.
+            /// L'opacité monte par paliers de 1/8 tramés (pas de ligne nette) jusqu'à <see cref="MaxAlpha"/> ; la couche du
+            /// dessous (la houle animée) reste visible à travers. Remplace le liseré et la bordure intérieure.
             /// </summary>
             public float Fade;
+            public float InnerFade;
+            public float MaxAlpha = 1f;
         }
 
         /// <summary>Seuils de trame ordonnée 4×4 (Bayer), entre 0 et 1.</summary>
@@ -57,33 +60,29 @@ namespace FishAndChill.Editor
                     float f = SmoothTerrain.Field(bl, br, tl, tr, u, v);
                     const float t = SmoothTerrain.Threshold;
 
+                    if (style.Fade > 0f)
+                    {
+                        float alpha = style.MaxAlpha * Mathf.Clamp01((f - (t - style.Fade)) / (style.Fade + style.InnerFade));
+                        alpha = Mathf.Floor(alpha * 8f + Bayer[(x % 4) * 4 + y % 4]) / 8f; // paliers tramés
+                        if (alpha > 0f)
+                        {
+                            Color c = style.Fill[x, y];
+                            c.a = Mathf.Min(alpha, style.MaxAlpha);
+                            p[x, y] = c;
+                        }
+
+                        continue;
+                    }
+
                     if (f >= t)
                     {
                         Color c = style.Fill[x, y];
-                        if (style.Fade > 0f && f < t + style.Fade)
-                        {
-                            // Côté matière : de plus en plus de pixels de la teinte intermédiaire en approchant de la frontière.
-                            float inside = (f - t) / style.Fade; // 0 contre la frontière, 1 au bout du dégradé
-                            if (1f - inside > Bayer[(x % 4) * 4 + y % 4])
-                            {
-                                c = Color.Lerp(style.OuterColor ?? c, c, 0.5f);
-                            }
-                        }
-                        else if (f < t + style.InnerBand && mask != 15)
+                        if (f < t + style.InnerBand && mask != 15)
                         {
                             c = Color.Lerp(c, style.InnerColor, style.InnerBlend);
                         }
 
                         p[x, y] = c;
-                    }
-                    else if (style.Fade > 0f && f >= t - style.Fade)
-                    {
-                        float k = (f - (t - style.Fade)) / style.Fade; // 1 contre la frontière, 0 au bout du dégradé
-                        if (k > Bayer[(x % 4) * 4 + y % 4])
-                        {
-                            // Côté extérieur : la teinte intermédiaire s'éclaircit en trame jusqu'à laisser voir la couche du dessous.
-                            p[x, y] = Color.Lerp(style.OuterColor ?? style.Fill[x, y], style.Fill[x, y], 0.5f);
-                        }
                     }
                     else if (style.OuterColor.HasValue && f >= t - style.OuterBand && mask != 0)
                     {

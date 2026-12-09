@@ -262,6 +262,22 @@ namespace FishAndChill.Editor
             return p;
         }
 
+        /// <summary>Eau intermédiaire entre le lagon et le large : la texture du lagon tirée vers le bleu du large.</summary>
+        public static Color[,] MidWater()
+        {
+            Color[,] p = Lagoon(0);
+            Color open = C(0.15f, 0.55f, 0.68f);
+            for (int x = 0; x < Size; x++)
+            {
+                for (int y = 0; y < Size; y++)
+                {
+                    p[x, y] = Color.Lerp(p[x, y], open, 0.35f);
+                }
+            }
+
+            return p;
+        }
+
         // ---------- Mer du large ----------
 
         /// <summary>

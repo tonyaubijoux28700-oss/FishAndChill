@@ -27,6 +27,8 @@ namespace FishAndChill.Editor
 
         /// <summary>Le lagon clair s'étend jusqu'à cette distance de la côte (en cases).</summary>
         private const int ShallowDistance = 3;
+        /// <summary>Largeur (en cases) de l'eau intermédiaire au-delà du lagon.</summary>
+        private const int MidWaterReach = 2;
 
         private static readonly IslandGenerator.Settings IslandSettings = new IslandGenerator.Settings
         {
@@ -58,6 +60,9 @@ namespace FishAndChill.Editor
             // Pavés des parvis et chemins (double grille), et décor posé autour des bâtiments.
             public Tile[] PavingEdges;
             public Tile[] PavingFull;
+            // Eau intermédiaire (île principale seulement) : prolonge le lagon de deux cases vers le large, à demi transparente.
+            public Tile[] MidWaterEdges;
+            public Tile[] MidWaterFull;
             public readonly Dictionary<TownLayout.DecorKind, Tile[]> Decor = new Dictionary<TownLayout.DecorKind, Tile[]>();
             public Tile SignpostLeft;
             public Tile SignpostRight;
@@ -200,6 +205,8 @@ namespace FishAndChill.Editor
             // Couche logique (collisions, minimap) : non affichée, le rendu passe par les transitions arrondies.
             Tilemap landMap = EnsureTilemap(mapObject.transform, "Terre", -10, TilemapRenderer.Mode.Chunk);
             landMap.GetComponent<TilemapRenderer>().enabled = false;
+            // Eau intermédiaire entre le large et le lagon : le dégradé s'étale sur plusieurs cases.
+            Tilemap midWaterLayer = EnsureTilemap(mapObject.transform, "Rendu - Eau moyenne", -19, TilemapRenderer.Mode.Chunk);
             Tilemap lagoonLayer = EnsureTilemap(mapObject.transform, "Rendu - Lagon", -18, TilemapRenderer.Mode.Chunk);
             Tilemap sandLayer = EnsureTilemap(mapObject.transform, "Rendu - Sable", -15, TilemapRenderer.Mode.Chunk);
             Tilemap grassLayer = EnsureTilemap(mapObject.transform, "Rendu - Herbe", -12, TilemapRenderer.Mode.Chunk);
@@ -247,6 +254,8 @@ namespace FishAndChill.Editor
             landMap.SetTilesBlock(bounds, landTiles);
 
             // Rendu arrondi en double grille : lagon (près des côtes, sous le sable), sable (toute la terre), herbe.
+            int[,] farDistance = IslandGenerator.DistanceToLand(terrain, ShallowDistance + MidWaterReach + 1);
+            FillDualLayer(midWaterLayer, bounds, width, height, (x, y) => farDistance[x, y] <= ShallowDistance + MidWaterReach, tiles.MidWaterEdges, tiles.MidWaterFull, seed + 1);
             FillDualLayer(lagoonLayer, bounds, width, height, (x, y) => distance[x, y] <= ShallowDistance, tiles.LagoonEdges, tiles.LagoonFull, seed + 2);
             FillDualLayer(sandLayer, bounds, width, height, (x, y) => terrain[x, y] != TerrainType.Water, tiles.SandEdges, tiles.SandFull, seed + 3);
             FillDualLayer(grassLayer, bounds, width, height, (x, y) => terrain[x, y] == TerrainType.Grass, tiles.GrassEdges, tiles.GrassFull, seed + 4);
@@ -4287,8 +4296,7 @@ namespace FishAndChill.Editor
             var lagoon = new TransitionArt.Style
             {
                 Fill = VolumeGroundArt.Lagoon(0),
-                InnerBand = 0f, InnerColor = new Color(0.40f, 0.82f, 0.84f), InnerBlend = 0f,
-                OuterBand = 0f, OuterColor = new Color(0.13f, 0.51f, 0.65f), Fade = 0.44f, // dégradé tramé vers le bleu du large
+                Fade = 0.48f, InnerFade = 0.15f, // le lagon s'efface en transparence dans l'eau intermédiaire
             };
             var sand = new TransitionArt.Style
             {
@@ -4303,6 +4311,10 @@ namespace FishAndChill.Editor
                 OuterBand = 0.06f, OuterColor = new Color(0.40f, 0.68f, 0.34f), DitherOuter = true,   // brins
             };
 
+            // Eau intermédiaire : teinte du lagon tirée vers le large, à demi transparente, qui s'efface sur une case.
+            var midWater = new TransitionArt.Style { Fill = VolumeGroundArt.MidWater(), Fade = 0.48f, InnerFade = 0.48f, MaxAlpha = 0.6f };
+            set.MidWaterEdges = SaveEdges("EauMoyenne", midWater);
+            set.MidWaterFull = new[] { set.MidWaterEdges[15], set.MidWaterEdges[15] };
             set.LagoonEdges = SaveEdges("Lagon", lagoon);
             set.SandEdges = SaveEdges("Sable", sand);
             set.GrassEdges = SaveEdges("Herbe", grass);
