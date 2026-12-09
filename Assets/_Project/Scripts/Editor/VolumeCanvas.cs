@@ -24,12 +24,25 @@ namespace FishAndChill.Editor
         public int Width { get; }
         public int Height { get; }
 
-        public VolumeCanvas(int width, int height)
+        public VolumeCanvas(int width, int height) : this(width, height, 1)
         {
-            Width = width;
-            Height = height;
-            _pixels = new Color[width, height];
         }
+
+        /// <summary>
+        /// Toile agrandie : on dessine en coordonnées d'un dessin <paramref name="width"/>×<paramref name="height"/>, rendu
+        /// <paramref name="scale"/> fois plus fin (contours, volumes et ombres calculés à la vraie résolution ; les textures
+        /// reçoivent les coordonnées du dessin). Sert à passer un dessin à 16 px par case en 32 px sans le réécrire.
+        /// </summary>
+        public VolumeCanvas(int width, int height, int scale)
+        {
+            Scale = Mathf.Max(1, scale);
+            Width = width * Scale;
+            Height = height * Scale;
+            _pixels = new Color[Width, Height];
+        }
+
+        /// <summary>Pixels réels par unité de dessin (1 sauf pour une toile agrandie).</summary>
+        public int Scale { get; }
 
         /// <summary>
         /// Pose une pièce. <paramref name="bulge"/> = épaisseur du bord arrondi en pixels (petit : surface plate aux bords
@@ -44,10 +57,11 @@ namespace FishAndChill.Editor
             {
                 for (int y = 0; y < Height; y++)
                 {
-                    mask[x, y] = inside(x + 0.5f, y + 0.5f);
+                    mask[x, y] = inside((x + 0.5f) / Scale, (y + 0.5f) / Scale);
                 }
             }
 
+            bulge *= Scale;
             int reach = Mathf.Max(1, Mathf.CeilToInt(bulge));
             var height = new float[Width, Height];
             for (int x = 0; x < Width; x++)
@@ -110,7 +124,7 @@ namespace FishAndChill.Editor
                     var normal = new Vector3(-gx * 1.6f, -gy * 1.6f, 0.55f).normalized;
                     float lit = Vector3.Dot(normal, LightDirection);
                     float light = Mathf.Clamp(Mathf.Round((0.42f + 0.95f * lit) * 6f) / 6f, minLight, 1.22f);   // paliers nets
-                    Color c = texture != null ? texture(x, y, baseColor) : baseColor;
+                    Color c = texture != null ? texture(x / Scale, y / Scale, baseColor) : baseColor;
                     if (c.a < 0.01f)
                     {
                         continue;
@@ -131,9 +145,13 @@ namespace FishAndChill.Editor
         /// <summary>Pose un pixel tel quel (yeux, petits détails).</summary>
         public void Dot(int x, int y, Color color)
         {
-            if (x >= 0 && y >= 0 && x < Width && y < Height)
+            for (int dx = 0; dx < Scale; dx++)
             {
-                _pixels[x, y] = color;
+                for (int dy = 0; dy < Scale; dy++)
+                {
+                    int px = x * Scale + dx, py = y * Scale + dy;
+                    if (px >= 0 && py >= 0 && px < Width && py < Height) _pixels[px, py] = color;
+                }
             }
         }
 

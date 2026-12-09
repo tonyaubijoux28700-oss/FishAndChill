@@ -51,10 +51,10 @@
   **passerelle** praticable (`AmazonBridgeArea`), bras mort au sud-est couvert de nénuphars Victoria, forêt inondée à l'est,
   **village sur pilotis** autour du ponton avec pirogue et bananiers, **fromager géant** dans sa clairière au nord, chemin
   de terre rouge qui relie tout, jungle dense et mur d'arbres au bord ; plantes posées par le plan dans `Plants`), à
-  `AmazonGap` = 20 cases à l'est du lac, construit par `MapSetup.BuildAmazon` (tuiles recolorées par `AmazonArt` : eau café
-  au lait, vase, jungle, fougères, Victoria ; grands arbres en volume, arbres dans l'eau, açaí, bananier, héliconias,
-  grandes feuilles, troncs couchés, terre rouge et sable dans `AmazonTerrainArt` ; maisons, fromager et pirogue dans
-  `AmazonLandmarkArt`). Arbres, palmiers, maisons, fromager et troncs sont solides. `RiverGenerator` n'est plus utilisé. Vie (`BuildAmazonLife`, dessins `AmazonLifeArt`) : dauphins roses, caïmans, morphos, aras
+  `AmazonGap` = 20 cases à l'est du lac, construit par `MapSetup.BuildAmazon` (tout en volume à 32 px : eau limoneuse qui coule,
+  hauts-fonds, vase, jungle, terre rouge, sable, fougères, Victoria dans `VolumeAmazonArt` ; grands arbres, arbres dans l'eau,
+  açaí, bananier, héliconias, grandes feuilles, troncs couchés dans `AmazonTerrainArt`, rendus à l'échelle 2 ; maisons, fromager et pirogue dans
+  `AmazonLandmarkArt`). Arbres, palmiers, maisons, fromager et troncs sont solides. `RiverGenerator` n'est plus utilisé. Vie (`BuildAmazonLife`, dessins en volume `VolumeAmazonLifeArt` → `Art/Ambient/Fleuve_*`) : dauphins roses, caïmans, morphos, aras
   avec leur ombre. 14 espèces (table des espèces) : 12 poissons (`AmazonFishArt` : piranha, oscar, pléco,
   discus, tucunaré, tambaqui, arowana, surubim, payara, pirarara, gymnote électrique, arapaïma légendaire), matamata et
   crevette d'Amazonie (`AmazonCreatureArt`). Salle Amazonie à l'aquarium (voir Aquarium).

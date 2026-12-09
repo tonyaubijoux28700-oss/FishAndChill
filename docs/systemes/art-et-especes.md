@@ -171,6 +171,9 @@
   Animaux de l'île aussi (`Editor/VolumeIslandLifeArt` : raie, poisson volant, papillon, bernard-l'ermite, frégate).
   Lac d'Annecy entier (`Editor/VolumeLakeArt` : eau calme, galets, pré alpin, chemin, falaise, cascade, passerelle,
   sapin, hêtre, bouleau, roseaux, nénuphars, fleurs ; `Editor/VolumeLakeLifeArt` : cygne, colvert, libellule, poisson qui saute).
+  Fleuve Amazone entier (`Editor/VolumeAmazonArt` : sol, eau, fougères, Victoria ; plantes de `AmazonTerrainArt` à l'échelle 2 ;
+  `Editor/VolumeAmazonLifeArt` : dauphin rose, caïman, morpho, ara). Un dessin en volume à 16 px passe à 32 px sans être
+  réécrit avec `new VolumeCanvas(largeur, hauteur, 2)` (contours et volumes fins, textures au grain d'origine).
   Personnages : le propriétaire garde le pêcheur actuel à 16 px (deux essais en volume refusés, dont un corps de base
   habillé par couches : « terrifiant »). Sol et mer aussi (`Editor/VolumeGroundArt` : herbe, sable, pavés, lagon, mer du large).
   À faire ensuite : les autres zones, une par une.

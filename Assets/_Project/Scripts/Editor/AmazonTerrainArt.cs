@@ -90,9 +90,9 @@ namespace FishAndChill.Editor
         /// lianes et broméliacées. <paramref name="variant"/> 0 vert sombre, 1 vert plus jaune, 2 couronne en étages.
         /// <paramref name="flooded"/> : debout dans l'eau (racines échasses, reflet et ronds dans l'eau au lieu de l'ombre).
         /// </summary>
-        public static Color[,] JungleTree(int variant, bool flooded = false)
+        public static Color[,] JungleTree(int variant, bool flooded = false, int scale = 1)
         {
-            var cv = new VolumeCanvas(TreeWidth, TreeHeight);
+            var cv = new VolumeCanvas(TreeWidth, TreeHeight, scale);
             Color leaves = variant == 1 ? C(0.26f, 0.48f, 0.14f) : variant == 2 ? C(0.12f, 0.36f, 0.20f) : C(0.14f, 0.40f, 0.16f);
             System.Func<int, int, Color, Color> barkTexture = (x, y, c) => (x * 3 + y / 3) % 7 == 0 ? Darker(c, 0.8f) : c;
 
@@ -148,11 +148,11 @@ namespace FishAndChill.Editor
 
             Color[,] p = cv.Finish(Ink, 0.5f);
             // Sous le tronc (y depuis le bas) : ombre sur la terre, ou reflet sombre et ronds dans l'eau.
-            for (int x = 0; x < TreeWidth; x++)
+            for (int x = 0; x < TreeWidth * scale; x++)
             {
-                for (int y = 0; y < 12; y++)
+                for (int y = 0; y < 12 * scale; y++)
                 {
-                    float u = (x + 0.5f - 25f) / (flooded ? 12f : 15f), v = (y + 0.5f - 5.5f) / 4f;
+                    float u = ((x + 0.5f) / scale - 25f) / (flooded ? 12f : 15f), v = ((y + 0.5f) / scale - 5.5f) / 4f;
                     float d = u * u + v * v;
                     if (d > 1f || p[x, y].a > 0.01f) continue;
                     if (!flooded) p[x, y] = C(0.02f, 0.08f, 0.03f, 0.42f);
@@ -170,9 +170,9 @@ namespace FishAndChill.Editor
         public static readonly Vector2 PalmPivot = new Vector2(16f / PalmWidth, 4f / PalmHeight);
 
         /// <summary>Touffe de palmiers açaí (32×56) : trois stipes fins et courbés, palmes en plumeau, grappes violettes.</summary>
-        public static Color[,] AcaiPalm(int variant)
+        public static Color[,] AcaiPalm(int variant, int scale = 1)
         {
-            var cv = new VolumeCanvas(PalmWidth, PalmHeight);
+            var cv = new VolumeCanvas(PalmWidth, PalmHeight, scale);
             Color trunk = C(0.52f, 0.48f, 0.38f);
             Color frond = variant == 0 ? C(0.24f, 0.50f, 0.18f) : C(0.30f, 0.54f, 0.16f);
             (float baseX, float topX, float topY)[] stems = variant == 0
@@ -217,7 +217,7 @@ namespace FishAndChill.Editor
             }
 
             Color[,] p = cv.Finish(Ink, 0.45f);
-            GroundShadow(p, 16f, 3f, 8f, 2.5f);
+            GroundShadow(p, 16f, 3f, 8f, 2.5f, scale);
             return p;
         }
 
@@ -226,9 +226,9 @@ namespace FishAndChill.Editor
         public static readonly Vector2 BananaPivot = new Vector2(16f / BananaWidth, 3f / BananaHeight);
 
         /// <summary>Bananier (32×36) : grandes feuilles en pagaie, nervure claire, bords déchirés, régime de bananes.</summary>
-        public static Color[,] Banana()
+        public static Color[,] Banana(int scale = 1)
         {
-            var cv = new VolumeCanvas(BananaWidth, BananaHeight);
+            var cv = new VolumeCanvas(BananaWidth, BananaHeight, scale);
             Color leaf = C(0.36f, 0.62f, 0.22f);
             cv.Piece(Capsule(16f, 16f, 16f, 33f, 2.4f), C(0.48f, 0.56f, 0.28f), 1.5f, (x, y, c) => y % 4 == 0 ? Darker(c, 0.85f) : c);
             // Cinq grandes feuilles en pagaie : les deux du fond d'abord, puis celles qui retombent devant.
@@ -251,14 +251,14 @@ namespace FishAndChill.Editor
             cv.Piece(Ellipse(19f, 19f, 2.6f, 3.4f), C(0.62f, 0.72f, 0.24f), 1.5f, (x, y, c) => (y % 2 == 0) ? Darker(c, 0.85f) : c);   // régime
             cv.Piece(Ellipse(19f, 24f, 1.2f, 1.6f), C(0.50f, 0.16f, 0.24f), 1f);                                                       // fleur
             Color[,] p = cv.Finish(Ink, 0.45f);
-            GroundShadow(p, 16f, 2.5f, 9f, 2.5f);
+            GroundShadow(p, 16f, 2.5f, 9f, 2.5f, scale);
             return p;
         }
 
         /// <summary>Touffe d'héliconias debout (16×24) : longues feuilles, bractées rouges en zigzag au bout jaune.</summary>
-        public static Color[,] Heliconia(int variant)
+        public static Color[,] Heliconia(int variant, int scale = 1)
         {
-            var cv = new VolumeCanvas(16, 24);
+            var cv = new VolumeCanvas(16, 24, scale);
             Color leaf = C(0.22f, 0.50f, 0.20f);
             cv.Piece(Union(Capsule(8f, 22f, 2f, 7f, 1.6f), Capsule(8f, 22f, 14f, 9f, 1.6f), Capsule(8f, 22f, 6f, 4f, 1.4f)), leaf, 1.5f,
                 (x, y, c) => (x + y) % 5 == 0 ? Darker(c, 0.8f) : c);
@@ -271,14 +271,14 @@ namespace FishAndChill.Editor
             }
 
             Color[,] p = cv.Finish(Ink, 0.45f);
-            GroundShadow(p, 8f, 1.5f, 5f, 1.5f);
+            GroundShadow(p, 8f, 1.5f, 5f, 1.5f, scale);
             return p;
         }
 
         /// <summary>Grandes feuilles du sous-bois (16×16, en cœur, on passe à travers) ; variante 1 tachée de blanc.</summary>
-        public static Color[,] GiantLeaves(int variant)
+        public static Color[,] GiantLeaves(int variant, int scale = 1)
         {
-            var cv = new VolumeCanvas(16, 16);
+            var cv = new VolumeCanvas(16, 16, scale);
             Color leaf = variant == 0 ? C(0.20f, 0.46f, 0.20f) : C(0.26f, 0.50f, 0.22f);
             foreach ((float cx, float cy, float r) in new[] { (5f, 8f, 4.4f), (11f, 7f, 4.2f), (8.5f, 11.5f, 3.6f) })
             {
@@ -295,9 +295,9 @@ namespace FishAndChill.Editor
         public static readonly Vector2 LogPivot = new Vector2(8f / LogWidth, 4f / LogHeight);
 
         /// <summary>Tronc couché (40×20, sur deux cases et demie) : écorce moussue, champignons, souche fendue.</summary>
-        public static Color[,] FallenLog()
+        public static Color[,] FallenLog(int scale = 1)
         {
-            var cv = new VolumeCanvas(LogWidth, LogHeight);
+            var cv = new VolumeCanvas(LogWidth, LogHeight, scale);
             cv.Piece(Capsule(5f, 11f, 35f, 10f, 4.2f), Bark, 3f, (x, y, c) =>
             {
                 if (y < 8f && Hash(x, y, 4) < 0.6f) return C(0.30f, 0.50f, 0.20f);   // mousse sur le dessus
@@ -311,20 +311,20 @@ namespace FishAndChill.Editor
             }
 
             Color[,] p = cv.Finish(Ink, 0.5f);
-            GroundShadow(p, 20f, 3f, 18f, 2.5f);
+            GroundShadow(p, 20f, 3f, 18f, 2.5f, scale);
             return p;
         }
 
         // ---------- Outils ----------
 
         /// <summary>Ombre ovale au sol (y depuis le bas), seulement là où l'image est vide.</summary>
-        private static void GroundShadow(Color[,] p, float cx, float cy, float rx, float ry)
+        private static void GroundShadow(Color[,] p, float cx, float cy, float rx, float ry, int scale = 1)
         {
             for (int x = 0; x < p.GetLength(0); x++)
             {
                 for (int y = 0; y < p.GetLength(1); y++)
                 {
-                    float u = (x + 0.5f - cx) / rx, v = (y + 0.5f - cy) / ry;
+                    float u = ((x + 0.5f) / scale - cx) / rx, v = ((y + 0.5f) / scale - cy) / ry;
                     if (u * u + v * v <= 1f && p[x, y].a < 0.01f) p[x, y] = C(0.02f, 0.08f, 0.03f, 0.38f);
                 }
             }

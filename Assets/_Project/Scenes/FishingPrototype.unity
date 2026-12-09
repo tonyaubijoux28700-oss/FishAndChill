@@ -7240,16 +7240,16 @@ MonoBehaviour:
   _camera: {fileID: 519420033}
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
   _tanks:
-  - {fileID: 2046593193}
-  - {fileID: 1412032831}
-  - {fileID: 1244758331}
-  - {fileID: 148596318}
   - {fileID: 1324183801}
-  - {fileID: 1574226455}
-  - {fileID: 1088656230}
-  - {fileID: 360895268}
+  - {fileID: 1412032831}
   - {fileID: 26758889}
   - {fileID: 1098986844}
+  - {fileID: 1574226455}
+  - {fileID: 1088656230}
+  - {fileID: 2046593193}
+  - {fileID: 148596318}
+  - {fileID: 360895268}
+  - {fileID: 1244758331}
 --- !u!114 &332295287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49043,20 +49043,20 @@ MonoBehaviour:
     height: 8
   _swimmers:
   - Frames:
-    - {fileID: 21300000, guid: d65740f340b786f4288a8f74463e443f, type: 3}
-    - {fileID: 21300000, guid: ba467878cf8a92948a237daccdaca046, type: 3}
+    - {fileID: 21300000, guid: ec344e2798116ff4295358d1ba176516, type: 3}
+    - {fileID: 21300000, guid: 5cd07353d1e539e49baf40976c57cbab, type: 3}
     Count: 3
     Speed: 0.7
     Order: -16
   - Frames:
-    - {fileID: 21300000, guid: 385f59e18ead6ae4ea949bd95b8f19a8, type: 3}
-    - {fileID: 21300000, guid: 0c94fe623e36b4b42be8167b77bd5d7c, type: 3}
+    - {fileID: 21300000, guid: fa7372286fb32ec44ac4375d49ddcc49, type: 3}
+    - {fileID: 21300000, guid: 1f8bfb85f8997cd4a93cc801cd8ffa1c, type: 3}
     Count: 4
     Speed: 0.25
     Order: -16
   _dragonfly:
-  - {fileID: 21300000, guid: e5b1d28c177016b43b28488c25b496ee, type: 3}
-  - {fileID: 21300000, guid: 7bca2641523680145a367b462020af09, type: 3}
+  - {fileID: 21300000, guid: 416f9e7328670b242879a10120ff1edd, type: 3}
+  - {fileID: 21300000, guid: cc0f73b1378d6c3489320d51639a32f6, type: 3}
   _dragonflies: 3
   _jumpingFish:
   - {fileID: 21300000, guid: 41306f5024a5a4743807ec29f4fc5cfd, type: 3}
@@ -49072,9 +49072,9 @@ MonoBehaviour:
   _jumpSeconds: 0.6
   _walkers: []
   _passer:
-  - {fileID: 21300000, guid: a708d696b65305e4fbfba8914e566ab9, type: 3}
-  - {fileID: 21300000, guid: 1975a282bd2bd6942a88802a44cc6f7a, type: 3}
-  _passerShadow: {fileID: 21300000, guid: 104d5eae3a54ce547a266b0d5fa089fa, type: 3}
+  - {fileID: 21300000, guid: 2899769de33351d42990880a90db1ffb, type: 3}
+  - {fileID: 21300000, guid: d5292f4d03012b2459828fa56d154e3b, type: 3}
+  _passerShadow: {fileID: 21300000, guid: 600f8b8e15bc6e14d9970dfba75db1df, type: 3}
   _passerInterval: {x: 6, y: 14}
   _cloud: {fileID: 21300000, guid: 90834ea7bb0c08c408fdf1e97a221676, type: 3}
   _clouds: 4

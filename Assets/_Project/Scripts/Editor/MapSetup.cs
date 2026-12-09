@@ -1071,14 +1071,15 @@ namespace FishAndChill.Editor
             var set = new TileSet { Deep = new Tile[2], Shallow = new Tile[2], Sand = new Tile[3], Grass = new Tile[3] };
             for (int i = 0; i < 2; i++)
             {
-                set.Deep[i] = SaveAnimatedWater($"Fleuve_Eau_{i}", f => AmazonArt.Water(TileArt.DeepWater(i, f)));
+                int variant = i;
+                set.Deep[i] = SaveAnimatedWater($"Fleuve_Eau_{i}", f => VolumeAmazonArt.Water(variant, f));
                 set.Shallow[i] = set.Deep[i];
             }
 
             for (int i = 0; i < 3; i++)
             {
-                set.Sand[i] = SaveTile($"Fleuve_Vase_{i}", AmazonArt.Mud(TileArt.Sand(0)) /* sans coquillages */, Vector2.one * 0.5f, TileArt.Size);
-                set.Grass[i] = SaveTile($"Fleuve_Jungle_{i}", AmazonArt.Jungle(TileArt.Grass(i)), Vector2.one * 0.5f, TileArt.Size);
+                set.Sand[i] = SaveTile($"Fleuve_Vase_{i}", VolumeAmazonArt.Mud(0), Vector2.one * 0.5f, VolumeAmazonArt.Size);
+                set.Grass[i] = SaveTile($"Fleuve_Jungle_{i}", VolumeAmazonArt.Jungle(0), Vector2.one * 0.5f, VolumeAmazonArt.Size);
             }
 
             set.Palm = SaveTile("ArbreJungle_0", AmazonArt.Tree(0), AmazonArt.TreePivot, TileArt.Size);
@@ -1087,19 +1088,18 @@ namespace FishAndChill.Editor
 
             var shallow = new TransitionArt.Style
             {
-                Fill = AmazonArt.Water(TileArt.ShallowWater(0)),
-                InnerBand = 0.06f, InnerColor = AmazonArt.Water(new Color(0.40f, 0.82f, 0.84f)), InnerBlend = 0.6f,
-                OuterBand = 0.07f, OuterColor = AmazonArt.Water(new Color(0.24f, 0.66f, 0.74f)), DitherOuter = true,
+                Fill = VolumeAmazonArt.Shallow(0),
+                Fade = 0.48f, InnerFade = 0.15f, // les hauts-fonds s'effacent en transparence dans le courant
             };
             var mud = new TransitionArt.Style
             {
-                Fill = AmazonArt.Mud(TileArt.Sand(0)),
+                Fill = VolumeAmazonArt.Mud(0),
                 InnerBand = 0.07f, InnerColor = new Color(0.24f, 0.14f, 0.10f), InnerBlend = 1f,     // vase mouillée
                 OuterBand = 0.07f, OuterColor = new Color(0.78f, 0.70f, 0.52f), DitherOuter = false, // écume brune
             };
             var jungle = new TransitionArt.Style
             {
-                Fill = AmazonArt.Jungle(TileArt.Grass(0)),
+                Fill = VolumeAmazonArt.Jungle(0),
                 InnerBand = 0.06f, InnerColor = AmazonArt.Jungle(new Color(0.24f, 0.50f, 0.24f)), InnerBlend = 1f,
                 OuterBand = 0.06f, OuterColor = AmazonArt.Jungle(new Color(0.40f, 0.68f, 0.34f)), DitherOuter = true,
             };
@@ -1107,22 +1107,22 @@ namespace FishAndChill.Editor
             set.LagoonEdges = SaveEdges("FleuveEau", shallow);
             set.SandEdges = SaveEdges("FleuveVase", mud);
             set.GrassEdges = SaveEdges("FleuveJungle", jungle);
-            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/FleuveEau_15b", AmazonArt.Water(TileArt.ShallowWater(1)), Vector2.one * 0.5f, TileArt.Size) };
+            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/FleuveEau_15b", VolumeAmazonArt.Shallow(1), Vector2.one * 0.5f, VolumeAmazonArt.Size) };
             set.SandFull = new[]
             {
                 set.SandEdges[15],
-                SaveTile("Bords/FleuveVase_15b", AmazonArt.Mud(TileArt.Sand(0)), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/FleuveVase_15c", AmazonArt.Mud(TileArt.Sand(0)), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/FleuveVase_15b", VolumeAmazonArt.Mud(1), Vector2.one * 0.5f, VolumeAmazonArt.Size),
+                SaveTile("Bords/FleuveVase_15c", VolumeAmazonArt.Mud(0), Vector2.one * 0.5f, VolumeAmazonArt.Size),
             };
             set.GrassFull = new[]
             {
                 set.GrassEdges[15],
-                SaveTile("Bords/FleuveJungle_15b", AmazonArt.FlowerJungle(0), Vector2.one * 0.5f, TileArt.Size), // héliconias
-                SaveTile("Bords/FleuveJungle_15c", AmazonArt.FlowerJungle(1), Vector2.one * 0.5f, TileArt.Size), // orchidées
+                SaveTile("Bords/FleuveJungle_15b", VolumeAmazonArt.Jungle(1), Vector2.one * 0.5f, VolumeAmazonArt.Size), // héliconias
+                SaveTile("Bords/FleuveJungle_15c", VolumeAmazonArt.Jungle(2), Vector2.one * 0.5f, VolumeAmazonArt.Size), // orchidées
             };
 
-            set.Reeds = new[] { SaveTile("Decor/Fougere_0", AmazonArt.Fern(0), new Vector2(0.5f, 0.1f), TileArt.Size), SaveTile("Decor/Fougere_1", AmazonArt.Fern(1), new Vector2(0.5f, 0.1f), TileArt.Size) };
-            set.Lilies = new[] { SaveTile("Decor/Victoria_0", AmazonArt.GiantLily(0), Vector2.one * 0.5f, TileArt.Size), SaveTile("Decor/Victoria_1", AmazonArt.GiantLily(1), Vector2.one * 0.5f, TileArt.Size), SaveTile("Decor/Victoria_2", AmazonArt.GiantLily(2), Vector2.one * 0.5f, TileArt.Size) };
+            set.Reeds = new[] { SaveTile("Decor/Fougere_0", VolumeAmazonArt.Fern(0), new Vector2(0.5f, 2f / 40f), VolumeAmazonArt.Size), SaveTile("Decor/Fougere_1", VolumeAmazonArt.Fern(1), new Vector2(0.5f, 2f / 40f), VolumeAmazonArt.Size) };
+            set.Lilies = new[] { SaveTile("Decor/Victoria_0", VolumeAmazonArt.GiantLily(0), Vector2.one * 0.5f, VolumeAmazonArt.Size), SaveTile("Decor/Victoria_1", VolumeAmazonArt.GiantLily(1), Vector2.one * 0.5f, VolumeAmazonArt.Size), SaveTile("Decor/Victoria_2", VolumeAmazonArt.GiantLily(2), Vector2.one * 0.5f, VolumeAmazonArt.Size) };
             return set;
         }
 
@@ -1167,21 +1167,21 @@ namespace FishAndChill.Editor
             // Banc de sable pâle puis chemin de terre rouge (double grille, sur la couche des pavés de l'île).
             var beach = new TransitionArt.Style
             {
-                Fill = AmazonTerrainArt.BeachFill(0),
+                Fill = VolumeAmazonArt.Beach(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.80f, 0.70f, 0.50f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = AmazonArt.Mud(new Color(0.86f, 0.74f, 0.52f)), DitherOuter = true,
             };
             Tile[] beachEdges = SaveEdges("FleuveBanc", beach);
-            Tile[] beachFull = { beachEdges[15], SaveTile("Bords/FleuveBanc_15b", AmazonTerrainArt.BeachFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] beachFull = { beachEdges[15], SaveTile("Bords/FleuveBanc_15b", VolumeAmazonArt.Beach(1), Vector2.one * 0.5f, VolumeAmazonArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Beach[x, y], beachEdges, beachFull, seed + 5, false);
             var dirt = new TransitionArt.Style
             {
-                Fill = AmazonTerrainArt.DirtFill(0),
+                Fill = VolumeAmazonArt.Dirt(0),
                 InnerBand = 0.06f, InnerColor = new Color(0.54f, 0.25f, 0.15f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = AmazonArt.Jungle(new Color(0.30f, 0.52f, 0.26f)), DitherOuter = true,
             };
             Tile[] dirtEdges = SaveEdges("FleuveChemin", dirt);
-            Tile[] dirtFull = { dirtEdges[15], SaveTile("Bords/FleuveChemin_15b", AmazonTerrainArt.DirtFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] dirtFull = { dirtEdges[15], SaveTile("Bords/FleuveChemin_15b", VolumeAmazonArt.Dirt(1), Vector2.one * 0.5f, VolumeAmazonArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Path[x, y], dirtEdges, dirtFull, seed + 6, false);
 
             // Ponton du village, vers le nord (le fleuve).
@@ -1191,7 +1191,7 @@ namespace FishAndChill.Editor
             // Passerelle sur l'igarapé : on y marche comme sur le ponton.
             if (plan.Bridge.width > 0)
             {
-                Sprite bridge = PixelArt.Save($"{TilesFolder}/Fleuve_Passerelle.png", LakeLandmarkArt.Bridge(plan.Bridge.width, plan.Bridge.height), TileArt.Size, new Vector2(0f, 2f / (plan.Bridge.height * 16 + 4)));
+                Sprite bridge = PixelArt.Save($"{TilesFolder}/Fleuve_Passerelle.png", VolumeLakeArt.Bridge(plan.Bridge.width, plan.Bridge.height), VolumeLakeArt.Size, new Vector2(0f, 4f / (plan.Bridge.height * VolumeLakeArt.Size + 8)));
                 GameObject bridgeObject = EnsureObject("Passerelle de l'igarapé", mapRoot);
                 bridgeObject.transform.position = World(plan.Bridge.xMin, plan.Bridge.yMin);
                 SetSprite(bridgeObject, bridge, -9).spriteSortPoint = SpriteSortPoint.Center;
@@ -1226,17 +1226,17 @@ namespace FishAndChill.Editor
 
             // Végétation (tuiles de la couche « Décor », triées comme le joueur).
             Tile[] jungleTrees = new Tile[3];
-            for (int i = 0; i < 3; i++) jungleTrees[i] = SaveTile($"Fleuve_Arbre_{i}", AmazonTerrainArt.JungleTree(i), AmazonTerrainArt.TreePivot, TileArt.Size);
-            Tile[] floodedTrees = { SaveTile("Fleuve_ArbreInonde_0", AmazonTerrainArt.JungleTree(0, true), AmazonTerrainArt.TreePivot, TileArt.Size),
-                SaveTile("Fleuve_ArbreInonde_1", AmazonTerrainArt.JungleTree(2, true), AmazonTerrainArt.TreePivot, TileArt.Size) };
-            Tile[] acai = { SaveTile("Fleuve_Acai_0", AmazonTerrainArt.AcaiPalm(0), AmazonTerrainArt.PalmPivot, TileArt.Size),
-                SaveTile("Fleuve_Acai_1", AmazonTerrainArt.AcaiPalm(1), AmazonTerrainArt.PalmPivot, TileArt.Size) };
-            Tile banana = SaveTile("Fleuve_Bananier", AmazonTerrainArt.Banana(), AmazonTerrainArt.BananaPivot, TileArt.Size);
-            Tile log = SaveTile("Fleuve_TroncCouche", AmazonTerrainArt.FallenLog(), AmazonTerrainArt.LogPivot, TileArt.Size);
-            Tile[] heliconias = { SaveTile("Decor/Heliconia_0", AmazonTerrainArt.Heliconia(0), new Vector2(0.5f, 1.5f / 24f), TileArt.Size),
-                SaveTile("Decor/Heliconia_1", AmazonTerrainArt.Heliconia(1), new Vector2(0.5f, 1.5f / 24f), TileArt.Size) };
-            Tile[] bigLeaves = { SaveTile("Decor/GrandesFeuilles_0", AmazonTerrainArt.GiantLeaves(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/GrandesFeuilles_1", AmazonTerrainArt.GiantLeaves(1), Vector2.one * 0.5f, TileArt.Size) };
+            for (int i = 0; i < 3; i++) jungleTrees[i] = SaveTile($"Fleuve_Arbre_{i}", AmazonTerrainArt.JungleTree(i, false, 2), AmazonTerrainArt.TreePivot, VolumeCanvas.PixelsPerUnit);
+            Tile[] floodedTrees = { SaveTile("Fleuve_ArbreInonde_0", AmazonTerrainArt.JungleTree(0, true, 2), AmazonTerrainArt.TreePivot, VolumeCanvas.PixelsPerUnit),
+                SaveTile("Fleuve_ArbreInonde_1", AmazonTerrainArt.JungleTree(2, true, 2), AmazonTerrainArt.TreePivot, VolumeCanvas.PixelsPerUnit) };
+            Tile[] acai = { SaveTile("Fleuve_Acai_0", AmazonTerrainArt.AcaiPalm(0, 2), AmazonTerrainArt.PalmPivot, VolumeCanvas.PixelsPerUnit),
+                SaveTile("Fleuve_Acai_1", AmazonTerrainArt.AcaiPalm(1, 2), AmazonTerrainArt.PalmPivot, VolumeCanvas.PixelsPerUnit) };
+            Tile banana = SaveTile("Fleuve_Bananier", AmazonTerrainArt.Banana(2), AmazonTerrainArt.BananaPivot, VolumeCanvas.PixelsPerUnit);
+            Tile log = SaveTile("Fleuve_TroncCouche", AmazonTerrainArt.FallenLog(2), AmazonTerrainArt.LogPivot, VolumeCanvas.PixelsPerUnit);
+            Tile[] heliconias = { SaveTile("Decor/Heliconia_0", AmazonTerrainArt.Heliconia(0, 2), new Vector2(0.5f, 1.5f / 24f), VolumeCanvas.PixelsPerUnit),
+                SaveTile("Decor/Heliconia_1", AmazonTerrainArt.Heliconia(1, 2), new Vector2(0.5f, 1.5f / 24f), VolumeCanvas.PixelsPerUnit) };
+            Tile[] bigLeaves = { SaveTile("Decor/GrandesFeuilles_0", AmazonTerrainArt.GiantLeaves(0, 2), Vector2.one * 0.5f, VolumeCanvas.PixelsPerUnit),
+                SaveTile("Decor/GrandesFeuilles_1", AmazonTerrainArt.GiantLeaves(1, 2), Vector2.one * 0.5f, VolumeCanvas.PixelsPerUnit) };
 
             foreach ((Vector2Int cell, AmazonPlan.Plant kind, int variant) in plan.Plants)
             {
@@ -2331,6 +2331,17 @@ namespace FishAndChill.Editor
                 return sprites;
             }
 
+            Sprite[] Volume(string name, int count, System.Func<int, Color[,]> draw)
+            {
+                var sprites = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sprites[i] = PixelArt.Save($"{folder}/Fleuve_{name}_{i}.png", draw(i), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+                }
+
+                return sprites;
+            }
+
             GameObject go = EnsureObject("Vie du fleuve", root);
             var life = go.GetComponent<AmbientLife>();
             if (life == null)
@@ -2345,17 +2356,17 @@ namespace FishAndChill.Editor
             so.FindProperty("_avoid").rectValue = new Rect(dock.xMin - 1.5f, dock.yMin - 1f, dock.width + 4f, dock.height + 2f);
             SerializedProperty swimmers = so.FindProperty("_swimmers");
             swimmers.arraySize = 2;
-            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Frames("DauphinRose", 2, AmazonLifeArt.RiverDolphin), 3, 0.7f);
-            SetSwimmer(swimmers.GetArrayElementAtIndex(1), Frames("Caiman", 2, AmazonLifeArt.Caiman), 4, 0.25f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Volume("DauphinRose", 2, VolumeAmazonLifeArt.RiverDolphin), 3, 0.7f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(1), Volume("Caiman", 2, VolumeAmazonLifeArt.Caiman), 4, 0.25f);
             swimmers.GetArrayElementAtIndex(0).FindPropertyRelative("Order").intValue = -16;
             swimmers.GetArrayElementAtIndex(1).FindPropertyRelative("Order").intValue = -16;
             so.FindProperty("_walkers").arraySize = 0;
-            SetSprites(so.FindProperty("_dragonfly"), Frames("Morpho", 2, AmazonLifeArt.Morpho));
+            SetSprites(so.FindProperty("_dragonfly"), Volume("Morpho", 2, VolumeAmazonLifeArt.Morpho));
             so.FindProperty("_dragonflies").intValue = 3;
             SetSprites(so.FindProperty("_jumpingFish"), Frames("PoissonSaute", 3, LakeLifeArt.JumpingFish));
             SetSprites(so.FindProperty("_ring"), Frames("Rond", 3, LakeLifeArt.Ring));
-            SetSprites(so.FindProperty("_passer"), Frames("Ara", 2, AmazonLifeArt.Macaw));
-            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Ara_Ombre.png", AmazonLifeArt.MacawShadow(), TileArt.Size, Vector2.one * 0.5f);
+            SetSprites(so.FindProperty("_passer"), Volume("Ara", 2, VolumeAmazonLifeArt.Macaw));
+            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Fleuve_Ara_Ombre.png", VolumeAmazonLifeArt.MacawShadow(), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
             so.FindProperty("_cloud").objectReferenceValue = PixelArt.Save($"{folder}/OmbreNuage.png", LakeLifeArt.CloudShadow(), TileArt.Size, Vector2.one * 0.5f);
             so.FindProperty("_clouds").intValue = 4;
             SetNightLife(so, Frames);
