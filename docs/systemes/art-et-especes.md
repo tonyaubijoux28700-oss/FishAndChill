@@ -16,7 +16,8 @@
     sable (coquillage, étoile de mer), herbe (hibiscus, frangipanier), variantes choisies par `CellHash` ; sur l'île
     principale, sable, herbe, pavés et lagon sont en volume à 32 px (`VolumeGroundArt`, motifs périodiques sur 32 px) ;
     la mer du large y reste à 16 px pour l'instant ;
-    cocotiers 32×40 sur la Tilemap `Décor` en tri individuel, même ordre que le joueur ;
+    cocotiers 80×112 en volume (2,5 × 3,5 cases, `VolumeIslandArt.Palm` : palmes en arcs à folioles pendantes, tronc
+    à cicatrices en chevrons, noix de coco ; aussi sur l'Atoll) sur la Tilemap `Décor` en tri individuel, même ordre que le joueur ;
   - tri par profondeur : Renderer2D en *Custom Axis* (0, 1, 0) — plus au nord = dessiné derrière ;
   - pêcheur 16×24, pivot **aux pieds**, 4 directions × 3 images (`CharacterArt.cs` → `Art/Characters/`), animé par `PlayerAnimator`. **Poses de pêche** (`Player/FishingPose`, `CharacterPainter.Fishing`, construites pour le joueur seul par `CharacterSprites.BuildFishing`) : canne tenue, bras levé au début du lancer, moulinet sur deux images (penché en arrière de profil), joie de face pendant la carte de prise et 1,2 s après ; choisies par `Fishing/FishingPoseRules` (testé) et posées par `FishingPrototypeView` sur `PlayerAnimator.Pose`.
     Même style que les poissons : formes rondes éclairées par paliers (`DetailedFish.Shade`), contour sélectif
