@@ -196,8 +196,9 @@
   virage choisi pour éviter l'eau, les bâtiments et le sable) : plage → bout de l'allée, boutique → chemin principal
   en T. Décor de l'aquarium posé en miroir (`Mirror`, variantes imposées), lampadaires espacés (deux aux coins avant du parvis, paires toutes les 7 cases dans l'allée, un toutes les 12 cases le long des chemins, `LampSpacing`) à 4 cases minimum
   les uns des autres. Pavés sur la couche `Rendu - Pavés` (double grille, bords arrondis). Décor sur `Décor`
-  (`DecorArt`, `Art/Tiles/Decor/`) : haies au pied des façades, massifs, lampadaires, tonneaux et
-  caisses de la boutique, panneau indicateur, buissons et rochers. Les cocotiers évitent tout ça (`Result.Reserved`).
+  (`Art/Tiles/Decor/`, en volume à 32 px par case : `VolumeDecorArt`) : haies en touffes arrondies au pied des façades,
+  massifs à bordure de pierres, lampadaires de fonte verte, tonneaux et caisses de la boutique, panneau indicateur à
+  flèches, buissons en trois touffes, et rochers (`VolumeIslandArt`). Les cocotiers évitent tout ça (`Result.Reserved`).
   **Décor et troncs de cocotiers sont solides** : leur pied (`TownLayout.Footprint` / `PalmFootprint`) est enregistré
   dans `WorldMap._staticObstacles` à la génération ; `CanStandAt` teste la boîte du joueur contre chaque obstacle.
 - **Maisons des habitants** (`World/VillagerHouseBuilding`, façades `Editor/VillageFacadeArt` 128×128 px, intérieurs

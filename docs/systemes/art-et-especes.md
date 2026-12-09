@@ -159,5 +159,6 @@
   façades de la maison du joueur et de la tour de l'aquarium (`Editor/VolumeTownArt`), du phare (`Editor/LighthouseFacadeArt`),
   du labo (`Editor/LabFacadeArt`), de l'animalerie (`Editor/PetShopFacadeArt`), des maisons d'habitants
   (`Editor/VillageFacadeArt`) et du magasin de cartes (`Editor/CardShopArt`) : toute l'île principale.
-  À faire ensuite : pêcheur et marchand (avec toutes les options de personnalisation),
-  décor (buissons, haies, lampadaires…), puis sol et côtes, puis les autres zones.
+  Décor de l'île aussi (`Editor/VolumeDecorArt` : haies, buissons, massif, lampadaire, tonneau, caisses, panneau).
+  Personnages : le propriétaire garde le pêcheur actuel à 16 px (deux essais en volume refusés, dont un corps de base
+  habillé par couches : « terrifiant »). À faire ensuite : sol et côtes, puis les autres zones.

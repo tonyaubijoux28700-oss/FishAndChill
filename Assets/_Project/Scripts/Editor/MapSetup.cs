@@ -4396,28 +4396,28 @@ namespace FishAndChill.Editor
         /// </summary>
         private static void CreateDecorTiles(TileSet set)
         {
-            // Pivot tel que le bas du dessin soit à « baseFromCenter » cases sous (+) ou au-dessus (-) du centre de la case.
-            Vector2 Pivot(int heightPx, float baseFromCenter) => new Vector2(0.5f, baseFromCenter / (heightPx / (float)TileArt.Size));
-
-            Tile Decor(string name, Color[,] pixels, float baseFromCenter)
+            // Décor en volume (32 px par case) : même taille à l'écran que les anciens dessins à 16 px ; le bas du dessin est à
+            // « baseFromCenter » cases sous (+) ou au-dessus (-) du centre de la case.
+            Tile Volume(string name, Color[,] pixels, float baseFromCenter)
             {
-                return SaveTile($"Decor/{name}", pixels, Pivot(pixels.GetLength(1), baseFromCenter), TileArt.Size);
+                float heightInCells = pixels.GetLength(1) / (float)VolumeCanvas.PixelsPerUnit;
+                return SaveTile($"Decor/{name}", pixels, new Vector2(0.5f, baseFromCenter / heightInCells), VolumeCanvas.PixelsPerUnit);
             }
 
             PixelArt.EnsureFolder($"{TilesFolder}/Decor");
-            set.Decor[TownLayout.DecorKind.Hedge] = new[] { Decor("Haie_0", DecorArt.Hedge(false, 3), -0.3f), Decor("Haie_1", DecorArt.Hedge(false, 8), -0.3f) };
-            set.Decor[TownLayout.DecorKind.HedgeFlowers] = new[] { Decor("Haie_Fleurs_0", DecorArt.Hedge(true, 5), -0.3f), Decor("Haie_Fleurs_1", DecorArt.Hedge(true, 6), -0.3f) };
-            set.Decor[TownLayout.DecorKind.Bush] = new[] { Decor("Buisson_0", DecorArt.Bush(0), 0.4f) };
-            set.Decor[TownLayout.DecorKind.BushFlowers] = new[] { Decor("Buisson_1", DecorArt.Bush(1), 0.4f), Decor("Buisson_2", DecorArt.Bush(2), 0.4f), Decor("Buisson_3", DecorArt.Bush(3), 0.4f) };
-            set.Decor[TownLayout.DecorKind.FlowerBed] = new[] { Decor("Massif_0", DecorArt.FlowerBed(21), 0.6f) };
-            set.Decor[TownLayout.DecorKind.Lamp] = new[] { Decor("Lampadaire", DecorArt.Lamp(), 0.3f) };
-            set.Decor[TownLayout.DecorKind.Barrel] = new[] { Decor("Tonneau", DecorArt.Barrel(), -0.2f) };
-            set.Decor[TownLayout.DecorKind.Crates] = new[] { Decor("Caisses", DecorArt.Crates(), -0.2f) };
+            set.Decor[TownLayout.DecorKind.Hedge] = new[] { Volume("Haie_0", VolumeDecorArt.Hedge(false, 3), -0.3f), Volume("Haie_1", VolumeDecorArt.Hedge(false, 8), -0.3f) };
+            set.Decor[TownLayout.DecorKind.HedgeFlowers] = new[] { Volume("Haie_Fleurs_0", VolumeDecorArt.Hedge(true, 5), -0.3f), Volume("Haie_Fleurs_1", VolumeDecorArt.Hedge(true, 6), -0.3f) };
+            set.Decor[TownLayout.DecorKind.Bush] = new[] { Volume("Buisson_0", VolumeDecorArt.Bush(0), 0.4f) };
+            set.Decor[TownLayout.DecorKind.BushFlowers] = new[] { Volume("Buisson_1", VolumeDecorArt.Bush(1), 0.4f), Volume("Buisson_2", VolumeDecorArt.Bush(2), 0.4f), Volume("Buisson_3", VolumeDecorArt.Bush(3), 0.4f) };
+            set.Decor[TownLayout.DecorKind.FlowerBed] = new[] { Volume("Massif_0", VolumeDecorArt.FlowerBed(21), 0.6f) };
+            set.Decor[TownLayout.DecorKind.Lamp] = new[] { Volume("Lampadaire", VolumeDecorArt.Lamp(), 0.3f) };
+            set.Decor[TownLayout.DecorKind.Barrel] = new[] { Volume("Tonneau", VolumeDecorArt.Barrel(), -0.2f) };
+            set.Decor[TownLayout.DecorKind.Crates] = new[] { Volume("Caisses", VolumeDecorArt.Crates(), -0.2f) };
             // Rochers en volume (32 px par case) : même taille que les anciens 16×12, pied au même endroit.
             Vector2 rockPivot = new Vector2(0.5f, 0.4f / (VolumeIslandArt.RockHeight / (float)VolumeCanvas.PixelsPerUnit));
             set.Decor[TownLayout.DecorKind.Rock] = new[] { SaveTile("Decor/Rocher_0", VolumeIslandArt.Rock(0), rockPivot, VolumeCanvas.PixelsPerUnit), SaveTile("Decor/Rocher_1", VolumeIslandArt.Rock(1), rockPivot, VolumeCanvas.PixelsPerUnit) };
-            set.SignpostLeft = Decor("Panneau_Gauche", DecorArt.Signpost(false), 0.3f);
-            set.SignpostRight = Decor("Panneau_Droite", DecorArt.Signpost(true), 0.3f);
+            set.SignpostLeft = Volume("Panneau_Gauche", VolumeDecorArt.Signpost(false), 0.3f);
+            set.SignpostRight = Volume("Panneau_Droite", VolumeDecorArt.Signpost(true), 0.3f);
         }
 
         private static void PlaceDecor(Tilemap decorMap, BoundsInt bounds, TownLayout.Result town, TileSet tiles, List<Rect> obstacles)
