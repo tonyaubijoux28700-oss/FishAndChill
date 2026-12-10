@@ -460,7 +460,9 @@ namespace FishAndChill.Fishing
             World.Weather weather = _weather != null ? _weather.Current : World.Weather.Clear;
             // L'animal qui accompagne le joueur : le perroquet repère les rares, le chat fait mordre plus vite.
             Pets.PetDefinition pet = _progress != null ? _progress.EquippedPet : null;
-            float petRare = pet != null ? pet.RareMultiplier * (night ? pet.NightRareMultiplier : 1f) : 1f;   // la chauve-souris : la nuit
+            // La chauve-souris et le kakapo la nuit, le colibri le jour, l'escargot sous la pluie.
+            float petRare = pet != null ? Pets.PetMath.RareBoost(pet.RareMultiplier, pet.NightRareMultiplier, pet.RainRareMultiplier, pet.DayRareMultiplier, night, Pets.PetMath.IsRain(weather)) : 1f;
+            float petNew = pet != null ? pet.NewSpeciesMultiplier : 1f;   // l'axolotl : les espèces jamais pêchées
             // Le leurre et l'hameçon : peu communes et rares exigent leur type de leurre, épiques et légendaires aussi leur hameçon.
             Gear.LureType lure = bait != null ? bait.LureType : Gear.LureType.Natural;
             Gear.HookType hook = _progress != null ? (Gear.HookType)_progress.Gear.Level(Gear.GearCategory.Hook) : Gear.HookType.Aberdeen;
@@ -472,6 +474,7 @@ namespace FishAndChill.Fishing
                     ? gear.RarityMultiplier(species.Rarity)
                         * (bait != null ? bait.Multiplier(species, night) : 1f)
                         * Pets.PetMath.RarityFactor(species.Rarity, petRare)
+                        * Pets.PetMath.NewSpeciesFactor(petNew > 1f && NeverCaught(species.Id), petNew)
                     : 0f);
             if (HookedSpecies == null)
             {
@@ -718,6 +721,16 @@ namespace FishAndChill.Fishing
 
         private void Lose()
         {
+            // Le poulpe rattrape parfois le poisson qui s'échappe (fil détendu seulement).
+            Pets.PetDefinition pet = _progress != null ? _progress.EquippedPet : null;
+            if (pet != null && Pets.PetMath.SavesEscape(_random.NextDouble(), pet.EscapeSaveChance, Challenge.FailReason == QteFailReason.LineBroke, HookedLegend != null))
+            {
+                _savedByPet = true;
+                Catch();
+                _savedByPet = false;
+                return;
+            }
+
             string name = HookedSpecies.CommonName.ToLowerInvariant();
             Finish(Challenge.FailReason == QteFailReason.LineBroke
                 ? $"Crac ! La ligne a cassé : trop de tension, ta prise ({name}) est repartie."
@@ -823,6 +836,7 @@ namespace FishAndChill.Fishing
                 ? "Nouvelle espèce ! Garde-la pour l'aquarium."
                 : $"Doublon : le marchand te l'achètera {FishShop.PriceOf(fish, _progress != null ? _progress.SellFactor : 1f)} pièces.";
 
+            if (_savedByPet) detail = $"Ton compagnon l'a rattrapée de justesse !\n{detail}";
             StartPhase(FishingState.Result, _catchResultSeconds, $"{header}\n{detail}");
             FishCaught?.Invoke(fish, isNew, false);
         }
@@ -918,6 +932,13 @@ namespace FishAndChill.Fishing
         }
 
         /// <summary>Nouvelle pour la collection : ni dans l'aquarium, ni déjà dans le sac.</summary>
+        /// <summary>Le poulpe vient de rattraper la prise : la carte le dit.</summary>
+        private bool _savedByPet;
+
+        /// <summary>Une espèce jamais pêchée : ni dans l'aquarium, ni dans le carnet de prises.</summary>
+        private bool NeverCaught(string speciesId) =>
+            (_progress == null || !_progress.Aquarium.Contains(speciesId)) && CatchLog.CountOf(speciesId) == 0;
+
         private bool IsNewForCollection(string speciesId)
         {
             if (_progress == null)

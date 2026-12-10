@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Grenouille verte
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: grenouille
+  _displayName: Grenouille verte
+  _kind: 17
+  _price: 300
+  _bonusText: "Gobe des insectes en sautant : te rapporte souvent des app\xE2ts."
+  _biteWaitFactor: 1
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0.025
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
+  _down:
+  - {fileID: 21300000, guid: abd28047797fe4c44a34611eaef45993, type: 3}
+  - {fileID: 21300000, guid: 5abbbea8bb7c6d84dbd6adaa1fe5b376, type: 3}
+  - {fileID: 21300000, guid: ff3f4218ef8b0f747bb7fb8bbc5e87d8, type: 3}
+  _up:
+  - {fileID: 21300000, guid: 10f8206b099f5af4280d1c480a7b063f, type: 3}
+  - {fileID: 21300000, guid: 7f6153df6544f18458be61479d8bbc67, type: 3}
+  - {fileID: 21300000, guid: 5e84b137daedc16458fec0eae7107d03, type: 3}
+  _side:
+  - {fileID: 21300000, guid: 4616a0c9e9d3ba74286e4dc9ed9cdfa2, type: 3}
+  - {fileID: 21300000, guid: 82dd53a6ccd44124db0fee78b4a4057d, type: 3}
+  - {fileID: 21300000, guid: a0bb1425476a6a54ea302bcb0dc70069, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: 8e5f783a60b28ff429058df2030c75aa, type: 3}
+  - {fileID: 21300000, guid: 253a81344b54032478518102b11e061e, type: 3}
+  _flies: 0
+  _moveText: "Te suit par petits bonds et s'assoit \xE0 c\xF4t\xE9 de toi quand tu p\xEAches."
+  _skins: []

@@ -285,11 +285,27 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   `PetDefinition.SellFactor`, `PlayerProgress.SellFactor` passé à `FishShop.PriceOf` / `Sell` / `SellAll`, prix montré
   sur la carte de prise et chez le marchand), **crocodile** (500 pièces, prises plus grosses : `PetMath.SizeRoll`, tirage
   de taille penché vers le haut, `SizeBias` 1,8), **grosse araignée** mygale aux genoux orange (400 pièces, zone de
-  réussite du QTE × 1,2 sans dépasser 60 % : `PetMath.ZoneWidth`, pas contre les légendes), **tortue** (350 pièces, curseur du combat × 0,8 : `PetDefinition.CursorFactor`), **chauve-souris** qui vole (400 pièces, la nuit rares et plus × 2 : `NightRareMultiplier`), **toucan** qui vole (450 pièces, bouteilles et fragments × 1,6 : `SurpriseFactor`, dans `FishingController.RollSurprise`), **poule** rousse (250 pièces, trouve 2 à 4 appâts de la boutique en marchant, une chance sur 60 par seconde, bulle `BubbleArt.Worm` : `BaitChancePerSecond`, `PetFollower.FindBait`). Achat chez le vendeur
+  réussite du QTE × 1,2 sans dépasser 60 % : `PetMath.ZoneWidth`, pas contre les légendes), **tortue** (350 pièces, curseur du combat × 0,8 : `PetDefinition.CursorFactor`), **chauve-souris** qui vole (400 pièces, la nuit rares et plus × 2 : `NightRareMultiplier`), **toucan** qui vole (450 pièces, bouteilles et fragments × 1,6 : `SurpriseFactor`, dans `FishingController.RollSurprise`), **poule** rousse (250 pièces, trouve 2 à 4 appâts de la boutique en marchant, une chance sur 60 par seconde, bulle `BubbleArt.Worm` : `BaitChancePerSecond`, `PetFollower.FindBait`).
+  Puis 13 autres, dessinés par `Editor/PetArtExotic` (même format) : **taupe** (350, creuse : en marche on ne voit
+  qu'une butte de terre qui avance ; 1 chance sur 90 par seconde de déterrer 10 à 30 pièces), **mante religieuse**
+  (400, zone du QTE × 1,25), **escargot** (250, sous la pluie ou l'orage rares × 2 : `RainRareMultiplier`),
+  **caméléon** (450, attente × 0,9 et rares × 1,15 ; prend la couleur du sol sous ses pattes : herbe, sable, roche
+  ou neige, plancher pour l'intérieur et les pontons ; `PetMath.ChameleonSkin` d'après le nom de la tuile de `Land`,
+  images de chaque couleur dans `PetDefinition.Skins` / `PetSkin`), **colibri** qui vole (400, le jour rares × 1,6 :
+  `DayRareMultiplier`), **poulpe** coiffé d'un bocal d'eau (550, rattrape 1 fois sur 3 un poisson qui s'échappe quand
+  le fil se détend, jamais ligne cassée ni légende : `EscapeSaveChance`, `PetMath.SavesEscape`, carte « Ton compagnon
+  l'a rattrapée de justesse ! »), **rat** (250, 1 chance sur 40 de 2 à 6 pièces), **grenouille verte** qui avance par
+  bonds (300, appâts 1 chance sur 40), **axolotl** dans un bocal rond qui roule (600, espèces jamais pêchées × 1,5 —
+  ni à l'aquarium ni au carnet de prises : `NewSpeciesMultiplier`), **ornithorynque** (500, attente × 0,75),
+  **scorpion** (450, bouteilles et fragments × 1,4), **kakapo** qui ne vole pas (500, la nuit rares × 1,5, attente
+  × 0,9) et **scarabée rhinocéros** (450, taille × 1,5, curseur × 0,9). Bonus des rares selon le moment :
+  `PetMath.RareBoost` (nuit, jour, pluie). Chaque animal a sa phrase de déplacement (`PetDefinition.MoveText`, montrée
+  sur la fiche). Achat chez le vendeur
   (`UI/PetShopMenu`, objet « Partie », canvas ordre 13) : devant le comptoir « E : parler au vendeur ». Fenêtre en
   deux parties, les pièces du joueur en bandeau en haut à droite : **à gauche, la liste** des animaux puis « Aucun
   animal » (icône, nom, prix en or, en rouge si trop cher, ou « À toi » / « Avec toi » ; empreinte
-  `InventoryHud.PetPaw` pour « Aucun ») ; **à droite, la fiche** de l'animal choisi : grand portrait **animé** sur fond
+  `InventoryHud.PetPaw` pour « Aucun » ; 11 lignes visibles, la liste défile pour garder la ligne choisie en vue,
+  barre de défilement dorée à droite) ; **à droite, la fiche** de l'animal choisi : grand portrait **animé** sur fond
   d'eau (pose et geste `Idle`, puis quelques pas de face `Down`, 0,35 s par image), nom, badge d'état (« À vendre »,
   « Trop cher », « À toi », « Avec toi »), bonus, une phrase (vole ou marche) et un bouton bandeau (« Acheter : N
   pièces », « Il te manque N pièces » grisé, « Prendre avec toi », « Avec toi en ce moment »). Haut / Bas ou molette :

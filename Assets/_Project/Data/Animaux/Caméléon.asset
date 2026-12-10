@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: "Cam\xE9l\xE9on"
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: cameleon
+  _displayName: "Cam\xE9l\xE9on"
+  _kind: 13
+  _price: 450
+  _bonusText: "Se fond dans le d\xE9cor : les poissons mordent un peu plus vite, et les rares un peu plus souvent."
+  _biteWaitFactor: 0.9
+  _rareMultiplier: 1.15
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
+  _down:
+  - {fileID: 21300000, guid: 18bafc784fd22064aa47e6f96552df95, type: 3}
+  - {fileID: 21300000, guid: b2622542747673e44a6c196dcf100eb0, type: 3}
+  - {fileID: 21300000, guid: 09120fd09332e204b845e40bd4d3c26a, type: 3}
+  _up:
+  - {fileID: 21300000, guid: 17280f3a13b346548975d951a9e0290d, type: 3}
+  - {fileID: 21300000, guid: 7433a65fa4f646244affb1ce410a602a, type: 3}
+  - {fileID: 21300000, guid: c69f8e3bb10e3d349941d5a8547a9a6e, type: 3}
+  _side:
+  - {fileID: 21300000, guid: 93edad7ff3429c540898ecc64212cd18, type: 3}
+  - {fileID: 21300000, guid: aeacaf1dc3eff1144b3ac8ca9c71502d, type: 3}
+  - {fileID: 21300000, guid: d586a0ddc500a114a95a8700bf2b4d66, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: abf14be5826c87245b8119718b4a1525, type: 3}
+  - {fileID: 21300000, guid: 76c92b98561124d4f8d01f1a60d2b485, type: 3}
+  _flies: 0
+  _moveText: 'Te suit partout et prend la couleur du sol : herbe, sable, roche ou plancher.'
+  _skins:
+  - _down:
+    - {fileID: 21300000, guid: eb8b661569677c148afb50f3a28653e1, type: 3}
+    - {fileID: 21300000, guid: ed733b261ff87c04da47f4e198926d43, type: 3}
+    - {fileID: 21300000, guid: 7678021e1f6634e40a9b43ba1a391d43, type: 3}
+    _up:
+    - {fileID: 21300000, guid: f47e11c7845ddff42b71a423973569da, type: 3}
+    - {fileID: 21300000, guid: c7d3fe7a0770ca749a3bcb4e93add109, type: 3}
+    - {fileID: 21300000, guid: c232133c155330345aa79756a308bf0a, type: 3}
+    _side:
+    - {fileID: 21300000, guid: 51316e7b6cb6ffb44931285a6149f229, type: 3}
+    - {fileID: 21300000, guid: 7086328078b8df445a8d802904ebc880, type: 3}
+    - {fileID: 21300000, guid: 85404641b0a7a594e8ed28c1c8a03cf2, type: 3}
+    _idle:
+    - {fileID: 21300000, guid: 6a26a97087183a24ab225e08b3ff7c71, type: 3}
+    - {fileID: 21300000, guid: 8638da46d8075944e892fd58fa4c3530, type: 3}
+  - _down:
+    - {fileID: 21300000, guid: 880272a94f50efe4eb07e9f858732bcb, type: 3}
+    - {fileID: 21300000, guid: 7b059c24b3e56ed4ca430f5c10df9ac0, type: 3}
+    - {fileID: 21300000, guid: 84c07ebd8ffb48a4f85d6d10b5cbf883, type: 3}
+    _up:
+    - {fileID: 21300000, guid: 59369f06bfd2f35498b52e31c0a96fc1, type: 3}
+    - {fileID: 21300000, guid: 2139ddc215c053a4c9258448832ab09b, type: 3}
+    - {fileID: 21300000, guid: e2259800478f5c9408cfac74efe167b4, type: 3}
+    _side:
+    - {fileID: 21300000, guid: 3c7904fc515ce38499675fd341792974, type: 3}
+    - {fileID: 21300000, guid: 171ae643f98430445b616c1c1c7d622f, type: 3}
+    - {fileID: 21300000, guid: e7140a260d388524a858f3ccc43d8917, type: 3}
+    _idle:
+    - {fileID: 21300000, guid: 6a9f915222848de468d4d2bdd54206f6, type: 3}
+    - {fileID: 21300000, guid: 5dbdb38b6182060498d10d1d3da16696, type: 3}
+  - _down:
+    - {fileID: 21300000, guid: d1458daea89b70146a00f3396d3a8c1b, type: 3}
+    - {fileID: 21300000, guid: 15ca658b5c57ced4ba4c771d586eec90, type: 3}
+    - {fileID: 21300000, guid: c708cfc14ffeb8a4f8a736024c46cb1b, type: 3}
+    _up:
+    - {fileID: 21300000, guid: 596f89a74b83647439da706acad7eb2a, type: 3}
+    - {fileID: 21300000, guid: 615c6aadacf4dec48b922c119bb31150, type: 3}
+    - {fileID: 21300000, guid: 29e060b2b4090ad4dbcf895b6c1b1287, type: 3}
+    _side:
+    - {fileID: 21300000, guid: 0a9189ac65592b241998ca4729422679, type: 3}
+    - {fileID: 21300000, guid: 5321830599526d548a6c30f17f1bb867, type: 3}
+    - {fileID: 21300000, guid: 4a7285ac713a64544b1e7ae8b56f0130, type: 3}
+    _idle:
+    - {fileID: 21300000, guid: 7fa31c533452d454e97930006279ef9a, type: 3}
+    - {fileID: 21300000, guid: 94fa96a0129817440b3c647fe3fa1caf, type: 3}

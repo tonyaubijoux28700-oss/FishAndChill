@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Escargot
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: escargot
+  _displayName: Escargot
+  _kind: 12
+  _price: 250
+  _bonusText: 'Adore la pluie : sous la pluie, les poissons rares mordent deux fois plus.'
+  _biteWaitFactor: 1
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 2
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
+  _down:
+  - {fileID: 21300000, guid: 1768bf073d02f1040a70c57c450a3f48, type: 3}
+  - {fileID: 21300000, guid: f8c3fd9b6a778fa4580dd10bf9e5e200, type: 3}
+  - {fileID: 21300000, guid: 195af602902d8bc499702571d262ae89, type: 3}
+  _up:
+  - {fileID: 21300000, guid: e6d5b1bc62a83c14db7d6b4403477024, type: 3}
+  - {fileID: 21300000, guid: bd1dc837d0e4c6c4cbc975bf047bbd59, type: 3}
+  - {fileID: 21300000, guid: 9ee139469a711c448a25ca9d0d4253ca, type: 3}
+  _side:
+  - {fileID: 21300000, guid: 8784d04fc55920346ae9de0400248a6c, type: 3}
+  - {fileID: 21300000, guid: b3e1116baddda574b8aac00772664208, type: 3}
+  - {fileID: 21300000, guid: 2d7b1953b5d7f77449c0f94983cf3863, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: 57edaac69440823438c233eed99dabc3, type: 3}
+  - {fileID: 21300000, guid: fd8d9e63dcaaaf1478c354a6a8e7cb52, type: 3}
+  _flies: 0
+  _moveText: "Glisse derri\xE8re toi (\xE9tonnamment vite) et s'installe \xE0 c\xF4t\xE9 de toi quand tu p\xEAches."
+  _skins: []

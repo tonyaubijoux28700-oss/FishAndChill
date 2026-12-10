@@ -21,6 +21,9 @@ namespace FishAndChill.UI
     {
         private const float ListHeight = 770f;
         private const float RowWidth = 600f;
+        private const float RowPitch = 64f;
+        /// <summary>Lignes visibles à la fois : au-delà, la liste défile pour garder la ligne choisie en vue.</summary>
+        private const int VisibleRows = 11;
         private const float FrameSeconds = 0.35f;
 
         private static readonly Color Gold = new Color(1.00f, 0.84f, 0.30f);
@@ -64,6 +67,9 @@ namespace FishAndChill.UI
         private bool _hoverButton;
         private int _openedFrame = -1;
         private float _animTime;
+        private int _firstRow;
+        private Image _scrollTrack;
+        private Image _scrollThumb;
 
         private sealed class Row
         {
@@ -277,6 +283,7 @@ namespace FishAndChill.UI
             int coins = _progress.Wallet.Coins;
             _coins.text = $"Tes pièces : {coins}";
 
+            LayoutRows(count);
             for (int i = 0; i < count; i++)
             {
                 Row row = _rows[i];
@@ -336,7 +343,7 @@ namespace FishAndChill.UI
                 _name.text = pet.DisplayName;
                 _bonusTitle.enabled = true;
                 _bonus.text = pet.BonusText;
-                _description.text = pet.Flies
+                _description.text = !string.IsNullOrEmpty(pet.MoveText) ? pet.MoveText : pet.Flies
                     ? "Vole à hauteur d'épaule et se pose près de toi quand tu pêches."
                     : "Te suit partout et s'assoit à côté de toi quand tu pêches.";
                 _note.text = "Un seul compagnon à la fois : ceux que tu as déjà achetés t'attendent ici, tu peux les reprendre gratuitement.";
@@ -384,25 +391,51 @@ namespace FishAndChill.UI
             label.color = color;
         }
 
+        /// <summary>
+        /// Place les lignes visibles (au plus <see cref="VisibleRows"/>) : la liste défile pour garder la ligne choisie en
+        /// vue, les autres sont cachées ; la barre à droite montre où on en est.
+        /// </summary>
+        private void LayoutRows(int count)
+        {
+            int visible = Mathf.Min(VisibleRows, count);
+            _firstRow = Mathf.Clamp(_firstRow, Mathf.Max(0, _selected - visible + 1), Mathf.Min(_selected, count - visible));
+            float x = count > visible ? -10f : 0f;
+            for (int i = 0; i < count; i++)
+            {
+                int slot = i - _firstRow;
+                bool shown = slot >= 0 && slot < visible;
+                RectTransform rect = _rows[i].Background.rectTransform;
+                rect.gameObject.SetActive(shown);
+                if (shown) rect.anchoredPosition = new Vector2(x, ListHeight * 0.5f - 11f - RowPitch * (slot + 0.5f));
+            }
+
+            bool scrolls = count > visible;
+            _scrollTrack.gameObject.SetActive(scrolls);
+            if (!scrolls) return;
+            float track = ListHeight - 30f;
+            float thumb = Mathf.Max(40f, track * visible / count);
+            float t = (float)_firstRow / (count - visible);
+            UiFactory.Center(_scrollThumb.rectTransform, new Vector2(0f, (track - thumb) * (0.5f - t)), new Vector2(12f, thumb));
+        }
+
         private void BuildRows(int count)
         {
             foreach (Row old in _rows) Destroy(old.Background.gameObject);
             _rows.Clear();
-            float pitch = Mathf.Min(68f, (ListHeight - 22f) / count);
             for (int i = 0; i < count; i++)
             {
                 var row = new Row();
                 row.Background = UiFactory.Sliced(_list, $"Ligne {i + 1}", _skin != null ? _skin.Slot : null, RowIdle);
                 RectTransform rect = row.Background.rectTransform;
-                UiFactory.Center(rect, new Vector2(0f, ListHeight * 0.5f - 11f - pitch * (i + 0.5f)), new Vector2(RowWidth, pitch - 4f));
+                UiFactory.Center(rect, Vector2.zero, new Vector2(RowWidth, RowPitch - 4f));
                 row.Icon = UiFactory.Plain(rect, "Icône", Color.white);
                 row.Icon.preserveAspect = true;
                 UiFactory.Center(row.Icon.rectTransform, new Vector2(-RowWidth * 0.5f + 46f, 0f), new Vector2(60f, 54f));
                 row.Name = UiFactory.Label(rect, "Nom", 27, TextAnchor.MiddleLeft, Color.white);
-                UiFactory.Center(row.Name.rectTransform, new Vector2(-58f, 0f), new Vector2(300f, pitch - 4f));
+                UiFactory.Center(row.Name.rectTransform, new Vector2(-58f, 0f), new Vector2(300f, RowPitch - 4f));
                 row.Price = UiFactory.Label(rect, "Prix", 24, TextAnchor.MiddleRight, Gold);
                 UiFactory.Bold(row.Price);
-                UiFactory.Center(row.Price.rectTransform, new Vector2(168f, 0f), new Vector2(220f, pitch - 4f));
+                UiFactory.Center(row.Price.rectTransform, new Vector2(168f, 0f), new Vector2(220f, RowPitch - 4f));
                 _rows.Add(row);
             }
         }
@@ -439,6 +472,10 @@ namespace FishAndChill.UI
             Image list = UiFactory.Sliced(_windowRect, "Liste des animaux", _skin != null ? _skin.Slot : null, Color.white);
             UiFactory.Center(list.rectTransform, new Vector2(-540f, -30f), new Vector2(640f, ListHeight));
             _list = list.rectTransform;
+            // La barre de défilement, quand tous les animaux ne tiennent pas à la fois.
+            _scrollTrack = UiFactory.Sliced(_list, "Défilement", _skin != null ? _skin.Slot : null, new Color(0.30f, 0.24f, 0.18f, 0.6f));
+            UiFactory.Center(_scrollTrack.rectTransform, new Vector2(302f, 0f), new Vector2(16f, ListHeight - 26f));
+            _scrollThumb = UiFactory.Sliced(_scrollTrack.rectTransform, "Curseur", _skin != null ? _skin.Slot : null, Gold);
 
             // La fiche de l'animal choisi, à droite.
             Image detail = UiFactory.Sliced(_windowRect, "Fiche", _skin != null ? _skin.Slot : null, Color.white);
@@ -462,10 +499,10 @@ namespace FishAndChill.UI
             UiFactory.Center(_bonusTitle.rectTransform, new Vector2(624f, 113f), new Vector2(400f, 34f));
             _bonus = UiFactory.Label(_windowRect, "Bonus", 28, TextAnchor.UpperLeft, Color.white);
             _bonus.horizontalOverflow = HorizontalWrapMode.Wrap;
-            UiFactory.Center(_bonus.rectTransform, new Vector2(624f, 40f), new Vector2(400f, 110f));
+            UiFactory.Center(_bonus.rectTransform, new Vector2(624f, 20f), new Vector2(400f, 150f));
             _description = UiFactory.Label(_windowRect, "Description", 22, TextAnchor.UpperLeft, Muted);
             _description.horizontalOverflow = HorizontalWrapMode.Wrap;
-            UiFactory.Center(_description.rectTransform, new Vector2(624f, -70f), new Vector2(400f, 90f));
+            UiFactory.Center(_description.rectTransform, new Vector2(624f, -120f), new Vector2(400f, 80f));
 
             _buttonText = UiFactory.TitlePlaque(_windowRect, _skin, string.Empty, 34, new Vector2(350f, -222f), new Vector2(820f, 84f), out RectTransform button);
             _button = button.GetComponent<Image>();

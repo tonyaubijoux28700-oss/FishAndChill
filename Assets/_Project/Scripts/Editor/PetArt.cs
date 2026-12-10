@@ -16,7 +16,7 @@ namespace FishAndChill.Editor
         public const int Height = 18;
         public static readonly Vector2 Pivot = new Vector2(0.5f, 1.5f / Height);
 
-        public enum Kind { Cat, Dog, Parrot, Penguin, Crocodile, Spider, Turtle, Bat, Toucan, Hen }
+        public enum Kind { Cat, Dog, Parrot, Penguin, Crocodile, Spider, Turtle, Bat, Toucan, Hen, Mole, Mantis, Snail, Chameleon, Hummingbird, Octopus, Rat, Frog, Axolotl, Platypus, Scorpion, Kakapo, Beetle }
         public enum Facing { Down, Up, Side }
 
         private static Color C(float r, float g, float b, float a = 1f) => new Color(r, g, b, a);
@@ -43,10 +43,12 @@ namespace FishAndChill.Editor
         private static readonly Color SpiderHair = C(0.34f, 0.23f, 0.17f);
         private static readonly Color SpiderBand = C(0.93f, 0.52f, 0.16f);
 
-        public static Color[,] Draw(Kind kind, Facing facing, int frame)
+        /// <summary>Une image ; <paramref name="skin"/> : la couleur du caméléon (voir <see cref="PetArtExotic.ChameleonSkins"/>).</summary>
+        public static Color[,] Draw(Kind kind, Facing facing, int frame, int skin = 0)
         {
             var cv = new VolumeCanvas(Width, Height);
-            switch (kind)
+            if (PetArtExotic.Handles(kind)) PetArtExotic.Draw(cv, kind, facing, frame, skin);
+            else switch (kind)
             {
                 case Kind.Cat: Cat(cv, facing, frame); break;
                 case Kind.Dog: Bulldog(cv, facing, frame); break;
@@ -63,7 +65,7 @@ namespace FishAndChill.Editor
             Color[,] p = cv.Finish(C(0.14f, 0.09f, 0.08f), 0.6f);
 
             // Ombre douce au sol (le perroquet vole : son ombre est plus petite).
-            float rx = Flier(kind) ? 3f : kind == Kind.Crocodile || kind == Kind.Spider ? 8f : 6f;
+            float rx = Flier(kind) ? 3f : kind == Kind.Crocodile || kind == Kind.Spider || kind == Kind.Scorpion ? 8f : kind == Kind.Snail || kind == Kind.Rat || kind == Kind.Mantis ? 5f : 6f;
             for (int x = 0; x < Width; x++)
             {
                 for (int y = 0; y < 2; y++)
@@ -84,11 +86,12 @@ namespace FishAndChill.Editor
         /// bat des ailerons le bec au ciel, le crocodile ouvre grand la gueule au soleil, l'araignée se frotte les pattes
         /// avant. <paramref name="frame"/> 0 = la pose, 1 = le geste.
         /// </summary>
-        public static Color[,] DrawIdle(Kind kind, int frame)
+        public static Color[,] DrawIdle(Kind kind, int frame, int colorVariant = 0)
         {
             var cv = new VolumeCanvas(Width, Height);
             bool act = frame == 1;
-            switch (kind)
+            if (PetArtExotic.Handles(kind)) PetArtExotic.DrawIdle(cv, kind, act, colorVariant);
+            else switch (kind)
             {
                 case Kind.Cat:
                 {
@@ -314,7 +317,7 @@ namespace FishAndChill.Editor
 
             Color[,] p = cv.Finish(C(0.14f, 0.09f, 0.08f), 0.6f);
             if (Flier(kind)) return p;   // perché sur la tête du pêcheur : pas d'ombre au sol
-            float rx = kind == Kind.Crocodile || kind == Kind.Spider || kind == Kind.Dog ? 8f : 6f;
+            float rx = kind == Kind.Crocodile || kind == Kind.Spider || kind == Kind.Dog || kind == Kind.Scorpion || kind == Kind.Platypus ? 8f : 6f;
             for (int x = 0; x < Width; x++)
             {
                 for (int y = 0; y < 2; y++)
@@ -327,7 +330,7 @@ namespace FishAndChill.Editor
             return p;
         }
 
-        private static bool Flier(Kind kind) => kind == Kind.Parrot || kind == Kind.Bat || kind == Kind.Toucan;
+        private static bool Flier(Kind kind) => kind == Kind.Parrot || kind == Kind.Bat || kind == Kind.Toucan || kind == Kind.Hummingbird;
 
         private static readonly Color TurtleShell = C(0.42f, 0.48f, 0.24f);
         private static readonly Color TurtleSkin = C(0.58f, 0.68f, 0.40f);

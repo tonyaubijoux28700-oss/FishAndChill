@@ -46,6 +46,7 @@ namespace FishAndChill.Pets
         private float _bubbleTimer;
         private float _reaction = -1f;
         private float _idleTime;
+        private int _skin;   // couleur du caméléon : 0 la sienne, puis PetDefinition.Skins[_skin - 1]
 
         /// <summary>Le joueur est tourné vers son animal, assez près pour le caresser (E).</summary>
         public bool PlayerCanPet => _pet != null && _player != null && !IsFishing && _reaction < 0f
@@ -190,10 +191,12 @@ namespace FishAndChill.Pets
 
             transform.position = _ground + offset;
             transform.rotation = Quaternion.Euler(0f, 0f, _renderer.flipX ? -tilt : tilt);
+            UpdateSkin(pet);
             bool idlePose = calm && IdleMath.PetIdle(_idleTime) && !(perching && moving) && pet.Idle != null && pet.Idle.Length >= 2;
             if (idlePose)
             {
-                _renderer.sprite = pet.Idle[Mathf.Clamp(IdleMath.PetFrame(_idleTime), 0, pet.Idle.Length - 1)];
+                Sprite[] idle = Skinned(pet, pet.Idle, s => s.Idle);
+                _renderer.sprite = idle[Mathf.Clamp(IdleMath.PetFrame(_idleTime), 0, idle.Length - 1)];
                 _renderer.flipX = false;
             }
             else
@@ -226,12 +229,12 @@ namespace FishAndChill.Pets
             bool flip = false;
             if (Mathf.Abs(_facing.x) >= Mathf.Abs(_facing.y) && _facing.x != 0f)
             {
-                frames = pet.Side;
+                frames = Skinned(pet, pet.Side, s => s.Side);
                 flip = _facing.x < 0f;
             }
             else
             {
-                frames = _facing.y > 0f ? pet.Up : pet.Down;
+                frames = _facing.y > 0f ? Skinned(pet, pet.Up, s => s.Up) : Skinned(pet, pet.Down, s => s.Down);
             }
 
             if (frames == null || frames.Length == 0) return;
@@ -241,6 +244,34 @@ namespace FishAndChill.Pets
             int frame = animate ? PlayerAnimator.WalkFrameIndex(clock, FramesPerSecond, frames.Length) : 0;
             _renderer.sprite = frames[Mathf.Clamp(frame, 0, frames.Length - 1)];
             _renderer.flipX = flip;
+        }
+
+
+        /// <summary>Le caméléon prend la couleur du sol sous ses pattes (herbe, sable, roche, plancher).</summary>
+        private void UpdateSkin(PetDefinition pet)
+        {
+            if (pet.Skins == null || pet.Skins.Length == 0)
+            {
+                _skin = 0;
+                return;
+            }
+
+            string tile = null;
+            if (_map != null && _map.Land != null)
+            {
+                UnityEngine.Tilemaps.TileBase under = _map.Land.GetTile(_map.Land.WorldToCell(_ground));
+                tile = under != null ? under.name : null;
+            }
+
+            _skin = Mathf.Clamp(PetMath.ChameleonSkin(tile), 0, pet.Skins.Length);
+        }
+
+        /// <summary>Les images de la couleur du moment (la sienne si cette couleur n'en a pas).</summary>
+        private Sprite[] Skinned(PetDefinition pet, Sprite[] own, System.Func<PetSkin, Sprite[]> pick)
+        {
+            if (_skin <= 0 || pet.Skins == null || _skin > pet.Skins.Length || pet.Skins[_skin - 1] == null) return own;
+            Sprite[] skinned = pick(pet.Skins[_skin - 1]);
+            return skinned != null && skinned.Length > 0 && skinned[0] != null ? skinned : own;
         }
 
         private void UpdateBubble()

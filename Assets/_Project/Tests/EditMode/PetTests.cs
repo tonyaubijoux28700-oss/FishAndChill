@@ -151,5 +151,52 @@ namespace FishAndChill.Tests
             Assert.That(PetMath.CanPet(Vector2.zero, Vector2.right, new Vector2(-1f, 0f)), Is.False, "dos tourné");
             Assert.That(PetMath.CanPet(Vector2.zero, Vector2.left, new Vector2(-3f, 0f)), Is.False, "trop loin");
         }
+
+        [Test]
+        public void RareBoost_NightDayAndRain_EachOnlyAtItsMoment()
+        {
+            // Chauve-souris : la nuit seulement.
+            Assert.That(PetMath.RareBoost(1f, 2f, 1f, 1f, night: true, rain: false), Is.EqualTo(2f));
+            Assert.That(PetMath.RareBoost(1f, 2f, 1f, 1f, night: false, rain: false), Is.EqualTo(1f));
+            // Colibri : le jour seulement.
+            Assert.That(PetMath.RareBoost(1f, 1f, 1f, 1.6f, night: false, rain: false), Is.EqualTo(1.6f).Within(0.0001f));
+            Assert.That(PetMath.RareBoost(1f, 1f, 1f, 1.6f, night: true, rain: false), Is.EqualTo(1f));
+            // Escargot : sous la pluie, de jour comme de nuit ; le caméléon garde son bonus de base.
+            Assert.That(PetMath.RareBoost(1f, 1f, 2f, 1f, night: true, rain: true), Is.EqualTo(2f));
+            Assert.That(PetMath.RareBoost(1f, 1f, 2f, 1f, night: false, rain: false), Is.EqualTo(1f));
+            Assert.That(PetMath.RareBoost(1.15f, 1f, 1f, 1f, night: false, rain: true), Is.EqualTo(1.15f).Within(0.0001f));
+            Assert.That(PetMath.IsRain(World.Weather.Storm), Is.True);
+            Assert.That(PetMath.IsRain(World.Weather.Fog), Is.False);
+        }
+
+        [Test]
+        public void NewSpeciesFactor_OnlyForSpeciesNeverCaught()
+        {
+            Assert.That(PetMath.NewSpeciesFactor(true, 1.5f), Is.EqualTo(1.5f));
+            Assert.That(PetMath.NewSpeciesFactor(false, 1.5f), Is.EqualTo(1f));
+            Assert.That(PetMath.NewSpeciesFactor(true, 1f), Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void SavesEscape_OnlyASlackLine_NeverABrokenOneOrALegend()
+        {
+            Assert.That(PetMath.SavesEscape(0.1, 0.33f, lineBroke: false, legend: false), Is.True);
+            Assert.That(PetMath.SavesEscape(0.5, 0.33f, lineBroke: false, legend: false), Is.False, "tirage raté");
+            Assert.That(PetMath.SavesEscape(0.1, 0.33f, lineBroke: true, legend: false), Is.False, "ligne cassée");
+            Assert.That(PetMath.SavesEscape(0.1, 0.33f, lineBroke: false, legend: true), Is.False, "légende");
+            Assert.That(PetMath.SavesEscape(0.0, 0f, lineBroke: false, legend: false), Is.False, "sans poulpe");
+        }
+
+        [Test]
+        public void ChameleonSkin_FollowsTheGround()
+        {
+            Assert.That(PetMath.ChameleonSkin("Herbe_0"), Is.EqualTo(0));
+            Assert.That(PetMath.ChameleonSkin("Lac_Pre_1"), Is.EqualTo(0));
+            Assert.That(PetMath.ChameleonSkin("Atoll_Sable_0"), Is.EqualTo(1));
+            Assert.That(PetMath.ChameleonSkin("Fjord_Galets_2"), Is.EqualTo(2));
+            Assert.That(PetMath.ChameleonSkin("Banquise_Neige_0"), Is.EqualTo(2));
+            Assert.That(PetMath.ChameleonSkin("Fleuve_Vase_0"), Is.EqualTo(3));
+            Assert.That(PetMath.ChameleonSkin(null), Is.EqualTo(3), "intérieur, ponton : plancher");
+        }
     }
 }

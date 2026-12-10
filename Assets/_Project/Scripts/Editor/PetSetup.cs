@@ -42,6 +42,32 @@ namespace FishAndChill.Editor
                 1f, 1f, 0f, true, surprise: 1.6f);
             PetDefinition hen = Save("poule", "Poule", PetKind.Hen, PetArt.Kind.Hen, 250, "Picore en se promenant avec toi : trouve parfois des appâts.",
                 1f, 1f, 0f, false, baitChance: 1f / 60f);
+            PetDefinition mole = Save("taupe", "Taupe", PetKind.Mole, PetArt.Kind.Mole, 350, "Creuse en se promenant avec toi : déterre parfois une bonne poignée de pièces.",
+                1f, 1f, 1f / 90f, false, coinMin: 10, coinMax: 30, move: "Creuse sous terre en te suivant et sort la tête quand tu t'arrêtes.");
+            PetDefinition mantis = Save("mante", "Mante religieuse", PetKind.Mantis, PetArt.Kind.Mantis, 400, "Précise comme une chasseuse : zone de réussite du combat bien plus large.",
+                1f, 1f, 0f, false, zone: 1.25f, move: "Te suit à petits pas saccadés et s'assoit à côté de toi quand tu pêches.");
+            PetDefinition snail = Save("escargot", "Escargot", PetKind.Snail, PetArt.Kind.Snail, 250, "Adore la pluie : sous la pluie, les poissons rares mordent deux fois plus.",
+                1f, 1f, 0f, false, rainRare: 2f, move: "Glisse derrière toi (étonnamment vite) et s'installe à côté de toi quand tu pêches.");
+            PetDefinition chameleon = Save("cameleon", "Caméléon", PetKind.Chameleon, PetArt.Kind.Chameleon, 450, "Se fond dans le décor : les poissons mordent un peu plus vite, et les rares un peu plus souvent.",
+                0.9f, 1.15f, 0f, false, move: "Te suit partout et prend la couleur du sol : herbe, sable, roche ou plancher.", skins: PetArtExotic.ChameleonSkins - 1);
+            PetDefinition hummingbird = Save("colibri", "Colibri", PetKind.Hummingbird, PetArt.Kind.Hummingbird, 400, "Vif comme l'éclair : le jour, les poissons rares mordent bien plus.",
+                1f, 1f, 0f, true, dayRare: 1.6f, move: "Vole à hauteur d'épaule en faisant du sur-place, et se pose sur ton chapeau.");
+            PetDefinition octopus = Save("poulpe", "Poulpe", PetKind.Octopus, PetArt.Kind.Octopus, 550, "Ses huit bras rattrapent parfois un poisson qui s'échappe (pas quand la ligne casse).",
+                1f, 1f, 0f, false, escape: 0.33f, move: "Rampe sur ses bras, la tête dans un bocal d'eau, et s'assoit à côté de toi quand tu pêches.");
+            PetDefinition rat = Save("rat", "Rat", PetKind.Rat, PetArt.Kind.Rat, 250, "Fouine partout : trouve souvent quelques pièces en se promenant avec toi.",
+                1f, 1f, 1f / 40f, false, coinMin: 2, coinMax: 6, move: "Trottine derrière toi et s'assoit à côté de toi quand tu pêches.");
+            PetDefinition frog = Save("grenouille", "Grenouille verte", PetKind.Frog, PetArt.Kind.Frog, 300, "Gobe des insectes en sautant : te rapporte souvent des appâts.",
+                1f, 1f, 0f, false, baitChance: 1f / 40f, move: "Te suit par petits bonds et s'assoit à côté de toi quand tu pêches.");
+            PetDefinition axolotl = Save("axolotl", "Axolotl", PetKind.Axolotl, PetArt.Kind.Axolotl, 600, "Porte-bonheur des collectionneurs : les espèces jamais pêchées mordent plus souvent.",
+                1f, 1f, 0f, false, newSpecies: 1.5f, move: "Nage dans un bocal rond qui roule derrière toi.");
+            PetDefinition platypus = Save("ornithorynque", "Ornithorynque", PetKind.Platypus, PetArt.Kind.Platypus, 500, "Sent les poissons sous l'eau : ils mordent bien plus vite.",
+                0.75f, 1f, 0f, false, move: "Se dandine derrière toi et s'assoit à côté de toi quand tu pêches.");
+            PetDefinition scorpion = Save("scorpion", "Scorpion", PetKind.Scorpion, PetArt.Kind.Scorpion, 450, "Fouille le sable : plus de bouteilles et de fragments d'artefact.",
+                1f, 1f, 0f, false, surprise: 1.4f, move: "Te suit, la queue dressée, et s'assoit à côté de toi quand tu pêches.");
+            PetDefinition kakapo = Save("kakapo", "Kakapo", PetKind.Kakapo, PetArt.Kind.Kakapo, 500, "Oiseau de nuit : la nuit, les rares mordent plus ; et les poissons mordent un peu plus vite.",
+                0.9f, 1f, 0f, false, nightRare: 1.5f, move: "Ce perroquet ne vole pas : il te suit en se dandinant.");
+            PetDefinition beetle = Save("scarabee", "Scarabée rhinocéros", PetKind.Beetle, PetArt.Kind.Beetle, 450, "Costaud : prises plus grosses, et le curseur du combat va un peu moins vite.",
+                1f, 1f, 0f, false, sizeBias: 1.5f, cursor: 0.9f, move: "Te suit d'un pas lourd et s'assoit à côté de toi quand tu pêches.");
 
             string path = $"{DataFolder}/Animaux.asset";
             var catalog = AssetDatabase.LoadAssetAtPath<PetCatalog>(path);
@@ -53,7 +79,11 @@ namespace FishAndChill.Editor
 
             var so = new SerializedObject(catalog);
             SerializedProperty list = so.FindProperty("_pets");
-            PetDefinition[] pets = { cat, dog, parrot, penguin, crocodile, spider, turtle, bat, toucan, hen };
+            PetDefinition[] pets =
+            {
+                cat, dog, parrot, penguin, crocodile, spider, turtle, bat, toucan, hen,
+                mole, mantis, snail, chameleon, hummingbird, octopus, rat, frog, axolotl, platypus, scorpion, kakapo, beetle,
+            };
             list.arraySize = pets.Length;
             for (int i = 0; i < pets.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = pets[i];
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -62,7 +92,8 @@ namespace FishAndChill.Editor
 
         private static PetDefinition Save(string id, string displayName, PetKind kind, PetArt.Kind art, int price, string bonus,
             float biteWait, float rare, float coinChance, bool flies, float sell = 1f, float sizeBias = 1f, float zone = 1f,
-            float cursor = 1f, float nightRare = 1f, float surprise = 1f, float baitChance = 0f)
+            float cursor = 1f, float nightRare = 1f, float surprise = 1f, float baitChance = 0f, int coinMin = 5, int coinMax = 15,
+            float rainRare = 1f, float dayRare = 1f, float newSpecies = 1f, float escape = 0f, string move = "", int skins = 0)
         {
             string path = $"{DataFolder}/{displayName}.asset";
             var pet = AssetDatabase.LoadAssetAtPath<PetDefinition>(path);
@@ -86,8 +117,8 @@ namespace FishAndChill.Editor
             so.FindProperty("_biteWaitFactor").floatValue = biteWait;
             so.FindProperty("_rareMultiplier").floatValue = rare;
             so.FindProperty("_coinChancePerSecond").floatValue = coinChance;
-            so.FindProperty("_coinMin").intValue = 5;
-            so.FindProperty("_coinMax").intValue = 15;
+            so.FindProperty("_coinMin").intValue = coinMin;
+            so.FindProperty("_coinMax").intValue = coinMax;
             so.FindProperty("_sellFactor").floatValue = sell;
             so.FindProperty("_sizeBias").floatValue = sizeBias;
             so.FindProperty("_zoneFactor").floatValue = zone;
@@ -95,6 +126,11 @@ namespace FishAndChill.Editor
             so.FindProperty("_nightRareMultiplier").floatValue = nightRare;
             so.FindProperty("_surpriseFactor").floatValue = surprise;
             so.FindProperty("_baitChancePerSecond").floatValue = baitChance;
+            so.FindProperty("_rainRareMultiplier").floatValue = rainRare;
+            so.FindProperty("_dayRareMultiplier").floatValue = dayRare;
+            so.FindProperty("_newSpeciesMultiplier").floatValue = newSpecies;
+            so.FindProperty("_escapeSaveChance").floatValue = escape;
+            so.FindProperty("_moveText").stringValue = move;
             so.FindProperty("_flies").boolValue = flies;
             foreach ((string field, PetArt.Facing facing) in new[] { ("_down", PetArt.Facing.Down), ("_up", PetArt.Facing.Up), ("_side", PetArt.Facing.Side) })
             {
@@ -110,6 +146,33 @@ namespace FishAndChill.Editor
             {
                 idle.GetArrayElementAtIndex(f).objectReferenceValue =
                     PixelArt.Save($"{ArtFolder}/{displayName}_Attente_{f}.png", PetArt.DrawIdle(art, f), CharacterSprites.PixelsPerUnit, PetArt.Pivot);
+            }
+
+            // Les autres couleurs (le caméléon : sable, roche, plancher), mêmes images.
+            SerializedProperty skinList = so.FindProperty("_skins");
+            skinList.arraySize = skins;
+            for (int k = 0; k < skins; k++)
+            {
+                SerializedProperty skin = skinList.GetArrayElementAtIndex(k);
+                int variant = k + 1;
+                foreach ((string field, PetArt.Facing facing) in new[] { ("_down", PetArt.Facing.Down), ("_up", PetArt.Facing.Up), ("_side", PetArt.Facing.Side) })
+                {
+                    SerializedProperty frames = skin.FindPropertyRelative(field);
+                    frames.arraySize = 3;
+                    for (int f = 0; f < 3; f++)
+                    {
+                        frames.GetArrayElementAtIndex(f).objectReferenceValue = PixelArt.Save($"{ArtFolder}/{displayName}_{variant}_{facing}_{f}.png",
+                            PetArt.Draw(art, facing, f, variant), CharacterSprites.PixelsPerUnit, pivot);
+                    }
+                }
+
+                SerializedProperty skinIdle = skin.FindPropertyRelative("_idle");
+                skinIdle.arraySize = 2;
+                for (int f = 0; f < 2; f++)
+                {
+                    skinIdle.GetArrayElementAtIndex(f).objectReferenceValue = PixelArt.Save($"{ArtFolder}/{displayName}_{variant}_Attente_{f}.png",
+                        PetArt.DrawIdle(art, f, variant), CharacterSprites.PixelsPerUnit, PetArt.Pivot);
+                }
             }
 
             so.ApplyModifiedPropertiesWithoutUndo();

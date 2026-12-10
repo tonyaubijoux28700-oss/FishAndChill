@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Rat
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: rat
+  _displayName: Rat
+  _kind: 16
+  _price: 250
+  _bonusText: "Fouine partout : trouve souvent quelques pi\xE8ces en se promenant avec toi."
+  _biteWaitFactor: 1
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0.025
+  _coinMin: 2
+  _coinMax: 6
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
+  _down:
+  - {fileID: 21300000, guid: 700cea0c95349574eab94ce91d750dbb, type: 3}
+  - {fileID: 21300000, guid: 30182535b5b0d7c428472fc33c4a2800, type: 3}
+  - {fileID: 21300000, guid: f41303e2eb95c7b47a957c95ca8e33f6, type: 3}
+  _up:
+  - {fileID: 21300000, guid: bb3476baa16346341a4d7fe9ee62b0b1, type: 3}
+  - {fileID: 21300000, guid: 47c98d46954bfc847b1cf9b108f4d7b6, type: 3}
+  - {fileID: 21300000, guid: c1ceaffae9f6c0046ac4049d22717adb, type: 3}
+  _side:
+  - {fileID: 21300000, guid: 7b3bccf2be743544f898861b037e4e4c, type: 3}
+  - {fileID: 21300000, guid: 3a777e7292cf1e540b9c57a86e14be63, type: 3}
+  - {fileID: 21300000, guid: b97ad75a9b2b8cb4fa34b7e6b6964219, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: d6626994c8572294bb3574b374c11cf4, type: 3}
+  - {fileID: 21300000, guid: bbbe1c7135a873446adc60c4ac837c1f, type: 3}
+  _flies: 0
+  _moveText: "Trottine derri\xE8re toi et s'assoit \xE0 c\xF4t\xE9 de toi quand tu p\xEAches."
+  _skins: []

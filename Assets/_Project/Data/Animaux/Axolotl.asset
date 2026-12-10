@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Axolotl
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: axolotl
+  _displayName: Axolotl
+  _kind: 18
+  _price: 600
+  _bonusText: "Porte-bonheur des collectionneurs : les esp\xE8ces jamais p\xEAch\xE9es mordent plus souvent."
+  _biteWaitFactor: 1
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1.5
+  _escapeSaveChance: 0
+  _down:
+  - {fileID: 21300000, guid: 403c3be7c19b82647abc4b1dc2c5683b, type: 3}
+  - {fileID: 21300000, guid: 677aa07a7214f274aac6befc21afc287, type: 3}
+  - {fileID: 21300000, guid: 972aa8acd0ce02049b3d5b812a94e517, type: 3}
+  _up:
+  - {fileID: 21300000, guid: 7f1f558534ce2e04c8cc3c3272d4c6e5, type: 3}
+  - {fileID: 21300000, guid: 1be9050b47d065444a7354fc2e5d0ed9, type: 3}
+  - {fileID: 21300000, guid: 3d3caa251c098eb459086a06bdfb8745, type: 3}
+  _side:
+  - {fileID: 21300000, guid: ad4d262768890d44b93fc60d4fc46d3c, type: 3}
+  - {fileID: 21300000, guid: 52f9b457af0db4148a708d4507ba890b, type: 3}
+  - {fileID: 21300000, guid: abe2540df0481b44787e9169a1de0852, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: 58a1abd8bafd8f642a4c2b842e8f98a9, type: 3}
+  - {fileID: 21300000, guid: 5277ad6c82a827e4aa98eabbc4f59155, type: 3}
+  _flies: 0
+  _moveText: "Nage dans un bocal rond qui roule derri\xE8re toi."
+  _skins: []

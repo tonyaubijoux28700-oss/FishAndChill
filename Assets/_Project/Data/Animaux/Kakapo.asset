@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Kakapo
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: kakapo
+  _displayName: Kakapo
+  _kind: 21
+  _price: 500
+  _bonusText: 'Oiseau de nuit : la nuit, les rares mordent plus ; et les poissons mordent un peu plus vite.'
+  _biteWaitFactor: 0.9
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1.5
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
+  _down:
+  - {fileID: 21300000, guid: 4aed45556c6929d4bae2200f8351ffa1, type: 3}
+  - {fileID: 21300000, guid: edd368f0932900a4693d711316391532, type: 3}
+  - {fileID: 21300000, guid: e1b6ecc4ff41a714eb9a9f595288acfb, type: 3}
+  _up:
+  - {fileID: 21300000, guid: ef191930a0405ff45bcd84d5469ffd44, type: 3}
+  - {fileID: 21300000, guid: 1e9538deb1f39094abd564933037dbba, type: 3}
+  - {fileID: 21300000, guid: 9ba2acb3987f5534aac00e499ac09d09, type: 3}
+  _side:
+  - {fileID: 21300000, guid: 8f266dfef3b87a04997f44091a3a7ec9, type: 3}
+  - {fileID: 21300000, guid: 3dcd1a4d2e60130479cc1d0c9b880eb3, type: 3}
+  - {fileID: 21300000, guid: d6bdbd879f7f1df42873df329d3f60d0, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: a0bf2e5a0c9ed4642981d68bbd164a83, type: 3}
+  - {fileID: 21300000, guid: b486fb21e689ae14e99441913d701ae1, type: 3}
+  _flies: 0
+  _moveText: 'Ce perroquet ne vole pas : il te suit en se dandinant.'
+  _skins: []

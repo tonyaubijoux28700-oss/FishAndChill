@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d68f532bb20704b964015875425fe7, type: 3}
+  m_Name: Scorpion
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetDefinition
+  _id: scorpion
+  _displayName: Scorpion
+  _kind: 20
+  _price: 450
+  _bonusText: 'Fouille le sable : plus de bouteilles et de fragments d''artefact.'
+  _biteWaitFactor: 1
+  _rareMultiplier: 1
+  _coinChancePerSecond: 0
+  _coinMin: 5
+  _coinMax: 15
+  _sellFactor: 1
+  _sizeBias: 1
+  _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1.4
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
+  _down:
+  - {fileID: 21300000, guid: 2e301c57ad6dd0c48a726bb3d905a002, type: 3}
+  - {fileID: 21300000, guid: 4096f428e95de4445a92a29247511f1d, type: 3}
+  - {fileID: 21300000, guid: c4f6d6aef3cd500449862dc0bb3cc8c5, type: 3}
+  _up:
+  - {fileID: 21300000, guid: 2d22541c6a1a29b44b470a2d7c8566f0, type: 3}
+  - {fileID: 21300000, guid: d510c41cb285c684c9504910eb4e8e11, type: 3}
+  - {fileID: 21300000, guid: 3c9a1d931e70cae4cbb0e267245e3e18, type: 3}
+  _side:
+  - {fileID: 21300000, guid: b2b12c52ee21799428dfa07df062d5cb, type: 3}
+  - {fileID: 21300000, guid: 2c9d5cad92c3d184387dd05a5e1e76db, type: 3}
+  - {fileID: 21300000, guid: 5a2b12ce205000a45becd7f4c9add650, type: 3}
+  _idle:
+  - {fileID: 21300000, guid: 41e3f669fc6312a47a406b46fa758b95, type: 3}
+  - {fileID: 21300000, guid: f387d13d9de35d141a88cd44d957256a, type: 3}
+  _flies: 0
+  _moveText: "Te suit, la queue dress\xE9e, et s'assoit \xE0 c\xF4t\xE9 de toi quand tu p\xEAches."
+  _skins: []

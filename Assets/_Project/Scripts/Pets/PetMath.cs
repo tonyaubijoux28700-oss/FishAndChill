@@ -13,6 +13,47 @@ namespace FishAndChill.Pets
         }
 
         /// <summary>
+        /// Multiplicateur des rares et plus selon le moment : <paramref name="rare"/> toujours, puis la nuit
+        /// (chauve-souris, kakapo), sous la pluie ou l'orage (escargot) ou le jour (colibri).
+        /// </summary>
+        public static float RareBoost(float rare, float nightRare, float rainRare, float dayRare, bool night, bool rain)
+        {
+            float boost = Mathf.Max(1f, rare);
+            boost *= night ? Mathf.Max(1f, nightRare) : Mathf.Max(1f, dayRare);
+            if (rain) boost *= Mathf.Max(1f, rainRare);
+            return boost;
+        }
+
+        /// <summary>Il pleut au sens de l'escargot : pluie ou orage.</summary>
+        public static bool IsRain(World.Weather weather) => weather == World.Weather.Rain || weather == World.Weather.Storm;
+
+        /// <summary>Multiplicateur d'une espèce jamais pêchée (axolotl) ; 1 pour une espèce déjà connue.</summary>
+        public static float NewSpeciesFactor(bool neverCaught, float newSpeciesMultiplier) => neverCaught ? Mathf.Max(1f, newSpeciesMultiplier) : 1f;
+
+        /// <summary>
+        /// Le poulpe rattrape-t-il le poisson qui s'échappe ? Seulement quand le fil s'est détendu (pas quand la ligne
+        /// casse), jamais contre une légende, et si le tirage <paramref name="roll"/> (0 à 1) passe sous la chance.
+        /// </summary>
+        public static bool SavesEscape(double roll, float chance, bool lineBroke, bool legend) =>
+            !lineBroke && !legend && chance > 0f && roll < chance;
+
+        /// <summary>
+        /// Couleur du caméléon selon le nom de la tuile de sol sous ses pattes : 0 herbe (par défaut), 1 sable,
+        /// 2 roche, galets, glace ou neige, 3 plancher (aucune tuile : intérieur, ponton) ou vase.
+        /// </summary>
+        public static int ChameleonSkin(string groundTile)
+        {
+            if (string.IsNullOrEmpty(groundTile)) return 3;
+            if (groundTile.Contains("Sable")) return 1;
+            foreach (string stone in new[] { "Galets", "Graviers", "Glace", "Neige", "Falaise" })
+            {
+                if (groundTile.Contains(stone)) return 2;
+            }
+
+            return groundTile.Contains("Vase") ? 3 : 0;
+        }
+
+        /// <summary>
         /// Place de la prise dans la fourchette de taille (0 le plus petit, 1 le plus gros) à partir d'un tirage
         /// <paramref name="roll"/> entre 0 et 1 : avec <paramref name="sizeBias"/> au-dessus de 1 (crocodile), le tirage
         /// penche vers les gros. 1 : inchangé.
@@ -85,6 +126,33 @@ namespace FishAndChill.Pets
                     // Elle sautille en battant des ailes.
                     tilt = 6f * Mathf.Sin(t * 20f) * fade;
                     return new Vector2(0f, 0.22f * Mathf.Abs(Mathf.Sin(t * 10f)) * fade);
+                case PetKind.Mole:
+                case PetKind.Snail:
+                    // Petits sauts sur place, bien au ras du sol.
+                    return new Vector2(0f, 0.08f * Mathf.Abs(Mathf.Sin(t * 9f)) * fade);
+                case PetKind.Mantis:
+                case PetKind.Scorpion:
+                    // Elle se balance d'un côté à l'autre.
+                    tilt = 12f * Mathf.Sin(t * 10f) * fade;
+                    return new Vector2(0f, 0.08f * Mathf.Abs(Mathf.Sin(t * 10f)) * fade);
+                case PetKind.Frog:
+                    // Deux grands bonds.
+                    return new Vector2(0f, 0.5f * Mathf.Abs(Mathf.Sin(2f * Mathf.PI * t / ReactionSeconds)));
+                case PetKind.Hummingbird:
+                    // Il file d'un côté puis de l'autre, en vol stationnaire.
+                    return new Vector2(0.35f * Mathf.Sin(t * 12f) * fade, 0.25f * Mathf.Sin(Mathf.PI * t / ReactionSeconds));
+                case PetKind.Octopus:
+                case PetKind.Axolotl:
+                    // Il roule (ou se dandine) d'avant en arrière.
+                    tilt = 18f * Mathf.Sin(t * 8f) * fade;
+                    return new Vector2(0.1f * Mathf.Sin(t * 8f) * fade, 0f);
+                case PetKind.Rat:
+                case PetKind.Chameleon:
+                case PetKind.Platypus:
+                case PetKind.Kakapo:
+                case PetKind.Beetle:
+                    tilt = 6f * Mathf.Sin(t * 16f) * fade;
+                    return new Vector2(0f, 0.2f * Mathf.Abs(Mathf.Sin(t * 8f)) * fade);
                 default:
                     return new Vector2(0f, 0.3f * Mathf.Sin(Mathf.PI * t / ReactionSeconds));
             }

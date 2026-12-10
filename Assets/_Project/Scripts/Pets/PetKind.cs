@@ -13,5 +13,18 @@ namespace FishAndChill.Pets
         Bat,
         Toucan,
         Hen,
+        Mole,
+        Mantis,
+        Snail,
+        Chameleon,
+        Hummingbird,
+        Octopus,
+        Rat,
+        Frog,
+        Axolotl,
+        Platypus,
+        Scorpion,
+        Kakapo,
+        Beetle,
     }
 }
