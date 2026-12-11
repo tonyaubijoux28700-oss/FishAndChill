@@ -184,7 +184,10 @@
   Fjords entiers (`Editor/VolumeFjordArt` : eau, eau froide, galets, toundra, gravier ; `Editor/VolumeFjordLifeArt` :
   phoque, macareux, pygargue ; repères et végétation déjà en volume).
   Côte des Squelettes entière (`Editor/VolumeSkeletonArt` : océan, eau laiteuse, sable, graviers, lit à sec craquelé,
-  piste, touffes, os ; `Editor/VolumeSkeletonLifeArt` : otaries, vautour). Un dessin en volume à 16 px passe à 32 px sans être
+  piste, touffes, os ; `Editor/VolumeSkeletonLifeArt` : otaries, vautour).
+  Baie d'Ha Long entière (`Editor/VolumeHaLongArt` : eau émeraude, eau jade, sable doré, végétation, chemin de terre
+  rouge, bougainvillier, frangipanier ; passerelle du récif, animaux de l'île, du récif et du lac ; pitons et repères
+  déjà en volume). Un dessin en volume à 16 px passe à 32 px sans être
   réécrit avec `new VolumeCanvas(largeur, hauteur, 2)` (contours et volumes fins, textures au grain d'origine).
   Personnages : le propriétaire garde le pêcheur actuel à 16 px (deux essais en volume refusés, dont un corps de base
   habillé par couches : « terrifiant »). Sol et mer aussi (`Editor/VolumeGroundArt` : herbe, sable, pavés, lagon, mer du large).

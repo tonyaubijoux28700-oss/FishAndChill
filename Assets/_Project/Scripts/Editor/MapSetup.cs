@@ -2715,37 +2715,37 @@ namespace FishAndChill.Editor
         /// <summary>Plate-forme du village flottant et sa passerelle (praticables au-dessus de l'eau), en coordonnées du monde.</summary>
         private static readonly List<Rect> HaLongWalkways = new List<Rect>();
 
-        /// <summary>Tuiles de la baie d'Ha Long : celles de l'île recolorées (eau émeraude, sable doré, végétation profonde).</summary>
+        /// <summary>Tuiles de la baie d'Ha Long, en volume à 32 px : eau émeraude, eau jade du bord, sable doré, végétation profonde.</summary>
         private static TileSet CreateHaLongTiles()
         {
             var set = new TileSet { Deep = new Tile[2], Shallow = new Tile[2], Sand = new Tile[3], Grass = new Tile[3] };
             for (int i = 0; i < 2; i++)
             {
-                set.Deep[i] = SaveAnimatedWater($"HaLong_Eau_{i}", f => HaLongArt.Bay(TileArt.DeepWater(i, f)));
+                int variant = i;
+                set.Deep[i] = SaveAnimatedWater($"HaLong_Eau_{i}", f => VolumeHaLongArt.Bay(variant, f));
                 set.Shallow[i] = set.Deep[i];
             }
 
             for (int i = 0; i < 3; i++)
             {
-                set.Sand[i] = SaveTile($"HaLong_Sable_{i}", HaLongArt.Sand(TileArt.Sand(i)), Vector2.one * 0.5f, TileArt.Size);
-                set.Grass[i] = SaveTile($"HaLong_Herbe_{i}", HaLongArt.Green(TileArt.Grass(i)), Vector2.one * 0.5f, TileArt.Size);
+                set.Sand[i] = SaveTile($"HaLong_Sable_{i}", VolumeHaLongArt.Sand(0), Vector2.one * 0.5f, VolumeHaLongArt.Size);
+                set.Grass[i] = SaveTile($"HaLong_Herbe_{i}", VolumeHaLongArt.Green(0), Vector2.one * 0.5f, VolumeHaLongArt.Size);
             }
 
             var shallow = new TransitionArt.Style
             {
-                Fill = HaLongArt.Shallow(TileArt.ShallowWater(0)),
-                InnerBand = 0.06f, InnerColor = HaLongArt.Shallow(new Color(0.46f, 0.88f, 0.86f)), InnerBlend = 0.6f,
-                OuterBand = 0.07f, OuterColor = HaLongArt.Shallow(new Color(0.24f, 0.70f, 0.80f)), DitherOuter = true,
+                Fill = VolumeHaLongArt.Shallow(0),
+                Fade = 0.48f, InnerFade = 0.15f, // l'eau jade s'efface en transparence dans la baie
             };
             var sand = new TransitionArt.Style
             {
-                Fill = HaLongArt.Sand(TileArt.Sand(0)),
+                Fill = VolumeHaLongArt.Sand(0),
                 InnerBand = 0.07f, InnerColor = HaLongArt.Sand(new Color(0.78f, 0.66f, 0.46f)), InnerBlend = 1f,   // sable mouillé
                 OuterBand = 0.07f, OuterColor = new Color(0.90f, 0.96f, 0.92f), DitherOuter = false,                // écume
             };
             var green = new TransitionArt.Style
             {
-                Fill = HaLongArt.Green(TileArt.Grass(0)),
+                Fill = VolumeHaLongArt.Green(0),
                 InnerBand = 0.06f, InnerColor = HaLongArt.Green(new Color(0.22f, 0.50f, 0.24f)), InnerBlend = 1f,
                 OuterBand = 0.06f, OuterColor = HaLongArt.Green(new Color(0.40f, 0.70f, 0.34f)), DitherOuter = true,
             };
@@ -2753,12 +2753,12 @@ namespace FishAndChill.Editor
             set.LagoonEdges = SaveEdges("HaLongEau", shallow);
             set.SandEdges = SaveEdges("HaLongSable", sand);
             set.GrassEdges = SaveEdges("HaLongHerbe", green);
-            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/HaLongEau_15b", HaLongArt.Shallow(TileArt.ShallowWater(1)), Vector2.one * 0.5f, TileArt.Size) };
+            set.LagoonFull = new[] { set.LagoonEdges[15], SaveTile("Bords/HaLongEau_15b", VolumeHaLongArt.Shallow(1), Vector2.one * 0.5f, VolumeHaLongArt.Size) };
             set.SandFull = new[]
             {
                 set.SandEdges[15],
-                SaveTile("Bords/HaLongSable_15b", HaLongArt.Sand(TileArt.Sand(1)), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Bords/HaLongSable_15c", HaLongArt.Sand(TileArt.Sand(2)), Vector2.one * 0.5f, TileArt.Size),
+                SaveTile("Bords/HaLongSable_15b", VolumeHaLongArt.Sand(1), Vector2.one * 0.5f, VolumeHaLongArt.Size),
+                SaveTile("Bords/HaLongSable_15c", VolumeHaLongArt.Sand(2), Vector2.one * 0.5f, VolumeHaLongArt.Size),
             };
             set.GrassFull = new[] { set.GrassEdges[15], set.GrassEdges[15], set.GrassEdges[15] };
             return set;
@@ -2807,12 +2807,12 @@ namespace FishAndChill.Editor
             // Chemin de terre du village (double grille, couche des pavés).
             var path = new TransitionArt.Style
             {
-                Fill = JapanTerrainArt.EarthFill(0),
-                InnerBand = 0.06f, InnerColor = new Color(0.44f, 0.32f, 0.22f), InnerBlend = 0.7f,
+                Fill = VolumeHaLongArt.Path(0),
+                InnerBand = 0.06f, InnerColor = new Color(0.50f, 0.27f, 0.18f), InnerBlend = 0.7f,
                 OuterBand = 0.06f, OuterColor = HaLongArt.Green(new Color(0.40f, 0.66f, 0.32f)), DitherOuter = true,
             };
             Tile[] pathEdges = SaveEdges("HaLongChemin", path);
-            Tile[] pathFull = { pathEdges[15], SaveTile("Bords/HaLongChemin_15b", JapanTerrainArt.EarthFill(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] pathFull = { pathEdges[15], SaveTile("Bords/HaLongChemin_15b", VolumeHaLongArt.Path(1), Vector2.one * 0.5f, VolumeHaLongArt.Size) };
             FillDualLayer(pavingLayer, bounds, width, height, (x, y) => plan.Path[x, y], pathEdges, pathFull, seed + 6, false);
 
             // Ponton des voyages sous le village, vers le sud (BuildDock essaie d'abord 3 cases à droite du point donné).
@@ -2882,7 +2882,7 @@ namespace FishAndChill.Editor
             HaLongWalkways.Clear();
             void Boardwalk(string name, string file, RectInt r)
             {
-                Sprite sprite = PixelArt.Save($"{TilesFolder}/{file}.png", AtollLandmarkArt.Boardwalk(r.width, r.height), TileArt.Size, new Vector2(0f, 6f / (r.height * 16 + 6)));
+                Sprite sprite = PixelArt.Save($"{TilesFolder}/{file}.png", VolumeReefArt.Boardwalk(r.width, r.height), VolumeReefArt.Size, new Vector2(0f, 12f / (r.height * VolumeReefArt.Size + 12)));
                 GameObject go = EnsureObject(name, mapRoot);
                 go.transform.position = World(r.xMin, r.yMin);
                 SetSprite(go, sprite, -9).spriteSortPoint = SpriteSortPoint.Center;
@@ -2924,16 +2924,16 @@ namespace FishAndChill.Editor
             Tile[] banyans = { SaveTile("HaLong_Banian_0", HaLongTerrainArt.Banyan(0), HaLongTerrainArt.BanyanPivot, ppu),
                 SaveTile("HaLong_Banian_1", HaLongTerrainArt.Banyan(1), HaLongTerrainArt.BanyanPivot, ppu) };
             Tile[] trees = new Tile[3];
-            for (int i = 0; i < 3; i++) trees[i] = SaveTile($"HaLong_Arbre_{i}", AmazonTerrainArt.JungleTree(i), AmazonTerrainArt.TreePivot, TileArt.Size);
-            Tile[] bamboo = { SaveTile("HaLong_Bambous_0", JapanTerrainArt.Bamboo(0), JapanTerrainArt.BambooPivot, TileArt.Size),
-                SaveTile("HaLong_Bambous_1", JapanTerrainArt.Bamboo(1), JapanTerrainArt.BambooPivot, TileArt.Size) };
-            Tile banana = SaveTile("HaLong_Bananier", AmazonTerrainArt.Banana(), AmazonTerrainArt.BananaPivot, TileArt.Size);
+            for (int i = 0; i < 3; i++) trees[i] = SaveTile($"HaLong_Arbre_{i}", AmazonTerrainArt.JungleTree(i, false, 2), AmazonTerrainArt.TreePivot, ppu);
+            Tile[] bamboo = { SaveTile("HaLong_Bambous_0", JapanTerrainArt.Bamboo(0, 2), JapanTerrainArt.BambooPivot, ppu),
+                SaveTile("HaLong_Bambous_1", JapanTerrainArt.Bamboo(1, 2), JapanTerrainArt.BambooPivot, ppu) };
+            Tile banana = SaveTile("HaLong_Bananier", AmazonTerrainArt.Banana(2), AmazonTerrainArt.BananaPivot, ppu);
             Tile[] rocks = { SaveTile("Decor/HaLong_Rocher_0", LakeArt.Tint(ReefTerrainArt.Rock(0), 0.05f, 0.2f, 1.15f), ReefTerrainArt.RockPivot, ppu),
                 SaveTile("Decor/HaLong_Rocher_1", LakeArt.Tint(ReefTerrainArt.Rock(1), 0.05f, 0.2f, 1.15f), ReefTerrainArt.RockPivot, ppu) };
             Tile[] bushes = { SaveTile("Decor/HaLong_Buisson_0", AtollTerrainArt.Bush(0), AtollTerrainArt.BushPivot, ppu),
                 SaveTile("Decor/HaLong_Buisson_1", AtollTerrainArt.Bush(1), AtollTerrainArt.BushPivot, ppu) };
-            Tile[] flowers = { SaveTile("Decor/HaLong_Fleurs_0", AtollTerrainArt.Flowers(0), Vector2.one * 0.5f, TileArt.Size),
-                SaveTile("Decor/HaLong_Fleurs_1", AtollTerrainArt.Flowers(1), Vector2.one * 0.5f, TileArt.Size) };
+            Tile[] flowers = { SaveTile("Decor/HaLong_Fleurs_0", VolumeHaLongArt.Flowers(0), Vector2.one * 0.5f, VolumeHaLongArt.Size),
+                SaveTile("Decor/HaLong_Fleurs_1", VolumeHaLongArt.Flowers(1), Vector2.one * 0.5f, VolumeHaLongArt.Size) };
             foreach ((Vector2Int cell, HaLongPlan.Plant kind, int variant) in plan.Plants)
             {
                 Vector3Int at = Cell(cell.x, cell.y);
@@ -2986,6 +2986,18 @@ namespace FishAndChill.Editor
                 return sprites;
             }
 
+            // Dessins en volume, partagés avec le récif (Recif_*), l'île (Mahana_*) et le lac (Lac_*) : mêmes fichiers, redessinés à l'identique.
+            Sprite[] Volume(string file, int count, System.Func<int, Color[,]> draw)
+            {
+                var sprites = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sprites[i] = PixelArt.Save($"{folder}/{file}_{i}.png", draw(i), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+                }
+
+                return sprites;
+            }
+
             GameObject go = EnsureObject("Vie de la baie d'Ha Long", root);
             var life = go.GetComponent<AmbientLife>();
             if (life == null) life = go.AddComponent<AmbientLife>();
@@ -2997,17 +3009,17 @@ namespace FishAndChill.Editor
             so.FindProperty("_avoid").rectValue = new Rect(dock.xMin - 1.5f, dock.yMin - 1f, dock.width + 4f, dock.height + 2f);
             SerializedProperty swimmers = so.FindProperty("_swimmers");
             swimmers.arraySize = 1;
-            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Frames("TortueDeMer", 2, ReefLifeArt.SeaTurtle), 3, 0.4f);
+            SetSwimmer(swimmers.GetArrayElementAtIndex(0), Volume("Recif_TortueDeMer", 2, VolumeReefLifeArt.SeaTurtle), 3, 0.4f);
             swimmers.GetArrayElementAtIndex(0).FindPropertyRelative("Order").intValue = -17; // sous l'eau
             SerializedProperty walkers = so.FindProperty("_walkers");
             walkers.arraySize = 1;
-            SetSwimmer(walkers.GetArrayElementAtIndex(0), Frames("BernardLErmite", 2, MahanaLifeArt.HermitCrab), 5, 0.25f);
-            SetSprites(so.FindProperty("_dragonfly"), Frames("Papillon", 2, MahanaLifeArt.Butterfly));
+            SetSwimmer(walkers.GetArrayElementAtIndex(0), Volume("Mahana_BernardLermite", 2, VolumeIslandLifeArt.HermitCrab), 5, 0.25f);
+            SetSprites(so.FindProperty("_dragonfly"), Volume("Mahana_Papillon", 2, VolumeIslandLifeArt.Butterfly));
             so.FindProperty("_dragonflies").intValue = 2;
-            SetSprites(so.FindProperty("_jumpingFish"), Frames("PoissonSaute", 3, LakeLifeArt.JumpingFish));
+            SetSprites(so.FindProperty("_jumpingFish"), Volume("Lac_PoissonSaute", 3, VolumeLakeLifeArt.JumpingFish));
             SetSprites(so.FindProperty("_ring"), Frames("Rond", 3, LakeLifeArt.Ring));
-            SetSprites(so.FindProperty("_passer"), Frames("Fregate", 2, MahanaLifeArt.Frigatebird));
-            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Fregate_Ombre.png", MahanaLifeArt.FrigatebirdShadow(), TileArt.Size, Vector2.one * 0.5f);
+            SetSprites(so.FindProperty("_passer"), Volume("Mahana_Fregate", 2, VolumeIslandLifeArt.Frigatebird));
+            so.FindProperty("_passerShadow").objectReferenceValue = PixelArt.Save($"{folder}/Mahana_Fregate_Ombre.png", VolumeIslandLifeArt.FrigatebirdShadow(), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
             so.FindProperty("_cloud").objectReferenceValue = PixelArt.Save($"{folder}/OmbreNuage.png", LakeLifeArt.CloudShadow(), TileArt.Size, Vector2.one * 0.5f);
             so.FindProperty("_clouds").intValue = 4;
             SetNightLife(so, Frames);

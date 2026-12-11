@@ -42,7 +42,7 @@
   joueur, poissons qui sautent près de lui avec un rond dans l'eau, ombres de nuages qui dérivent ; ne tourne que
   dans sa région (`WorldMap.RegionBounds`), purement décoratif. Calculs dans `AmbientMath` (testés).
   **Vie de l'île** (même `AmbientLife`, objet « Vie de l'île », `MapSetup.BuildIslandLife`, dessins en volume à 32 px
-  `VolumeIslandLifeArt` → `Art/Ambient/Mahana_*` ; l'Atoll et Ha Long gardent les anciens `MahanaLifeArt` à 16 px) :
+  `VolumeIslandLifeArt` → `Art/Ambient/Mahana_*` ; l'Atoll et Ha Long les reprennent) :
   raies sous l'eau du lagon (`Swimmer.Order` = -17, sous le sable), bernard-l'ermite qui trottinent sur la plage
   (`_walkers`, toujours à une case de l'eau), papillons, poissons volants (saut long : `_jumpLength`/`_jumpHeight`/
   `_jumpSeconds`), frégate qui traverse le ciel avec son ombre au sol (`_passer`), ombres de nuages.
@@ -99,7 +99,7 @@
   **dhoni** amarré dans le lagon), à `AtollGap` = 20 cases à l'est de la Grande Barrière, `MapSetup.BuildAtoll` (tout en volume à 32 px :
   océan, lagon, sable de corail, végétation, chemin, hibiscus, ipomée et torches dans `VolumeAtollArt` ; coraux, laisse de
   mer et passerelle de `VolumeReefArt` ; cocotiers droits et penchés vers l'eau, frangipanier, veloutier dans
-  `AtollTerrainArt` ; repères dans `AtollLandmarkArt`, dont la passerelle à 16 px encore utilisée par Ha Long).
+  `AtollTerrainArt` ; repères dans `AtollLandmarkArt`).
   Ponton des voyages au bout du chemin, vers le sud, dans le lagon. `AtollGenerator` n'est plus utilisé. Vie (`BuildAtollLife`, dessins en volume repris de l'île `Mahana_*` et du récif `Recif_TortueDeMer`) : raies et tortues sous l'eau, bernard-l'ermite, papillons,
   poissons volants, frégate. 14 espèces faites par la table (`Zone` = `Maldives` : chirurgien à poitrine blanche,
   poisson-ange empereur, idole des Maures, baliste titan, thon jaune, murène javanaise, requin-tigre légendaire…).
@@ -154,10 +154,13 @@
   `CliffFoot` = 56) dont l'une s'ouvre sur une **grotte** (`CaveIndex`, stalactites, lanternes rouges) ; **village de la
   rive** : **temple** (đình) au double toit à coins relevés, dragons et perle sur le faîte, deux maisons crépies (jaune,
   bleu pâle) aux toits de tuiles, chemin de terre du ponton au temple, aux maisons et à la passerelle ; banians, arbres de
-  la jungle, bambous, bananiers, rochers de calcaire, buissons, hibiscus). Ponton des voyages sous le village, vers le
-  sud. À `HaLongGap` = 20 cases à l'est des fjords, `MapSetup.BuildHaLong` (tuiles `HaLongArt` : eau émeraude, sable
-  doré, vert profond ; repères `HaLongLandmarkArt` ; banian `HaLongTerrainArt`, le reste repris des autres zones).
-  Climat : brumes et orages. Vie (`BuildHaLongLife`) : tortues de mer, bernard-l'ermite, papillons, frégate.
+  la jungle, bambous, bananiers, rochers de calcaire, buissons, fleurs). Ponton des voyages sous le village, vers le
+  sud. À `HaLongGap` = 20 cases à l'est des fjords, `MapSetup.BuildHaLong` (tout en volume à 32 px : `VolumeHaLongArt`
+  pour l'eau émeraude, l'eau jade du bord, le sable doré, le vert profond, le chemin de terre rouge, le bougainvillier et
+  le frangipanier ; passerelle de `VolumeReefArt` ; arbres de jungle, bananier et bambous du fleuve et du Japon dessinés
+  deux fois plus fins ; repères `HaLongLandmarkArt` ; banian `HaLongTerrainArt`).
+  Climat : brumes et orages. Vie (`BuildHaLongLife`, dessins en volume repris du récif, de l'île et du lac) : tortues de
+  mer, bernard-l'ermite, papillons, frégate, poissons qui sautent.
   15 espèces faites par la table (`Zone` = `BaieHaLong` : stromatée argenté, mulet cabot, sigan doré, anchois de Commerson,
   poisson-archer, platycéphale, cohana doré, pagre jaune, crabe nageur bleu, mérou à taches orange, courbine jaune,
   cobia, squille, seiche pharaon, **requin-baleine** légendaire). Salle de la baie à l'aquarium (9e étage). Gardien
