@@ -69,6 +69,10 @@
   le paillasson. L'intérieur est une pièce hors de l'île (`_interiorOrigin`, sol ajouté via
   `WorldMap.AddWalkableArea`), la caméra s'y cale (`CameraFollow.SetBoundsOverride`), et quatre caches de la couleur du fond recouvrent ce qui dépasse quand la pièce est plus petite que l'écran. **Pas de pêche dedans**
   (`FishingController.CanFishHere`).
+  Intérieur (`Editor/VolumeShopArt`) : fenêtre sur la mer, étagères d'appâts, trophées, râtelier de cannes, bouée et
+  guirlande de flotteurs, deux suspensions, plante et tonneau d'épuisettes, tapis à losanges ; devant, vivier d'appâts
+  (vairons, crevette et bulles animés : `VolumeShopArt.Animation`, calque « Animation - Vivier ») et table de matériel
+  (obstacles `ShopBuilding.BaitTank` / `GearTable`).
 - **Marchand** (`UI/ShopMenu`) : E devant le comptoir ouvre d'abord un **choix** en bas de l'écran (bandeau « Le
   marchand », une réplique, boutons « 1. Vendre », « 2. Acheter », « 3. Partir » ; Q / D, 1 2 3 ou souris, Espace / E
   valide, Échap part). « Vendre » ouvre la fenêtre sur la vente seule (pas de rayons), « Acheter » sur les quatre
@@ -272,10 +276,14 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   buisson, un lampadaire). Façade 160×144 px : bardage crème, toit de tuiles corail à deux pans avec une lucarne d'où regarde un
   chiot, enseigne en os suspendue au-dessus de la porte (perruche posée dessus), long auvent rayé vert d'eau, vitrines (chiot ; chat
   roux, bocal et cage à canari), porte vert d'eau, niche avec un chien qui dort, gamelle, os, paillasson à pattes. Intérieur 11×8 cases (hors de l'île, au-dessus
-  de celui du laboratoire) : papier peint à pattes, parquet, rayon de croquettes, perroquet en cage, colliers et laisses,
-  arbre à chat, clapier, panier du chien ; comptoir (`Animalerie_Comptoir.png`, chat endormi) et vendeur roux au tablier
+  de celui du laboratoire) : papier peint à pattes et lambris, parquet éclairé, horloge, rayon de croquettes, perroquet en cage, colliers et laisses,
+  arbre à chat, clapier et étagère au bocal de poisson rouge, panier du chien, gros sacs de croquettes et panier de balles,
+  jouets au sol, aquarium sur son meuble ; animaux animés par deux calques `SpriteLoop` (« Animation - Aquarium » :
+  `PetShopArt.Animation`, poissons et bulles ; « Animation - Animaux » : `PetShopArt.Animals`, 12 images à 0,3 s, perroquet
+  qui hoche la tête et bat des ailes, chat gris à la queue qui se balance, lapin au nez qui frémit, chiot qui respire et remue
+  la queue) ; comptoir animé (`PetShopArt.Counter(n)`, `Animalerie_Comptoir_{n}.png` : le chat roux respire et ouvre un oeil) et vendeur roux au tablier
   vert d'eau (`CharacterArt.PetKeeper`). Obstacles : `PetShopBuilding.Counter` / `Shelf` / `CatTree` / `Hutch` /
-  `DogBed`. Icône sur la minimap.
+  `DogBed` / `Aquarium` / `Sacks`. Icône sur la minimap.
   **Animaux de compagnie** (`Scripts/Pets`, données `PetDefinition` / `PetCatalog` dans `Data/Animaux/`, images
   `Editor/PetArt` dans `Art/Animaux/` : 3 directions × 3 images, la gauche en miroir ; générés et posés par
   `Editor/PetSetup`) : **chat** roux tigré (300 pièces, les poissons mordent un peu plus vite : attente × 0,85),
@@ -336,7 +344,10 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   cases au-dessus de sa porte et le cacherait ; chemin, cour pavée, deux lampadaires et massifs par `TownLayout`),
   icône sur la minicarte. Façade bleu nuit à filets dorés, toit d'ardoise prune, enseigne en éventail de trois cartes
   entourée d'étoiles dorées, vitrines de cartes épinglées, guirlandes de fanions aux couleurs des raretés, pot de lavande. Intérieur 11×8 (au-dessus de la grotte de Chiyo, hors de l'île) : rayon de classeurs,
-  mur de cartes encadrées, affiche de booster, table de jeu à tapis vert ; comptoir vitré plein de boosters et vendeuse
+  mur de cartes encadrées sous deux spots, affiche de booster, lambris prune mouluré à cimaise dorée, guirlande d'ampoules,
+  présentoir à boosters, plante, tapis à bordure dorée, vitrine des cartes rares et de la coupe du tournoi, table de jeu à
+  tapis vert (obstacles `CardShopBuilding.Boosters` / `Plant` / `Showcase` en plus) ; ampoules qui clignotent et éclat sur
+  les cartes rares (`CardShopArt.Animation`, calque « Animation - Guirlande ») ; comptoir vitré plein de boosters et vendeuse
   (`CharacterArt.CardKeeper` : chignon, lunettes rondes dorées, sweat prune) en sprites à part.
   - **Cartes** (`Collection/CardCatalog`, généré par `Editor/CardSetup` dans `Data/Cartes/Catalogue_Cartes.asset`) : une
     carte par espèce de chaque zone (canne et épuisette, grotte de Chiyo comprise) et les dix légendes. Rareté de la

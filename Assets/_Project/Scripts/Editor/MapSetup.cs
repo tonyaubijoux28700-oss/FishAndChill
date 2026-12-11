@@ -3619,6 +3619,7 @@ namespace FishAndChill.Editor
             GameObject floor = EnsureObject("Sol et murs", room.transform);
             floor.transform.localPosition = Vector3.zero;
             SetSprite(floor, interior, -5).spriteSortPoint = SpriteSortPoint.Center;
+            LoopLayer(room.transform, "Guirlande", $"{folder}/Magasin_Cartes_Guirlande", CardShopArt.AnimationFrames, CardShopArt.AnimationFrameTime, CardShopArt.Animation);
 
             GameObject counterObject = EnsureObject("Comptoir", room.transform);
             counterObject.transform.position = shop.CounterSpot;
@@ -3664,10 +3665,27 @@ namespace FishAndChill.Editor
             GameObject floor = EnsureObject("Sol et murs", room.transform);
             floor.transform.localPosition = Vector3.zero;
             SetSprite(floor, interior, -5).spriteSortPoint = SpriteSortPoint.Center;
+            LoopLayer(room.transform, "Aquarium", $"{folder}/Animalerie_Aquarium", PetShopArt.AnimationFrames, PetShopArt.AnimationFrameTime, PetShopArt.Animation);
+            LoopLayer(room.transform, "Animaux", $"{folder}/Animalerie_Animaux", PetShopArt.AnimalFrames, PetShopArt.AnimalFrameTime, PetShopArt.Animals);
 
             GameObject counterObject = EnsureObject("Comptoir", room.transform);
             counterObject.transform.position = petShop.CounterSpot;
             SetSprite(counterObject, counter, 10);
+            // Le chat roux couché sur le comptoir respire et ouvre un oeil : le comptoir tourne en boucle sur ses images.
+            var counterFrames = new Sprite[PetShopArt.CounterFrames];
+            for (int f = 0; f < counterFrames.Length; f++)
+            {
+                counterFrames[f] = f == 0 ? counter : PixelArt.Save($"{folder}/Animalerie_Comptoir_{f}.png", PetShopArt.Counter(f), ppu, PetShopArt.CounterPivot);
+            }
+
+            var counterLoop = counterObject.GetComponent<SpriteLoop>();
+            if (counterLoop == null) counterLoop = counterObject.AddComponent<SpriteLoop>();
+            var counterSo = new SerializedObject(counterLoop);
+            SerializedProperty counterList = counterSo.FindProperty("_frames");
+            counterList.arraySize = counterFrames.Length;
+            for (int f = 0; f < counterFrames.Length; f++) counterList.GetArrayElementAtIndex(f).objectReferenceValue = counterFrames[f];
+            counterSo.FindProperty("_frameTime").floatValue = PetShopArt.CounterFrameTime;
+            counterSo.ApplyModifiedPropertiesWithoutUndo();
             GameObject keeperObject = EnsureObject("Vendeur", room.transform);
             keeperObject.transform.position = petShop.KeeperSpot;
             SetSprite(keeperObject, keeper, 10);
@@ -3773,30 +3791,14 @@ namespace FishAndChill.Editor
             // Ce qui bouge dans la pièce (feux, vapeur, bougies ; le chat qui dort) : deux calques qui tournent en boucle.
             foreach ((bool slow, string name, int count, float frameTime) in new[] { (false, "Feux", HomeArt.FastFrames, HomeArt.FastFrameTime), (true, "Chat", HomeArt.SlowFrames, HomeArt.SlowFrameTime) })
             {
-                Transform oldLayer = room.transform.Find($"Animation - {name}");
                 if (HomeArt.Animation(look, slow, 0) == null)
                 {
+                    Transform oldLayer = room.transform.Find($"Animation - {name}");
                     if (oldLayer != null) Object.DestroyImmediate(oldLayer.gameObject);
                     continue;
                 }
 
-                var frames = new Sprite[count];
-                for (int f = 0; f < count; f++)
-                {
-                    frames[f] = PixelArt.Save($"{folder}/Maison_{look}_{name}_{f}.png", HomeArt.Animation(look, slow, f), ppu, Vector2.zero);
-                }
-
-                GameObject layer = EnsureObject($"Animation - {name}", room.transform);
-                layer.transform.localPosition = Vector3.zero;
-                SetSprite(layer, frames[0], -4).spriteSortPoint = SpriteSortPoint.Center;
-                var loop = layer.GetComponent<SpriteLoop>();
-                if (loop == null) loop = layer.AddComponent<SpriteLoop>();
-                var loopSo = new SerializedObject(loop);
-                SerializedProperty loopFrames = loopSo.FindProperty("_frames");
-                loopFrames.arraySize = count;
-                for (int f = 0; f < count; f++) loopFrames.GetArrayElementAtIndex(f).objectReferenceValue = frames[f];
-                loopSo.FindProperty("_frameTime").floatValue = frameTime;
-                loopSo.ApplyModifiedPropertiesWithoutUndo();
+                LoopLayer(room.transform, name, $"{folder}/Maison_{look}_{name}", count, frameTime, f => HomeArt.Animation(look, slow, f));
             }
 
             // Les habitants debout chez eux (« Habitant id ») : leur portrait et leur vie sont posés par VillagerSetup.
@@ -3866,6 +3868,7 @@ namespace FishAndChill.Editor
             GameObject floor = EnsureObject("Sol et murs", room.transform);
             floor.transform.localPosition = Vector3.zero;
             SetSprite(floor, interior, -5).spriteSortPoint = SpriteSortPoint.Center;
+            LoopLayer(room.transform, "Vivier", $"{folder}/Boutique_Vivier", VolumeShopArt.AnimationFrames, VolumeShopArt.AnimationFrameTime, VolumeShopArt.Animation);
 
             GameObject counterObject = EnsureObject("Comptoir", room.transform);
             counterObject.transform.position = shop.CounterSpot;
@@ -4376,6 +4379,32 @@ namespace FishAndChill.Editor
             rooms.GetArrayElementAtIndex(0).FindPropertyRelative("Lane").floatValue = 8.9f;
             rooms.GetArrayElementAtIndex(1).FindPropertyRelative("Lane").floatValue = 8.9f;
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>
+        /// Calque animé d'une pièce (« Animation - <paramref name="name"/> », de la taille de la pièce, posé juste au-dessus
+        /// du sol) : ses <paramref name="count"/> images, dessinées par <paramref name="draw"/>, sont enregistrées en
+        /// <c>{pathPrefix}_{n}.png</c> et défilent en boucle (<see cref="SpriteLoop"/>).
+        /// </summary>
+        private static void LoopLayer(Transform room, string name, string pathPrefix, int count, float frameTime, System.Func<int, Color[,]> draw)
+        {
+            var frames = new Sprite[count];
+            for (int f = 0; f < count; f++)
+            {
+                frames[f] = PixelArt.Save($"{pathPrefix}_{f}.png", draw(f), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            }
+
+            GameObject layer = EnsureObject($"Animation - {name}", room);
+            layer.transform.localPosition = Vector3.zero;
+            SetSprite(layer, frames[0], -4).spriteSortPoint = SpriteSortPoint.Center;
+            var loop = layer.GetComponent<SpriteLoop>();
+            if (loop == null) loop = layer.AddComponent<SpriteLoop>();
+            var loopSo = new SerializedObject(loop);
+            SerializedProperty loopFrames = loopSo.FindProperty("_frames");
+            loopFrames.arraySize = count;
+            for (int f = 0; f < count; f++) loopFrames.GetArrayElementAtIndex(f).objectReferenceValue = frames[f];
+            loopSo.FindProperty("_frameTime").floatValue = frameTime;
+            loopSo.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static GameObject EnsureObject(string name, Transform parent)

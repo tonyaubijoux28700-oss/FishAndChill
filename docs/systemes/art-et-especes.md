@@ -163,7 +163,9 @@
 - Déjà passés dans ce style : cocotiers, rochers et façade de la boutique (`Editor/VolumeIslandArt`), intérieur de la
   maison (`Editor/VolumeHouseArt`, même disposition que les obstacles de `HouseBuilding`, rideaux, lambris, lampe, livres),
   intérieur et comptoir de la boutique (`Editor/VolumeShopArt`, 320×224 et 160×44, mêmes limites que `ShopBuilding` :
-  étagères d'appâts, trophées, râtelier de cannes, filet à flotteurs, tapis tressé ; le grand hall de l'aquarium reste à 16 px),
+  voir « Boutique » dans `batiments-et-progression.md`), animalerie et magasin de cartes (outils communs des pièces :
+  `Editor/RoomKit`, mur ombré, sol éclairé, fenêtre, tapis, suspensions, plantes ; calques animés posés par
+  `MapSetup.LoopLayer`) ; le grand hall de l'aquarium reste à 16 px),
   façades de la maison du joueur et de la tour de l'aquarium (`Editor/VolumeTownArt`), du phare (`Editor/LighthouseFacadeArt`),
   du labo (`Editor/LabFacadeArt`), de l'animalerie (`Editor/PetShopFacadeArt`), des maisons d'habitants
   (`Editor/VillageFacadeArt`) et du magasin de cartes (`Editor/CardShopArt`) : toute l'île principale.

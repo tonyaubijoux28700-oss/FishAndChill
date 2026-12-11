@@ -222,29 +222,36 @@ namespace FishAndChill.Editor
             var cv = new VolumeCanvas(InteriorWidth, InteriorHeight);
 
             // Papier peint bleu nuit semé d'étoiles dorées, lambris prune en bas du mur.
-            cv.Piece(Box(-1, -1, InteriorWidth + 1, WallBottom), C(0.26f, 0.30f, 0.50f), 1.5f,
+            RoomKit.BackWall(cv, InteriorWidth, WallBottom, C(0.26f, 0.30f, 0.50f),
                 (x, y, c) =>
                 {
-                    if (y > 68) return x % 8 == 0 ? Darker(Plum, 0.8f) : Plum;
-                    if (y > 64) return Darker(Plum, 0.65f);
+                    if (y > 64)
+                    {
+                        // Lambris prune à panneaux moulurés.
+                        int px = x % 32;
+                        bool frame = (px == 4 || px == 28) && y > 69 && y < 87 || (y == 69 || y == 87) && px > 4 && px < 28;
+                        Color p = frame ? Darker(Plum, 1.2f) : (px == 5 || y == 70) && y > 69 && y < 87 && px > 4 && px < 28 ? Darker(Plum, 0.75f) : Plum;
+                        return px == 0 ? Darker(Plum, 0.7f) : p;
+                    }
+
+                    if (y > 60) return y == 61 ? Darker(Gold, 1.1f) : Darker(Gold, 0.8f);   // cimaise dorée
                     int cx = x % 20, cy = (y + (x / 20 % 2) * 10) % 20;
                     bool star = (cx == 10 && cy > 7 && cy < 13) || (cy == 10 && cx > 7 && cx < 13);
-                    return star ? Darker(Gold, 0.85f) : c;
-                });
-            cv.Piece(Box(-1, WallBottom - 4, InteriorWidth + 1, WallBottom + 1), WoodDark, 1.5f);
+                    if (star) return Darker(Gold, 0.85f);
+                    return (x / 20 + y / 20) % 2 == 0 ? c : Darker(c, 0.94f);
+                }, WoodDark);
 
-            // Parquet en damier de chêne clair et foncé.
-            cv.Piece(Box(-1, WallBottom, InteriorWidth + 1, InteriorHeight + 1), C(0.74f, 0.54f, 0.34f), 1.2f,
-                (x, y, c) =>
-                {
-                    int tx = x / 16, ty = (y - WallBottom) / 16;
-                    Color t = (tx + ty) % 2 == 0 ? c : Darker(c, 0.82f);
-                    return x % 16 == 0 || (y - WallBottom) % 16 == 0 ? Darker(c, 0.7f) : t;
-                }, 0.9f, 0.8f);
+            // Parquet en damier de chêne clair et foncé ; flaques de lumière sous les spots et la lampe de la table.
+            RoomKit.Floor(cv, InteriorWidth, InteriorHeight, WallBottom, C(0.76f, 0.56f, 0.36f), RoomKit.Checker(WallBottom, C(0.60f, 0.42f, 0.26f)), 0f, 0f,
+                new RoomKit.Light(176f, 170f, 96f, C(1f, 0.88f, 0.62f), 0.18f),
+                new RoomKit.Light(292f, 186f, 70f, C(1f, 0.84f, 0.50f), 0.2f),
+                new RoomKit.Light(56f, 216f, 60f, C(0.70f, 0.80f, 1f), 0.16f));
 
-            cv.Piece(Union(Box(-1, -1, 7, InteriorHeight + 1), Box(InteriorWidth - 7, -1, InteriorWidth + 1, InteriorHeight + 1)), C(0.30f, 0.26f, 0.32f), 2f);
-            cv.Piece(Box(-1, InteriorHeight - 4, InteriorWidth + 1, InteriorHeight + 1), C(0.30f, 0.26f, 0.32f), 2f);
-            cv.Piece(Box(160, InteriorHeight - 10, 192, InteriorHeight - 3), Plum, 2.5f, (x, y, c) => (x + y) % 4 == 0 ? Gold : c);
+            Color edge = C(0.30f, 0.26f, 0.32f);
+            cv.Piece(Union(Box(-1, -1, 7, InteriorHeight + 1), Box(InteriorWidth - 7, -1, InteriorWidth + 1, InteriorHeight + 1)), edge, 2f,
+                (x, y, c) => x == 6 || x == InteriorWidth - 7 ? Darker(c, 1.3f) : c);
+            cv.Piece(Box(-1, InteriorHeight - 5, InteriorWidth + 1, InteriorHeight + 1), edge, 2f, (x, y, c) => y == InteriorHeight - 4 ? Darker(c, 1.3f) : c);
+            cv.Piece(Box(158, InteriorHeight - 13, 194, InteriorHeight - 4), Plum, 2.5f, (x, y, c) => (x + y) % 4 == 0 ? Gold : c);
 
             // ---------- Rayon de classeurs, à gauche ----------
             cv.Piece(Box(12, 12, 104, 128), WoodDark, 2.5f);
@@ -308,17 +315,83 @@ namespace FishAndChill.Editor
             cv.Piece(Ellipse(328f, 24f, 5f, 6f), Gold, 3f);
             cv.Piece(Box(336, 20, 342, 30), Red, 2f);
 
-            // Tapis prune à étoiles devant le comptoir.
-            cv.Piece(Ellipse(176f, 200f, 58f, 24f), Plum, 3f,
-                (x, y, c) =>
+            // Deux spots de laiton qui éclairent le mur de cartes.
+            foreach (float sx in new[] { 132f, 220f })
+            {
+                cv.Piece(Union(Ellipse(sx, 4f, 3.5f, 2.6f), Capsule(sx, 4f, sx + (sx < 176f ? 6f : -6f), 9f, 1.6f)), Gold, 2f);
+            }
+
+            // Guirlande d'ampoules tendue devant le haut du mur (les ampoules qui clignotent : Animation).
+            cv.Piece((x, y) => x > 8 && x < InteriorWidth - 8 && Mathf.Abs(y - GarlandY(x)) < 0.7f, C(0.16f, 0.16f, 0.18f), 0.5f, null, 0.5f);
+
+            // Tapis prune à bordure dorée devant le comptoir.
+            RoomKit.RectRug(cv, 120f, 176f, 232f, 214f, Plum, NightDark, Gold);
+
+            // ---------- Présentoir à boosters, à droite du comptoir ----------
+            cv.Piece(Box(250, 76, 296, 126), C(0.84f, 0.70f, 0.48f), 2.5f, (x, y, c) => (x + y * 3) % 17 == 0 ? Darker(c, 0.9f) : c);   // carton
+            for (int row = 0; row < 3; row++)
+            {
+                int top = 80 + row * 15;
+                cv.Piece(Box(250, top + 12, 296, top + 15), C(0.62f, 0.48f, 0.30f), 1.5f);
+                for (int j = 0; j < 4; j++)
                 {
-                    float u = (x - 176f) / 58f, v = (y - 200f) / 24f;
-                    int ring = (int)(Mathf.Sqrt(u * u + v * v) * 5f);
-                    Color band = ring % 2 == 0 ? c : Darker(c, 0.8f);
-                    return ring == 4 && (x + y) % 5 == 0 ? Gold : band;
-                }, 0.92f);
+                    float bx = 256f + j * 11f;
+                    Color pack = CardColors[(j + row * 2 + 1) % CardColors.Length];
+                    cv.Piece(Box(bx - 4, top, bx + 4, top + 12), pack, 2f,
+                        (x, y, c) => y < top + 2 || y > top + 10 ? (x % 2 == 0 ? Darker(c, 0.75f) : Color.Lerp(c, Color.white, 0.3f)) : Mathf.Abs(x - bx) < 1.5f && Mathf.Abs(y - top - 6) < 2 ? Paper : c);
+                }
+            }
+
+            cv.Piece(Box(246, 66, 300, 78), Red, 3f, (x, y, c) => (x / 5 + y / 5) % 2 == 0 ? Gold : c);   // fronton
+
+            // ---------- Plante dans le coin droit ----------
+            RoomKit.PottedPlant(cv, 326f, 126f, 16f, C(0.50f, 0.40f, 0.70f), 2);
+
+            // ---------- Vitrine des cartes rares, devant à gauche ----------
+            cv.Piece(Box(16, 212, 96, 238), WoodDark, 3f, (x, y, c) => y == 224 ? Darker(c, 0.75f) : c);
+            cv.Piece(Union(Ellipse(40f, 230f, 1.6f, 1.6f), Ellipse(72f, 230f, 1.6f, 1.6f)), Gold, 1f);
+            cv.Piece(Box(18, 182, 94, 213), C(0.22f, 0.20f, 0.30f), 1.5f, (x, y, c) => y > 206 ? Darker(Plum, 0.9f) : c);   // fond velours
+            MiniCard(cv, 24, 188, 12, 17, CardColors[5]);
+            MiniCard(cv, 40, 186, 12, 17, CardColors[4]);
+            MiniCard(cv, 74, 188, 12, 17, CardColors[3]);
+            cv.Piece(Union(Ellipse(62f, 194f, 6f, 5f), Box(60, 198, 64, 204), Box(56, 203, 68, 207)), Gold, 3f);   // coupe du tournoi
+            cv.Piece(Union(Capsule(55f, 192f, 52f, 196f, 1f), Capsule(69f, 192f, 72f, 196f, 1f)), Gold, 1f);
+            cv.Piece(Box(16, 178, 96, 184), WoodDark, 2f);
+            cv.Piece(Box(18, 182, 94, 184), C(0.90f, 0.96f, 1f), 0.5f, null, 0f);   // bord de la vitre
 
             return cv.Finish(C(0.12f, 0.10f, 0.14f), 0.4f);
+        }
+
+        /// <summary>Hauteur de la guirlande d'ampoules à l'abscisse <paramref name="x"/> (trois festons sous le plafond).</summary>
+        private static float GarlandY(float x) => 3f + Mathf.Abs(Mathf.Sin((x - 8f) / (InteriorWidth - 16f) * Mathf.PI * 3f)) * 7f;
+
+        /// <summary>Images de l'animation (ampoules qui clignotent, éclat sur les cartes brillantes) et durée de chacune.</summary>
+        public const int AnimationFrames = 6;
+        public const float AnimationFrameTime = 0.28f;
+
+        /// <summary>Calque animé de la pièce (même taille, transparent ailleurs) : guirlande et éclats des cartes rares.</summary>
+        public static Color[,] Animation(int frame)
+        {
+            var cv = new VolumeCanvas(InteriorWidth, InteriorHeight);
+            Color[] bulbs = { C(1f, 0.86f, 0.40f), C(0.98f, 0.46f, 0.46f), C(0.52f, 0.86f, 0.98f), C(0.66f, 0.96f, 0.56f) };
+            int i = 0;
+            for (float bx = 18f; bx < InteriorWidth - 12; bx += 14f, i++)
+            {
+                bool lit = (i + frame) % 3 != 0;
+                Color bulb = bulbs[i % bulbs.Length];
+                cv.Piece(Ellipse(bx, GarlandY(bx) + 3f, 2f, 2.6f), lit ? Color.Lerp(bulb, Color.white, 0.35f) : Darker(bulb, 0.6f), 1.5f, null, 0f, lit ? 1f : 0.42f);
+            }
+
+            // Éclat qui balaie la carte brillante du mur et celle de la vitrine.
+            foreach ((float x0, float y0, float w, float h, int delay) in new[] { (162f, 14f, 12f, 19f, 0), (24f, 188f, 12f, 17f, 3) })
+            {
+                int f = (frame + delay) % AnimationFrames;
+                if (f > 3) continue;
+                float sx = x0 + 1f + f * (w - 2f) / 3f, sy = y0 + h - 2f - f * (h - 4f) / 3f;
+                cv.Piece((x, y) => (Mathf.Abs(x - sx) < 0.6f && Mathf.Abs(y - sy) < 3f) || (Mathf.Abs(y - sy) < 0.6f && Mathf.Abs(x - sx) < 3f), Color.white, 0.5f, null, 0f, 1f);
+            }
+
+            return cv.Finish(C(0.12f, 0.10f, 0.14f), 0.25f);
         }
 
         // ---------- Comptoir vitré ----------

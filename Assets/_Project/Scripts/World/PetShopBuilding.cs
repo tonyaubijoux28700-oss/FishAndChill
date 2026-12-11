@@ -25,6 +25,10 @@ namespace FishAndChill.World
         public static readonly Rect Hutch = new Rect(9.2f, 4.0f, 1.5f, 1.0f);
         public static readonly Rect DogBed = new Rect(0.7f, 1.3f, 2.1f, 0.9f);
 
+        /// <summary>Pied de l'aquarium sur son meuble (devant à droite) et des sacs de croquettes avec le panier de jouets.</summary>
+        public static readonly Rect Aquarium = new Rect(8.4f, 0.45f, 2.3f, 0.85f);
+        public static readonly Rect Sacks = new Rect(0.4f, 2.6f, 2.6f, 0.6f);
+
         public Vector2 CounterSpot => InteriorOrigin + new Vector2(Counter.center.x, Counter.yMin);
 
         /// <summary>Le vendeur, juste derrière le comptoir.</summary>
@@ -32,7 +36,7 @@ namespace FishAndChill.World
 
         protected override void SetupInterior(WorldMap map)
         {
-            foreach (Rect item in new[] { Counter, Shelf, CatTree, Hutch, DogBed })
+            foreach (Rect item in new[] { Counter, Shelf, CatTree, Hutch, DogBed, Aquarium, Sacks })
             {
                 map.AddObstacle(new Rect(InteriorOrigin + item.position, item.size));
             }

@@ -22,11 +22,19 @@ namespace FishAndChill.World
         public Vector2 MerchantSpot => InteriorOrigin + new Vector2(InteriorWidth * 0.5f, 4.05f);
 
         /// <summary>Pied du comptoir (pivot de son sprite).</summary>
+        /// <summary>Pied du vivier d'appâts (devant à gauche) et de la table de matériel (devant à droite), relatifs au coin de la pièce.</summary>
+        public static readonly Rect BaitTank = new Rect(0.7f, 0.55f, 2.0f, 0.65f);
+        public static readonly Rect GearTable = new Rect(7.3f, 0.55f, 2.15f, 0.65f);
+
         public Vector2 CounterSpot => InteriorOrigin + new Vector2(InteriorWidth * 0.5f, 3.1f);
 
         protected override void SetupInterior(WorldMap map)
         {
             map.AddObstacle(new Rect(CounterSpot.x - 2.5f, CounterSpot.y - 0.1f, 5f, 0.9f));
+            foreach (Rect item in new[] { BaitTank, GearTable })
+            {
+                map.AddObstacle(new Rect(InteriorOrigin + item.position, item.size));
+            }
         }
     }
 }

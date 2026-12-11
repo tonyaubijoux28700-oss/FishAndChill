@@ -1,0 +1,756 @@
+fileFormatVersion: 2
+guid: cbd1a0f9396d4264891b7e5c678a5666
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6078540884293817791
+    second: Magasin_Cartes_Guirlande_3_0
+  - first:
+      213: 3207408129647758160
+    second: Magasin_Cartes_Guirlande_3_1
+  - first:
+      213: 2543944197279945685
+    second: Magasin_Cartes_Guirlande_3_2
+  - first:
+      213: -2771187838562187327
+    second: Magasin_Cartes_Guirlande_3_3
+  - first:
+      213: -66488121344746316
+    second: Magasin_Cartes_Guirlande_3_4
+  - first:
+      213: -7678684838548689179
+    second: Magasin_Cartes_Guirlande_3_5
+  - first:
+      213: -1850338737983451373
+    second: Magasin_Cartes_Guirlande_3_6
+  - first:
+      213: 3127528202600641979
+    second: Magasin_Cartes_Guirlande_3_7
+  - first:
+      213: -2631046905830258905
+    second: Magasin_Cartes_Guirlande_3_8
+  - first:
+      213: 1984908440594565111
+    second: Magasin_Cartes_Guirlande_3_9
+  - first:
+      213: -3667814338433478369
+    second: Magasin_Cartes_Guirlande_3_10
+  - first:
+      213: 8030290241332921631
+    second: Magasin_Cartes_Guirlande_3_11
+  - first:
+      213: -5937553391271459349
+    second: Magasin_Cartes_Guirlande_3_12
+  - first:
+      213: -2035358246301544550
+    second: Magasin_Cartes_Guirlande_3_13
+  - first:
+      213: -6770842810920813554
+    second: Magasin_Cartes_Guirlande_3_14
+  - first:
+      213: -7070853221588758953
+    second: Magasin_Cartes_Guirlande_3_15
+  - first:
+      213: -7541198284184354366
+    second: Magasin_Cartes_Guirlande_3_16
+  - first:
+      213: -5089150026325754416
+    second: Magasin_Cartes_Guirlande_3_17
+  - first:
+      213: 111611852695190083
+    second: Magasin_Cartes_Guirlande_3_18
+  - first:
+      213: 2973915333432336011
+    second: Magasin_Cartes_Guirlande_3_19
+  - first:
+      213: -568716419971095301
+    second: Magasin_Cartes_Guirlande_3_20
+  - first:
+      213: -2754393128737937586
+    second: Magasin_Cartes_Guirlande_3_21
+  - first:
+      213: 4515438930964367810
+    second: Magasin_Cartes_Guirlande_3_22
+  - first:
+      213: -8482558086276438784
+    second: Magasin_Cartes_Guirlande_3_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 244
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb595019ab05b5450800000000000000
+      internalID: 6078540884293817791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_1
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 241
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05bca5943b0038c20800000000000000
+      internalID: 3207408129647758160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_2
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 239
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3994fd4c7ed4320800000000000000
+      internalID: 2543944197279945685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_3
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 239
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c74e9cd753ca89d0800000000000000
+      internalID: -2771187838562187327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_4
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 239
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc9679e769c31ff0800000000000000
+      internalID: -66488121344746316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_5
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 240
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eea020a2d4df6590800000000000000
+      internalID: -7678684838548689179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_6
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 242
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f0a58a8b64256e0800000000000000
+      internalID: -1850338737983451373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_7
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 245
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5f6057456376b20800000000000000
+      internalID: 3127528202600641979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_8
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 244
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 727c89e67c4ac7bd0800000000000000
+      internalID: -2631046905830258905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_9
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 241
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f74051d5bfcb8b10800000000000000
+      internalID: 1984908440594565111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_10
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 239
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f119697ca4e491dc0800000000000000
+      internalID: -3667814338433478369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_11
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 235
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f154fed9d62517f60800000000000000
+      internalID: 8030290241332921631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_12
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 239
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be5495e26a2999da0800000000000000
+      internalID: -5937553391271459349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_13
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 240
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9fc8827574f0c3e0800000000000000
+      internalID: -2035358246301544550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_14
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 242
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0cbe0146522902a0800000000000000
+      internalID: -6770842810920813554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_15
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 245
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e864c35784fdd90800000000000000
+      internalID: -7070853221588758953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_16
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 244
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c108629d18485790800000000000000
+      internalID: -7541198284184354366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_17
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 241
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ddfe28b305bf59b0800000000000000
+      internalID: -5089150026325754416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_18
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 239
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34abe9083668c8100800000000000000
+      internalID: 111611852695190083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_19
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 239
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e52514d38754920800000000000000
+      internalID: 2973915333432336011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_20
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 239
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf4e0b1ed638b18f0800000000000000
+      internalID: -568716419971095301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_21
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 240
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e476cc5fa0e66c9d0800000000000000
+      internalID: -2754393128737937586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_22
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 242
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9c91da8cf0aae30800000000000000
+      internalID: 4515438930964367810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magasin_Cartes_Guirlande_3_23
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 48
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00520e0fc56e74a80800000000000000
+      internalID: -8482558086276438784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Magasin_Cartes_Guirlande_3_0: 6078540884293817791
+      Magasin_Cartes_Guirlande_3_1: 3207408129647758160
+      Magasin_Cartes_Guirlande_3_10: -3667814338433478369
+      Magasin_Cartes_Guirlande_3_11: 8030290241332921631
+      Magasin_Cartes_Guirlande_3_12: -5937553391271459349
+      Magasin_Cartes_Guirlande_3_13: -2035358246301544550
+      Magasin_Cartes_Guirlande_3_14: -6770842810920813554
+      Magasin_Cartes_Guirlande_3_15: -7070853221588758953
+      Magasin_Cartes_Guirlande_3_16: -7541198284184354366
+      Magasin_Cartes_Guirlande_3_17: -5089150026325754416
+      Magasin_Cartes_Guirlande_3_18: 111611852695190083
+      Magasin_Cartes_Guirlande_3_19: 2973915333432336011
+      Magasin_Cartes_Guirlande_3_2: 2543944197279945685
+      Magasin_Cartes_Guirlande_3_20: -568716419971095301
+      Magasin_Cartes_Guirlande_3_21: -2754393128737937586
+      Magasin_Cartes_Guirlande_3_22: 4515438930964367810
+      Magasin_Cartes_Guirlande_3_23: -8482558086276438784
+      Magasin_Cartes_Guirlande_3_3: -2771187838562187327
+      Magasin_Cartes_Guirlande_3_4: -66488121344746316
+      Magasin_Cartes_Guirlande_3_5: -7678684838548689179
+      Magasin_Cartes_Guirlande_3_6: -1850338737983451373
+      Magasin_Cartes_Guirlande_3_7: 3127528202600641979
+      Magasin_Cartes_Guirlande_3_8: -2631046905830258905
+      Magasin_Cartes_Guirlande_3_9: 1984908440594565111
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

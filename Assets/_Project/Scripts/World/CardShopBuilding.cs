@@ -25,6 +25,11 @@ namespace FishAndChill.World
         public static readonly Rect StoolLeft = new Rect(7.3f, 1.45f, 0.6f, 0.4f);
         public static readonly Rect StoolRight = new Rect(10.3f, 1.45f, 0.5f, 0.4f);
 
+        /// <summary>Pied du présentoir à boosters, de la plante du coin et de la vitrine des cartes rares.</summary>
+        public static readonly Rect Boosters = new Rect(7.8f, 4.0f, 1.45f, 0.7f);
+        public static readonly Rect Plant = new Rect(9.8f, 4.0f, 0.85f, 0.6f);
+        public static readonly Rect Showcase = new Rect(0.5f, 0.5f, 2.5f, 0.75f);
+
         public Vector2 CounterSpot => InteriorOrigin + new Vector2(Counter.center.x, Counter.yMin);
 
         /// <summary>La vendeuse, juste derrière le comptoir.</summary>
@@ -32,7 +37,7 @@ namespace FishAndChill.World
 
         protected override void SetupInterior(WorldMap map)
         {
-            foreach (Rect item in new[] { Counter, Shelf, Table, StoolLeft, StoolRight })
+            foreach (Rect item in new[] { Counter, Shelf, Table, StoolLeft, StoolRight, Boosters, Plant, Showcase })
             {
                 map.AddObstacle(new Rect(InteriorOrigin + item.position, item.size));
             }
