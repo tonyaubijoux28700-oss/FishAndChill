@@ -39,7 +39,7 @@ namespace FishAndChill.Editor
             var closeUp = new Sprite[HomeTankArt.Frames];
             for (int f = 0; f < closeUp.Length; f++)
             {
-                closeUp[f] = PixelArt.Save($"{Folder}/GrosPlan_{f}.png", HomeTankArt.CloseUp(f), 16, Vector2.zero);
+                closeUp[f] = PixelArt.Save($"{Folder}/GrosPlan_{f}.png", HomeTankArt.CloseUp(f), 16 * HomeTankArt.Detail, Vector2.zero);
             }
 
             var fry = new Sprite[2];

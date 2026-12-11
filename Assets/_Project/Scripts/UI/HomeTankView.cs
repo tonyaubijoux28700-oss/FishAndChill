@@ -11,7 +11,7 @@ namespace FishAndChill.UI
 {
     /// <summary>
     /// Le petit aquarium de la maison (<see cref="HomeTank"/>). Dans la pièce, son pensionnaire nage dans le bac du meuble ;
-    /// devant, E ouvre le gros plan (480×270, 4 pixels d'écran par pixel, comme la longue-vue du phare) : on y pose l'oeuf
+    /// devant, E ouvre le gros plan (vue de 480×270 à 4 pixels d'écran par unité, dessin deux fois plus fin : 960×540) : on y pose l'oeuf
     /// pêché, on tape sur la vitre, on nourrit le poisson une fois par jour (il grandit), ou on le relâche.
     /// L'oeuf éclot le lendemain matin en un alevin d'une espèce au hasard de sa zone.
     /// </summary>
@@ -33,7 +33,7 @@ namespace FishAndChill.UI
         [SerializeField] private UiSkin _skin;
         [SerializeField] private PlayerProgress _progress;
         [SerializeField] private SaveManager _save;
-        [SerializeField, Tooltip("Le bac en gros plan, 4 images (480×270).")] private Sprite[] _closeUp = new Sprite[4];
+        [SerializeField, Tooltip("Le bac en gros plan, 4 images (960×540, pour une vue de 480×270).")] private Sprite[] _closeUp = new Sprite[4];
         [SerializeField, Tooltip("L'alevin, 2 images (28×14).")] private Sprite[] _fry = new Sprite[2];
 
         private enum Mood

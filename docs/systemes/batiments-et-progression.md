@@ -28,7 +28,7 @@
   pensionnaire**. Parfois (3,5 %, `FishingController.EggChance`, maison ouverte, aucun oeuf ni dans le sac ni dans le bac)
   la ligne remonte un **oeuf de poisson** (`CaughtFish.Egg`, id « oeuf:zone » dans la sauvegarde) : carte de prise
   ambrée (`CatchCard.ShowEgg`), il prend une place du **sac** (icône `UiSkin.FishEgg`), ne se vend pas, ne part pas à
-  l'aquarium ; sac plein, on choisit comme pour un poisson quelle prise relâcher pour le garder (Espace le rend à l'eau). Devant le meuble, **E** ouvre le **gros plan** (480×270 à ×4, 4 images
+  l'aquarium ; sac plein, on choisit comme pour un poisson quelle prise relâcher pour le garder (Espace le rend à l'eau). Devant le meuble, **E** ouvre le **gros plan** (vue de 480×270 à ×4, dessin en volume à 960×540 `HomeTankArt.Detail` = 2 : bois veiné, portes à panneaux, roches et herbes estompées au fond, sable à grains, jarre couchée, plante à larges feuilles ; 4 images
   animées, teinté le soir et la nuit ; le sac ne s'ouvre pas là, `HouseBuilding.PlayerAtTank`) : Espace pose l'oeuf sur le
   sable, puis tape sur la vitre (« Toc toc ! », le poisson file se cacher puis revient voir) ; F nourrit (une fois par
   jour, flocons qui coulent et qu'il va manger) ; R (deux fois) relâche ; Échap part. L'oeuf **éclot le lendemain matin**
