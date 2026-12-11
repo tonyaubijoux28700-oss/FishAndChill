@@ -213,16 +213,26 @@
   `MapSetup.FindVillagerSite` (départs nord-ouest, nord-est, sud-est ; 14 cases au moins de l'aquarium, 12 des autres
   bâtiments, 22 entre elles), posées par `MapSetup.BuildVillagerHouse` (modèles `VillagerLooks` = 0, 1, 3). On y entre
   comme dans les autres bâtiments ; pièces hors de l'île, espacées de 14 cases (la caméra voit plus haut qu'une pièce de
-  7 cases). Meubles peints dans le décor, pieds infranchissables (`HomeArt.Obstacles` → `_furniture`), habitants
+  7 cases). Pièces au niveau de la maison du joueur (ombre sous le plafond, plinthe, tache de soleil sous une fenêtre ouverte sur la
+  mer ou le jardin, lueur du feu sur le parquet). Ce qui bouge est posé par-dessus en deux calques `SpriteLoop`
+  (« Animation - Feux », 4 images à 0,14 s ; « Animation - Chat », 6 images à 0,45 s), dessinés par `HomeArt.Animation`
+  et enregistrés en `Maison_{modèle}_Feux_{n}.png` / `_Chat_{n}.png` : feu du poêle, vapeur de la bouilloire, lanterne et
+  lampe qui vacillent chez le pêcheur ; feu de la cheminée, étincelles, soupe qui bout, bougies et chat qui respire et remue
+  la queue dans la chaumière (rien dans la maison pastel). Meubles peints dans le décor, pieds infranchissables (`HomeArt.Obstacles` → `_furniture`), habitants
   debout chez eux la nuit (`HomeArt.Residents`, objets « Habitant id ») :
   - cabane du pêcheur (façade : planches bleues délavées, toit de palmes à faîtage lié, filet à flotteurs sous l'avant-toit,
-    volets rouille, casier à crabes, rames, bouée, canne, lanterne de marin, mouette sur le toit ; dedans : poêle, poisson empaillé, filet, bouée, tonneaux, table au
-    poisson grillé) ; **le vieux pêcheur** (ciré jaune, bonnet à pompon, barbe grise) ;
+    volets rouille, casier à crabes, rames, bouée, canne, lanterne de marin, mouette sur le toit ; dedans : murs de planches bleues, poutre à lanterne et poissons séchés, guirlande de filet à flotteurs, rames
+    croisées, poêle à bouilloire et tas de bûches, tonneaux, cannes dans un seau, bouée, table à toile cirée au poisson grillé,
+    tabourets, tapis tressé, bottes, casier à crabes) ; **le vieux pêcheur** (ciré jaune, bonnet à pompon, barbe grise) ;
   - maison pastel (façade : enduit pêche, tuiles rondes, oeil-de-boeuf, porte en arc sous un fronton, jardinières, ballon,
-    seau et pelle, cerf-volant coincé sur le toit, bougainvillée ; dedans : canapé, bibliothèque, table fleurie, jouets) ; **la maman** (robe rouge à
+    seau et pelle, cerf-volant coincé sur le toit, bougainvillée ; dedans : papier peint rayé fleuri et lambris, fenêtre à rideaux roses et
+    géraniums, cadres et dessin d'enfant, lampadaire, canapé à coussins et plaid, bibliothèque à globe, carrelage menthe,
+    table ronde fleurie au gâteau, jouets : ours, bateau, cubes, ballon) ; **la maman** (robe rouge à
     fleurs, hibiscus) et **l'enfant** (t-shirt rayé) ;
   - chaumière de pierre (façade : moellons variés, lucarne éclairée dans le chaume, porte ronde à pentures, dentelle,
-    roses trémières, arrosoir, lierre, chat sur la marche ; dedans : cheminée et chaudron, fauteuil à bascule, petit lit à courtepointe, chat endormi) ; **la
+    roses trémières, arrosoir, lierre, chat sur la marche ; dedans : mur de pierres, herbes séchées aux poutres, cheminée voûtée à chaudron, horloge et
+    bougeoirs, casseroles de cuivre, jardinière, étagère de confitures, lit à courtepointe et table de nuit, fauteuil à bascule
+    et panier à tricot, tapis et chat endormi, balai) ; **la
     grand-mère** (chignon blanc, lunettes, gilet violet).
   Leur vie (balade, retour le soir, dialogues) : voir « Habitants » dans `batiments-et-progression.md`.
   Chaque maison a sa petite cour pavée, un chemin vers le pavé le plus proche

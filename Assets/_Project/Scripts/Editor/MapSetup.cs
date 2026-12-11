@@ -3770,6 +3770,35 @@ namespace FishAndChill.Editor
             GameObject floor = EnsureObject("Sol et murs", room.transform);
             floor.transform.localPosition = Vector3.zero;
             SetSprite(floor, interior, -5).spriteSortPoint = SpriteSortPoint.Center;
+            // Ce qui bouge dans la pièce (feux, vapeur, bougies ; le chat qui dort) : deux calques qui tournent en boucle.
+            foreach ((bool slow, string name, int count, float frameTime) in new[] { (false, "Feux", HomeArt.FastFrames, HomeArt.FastFrameTime), (true, "Chat", HomeArt.SlowFrames, HomeArt.SlowFrameTime) })
+            {
+                Transform oldLayer = room.transform.Find($"Animation - {name}");
+                if (HomeArt.Animation(look, slow, 0) == null)
+                {
+                    if (oldLayer != null) Object.DestroyImmediate(oldLayer.gameObject);
+                    continue;
+                }
+
+                var frames = new Sprite[count];
+                for (int f = 0; f < count; f++)
+                {
+                    frames[f] = PixelArt.Save($"{folder}/Maison_{look}_{name}_{f}.png", HomeArt.Animation(look, slow, f), ppu, Vector2.zero);
+                }
+
+                GameObject layer = EnsureObject($"Animation - {name}", room.transform);
+                layer.transform.localPosition = Vector3.zero;
+                SetSprite(layer, frames[0], -4).spriteSortPoint = SpriteSortPoint.Center;
+                var loop = layer.GetComponent<SpriteLoop>();
+                if (loop == null) loop = layer.AddComponent<SpriteLoop>();
+                var loopSo = new SerializedObject(loop);
+                SerializedProperty loopFrames = loopSo.FindProperty("_frames");
+                loopFrames.arraySize = count;
+                for (int f = 0; f < count; f++) loopFrames.GetArrayElementAtIndex(f).objectReferenceValue = frames[f];
+                loopSo.FindProperty("_frameTime").floatValue = frameTime;
+                loopSo.ApplyModifiedPropertiesWithoutUndo();
+            }
+
             // Les habitants debout chez eux (« Habitant id ») : leur portrait et leur vie sont posés par VillagerSetup.
             for (int i = 0; i < 4; i++)
             {
