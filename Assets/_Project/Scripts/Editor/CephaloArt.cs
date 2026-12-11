@@ -7,7 +7,7 @@ namespace FishAndChill.Editor
 {
     /// <summary>
     /// Les céphalopodes du carnet de l'épuisette, en volume, d'après les vraies espèces : pieuvres vues de dessus (manteau,
-    /// yeux, huit bras qui s'enroulent au bout, toile éventuelle), calmars (manteau en fuseau, nageoires, bras et deux
+    /// yeux, huit bras qui s'enroulent au bout, toile éventuelle), calmars de profil en diagonale (manteau trapu, nageoire en flèche, bras en éventail et deux
     /// tentacules à massue), seiches (manteau ovale bordé d'une nageoire ondulante, yeux en W), nautile de profil.
     /// Dessins originaux.
     /// </summary>
@@ -285,83 +285,196 @@ namespace FishAndChill.Editor
 
         // ---------- Calmars ----------
 
+        /// <summary>
+        /// Calmar de profil, en plein élan : le manteau trapu monte en diagonale vers le haut à droite, coiffé d'une large
+        /// nageoire en pointe de flèche ; sous la tête au petit œil, huit bras ondulés s'ouvrent en éventail vers le bas
+        /// à gauche (du bras tendu à gauche jusqu'à ceux qui tombent vers le bas à droite), dont deux tentacules à massue.
+        /// </summary>
         private sealed class Sq
         {
-            public int W = 80, H = 170;
-            public float Cx = 40f, Top = 6f, MantleL = 92f, MantleW = 11f;
-            public float FinL = 40f, FinW = 22f;
-            public float ArmLen = 34f, TentLen = 60f;
-            public Color Skin;
+            public int Size = 170;
+            public float K = 1f;   // échelle générale du dessin
+            public Color Skin, Back, Iris, Outline, Sucker;
             public Func<int, int, Color, Color> Tex;
-            public float EyeR = 4f;
-            public Color Iris = new Color(0.7f, 0.8f, 0.85f), Outline = new Color(0.2f, 0.1f, 0.1f);
+        }
+
+        /// <summary>Bras de calmar : il ondule et se recourbe au bout (angle en degrés, y vers le bas).</summary>
+        private static List<Vector2> SquidArm(Vector2 root, float angleDeg, float len, float turn, float wave, float phase, int steps = 30)
+        {
+            var pts = new List<Vector2>();
+            Vector2 p = root;
+            float a = angleDeg * Mathf.Deg2Rad;
+            for (int i = 0; i <= steps; i++)
+            {
+                pts.Add(p);
+                float t = i / (float)steps;
+                a += turn * 4f * Mathf.Pow(t, 3f) / steps + wave * Mathf.Sin(t * 9f + phase) / steps;
+                p += new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (len / steps) * (1f - 0.4f * t);
+            }
+
+            return pts;
+        }
+
+        /// <summary>Un tube le long d'un tracé, d'épaisseur r0 au départ à r1 au bout.</summary>
+        private static Func<float, float, bool> Tube(List<Vector2> pts, float r0, float r1)
+        {
+            return (x, y) =>
+            {
+                var p = new Vector2(x, y);
+                for (int i = 0; i < pts.Count - 1; i++)
+                {
+                    Vector2 a = pts[i], ab = pts[i + 1] - a;
+                    float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(0.0001f, ab.sqrMagnitude));
+                    float r = Mathf.Lerp(r0, r1, (i + t) / (pts.Count - 1));
+                    if ((p - (a + ab * t)).sqrMagnitude <= r * r) return true;
+                }
+
+                return false;
+            };
         }
 
         private static Color[,] Squid(Sq s)
         {
-            var v = new VolumeCanvas(s.W, s.H);
-            float headY = s.Top + s.MantleL;
-            // Les nageoires en losange, à l'arrière du manteau (en haut).
-            v.Piece((x, y) =>
+            float k = s.K;
+            int size = s.Size;
+            var v = new VolumeCanvas(size, size);
+            float bodyAng = 35f * Mathf.Deg2Rad;
+            Vector2 u = new Vector2(Mathf.Cos(bodyAng), -Mathf.Sin(bodyAng)), n = new Vector2(-u.y, u.x);   // u : vers la pointe ; n : côté ventre
+            Vector2 head = new Vector2(size * 0.34f, size * 0.57f);
+            Func<float, float, Vector2> local = (x, y) => { Vector2 d = new Vector2(x, y) - head; return new Vector2(Vector2.Dot(d, u), Vector2.Dot(d, n)); };
+            Func<float, float, Vector2> at = (a, w) => head + u * a + n * w;
+
+            float m0 = 6f * k, mL = 84f * k, mW = 16f * k;
+            Func<float, float> mantleHalf = a =>
             {
-                if (y < s.Top || y > s.Top + s.FinL) return false;
-                float t = (y - s.Top) / s.FinL;
-                float half = s.FinW * (t < 0.6f ? t / 0.6f : (1f - t) / 0.4f) + s.MantleW * 0.3f;
-                return Mathf.Abs(x - s.Cx) <= half;
-            }, Darker(s.Skin, 1.05f), 3f, s.Tex, 0.75f);
-            // Les huit bras et les deux longs tentacules à massue, vers le bas.
-            for (int i = 0; i < 8; i++)
+                float t = (a - m0) / mL;
+                if (t < 0f || t > 1f) return -1f;
+                float w = t < 0.7f ? Mathf.Lerp(0.78f, 1f, t / 0.7f) : Mathf.Lerp(1f, 0.45f, (t - 0.7f) / 0.3f);
+                return mW * w;
+            };
+            Color backSkin = Darker(s.Skin, 0.8f);
+
+            // Les bras en éventail : angle à l'écran, longueur, enroulement du bout, devant ou derrière, tentacule.
+            var arms = new (float ang, float len, float turn, bool front, bool tentacle)[]
             {
-                float a = Mathf.Lerp(60f, 120f, i / 7f) * Mathf.Deg2Rad;
-                Vector2[] arm = Arm(new Vector2(s.Cx, headY + 4f), a, s.ArmLen * (0.85f + Hash(i, 1, 2) * 0.2f), (i < 4 ? -1f : 1f) * 0.8f);
-                DrawArm(v, arm, 2.2f, 0.7f, s.Skin, s.Tex, new Color(0, 0, 0, 0));
+                (184f, 1.45f, -2.0f, false, true),   // tentacule tendu vers la gauche
+                (152f, 1.2f, -1.6f, false, false),
+                (120f, 1.25f, 1.8f, false, false),
+                (74f, 1.45f, 2.0f, false, true),     // tentacule qui tombe vers le bas à droite
+                (168f, 1.3f, -1.9f, true, false),
+                (136f, 1.35f, 1.7f, true, false),
+                (104f, 1.35f, -1.8f, true, false),
+                (88f, 1.2f, 2.2f, true, false),
+            };
+            var front = new List<(List<Vector2> path, float r0)>();
+            for (int i = 0; i < arms.Length; i++)
+            {
+                var d = arms[i];
+                float spread = Mathf.InverseLerp(185f, 75f, d.ang);
+                Vector2 root = at(-7f * k, Mathf.Lerp(-7f, 9f, spread) * k);
+                List<Vector2> path = SquidArm(root, d.ang, 46f * k * d.len, d.turn, 1.6f, i * 1.7f);
+                float r0 = (d.tentacle ? 2.4f : 3.4f) * k;
+                if (d.front)
+                {
+                    front.Add((path, r0));
+                    continue;
+                }
+
+                v.Piece(Tube(path, r0, 0.9f * k), backSkin, 2.2f * k, s.Tex, 0.85f);
+                if (d.tentacle)
+                {
+                    Vector2 a = path[path.Count - 7], b = path[path.Count - 2];
+                    v.Piece(Tube(new List<Vector2> { a, Vector2.Lerp(a, b, 0.5f), b }, 2.4f * k, 1.6f * k), backSkin, 2f * k, s.Tex, 0.85f);   // la massue
+                }
             }
 
-            foreach (int side in new[] { -1, 1 })
-            {
-                Vector2[] tent = Arm(new Vector2(s.Cx + side * 2f, headY + 4f), (90f - side * 6f) * Mathf.Deg2Rad, s.TentLen, side * 0.5f, 20);
-                DrawArm(v, tent, 1.2f, 1.2f, s.Skin, s.Tex, new Color(0, 0, 0, 0));
-                Vector2 end = tent[tent.Length - 1];
-                v.Piece(Ellipse(end.x, end.y, 2.6f, 4.4f), s.Skin, 2f, s.Tex);   // la massue
-            }
-
-            // Le manteau en fuseau, pointu en haut.
+            // La nageoire en large pointe de flèche, au bout du manteau.
+            float f0 = m0 + mL * 0.45f, f1 = m0 + mL + 14f * k;
             v.Piece((x, y) =>
             {
-                if (y < s.Top || y > headY) return false;
-                float t = (y - s.Top) / s.MantleL;
-                return Mathf.Abs(x - s.Cx) <= s.MantleW * Mathf.Sqrt(Mathf.Clamp01(t * 1.3f)) * (t > 0.9f ? 1f - (t - 0.9f) * 1.5f : 1f);
-            }, s.Skin, s.MantleW * 0.8f, s.Tex, 0.6f);
-            // La tête, avec ses gros yeux.
-            v.Piece(Ellipse(s.Cx, headY + 2f, s.MantleW * 0.85f, s.MantleW * 0.7f), s.Skin, s.MantleW * 0.6f, s.Tex);
-            foreach (int side in new[] { -1, 1 }) Eye(v, new Vector2(s.Cx + side * s.MantleW * 0.6f, headY + 2f), s.EyeR, s.Iris, round: true);
-            return v.Finish(s.Outline, 0.55f);
+                Vector2 l = local(x, y);
+                if (l.x < f0 || l.x > f1) return false;
+                float t = (l.x - f0) / (f1 - f0);
+                float half = t < 0.8f ? mW * 0.5f + 26f * k * Mathf.Pow(t / 0.8f, 2.2f) : (mW * 0.5f + 26f * k) * Mathf.Pow((1f - t) / 0.2f, 0.8f);
+                return Mathf.Abs(l.y) <= half;
+            }, Darker(s.Skin, 0.92f), 4f * k, s.Tex, 0.7f);
+
+            // Le manteau trapu : dos plus sombre, taches en bandes.
+            v.Piece((x, y) => { Vector2 l = local(x, y); float h = mantleHalf(l.x); return h > 0f && Mathf.Abs(l.y) <= h; },
+                s.Skin, mW * 0.9f, (x, y, c) =>
+                {
+                    Vector2 l = local(x, y);
+                    c = s.Tex(x, y, c);
+                    float h = Mathf.Max(1f, mantleHalf(l.x));
+                    if (l.y < -h * 0.4f) c = Color.Lerp(c, s.Back, 0.5f);
+                    if (Mathf.Repeat(l.x * 0.12f, 1f) < 0.18f && l.y < h * 0.2f) c = Darker(c, 0.88f);
+                    return c;
+                }, 0.6f);
+            // La tête, plus étroite que le manteau.
+            v.Piece((x, y) =>
+            {
+                Vector2 l = local(x, y) - new Vector2(-1f * k, 0f);
+                return (l.x / (10f * k)) * (l.x / (10f * k)) + (l.y / (12f * k)) * (l.y / (12f * k)) <= 1f;
+            }, s.Skin, 7f * k, s.Tex, 0.75f);
+            // Les bras de devant et leurs ventouses claires.
+            foreach (var f in front)
+            {
+                v.Piece(Tube(f.path, f.r0, 0.9f * k), s.Skin, 2.4f * k, s.Tex, 0.8f);
+                for (int j = 8; j < f.path.Count - 2; j += 4) v.Dot(Mathf.RoundToInt(f.path[j].x), Mathf.RoundToInt(f.path[j].y), s.Sucker);
+            }
+
+            // Le petit œil sombre, sur le côté de la tête.
+            Vector2 eye = at(1f * k, -2f * k);
+            float er = 3.4f * k;
+            v.Piece(Ellipse(eye.x, eye.y, er + 1f, er + 0.8f), Darker(s.Skin, 0.75f), 1.2f);
+            v.Piece(Ellipse(eye.x, eye.y, er, er * 0.9f), s.Iris, 1.5f);
+            v.Dot(Mathf.RoundToInt(eye.x - er * 0.3f), Mathf.RoundToInt(eye.y - er * 0.35f), Color.white);
+            return Crop(v.Finish(s.Outline, 0.6f));
         }
 
-        /// <summary>Calmar veiné : rose translucide semé de chromatophores brun-rouge, longues nageoires en losange.</summary>
+        /// <summary>Coupe les bords vides de la toile, avec un pixel de marge.</summary>
+        private static Color[,] Crop(Color[,] p)
+        {
+            int w = p.GetLength(0), h = p.GetLength(1), x0 = w, x1 = -1, y0 = h, y1 = -1;
+            for (int x = 0; x < w; x++)
+            {
+                for (int y = 0; y < h; y++)
+                {
+                    if (p[x, y].a < 0.01f) continue;
+                    x0 = Mathf.Min(x0, x); x1 = Mathf.Max(x1, x); y0 = Mathf.Min(y0, y); y1 = Mathf.Max(y1, y);
+                }
+            }
+
+            if (x1 < 0) return p;
+            x0 = Mathf.Max(0, x0 - 1); y0 = Mathf.Max(0, y0 - 1); x1 = Mathf.Min(w - 1, x1 + 1); y1 = Mathf.Min(h - 1, y1 + 1);
+            var r = new Color[x1 - x0 + 1, y1 - y0 + 1];
+            for (int x = x0; x <= x1; x++)
+            {
+                for (int y = y0; y <= y1; y++) r[x - x0, y - y0] = p[x, y];
+            }
+
+            return r;
+        }
+
+        /// <summary>Calmar veiné : rose translucide semé de chromatophores brun-rouge, dos plus foncé.</summary>
         private static Sq SquidVeined() => new Sq
         {
-            Skin = C(226, 180, 170),
-            Tex = (x, y, c) => Hash(x, y, 6) > 0.84f ? C(170, 70, 60) : Hash(x / 2, y / 2, 7) > 0.8f ? C(200, 120, 110) : c,
-            Outline = C(110, 60, 56),
+            Size = 170, Skin = C(226, 172, 160), Back = C(176, 92, 82), Iris = C(40, 30, 30), Outline = C(100, 50, 46), Sucker = C(246, 216, 206),
+            Tex = (x, y, c) => Hash(x, y, 6) > 0.86f ? Darker(c, 0.75f) : Hash(x / 2, y / 2, 7) > 0.84f ? Color.Lerp(c, C(190, 100, 90), 0.5f) : c,
         };
 
-        /// <summary>Calmar luciole : petit, bleu-noir, constellé de points lumineux bleu vif, gros yeux.</summary>
+        /// <summary>Calmar luciole : petit, bleu-noir, constellé de points lumineux bleu vif.</summary>
         private static Sq SquidFirefly() => new Sq
         {
-            W = 60, H = 110, Cx = 30f, Top = 5f, MantleL = 56f, MantleW = 8f, FinL = 20f, FinW = 11f, ArmLen = 22f, TentLen = 30f,
-            Skin = C(40, 50, 90),
-            Tex = (x, y, c) => Hash(x, y, 8) > 0.88f ? C(120, 220, 255) : Hash(x, y, 9) > 0.96f ? C(220, 250, 255) : c,
-            EyeR = 3.4f, Iris = C(70, 110, 150), Outline = C(10, 14, 30),
+            Size = 120, K = 0.7f, Skin = C(52, 62, 104), Back = C(28, 32, 64), Iris = C(10, 10, 20), Outline = C(10, 14, 30), Sucker = C(150, 230, 255),
+            Tex = (x, y, c) => Hash(x, y, 8) > 0.9f ? C(120, 220, 255) : Hash(x, y, 9) > 0.97f ? C(220, 250, 255) : c,
         };
 
-        /// <summary>Encornet géant : grand manteau rougeâtre, petites nageoires, tentacules immenses, yeux énormes.</summary>
+        /// <summary>Encornet géant : grand calmar rouge sombre marbré de clair.</summary>
         private static Sq SquidGiant() => new Sq
         {
-            W = 110, H = 240, Cx = 55f, Top = 6f, MantleL = 110f, MantleW = 15f, FinL = 26f, FinW = 18f, ArmLen = 52f, TentLen = 120f,
-            Skin = C(176, 70, 56),
-            Tex = (x, y, c) => Mathf.PerlinNoise(x * 0.15f, y * 0.08f) > 0.62f ? C(210, 110, 90) : Hash(x, y, 10) > 0.93f ? Darker(c, 0.8f) : c,
-            EyeR = 6.4f, Iris = C(220, 220, 210), Outline = C(60, 20, 16),
+            Size = 220, K = 1.3f, Skin = C(180, 50, 44), Back = C(116, 24, 24), Iris = C(20, 10, 10), Outline = C(50, 10, 10), Sucker = C(230, 150, 130),
+            Tex = (x, y, c) => Mathf.PerlinNoise(x * 0.12f, y * 0.12f) > 0.66f ? Color.Lerp(c, C(214, 90, 74), 0.5f) : Hash(x, y, 10) > 0.93f ? Darker(c, 0.8f) : c,
         };
 
         // ---------- Seiches ----------

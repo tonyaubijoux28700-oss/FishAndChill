@@ -85,7 +85,7 @@
   espèces, des formes organiques plutôt que géométriques : `CrabArt` (crabes vus de dessus, pinces articulées repliées
   devant), `CrustaceanArt` (homard, langoustes, crevettes, squilles, triops, dessinés tête en haut puis couchés tête à
   droite), `MolluscArt` (coquillages de dessus, escargots de mer de profil, limaces de mer), `EchinoArt` (étoiles,
-  oursins aux épines qui rayonnent, concombre de mer), `CephaloArt` (pieuvres aux bras qui tombent, calmars couchés,
+  oursins aux épines qui rayonnent, concombre de mer), `CephaloArt` (pieuvres aux bras qui tombent, calmars de profil en diagonale — manteau trapu vers le haut à droite, nageoire en flèche, bras en éventail vers le bas à gauche —,
   seiches, nautile de profil d'après photo), `OtherNetArt` (méduses de profil, vers, tortues, grenouille, limule,
   lamproie), `NewNetArt` (le deuxième arrivage de 15 bêtes : gammare, moule géante, patelle, ascidie, ormeau, sipuncle,
   lièvre de mer, porcelaines, pipa, tortue de l'Amazone, larve de libellule, sangsue, triton alpestre, hippocampe à
