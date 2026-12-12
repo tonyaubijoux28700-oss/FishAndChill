@@ -7073,6 +7073,22 @@ MonoBehaviour:
   _roundRim: {fileID: 21300000, guid: ec648ab03d09a984da275798787c2951, type: 3}
   _relicChest: {fileID: 21300000, guid: 13e98ee4e3cf73f4fb8c4df7ed327fbf, type: 3}
   _jewelBox: {fileID: 21300000, guid: d952f1b12a5746949aa32f318e74df55, type: 3}
+  _toolBoard: {fileID: 21300000, guid: d741fe194e2ba8449a3e340c736cc0ad, type: 3}
+  _toolPictures:
+  - {fileID: 21300000, guid: 01feda0a4237ccb4f9c1be753d73f603, type: 3}
+  - {fileID: 21300000, guid: 564bbabc5e86aa54b823201b4e206f53, type: 3}
+  - {fileID: 21300000, guid: 62229801d4ddd0f4ca088069a762defb, type: 3}
+  - {fileID: 21300000, guid: c3626b28a49fdb747ae1a854043d1c3c, type: 3}
+  _toolShapes:
+  - {fileID: 21300000, guid: 96fe5e32e91d3f548b5a2017db10db9d, type: 3}
+  - {fileID: 21300000, guid: f1aac78ccc185f344b13718b95c18346, type: 3}
+  - {fileID: 21300000, guid: 1d2e88e2d00d2ad479aa2e1b2deb0c3b, type: 3}
+  - {fileID: 21300000, guid: 7637420b04ab49e4398b955cf9df8b6f, type: 3}
+  _toolSlots:
+  - {x: 48, y: 73}
+  - {x: 107, y: 73}
+  - {x: 162, y: 73}
+  - {x: 214, y: 73}
   _toastSeconds: 5
 --- !u!4 &332295273
 Transform:

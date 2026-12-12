@@ -480,6 +480,16 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   font toujours défiler ; sac plein, clic sur une case = relâcher ce poisson. `FishingInput.PointerOnInterface` empêche ces clics de
   lancer la ligne.
   Icônes de la boutique et de l'aquarium sur la minimap (`Minimap._landmarks`).
+- **Onglet « Outils » du sac** (`UI/ToolPage`, 5e onglet après « Cartes » ; Tab ou Gauche / Droite pour y aller, souris ou
+  Haut / Bas pour choisir un outil) : un **mur à outils** en volume (`Editor/ToolRackArt` : planches de bois, cadre,
+  crochets forgés ; ×4 comme la charte, `Art/UI/Outils/`, branché par `ToolRackArt.Wire` depuis `PrototypeSetup`) où
+  pendent l'**épuisette** de Chiyo (`PlayerProgress.HasNet`), la **pelle** du cartographe (`TreasureHunt.HasShovel`), le
+  **marteau** et le **pinceau** de fouille (prévus pour les fossiles préhistoriques, jamais reçus pour l'instant). Un outil
+  pas encore reçu n'est qu'une **silhouette peinte** sur le mur ; l'outil choisi se balance sur son crochet dans un liseré
+  doré. À droite, une **fiche sur parchemin** : grand dessin, nom, qui l'a offert, à quoi il sert, et un compteur
+  (« Bestioles ramassées : n / m », espèces de l'épuisette de toutes les zones et de la grotte, via
+  `FishIndex.ZonesAndCave` ; « Trésors déterrés : n / 10 ») ; « ??? » et un indice tant qu'on ne l'a pas. Les outils
+  restent automatiques en jeu : rien à mettre en main.
 - **Index des espèces = carnet du pêcheur** (`UI/FishIndex`, objet « Partie », canvas ordre 12) : icône de livre à
   droite du sac (compteur « 12/29 », `UiArt.BookIcon`), **Tab** (ou Y manette, `IndexInput`) ouvre un carnet sur deux pages
   (dessins `BookArt` : cuir cousu, papier, cases encrées, onglets, pli, tampon, soleil/lune/pièce ; `Art/UI/Carnet/`).

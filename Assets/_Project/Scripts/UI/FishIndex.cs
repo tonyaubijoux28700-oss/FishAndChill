@@ -93,6 +93,16 @@ namespace FishAndChill.UI
         [SerializeField, Tooltip("La grotte de Chiyo : ses bêtes vont en page 2 de la page Épuisette de la baie d'Ha Long, en « ??? » tant que le collier n'est pas complet.")]
         private FishingZone _cave;
 
+        /// <summary>Les zones du carnet, puis la grotte de Chiyo (pour compter les bestioles de l'épuisette ailleurs).</summary>
+        public IEnumerable<FishingZone> ZonesAndCave
+        {
+            get
+            {
+                foreach (FishingZone zone in _zones) yield return zone;
+                if (_cave != null) yield return _cave;
+            }
+        }
+
         [SerializeField] private FishingController _fishing;
 
         [SerializeField, Tooltip("Aquarium (espèces exposées) et porte-monnaie (récompenses).")]
