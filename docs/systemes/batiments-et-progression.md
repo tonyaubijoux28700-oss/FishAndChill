@@ -421,6 +421,14 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   plantes qui ondulent (laminaires, herbiers / potamots, élodées ; derrière et devant les poissons), bulles, rayons de
   lumière, bancs d'anthias / de vairons, reflets d'eau au sol, méduses qui pulsent dans les colonnes. Ordres : fond -6,
   plantes du fond et reflets -5, poissons -4, plantes de devant, bulles, rayons -3, vitre -2, mobilier 10, méduses 11.
+  **Bassins des étages à 32 px** (`Editor/VolumeAquariumTankArt`) : chaque salle à 16 px est agrandie deux fois et reçoit
+  par-dessus un bassin en volume, aux mêmes limites (eau tramée, rayons, lointains propres à la zone, roches en blocs
+  arrondis) ; la vitre est l'ancienne, agrandie. Lac : nénuphars vus d'en dessous, souche, élodées, gravier.
+  Amazonie : eau thé, racines qui plongent, tronc couché, plantes épées, feuilles mortes. Japon : roches volcaniques,
+  sargasses, lanterne de pierre engloutie. Récif : jardin de coraux, bénitier. Maldives : grand bleu, requin et banc au
+  loin, pâté de corail, anguilles jardinières. Squelettes : forêt de kelp et proue d'épave au loin, cage thoracique de
+  baleine, crâne. Fjords : rochers aux algues roses, laminaires en ruban, oursins. Ha Long : pitons de karst verdoyants,
+  herbiers, bambous d'eau. Banquise : plafond de glace à stalactites, blocs de glace, galets sombres, laminaires.
   **Chaque salle a son caractère** (`AquariumFloorArt` pour les sols, `AquariumPropArt` pour le mobilier, disposition dans
   `AquariumRoomLayout`, posé par `MapSetup` et rendu solide par `AquariumBuilding._furniture`) : lac en chalet (parquet en
   vannerie, tapis rond tressé, barque exposée, bancs en rondins, sapins en pot), Amazonie en ponton (planches usées,

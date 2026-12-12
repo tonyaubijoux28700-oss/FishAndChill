@@ -3926,8 +3926,8 @@ namespace FishAndChill.Editor
             // Salle du lac, à droite du grand hall par un passage voûté.
             Color[,] lakeRoomPixels = AquariumLifeArt.LakeRoom();
             AquariumAmazonArt.CloseLeftPassage(lakeRoomPixels); // plus de passage : on change d'étage par l'ascenseur
-            Sprite lakeRoom = PixelArt.Save($"{folder}/Aquarium_SalleDuLac.png", lakeRoomPixels, TileArt.Size, Vector2.zero);
-            Sprite lakeGlass = PixelArt.Save($"{folder}/Aquarium_SalleDuLac_Vitre.png", AquariumLifeArt.LakeTankGlass(), TileArt.Size, Vector2.zero);
+            Sprite lakeRoom = PixelArt.Save($"{folder}/Aquarium_SalleDuLac.png", VolumeAquariumTankArt.Lake(lakeRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite lakeGlass = PixelArt.Save($"{folder}/Aquarium_SalleDuLac_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumLifeArt.LakeTankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject lakeObject = EnsureObject("Salle du lac", room.transform);
             lakeObject.transform.localPosition = new Vector3(AquariumBuilding.HallWidth, 0f, 0f);
             SetSprite(lakeObject, lakeRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3939,8 +3939,8 @@ namespace FishAndChill.Editor
             float amazonX = AquariumBuilding.AmazonRoomX - AquariumBuilding.PassageWidth;
             Color[,] amazonRoomPixels = AquariumAmazonArt.AmazonRoom();
             AquariumAmazonArt.CloseLeftPassage(amazonRoomPixels);
-            Sprite amazonRoom = PixelArt.Save($"{folder}/Aquarium_SalleAmazonie.png", amazonRoomPixels, TileArt.Size, Vector2.zero);
-            Sprite amazonGlass = PixelArt.Save($"{folder}/Aquarium_SalleAmazonie_Vitre.png", AquariumAmazonArt.TankGlass(), TileArt.Size, Vector2.zero);
+            Sprite amazonRoom = PixelArt.Save($"{folder}/Aquarium_SalleAmazonie.png", VolumeAquariumTankArt.Amazon(amazonRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite amazonGlass = PixelArt.Save($"{folder}/Aquarium_SalleAmazonie_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumAmazonArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject amazonObject = EnsureObject("Salle Amazonie", room.transform);
             amazonObject.transform.localPosition = new Vector3(amazonX, 0f, 0f);
             SetSprite(amazonObject, amazonRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3952,8 +3952,8 @@ namespace FishAndChill.Editor
             float japanX = AquariumBuilding.JapanRoomX - AquariumBuilding.PassageWidth;
             Color[,] japanRoomPixels = AquariumJapanArt.JapanRoom();
             AquariumAmazonArt.CloseLeftPassage(japanRoomPixels);
-            Sprite japanRoom = PixelArt.Save($"{folder}/Aquarium_SalleJapon.png", japanRoomPixels, TileArt.Size, Vector2.zero);
-            Sprite japanGlass = PixelArt.Save($"{folder}/Aquarium_SalleJapon_Vitre.png", AquariumJapanArt.TankGlass(), TileArt.Size, Vector2.zero);
+            Sprite japanRoom = PixelArt.Save($"{folder}/Aquarium_SalleJapon.png", VolumeAquariumTankArt.Japan(japanRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite japanGlass = PixelArt.Save($"{folder}/Aquarium_SalleJapon_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumJapanArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject japanObject = EnsureObject("Salle Japon", room.transform);
             japanObject.transform.localPosition = new Vector3(japanX, 0f, 0f);
             SetSprite(japanObject, japanRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3965,8 +3965,8 @@ namespace FishAndChill.Editor
             float reefX = AquariumBuilding.ReefRoomX - AquariumBuilding.PassageWidth;
             Color[,] reefRoomPixels = AquariumReefArt.ReefRoom();
             AquariumAmazonArt.CloseLeftPassage(reefRoomPixels);
-            Sprite reefRoom = PixelArt.Save($"{folder}/Aquarium_SalleRecif.png", reefRoomPixels, TileArt.Size, Vector2.zero);
-            Sprite reefGlass = PixelArt.Save($"{folder}/Aquarium_SalleRecif_Vitre.png", AquariumReefArt.TankGlass(), TileArt.Size, Vector2.zero);
+            Sprite reefRoom = PixelArt.Save($"{folder}/Aquarium_SalleRecif.png", VolumeAquariumTankArt.Reef(reefRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite reefGlass = PixelArt.Save($"{folder}/Aquarium_SalleRecif_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumReefArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject reefObject = EnsureObject("Salle Grande Barrière", room.transform);
             reefObject.transform.localPosition = new Vector3(reefX, 0f, 0f);
             SetSprite(reefObject, reefRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3978,8 +3978,8 @@ namespace FishAndChill.Editor
             float atollX = AquariumBuilding.AtollRoomX - AquariumBuilding.PassageWidth;
             Color[,] atollRoomPixels = AquariumAtollArt.AtollRoom();
             AquariumAmazonArt.CloseLeftPassage(atollRoomPixels);
-            Sprite atollRoom = PixelArt.Save($"{folder}/Aquarium_SalleMaldives.png", atollRoomPixels, TileArt.Size, Vector2.zero);
-            Sprite atollGlass = PixelArt.Save($"{folder}/Aquarium_SalleMaldives_Vitre.png", AquariumAtollArt.TankGlass(), TileArt.Size, Vector2.zero);
+            Sprite atollRoom = PixelArt.Save($"{folder}/Aquarium_SalleMaldives.png", VolumeAquariumTankArt.Atoll(atollRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite atollGlass = PixelArt.Save($"{folder}/Aquarium_SalleMaldives_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumAtollArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject atollObject = EnsureObject("Salle Maldives", room.transform);
             atollObject.transform.localPosition = new Vector3(atollX, 0f, 0f);
             SetSprite(atollObject, atollRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3991,8 +3991,8 @@ namespace FishAndChill.Editor
             float skeletonX = AquariumBuilding.SkeletonRoomX - AquariumBuilding.PassageWidth;
             Color[,] skeletonRoomPixels = AquariumSkeletonArt.SkeletonRoom();
             AquariumAmazonArt.CloseLeftPassage(skeletonRoomPixels);
-            Sprite skeletonRoom = PixelArt.Save($"{folder}/Aquarium_SalleSquelettes.png", skeletonRoomPixels, TileArt.Size, Vector2.zero);
-            Sprite skeletonGlass = PixelArt.Save($"{folder}/Aquarium_SalleSquelettes_Vitre.png", AquariumSkeletonArt.TankGlass(), TileArt.Size, Vector2.zero);
+            Sprite skeletonRoom = PixelArt.Save($"{folder}/Aquarium_SalleSquelettes.png", VolumeAquariumTankArt.Skeleton(skeletonRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite skeletonGlass = PixelArt.Save($"{folder}/Aquarium_SalleSquelettes_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumSkeletonArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject skeletonObject = EnsureObject("Salle Côte des Squelettes", room.transform);
             skeletonObject.transform.localPosition = new Vector3(skeletonX, 0f, 0f);
             SetSprite(skeletonObject, skeletonRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -4004,8 +4004,8 @@ namespace FishAndChill.Editor
             float fjordX = AquariumBuilding.FjordRoomX - AquariumBuilding.PassageWidth;
             Color[,] fjordRoomPixels = AquariumFjordArt.FjordRoom();
             AquariumAmazonArt.CloseLeftPassage(fjordRoomPixels);
-            Sprite fjordRoom = PixelArt.Save($"{folder}/Aquarium_SalleFjords.png", fjordRoomPixels, TileArt.Size, Vector2.zero);
-            Sprite fjordGlass = PixelArt.Save($"{folder}/Aquarium_SalleFjords_Vitre.png", AquariumFjordArt.TankGlass(), TileArt.Size, Vector2.zero);
+            Sprite fjordRoom = PixelArt.Save($"{folder}/Aquarium_SalleFjords.png", VolumeAquariumTankArt.Fjord(fjordRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite fjordGlass = PixelArt.Save($"{folder}/Aquarium_SalleFjords_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumFjordArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject fjordObject = EnsureObject("Salle des fjords", room.transform);
             fjordObject.transform.localPosition = new Vector3(fjordX, 0f, 0f);
             SetSprite(fjordObject, fjordRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -4017,8 +4017,8 @@ namespace FishAndChill.Editor
             float haLongX = AquariumBuilding.HaLongRoomX - AquariumBuilding.PassageWidth;
             Color[,] haLongRoomPixels = AquariumHaLongArt.HaLongRoom();
             AquariumAmazonArt.CloseLeftPassage(haLongRoomPixels);
-            Sprite haLongRoom = PixelArt.Save($"{folder}/Aquarium_SalleHaLong.png", haLongRoomPixels, TileArt.Size, Vector2.zero);
-            Sprite haLongGlass = PixelArt.Save($"{folder}/Aquarium_SalleHaLong_Vitre.png", AquariumHaLongArt.TankGlass(), TileArt.Size, Vector2.zero);
+            Sprite haLongRoom = PixelArt.Save($"{folder}/Aquarium_SalleHaLong.png", VolumeAquariumTankArt.HaLong(haLongRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite haLongGlass = PixelArt.Save($"{folder}/Aquarium_SalleHaLong_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumHaLongArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject haLongObject = EnsureObject("Salle de la baie d'Ha Long", room.transform);
             haLongObject.transform.localPosition = new Vector3(haLongX, 0f, 0f);
             SetSprite(haLongObject, haLongRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -4030,8 +4030,8 @@ namespace FishAndChill.Editor
             float iceX = AquariumBuilding.IceRoomX - AquariumBuilding.PassageWidth;
             Color[,] iceRoomPixels = AquariumIceArt.IceRoom();
             AquariumAmazonArt.CloseLeftPassage(iceRoomPixels);
-            Sprite iceRoom = PixelArt.Save($"{folder}/Aquarium_SalleBanquise.png", iceRoomPixels, TileArt.Size, Vector2.zero);
-            Sprite iceGlass = PixelArt.Save($"{folder}/Aquarium_SalleBanquise_Vitre.png", AquariumIceArt.TankGlass(), TileArt.Size, Vector2.zero);
+            Sprite iceRoom = PixelArt.Save($"{folder}/Aquarium_SalleBanquise.png", VolumeAquariumTankArt.Ice(iceRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite iceGlass = PixelArt.Save($"{folder}/Aquarium_SalleBanquise_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumIceArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject iceObject = EnsureObject("Salle de la banquise", room.transform);
             iceObject.transform.localPosition = new Vector3(iceX, 0f, 0f);
             SetSprite(iceObject, iceRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
