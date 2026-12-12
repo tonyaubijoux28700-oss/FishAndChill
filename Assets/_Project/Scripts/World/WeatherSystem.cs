@@ -85,6 +85,14 @@ namespace FishAndChill.World
             Changed?.Invoke(Current);
         }
 
+        /// <summary>Un orage se lève ici pour ce nombre d'heures de jeu, en fondu (la tempête de la quête des fossiles).</summary>
+        public void StartStorm(float hours)
+        {
+            Current = Weather.Storm;
+            HoursLeft = hours;
+            Changed?.Invoke(Current);
+        }
+
         /// <summary>Tire un nouveau temps pour la zone actuelle.</summary>
         public void Reroll()
         {

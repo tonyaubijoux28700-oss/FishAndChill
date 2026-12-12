@@ -78,6 +78,8 @@ namespace FishAndChill.World
         private string[] _lines;
         private int _index;
         private bool _metBefore;
+        [SerializeField, Tooltip("La fouille des fossiles, sur le bureau.")] private FossilDigGame _dig;
+        private bool _digAfter;
         private int _openedFrame = -1;
 
         /// <summary>Le joueur est devant le bureau (E sert alors à parler, pas à ouvrir le sac).</summary>
@@ -155,7 +157,24 @@ namespace FishAndChill.World
             "(Quête terminée : Introduction.)",
         };
 
-        private static readonly string[] LaterMeetings =
+        /// <summary>Le bloc de la plage : elle reconnaît un fossile et le marteau de Marco, et donne son pinceau.</summary>
+        private static readonly string[] StoneLines =
+        {
+            "(Tu poses le bloc de roche sur son bureau.)",
+            "Attends... cette spirale, ces côtes bien régulières... C'est un fossile ! Où as-tu trouvé ça ?",
+            "Sur la plage, après la tempête ? Et tu l'as détaché avec... Fais voir ce marteau. « M. R. »... C'est celui de Marco !",
+            "Il venait souvent me poser des questions sur les vieilles pierres. Je n'ai jamais su ce qu'il cherchait, et il est parti sans un mot.",
+            "On verra ça plus tard. Ton fossile est encore pris dans la roche. Tiens, prends mon pinceau : il est à toi.",
+            "(Tu reçois le pinceau de fouille.)",
+            "Le marteau casse la roche dure, mais il peut fendre le fossile. Le pinceau enlève ce qui s'effrite, sans danger. Allez, on le dégage ensemble !",
+        };
+
+        private static readonly string[] DigAgainLines =
+        {
+            "Ton bloc est resté sur mon bureau. On continue ? Marteau sur la roche sombre, pinceau dès qu'elle devient claire.",
+        };
+
+                private static readonly string[] LaterMeetings =
         {
             "Alors, ces fragments ? Ouvre bien les yeux : ils se prennent à l'hameçon comme un poisson.",
             "Tu savais que certains poissons vivent plus de cent ans ? Les légendes, elles, sont bien plus vieilles encore.",
@@ -405,10 +424,36 @@ namespace FishAndChill.World
                 return;
             }
 
+            Collection.FossilHunt fossils = _progress != null ? _progress.Fossils : null;
+            if (fossils != null && _dig != null && (fossils.Step == Collection.FossilStep.Stone || fossils.Step == Collection.FossilStep.Brush))
+            {
+                _lines = fossils.ReceiveBrush() ? StoneLines : DigAgainLines;
+                _metBefore = true;
+                _digAfter = true;
+                OpenDialog();
+                return;
+            }
+
             string[] legendLines = LegendLines();
             _lines = !_metBefore ? FirstMeeting
                 : legendLines ?? new[] { LaterMeetings[Random.Range(0, LaterMeetings.Length)] };
             _metBefore = true;
+            OpenDialog();
+        }
+
+        /// <summary>Le premier fossile est dégagé : ce qu'elle en dit.</summary>
+        private void PraiseFossil()
+        {
+            int cracks = _progress.Fossils.Cleaned.TryGetValue(Collection.FossilHunt.FirstFossil, out int n) ? n : 0;
+            _lines = new[]
+            {
+                "Une ammonite ! Une cousine des calmars, avec une coquille en spirale. Elle nageait ici bien avant les premiers poissons que tu connais.",
+                cracks == 0 ? "Et pas une seule fissure ! Tu as la main sûre. Marco aurait été fier de toi."
+                    : "Elle a pris un coup ou deux, mais pour une première fois, c'est du beau travail.",
+                "Je la garde ici pour l'étudier. Une bête vieille de 180 millions d'années, sur notre plage... Marco savait, j'en suis sûre.",
+                "Garde bien le marteau et le pinceau. Quelque chose me dit qu'ils resserviront.",
+                "(Quête terminée : Le secret de Marco.)",
+            };
             OpenDialog();
         }
 
@@ -528,7 +573,9 @@ namespace FishAndChill.World
             _index++;
             if (_index >= _lines.Length)
             {
+                bool dig = _digAfter;
                 CloseDialog();
+                if (dig) _dig.Open(PraiseFossil);
                 return;
             }
 
@@ -537,6 +584,7 @@ namespace FishAndChill.World
 
         public void CloseDialog()
         {
+            _digAfter = false;
             DialogOpen = false;
             _dialog.SetActive(false);
             if (Player != null)

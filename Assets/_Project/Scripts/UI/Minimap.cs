@@ -656,7 +656,7 @@ namespace FishAndChill.UI
                     }
 
                     return null;
-                default: return null;
+                default: return FossilSite.Instance != null ? FossilSite.Instance.Goal : null;
             }
         }
 

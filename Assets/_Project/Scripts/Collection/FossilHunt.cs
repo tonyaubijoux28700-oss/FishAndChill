@@ -1,0 +1,93 @@
+using System;
+using System.Collections.Generic;
+
+namespace FishAndChill.Collection
+{
+    /// <summary>Où en est le début de la quête des fossiles.</summary>
+    public enum FossilStep
+    {
+        /// <summary>Le marteau est encore dans la vieille caisse de la maison.</summary>
+        Start,
+        /// <summary>Marteau en poche : la tempête viendra le lendemain.</summary>
+        Hammer,
+        /// <summary>La tempête a dégagé un rocher sur la plage de Mahana.</summary>
+        RockUncovered,
+        /// <summary>Le bloc détaché est dans le sac, à montrer à la scientifique.</summary>
+        Stone,
+        /// <summary>Elle a donné son pinceau : le bloc est sur son bureau, à dégager.</summary>
+        Brush,
+        /// <summary>Le premier fossile est dégagé.</summary>
+        Cleaned,
+    }
+
+    /// <summary>
+    /// La quête des fossiles (logique pure, testée) : le marteau de Marco, la tempête du lendemain, le rocher de la plage,
+    /// le pinceau de la scientifique, et les fossiles dégagés avec leur nombre de fissures.
+    /// </summary>
+    public sealed class FossilHunt
+    {
+        /// <summary>Le premier fossile, en un seul morceau : l'ammonite de la plage de Mahana.</summary>
+        public const string FirstFossil = "dactylioceras-commune";
+
+        /// <summary>Zone où tombe la première tempête.</summary>
+        public const string FirstZone = "IleMahana";
+
+        private readonly Dictionary<string, int> _cleaned = new Dictionary<string, int>();
+
+        public event Action Changed;
+
+        public FossilStep Step { get; private set; } = FossilStep.Start;
+
+        /// <summary>Jour de jeu où le marteau a été trouvé (-1 : pas encore).</summary>
+        public int HammerDay { get; private set; } = -1;
+
+        public bool HasHammer => Step >= FossilStep.Hammer;
+        public bool HasBrush => Step >= FossilStep.Brush;
+
+        /// <summary>Fossiles dégagés, et leurs fissures (0 : intact).</summary>
+        public IReadOnlyDictionary<string, int> Cleaned => _cleaned;
+
+        public bool FindHammer(int day)
+        {
+            if (Step != FossilStep.Start) return false;
+            HammerDay = Math.Max(0, day);
+            return Advance(FossilStep.Hammer);
+        }
+
+        /// <summary>La première tempête est due : au moins un jour après le marteau, quand on est à Mahana.</summary>
+        public bool StormDue(int day, string zoneId) => Step == FossilStep.Hammer && day > HammerDay && zoneId == FirstZone;
+
+        public bool UncoverRock() => Step == FossilStep.Hammer && Advance(FossilStep.RockUncovered);
+        public bool TakeStone() => Step == FossilStep.RockUncovered && Advance(FossilStep.Stone);
+        public bool ReceiveBrush() => Step == FossilStep.Stone && Advance(FossilStep.Brush);
+
+        /// <summary>Le premier fossile est entièrement dégagé.</summary>
+        public bool CleanFirst(int cracks)
+        {
+            if (Step != FossilStep.Brush) return false;
+            _cleaned[FirstFossil] = Math.Max(0, cracks);
+            return Advance(FossilStep.Cleaned);
+        }
+
+        private bool Advance(FossilStep step)
+        {
+            Step = step;
+            Changed?.Invoke();
+            return true;
+        }
+
+        /// <summary>Chargement d'une partie.</summary>
+        public void Restore(int step, int hammerDay, IList<string> fossils, IList<int> cracks)
+        {
+            Step = Enum.IsDefined(typeof(FossilStep), step) ? (FossilStep)step : FossilStep.Start;
+            HammerDay = hammerDay;
+            _cleaned.Clear();
+            for (int i = 0; fossils != null && i < fossils.Count; i++)
+            {
+                if (!string.IsNullOrEmpty(fossils[i])) _cleaned[fossils[i]] = cracks != null && i < cracks.Count ? Math.Max(0, cracks[i]) : 0;
+            }
+
+            Changed?.Invoke();
+        }
+    }
+}

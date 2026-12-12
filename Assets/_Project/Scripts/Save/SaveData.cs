@@ -88,6 +88,12 @@ namespace FishAndChill.Save
         public List<string> TreasuresDug = new List<string>();
         public bool TreasureReward;
 
+        // Quête des fossiles : étape (FossilStep), jour du marteau, fossiles dégagés et leurs fissures.
+        public int FossilStep;
+        public int FossilHammerDay = -1;
+        public List<string> Fossils = new List<string>();
+        public List<int> FossilCracks = new List<int>();
+
         // Album de cartes : une entrée par carte possédée (exemplaires, dont brillants).
         public List<string> CardIds = new List<string>();
         public List<int> CardCounts = new List<int>();

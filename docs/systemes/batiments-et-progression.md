@@ -270,6 +270,18 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   (« Zone  •  déterré »), ou la carte de la zone en grand (« carte en poche ») et comment creuser, ou « ??? ». Les dix rapportés, le cartographe donne le **leurre de
   légende** (`Bait.Universal` : tout mord, sans condition de leurre ni d'hameçon ; jamais vendu, `BaitSetup`).
   Sauvegarde : `HasShovel`, `TreasureMaps`, `TreasuresDug`, `TreasureReward`.
+- **Quête des fossiles, « Le secret de Marco »** (`Collection/FossilHunt`, étapes `FossilStep`, testé ; `PlayerProgress.Fossils`,
+  sauvegardé dans `SaveData.Fossil*`). 1) `World/FossilSite` (objet « Partie ») : dans la maison de Marco, E devant la
+  vieille caisse donne son **marteau** (le conservateur la signale en donnant la clé). 2) Au moins un jour de jeu après, dès qu'on
+  est à Mahana, `WeatherSystem.StartStorm` force un orage qui dégage un **rocher à spirale** près du rivage (`TreasureDig.ShoreSpot`,
+  toujours le même endroit, épingle dorée de la minimap) ; E le frappe et détache un bloc. 3) Au bureau du labo,
+  la Dr Teva reconnaît un fossile et donne son **pinceau** (`LabBuilding.Talk`), puis la fouille s'ouvre ; on peut la
+  quitter et la reprendre en lui reparlant (le bloc entamé n'est pas sauvegardé). Premier fossile : l'ammonite, en un morceau.
+  **La fouille** (`UI/FossilDigGame`, dessin `UI/FossilDigArt`, règles `Collection/FossilBlock`, testées) : marteau pour la
+  roche dure (un coup par appui), pinceau pour la roche friable et la poussière (frotter). Le fossile se fend seulement si la pointe
+  du marteau vise le fossile à nu ; à 3 fissures le marteau est rangé et tout devient friable : jamais d'échec. Dessins du rocher :
+  `Editor/FossilArt` ; mise en scène : `Editor/FossilSetup` (menu **Prototype → Installer les fossiles** pour la
+  scène ouverte). Reste à faire : gisements dans les autres zones après les tempêtes, table de paléontologie, bassin préhistorique.
 - **Animalerie** (`World/PetShopBuilding`, objet « Animalerie », façade `Editor/PetShopFacadeArt`, intérieur `Editor/PetShopArt`, style en
   volume 32 px par case) : au sud-ouest de l'île, entre la maison et la plage, loin du laboratoire (`MapSetup`, site cherché depuis
   centre + (-16, -12)), petite cour pavée et chemin vers le chemin principal (`TownLayout.DecoratePetShop` : massifs,

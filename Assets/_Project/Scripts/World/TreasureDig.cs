@@ -88,11 +88,22 @@ namespace FishAndChill.World
             return spot;
         }
 
+        /// <summary>Un autre endroit accessible près du rivage de cette zone, propre à <paramref name="purpose"/> (rocher au fossile).</summary>
+        public Vector2? ShoreSpot(string zoneId, string purpose)
+        {
+            string key = zoneId + ":" + purpose;
+            if (_spots.TryGetValue(key, out Vector2? cached)) return cached;
+            ZoneTravel.Destination d = DestinationOf(zoneId);
+            Vector2? spot = d != null && _map != null ? FindSpot(key, d) : null;
+            _spots[key] = spot;
+            return spot;
+        }
+
         /// <summary>
         /// Parcourt à pied, case par case, la terre accessible depuis le bout du ponton, puis tire au sort (graine : la
         /// zone) une case de terre ferme loin du ponton, de préférence près d'une rive pour qu'on la reconnaisse sur la carte.
         /// </summary>
-        private Vector2? FindSpot(string zoneId, ZoneTravel.Destination d)
+        private Vector2? FindSpot(string seed, ZoneTravel.Destination d)
         {
             Rect area = _map.RegionBounds(d.Region);
             int w = Mathf.CeilToInt(area.width), h = Mathf.CeilToInt(area.height);
@@ -143,7 +154,7 @@ namespace FishAndChill.World
 
             List<Vector2Int> pool = nearShore.Count > 0 ? nearShore : candidates;
             if (pool.Count == 0) return null;
-            var random = new System.Random(StableHash(zoneId));
+            var random = new System.Random(StableHash(seed));
             return Center(pool[random.Next(pool.Count)]);
         }
 

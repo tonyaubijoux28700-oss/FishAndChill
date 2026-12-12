@@ -125,7 +125,7 @@ namespace FishAndChill.UI
 
         public string Help => "Souris ou Haut / Bas : choisir un outil   •   ";
 
-        /// <summary>A-t-on reçu cet outil ? Le marteau et le pinceau ne se trouvent pas encore.</summary>
+        /// <summary>A-t-on reçu cet outil ?</summary>
         public bool Owns(Tool tool)
         {
             if (_progress == null) return false;
@@ -133,7 +133,8 @@ namespace FishAndChill.UI
             {
                 case Tool.Net: return _progress.HasNet;
                 case Tool.Shovel: return _progress.Treasures.HasShovel;
-                default: return false;
+                case Tool.Hammer: return _progress.Fossils.HasHammer;
+                default: return _progress.Fossils.HasBrush;
             }
         }
 
@@ -185,19 +186,25 @@ namespace FishAndChill.UI
                     _count.text = has ? $"Trésors déterrés : {_progress.Treasures.DugCount} / {TreasureLore.Count}" : string.Empty;
                     break;
                 case Tool.Hammer:
-                    _name.text = has ? "Le marteau de fouille" : "???";
-                    _giver.text = string.Empty;
-                    _note.text = "Un petit marteau à tête de pic, pour fendre la roche. Personne ne te l'a encore confié.";
-                    _count.text = string.Empty;
+                    _name.text = has ? "Le marteau de Marco" : "???";
+                    _giver.text = has ? "Trouvé dans sa vieille caisse" : string.Empty;
+                    _note.text = !has ? "La maison du vieux Marco cache peut-être encore quelques affaires."
+                        : _progress.Fossils.Step >= FossilStep.Stone ? "Il casse la roche qui enferme les fossiles. Attention : il fend ceux qui affleurent."
+                        : "Une tête taillée en pointe, deux lettres sur le manche : « M. R. ». À quoi lui servait-il ?";
+                    _count.text = FossilCount();
                     break;
                 default:
                     _name.text = has ? "Le pinceau de fouille" : "???";
-                    _giver.text = string.Empty;
-                    _note.text = "Un large pinceau, pour dégager doucement ce que la roche cache. Personne ne te l'a encore confié.";
-                    _count.text = string.Empty;
+                    _giver.text = has ? "Offert par la Dr Hina Teva" : string.Empty;
+                    _note.text = has
+                        ? "Il enlève la poussière et les gravats sans abîmer le fossile. Frotte doucement."
+                        : "Un large pinceau, pour dégager doucement ce que la roche cache. Personne ne te l'a encore confié.";
+                    _count.text = has ? FossilCount() : string.Empty;
                     break;
             }
         }
+
+        private string FossilCount() => _progress != null && _progress.Fossils.Cleaned.Count > 0 ? $"Fossiles dégagés : {_progress.Fossils.Cleaned.Count}" : string.Empty;
 
         /// <summary>« Bestioles ramassées : n / m » : les espèces de l'épuisette de toutes les zones, grotte comprise.</summary>
         private string NetCount()

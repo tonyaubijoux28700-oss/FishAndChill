@@ -86,6 +86,9 @@ namespace FishAndChill.World
         /// <summary>Ajoute une zone infranchissable (bâtiment…), en coordonnées du monde.</summary>
         public void AddObstacle(Rect area) => _obstacles.Add(area);
 
+        /// <summary>Retire une zone ajoutée par <see cref="AddObstacle"/>.</summary>
+        public void RemoveObstacle(Rect area) => _obstacles.Remove(area);
+
         /// <summary>
         /// Remplace les obstacles fixes de l'île (pied des lampadaires, tonneaux, haies, troncs de cocotiers…),
         /// enregistrés avec la scène. Appelé par la génération de l'île.

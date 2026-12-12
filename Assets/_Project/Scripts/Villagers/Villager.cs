@@ -549,6 +549,7 @@ namespace FishAndChill.Villagers
                 lines.Add("Alors, la Dr Teva t'a confié Tuna ? Ça ne m'étonne pas d'elle... Ni de toi.");
                 lines.Add("Tu sais, depuis ton arrivée, tu as abattu un sacré travail. Les bassins se remplissent, Mamie Rose mange du poisson frais, et l'île recommence à sourire.");
                 lines.Add("Pour te remercier, j'ai quelque chose pour toi. La maison au toit de tuiles, celle du vieux Marco, est vide depuis qu'il a quitté l'île. Tiens, voici la clé : elle est à toi.");
+                lines.Add("Il a laissé une vieille caisse près de la porte. Jettes-y un oeil : s'il y a quelque chose d'utile, garde-le.");
                 lines.Add("Un vrai lit, ça te changera du sable ! Tu y dormiras, et tu pourras te reposer entre deux pêches.");
                 lines.Add("(Tu reçois la clé de ta maison.)");
                 lines.Add("Et maintenant, au travail : chaque étage de l'aquarium est une salle, une par région du monde. On commence par la première, celle de Mahana.");

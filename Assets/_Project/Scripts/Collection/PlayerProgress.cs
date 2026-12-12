@@ -61,6 +61,9 @@ namespace FishAndChill.Collection
         /// <summary>La chasse au trésor du cartographe : pelle, cartes, coffres déterrés.</summary>
         public TreasureHunt Treasures { get; } = new TreasureHunt();
 
+        /// <summary>La quête des fossiles : marteau de Marco, pinceau de la scientifique, fossiles dégagés.</summary>
+        public FossilHunt Fossils { get; } = new FossilHunt();
+
         /// <summary>Le petit aquarium de la maison : un oeuf, puis un seul pensionnaire.</summary>
         public HomeTank HomeTank { get; } = new HomeTank();
 
@@ -135,6 +138,7 @@ namespace FishAndChill.Collection
             Legends.Changed += RaiseChanged;
             Pearls.Changed += RaiseChanged;   // perle trouvée ou enfilée : l'interface et la sauvegarde suivent
             Treasures.Changed += RaiseChanged;
+            Fossils.Changed += RaiseChanged;
             Cards.Changed += RaiseChanged;
             if (_baitCatalog != null && _baitCatalog.Default != null)
             {

@@ -139,6 +139,7 @@ namespace FishAndChill.UI
             if (progress == null) return list;
             AddChiyo(list, progress, fishing);
             AddTreasureHunt(list, progress);
+            AddFossils(list, progress);
             return list;
         }
 
@@ -216,6 +217,29 @@ namespace FishAndChill.UI
                 .Step($"Trouver les cartes au trésor   {maps} / {total}", maps >= total)
                 .Step($"Déterrer les trésors   {dug} / {total}", dug >= total)
                 .Step("Les montrer au cartographe", hunt.RewardGiven, hunt.Complete);
+            list.Add(quest);
+        }
+
+        /// <summary>Le marteau de Marco et le fossile de la plage, dès que le marteau est trouvé.</summary>
+        private static void AddFossils(List<QuestEntry> list, PlayerProgress progress)
+        {
+            FossilHunt hunt = progress.Fossils;
+            if (!hunt.HasHammer) return;
+            FossilStep step = hunt.Step;
+            var quest = new QuestEntry
+            {
+                Title = "Le secret de Marco",
+                Where = "Île Mahana",
+                Picture = FossilSite.Instance != null ? FossilSite.Instance.HammerSprite : null,
+                Done = step == FossilStep.Cleaned,
+                Note = step == FossilStep.Cleaned ? "Marco cherchait des fossiles. Mais pourquoi en secret ?"
+                    : step == FossilStep.Hammer ? "À quoi servait ce marteau ? L'île finira bien par te le dire."
+                    : null,
+            };
+            quest.Step("Trouver le marteau de Marco", true)
+                .Step("Frapper le rocher dégagé par la tempête", step >= FossilStep.Stone, step >= FossilStep.RockUncovered)
+                .Step("Montrer le bloc à la Dr Hina Teva", step >= FossilStep.Brush, step >= FossilStep.Stone)
+                .Step("Dégager le fossile à son bureau", step >= FossilStep.Cleaned, step >= FossilStep.Brush);
             list.Add(quest);
         }
 
