@@ -3889,8 +3889,8 @@ namespace FishAndChill.Editor
         {
             const string folder = "Assets/_Project/Art/Buildings";
             Sprite exterior = PixelArt.Save($"{folder}/Aquarium.png", VolumeTownArt.AquariumTower(), VolumeCanvas.PixelsPerUnit, VolumeTownArt.AquariumPivot);   // la tour des bassins
-            Sprite interior = PixelArt.Save($"{folder}/Aquarium_Interieur.png", AquariumArt.Interior(), TileArt.Size, Vector2.zero);
-            Sprite glass = PixelArt.Save($"{folder}/Aquarium_Vitre.png", AquariumArt.TankGlass(), TileArt.Size, Vector2.zero);
+            Sprite interior = PixelArt.Save($"{folder}/Aquarium_Interieur.png", VolumeAquariumHallArt.Interior(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite glass = PixelArt.Save($"{folder}/Aquarium_Vitre.png", VolumeAquariumHallArt.TankGlass(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
 
             GameObject go = EnsureObject("Aquarium", null);
             go.transform.position = position;
@@ -4058,7 +4058,7 @@ namespace FishAndChill.Editor
             // Mobilier de la salle (triés par les pieds, comme le joueur) : colonnes à méduses et bancs.
             Sprite column = PixelArt.Save($"{folder}/Aquarium_Colonne_Meduses.png", AquariumArt.JellyfishColumnV2(), TileArt.Size, new Vector2(0.5f, 0f));
             Sprite columnGlass = PixelArt.Save($"{folder}/Aquarium_Colonne_Meduses_Vitre.png", AquariumArt.JellyfishColumnGlass(), TileArt.Size, new Vector2(0.5f, 0f));
-            Sprite bench = PixelArt.Save($"{folder}/Aquarium_Banc.png", AquariumArt.Bench(), TileArt.Size, new Vector2(0.5f, 0f));
+            Sprite bench = PixelArt.Save($"{folder}/Aquarium_Banc.png", VolumeAquariumHallArt.Bench(), VolumeCanvas.PixelsPerUnit, new Vector2(0.5f, 0f));
             for (int i = 0; i < AquariumBuilding.JellyfishColumns.Length; i++)
             {
                 GameObject item = EnsureObject($"Colonne à méduses {i + 1}", room.transform);

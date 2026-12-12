@@ -396,7 +396,10 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   du pied jusqu'au dôme comme une colonne d'eau (algues, poissons, raie, bulles), une seule corniche sous le dôme, et le dôme de verre à nervures, sa lanterne et sa girouette en poisson au sommet. Emprise au sol 11,2×5,2,
   site cherché autour du centre de l'île avec 9 cases de marge, la boutique à ≥ 14 cases.
   **Un étage par zone** (`AquariumBuilding.Floors`, ordre des zones dans `_floorZones`) : rez-de-chaussée = grand hall du
-  lagon (30 cases : bassin tropical, allée en mosaïque, médaillon, une colonne à méduses, bancs), étage 1 = salle du lac
+  lagon (30 cases, `VolumeAquariumHallArt` à 32 px : bassin tropical au cadre d'acier riveté, eau tramée et rayons,
+  lointains de récif bleutés, massifs de roche et arche couverts de coraux, anémones, éponges et gorgones, coffre et
+  amphore ; colonnes à appliques, sol de marbre aux joints dorés et reflets du bassin, allée noire à vague dorée,
+  médaillon au poisson d'or, une colonne à méduses, bancs en fer forgé), étage 1 = salle du lac
   (`AquariumLifeArt.LakeRoom` : lambris, parquet, tapis, bassin d'eau douce aux galets avec souche), étage 2 = salle
   Amazonie (`AquariumAmazonArt` : tomettes, tapis à zigzags, mur de feuilles, bassin d'eau noire couleur thé, racines ;
   `AmazonTank`, plantes épées, cabombas, néons cardinaux), étage 3 = salle Japon (`AquariumJapanArt` : tatamis, shōji,
