@@ -159,9 +159,11 @@ namespace FishAndChill.Fishing
         }
 
         /// <summary>Carte de prise avec l'état du sac (<paramref name="bagCount"/> &lt; 0 : pas de sac).</summary>
+        /// <param name="isNew">Toute première prise de l'espèce : photo et tampon, une seule fois par partie.</param>
         /// <param name="beatenRecord">Ancien record de l'espèce que cette prise vient de battre (0 = pas de record).</param>
         /// <param name="priceFactor">Bonus de vente de l'animal (manchot), 1 sans bonus.</param>
-        public void Show(CaughtFish fish, bool isNew, bool bagFull, int bagCount, int bagCapacity, float beatenRecord = 0f, float priceFactor = 1f)
+        /// <param name="forAquarium">Espèce déjà pêchée, mais qui manque encore à l'aquarium.</param>
+        public void Show(CaughtFish fish, bool isNew, bool bagFull, int bagCount, int bagCapacity, float beatenRecord = 0f, float priceFactor = 1f, bool forAquarium = false)
         {
             FishSpecies species = fish.Species;
             Color rarityColor = species.Rarity.DisplayColor();
@@ -187,7 +189,7 @@ namespace FishAndChill.Fishing
             _rarity.color = rarityColor;
             _gem.color = rarityColor;
 
-            if (isNew)
+            if (isNew || forAquarium)
             {
                 _valueCaption.text = "DESTINATION";
                 _value.text = "Aquarium";
@@ -217,8 +219,9 @@ namespace FishAndChill.Fishing
             {
                 _footer.text = isNew ? $"Garde-la pour l'aquarium !{bag}"
                     : record ? $"Ancien record : {beatenRecord:0} cm{bag}"
+                    : forAquarium ? $"Cette espèce manque encore à l'aquarium !{bag}"
                     : $"Doublon : le marchand te l'achètera{bag}";
-                _footer.color = isNew || record ? Gold : Muted;
+                _footer.color = isNew || record || forAquarium ? Gold : Muted;
                 _hint.text = "Espace pour continuer";
                 _hint.color = Muted;
             }

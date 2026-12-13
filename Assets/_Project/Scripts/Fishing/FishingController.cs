@@ -98,6 +98,9 @@ namespace FishAndChill.Fishing
         /// <summary>Ancien record battu par la dernière prise (0 = pas de nouveau record).</summary>
         public float LastBeatenRecord { get; private set; }
 
+        /// <summary>La dernière prise manquait-elle à l'aquarium (ni exposée, ni déjà dans le sac) ? Même repêchée, elle lui est destinée.</summary>
+        public bool LastMissingFromAquarium { get; private set; }
+
         /// <summary>Une bouteille à la mer a été pêchée à la place d'un poisson : son message et les pièces trouvées dedans.</summary>
         public event Action<string, int> BottleFound;
 
@@ -819,8 +822,9 @@ namespace FishAndChill.Fishing
             FishSpecies species = HookedSpecies;
             var fish = new CaughtFish(species, HookedSizeCm);
             LastBeatenRecord = CatchLog.WouldBeRecord(species.Id, HookedSizeCm) ? CatchLog.BestSizeOf(species.Id) : 0f;
+            bool isNew = NeverCaught(species.Id);   // la toute première prise, quoi que devienne le poisson ensuite
             CatchLog.Register(species.Id, HookedSizeCm);
-            bool isNew = IsNewForCollection(species.Id);
+            LastMissingFromAquarium = IsMissingFromAquarium(species.Id);
             string header = $"{species.CommonName} ({species.Rarity.DisplayName()}) — {HookedSizeCm:0} cm";
 
             if (_progress != null && !_progress.Bag.TryAdd(fish))
@@ -834,6 +838,7 @@ namespace FishAndChill.Fishing
 
             string detail = isNew
                 ? "Nouvelle espèce ! Garde-la pour l'aquarium."
+                : LastMissingFromAquarium ? "Cette espèce manque encore à l'aquarium : garde-la !"
                 : $"Doublon : le marchand te l'achètera {FishShop.PriceOf(fish, _progress != null ? _progress.SellFactor : 1f)} pièces.";
 
             if (_savedByPet) detail = $"Ton compagnon l'a rattrapée de justesse !\n{detail}";
@@ -931,7 +936,6 @@ namespace FishAndChill.Fishing
             }
         }
 
-        /// <summary>Nouvelle pour la collection : ni dans l'aquarium, ni déjà dans le sac.</summary>
         /// <summary>Le poulpe vient de rattraper la prise : la carte le dit.</summary>
         private bool _savedByPet;
 
@@ -939,7 +943,8 @@ namespace FishAndChill.Fishing
         private bool NeverCaught(string speciesId) =>
             (_progress == null || !_progress.Aquarium.Contains(speciesId)) && CatchLog.CountOf(speciesId) == 0;
 
-        private bool IsNewForCollection(string speciesId)
+        /// <summary>Pas encore dans l'aquarium, ni déjà dans le sac pour y aller.</summary>
+        private bool IsMissingFromAquarium(string speciesId)
         {
             if (_progress == null)
             {

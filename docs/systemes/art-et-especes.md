@@ -48,7 +48,8 @@
   une prise réussie sur 20 est une bouteille (tirée dès le lancer : c'est alors un poisson commun de la zone, en forme de poisson, qui donne sa silhouette et son combat). Avec la pelle du cartographe, une bouteille sur trois contient la carte au trésor de la zone (voir `batiments-et-progression.md`). 10 à 40 pièces, et un message signé : 2 fois sur 3 un indice sur une
   espèce de la zone pas encore pêchée (rareté, heure, taille max, type de leurre, sans la nommer), sinon une anecdote.
   Carte `Fishing/BottleCard` (bouteille de verre qui flotte, message sur papier), à la place de la carte de prise.
-- **Photo de prise** (nouvelle espèce seulement, `CatchCard.AnimateCelebration`) : flash d'appareil photo, bord blanc de
+- **Photo de prise** (toute première prise de l'espèce seulement, d'après le journal ; une espèce relâchée puis repêchée n'y a plus
+  droit, la carte rappelle juste qu'elle manque à l'aquarium ; `CatchCard.AnimateCelebration`) : flash d'appareil photo, bord blanc de
   photo souvenir qui se redresse, tampon rouge « AJOUTÉE AU CARNET ! » qui s'abat en biais, 70 confettis qui tombent
   en tournant (dont la couleur de la rareté).
 - Carte de prise : `CatchCard` (dessin du poisson, nom, nom scientifique, taille, rareté en couleur). Le dessin est
