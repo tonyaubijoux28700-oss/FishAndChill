@@ -36,13 +36,16 @@ namespace FishAndChill.Editor
             public float Length;
         }
 
-        private static List<SpinePoint> TaniSpine()
+        private static List<SpinePoint> TaniSpine() => Spine(TaniLine);
+
+        /// <summary>Lisse une ligne de corps (position, demi-épaisseur) en points serrés, avec leur direction et leur distance à la queue.</summary>
+        private static List<SpinePoint> Spine(Vector3[] line)
         {
             var result = new List<SpinePoint>();
             float length = 0f;
-            for (int i = 0; i + 1 < TaniLine.Length; i++)
+            for (int i = 0; i + 1 < line.Length; i++)
             {
-                Vector3 a = TaniLine[Mathf.Max(0, i - 1)], b = TaniLine[i], c = TaniLine[i + 1], d = TaniLine[Mathf.Min(TaniLine.Length - 1, i + 2)];
+                Vector3 a = line[Mathf.Max(0, i - 1)], b = line[i], c = line[i + 1], d = line[Mathf.Min(line.Length - 1, i + 2)];
                 for (int k = 0; k < 40; k++)
                 {
                     float t = k / 40f;
@@ -309,8 +312,8 @@ namespace FishAndChill.Editor
             var shape = CreatureShapes.Poly(Smooth(outline));
             float reach = 1f;
             foreach (Vector2 q in outline) reach = Mathf.Max(reach, Vector2.Distance(q, root));
-            for (int x = 0; x < TaniWidth; x++)
-            for (int y = 0; y < TaniHeight; y++)
+            for (int x = 0; x < p.GetLength(0); x++)
+            for (int y = 0; y < p.GetLength(1); y++)
             {
                 if (!shape(x + 0.5f, y + 0.5f)) continue;
                 Vector2 d = new Vector2(x, y) - root;
@@ -349,7 +352,17 @@ namespace FishAndChill.Editor
             foreach (var paddle in new[] { (TaniFarFront, N(231, 93)), (TaniFarBack, N(143, 68)), (TaniBackPaddle, N(129, 62)), (TaniFrontPaddle, N(225, 100)) })
                 PaddleBones(p, paddle.Item1, paddle.Item2 + shift, shift);
 
-            List<SpinePoint> spine = TaniSpine();
+            SpineBones(p, TaniSpine(), shift, 0.5f, 0.9f, true);
+            SkullBones(p, shift, shadow);
+            p = Rock(p, blank, TaniWidth + TaniHeight);
+            PixelArt.SelectiveOutline(p, C(0.30f, 0.24f, 0.18f), 0.5f);
+            return p;
+        }
+
+        /// <summary>La colonne, ses apophyses et les côtes, le long de la ligne du corps ; <paramref name="fluke"/> dresse celles du bout de la queue.</summary>
+        private static void SpineBones(Color[,] p, List<SpinePoint> spine, Vector2 shift, float ribsFrom, float ribsTo, bool fluke)
+        {
+            Color shadow = Darker(BoneColor, 0.62f);
             float total = spine[spine.Count - 1].Length, next = 3f;
             foreach (SpinePoint point in spine)
             {
@@ -358,13 +371,13 @@ namespace FishAndChill.Editor
                 next = point.Length + size * 2f + 1.2f;
                 Vector2 up = new Vector2(-point.Along.y, point.Along.x), at = point.At + shift + up * point.Half * 0.28f;
                 // Les apophyses : en haut partout, en bas sous la queue ; dressées au bout pour porter la nageoire.
-                float crest = point.Half * 0.52f + (s > 0.05f && s < 0.17f ? 7f : 0f);
+                float crest = point.Half * 0.52f + (fluke && s > 0.05f && s < 0.17f ? 7f : 0f);
                 ThickBone(p, at + up * size, at + up * (size + crest) - point.Along * crest * 0.4f, size > 2f ? 0.9f : 0.5f, shadow);
-                if (s < 0.5f) ThickBone(p, at - up * size, at - up * (size + point.Half * 0.6f) - point.Along * point.Half * 0.35f, 0.5f, shadow);
-                else if (s < 0.9f)
+                if (s < ribsFrom) ThickBone(p, at - up * size, at - up * (size + point.Half * 0.6f) - point.Along * point.Half * 0.35f, 0.5f, shadow);
+                else if (s < ribsTo)
                 {
                     // La côte : un arc qui descend en s'enroulant vers la queue.
-                    float reach = point.Half * Mathf.Lerp(1.08f, 0.5f, Mathf.InverseLerp(0.8f, 0.9f, s));
+                    float reach = point.Half * Mathf.Lerp(1.08f, 0.5f, Mathf.InverseLerp(ribsTo - 0.1f, ribsTo, s));
                     Vector2 last = at - up * size;
                     for (int k = 1; k <= 8; k++)
                     {
@@ -386,10 +399,6 @@ namespace FishAndChill.Editor
                 }
             }
 
-            SkullBones(p, shift, shadow);
-            p = Rock(p, blank, TaniWidth + TaniHeight);
-            PixelArt.SelectiveOutline(p, C(0.30f, 0.24f, 0.18f), 0.5f);
-            return p;
         }
 
         private static void ThickBone(Color[,] p, Vector2 a, Vector2 b, float half, Color shadow)
