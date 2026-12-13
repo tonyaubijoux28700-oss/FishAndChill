@@ -298,6 +298,8 @@ namespace FishAndChill.Save
             data.PearlsThreaded = new List<string>(_progress.Pearls.Threaded);
             data.CrittersStudied = new List<string>(_progress.Critters.Studied);
             data.CritterZones = new List<string>(_progress.Critters.RewardedZones);
+            data.HasLantern = _progress.Lantern.Owned;
+            data.Fireflies = _progress.Lantern.Fireflies;
             data.CritterJar = _progress.Critters.Jar;
             data.HasShovel = _progress.Treasures.HasShovel;
             data.TreasureMaps = new List<string>(_progress.Treasures.Maps);
@@ -462,6 +464,7 @@ namespace FishAndChill.Save
             _progress.RestoreNet(data.HasNet);
             _progress.Pearls.Restore(data.PearlsFound, data.PearlsThreaded);
             _progress.Critters.Restore(data.CrittersStudied, data.CritterZones, data.CritterJar);
+            _progress.Lantern.Restore(data.HasLantern, data.Fireflies);
             _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
             _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.FossilRockDay, data.Fossils, data.FossilCracks);
             _progress.Cards.Restore(data.CardIds, data.CardCounts, data.CardShiny);

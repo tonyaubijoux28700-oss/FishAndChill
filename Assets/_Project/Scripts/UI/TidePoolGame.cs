@@ -184,7 +184,7 @@ namespace FishAndChill.UI
             _defaultRocks = _rocks;
             BuildUi();
             _window.SetActive(false);
-            if (_fishing != null) _fishing.BeforeCast = TryOpen;
+            if (_fishing != null) _fishing.BeforeCast += TryOpen;
         }
 
         // ---------- Ouverture depuis la rive ----------

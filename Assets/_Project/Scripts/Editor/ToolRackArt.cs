@@ -19,7 +19,7 @@ namespace FishAndChill.Editor
         public const int ToolHeight = 128;
 
         /// <summary>Centre de chaque emplacement sur le mur (pixels depuis le haut à gauche), crochet en haut.</summary>
-        public static readonly Vector2[] Slots = { new Vector2(48f, 73f), new Vector2(107f, 73f), new Vector2(162f, 73f), new Vector2(214f, 73f) };
+        public static readonly Vector2[] Slots = { new Vector2(36f, 73f), new Vector2(86f, 73f), new Vector2(131f, 73f), new Vector2(174f, 73f), new Vector2(220f, 73f) };
 
         private static Color C(float r, float g, float b, float a = 1f) => new Color(r, g, b, a);
 
@@ -280,6 +280,7 @@ namespace FishAndChill.Editor
                 ("Pelle", Shovel(), null),
                 ("Marteau", Hammer(), null),
                 ("Pinceau", Brush(), null),
+                ("Lanterne", FireflyLanternArt.Hanging(), null),
             };
             hud.FindProperty("_toolBoard").objectReferenceValue = Save("Mur", Board());
             SerializedProperty pictures = hud.FindProperty("_toolPictures");

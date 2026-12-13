@@ -34,7 +34,7 @@ namespace FishAndChill.UI
         private const string Greeting = "« Bienvenue ! Je rachète tes doublons. Le plus gros de chaque nouvelle espèce, garde-le pour l'aquarium ! »";
         private const string GearGreeting = "« Chaque canne a son caractère : achète celle qui te plaît, tu pourras changer quand tu veux ! »";
         private const string HookGreeting = "« Un bon hameçon, c'est un poisson qui ne se décroche pas ! »";
-        private const string BagGreeting = "« Plus de place dans ton sac, moins d'allers-retours ! Et une épuisette pour fouiller les bulles ? »";
+        private const string BagGreeting = "« Plus de place dans ton sac, moins d'allers-retours ! Et une lanterne à lucioles, pour y voir la nuit ? »";
         private const string BaitGreeting = "« Les poissons rares ne mordent qu'à leur leurre : le carnet te dit lequel ! »";
         private const float RowsAreaHeight = 560f;
 
@@ -628,7 +628,7 @@ namespace FishAndChill.UI
                 case Tab.Rods: AddItems(GearCategory.Rod); break;
                 case Tab.Hooks: AddItems(GearCategory.Hook); break;
                 case Tab.Baits: AddBaits(); break;
-                case Tab.Bag: AddBags(); break;
+                case Tab.Bag: AddBags(); AddLantern(); break;
             }
         }
 
@@ -650,7 +650,7 @@ namespace FishAndChill.UI
                 case Tab.Bag:
                     GearLine bags = _progress.GearCatalog != null ? _progress.GearCatalog.Line(GearCategory.Bag) : null;
                     int level = _progress.Gear.Level(GearCategory.Bag);
-                    return bags != null && level < bags.MaxLevel ? level + 1 : _entries.Count - 1;
+                    return bags != null && level < bags.MaxLevel ? level + 1 : _progress.Lantern.Owned ? level : _entries.Count - 1;
                 default:
                     return 0;
             }
@@ -774,6 +774,46 @@ namespace FishAndChill.UI
 
                 _entries.Add(entry);
             }
+        }
+
+        /// <summary>La lanterne à lucioles, au bout du rayon des sacs : vendue vide, à remplir la nuit.</summary>
+        private void AddLantern()
+        {
+            FireflyLantern lantern = _progress.Lantern;
+            FishAndChill.World.FireflyHunt hunt = FishAndChill.World.FireflyHunt.Instance;
+            var entry = new ShowcaseEntry
+            {
+                Picture = hunt == null ? null : lantern.Lit ? hunt.Full : hunt.Empty,
+                Name = "Lanterne à lucioles",
+                Detail = lantern.Lit ? "Elle t'éclaire toutes les nuits."
+                    : $"Vendue vide ! La nuit, approche-toi doucement des lucioles et attrapes-en {FireflyLantern.Needed} : elle t'éclairera pour toujours.",
+            };
+
+            if (lantern.Owned)
+            {
+                entry.Status = lantern.Lit ? "À toi" : $"À toi — lucioles : {lantern.Fireflies} / {FireflyLantern.Needed}";
+                entry.StatusColor = Gold;
+            }
+            else
+            {
+                Price(entry, FireflyLantern.Price);
+                entry.Buy = () => BuyLantern();
+            }
+
+            _entries.Add(entry);
+        }
+
+        public bool BuyLantern()
+        {
+            if (_progress.Lantern.Owned) return false;
+            if (_progress.Lantern.Buy(_progress.Wallet))
+            {
+                Say("« Elle est vide, hein ! Les lucioles, ça s'attrape la nuit, tout doucement. »", Good);
+                return true;
+            }
+
+            Say($"« Il te manque {FireflyLantern.Price - _progress.Wallet.Coins} pièces pour ça. »", TooExpensive);
+            return false;
         }
 
         private void Price(ShowcaseEntry entry, int price)

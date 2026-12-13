@@ -90,6 +90,9 @@ namespace FishAndChill.World
             Apply();
         }
 
+        /// <summary>Allumage des lampadaires et des lanternes (0 éteint, 1 nuit noire), tempêtes et zones sombres comprises.</summary>
+        public float LampLight { get; private set; }
+
         private void Start()
         {
             if (_decor != null)
@@ -170,7 +173,7 @@ namespace FishAndChill.World
 
             // La tempête d'un boss plonge le monde dans le noir : les lanternes s'allument même en plein jour.
             // Dans une zone sombre (Côte des Squelettes), les lanternes restent faiblement allumées en journée.
-            float level = indoors ? 0f : Mathf.Max(DayCycleMath.LampLevel(_hour), _weather != null ? Mathf.Max(_weather.Epic * 0.8f, _weather.Gloom * 0.9f) : 0f);
+            float level = LampLight = indoors ? 0f : Mathf.Max(DayCycleMath.LampLevel(_hour), _weather != null ? Mathf.Max(_weather.Epic * 0.8f, _weather.Gloom * 0.9f) : 0f);
             for (int i = 0; i < _lights.Count; i++)
             {
                 // Léger vacillement, décalé d'une lumière à l'autre.

@@ -10,16 +10,16 @@ namespace FishAndChill.UI
 {
     /// <summary>
     /// Onglet « Outils » de l'inventaire (<see cref="InventoryHud"/>) : le mur à outils, planches de bois et crochets
-    /// forgés, où pendent l'épuisette de Chiyo, la pelle du cartographe, le marteau et le pinceau de fouille. Un outil
+    /// forgés, où pendent l'épuisette de Chiyo, la pelle du cartographe, le marteau et le pinceau de fouille, la lanterne à lucioles. Un outil
     /// pas encore reçu n'est qu'une silhouette peinte sur le mur. À droite, une fiche sur parchemin détaille l'outil
     /// choisi (souris, ou Haut / Bas) : qui l'a donné, à quoi il sert, et ce qu'on en a tiré.
     /// </summary>
     public sealed class ToolPage
     {
         /// <summary>Les outils, dans l'ordre des crochets du mur.</summary>
-        public enum Tool { Net, Shovel, Hammer, Brush }
+        public enum Tool { Net, Shovel, Hammer, Brush, Lantern }
 
-        public const int ToolCount = 4;
+        public const int ToolCount = 5;
 
         private static readonly Color Ink = new Color(0.22f, 0.13f, 0.07f);
         private static readonly Color Soft = new Color(0.42f, 0.32f, 0.22f);
@@ -81,7 +81,7 @@ namespace FishAndChill.UI
                 Vector2 toolSize = tool != null ? new Vector2(tool.rect.width, tool.rect.height) * Pixel : new Vector2(256f, 512f);
                 Vector2 at = slots != null && i < slots.Length
                     ? new Vector2(slots[i].x * Pixel - boardSize.x * 0.5f, boardSize.y * 0.5f - slots[i].y * Pixel)
-                    : new Vector2((i - 1.5f) * 230f, 0f);
+                    : new Vector2((i - 2f) * 190f, 0f);
                 var slot = new Slot();
                 slot.Shape = UiFactory.Plain(wall.rectTransform, $"Silhouette {i + 1}", Color.white);
                 slot.Shape.sprite = shapes != null && i < shapes.Length ? shapes[i] : null;
@@ -97,7 +97,7 @@ namespace FishAndChill.UI
                 var area = new GameObject($"Zone {i + 1}", typeof(RectTransform));
                 slot.Area = area.GetComponent<RectTransform>();
                 slot.Area.SetParent(wall.rectTransform, false);
-                UiFactory.Center(slot.Area, at, new Vector2(200f, toolSize.y - 24f));
+                UiFactory.Center(slot.Area, at, new Vector2(176f, toolSize.y - 24f));
                 _slots[i] = slot;
             }
 
@@ -134,6 +134,7 @@ namespace FishAndChill.UI
                 case Tool.Net: return _progress.HasNet;
                 case Tool.Shovel: return _progress.Treasures.HasShovel;
                 case Tool.Hammer: return _progress.Fossils.HasHammer;
+                case Tool.Lantern: return _progress.Lantern.Owned;
                 default: return _progress.Fossils.HasBrush;
             }
         }
@@ -158,7 +159,7 @@ namespace FishAndChill.UI
             _selected = Mathf.Clamp(index, 0, ToolCount - 1);
             Slot slot = _slots[_selected];
             RectTransform at = slot.Area;
-            UiFactory.Center(_rim.rectTransform, at.anchoredPosition + new Vector2(0f, 6f), new Vector2(220f, slot.Picture.rectTransform.sizeDelta.y + 8f));
+            UiFactory.Center(_rim.rectTransform, at.anchoredPosition + new Vector2(0f, 6f), new Vector2(186f, slot.Picture.rectTransform.sizeDelta.y + 8f));
             _rim.transform.SetAsFirstSibling();
 
             var tool = (Tool)_selected;
@@ -192,6 +193,15 @@ namespace FishAndChill.UI
                         : _progress.Fossils.Step >= FossilStep.Stone ? "Il casse la roche qui enferme les fossiles. Attention : il fend ceux qui affleurent."
                         : "Un long pic d'acier, deux lettres sur le manche : « M. R. ». À quoi lui servait-il ?";
                     _count.text = FossilCount();
+                    break;
+                case Tool.Lantern:
+                    bool lit = has && _progress.Lantern.Lit;
+                    _name.text = has ? "La lanterne à lucioles" : "???";
+                    _giver.text = has ? "Achetée à la boutique de Mahana" : string.Empty;
+                    _note.text = lit ? "Dès la tombée du jour, elle s'allume toute seule et t'éclaire où que tu ailles."
+                        : has ? "Il lui manque des lucioles pour s'allumer. La nuit, approche-toi des lucioles par petits pas, puis Espace quand elles brillent."
+                        : "La nuit, on n'y voit pas grand-chose. Le marchand de Mahana a peut-être de quoi t'éclairer.";
+                    _count.text = has && !lit ? $"Lucioles : {_progress.Lantern.Fireflies} / {FireflyLantern.Needed}" : string.Empty;
                     break;
                 default:
                     _name.text = has ? "Le pinceau de fouille" : "???";

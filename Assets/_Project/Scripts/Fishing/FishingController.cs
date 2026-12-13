@@ -350,7 +350,7 @@ namespace FishAndChill.Fishing
             switch (State)
             {
                 case FishingState.Idle:
-                    if (BeforeCast != null && BeforeCast()) break; // face aux bulles : l'épuisette sort à la place
+                    if (ActionTaken()) break; // face aux bulles : l'épuisette sort à la place ; près d'une luciole, on l'attrape
                     Cast();
                     break;
 
@@ -861,6 +861,18 @@ namespace FishAndChill.Fishing
             _chooseAt = Time.unscaledTime + 0.5f;
             StartPhase(FishingState.BagFull, 0f, "Sac plein !");
             CritterOffered?.Invoke(caught);
+        }
+
+        /// <summary>L'appui sert-il à autre chose qu'à lancer ? Chaque abonné à <see cref="BeforeCast"/> est consulté.</summary>
+        private bool ActionTaken()
+        {
+            if (BeforeCast == null) return false;
+            foreach (Delegate other in BeforeCast.GetInvocationList())
+            {
+                if (((Func<bool>)other)()) return true;
+            }
+
+            return false;
         }
 
         /// <summary>Un oeuf de poisson est remonté : (oeuf, gardé dans le sac ?).</summary>

@@ -100,6 +100,10 @@ namespace FishAndChill.Save
         public List<string> CritterZones = new List<string>();
         public int CritterJar;   // points du bocal (doublons)
 
+        // La lanterne à lucioles (achetée, lucioles dedans).
+        public bool HasLantern;
+        public int Fireflies;
+
         // Album de cartes : une entrée par carte possédée (exemplaires, dont brillants).
         public List<string> CardIds = new List<string>();
         public List<int> CardCounts = new List<int>();

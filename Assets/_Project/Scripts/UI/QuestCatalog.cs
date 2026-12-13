@@ -139,6 +139,7 @@ namespace FishAndChill.UI
             if (progress == null) return list;
             AddChiyo(list, progress, fishing);
             AddCritters(list, progress);
+            AddLantern(list, progress);
             AddTreasureHunt(list, progress);
             AddFossils(list, progress);
             return list;
@@ -222,6 +223,26 @@ namespace FishAndChill.UI
             quest.Step("Rapporter une première bestiole à la Dr Hina Teva", study.Count > 0)
                 .Step($"Espèces étudiées   {studied} / {total}", done, study.Count > 0)
                 .Step($"Zones complètes   {complete} / {zones}", zones > 0 && complete >= zones, study.Count > 0);
+            list.Add(quest);
+        }
+
+        /// <summary>La lanterne à lucioles, une fois l'introduction finie.</summary>
+        private static void AddLantern(List<QuestEntry> list, PlayerProgress progress)
+        {
+            FireflyLantern lantern = progress.Lantern;
+            if (!IntroQuest.Done && !lantern.Owned) return;
+            var quest = new QuestEntry
+            {
+                Title = "La lanterne à lucioles",
+                Where = "Mahana, la nuit",
+                Picture = FireflyHunt.Instance != null ? FireflyHunt.Instance.Full : null,
+                Done = lantern.Lit,
+                Note = lantern.Lit ? "Elle s'allume toute seule dès la tombée du jour."
+                    : lantern.Owned ? "Approche-toi des lucioles par petits pas : si tu cours, elles s'envolent."
+                    : "La nuit, on n'y voit pas grand-chose. Une lanterne serait bien utile !",
+            };
+            quest.Step($"Acheter une lanterne vide au marchand ({FireflyLantern.Price} pièces)", lantern.Owned)
+                .Step($"Attraper des lucioles la nuit   {lantern.Fireflies} / {FireflyLantern.Needed}", lantern.Lit, lantern.Owned);
             list.Add(quest);
         }
 

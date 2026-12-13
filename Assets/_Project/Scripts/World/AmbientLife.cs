@@ -83,6 +83,14 @@ namespace FishAndChill.World
         private readonly List<Critter> _glowFlies = new List<Critter>();
         private readonly List<UnityEngine.Rendering.Universal.Light2D> _glowLights = new List<UnityEngine.Rendering.Universal.Light2D>();
         private readonly List<float> _glowPhases = new List<float>();
+        private readonly List<float> _glowPulses = new List<float>();
+        private readonly List<float> _glowAlarms = new List<float>();
+        private readonly List<float> _glowAway = new List<float>();   // secondes avant qu'une luciole attrapée soit remplacée
+        private readonly List<float> _glowRush = new List<float>();   // secondes d'envol, effarouchée
+
+        /// <summary>Un chasseur de lucioles marche : celles qu'il serre de trop près s'envolent (<see cref="FireflyRules"/>).</summary>
+        public bool Hunted { get; set; }
+
         private readonly List<Critter> _sparkles = new List<Critter>();
         private static readonly int[] GlintSequence = { 0, 1, 2, 1, 0 };
         private Critter _moon;
@@ -191,6 +199,10 @@ namespace FishAndChill.World
                 _glowFlies.Add(glow);
                 _glowLights.Add(light);
                 _glowPhases.Add(Range(0f, 10f));
+                _glowPulses.Add(0f);
+                _glowAlarms.Add(0f);
+                _glowAway.Add(0f);
+                _glowRush.Add(0f);
             }
 
             for (int i = 0; i < _glints && _glint.Length > 0; i++)
@@ -358,15 +370,49 @@ namespace FishAndChill.World
 
         // ---------- La nuit : lucioles et reflet de la lune ----------
 
+        /// <summary>La luciole visible la plus proche (-1 : aucune), sa distance et son éclat (0 éteinte, 1 allumée).</summary>
+        public int NearestFirefly(Vector2 from, out float distance, out float glow)
+        {
+            int best = -1;
+            distance = float.MaxValue;
+            glow = 0f;
+            for (int i = 0; _active && i < _glowFlies.Count; i++)
+            {
+                if (!_glowLights[i].enabled || _glowAway[i] > 0f || _glowRush[i] > 0f) continue;
+                float d = Vector2.Distance(from, (Vector2)_glowFlies[i].Renderer.transform.position);
+                if (d >= distance) continue;
+                best = i;
+                distance = d;
+                glow = _glowPulses[i];
+            }
+
+            return best;
+        }
+
+        /// <summary>La luciole est attrapée : elle disparaît, une autre viendra plus tard.</summary>
+        public void TakeFirefly(int index)
+        {
+            _glowAway[index] = 12f;
+            _glowFlies[index].Renderer.enabled = false;
+            _glowLights[index].enabled = false;
+        }
+
         private void UpdateNight(float night, float dt)
         {
             bool dark = night > 0.01f;
             for (int i = 0; i < _glowFlies.Count; i++)
             {
                 Critter glow = _glowFlies[i];
-                glow.Renderer.enabled = dark;
-                _glowLights[i].enabled = dark;
-                if (!dark || _player == null)
+                if (_glowAway[i] > 0f)
+                {
+                    _glowAway[i] -= dt;
+                    if (_glowAway[i] <= 0f && _player != null) glow.Renderer.transform.position = glow.Target = (Vector2)_player.position + Random2(6f);
+                }
+
+                bool visible = dark && _glowAway[i] <= 0f;
+                glow.Renderer.enabled = visible;
+                _glowLights[i].enabled = visible;
+                if (!visible || _player == null)
                 {
                     continue;
                 }
@@ -380,6 +426,19 @@ namespace FishAndChill.World
                     glow.Target = position;
                 }
 
+                // Effarouchée : elle file à l'opposé du pêcheur.
+                _glowAlarms[i] = FireflyRules.Alarm(_glowAlarms[i], Hunted, Vector2.Distance(position, player), dt);
+                if (_glowAlarms[i] >= 1f)
+                {
+                    _glowAlarms[i] = 0f;
+                    _glowRush[i] = 1f;
+                    Vector2 flee = position - player;
+                    glow.Target = position + (flee.sqrMagnitude > 0.01f ? flee.normalized : Vector2.up) * 4f;
+                }
+
+                _glowRush[i] = Mathf.Max(0f, _glowRush[i] - dt);
+                float speed = _glowRush[i] > 0f ? 4.5f : glow.Speed;
+
                 Vector2 toTarget = glow.Target - position;
                 if (toTarget.magnitude < 0.05f)
                 {
@@ -387,7 +446,7 @@ namespace FishAndChill.World
                 }
                 else
                 {
-                    position += toTarget.normalized * Mathf.Min(glow.Speed * dt, toTarget.magnitude);
+                    position += toTarget.normalized * Mathf.Min(speed * dt, toTarget.magnitude);
                 }
 
                 position.y += Mathf.Sin(Time.time * 2.3f + _glowPhases[i]) * 0.004f;
@@ -395,6 +454,7 @@ namespace FishAndChill.World
 
                 // Clignotement : chacune à son rythme, avec de longues phases éteintes.
                 float pulse = Mathf.Clamp01(Mathf.Sin(Time.time * 1.7f + _glowPhases[i] * 2.1f) * 1.6f - 0.2f);
+                _glowPulses[i] = pulse;
                 glow.Frame = pulse > 0.5f ? 0 : 1;
                 glow.Renderer.sprite = glow.Frames[glow.Frame];
                 glow.Renderer.color = new Color(1f, 1f, 1f, night * Mathf.Max(0.12f, pulse));

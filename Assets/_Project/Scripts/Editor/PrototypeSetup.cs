@@ -836,6 +836,7 @@ namespace FishAndChill.Editor
 
             // Phare : on monte sur la galerie observer le large à la longue-vue (baleines).
             LookoutSetup.Install(partie, movement, cycle, skin);
+            LanternSetup.Install(partie, controller, movement, cycle, skin);
 
             // Maison : le petit aquarium, son oeuf et son pensionnaire, vus de près.
             HomeTankSetup.Install(partie, movement, cycle, skin, progress, saveManager);

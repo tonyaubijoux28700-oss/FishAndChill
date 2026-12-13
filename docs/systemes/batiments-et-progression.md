@@ -517,7 +517,7 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   Haut / Bas pour choisir un outil) : un **mur à outils** en volume (`Editor/ToolRackArt` : planches de bois, cadre,
   crochets forgés ; ×4 comme la charte, `Art/UI/Outils/`, branché par `ToolRackArt.Wire` depuis `PrototypeSetup`) où
   pendent l'**épuisette** de Chiyo (`PlayerProgress.HasNet`), la **pelle** du cartographe (`TreasureHunt.HasShovel`), le
-  **marteau** et le **pinceau** de fouille (reçus dans la quête des fossiles). Un outil
+  **marteau** et le **pinceau** de fouille (reçus dans la quête des fossiles), la **lanterne à lucioles** (voir `jour-nuit-et-minimap.md`). Un outil
   pas encore reçu n'est qu'une **silhouette peinte** sur le mur ; l'outil choisi se balance sur son crochet dans un liseré
   doré. À droite, une **fiche sur parchemin** : grand dessin, nom, qui l'a offert, à quoi il sert, et un compteur
   (« Bestioles ramassées : n / m », espèces de l'épuisette de toutes les zones et de la grotte, via

@@ -18,6 +18,14 @@
   l'eau) qui suit la caméra : posé sur l'eau libre visible la plus proche de `_moonOffset`, il glisse doucement.
   Les deux utilisent `_glowMaterial` = *Sprite-Unlit-Default* d'URP (brillent dans le noir).
   Assembly `FishAndChill` : références URP (`Universal.2D.Runtime` pour `Light2D`).
+- **Lanterne à lucioles** (`Collection/FireflyLantern`, testé ; `SaveData.HasLantern` / `Fireflies`) : vendue vide par le marchand au bout du
+  rayon des sacs (100 pièces, `ShopMenu.AddLantern`), elle s'allume définitivement à la 5e luciole ; pas de palier, aucun halo avant.
+  **Chasse** (`World/FireflyHunt`, objet « Partie ») : la nuit, à moins de 1,4 case d'une luciole qui brille, Espace l'attrape
+  (`FishingController.BeforeCast`, plusieurs abonnés) ; marcher 0,45 s à moins de 3 cases la fait fuir (`FireflyRules`, testé ;
+  `AmbientLife.Hunted` / `NearestFirefly` / `TakeFirefly`). **Halo** (`World/LanternHalo`) : `Light2D` de 4,5 cases et petite lanterne en
+  main, allumés comme les lampadaires (`DayNightCycle.LampLight`), éteints le jour et à l'abri (`InteriorBuilding.Sheltered`).
+  Dessins `Editor/FireflyLanternArt`, posés par `Editor/LanternSetup` (menu **Installer la lanterne à lucioles**). Quête secondaire
+  `QuestCatalog.AddLantern`, 5e outil du mur.
 - **Espèces de jour / de nuit** : `FishSpecies.ActiveTime` (`Always`, `Day` 6 h-20 h, `Night` 19 h-7 h), réglé dans la colonne Heure de la table des espèces d'après le vrai comportement (perroquet, chirurgien, sergent-major, brochet, perche le
   jour ; mérou paon, crabe, langouste, écrevisse la nuit). Le tirage ignore les espèces inactives
   (`FishingController`), l'index affiche « Mord le jour / la nuit ». Calculs dans `DayCycleMath` (testés).
