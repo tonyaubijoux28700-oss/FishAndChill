@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3f9b89c5ef797541aac8d74754fb0b1, type: 3}
+  m_Name: lagune
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.Habitat
+  _id: lagune
+  _displayName: Lagune
+  _backdrop: {fileID: 21300000, guid: def092918149dc142b1e69d16a5d363f, type: 3}
+  _plants:
+  - {fileID: 21300000, guid: 9895e01c5f95de54d9eadd0e28388b57, type: 3}
+  - {fileID: 21300000, guid: 9c257d91b4ec96f4284f8374f4087a20, type: 3}
+  - {fileID: 21300000, guid: 5ca960e80c7a559419ed3e70875a1892, type: 3}
+  _plantFeet:
+  - {x: 300, y: 446}
+  - {x: 320, y: 446}
+  - {x: 700, y: 446}
+  _school: {fileID: 0}
+  _bubbles: {x: 590, y: 420}
+  _depth: {x: 150, y: 420}

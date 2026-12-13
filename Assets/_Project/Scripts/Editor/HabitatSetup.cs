@@ -28,6 +28,8 @@ namespace FishAndChill.Editor
             Build("fleuve", "Grand fleuve", HabitatArt.River, null, new Vector2(560f, 440f), new Vector2(150f, 446f));
             Build("aube", "Mer de l'aube", HabitatArt.DawnSea, null, new Vector2(560f, 430f), new Vector2(50f, 424f));
             Build("coquillages", "Mer à coquillages", HabitatArt.Shelf, null, new Vector2(590f, 420f), new Vector2(50f, 430f));
+            Build("froide", "Mer froide", HabitatArt.ColdSea, null, new Vector2(560f, 430f), new Vector2(96f, 436f));
+            Build("lagune", "Lagune", HabitatArt.Lagoon, null, new Vector2(590f, 420f), new Vector2(150f, 420f));
         }
 
         private static Sprite Save(string file, Color[,] pixels, Vector2 pivot) => PixelArt.Save($"{ArtFolder}/{file}.png", pixels, VolumeCanvas.PixelsPerUnit, pivot);

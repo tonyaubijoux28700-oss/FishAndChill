@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3f9b89c5ef797541aac8d74754fb0b1, type: 3}
+  m_Name: froide
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.Habitat
+  _id: froide
+  _displayName: Mer froide
+  _backdrop: {fileID: 21300000, guid: cce98388fb4cadb49991ca0161701a1c, type: 3}
+  _plants:
+  - {fileID: 21300000, guid: 039b7c6c027d3af44b13c4af499f4849, type: 3}
+  - {fileID: 21300000, guid: fc5ec47f2154c4c40bb203780e1f8b3c, type: 3}
+  - {fileID: 21300000, guid: 94fac442a1b662e4bb3110bd95935c4b, type: 3}
+  - {fileID: 21300000, guid: ed925b0cd85dde7489960d9bb7b97e02, type: 3}
+  _plantFeet:
+  - {x: 168, y: 462}
+  - {x: 206, y: 462}
+  - {x: 776, y: 462}
+  - {x: 738, y: 462}
+  _school: {fileID: 0}
+  _bubbles: {x: 560, y: 430}
+  _depth: {x: 96, y: 436}

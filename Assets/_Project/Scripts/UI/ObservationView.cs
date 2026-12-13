@@ -20,6 +20,7 @@ namespace FishAndChill.UI
         private const float Unit = 2f;
         private const int BubbleCount = 7;
         private const int PuffCount = 8;
+        private const float Flattened = 0.6f;
 
         private static readonly Color Gold = new Color(1f, 0.86f, 0.42f);
         private static readonly Color Soft = new Color(0.86f, 0.90f, 0.93f);
@@ -185,17 +186,30 @@ namespace FishAndChill.UI
 
         private float Scale => Mathf.Lerp(2.1f, 1.15f, _depth);
 
+        /// <summary>Bête dessinée vue de dessus, la tête en haut : on la couche sur le fond, tête en avant, un peu aplatie.</summary>
+        private bool FromAbove => Current.Sprite.rect.height > Current.Sprite.rect.width;
+
+        /// <summary>Place prise à l'écran.</summary>
+        private Vector2 Size
+        {
+            get
+            {
+                Vector2 size = Current.Sprite.rect.size * Scale;
+                return FromAbove ? new Vector2(size.y, size.x * Flattened) : size;
+            }
+        }
+
         /// <summary>Où peut nager le milieu de la bête, à sa distance actuelle, au-dessus du panneau.</summary>
         private Rect SwimArea()
         {
-            Vector2 half = Current.Sprite.rect.size * Scale * 0.5f;
+            Vector2 half = Size * 0.5f;
             float top = (270f - Home.Top) * Unit - half.y, bottom = Mathf.Max((270f - Home.Bottom) * Unit + 20f, -370f) + half.y;
             if (bottom > top) bottom = top = (bottom + top) * 0.5f;
             float side = Mathf.Max(80f, 940f - half.x);
             return Rect.MinMaxRect(-side, bottom, side, top);
         }
 
-        private float FloorY() => (270f - Home.Bottom) * Unit - 24f + _depth * 30f + Current.Sprite.rect.height * Scale * 0.5f;
+        private float FloorY() => (270f - Home.Bottom) * Unit - 24f + _depth * 30f + Size.y * 0.5f;
 
         private void PickTarget()
         {
@@ -261,7 +275,7 @@ namespace FishAndChill.UI
             }
 
             _position.y = Mathf.Max(FloorY(), -300f);
-            Vector2 half = Current.Sprite.rect.size * Scale * 0.5f;
+            Vector2 half = Size * 0.5f;
             for (int i = 0; i < _puffs.Count; i++)
             {
                 float life = Mathf.Repeat(Time.unscaledTime * 1.1f + i / (float)PuffCount, 1f);
@@ -276,17 +290,16 @@ namespace FishAndChill.UI
         private void DrawBeast(Color light)
         {
             Sprite sprite = Current.Sprite;
-            bool fromAbove = sprite.rect.height > sprite.rect.width;   // vues de dessus : elles ne battent pas de la queue
             RectTransform rect = _beast.rectTransform;
             rect.sizeDelta = sprite.rect.size * Scale;
-            rect.localScale = new Vector3(_facing, 1f, 1f);
+            rect.localScale = FromAbove ? new Vector3(_facing * Flattened, 1f, 1f) : new Vector3(_facing, 1f, 1f);
             rect.anchoredPosition = _position + new Vector2(0f, Current.BottomDweller ? 0f : Mathf.Sin(Time.unscaledTime * 1.6f) * 9f);
             float tilt = _dig > 0f ? -6f + Mathf.Sin(Time.unscaledTime * 14f) * 2f
                 : Current.BottomDweller ? Mathf.Sin(Time.unscaledTime * 3f) : Mathf.Clamp((_target.y - _position.y) * 0.03f, -9f, 9f);
-            rect.localRotation = Quaternion.Euler(0f, 0f, tilt * _facing);
+            rect.localRotation = Quaternion.Euler(0f, 0f, (tilt - (FromAbove ? 90f : 0f)) * _facing);
             _beast.color = Color.Lerp(Color.white, Far, _depth * 0.85f) * light;
             _beast.Phase = Time.unscaledTime * (_dash > 0f ? 17f : 6f);
-            _beast.Amplitude = fromAbove ? 0f : _dash > 0f ? 5f : 3f;
+            _beast.Amplitude = FromAbove ? 0f : _dash > 0f ? 5f : 3f;
             _beast.Refresh();
         }
 
@@ -321,7 +334,12 @@ namespace FishAndChill.UI
             if (Home.School == null) return;
             _schoolFear = Mathf.Max(0f, _schoolFear - dt);
             _schoolX += _schoolFacing * (_schoolFear > 0f ? 760f : 46f) * dt;
-            if (Mathf.Abs(_schoolX) > 1300f) _schoolFacing = -Mathf.Sign(_schoolX);
+            if (Mathf.Abs(_schoolX) > 1300f)
+            {
+                // Le banc a fui hors de vue : il revient tranquillement.
+                _schoolFacing = -Mathf.Sign(_schoolX);
+                _schoolFear = 0f;
+            }
             RectTransform rect = _school.rectTransform;
             rect.anchoredPosition = new Vector2(_schoolX, 240f + Mathf.Sin(t * 0.5f) * 24f);
             float stretch = 1f + (_schoolFear > 0f ? 0.25f : Mathf.Sin(t * 0.9f) * 0.05f);
@@ -384,6 +402,9 @@ namespace FishAndChill.UI
             UiFactory.Center(panel, new Vector2(0f, -436f), new Vector2(1040f, 126f));
             _name = Write(panel, 44, Gold, new Vector2(0f, 20f), new Vector2(980f, 54f));
             _where = Write(panel, 28, Soft, new Vector2(0f, -28f), new Vector2(980f, 36f));
+            Image shade = UiFactory.Sliced(w, "Fond de l'aide", _skin.Slot, Color.white);
+            UiFactory.Center(shade.rectTransform, new Vector2(0f, -520f), new Vector2(760f, 40f));
+            shade.raycastTarget = false;
             _help = Write(w, 26, Color.white, new Vector2(0f, -521f), new Vector2(1500f, 34f));
             _flash = UiFactory.Plain(w, "Éclat", Color.clear);
             UiFactory.Stretch(_flash.rectTransform);

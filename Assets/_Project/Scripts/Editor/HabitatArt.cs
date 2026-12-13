@@ -146,6 +146,18 @@ namespace FishAndChill.Editor
                         new Plant(Crinoid(198, 1.5f, false), 884, 450), new Plant(Crinoid(140, 1.2f, false), 250, 450),
                         new Plant(Weed(150, 2, green, 0.9f), 196, 454), new Plant(Weed(210, 3, green, 0.9f), 168, 454), new Plant(Weed(170, 4, green, 0.9f), 930, 454),
                     };
+                case "froide":
+                    return new[]
+                    {
+                        new Plant(Weed(230, 6, C(0.46f, 0.36f, 0.16f), 1.5f), 168, 462), new Plant(Weed(170, 7, C(0.52f, 0.42f, 0.18f), 1.4f), 206, 462),
+                        new Plant(Weed(250, 8, C(0.46f, 0.36f, 0.16f), 1.5f), 776, 462), new Plant(Weed(150, 9, C(0.52f, 0.42f, 0.18f), 1.3f), 738, 462),
+                    };
+                case "lagune":
+                    return new[]
+                    {
+                        new Plant(Weed(74, 1, C(0.42f, 0.66f, 0.34f), 0.6f), 300, 446), new Plant(Weed(52, 2, C(0.42f, 0.66f, 0.34f), 0.6f), 320, 446),
+                        new Plant(Weed(84, 3, C(0.42f, 0.66f, 0.34f), 0.6f), 700, 446),
+                    };
                 default: return new Plant[0];
             }
         }
@@ -314,6 +326,113 @@ namespace FishAndChill.Editor
             }
 
             Pebbles(cv, bed + 40f, 12, C(0.58f, 0.56f, 0.52f));
+            return cv.Finish(Ink, 0.4f);
+        }
+
+        // ---------- Mer froide ----------
+
+        /// <summary>Eau sombre et claire sous la glace : plafond blanc bleuté, trou de lumière, laminaires, rochers à anémones.</summary>
+        public static Color[,] ColdSea()
+        {
+            const float bed = 436f;
+            var cv = new VolumeCanvas(Width, Height);
+            Water(cv, C(0.40f, 0.66f, 0.74f), C(0.05f, 0.14f, 0.24f), C(0.92f, 1f, 1f), -1f, 0.8f);
+            Ridge(cv, 290f, 170f, 150f, 12f, C(0.18f, 0.36f, 0.46f));
+            Ridge(cv, 360f, 130f, 100f, 5f, C(0.12f, 0.27f, 0.37f));
+
+            // La banquise vue d'en dessous, fendue au milieu, et ses colonnes de glace.
+            float Under(float x) => 44f + Noise(x / 60f, 3f) * 46f + Noise(x / 14f, 8f) * 10f - 90f * Mathf.Exp(-(x - 590f) * (x - 590f) / 5200f);
+            cv.Piece((x, y) => y < Under(x), C(0.84f, 0.94f, 0.98f), 16f, (x, y, c) =>
+            {
+                float n = Noise(x / 18f, y / 9f);
+                return Mathf.Abs(n - 0.5f) < 0.025f ? Darker(c, 0.78f) : n < 0.3f ? Color.Lerp(c, C(0.52f, 0.76f, 0.88f), 0.55f) : c;
+            });
+            foreach (Vector3 i in new[] { new Vector3(120, 108, 13), new Vector3(168, 74, 9), new Vector3(388, 92, 11), new Vector3(800, 124, 14), new Vector3(846, 82, 9) })
+            {
+                Vector3 q = i;
+                cv.Piece(Poly(new Vector2(q.x - q.z, Under(q.x) - 14f), new Vector2(q.x + q.z, Under(q.x) - 14f), new Vector2(q.x + 2f, Under(q.x) + q.y * 0.6f), new Vector2(q.x - 2f, Under(q.x) + q.y * 0.6f)),
+                    C(0.74f, 0.90f, 0.96f), 6f, (x, y, c) => Mathf.Repeat(y + x * 0.4f, 13f) < 2f ? Darker(c, 0.86f) : c);
+            }
+
+            Ground(cv, bed, C(0.46f, 0.50f, 0.52f));
+            foreach (Vector3 r in new[] { new Vector3(60, 110, 110), new Vector3(892, 130, 84), new Vector3(330, 54, 30) })
+            {
+                Vector3 q = r;
+                cv.Piece((x, y) => y < bed + 34f && Ellipse(q.x, bed + 34f, q.y + Noise(x / 11f, y / 11f) * 14f, q.z + 34f + Noise(x / 13f, q.x) * 18f)(x, y), C(0.34f, 0.37f, 0.42f), 16f, (x, y, c) =>
+                    Mathf.Repeat(y + Noise(x / 20f, 2f) * 16f, 23f) < 3f ? Darker(c, 0.74f) : Noise(x / 7f, y / 5f) < 0.3f ? Darker(c, 0.82f) : c);
+            }
+
+            // Anémones en touffes sur les rochers et le fond.
+            foreach (Vector3 a in new[] { new Vector3(96, bed - 78f, 0), new Vector3(40, bed - 88f, 1), new Vector3(880, bed - 64f, 1), new Vector3(336, bed - 28f, 0), new Vector3(700, bed + 18f, 1), new Vector3(470, bed + 22f, 0) })
+            {
+                Color color = a.z < 0.5f ? C(0.94f, 0.90f, 0.84f) : C(0.90f, 0.46f, 0.34f);
+                cv.Piece(Box(a.x - 9f, a.y - 8f, a.x + 9f, a.y + 14f), Darker(color, 0.8f), 5f, (x, y, c) => x % 4 == 0 ? Darker(c, 0.84f) : c);
+                for (int k = -5; k <= 5; k++)
+                {
+                    cv.Piece(Tube(Curve(new Vector2(a.x + k * 1.5f, a.y - 6f), new Vector2(a.x + k * 3.2f, a.y - 18f), new Vector2(a.x + k * 4.4f, a.y - 24f + Mathf.Abs(k) * 2.2f)), 2.2f, 1.4f), color, 1.5f);
+                }
+            }
+
+            // Étoiles de mer.
+            foreach (Vector3 s in new[] { new Vector3(582, bed + 34f, 13), new Vector3(250, bed + 48f, 11), new Vector3(780, bed + 46f, 10) })
+            {
+                for (int k = 0; k < 5; k++)
+                {
+                    float angle = k * 1.2566f + s.x;
+                    cv.Piece(Tube(new[] { new Vector2(s.x, s.y), new Vector2(s.x + Mathf.Cos(angle) * s.z, s.y + Mathf.Sin(angle) * s.z * 0.6f) }, 4f, 1.6f), C(0.90f, 0.44f, 0.28f), 2f);
+                }
+            }
+
+            Pebbles(cv, bed + 36f, 16, C(0.40f, 0.43f, 0.47f));
+            return cv.Finish(Ink, 0.4f);
+        }
+
+        // ---------- Lagune ----------
+
+        /// <summary>Lagune salée et peu profonde : ciel brûlant, dunes, eau turquoise, stromatolites et croûtes de sel.</summary>
+        public static Color[,] Lagoon()
+        {
+            const float surface = 132f, bed = 420f;
+            var cv = new VolumeCanvas(Width, Height);
+            cv.Piece(Box(-1, -1, Width + 1, surface + 4f), C(0.99f, 0.86f, 0.62f), 1f, (x, y, c) =>
+            {
+                float dx = x - 720f, dy = y - 44f;
+                if (dx * dx + dy * dy < 26f * 26f) return C(1f, 0.98f, 0.86f);
+                return Color.Lerp(C(0.96f, 0.60f, 0.46f), c, Mathf.Round(y / surface * 12f + (x + y) % 2 * 0.5f) / 12f);
+            }, 1f, 0.9f);
+            for (int plan = 0; plan < 2; plan++)
+            {
+                int p = plan;
+                cv.Piece((x, y) => y < surface + 3f && y > 72f + p * 24f + Mathf.Sin(x * (0.008f + p * 0.005f) + p * 2f) * 16f, Color.Lerp(C(0.92f, 0.66f, 0.50f), C(0.80f, 0.50f, 0.36f), p), 7f,
+                    (x, y, c) => Mathf.Repeat(y * 1.6f + x * 0.12f + Noise(x / 30f, 2f) * 14f, 13f) < 2f ? Darker(c, 0.9f) : c, 0.9f);
+            }
+
+            Water(cv, C(0.48f, 0.90f, 0.84f), C(0.10f, 0.50f, 0.58f), C(1f, 1f, 0.88f), surface, 1.3f);
+            cv.Piece(Box(-1, surface - 2f, Width + 1, surface + 3f), C(0.96f, 1f, 0.94f), 1f, (x, y, c) => Mathf.Sin(x * 0.06f) > 0.3f ? Darker(c, 0.84f) : c, 0f, 1f);
+            Ridge(cv, 320f, 100f, 170f, 14f, C(0.28f, 0.68f, 0.70f));
+            Ground(cv, bed, C(0.97f, 0.91f, 0.76f));
+
+            // Stromatolites : piliers de calcaire en couches, coiffés de vert.
+            foreach (Vector3 s in new[] { new Vector3(70, 150, 46), new Vector3(150, 92, 34), new Vector3(226, 46, 26), new Vector3(760, 70, 32), new Vector3(836, 138, 44), new Vector3(918, 196, 50) })
+            {
+                Vector3 q = s;
+                float foot = bed + 24f;
+                cv.Piece((x, y) => y < foot && (Ellipse(q.x, foot - q.y, q.z, q.z * 0.62f)(x, y) || y > foot - q.y && Mathf.Abs(x - q.x) < q.z * (0.72f + 0.12f * Mathf.Sin(y * 0.06f + q.x))), C(0.74f, 0.62f, 0.50f), q.z * 0.5f, (x, y, c) =>
+                {
+                    float dx = (x - q.x) / q.z, layer = y + dx * dx * 16f;
+                    if (y < foot - q.y - q.z * 0.18f) return Color.Lerp(c, C(0.40f, 0.60f, 0.36f), 0.7f);
+                    return Mathf.Repeat(layer, 11f) < 2.5f ? Darker(c, 0.7f) : Mathf.Repeat(layer, 11f) < 5f ? Darker(c, 1.14f) : Noise(x / 5f, y / 4f) < 0.3f ? Darker(c, 0.86f) : c;
+                });
+            }
+
+            // Cristaux de sel posés sur le fond.
+            foreach (Vector3 k in new[] { new Vector3(360, bed + 34f, 15), new Vector3(388, bed + 40f, 10), new Vector3(640, bed + 30f, 13), new Vector3(540, bed + 60f, 9), new Vector3(666, bed + 38f, 8) })
+            {
+                cv.Piece(Poly(new Vector2(k.x - k.z, k.y), new Vector2(k.x, k.y - k.z), new Vector2(k.x + k.z, k.y), new Vector2(k.x, k.y + k.z * 0.6f)), C(0.96f, 0.94f, 0.98f), 4f,
+                    (x, y, c) => x > k.x ? Darker(c, 0.82f) : c);
+            }
+
+            Pebbles(cv, bed + 40f, 9, C(0.80f, 0.72f, 0.60f));
             return cv.Finish(Ink, 0.4f);
         }
 
