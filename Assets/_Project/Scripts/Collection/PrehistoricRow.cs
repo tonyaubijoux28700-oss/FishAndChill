@@ -14,6 +14,10 @@ namespace FishAndChill.Collection
         public int Pieces;
         public bool Feminine;
         public Diet Taste;
+        /// <summary>Identifiant du milieu naturel (<see cref="Collection.Habitat"/>).</summary>
+        public string Habitat;
+        /// <summary>Marche ou fouille au fond, au lieu de nager en pleine eau.</summary>
+        public bool BottomDweller;
         public string Description;
     }
 }

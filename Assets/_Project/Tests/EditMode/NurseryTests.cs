@@ -53,8 +53,25 @@ namespace FishAndChill.Tests
             for (int day = 1; day <= 3; day++) nursery.Feed(1, day, true);
             Assert.AreEqual(1, nursery.Welcome("d"));
             Assert.AreEqual(AgeStage.Adult, nursery.StageOf("b"));
+            Assert.IsTrue(nursery.IsReleased("b"));
             Assert.AreEqual(AgeStage.Baby, nursery.StageOf("d"));
             Assert.AreEqual(-1, nursery.Welcome("b"));
+        }
+
+        [Test]
+        public void OnlyAnAdult_IsReleased_AndFreesItsTank()
+        {
+            var nursery = new Nursery();
+            nursery.Welcome("a");
+            Assert.IsFalse(nursery.Release(0));
+            for (int day = 1; day <= 3; day++) nursery.Feed(0, day, true);
+            Assert.IsFalse(nursery.IsReleased("a"));
+            Assert.IsTrue(nursery.Release(0));
+            Assert.IsFalse(nursery.Release(0));
+            Assert.IsTrue(nursery.IsReleased("a"));
+            Assert.IsNull(nursery.SpeciesIn(0));
+            Assert.AreEqual(AgeStage.Adult, nursery.StageOf("a"));
+            Assert.AreEqual(-1, nursery.Welcome("a"));
         }
 
         [Test]

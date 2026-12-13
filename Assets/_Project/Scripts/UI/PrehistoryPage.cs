@@ -202,7 +202,7 @@ namespace FishAndChill.UI
             {
                 case AgeStage.Baby: return "Bébé, à la nurserie";
                 case AgeStage.Young: return "Jeune, à la nurserie";
-                case AgeStage.Adult: return "Adulte";
+                case AgeStage.Adult: return !_progress.Nursery.IsReleased(s.Id) ? "Adulte, à la nurserie" : s.Feminine ? "Relâchée" : "Relâché";
                 default: return s.Feminine ? "Ranimée" : "Ranimé";
             }
         }

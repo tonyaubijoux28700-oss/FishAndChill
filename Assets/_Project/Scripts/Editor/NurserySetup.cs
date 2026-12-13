@@ -60,6 +60,7 @@ namespace FishAndChill.Editor
             Put(room, "Sol et murs", Vector2.zero, Save("Salle", walls, Vector2.zero), -5);
             Put(room, "Étagère à fossiles", LabBuilding.NurseryRackFoot, Save("Etagere", NurseryArt.FossilRack(), foot), 10);
             Put(room, "Table de préparation", LabBuilding.NurseryTableFoot, Save("Table", NurseryArt.PrepTable(), foot), 10);
+            Put(room, "Longue-vue sous-marine", LabBuilding.NurseryScopeFoot, Save("LongueVue", HabitatArt.Scope(), foot), 10);
 
             Transform vat = Group(room, "Cuve de réanimation", LabBuilding.VatFoot);
             Put(vat, "Cuve", Vector2.zero, Save("Cuve", NurseryArt.Vat(null), foot), 0);
@@ -86,6 +87,37 @@ namespace FishAndChill.Editor
             }
 
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Refait la salle et ses écrans dans la scène ouverte, sans régénérer la carte.</summary>
+        [MenuItem("FishAndChill/Prototype/Installer la nurserie")]
+        public static void InstallInOpenScene()
+        {
+            var lab = Object.FindAnyObjectByType<LabBuilding>();
+            GameObject partie = GameObject.Find("Partie");
+            BuildRoom(lab);
+            Install(partie, Object.FindAnyObjectByType<PlayerMovement>(), UiSkinSetup.CreateOrUpdate(), Object.FindAnyObjectByType<PlayerProgress>(),
+                Object.FindAnyObjectByType<FishIndex>(FindObjectsInactive.Include));
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(partie.scene);
+            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(partie.scene);
+        }
+
+        /// <summary>L'écran de la longue-vue.</summary>
+        private static ObservationView InstallObservation(GameObject partie, PlayerMovement movement, UiSkin skin, NurseryRoom room, SerializedObject index)
+        {
+            var view = partie.GetComponent<ObservationView>();
+            if (view == null) view = partie.AddComponent<ObservationView>();
+            var so = new SerializedObject(view);
+            so.FindProperty("_player").objectReferenceValue = movement;
+            so.FindProperty("_cycle").objectReferenceValue = Object.FindAnyObjectByType<DayNightCycle>();
+            so.FindProperty("_skin").objectReferenceValue = skin;
+            so.FindProperty("_room").objectReferenceValue = room;
+            so.FindProperty("_bubbleSprite").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(HabitatSetup.BubblePath);
+            SerializedProperty zones = index.FindProperty("_zones"), list = so.FindProperty("_zones");
+            list.arraySize = zones.arraySize;
+            for (int i = 0; i < zones.arraySize; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = zones.GetArrayElementAtIndex(i).objectReferenceValue;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return view;
         }
 
         public static void Install(GameObject partie, PlayerMovement movement, UiSkin skin, PlayerProgress progress, FishIndex index)
@@ -121,6 +153,7 @@ namespace FishAndChill.Editor
             so.FindProperty("_room").objectReferenceValue = room;
             so.FindProperty("_vat").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>($"{Folder}/Cuve.png");
             so.FindProperty("_cell").objectReferenceValue = indexSo.FindProperty("_cell").objectReferenceValue;
+            so.FindProperty("_observation").objectReferenceValue = InstallObservation(partie, movement, skin, room, indexSo);
             SerializedProperty closeUps = so.FindProperty("_closeUps");
             closeUps.arraySize = Nursery.TankCount;
             for (int i = 0; i < Nursery.TankCount; i++)

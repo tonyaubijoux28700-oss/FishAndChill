@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3f9b89c5ef797541aac8d74754fb0b1, type: 3}
+  m_Name: fleuve
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.Habitat
+  _id: fleuve
+  _displayName: Grand fleuve
+  _backdrop: {fileID: 21300000, guid: 019a487b89d849046ab7af3a94c2d4a6, type: 3}
+  _plants:
+  - {fileID: 21300000, guid: 1e01b2829391d554a90c7f1cad34d8ba, type: 3}
+  - {fileID: 21300000, guid: 38aa068f78d5157459056689909cead5, type: 3}
+  - {fileID: 21300000, guid: 4d9b893971630ae44b937fe353f19c4d, type: 3}
+  - {fileID: 21300000, guid: fa96f42f2bf413a469bfa141b9bff687, type: 3}
+  - {fileID: 21300000, guid: c211135c6f808fb419609bbcb9ff93ea, type: 3}
+  _plantFeet:
+  - {x: 232, y: 462}
+  - {x: 262, y: 462}
+  - {x: 520, y: 462}
+  - {x: 800, y: 462}
+  - {x: 776, y: 462}
+  _school: {fileID: 0}
+  _bubbles: {x: 560, y: 440}
+  _depth: {x: 150, y: 446}

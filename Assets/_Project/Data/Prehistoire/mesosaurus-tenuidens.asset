@@ -21,6 +21,8 @@ MonoBehaviour:
   _sizeRangeCm: {x: 70, y: 100}
   _feminine: 0
   _taste: 4
+  _habitat: {fileID: 11400000, guid: d59dc95ff13ad82458391ab0ded92aba, type: 2}
+  _bottomDweller: 0
   _description: "On le trouve en Afrique et au Br\xE9sil : la preuve que les deux continents se touchaient. Un de ses fossiles a servi de couvercle de marmite !"
   _sprite: {fileID: 21300000, guid: 92d9a54839e317341b2f03e14e8dfaf8, type: 3}
   _imprint: {fileID: 21300000, guid: c8352602b9e919541828bdfe64baa594, type: 3}

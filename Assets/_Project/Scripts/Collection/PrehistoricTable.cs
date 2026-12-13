@@ -72,11 +72,22 @@ namespace FishAndChill.Collection
                 Pieces = (int)Number("Morceaux"),
                 Feminine = SpeciesTable.Normalize(Cell("Genre")).StartsWith("f"),
                 Taste = DietRules.Parse(Cell("Gout")),
+                Habitat = Cell("Milieu"),
+                BottomDweller = Bottom(Cell("Allure"), id),
                 Description = Cell("Description"),
             };
             if (GeologicTime.IndexOf(row.Period) < 0) throw new FormatException($"{id} : époque « {row.Period} » inconnue");
+            if (row.Habitat.Length == 0) throw new FormatException($"{id} : pas de milieu naturel");
             if (row.MaxSizeCm < row.MinSizeCm) throw new FormatException($"{id} : TailleMax plus petite que TailleMin");
             return row;
+        }
+
+        /// <summary>Colonne « Allure » : vrai pour « fond », faux pour « nage ».</summary>
+        private static bool Bottom(string text, string id)
+        {
+            string value = SpeciesTable.Normalize(text);
+            if (value != "fond" && value != "nage") throw new FormatException($"{id} : allure « {text} » inconnue (nage, fond)");
+            return value == "fond";
         }
 
         /// <summary>« 5 à 8 m », « 1,3 à 2,7 m », ou en centimètres si les plus grands font moins d'un mètre.</summary>

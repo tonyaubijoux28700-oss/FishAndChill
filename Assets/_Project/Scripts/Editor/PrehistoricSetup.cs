@@ -65,6 +65,7 @@ namespace FishAndChill.Editor
         private static PrehistoricSpecies[] Generate()
         {
             PixelArt.EnsureFolder(DataFolder);
+            HabitatSetup.Generate();
             var result = new List<PrehistoricSpecies>();
             foreach (PrehistoricRow row in Rows())
             {
@@ -94,6 +95,8 @@ namespace FishAndChill.Editor
                 }
 
                 asset.Configure(row, sprite, imprint, sprites);
+                Habitat habitat = HabitatSetup.Find(row.Habitat);
+                if (habitat == null) Debug.LogError($"[FishAndChill] {row.Id} : milieu « {row.Habitat} » inconnu (HabitatSetup).");
                 asset.ConfigureNursery(
                     new[] { Save("Bebe", BabyArt.Draw(row.Id, alive, 1f, 170, 110)), Save("Jeune", BabyArt.Draw(row.Id, alive, 0.5f, 260, 150)) },
                     new[]
@@ -102,7 +105,7 @@ namespace FishAndChill.Editor
                         Save("Petit_Jeune", BabyArt.Draw(row.Id, alive, 0.5f, 62, 42)),
                         Save("Petit_Adulte", BabyArt.Draw(row.Id, alive, 0f, 80, 48)),
                     },
-                    Save("Petit_Fossile", NurseryArt.Shrink(fossil, 42, 42)));
+                    Save("Petit_Fossile", NurseryArt.Shrink(fossil, 42, 42)), habitat);
                 EditorUtility.SetDirty(asset);
                 result.Add(asset);
             }

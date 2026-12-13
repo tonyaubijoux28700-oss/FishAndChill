@@ -6,7 +6,8 @@ namespace FishAndChill.Collection
     /// <summary>
     /// La nurserie du laboratoire (logique pure, testée) : trois bassins, un petit par bassin, un repas par jour. Trois repas
     /// pour devenir jeune, trois autres pour devenir adulte ; le plat préféré compte double et ses goûts sont retenus. Un petit
-    /// oublié attend, il ne meurt jamais. Un adulte reste dans son bassin, mais laisse la place au nouveau venu s'il en manque.
+    /// oublié attend, il ne meurt jamais. Un adulte attend qu'on le relâche ; s'il manque
+    /// une place pour un nouveau venu, il part de lui-même vers son milieu naturel.
     /// </summary>
     public sealed class Nursery
     {
@@ -51,6 +52,20 @@ namespace FishAndChill.Collection
             if (_grown.Contains(speciesId)) return AgeStage.Adult;
             for (int i = 0; i < TankCount; i++) if (_tanks[i].SpeciesId == speciesId) return Stage(i);
             return null;
+        }
+
+        /// <summary>Adulte et plus à la nurserie : la bête vit dans son milieu naturel.</summary>
+        public bool IsReleased(string speciesId) => _grown.Contains(speciesId) && !Array.Exists(_tanks, t => t.SpeciesId == speciesId);
+
+        /// <summary>Relâche l'adulte d'un bassin, qui redevient libre. Faux si le bassin est vide ou si le petit n'a pas fini de grandir.</summary>
+        public bool Release(int tank)
+        {
+            if (_tanks[tank].SpeciesId == null || Stage(tank) != AgeStage.Adult) return false;
+            _tanks[tank].SpeciesId = null;
+            _tanks[tank].Meals = 0;
+            _tanks[tank].LastFedDay = -1;
+            Changed?.Invoke();
+            return true;
         }
 
         public bool KnowsTaste(string speciesId) => _tastes.Contains(speciesId);

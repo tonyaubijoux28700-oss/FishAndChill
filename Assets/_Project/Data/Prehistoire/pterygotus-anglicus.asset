@@ -21,6 +21,8 @@ MonoBehaviour:
   _sizeRangeCm: {x: 100, y: 160}
   _feminine: 0
   _taste: 1
+  _habitat: {fileID: 11400000, guid: 453aaed14521bc94c8a3678985eefec5, type: 2}
+  _bottomDweller: 1
   _description: "Un scorpion de mer plus long qu'un enfant. Les ouvriers des carri\xE8res d'\xC9cosse prenaient ses plaques pour des ailes d'ange."
   _sprite: {fileID: 21300000, guid: f4e5d28ab004b1540b2efd5e435cc18e, type: 3}
   _imprint: {fileID: 21300000, guid: 9e22abc0df1fb0b43ad548f2d0c95ec6, type: 3}

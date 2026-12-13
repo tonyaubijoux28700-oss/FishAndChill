@@ -34,6 +34,7 @@ namespace FishAndChill.UI
         [SerializeField] private PlayerProgress _progress;
         [SerializeField] private LabBuilding _lab;
         [SerializeField] private NurseryRoom _room;
+        [SerializeField] private ObservationView _observation;
         [SerializeField, Tooltip("Le gros plan de chaque bassin (960×540).")] private Sprite[] _closeUps = new Sprite[0];
         [SerializeField, Tooltip("La cuve vide (96×152).")] private Sprite _vat;
         [SerializeField, Tooltip("Case choisie.")] private Sprite _cell;
@@ -107,6 +108,13 @@ namespace FishAndChill.UI
         private void Update()
         {
             if (_lab == null || _room == null || _progress == null) return;
+            if (_observation != null && _observation.IsOpen)
+            {
+                Busy = true;
+                _closedFrame = Time.frameCount;
+                return;
+            }
+
             if (_window.activeSelf || _vatWindow.activeSelf)
             {
                 Busy = true;
@@ -118,9 +126,20 @@ namespace FishAndChill.UI
             bool free = _player != null && !_player.Locked;
             int tank = free ? _lab.NurseryTankInFront() : -1;
             bool vat = free && tank < 0 && _lab.AtVat;
-            Busy = tank >= 0 || vat;
+            bool scope = free && tank < 0 && !vat && _observation != null && _lab.AtScope;
+            Busy = tank >= 0 || vat || scope;
             _prompt.gameObject.SetActive(Busy);
             if (!Busy) return;
+
+            if (scope)
+            {
+                bool any = _observation.HasSomethingToShow;
+                _prompt.text = any ? $"{KeyNames.Of(Key.E, "E")} : regarder dans la longue-vue" : "Longue-vue : relâche d'abord une bête adulte";
+                if (!any || !InteractInput.PressedThisFrame() || Time.frameCount == _closedFrame) return;
+                _prompt.gameObject.SetActive(false);
+                _observation.Open();
+                return;
+            }
 
             PrehistoricSpecies living = tank >= 0 ? _room.Find(Babies.SpeciesIn(tank)) : null;
             PrehistoricSpecies waiting = vat ? _room.Waiting() : null;
@@ -237,10 +256,15 @@ namespace FishAndChill.UI
         {
             PrehistoricSpecies s = Species;
             if (_eating || s == null) return;
+            if (Babies.Stage(_tank) == AgeStage.Adult)
+            {
+                Release(s);
+                return;
+            }
+
             List<int> meals = Meals();
             string it = Pronoun(s);
-            string refusal = Babies.Stage(_tank) == AgeStage.Adult ? $"{it} est adulte : {it.ToLowerInvariant()} n'a plus besoin de toi pour manger."
-                : !Babies.Hungry(_tank, Today) ? $"{it} a déjà mangé aujourd'hui. Reviens demain !"
+            string refusal = !Babies.Hungry(_tank, Today) ? $"{it} a déjà mangé aujourd'hui. Reviens demain !"
                 : meals.Count == 0 ? "Ton sac est vide. Va pêcher quelque chose !" : null;
             if (refusal != null)
             {
@@ -281,6 +305,14 @@ namespace FishAndChill.UI
             _scroll = Mathf.Clamp(_scroll, 0, _selected);
             _messageTimer = 0f;
             Refresh();
+        }
+
+        /// <summary>Relâche l'adulte, et le suit jusque dans son milieu naturel.</summary>
+        private void Release(PrehistoricSpecies s)
+        {
+            if (!Babies.Release(_tank)) return;
+            Close();
+            if (_observation != null) _observation.OpenRelease(s);
         }
 
         private void EndMeal()
@@ -370,14 +402,14 @@ namespace FishAndChill.UI
             _ask.text = adult ? "Mission réussie" : hungry || _eating ? "Que lui donner ?" : "Le ventre plein";
             if (_messageTimer <= 0f)
             {
-                _taste.text = adult ? "Un jour, il lui faudra un bassin bien plus grand..."
+                _taste.text = adult ? $"{Pronoun(s)} est {SpeciesGrammar.Agree("prêt", s.Feminine)} à retrouver la vie sauvage. Tu pourras l'observer à la longue-vue."
                     : knows ? $"{Pronoun(s)} adore {DietRules.Text(s.Taste)}." : "Plat préféré : à découvrir";
                 _taste.color = knows || adult ? Green : Soft;
             }
 
             List<int> bag = Meals();
             for (int i = 0; i < _slots.Count; i++) RefreshSlot(_slots[i], _scroll + i, bag);
-            _help.text = bag.Count > 0 && hungry ? "Gauche / Droite : choisir   •   Espace : nourrir   •   Échap : partir" : "Échap : partir";
+            _help.text = adult ? "Espace : relâcher   •   Échap : partir" : bag.Count > 0 && hungry ? "Gauche / Droite : choisir   •   Espace : nourrir   •   Échap : partir" : "Échap : partir";
         }
 
         private void RefreshSlot(Slot slot, int at, List<int> bag)

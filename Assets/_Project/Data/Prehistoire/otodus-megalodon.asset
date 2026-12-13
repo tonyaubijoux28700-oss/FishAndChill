@@ -21,6 +21,8 @@ MonoBehaviour:
   _sizeRangeCm: {x: 400, y: 800}
   _feminine: 0
   _taste: 2
+  _habitat: {fileID: 11400000, guid: 5c68cdfc90f984946a9a4dab2e320523, type: 2}
+  _bottomDweller: 0
   _description: "Un jeune du plus grand requin de tous les temps. Comme ses os \xE9taient en cartilage, il ne reste presque de lui que des dents, grandes comme la main."
   _sprite: {fileID: 21300000, guid: f50df91877341bb4c857c93efface35a, type: 3}
   _imprint: {fileID: 21300000, guid: 74dcbc7c14b6c86428916572b4f8ed5a, type: 3}

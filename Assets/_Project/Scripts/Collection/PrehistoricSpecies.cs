@@ -18,6 +18,8 @@ namespace FishAndChill.Collection
         [SerializeField] private Vector2 _sizeRangeCm;
         [SerializeField] private bool _feminine;
         [SerializeField, Tooltip("Plat préféré du petit, à la nurserie.")] private Diet _taste;
+        [SerializeField, Tooltip("Là où on l'observe une fois relâchée.")] private Habitat _habitat;
+        [SerializeField, Tooltip("Vit au fond au lieu de nager en pleine eau.")] private bool _bottomDweller;
         [SerializeField, TextArea] private string _description;
         [SerializeField, Tooltip("La bête ranimée.")] private Sprite _sprite;
         [SerializeField, Tooltip("L'empreinte vide de tout le fossile.")] private Sprite _imprint;
@@ -36,6 +38,8 @@ namespace FishAndChill.Collection
         public Vector2 SizeRangeCm => _sizeRangeCm;
         public bool Feminine => _feminine;
         public Diet Taste => _taste;
+        public Habitat Habitat => _habitat;
+        public bool BottomDweller => _bottomDweller;
         public Sprite SmallFossil => _smallFossil;
         public string Description => _description;
         public Sprite Sprite => _sprite;
@@ -54,6 +58,7 @@ namespace FishAndChill.Collection
             _sizeRangeCm = new Vector2(row.MinSizeCm, row.MaxSizeCm);
             _feminine = row.Feminine;
             _taste = row.Taste;
+            _bottomDweller = row.BottomDweller;
             _description = row.Description;
             _sprite = sprite;
             _imprint = imprint;
@@ -61,8 +66,9 @@ namespace FishAndChill.Collection
         }
 
         /// <summary>Les dessins de la nurserie (génération).</summary>
-        public void ConfigureNursery(Sprite[] growing, Sprite[] small, Sprite smallFossil)
+        public void ConfigureNursery(Sprite[] growing, Sprite[] small, Sprite smallFossil, Habitat habitat)
         {
+            _habitat = habitat;
             _growing = growing;
             _small = small;
             _smallFossil = smallFossil;

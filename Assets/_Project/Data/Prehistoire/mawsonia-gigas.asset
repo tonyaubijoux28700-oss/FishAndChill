@@ -21,6 +21,8 @@ MonoBehaviour:
   _sizeRangeCm: {x: 300, y: 500}
   _feminine: 0
   _taste: 1
+  _habitat: {fileID: 11400000, guid: 453aaed14521bc94c8a3678985eefec5, type: 2}
+  _bottomDweller: 0
   _description: "Un coelacanthe g\xE9ant, qui a v\xE9cu en Afrique et au Br\xE9sil. Ses petits cousins nagent toujours au fond de l'oc\xE9an Indien."
   _sprite: {fileID: 21300000, guid: 5254f5ffd9ba8a24ebe8a6bb3442e81c, type: 3}
   _imprint: {fileID: 21300000, guid: 751e06c65ef4eb94ab7b86ca3a94088d, type: 3}

@@ -300,14 +300,18 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   roche dure (un coup par appui), pinceau pour la roche friable et la poussière (frotter). Le fossile se fend seulement si la pointe
   du marteau vise le fossile à nu ; à 3 fissures le marteau est rangé et tout devient friable : jamais d'échec. Dessins du rocher et du coffre :
   `Editor/FossilArt` ; mise en scène : `Editor/FossilSetup` (menu **Prototype → Installer les fossiles** pour la
-  scène ouverte). Reste à faire : gisements dans les autres zones après les tempêtes, destination des adultes (pas de bassin unique : la liste des fossiles grandira).
+  scène ouverte). Reste à faire : gisements dans les autres zones après les tempêtes.
 - **Nurserie** (`Collection/Nursery`, testé ; `PlayerProgress.Nursery`, `SaveData.Nursery*`) : salle du laboratoire, porte dans le mur de
   gauche (`LabBuilding.NurseryDoor`, pousser vers la gauche), fermée à clé tant que l'ammonite n'est pas dégagée. **Cuve** : E ranime le
   premier fossile complet (`FossilHunt.Revive` puis `Nursery.Welcome`). **Trois bassins**, un petit par bassin, un repas par jour pris
   dans le sac : 3 repas pour devenir jeune, 3 autres pour devenir adulte ; le plat préféré (`Diet`, `DietRules`, colonne « Gout »)
   compte double et reste noté une fois trouvé. Un petit oublié attend, il ne meurt pas. Adulte : prime de 300 à 1500 pièces selon la taille ;
-  il reste dans son bassin et laisse sa place au prochain petit s'il n'y en a plus de libre. Salle : `World/NurseryRoom` ; écrans :
-  `UI/NurseryView` (sur « Partie ») ; mise en scène `Editor/NurserySetup`, dessins `Editor/NurseryArt`.
+  Espace le **relâche** (`Nursery.Release`, `IsReleased` : adulte élevé qui n'est plus dans un bassin) ; s'il manque une place pour un nouveau petit, il part de lui-même. Salle : `World/NurseryRoom` ; écrans :
+  `UI/NurseryView` (sur « Partie ») ; mise en scène `Editor/NurserySetup`, dessins `Editor/NurseryArt`. Menu **Prototype → Installer la nurserie** pour refaire la salle sans régénérer la carte.
+- **Observation des bêtes relâchées** (`UI/ObservationView`) : la longue-vue sous-marine de la nurserie (`LabBuilding.AtScope`, E) montre en plein écran
+  une bête à la fois dans son **milieu naturel** (`Collection/Habitat`, fiches `Data/Milieux/`, dessins `Editor/HabitatArt`, créés par `Editor/HabitatSetup`) ;
+  Gauche / Droite pour en changer. Elle nage ou marche au fond (colonne « Allure »), charge un banc, file d'un trait ou fouille le sable ;
+  lumière de l'heure du jeu. Un milieu sert à plusieurs espèces (colonne « Milieu » : mer, fleuve, aube, coquillages) : un nouveau fossile n'a qu'à choisir le sien.
 - **Animalerie** (`World/PetShopBuilding`, objet « Animalerie », façade `Editor/PetShopFacadeArt`, intérieur `Editor/PetShopArt`, style en
   volume 32 px par case) : au sud-ouest de l'île, entre la maison et la plage, loin du laboratoire (`MapSetup`, site cherché depuis
   centre + (-16, -12)), petite cour pavée et chemin vers le chemin principal (`TownLayout.DecoratePetShop` : massifs,
@@ -565,7 +569,7 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   le marteau de Marco est trouvé. Deux bêtes par zone : silhouette puis dessin une fois ranimée, morceaux trouvés posés sur
   l'empreinte du fossile ; fiche à droite (texte et taille cachés avant de ranimer) et frise des époques (`GeologicTime`).
   Les morceaux et les bêtes ranimées sont suivis par `FossilHunt` (`AddPiece`, `Revive`, testés ; `SaveData.Fossils` et
-  `RevivedFossils`). Aujourd'hui seule l'ammonite se trouve en jeu : gisements des autres zones à faire. Une fois ranimée, l'état devient Bébé, Jeune ou Adulte (voir Nurserie).
+  `RevivedFossils`). Aujourd'hui seule l'ammonite se trouve en jeu : gisements des autres zones à faire. Une fois ranimée, l'état devient Bébé, Jeune, Adulte puis Relâché (voir Nurserie).
 - Le bouton Play lance toujours `FishingPrototype` (`PlayModeStartScene`), même si une autre scène est ouverte.
 - **Ne pas lancer les tests pendant que l'éditeur entre ou sort du Play mode** : le lanceur de tests plante et
   laisse une scène vide ouverte.

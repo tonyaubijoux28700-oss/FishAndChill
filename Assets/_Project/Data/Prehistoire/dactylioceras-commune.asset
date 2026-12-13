@@ -21,6 +21,8 @@ MonoBehaviour:
   _sizeRangeCm: {x: 5, y: 10}
   _feminine: 1
   _taste: 0
+  _habitat: {fileID: 11400000, guid: d59dc95ff13ad82458391ab0ded92aba, type: 2}
+  _bottomDweller: 0
   _description: "Une cousine du calmar et du nautile, \xE0 l'abri dans sa spirale. Au Moyen \xC2ge, on prenait ses fossiles pour des serpents chang\xE9s en pierre."
   _sprite: {fileID: 21300000, guid: dd4bb5d6c6cf4b94a9ddc89970d83bb2, type: 3}
   _imprint: {fileID: 21300000, guid: 500034302a734c544963f43e8eba4f75, type: 3}

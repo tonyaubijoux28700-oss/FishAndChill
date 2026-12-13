@@ -69,6 +69,8 @@ namespace FishAndChill.World
         public static readonly Vector2[] NurseryTankFeet = { new Vector2(7.88f, 3.44f), new Vector2(11.66f, 3.44f), new Vector2(15.44f, 3.44f) };
         public static readonly Vector2 NurseryRackFoot = new Vector2(1.44f, 4.31f);
         public static readonly Vector2 NurseryTableFoot = new Vector2(12.5f, 0.63f);
+        /// <summary>La longue-vue sous-marine, d'où l'on observe les bêtes relâchées.</summary>
+        public static readonly Vector2 NurseryScopeFoot = new Vector2(1.63f, 0.5f);
         private const float NurseryExitX = 3.88f;
 
         /// <summary>Coin bas-gauche de la nurserie (au-dessus de la salle des spécimens, hors de l'île).</summary>
@@ -230,6 +232,7 @@ namespace FishAndChill.World
             foreach (Vector2 foot in NurseryTankFeet) Block(foot, 3.8f, NurseryFloorTop - foot.y);
             Block(NurseryRackFoot, 2.4f, NurseryFloorTop - NurseryRackFoot.y);
             Block(NurseryTableFoot, 3.4f, 0.7f);
+            Block(NurseryScopeFoot, 2.1f, 0.7f);
 
             // Salle des spécimens : son sol, et le socle de chaque tube.
             map.AddWalkableArea(new Rect(SpecimenOrigin + new Vector2(0.3f, 0.15f), new Vector2(SpecimenRoomWidth - 0.6f, SpecimenFloorTop - 0.15f)));
@@ -301,6 +304,10 @@ namespace FishAndChill.World
                 return Mathf.Abs(feet.x - VatFoot.x) < 1.6f && feet.y <= VatFoot.y + 0.1f && feet.y > VatFoot.y - 1.1f;
             }
         }
+
+        /// <summary>Le joueur est à côté de la longue-vue.</summary>
+        public bool AtScope => InNursery && Player != null && !AtVat
+            && Vector2.Distance((Vector2)Player.transform.position - NurseryOrigin, NurseryScopeFoot + new Vector2(0f, 0.35f)) < 1.75f;
 
         /// <summary>Le joueur est contre la porte de la nurserie, côté laboratoire.</summary>
         private bool AtNurseryDoor()

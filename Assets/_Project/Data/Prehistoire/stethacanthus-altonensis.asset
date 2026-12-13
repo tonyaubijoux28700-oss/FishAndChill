@@ -21,6 +21,8 @@ MonoBehaviour:
   _sizeRangeCm: {x: 70, y: 150}
   _feminine: 0
   _taste: 0
+  _habitat: {fileID: 11400000, guid: d59dc95ff13ad82458391ab0ded92aba, type: 2}
+  _bottomDweller: 0
   _description: "Un requin avec une enclume sur le dos ! Seuls les m\xE2les adultes la portaient, et personne ne sait \xE0 quoi elle servait."
   _sprite: {fileID: 21300000, guid: 6d2b66dbd0b65584c9a83c122a869f7c, type: 3}
   _imprint: {fileID: 21300000, guid: 9f3882fed8ccb904f91940cd32f3d119, type: 3}

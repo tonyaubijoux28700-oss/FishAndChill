@@ -40,6 +40,12 @@ namespace FishAndChill.World
             return System.Array.Find(_species, s => s != null && !hunt.IsRevived(s.Id) && hunt.FoundPieces(s.Id, s.Pieces.Count) == s.Pieces.Count);
         }
 
+        /// <summary>Les bêtes relâchées, dans l'ordre de la table.</summary>
+        public System.Collections.Generic.IEnumerable<PrehistoricSpecies> Released()
+        {
+            foreach (PrehistoricSpecies s in _species) if (s != null && _progress.Nursery.IsReleased(s.Id)) yield return s;
+        }
+
         private void Update()
         {
             if (_lab == null || !_lab.InNursery || _progress == null) return;
