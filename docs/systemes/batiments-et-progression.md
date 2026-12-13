@@ -300,7 +300,7 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   roche dure (un coup par appui), pinceau pour la roche friable et la poussière (frotter). Le fossile se fend seulement si la pointe
   du marteau vise le fossile à nu ; à 3 fissures le marteau est rangé et tout devient friable : jamais d'échec. Dessins du rocher et du coffre :
   `Editor/FossilArt` ; mise en scène : `Editor/FossilSetup` (menu **Prototype → Installer les fossiles** pour la
-  scène ouverte). Reste à faire : gisements dans les autres zones après les tempêtes, grand bassin préhistorique à l'aquarium.
+  scène ouverte). Reste à faire : gisements dans les autres zones après les tempêtes, destination des adultes (pas de bassin unique : la liste des fossiles grandira).
 - **Nurserie** (`Collection/Nursery`, testé ; `PlayerProgress.Nursery`, `SaveData.Nursery*`) : salle du laboratoire, porte dans le mur de
   gauche (`LabBuilding.NurseryDoor`, pousser vers la gauche), fermée à clé tant que l'ammonite n'est pas dégagée. **Cuve** : E ranime le
   premier fossile complet (`FossilHunt.Revive` puis `Nursery.Welcome`). **Trois bassins**, un petit par bassin, un repas par jour pris
