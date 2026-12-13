@@ -31,5 +31,15 @@ namespace FishAndChill.Tests
             Assert.That(SleepRules.HourDuring(22f, 0.5f), Is.EqualTo(2.5f).Within(0.001f));
             Assert.That(SleepRules.HourDuring(22f, 1f), Is.EqualTo(7f).Within(0.001f));
         }
+
+        [Test]
+        public void SettingTheClock_WhileItRuns_NeverSkipsADay()
+        {
+            // Le réveil : l'horloge avait déjà un peu dépassé 7 h quand on la règle sur 7 h.
+            Assert.AreEqual(-0.02f, DayCycleMath.Elapsed(7.02f, 7f), 0.001f);
+            Assert.AreEqual(-0.02f, DayCycleMath.Elapsed(0.01f, 23.99f), 0.001f);
+            Assert.AreEqual(13f, DayCycleMath.Elapsed(18f, 7f), 0.001f);
+            Assert.AreEqual(0.5f, DayCycleMath.Elapsed(23.75f, 0.25f), 0.001f);
+        }
     }
 }

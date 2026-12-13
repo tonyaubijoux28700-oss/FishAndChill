@@ -130,8 +130,15 @@ namespace FishAndChill.World
         {
             if (!SaveManager.InGame || _progress == null || _player == null) return;
             ShowChest();
-            if (!_striking && Hunt.BuryRock(Today)) _buriedThought = true;
-            if (_weather != null && _cycle != null && _cycle.Hour < LastStormHour && Hunt.StormDue(Today, _travel != null ? _travel.CurrentZoneId : null))
+            if (!_striking && Hunt.BuryRock(Today))
+            {
+                // Tempête pas encore annoncée : on ne parle pas d'un rocher déjà recouvert.
+                _buriedThought = !_stormThought;
+                _stormThought = false;
+            }
+
+            // Joueur libre seulement : pas pendant son sommeil, l'orage passerait sans qu'il le voie.
+            if (_weather != null && _cycle != null && !_player.Locked && _cycle.Hour < LastStormHour && Hunt.StormDue(Today, _travel != null ? _travel.CurrentZoneId : null))
             {
                 _weather.StartStorm(StormHours);
                 Hunt.UncoverRock(Today);

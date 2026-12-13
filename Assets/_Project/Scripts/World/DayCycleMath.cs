@@ -30,6 +30,16 @@ namespace FishAndChill.World
             (24f, new Color(0.07f, 0.10f, 0.30f)),
         };
 
+        /// <summary>
+        /// Heures écoulées quand l'horloge passe de <paramref name="before"/> à <paramref name="after"/>. Un petit recul (l'heure
+        /// continue de couler pendant qu'on la règle, au lit) reste un petit recul : sans cela, il compterait pour un jour entier.
+        /// </summary>
+        public static float Elapsed(float before, float after)
+        {
+            float hours = Mathf.Repeat(after - before, 24f);
+            return hours > 23f ? hours - 24f : hours;
+        }
+
         /// <summary>Ramène une heure entre 0 et 24.</summary>
         public static float Wrap(float hour) => Mathf.Repeat(hour, 24f);
 

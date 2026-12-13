@@ -83,7 +83,7 @@ namespace FishAndChill.World
             float wrapped = DayCycleMath.Wrap(hour);
             if (_hour >= 0f)
             {
-                _totalHours = TotalHours + Mathf.Repeat(wrapped - _hour, 24f); // le temps avance toujours (sommeil)
+                _totalHours = TotalHours + DayCycleMath.Elapsed(_hour, wrapped);
             }
 
             _hour = wrapped;
