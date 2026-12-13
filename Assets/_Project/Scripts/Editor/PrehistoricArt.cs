@@ -10,12 +10,13 @@ namespace FishAndChill.Editor
     /// son fossile dans sa plaque de pierre, découpé en morceaux (1 à 3 selon l'espèce). Vraies espèces, dessins
     /// originaux d'après les reconstitutions ; poissons de profil tête à droite, trilobite et euryptéride vus de dessus.
     /// </summary>
-    public static class PrehistoricArt
+    public static partial class PrehistoricArt
     {
         public static readonly string[] Ids =
         {
             "leedsichthys-problematicus", "xiphactinus-audax", "otodus-megalodon", "helicoprion-bessonowi", "redlichia-chinensis",
             "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "stupendemys-geographica", "dactylioceras-commune",
+            TaniwhasaurusId,
         };
 
         /// <summary>Nombre de morceaux de fossile à trouver pour reconstituer l'espèce.</summary>
@@ -100,6 +101,7 @@ namespace FishAndChill.Editor
                 case "pterygotus-anglicus": return Eurypterid();
                 case "stupendemys-geographica": return Stupendemys();
                 case "dactylioceras-commune": return Ammonite();
+                case TaniwhasaurusId: return Taniwhasaurus();
                 default: return null;
             }
         }
@@ -1685,6 +1687,7 @@ namespace FishAndChill.Editor
             DetailedFish fish = Fish(id);
             if (id == "otodus-megalodon") slab = MegalodonSlab();
             else if (id == "helicoprion-bessonowi") slab = HelicoprionSlab();
+            else if (id == TaniwhasaurusId) slab = TaniwhasaurusSlab();
             else if (fish != null) slab = FishSlab(fish);
             else
             {
