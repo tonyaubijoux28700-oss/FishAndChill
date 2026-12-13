@@ -55,7 +55,8 @@ namespace FishAndChill.Editor
                 new GearLevel("Sacoche", 0, 3f).WithIcon(Item("Sac_0", GearArt.Bag(0))),
                 new GearLevel("Besace", 70, 4f).WithIcon(Item("Sac_1", GearArt.Bag(1))),
                 new GearLevel("Glacière", 200, 5f).WithIcon(Item("Sac_2", GearArt.Bag(2))),
-                new GearLevel("Grande glacière", 480, 6f).WithIcon(Item("Sac_3", GearArt.Bag(3))));
+                new GearLevel("Grande glacière", 480, 6f).WithIcon(Item("Sac_3", GearArt.Bag(3))),
+                new GearLevel("Malle du capitaine", 900, 8f).WithIcon(Item("Sac_4", GearArt.Bag(4))));
 
             var catalog = LoadOrCreate<GearCatalog>($"{Folder}/CatalogueMateriel.asset");
             // Les appâts ne sont plus du matériel à niveaux : ils ont leur propre catalogue (BaitSetup).

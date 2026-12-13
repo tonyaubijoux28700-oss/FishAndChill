@@ -476,15 +476,17 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   gauche (nom à la couleur de sa rareté, nom savant et nature, rareté et taille, description). Échap, Bas ou E reviennent.
   Le pêcheur est immobile pendant ce temps. L'index des poissons indique les espèces exposées.
 - `UI/InventoryHud` (canvas ordre 11) : **icône de sac** en bas à gauche (compteur « 2/3 », `UiArt.BagIcon`), **E** ouvre la
-  **grande fenêtre « Mon inventaire »** au centre (joueur `Locked`, E/Échap ferme) : à gauche la **vitrine « Mon matériel »** (fond de feutre :
+  **grande fenêtre d'inventaire** au centre, le jeu assombri derrière (voile), les onglets posés au-dessus du cadre comme des intercalaires (bandeau de titre seulement pour le choix « sac plein ») (joueur `Locked`, E/Échap ferme) : à gauche la **vitrine « Mon matériel »** (fond de feutre :
   la **canne entière** en grand, `GearLevel.Illustration` = `GearArt.RodLarge` 96×160 affiché ×3, son fil qui finit au pixel
   (86, 62) où pendent l'**hameçon** et l'**appât** accroché, le sac en bas et, à côté, l'**emplacement « ANIMAL »**
   (`InventoryHud.BuildPetSlot` : portrait et nom de l'animal qui accompagne le joueur, sinon empreinte `PetShopArt.PawIcon` et « Aucun » ; achat à
   l'animalerie) ; étiquettes nom, effet, niveau en pierres), à
-  droite **« Mes poissons »** en grille de 3 colonnes (dessins à l'échelle, places pas encore achetées verrouillées,
-  6 cases affichées). Une icône 32×32 par objet (`GearArt`, `Art/UI/Materiel/`, posée par `GearSetup` via
+  droite **« Mes poissons »** : le **sac ouvert vu de dessus**, rempli de glace pilée (`UI/BagTray`, placement `UI/BagLayout` testé,
+  dessins `Editor/OpenBagArt` dans `Art/UI/SacOuvert/`), chaque prise couchée sur la glace avec son étiquette en papier (numéro, nom,
+  taille, trait de rareté), une empreinte dans la glace pour une place libre. Le sac change d'allure avec son niveau : Sacoche (3 places),
+  Besace (4), Glacière (5), Grande glacière (6), **Malle du capitaine (8, 900 pièces)**. Une icône 32×32 par objet (`GearArt`, `Art/UI/Materiel/`, posée par `GearSetup` via
   `GearLevel.WithIcon`). Devant le comptoir, E parle au marchand à la place. Sac plein après une prise : la carte de
-  prise passe à gauche (×0,82) et la fenêtre s'ouvre réduite (×0,6) à droite, places qui clignotent. Pièces en haut à droite.
+  prise passe à gauche (×0,82) et la fenêtre s'ouvre à droite avec le seul sac ouvert, étiquettes qui clignotent (clic ou numéro : relâcher). Pièces en haut à droite.
   **Souris** (`InventoryHud.HandleMouse`, sans EventSystem) : clic sur l'icône pour ouvrir, sur un onglet, à côté de la
   fenêtre pour fermer ; clic sur la canne, l'hameçon ou l'appât (dessin ou étiquette, qui grossit au survol) ouvre le
   **sélecteur** (`UI/GearPicker`, par-dessus la grille des poissons) : une carte par canne ou hameçon (ceux pas encore

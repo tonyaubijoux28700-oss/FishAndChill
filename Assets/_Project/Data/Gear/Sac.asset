@@ -68,3 +68,16 @@ MonoBehaviour:
     _driftFactor: 1
     _specialty: 
     _illustration: {fileID: 0}
+  - _name: Malle du capitaine
+    _price: 900
+    _value: 8
+    _value2: 0
+    _icon: {fileID: 21300000, guid: 3ae5b6696d367b240a86b24dc75dc917, type: 3}
+    _cursorFactor: 1
+    _tensionFactor: 1
+    _castBonus: 0
+    _nervousFactor: 1
+    _rushFactor: 1
+    _driftFactor: 1
+    _specialty: 
+    _illustration: {fileID: 0}

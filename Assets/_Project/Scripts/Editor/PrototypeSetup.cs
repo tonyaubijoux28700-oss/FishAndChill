@@ -604,6 +604,7 @@ namespace FishAndChill.Editor
             hudSo.FindProperty("_jewelBox").objectReferenceValue = JewelBoxArt.Save();
             // Onglet Outils : le mur à outils, chaque outil et sa silhouette peinte.
             ToolRackArt.Wire(hudSo);
+            OpenBagArt.Wire(hudSo);
 
             // Journal de quêtes, à part du sac : icône (parchemin) à droite du carnet, touche J.
             var journal = hud.GetComponent<UI.QuestJournal>();

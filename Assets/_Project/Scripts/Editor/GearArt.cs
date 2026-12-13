@@ -618,6 +618,23 @@ namespace FishAndChill.Editor
                     PixelArt.Rect(p, 12, 10, 19, 13, C(0.94f, 0.96f, 0.98f));             // étiquette
                     return Finish(p, C(0.08f, 0.16f, 0.30f));
 
+                case 4:
+                    // Malle du capitaine : bois sombre, coins et loquet de laiton, sangles, glace qui dépasse du couvercle.
+                    PixelArt.Rect(p, 1, 3, 30, 18, C(0.30f, 0.20f, 0.30f));
+                    PixelArt.Rect(p, 3, 18, 28, 20, C(0.78f, 0.92f, 0.98f));
+                    PixelArt.Rect(p, 1, 21, 30, 27, C(0.40f, 0.27f, 0.38f));
+                    PixelArt.Rect(p, 3, 25, 28, 26, C(0.54f, 0.38f, 0.50f));
+                    foreach (int x in new[] { 1, 27 })
+                    {
+                        PixelArt.Rect(p, x, 3, x + 3, 7, C(0.94f, 0.74f, 0.30f));
+                        PixelArt.Rect(p, x, 14, x + 3, 17, C(0.94f, 0.74f, 0.30f));
+                        PixelArt.Rect(p, x, 23, x + 3, 27, C(0.94f, 0.74f, 0.30f));
+                    }
+
+                    PixelArt.Rect(p, 13, 13, 18, 21, C(0.98f, 0.82f, 0.40f));
+                    PixelArt.Rect(p, 15, 15, 16, 17, C(0.20f, 0.12f, 0.16f));
+                    return Finish(p, C(0.12f, 0.07f, 0.13f));
+
                 default:
                     // Grande glacière : plus large, rouge, couvercle blanc, roulettes et deux poignées.
                     PixelArt.Rect(p, 1, 6, 30, 21, C(0.86f, 0.24f, 0.20f));

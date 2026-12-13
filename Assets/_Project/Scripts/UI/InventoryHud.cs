@@ -22,22 +22,29 @@ namespace FishAndChill.UI
     {
         private static readonly Color Gold = new Color(1.00f, 0.84f, 0.30f);
         private static readonly Color Muted = new Color(0.66f, 0.72f, 0.78f);
-        private static readonly Color EmptyTint = new Color(0.62f, 0.66f, 0.72f);
 
-        private const float SlotWidth = 270f;
-        private const float SlotHeight = 250f;
-        private const float SlotGap = 16f;
         private const float IconSize = 112f;
-        private const int SlotColumns = 3;
-        private const int ShownSlots = 6;
+        private const int BagLevels = 5;
         private const float WindowWidth = 1700f;
         private const float WindowHeight = 760f;
+
+        // Page du sac : le matériel à gauche, les poissons à droite, chacun sous son titre.
+        // Choix « sac plein » : la fenêtre ne garde que le sac, à droite de la carte de prise.
+        private const float ChoiceX = 450f;
+        private const float ChoiceWidth = 960f;
+
+        private const float GearX = -446f;
+        private const float GearWidth = 740f;
+        private const float FishX = 382f;
+        private const float HeaderY = 326f;
+        private const float ContentTop = 296f;
+        private const float ContentHeight = 594f;
         private static readonly Color Ink = new Color(0.90f, 0.93f, 0.96f);
 
         // Vitrine du matériel : la grande canne (dessin 96×160 affiché ×3), le fil finit au pixel (86, 62) du dessin.
         private const float ShowcaseScale = 2.6f;
         private static readonly Vector2 RodSize = new Vector2(96f, 160f) * ShowcaseScale;
-        private static readonly Vector2 RodCenter = new Vector2(-152f, 30f);
+        private static readonly Vector2 RodCenter = new Vector2(-214f, 58f);
         private static readonly Vector2 RodLineEnd = new Vector2(84f, 60f);
 
         private sealed class GearLabel
@@ -64,6 +71,9 @@ namespace FishAndChill.UI
         private Text _petName;
         private Image _petImage;
         private Text _fishTitle;
+        private Text _bagHint;
+        private int _bagMax;
+        private GameObject _veil;
 
         [SerializeField] private PlayerProgress _progress;
         [SerializeField] private FishingController _fishing;
@@ -101,21 +111,16 @@ namespace FishAndChill.UI
         [SerializeField, Tooltip("Onglet Outils : silhouette peinte de chaque outil, même ordre.")] private Sprite[] _toolShapes = new Sprite[0];
         [SerializeField, Tooltip("Onglet Outils : centre de chaque crochet, en pixels du mur depuis le haut à gauche.")] private Vector2[] _toolSlots = new Vector2[0];
 
+        [Header("Le sac ouvert")]
+        [SerializeField, Tooltip("Le sac vu de dessus, rempli de glace, un par niveau.")] private Sprite[] _openBags = new Sprite[0];
+        [SerializeField, Tooltip("Glaçons qui calent les poissons.")] private Sprite[] _iceCubes = new Sprite[0];
+        [SerializeField, Tooltip("Empreinte de poisson d'une place libre (teintée).")] private Sprite _fishDent;
+
         [SerializeField, Min(1f)] private float _toastSeconds = 5f;
 
-        private sealed class SlotView
-        {
-            public Image Frame;
-            public Image Backdrop;
-            public Image Fish;
-            public Image RarityStrip;
-            public Image NumberPlaque;
-            public Text Name;
-            public Text Details;
-            public GameObject Lock;
-        }
-
-        private readonly List<SlotView> _slots = new List<SlotView>();
+        private BagTray _tray;
+        private Text _gearTitle;
+        private GameObject _gearPanel;
         private RectTransform _iconRect;
         private Text _badge;
         private GameObject _window;
@@ -127,7 +132,6 @@ namespace FishAndChill.UI
         private GameObject _toast;
         private Text _toastText;
         private float _toastTimer;
-        private int _builtCapacity = -1;
         private bool _openedForChoice;
 
         /// <summary>La fenêtre d'inventaire est-elle ouverte ?</summary>
@@ -261,16 +265,6 @@ namespace FishAndChill.UI
         }
 
         /// <summary>Case du sac sous la souris (places occupées seulement), ou -1.</summary>
-        private int SlotAt(Vector2 screen)
-        {
-            for (int i = 0; i < _slots.Count && i < _progress.Bag.Count; i++)
-            {
-                if (Over(_slots[i].Frame.rectTransform, screen)) return i;
-            }
-
-            return -1;
-        }
-
         /// <summary>
         /// Clics : l'icône ouvre le sac ; fenêtre ouverte, les onglets changent de page, la canne, l'hameçon et l'appât
         /// (dessin ou étiquette) passent au suivant, un clic à côté ferme. Sac plein, un clic sur une case relâche ce poisson.
@@ -287,7 +281,7 @@ namespace FishAndChill.UI
 
             if (Choosing)
             {
-                _hoverSlot = SlotAt(p);
+                _hoverSlot = _tray.PlaceAt(p);
                 if (click && _hoverSlot >= 0) _fishing.ChooseReplace(_hoverSlot);
                 return;
             }
@@ -502,12 +496,20 @@ namespace FishAndChill.UI
                 ShowPage(_page);
             }
 
-            _windowTitle.text = Choosing ? "Quel poisson relâcher ?" : "Mon inventaire";
-            // Pendant le choix, la carte de la prise est à gauche : la fenêtre se fait plus petite, à droite.
-            _windowRect.anchoredPosition = Choosing ? new Vector2(440f, 10f) : new Vector2(0f, 10f);
-            _windowRect.localScale = Vector3.one * (Choosing ? 0.55f : 1.08f);
+            // Les onglets disent déjà où l'on est : le bandeau de titre ne sert que pour le choix « sac plein ».
+            _windowTitle.text = "Quel poisson relâcher ?";
+            _windowTitle.transform.parent.gameObject.SetActive(Choosing);
+            _veil.SetActive(IsOpen && !Choosing);
+            // Pendant le choix, la carte de la prise est à gauche : la fenêtre, à droite, ne montre plus que le sac ouvert.
+            _windowRect.anchoredPosition = Choosing ? new Vector2(ChoiceX, 10f) : new Vector2(0f, 10f);
+            _windowRect.sizeDelta = new Vector2(Choosing ? ChoiceWidth : WindowWidth, WindowHeight);
+            _windowRect.localScale = Vector3.one * (Choosing ? 1f : 1.08f);
+            _bagPage.anchoredPosition = new Vector2(Choosing ? -FishX : 0f, 0f);
+            _gearPanel.SetActive(!Choosing);
+            _gearTitle.enabled = !Choosing;
+            _bagHint.enabled = !Choosing;
             _windowHelp.text = Choosing
-                ? $"1 à {_progress.Bag.Capacity} : relâcher   •   Espace : relâcher le nouveau"
+                ? $"Clic ou 1 à {_progress.Bag.Capacity} : relâcher   •   Espace : relâcher le nouveau"
                 : _picker.IsOpen ? "Clic : prendre en main   •   Molette : page   •   Échap : retour"
                 : (_page == InventoryPage.Bag ? "Clic sur le matériel : choisir   •   " + ChangeHelp() : _page == InventoryPage.Relics && _relics != null ? _relics.Help : _page == InventoryPage.Treasures && _treasures != null ? _treasures.Help : _page == InventoryPage.Cards && _cards != null ? _cards.Help : _page == InventoryPage.Tools && _tools != null ? _tools.Help : string.Empty) + "Tab : onglet   •   E ou Échap : fermer";
             _windowHelp.color = Choosing ? Gold : Muted;
@@ -527,17 +529,8 @@ namespace FishAndChill.UI
 
         private void AnimateSlots()
         {
-            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 6f);
+            _tray.Animate(Choosing, _hoverSlot);
             Inventory bag = _progress.Bag;
-            for (int i = 0; i < _slots.Count; i++)
-            {
-                SlotView slot = _slots[i];
-                Color baseTint = i < bag.Count ? Color.white : EmptyTint;
-                // En mode choix, les cases pleines « clignotent » en doré pour attirer l'œil sur leur numéro.
-                slot.Frame.color = Choosing && i < bag.Count ? Color.Lerp(Color.white, Gold, pulse * 0.8f) : baseTint;
-                slot.NumberPlaque.rectTransform.localScale = Vector3.one * (Choosing ? 1f + 0.12f * pulse : 1f);
-                slot.Frame.rectTransform.localScale = Vector3.one * (i == _hoverSlot ? 1.05f : 1f);
-            }
 
             // Petit rebond de l'icône quand le sac est plein ; elle grossit sous la souris.
             float scale = (bag.IsFull ? 1f + 0.05f * Mathf.Sin(Time.unscaledTime * 4f) : 1f) * (_hoverIcon ? 1.08f : 1f);
@@ -586,60 +579,13 @@ namespace FishAndChill.UI
         private void Refresh()
         {
             Inventory bag = _progress.Bag;
-            int shown = Mathf.Max(ShownSlots, bag.Capacity);
-            if (_builtCapacity != shown)
-            {
-                BuildSlots(shown);
-            }
-
+            RefreshGear();
             _badge.text = $"{bag.Count}/{bag.Capacity}";
             _fishTitle.text = $"Mes poissons   {bag.Count} / {bag.Capacity}";
-            RefreshGear();
+            _bagHint.text = _progress.Gear.Level(GearCategory.Bag) < _bagMax ? (bag.IsFull ? "<color=#FFB45A>Sac plein</color>   •   " : string.Empty) + "Plus de places chez le marchand"
+                : bag.IsFull ? "<color=#FFB45A>Sac plein</color>" : string.Empty;
             _relics?.Refresh();
-
-            for (int i = 0; i < _slots.Count; i++)
-            {
-                SlotView slot = _slots[i];
-                bool locked = i >= bag.Capacity;
-                bool filled = i < bag.Count;
-                slot.Lock.SetActive(locked);
-                slot.NumberPlaque.gameObject.SetActive(!locked);
-                slot.Backdrop.gameObject.SetActive(filled);
-                slot.RarityStrip.gameObject.SetActive(filled);
-                if (!filled)
-                {
-                    slot.Name.text = locked ? string.Empty : "Place libre";
-                    slot.Name.color = Muted;
-                    slot.Details.text = string.Empty;
-                    continue;
-                }
-
-                CaughtFish fish = bag.Fish[i];
-                if (fish.IsEgg)
-                {
-                    // L'oeuf de poisson : il attend d'être posé dans le petit aquarium de la maison.
-                    Sprite egg = UiFactory.Skin != null ? UiFactory.Skin.FishEgg : null;
-                    slot.Fish.sprite = egg;
-                    slot.Fish.color = egg != null ? Color.white : new Color(1f, 0.7f, 0.34f);
-                    slot.Fish.rectTransform.sizeDelta = new Vector2(64f, 64f);
-                    slot.Name.text = "Oeuf de poisson";
-                    slot.Name.color = Color.white;
-                    slot.RarityStrip.color = new Color(1f, 0.7f, 0.34f);
-                    slot.Details.text = "Pour ton petit aquarium";
-                    continue;
-                }
-
-                slot.Fish.sprite = fish.Species.Sprite;
-                slot.Fish.color = fish.Species.Sprite != null ? Color.white : fish.Species.PlaceholderColor;
-                Vector2 pixels = fish.Species.Sprite != null ? fish.Species.Sprite.rect.size : new Vector2(2f, 1f);
-                slot.Fish.rectTransform.sizeDelta = FishDisplayScale.Fit(new Vector2(SlotWidth - 40f, 100f), pixels, fish.SizeCm);
-                slot.Name.text = fish.Species.CommonName;
-                slot.Name.color = Color.white;
-                Color rarity = fish.Species.Rarity.DisplayColor();
-                slot.RarityStrip.color = rarity;
-                slot.Details.text = $"{fish.SizeCm:0} cm  •  <color=#{ColorUtility.ToHtmlStringRGB(rarity)}>{fish.Species.Rarity.DisplayName()}</color>";
-            }
-
+            _tray.Refresh(bag, _progress.Gear.Level(GearCategory.Bag));
             _coins.text = $"{_progress.Wallet.Coins} pièces";
             if (_picker != null && _picker.IsOpen && _picker.Subject is GearCategory open)
             {
@@ -684,9 +630,11 @@ namespace FishAndChill.UI
             _baitImage.enabled = _baitImage.sprite != null;
             int left = bait != null ? _progress.Baits.Count(bait.Id) : 0;
             string baitName = bait == null ? "—" : left == BaitBag.Unlimited ? bait.DisplayName : $"{bait.DisplayName}  ×{left}";
-            FillLabel(_baitLabel, baitName, bait != null ? bait.Description : string.Empty, -1, -1);
+            string baitEffect = bait == null ? string.Empty : string.IsNullOrEmpty(bait.Model) ? bait.Description : bait.Model;   // la description entière est dans le choix des appâts
+            FillLabel(_baitLabel, baitName, baitEffect, -1, -1);
 
             GearLevel bag = Item(GearCategory.Bag, out int bagLevel, out int bagMax);
+            _bagMax = bagMax;
             _bagImage.sprite = bag?.Icon;
             _bagImage.enabled = _bagImage.sprite != null;
             FillLabel(_bagLabel, bag?.Name, bag != null ? ShopMenu.EffectText(GearCategory.Bag, bag) : string.Empty, bagLevel, bagMax);
@@ -698,7 +646,7 @@ namespace FishAndChill.UI
                 _petImage.sprite = pet != null && pet.Portrait != null ? pet.Portrait : _petPaw;
                 _petImage.color = pet != null ? Color.white : new Color(0.62f, 0.48f, 0.34f, 0.75f);
                 _petImage.enabled = _petImage.sprite != null;
-                UiFactory.Center(_petImage.rectTransform, new Vector2(0f, pet != null ? -2f : -4f), pet != null ? new Vector2(70f, 63f) : new Vector2(44f, 44f));
+                UiFactory.Center(_petImage.rectTransform, new Vector2(88f, 0f), pet != null ? new Vector2(100f, 90f) : new Vector2(60f, 60f));
             }
 
             if (_petName != null) _petName.text = pet != null ? pet.DisplayName : "Aucun";
@@ -750,6 +698,12 @@ namespace FishAndChill.UI
             UiFactory.Bold(key);
             UiFactory.Place(key.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(10f, -6f), new Vector2(30f, 28f));
 
+            // Le jeu s'assombrit derrière la fenêtre : rien ne se mélange aux textes.
+            Image veil = UiFactory.Plain(root, "Voile", new Color(0.02f, 0.04f, 0.08f, 0.88f));
+            UiFactory.Stretch(veil.rectTransform);
+            _veil = veil.gameObject;
+            _veil.SetActive(false);
+
             // Grande fenêtre d'inventaire au centre : le matériel à gauche, les poissons à droite.
             Image window = UiFactory.Sliced(root, "Fenêtre du sac", SkinSprite(s => s.Panel), _skin != null ? Color.white : new Color(0.08f, 0.12f, 0.19f));
             _window = window.gameObject;
@@ -762,23 +716,25 @@ namespace FishAndChill.UI
             _windowHelp = UiFactory.Label(_windowRect, "Aide", 25, TextAnchor.MiddleCenter, Muted);
             UiFactory.Place(_windowHelp.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 20f), new Vector2(-30f, 30f));
 
-            // Deux onglets : le sac et le matériel, les reliques des légendes (les quêtes ont leur journal : QuestJournal).
+            // Les onglets dépassent au-dessus de la fenêtre, comme des intercalaires (les quêtes ont leur journal : QuestJournal).
             _bagPage = Page("Page du sac");
             _relicPage = Page("Page des reliques");
             _treasurePage = Page("Page des trésors");
             _cardPage = Page("Page des cartes");
             _toolPage = Page("Page des outils");
+            // Les onglets ne prennent plus de place dans la fenêtre : ces pages remontent d'autant.
+            foreach (RectTransform page in new[] { _relicPage, _treasurePage, _cardPage, _toolPage }) page.anchoredPosition = new Vector2(0f, 18f);
             Image Tab(string title, float x)
             {
-                UiFactory.TitlePlaque(_windowRect, _skin, title, 24, new Vector2(x, 345f), new Vector2(196f, 48f), out RectTransform tab);
+                UiFactory.TitlePlaque(_windowRect, _skin, title, 28, new Vector2(x, 404f), new Vector2(256f, 60f), out RectTransform tab);
                 return tab.GetComponent<Image>();
             }
 
-            _bagTab = Tab("Sac et matériel", -736f);
-            _relicTab = Tab("Reliques", -534f);
-            _treasureTab = Tab("Trésors", -332f);
-            _cardTab = Tab("Cartes", -130f);
-            _toolTab = Tab("Outils", 72f);
+            _bagTab = Tab("Sac et matériel", -580f);
+            _relicTab = Tab("Reliques", -316f);
+            _treasureTab = Tab("Trésors", -52f);
+            _cardTab = Tab("Cartes", 212f);
+            _toolTab = Tab("Outils", 476f);
 
             BuildGearPanel();
             _relics = new RelicChestPage(_relicPage, _skin, _relicChest, _jewelBox, _roundTag, _progress, _fishing);
@@ -788,8 +744,15 @@ namespace FishAndChill.UI
 
             _fishTitle = UiFactory.Label(_bagPage, "Titre poissons", 32, TextAnchor.MiddleLeft, Gold);
             UiFactory.Bold(_fishTitle);
-            UiFactory.Center(_fishTitle.rectTransform, new Vector2(330f, 300f), new Vector2(860f, 40f));
-            _picker = new GearPicker(_bagPage, _skin, _roundCard, new Vector2(330f, 0f), new Vector2(900f, 670f));
+            UiFactory.Center(_fishTitle.rectTransform, new Vector2(FishX, HeaderY), new Vector2(880f, 44f));
+            _bagHint = UiFactory.Label(_bagPage, "Conseil du sac", 24, TextAnchor.MiddleRight, Muted);
+            UiFactory.Center(_bagHint.rectTransform, new Vector2(FishX, HeaderY), new Vector2(880f, 44f));
+            _gearTitle = UiFactory.Label(_bagPage, "Titre matériel", 32, TextAnchor.MiddleLeft, Gold);
+            UiFactory.Bold(_gearTitle);
+            _gearTitle.text = "Mon matériel";
+            UiFactory.Center(_gearTitle.rectTransform, new Vector2(GearX, HeaderY), new Vector2(GearWidth - 8f, 44f));
+            _tray = new BagTray(_bagPage, new Vector2(FishX, ContentTop - ContentHeight * 0.5f), _skin, _openBags, _iceCubes, _roundTag, _fishDent);
+            _picker = new GearPicker(_bagPage, _skin, _roundCard, new Vector2(FishX, 12f), new Vector2(890f, 670f));
 
             // Pièces : en haut à droite, sur une plaque.
             _coins = UiFactory.TitlePlaque(root, _skin, "0 pièces", 26, Vector2.zero, new Vector2(220f, 52f), out RectTransform coinsPlaque);
@@ -859,7 +822,7 @@ namespace FishAndChill.UI
             _treasurePage.gameObject.SetActive(_page == InventoryPage.Treasures);
             _cardPage.gameObject.SetActive(_page == InventoryPage.Cards);
             _toolPage.gameObject.SetActive(_page == InventoryPage.Tools);
-            Color dim = new Color(0.55f, 0.55f, 0.6f);
+            Color dim = new Color(0.72f, 0.70f, 0.68f);
             _bagTab.color = _page == InventoryPage.Bag ? Color.white : dim;
             _relicTab.color = _page == InventoryPage.Relics ? Color.white : dim;
             _treasureTab.color = _page == InventoryPage.Treasures ? Color.white : dim;
@@ -881,7 +844,7 @@ namespace FishAndChill.UI
 
         private static readonly Color TagFamily = new Color(0.62f, 0.22f, 0.12f);
         private static readonly Color TagInk = new Color(0.22f, 0.13f, 0.07f);
-        private static readonly Color TagSoft = new Color(0.42f, 0.32f, 0.22f);
+        private static readonly Color TagSoft = new Color(0.34f, 0.24f, 0.15f);
 
         /// <summary>Même courbe que le dessin de la grande canne (GearArt.RodPoint), en pixels du dessin.</summary>
         private static Vector2 RodPoint(float t) => new Vector2(6f + t * 56f + t * t * t * 28f, 6f + t * 150f - t * t * t * 12f);
@@ -896,8 +859,9 @@ namespace FishAndChill.UI
         private void BuildGearPanel()
         {
             Image panel = UiFactory.Sliced(_bagPage, "Matériel", SkinSprite(s => s.Slot), _skin != null ? Color.white : new Color(0.12f, 0.2f, 0.27f));
-            UiFactory.Center(panel.rectTransform, new Vector2(-530f, -10f), new Vector2(600f, 640f));
+            UiFactory.Center(panel.rectTransform, new Vector2(GearX, ContentTop - ContentHeight * 0.5f), new Vector2(GearWidth, ContentHeight));
             RectTransform rect = panel.rectTransform;
+            _gearPanel = panel.gameObject;
 
             // Le fond en bois est découpé aux coins arrondis du cadre, puis un liseré doré arrondi passe par-dessus.
             if (_roundCard != null)
@@ -913,9 +877,6 @@ namespace FishAndChill.UI
             Image rim = UiFactory.Sliced(rect, "Liseré", _roundRim, Color.white);
             UiFactory.Stretch(rim.rectTransform);
             rim.enabled = _roundRim != null;
-
-            // Titre sur un bandeau doré, vissé en haut du présentoir.
-            UiFactory.TitlePlaque(rect, _skin, "Mon matériel", 30, new Vector2(0f, 284f), new Vector2(320f, 56f), out _);
 
             _rodImage = UiFactory.Plain(rect, "Canne", Color.white);
             UiFactory.Center(_rodImage.rectTransform, RodCenter, RodSize);
@@ -936,15 +897,15 @@ namespace FishAndChill.UI
             _baitImage.preserveAspect = true;
             UiFactory.Center(_baitImage.rectTransform, Vector2.zero, new Vector2(70f, 70f));
 
-            _rodLabel = BuildLabel(rect, "CANNE", new Vector2(150f, 188f), true);
-            _hookLabel = BuildLabel(rect, "HAMEÇON", new Vector2(150f, 30f), true);
-            _baitLabel = BuildLabel(rect, "APPÂT", new Vector2(150f, -124f), false);
+            _rodLabel = BuildLabel(rect, "CANNE", new Vector2(152f, 212f), true, 412f, 142f);
+            _hookLabel = BuildLabel(rect, "HAMEÇON", new Vector2(152f, 62f), true, 412f, 142f);
+            _baitLabel = BuildLabel(rect, "APPÂT", new Vector2(152f, -88f), false, 412f, 142f);
 
             // Le sac, posé sur l'étagère du bas.
             _bagImage = UiFactory.Plain(rect, "Sac", Color.white);
             _bagImage.preserveAspect = true;
-            UiFactory.Center(_bagImage.rectTransform, new Vector2(-220f, -250f), new Vector2(90f, 90f));
-            _bagLabel = BuildLabel(rect, "SAC", new Vector2(-8f, -254f), true, 300f, 114f);
+            UiFactory.Center(_bagImage.rectTransform, new Vector2(-306f, -228f), new Vector2(96f, 96f));
+            _bagLabel = BuildLabel(rect, "SAC", new Vector2(-88f, -229f), true, 320f, 114f);
             BuildPetSlot(rect);
         }
 
@@ -956,24 +917,26 @@ namespace FishAndChill.UI
         {
             Image tag = UiFactory.Sliced(parent, "Étiquette ANIMAL", _roundTag != null ? _roundTag : _tag, _tag != null ? Color.white : new Color(0.92f, 0.86f, 0.70f));
             RectTransform rect = tag.rectTransform;
-            UiFactory.Center(rect, new Vector2(222f, -254f), new Vector2(128f, 114f));
+            UiFactory.Center(rect, new Vector2(219f, -229f), new Vector2(278f, 114f));
 
-            Text family = UiFactory.Label(rect, "Famille", 22, TextAnchor.MiddleCenter, TagFamily, shadow: false);
+            Text family = UiFactory.Label(rect, "Famille", 22, TextAnchor.MiddleLeft, TagFamily, shadow: false);
             family.text = "ANIMAL";
             UiFactory.Bold(family);
-            UiFactory.Place(family.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(-12f, 26f));
+            UiFactory.Place(family.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(-36f, 28f));
 
             Image paw = UiFactory.Plain(rect, "Patte", new Color(0.62f, 0.48f, 0.34f, 0.75f));   // empreinte en creux : emplacement vide
             _petImage = paw;
             paw.sprite = _petPaw;
             paw.enabled = _petPaw != null;
             paw.preserveAspect = true;
-            UiFactory.Center(paw.rectTransform, new Vector2(0f, -4f), new Vector2(44f, 44f));
+            UiFactory.Center(paw.rectTransform, new Vector2(88f, 0f), new Vector2(60f, 60f));
 
-            _petName = UiFactory.Label(rect, "Nom", 20, TextAnchor.MiddleCenter, TagSoft, shadow: false);
+            _petName = UiFactory.Label(rect, "Nom", 28, TextAnchor.UpperLeft, TagInk, shadow: false);
             _petName.text = "Aucun";
-            UiFactory.Place(_petName.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 6f), new Vector2(-12f, 24f));
+            UiFactory.Place(_petName.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(18f, -38f), new Vector2(160f, 66f));
+            FitText(_petName, 20);
         }
+
         /// <summary>
         /// Étiquette en papier : famille, nom (sa taille s'adapte pour tenir sur deux lignes au plus), effet, niveau.
         /// </summary>
@@ -986,26 +949,26 @@ namespace FishAndChill.UI
             Text label = UiFactory.Label(rect, "Famille", 22, TextAnchor.MiddleLeft, TagFamily, shadow: false);
             label.text = family;
             UiFactory.Bold(label);
-            UiFactory.Place(label.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(-24f, 28f));
+            UiFactory.Place(label.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(-36f, 28f));
 
-            Text name = UiFactory.Label(rect, "Nom", 30, TextAnchor.UpperLeft, TagInk, shadow: false);
+            Text name = UiFactory.Label(rect, "Nom", 32, TextAnchor.UpperLeft, TagInk, shadow: false);
             UiFactory.Bold(name);
             FitText(name, 22);
-            UiFactory.Place(name.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(-24f, 40f));
+            UiFactory.Place(name.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(-36f, 40f));
 
-            Text effect = UiFactory.Label(rect, "Effet", 22, TextAnchor.UpperLeft, TagSoft, shadow: false);
+            Text effect = UiFactory.Label(rect, "Effet", 23, TextAnchor.UpperLeft, TagSoft, shadow: false);
             FitText(effect, 18);
-            const float effectTop = -80f;
-            UiFactory.Place(effect.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, effectTop), new Vector2(-24f, height + effectTop - 8f));
+            const float effectTop = -78f;
+            UiFactory.Place(effect.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, effectTop), new Vector2(-36f, height + effectTop - 8f));
 
             var gearLabel = new GearLabel { Rect = rect, Name = name, Effect = effect };
             if (levels)
             {
-                for (int k = 0; k < 4; k++)
+                for (int k = 0; k < BagLevels; k++)
                 {
                     Image gem = UiFactory.Plain(rect, $"Niveau {k}", Color.white);
                     gem.sprite = SkinSprite(s => s.Gem);
-                    UiFactory.Place(gem.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-12f - (3 - k) * 23f, -10f), new Vector2(21f, 21f));
+                    UiFactory.Place(gem.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-12f - (BagLevels - 1 - k) * 23f, -10f), new Vector2(21f, 21f));
                     gearLabel.Levels.Add(gem);
                 }
             }
@@ -1021,73 +984,6 @@ namespace FishAndChill.UI
             text.resizeTextForBestFit = true;
             text.resizeTextMaxSize = text.fontSize;
             text.resizeTextMinSize = UiFactory.Size(minSize);
-        }
-
-        /// <summary>Cases des poissons (3 colonnes) : les places achetées, puis les places encore verrouillées.</summary>
-        private void BuildSlots(int count)
-        {
-            foreach (SlotView slot in _slots)
-            {
-                Destroy(slot.Frame.gameObject);
-            }
-
-            _slots.Clear();
-            _builtCapacity = count;
-            float gridLeft = 330f - (SlotColumns * SlotWidth + (SlotColumns - 1) * SlotGap) * 0.5f;
-
-            for (int i = 0; i < count; i++)
-            {
-                int column = i % SlotColumns;
-                int row = i / SlotColumns;
-                var position = new Vector2(gridLeft + SlotWidth * 0.5f + column * (SlotWidth + SlotGap), 135f - row * (SlotHeight + SlotGap));
-                Image frame = UiFactory.Sliced(_bagPage, $"Place {i + 1}", _roundCard != null ? _roundCard : SkinSprite(s => s.Slot), _skin != null ? Color.white : new Color(0.12f, 0.2f, 0.27f));
-                UiFactory.Center(frame.rectTransform, position, new Vector2(SlotWidth, SlotHeight));
-
-                // Fond d'eau avec le poisson (à l'échelle de sa taille).
-                Image backdrop = UiFactory.Sliced(frame.rectTransform, "Fond d'eau", SkinSprite(s => s.WaterBackdrop), _skin != null ? Color.white : new Color(0.2f, 0.55f, 0.65f));
-                UiFactory.Place(backdrop.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -12f), new Vector2(SlotWidth - 22f, 130f));
-                Image fish = UiFactory.Plain(backdrop.rectTransform, "Poisson", Color.white);
-                fish.preserveAspect = true;
-                UiFactory.Center(fish.rectTransform, Vector2.zero, new Vector2(SlotWidth - 40f, 100f));
-
-                Text name = UiFactory.Label(frame.rectTransform, "Nom", 26, TextAnchor.MiddleCenter, Color.white);
-                UiFactory.Bold(name);
-                name.horizontalOverflow = HorizontalWrapMode.Wrap;
-                UiFactory.Place(name.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 50f), new Vector2(SlotWidth - 16f, 52f));
-
-                Text details = UiFactory.Label(frame.rectTransform, "Détails", 21, TextAnchor.MiddleCenter, Color.white);
-                details.horizontalOverflow = HorizontalWrapMode.Overflow;
-                UiFactory.Place(details.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 20f), new Vector2(SlotWidth - 10f, 30f));
-
-                // Liseré de rareté en bas de la case.
-                Image strip = UiFactory.Plain(frame.rectTransform, "Rareté", Color.white);
-                UiFactory.Place(strip.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 10f), new Vector2(-24f, 6f));
-
-                // Numéro de la place sur une petite plaque dorée.
-                Text number = UiFactory.TitlePlaque(frame.rectTransform, _skin, (i + 1).ToString(), 22, Vector2.zero, new Vector2(38f, 34f), out RectTransform plaque);
-                UiFactory.Place(plaque, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(10f, -8f), new Vector2(38f, 34f));
-                number.fontSize = UiFactory.Size(22);
-
-                // Place pas encore achetée : voile sombre et explication.
-                Image lockVeil = UiFactory.Sliced(frame.rectTransform, "Verrou", _roundCard, new Color(0.25f, 0.28f, 0.34f, 0.85f));
-                UiFactory.Stretch(lockVeil.rectTransform, 6f);
-                Text lockText = UiFactory.Label(lockVeil.rectTransform, "Texte", 22, TextAnchor.MiddleCenter, Muted);
-                lockText.horizontalOverflow = HorizontalWrapMode.Wrap;
-                lockText.text = "Place verrouillée\n\nUn sac plus grand\nchez le marchand";
-                UiFactory.Stretch(lockText.rectTransform, 12f);
-
-                _slots.Add(new SlotView
-                {
-                    Frame = frame,
-                    Backdrop = backdrop,
-                    Fish = fish,
-                    RarityStrip = strip,
-                    NumberPlaque = plaque.GetComponent<Image>(),
-                    Name = name,
-                    Details = details,
-                    Lock = lockVeil.gameObject,
-                });
-            }
         }
     }
 }
