@@ -121,8 +121,8 @@ namespace FishAndChill.Editor
             var shape = CreatureShapes.Poly(Smooth(outline));
             float reach = 1f;
             foreach (Vector2 q in outline) reach = Mathf.Max(reach, Vector2.Distance(q, root));
-            for (int x = 0; x < BasiloWidth; x++)
-            for (int y = 0; y < BasiloHeight; y++)
+            for (int x = 0; x < p.GetLength(0); x++)
+            for (int y = 0; y < p.GetLength(1); y++)
             {
                 if (!shape(x + 0.5f, y + 0.5f)) continue;
                 Vector2 d = new Vector2(x, y) - root;
