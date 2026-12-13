@@ -5,18 +5,18 @@ using UnityEngine;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Les dalles de l'île Mahana : carrés et rectangles de tailles mélangées, emboîtés, qui ne se répètent que toutes les
+    /// Les petits pavés ronds de l'île Mahana : des pierres bombées de formes libres, qui ne se répètent que toutes les
     /// <see cref="Phases"/> cases, avec une bordure de pierres le long de l'herbe et une petite ombre à son pied.
     /// Images [x, y], y = 0 en bas, 32 px par case. Le dessin dépend du masque des 4 coins (<see cref="SmoothTerrain"/>)
     /// et de la place de la case dans le motif ; les bords se raccordent d'une case à l'autre.
     /// </summary>
-    public static class SlabPavingArt
+    public static class CobblePavingArt
     {
         public const int Size = 32;
         public const int Phases = 4;
 
         private const int Period = Size * Phases;
-        private const int Module = 16;
+        private const int StonesPerSide = 9;   // pierres par côté du motif
         private const float KerbWidth = 6.5f;
         private const int KerbStone = 16;
 
@@ -39,88 +39,76 @@ namespace FishAndChill.Editor
             return (Mathf.Sin(x * a + 1f) * Mathf.Cos(y * a * 2f) + Mathf.Sin((x + y) * a * 2f + 2f) * 0.6f + Mathf.Cos((2 * x - y) * a + 0.5f) * 0.5f) / 2.1f;
         }
 
-        /// <summary>Le motif entier (Phases × Phases cases), qui se raccorde à lui-même.</summary>
+        /// <summary>Le motif entier (Phases × Phases cases), qui se raccorde à lui-même : des cellules autour de points en quinconce, un peu décalés.</summary>
         public static Color[,] Pattern()
         {
-            const int n = Period / Module;
-            var taken = new bool[n, n];
-            var random = new System.Random(11);
-            (int w, int h, double chance)[] sizes = { (2, 2, 0.26), (3, 2, 0.14), (2, 1, 0.24), (1, 2, 0.22), (2, 3, 0.08), (1, 1, 0.06) };
-            var slabs = new List<RectInt>();
-            for (int y = 0; y < n; y++)
+            const double spacing = (double)Period / StonesPerSide;
+            var random = new System.Random(5);
+            var stones = new List<(double x, double y, Color color)>();
+            for (int j = 0; j < StonesPerSide; j++)
             {
-                for (int x = 0; x < n; x++)
+                for (int i = 0; i < StonesPerSide; i++)
                 {
-                    if (taken[x, y]) continue;
-                    int w = 1, h = 1;
-                    for (int attempt = 0; attempt < 40; attempt++)
-                    {
-                        double roll = random.NextDouble(), sum = 0;
-                        int i = 0;
-                        for (; i < sizes.Length - 1; i++)
-                        {
-                            sum += sizes[i].chance;
-                            if (roll < sum) break;
-                        }
-
-                        bool free = true;
-                        for (int a = 0; a < sizes[i].w; a++)
-                        {
-                            for (int b = 0; b < sizes[i].h; b++) free &= !taken[Wrap(x + a, n), Wrap(y + b, n)];
-                        }
-
-                        if (!free) continue;
-                        w = sizes[i].w;
-                        h = sizes[i].h;
-                        break;
-                    }
-
-                    for (int a = 0; a < w; a++)
-                    {
-                        for (int b = 0; b < h; b++) taken[Wrap(x + a, n), Wrap(y + b, n)] = true;
-                    }
-
-                    slabs.Add(new RectInt(x * Module, y * Module, w * Module, h * Module));
+                    double x = (i + 0.5 + (j % 2 == 0 ? 0.25 : -0.25) + (random.NextDouble() - 0.5) * 0.5) * spacing;
+                    double y = (j + 0.5 + (random.NextDouble() - 0.5) * 0.5) * spacing;
+                    Color stone = Stones[random.Next(Stones.Length)];
+                    stones.Add((x, y, Shade(stone, 0.98f + (float)random.NextDouble() * 0.05f)));
                 }
             }
 
-            // Dessiné de haut en bas (j = 0 en haut de la dalle), puis rangé avec y = 0 en bas.
+            double Near(double d) => d - Period * System.Math.Round(d / Period);   // le motif se répète : on prend le voisin le plus proche
+
+            // Calculé de haut en bas, puis rangé avec y = 0 en bas.
             var p = new Color[Period, Period];
-            for (int q = 1; q <= slabs.Count; q++)
+            for (int y = 0; y < Period; y++)
             {
-                RectInt r = slabs[q - 1];
-                Color stone = Stones[random.Next(Stones.Length)];
-                int right = r.width - 2, bottom = r.height - 2;
-                for (int i = 0; i < r.width; i++)
+                for (int x = 0; x < Period; x++)
                 {
-                    for (int j = 0; j < r.height; j++)
+                    int own = 0;
+                    double best = double.MaxValue, dx = 0, dy = 0;
+                    for (int s = 0; s < stones.Count; s++)
                     {
-                        int x = Wrap(r.x + i, Period), y = Wrap(r.y + j, Period);
-                        bool corner = (i == 0 || i == right) && (j == 0 || j == bottom);
-                        Color c;
-                        if (i > right || j > bottom || corner)
-                        {
-                            c = Noise(x + q * 7, y) > 0.45f ? Color.Lerp(Joint, Moss, 0.6f) : Joint;
-                        }
-                        else
-                        {
-                            // Arête du haut et de gauche éclairée, bas et droite à l'ombre.
-                            float k = j == 0 || i == 0 ? 1.07f : j == bottom || i == right ? 0.90f : 1f;
-                            c = Shade(stone, k + Noise(x * 2 + q * 31, y * 2) * 0.025f);
-                            if ((x * 31 + y * 17 + q * 5) % 61 == 0) c = Shade(c, 0.93f);
-                        }
-
-                        p[x, Period - 1 - y] = c;
+                        double a = Near(x + 0.5 - stones[s].x), b = Near(y + 0.5 - stones[s].y);
+                        if (a * a + b * b >= best) continue;
+                        best = a * a + b * b;
+                        own = s;
+                        dx = a;
+                        dy = b;
                     }
-                }
 
-                // Petite fissure sur quelques grandes dalles.
-                if (r.width * r.height < 512 || random.NextDouble() >= 0.4) continue;
-                int cx = r.x + 5 + random.Next(r.width - 12);
-                for (int k = 0; k < 7; k++)
-                {
-                    p[Wrap(cx, Period), Period - 1 - Wrap(r.y + 3 + k, Period)] = Shade(stone, 0.84f);
-                    if (random.Next(2) == 0) cx += random.Next(3) - 1;
+                    // Distance au bord de la pierre : la limite avec la voisine la plus proche, ou l'arrondi.
+                    double limit = double.MaxValue, ex = 0, ey = 0;
+                    for (int s = 0; s < stones.Count; s++)
+                    {
+                        if (s == own) continue;
+                        double a = Near(x + 0.5 - stones[s].x), b = Near(y + 0.5 - stones[s].y);
+                        double nx = dx - a, ny = dy - b, length = System.Math.Sqrt(nx * nx + ny * ny);
+                        double d = (a * a + b * b - best) / (2 * length);
+                        if (d >= limit) continue;
+                        limit = d;
+                        ex = nx / length;
+                        ey = ny / length;
+                    }
+
+                    double radius = System.Math.Sqrt(best), round = spacing * 0.64 - radius;
+                    limit -= 0.75;   // moitié du joint
+                    double edge = System.Math.Min(limit, round);
+                    Color c;
+                    if (edge < 0)
+                    {
+                        c = Noise(x, y) > 0.5f ? Color.Lerp(Joint, Moss, 0.55f) : Shade(Joint, 0.97f);
+                    }
+                    else
+                    {
+                        // Bombé : le bord tourné vers le haut et la gauche est éclairé, l'autre à l'ombre.
+                        double lx = round < limit ? dx / radius : ex, ly = round < limit ? dy / radius : ey;
+                        float light = -(float)(lx * 0.5 + ly * 0.85);
+                        float k = edge < 1.15 ? 1f + light * 0.12f : edge < 2.3 ? 1f + light * 0.04f : 1f;
+                        c = Shade(stones[own].color, k + Noise(x * 3, y * 3) * 0.015f);
+                        if ((x * 29 + y * 13) % 71 == 0) c = Shade(c, 0.93f);
+                    }
+
+                    p[x, Period - 1 - y] = c;
                 }
             }
 
@@ -171,7 +159,7 @@ namespace FishAndChill.Editor
             return p;
         }
 
-        /// <summary>Un point de la bordure : pierres mises bout à bout le long du bord, bombées, joint côté dalles.</summary>
+        /// <summary>Un point de la bordure : pierres mises bout à bout le long du bord, bombées, joint côté pavés.</summary>
         private static Color KerbPixel(int x, int y, float distance, int ox, int oy, float gx, float gy)
         {
             int along = Mathf.Abs(gx) > Mathf.Abs(gy) * 1.6f ? y

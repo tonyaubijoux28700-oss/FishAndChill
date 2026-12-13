@@ -7,9 +7,9 @@ namespace FishAndChill.Editor
 {
     /// <summary>
     /// Aménagement autour des bâtiments, pour qu'ils ne soient pas juste « posés » sur l'herbe, et de façon
-    /// ordonnée : parvis symétrique devant l'aquarium prolongé par une allée centrale bordée de lampadaires en
-    /// paires, chemins droits à angles droits (3 cases de large) qui se raccordent au bout de l'allée et au milieu
-    /// du côté du parvis, lampadaires réguliers, décor en miroir de part et d'autre de la porte.
+    /// ordonnée : parvis symétrique devant l'aquarium, ouvert sur une grande rue d'est en ouest ; allée centrale dans
+    /// l'axe de la porte, jusqu'à la rue du port devant la boutique ; chaque maison raccordée tout droit. Rues de 3 cases
+    /// de large qui ne se longent jamais, lampadaires réguliers, décor en miroir de part et d'autre de la porte.
     /// Toutes les positions sont en cases de la grille de l'île.
     /// </summary>
     public static class TownLayout
@@ -47,9 +47,8 @@ namespace FishAndChill.Editor
         }
 
         private const int PlazaHalfWidth = 7;
-        private const int PlazaDepth = 5;
-        private const int AvenueLength = 6;
-        private const int LampSpacing = 12;
+        private const int PlazaDepth = 4;
+        private const int BeachRoadLength = 7;
 
         /// <summary>
         /// Zone infranchissable d'un élément de décor : seulement son pied (on passe derrière un lampadaire, pas à
@@ -100,11 +99,11 @@ namespace FishAndChill.Editor
                 : new Vector2Int((int)(sx / count), (int)(sy / count));
         }
 
-        public static Result Build(TerrainType[,] terrain, Vector2Int spawn, Vector2Int shop, Vector2Int aquarium, Vector2Int house, Vector2Int lab, Vector2Int petShop, Vector2Int cardShop, IReadOnlyList<Vector2Int> villagers, int seed)
+        public static Result Build(TerrainType[,] terrain, Vector2Int shop, Vector2Int aquarium, Vector2Int house, Vector2Int lab, Vector2Int petShop, Vector2Int cardShop, IReadOnlyList<Vector2Int> villagers, int seed)
         {
             var layout = new Layout(terrain, shop, aquarium, house, lab, petShop, cardShop, villagers);
             layout.PavePlazas();
-            List<List<Vector2Int>> segments = layout.PavePaths(spawn);
+            layout.PavePaths();
             layout.ReserveAroundPaving(2);
             layout.DecorateAquarium();
             layout.DecorateShop();
@@ -113,8 +112,8 @@ namespace FishAndChill.Editor
             layout.DecoratePetShop();
             layout.DecorateCardShop();
             layout.DecorateVillagers();
-            layout.LightPaths(segments);
-            layout.PlaceSignpost(segments);
+            layout.LightStreets();
+            layout.PlaceSignpost();
             layout.ScatterNature(seed);
             return layout.Result;
         }
@@ -133,7 +132,6 @@ namespace FishAndChill.Editor
             private readonly Vector2Int _petShop;
             private readonly Vector2Int _cardShop;
             private readonly IReadOnlyList<Vector2Int> _villagers;
-            private int _avenueEnd;
 
             public readonly Result Result;
 
@@ -155,7 +153,7 @@ namespace FishAndChill.Editor
                 // Emprise des bâtiments (et du dôme de l'aquarium, qui recouvre ce qu'il y a derrière).
                 Block(aquarium.x - 6, aquarium.y, aquarium.x + 6, aquarium.y + 10);
                 Block(shop.x - 3, shop.y, shop.x + 3, shop.y + 3);
-                Block(house.x - 3, house.y, house.x + 3, house.y + 4);
+                Block(house.x - 3, house.y, house.x + 2, house.y + 4);   // la route de l'ouest passe juste à droite
                 Block(lab.x - 3, lab.y, lab.x + 6, lab.y + 4);   // bâtiment principal et aile des spécimens à droite
                 Block(petShop.x - 3, petShop.y, petShop.x + 3, petShop.y + 4);
                 Block(cardShop.x - 3, cardShop.y, cardShop.x + 3, cardShop.y + 4);
@@ -163,6 +161,30 @@ namespace FishAndChill.Editor
                 {
                     Block(home.x - 2, home.y, home.x + 2, home.y + 4);
                 }
+            }
+
+            // Grande rue (3 cases) juste sous le parvis ; rue du port juste sous la porte de la boutique.
+            private int StreetTop => _aquarium.y - PlazaDepth - 1;
+            private int StreetBottom => StreetTop - 2;
+            private int PortTop => _shop.y - 1;
+            private int PortBottom => PortTop - 2;
+
+            // Milieu des routes du nord : à l'ouest dans l'axe de la maison d'habitant, à l'est entre le parvis et le laboratoire.
+            private int WestRoad => NorthWest.HasValue ? NorthWest.Value.x : _house.x + 4;
+            private int EastRoad => _aquarium.x + 13;
+
+            private Vector2Int? NorthWest => Home(h => h.x < _aquarium.x && h.y > _aquarium.y);
+            private Vector2Int? NorthEast => Home(h => h.x > _aquarium.x && h.y > _aquarium.y);
+            private Vector2Int? SouthEast => Home(h => h.x > _aquarium.x && h.y < _aquarium.y);
+
+            private Vector2Int? Home(System.Func<Vector2Int, bool> where)
+            {
+                foreach (Vector2Int home in _villagers)
+                {
+                    if (where(home)) return home;
+                }
+
+                return null;
             }
 
             private bool Inside(int x, int y) => x >= 0 && y >= 0 && x < _width && y < _height;
@@ -193,240 +215,52 @@ namespace FishAndChill.Editor
                 }
             }
 
-            /// <summary>Parvis symétrique de l'aquarium (coins du bas arrondis) et allée centrale ; parvis de la boutique.</summary>
+            private void PaveRect(int x0, int y0, int x1, int y1, bool grassOnly = true)
+            {
+                for (int x = Mathf.Min(x0, x1); x <= Mathf.Max(x0, x1); x++)
+                {
+                    for (int y = Mathf.Min(y0, y1); y <= Mathf.Max(y0, y1); y++) Pave(x, y, grassOnly);
+                }
+            }
+
+            /// <summary>Petite cour de 5 × 2 cases devant une porte.</summary>
+            private void Yard(Vector2Int door) => PaveRect(door.x - 2, door.y - 2, door.x + 2, door.y - 1, grassOnly: false);
+
+            /// <summary>Le parvis symétrique de l'aquarium (il s'ouvre sur la grande rue), celui de la boutique et les cours des maisons.</summary>
             public void PavePlazas()
             {
-                int ax = _aquarium.x;
-                int ay = _aquarium.y;
-                for (int dx = -PlazaHalfWidth; dx <= PlazaHalfWidth; dx++)
-                {
-                    for (int y = ay - PlazaDepth; y <= ay - 1; y++)
-                    {
-                        bool roundedCorner = Mathf.Abs(dx) >= PlazaHalfWidth - 1 && y == ay - PlazaDepth;
-                        if (!roundedCorner)
-                        {
-                            Pave(ax + dx, y, grassOnly: false);
-                        }
-                    }
-                }
-
-                // Allée centrale, 3 cases de large, dans l'axe de la porte.
-                _avenueEnd = ay - PlazaDepth;
-                for (int k = 1; k <= AvenueLength; k++)
-                {
-                    int y = ay - PlazaDepth - k;
-                    if (!Land(ax - 1, y) || !Land(ax, y) || !Land(ax + 1, y))
-                    {
-                        break;
-                    }
-
-                    for (int dx = -1; dx <= 1; dx++)
-                    {
-                        Pave(ax + dx, y, grassOnly: false);
-                    }
-
-                    _avenueEnd = y;
-                }
-
-                for (int x = _shop.x - 4; x <= _shop.x + 4; x++)
-                {
-                    for (int y = _shop.y - 3; y <= _shop.y - 1; y++)
-                    {
-                        Pave(x, y, grassOnly: false);
-                    }
-                }
-
-                // Petite cour pavée devant la maison, le laboratoire, l'animalerie et chaque maison d'habitant.
-                foreach (Vector2Int door in new[] { _house, _lab, _petShop, _cardShop }.Concat(_villagers))
-                {
-                    for (int x = door.x - 2; x <= door.x + 2; x++)
-                    {
-                        for (int y = door.y - 2; y <= door.y - 1; y++)
-                        {
-                            Pave(x, y, grassOnly: false);
-                        }
-                    }
-                }
+                PaveRect(_aquarium.x - PlazaHalfWidth, StreetTop + 1, _aquarium.x + PlazaHalfWidth, _aquarium.y - 1, grassOnly: false);
+                PaveRect(_shop.x - 4, PortBottom, _shop.x + 4, PortTop, grassOnly: false);
+                foreach (Vector2Int door in new[] { _house, _lab, _petShop, _cardShop }.Concat(_villagers)) Yard(door);
             }
 
             /// <summary>
-            /// Chemins droits à angles droits, 3 cases de large : de la plage au bout de l'allée, et de la boutique
-            /// au milieu du côté du parvis. Renvoie les segments droits (pour aligner les lampadaires).
+            /// Les rues, toutes droites et larges de 3 cases : la grande rue devant l'aquarium, l'allée centrale dans l'axe de sa
+            /// porte, la rue du port devant la boutique, puis un raccord direct pour chaque maison. Deux rues ne se longent
+            /// jamais : pas de bande d'herbe coincée entre elles.
             /// </summary>
-            public List<List<Vector2Int>> PavePaths(Vector2Int spawn)
+            public void PavePaths()
             {
-                var segments = new List<List<Vector2Int>>();
-                int ax = _aquarium.x;
+                // Grande rue, de la route de l'ouest au laboratoire.
+                PaveRect(WestRoad - 1, StreetBottom, _lab.x + 1, StreetTop);
+                PaveRect(_lab.x - 1, StreetTop + 1, _lab.x + 1, _lab.y - 3);
 
-                // Plage → bout de l'allée : on descend dans l'axe, on tourne une fois, on rejoint la plage.
-                var avenueFoot = new Vector2Int(ax, _avenueEnd - 1);
-                List<List<Vector2Int>> toBeach = BestZPath(avenueFoot, spawn, verticalFirst: true);
-                segments.AddRange(toBeach);
+                // Route de l'ouest : elle longe la cour de la maison et monte à la maison du nord-ouest.
+                PaveRect(WestRoad - 1, StreetTop + 1, WestRoad + 1, NorthWest.HasValue ? NorthWest.Value.y - 3 : _house.y - 1);
+                PaveRect(_house.x - 2, _house.y - 2, WestRoad, _house.y - 1);
 
-                // Boutique → le chemin principal, en T, bien plus bas que l'allée : le chemin descend du parvis de la
-                // boutique puis rejoint le chemin de la plage. Le parvis de l'aquarium et son allée restent symétriques.
-                var beachPath = new List<Vector2Int>();
-                foreach (List<Vector2Int> segment in toBeach)
-                {
-                    beachPath.AddRange(segment);
-                }
+                // Route de l'est : une traverse au nord dessert le magasin de cartes et la maison voisine.
+                int crossTop = NorthEast.HasValue ? NorthEast.Value.y - 3 : _cardShop.y - 6;
+                PaveRect(EastRoad - 1, StreetTop + 1, EastRoad + 1, crossTop);
+                PaveRect(_cardShop.x - 1, crossTop - 2, NorthEast.HasValue ? NorthEast.Value.x + 2 : EastRoad + 1, crossTop);
+                PaveRect(_cardShop.x - 1, crossTop + 1, _cardShop.x + 1, _cardShop.y - 3);
 
-                Vector2Int junction = beachPath.Count > 0 ? beachPath[Mathf.Min(6, beachPath.Count - 1)] : avenueFoot;
-                var shopExit = new Vector2Int(_shop.x, _shop.y - 5);
-                segments.AddRange(BestZPath(shopExit, junction, verticalFirst: true));
-
-                // Maison : un chemin la relie aussi au chemin principal.
-                var houseExit = new Vector2Int(_house.x, _house.y - 3);
-                segments.AddRange(BestZPath(houseExit, junction, verticalFirst: true));
-
-                // Laboratoire : relié lui aussi au chemin principal.
-                var labExit = new Vector2Int(_lab.x, _lab.y - 3);
-                segments.AddRange(BestZPath(labExit, junction, verticalFirst: true));
-
-                // Animalerie : reliée elle aussi au chemin principal.
-                var petShopExit = new Vector2Int(_petShop.x, _petShop.y - 3);
-                segments.AddRange(BestZPath(petShopExit, junction, verticalFirst: true));
-
-                // Magasin de cartes, en haut de l'île : relié lui aussi au chemin principal.
-                var cardShopExit = new Vector2Int(_cardShop.x, _cardShop.y - 3);
-                segments.AddRange(BestZPath(cardShopExit, junction, verticalFirst: true));
-
-                foreach (List<Vector2Int> segment in segments)
-                {
-                    foreach (Vector2Int cell in segment)
-                    {
-                        for (int dx = -1; dx <= 1; dx++)
-                        {
-                            for (int dy = -1; dy <= 1; dy++)
-                            {
-                                Pave(cell.x + dx, cell.y + dy, grassOnly: true);
-                            }
-                        }
-                    }
-                }
-
-                // Maisons des habitants : chacune rejoint le pavé le plus proche (chemins déjà tracés, cours, parvis),
-                // dans l'ordre, pour que les petits chemins se raccordent entre eux au lieu de tous traverser l'île.
-                foreach (Vector2Int home in _villagers)
-                {
-                    var exit = new Vector2Int(home.x, home.y - 3);
-                    Vector2Int? target = null;
-                    int bestDistance = int.MaxValue;
-                    for (int x = 0; x < _width; x++)
-                    {
-                        for (int y = 0; y < _height; y++)
-                        {
-                            bool ownYard = Mathf.Abs(x - home.x) <= 2 && y >= home.y - 2 && y < home.y;
-                            if (!Result.Paved[x, y] || ownYard) continue;
-                            int distance = Mathf.Abs(x - exit.x) + Mathf.Abs(y - exit.y);
-                            if (distance < bestDistance && BestZPath(exit, new Vector2Int(x, y), verticalFirst: true).Count > 0)
-                            {
-                                bestDistance = distance;
-                                target = new Vector2Int(x, y);
-                            }
-                        }
-                    }
-
-                    if (!target.HasValue) continue;
-                    List<List<Vector2Int>> link = BestZPath(exit, target.Value, verticalFirst: true);
-                    segments.AddRange(link);
-                    foreach (List<Vector2Int> segment in link)
-                    {
-                        foreach (Vector2Int cell in segment)
-                        {
-                            for (int dx = -1; dx <= 1; dx++)
-                            {
-                                for (int dy = -1; dy <= 1; dy++)
-                                {
-                                    Pave(cell.x + dx, cell.y + dy, grassOnly: true);
-                                }
-                            }
-                        }
-                    }
-                }
-
-                return segments;
-            }
-
-            /// <summary>
-            /// Chemin en Z (trois segments droits) de <paramref name="from"/> à <paramref name="to"/> : on cherche
-            /// l'endroit du virage qui évite l'eau et les bâtiments et passe le plus possible dans l'herbe.
-            /// </summary>
-            private List<List<Vector2Int>> BestZPath(Vector2Int from, Vector2Int to, bool verticalFirst)
-            {
-                List<List<Vector2Int>> best = null;
-                int bestScore = int.MaxValue;
-                int lo = verticalFirst ? Mathf.Min(from.y, to.y) : Mathf.Min(from.x, to.x);
-                int hi = verticalFirst ? Mathf.Max(from.y, to.y) : Mathf.Max(from.x, to.x);
-                for (int turn = lo; turn <= hi; turn++)
-                {
-                    var corner1 = verticalFirst ? new Vector2Int(from.x, turn) : new Vector2Int(turn, from.y);
-                    var corner2 = verticalFirst ? new Vector2Int(to.x, turn) : new Vector2Int(turn, to.y);
-                    var path = new List<List<Vector2Int>> { Line(from, corner1), Line(corner1, corner2), Line(corner2, to) };
-                    int score = Score(path);
-                    if (score < bestScore)
-                    {
-                        bestScore = score;
-                        best = path;
-                    }
-                }
-
-                return best ?? new List<List<Vector2Int>>();
-            }
-
-            /// <summary>Coût d'un chemin : impossible s'il traverse l'eau ou un bâtiment, cher sur le sable.</summary>
-            private int Score(List<List<Vector2Int>> path)
-            {
-                int score = 0;
-                foreach (List<Vector2Int> segment in path)
-                {
-                    foreach (Vector2Int cell in segment)
-                    {
-                        for (int dx = -1; dx <= 1; dx++)
-                        {
-                            for (int dy = -1; dy <= 1; dy++)
-                            {
-                                int x = cell.x + dx;
-                                int y = cell.y + dy;
-                                if (!Inside(x, y))
-                                {
-                                    return int.MaxValue;
-                                }
-
-                                if (_blocked[x, y])
-                                {
-                                    return int.MaxValue;
-                                }
-                            }
-                        }
-
-                        if (!Land(cell.x, cell.y))
-                        {
-                            score += 1000;   // un peu d'eau près de la plage reste possible : le pavé n'y est pas posé
-                        }
-                        else
-                        {
-                            score += Grass(cell.x, cell.y) ? 1 : 3;
-                        }
-                    }
-                }
-
-                return score;
-            }
-
-            private static List<Vector2Int> Line(Vector2Int a, Vector2Int b)
-            {
-                var cells = new List<Vector2Int>();
-                Vector2Int step = new Vector2Int(System.Math.Sign(b.x - a.x), System.Math.Sign(b.y - a.y));
-                Vector2Int at = a;
-                cells.Add(at);
-                while (at != b)
-                {
-                    at += step;
-                    cells.Add(at);
-                }
-
-                return cells;
+                // Allée centrale, rue du port, et le chemin de la plage en face de la boutique.
+                PaveRect(_aquarium.x - 1, PortTop, _aquarium.x + 1, StreetBottom - 1);
+                PaveRect(_petShop.x - 2, PortBottom, SouthEast.HasValue ? SouthEast.Value.x + 1 : _shop.x + 4, PortTop);
+                PaveRect(_petShop.x - 2, PortTop + 1, _petShop.x + 2, _petShop.y - 3);
+                if (SouthEast.HasValue) PaveRect(SouthEast.Value.x - 1, PortTop + 1, SouthEast.Value.x + 1, SouthEast.Value.y - 3);
+                PaveRect(_shop.x - 1, PortBottom - BeachRoadLength, _shop.x + 1, PortBottom - 1);
             }
 
             /// <summary>Les abords des pavés restent dégagés (pas de cocotier ni de buisson au ras du chemin).</summary>
@@ -500,12 +334,10 @@ namespace FishAndChill.Editor
 
                 Mirror(4, ay - 3, DecorKind.FlowerBed, 0, allowOnPaving: true);
 
-                // Lampadaires aux deux coins avant du parvis, puis en paires espacées le long de l'allée.
-                Mirror(PlazaHalfWidth + 1, ay - PlazaDepth, DecorKind.Lamp);
-                for (int y = ay - PlazaDepth - 6; y >= _avenueEnd; y -= 7)
-                {
-                    Mirror(2, y, DecorKind.Lamp);
-                }
+                // Lampadaires aux deux coins avant du parvis, puis en paires aux deux bouts de l'allée.
+                Mirror(PlazaHalfWidth + 1, StreetTop + 1, DecorKind.Lamp);
+                Mirror(2, StreetBottom - 2, DecorKind.Lamp);
+                Mirror(2, PortTop + 2, DecorKind.Lamp);
 
                 // Buissons et rochers sur les côtés du bâtiment, identiques à gauche et à droite.
                 Mirror(PlazaHalfWidth + 1, ay + 2, DecorKind.BushFlowers, 1);
@@ -529,37 +361,32 @@ namespace FishAndChill.Editor
                 Put(sx + 5, sy + 1, DecorKind.BushFlowers, 1);
             }
 
-            /// <summary>Maison : massifs fleuris de part et d'autre, un tonneau près de la porte, une lanterne au bout de la cour.</summary>
+            /// <summary>Maison : massifs fleuris de part et d'autre (la route de l'ouest passe à sa droite).</summary>
             public void DecorateHouse()
             {
                 int hx = _house.x;
                 int hy = _house.y;
                 Put(hx - 4, hy + 1, DecorKind.BushFlowers, 0);
-                Put(hx + 4, hy + 1, DecorKind.BushFlowers, 2);
-                Put(hx + 3, hy - 1, DecorKind.Barrel, allowOnPaving: true);
-                Put(hx - 3, hy - 3, DecorKind.Lamp);
-                Put(hx + 4, hy + 4, DecorKind.Bush, 0);
+                Put(hx - 4, hy + 4, DecorKind.Bush, 0);
             }
 
-            /// <summary>Laboratoire : un lampadaire au bord de la cour, des rochers et un buisson sur les côtés.</summary>
+            /// <summary>Laboratoire : des rochers et un buisson sur les côtés.</summary>
             public void DecorateLab()
             {
                 int lx = _lab.x;
                 int ly = _lab.y;
-                Put(lx - 3, ly - 3, DecorKind.Lamp);
                 Put(lx - 4, ly + 1, DecorKind.Bush, 1);
                 Put(lx + 7, ly + 1, DecorKind.Crates, allowOnPaving: true);
                 Put(lx + 7, ly + 4, DecorKind.Rock, 0);
             }
 
-            /// <summary>Animalerie : massifs fleuris de part et d'autre, un buisson derrière, un lampadaire au bord de la cour.</summary>
+            /// <summary>Animalerie : massifs fleuris de part et d'autre, un buisson derrière.</summary>
             public void DecoratePetShop()
             {
                 int px = _petShop.x;
                 int py = _petShop.y;
                 Put(px - 4, py + 1, DecorKind.BushFlowers, 2);
                 Put(px + 4, py + 1, DecorKind.BushFlowers, 0);
-                Put(px + 3, py - 3, DecorKind.Lamp);
                 Put(px - 4, py + 4, DecorKind.Bush, 1);
             }
 
@@ -586,56 +413,28 @@ namespace FishAndChill.Editor
                 }
             }
 
-            /// <summary>Un lampadaire toutes les <see cref="LampSpacing"/> cases, toujours du même côté du chemin.</summary>
-            public void LightPaths(List<List<Vector2Int>> segments)
+            /// <summary>Lampadaires réguliers le long des rues, au bord de l'herbe.</summary>
+            public void LightStreets()
             {
-                foreach (List<Vector2Int> segment in segments)
-                {
-                    if (segment.Count < 5)
-                    {
-                        continue;
-                    }
-
-                    bool vertical = segment[0].x == segment[segment.Count - 1].x;
-                    for (int i = 3; i < segment.Count - 2; i += LampSpacing)
-                    {
-                        Vector2Int cell = segment[i];
-                        int x = vertical ? cell.x - 2 : cell.x;   // à gauche d'un chemin vertical
-                        int y = vertical ? cell.y : cell.y + 2;   // au nord d'un chemin horizontal
-                        if (Grass(x, y) && Result.Paved[cell.x, cell.y])
-                        {
-                            Put(x, y, DecorKind.Lamp);
-                        }
-                    }
-                }
+                Put(WestRoad + 4, StreetTop + 1, DecorKind.Lamp);
+                Put(WestRoad + 2, _aquarium.y + 4, DecorKind.Lamp);
+                Put(WestRoad + 2, _aquarium.y + 11, DecorKind.Lamp);
+                Put(EastRoad + 3, StreetTop + 1, DecorKind.Lamp);
+                Put(EastRoad - 2, _aquarium.y + 4, DecorKind.Lamp);
+                Put(EastRoad + 2, _aquarium.y + 10, DecorKind.Lamp);
+                Put(_aquarium.x - 8, PortTop + 1, DecorKind.Lamp);
+                Put(_shop.x + 6, PortTop + 1, DecorKind.Lamp);
             }
 
-            /// <summary>Panneau indicateur là où le chemin de la plage atteint l'herbe.</summary>
-            public void PlaceSignpost(List<List<Vector2Int>> segments)
+            /// <summary>Panneau indicateur là où le chemin de la plage atteint l'herbe, du côté de l'aquarium.</summary>
+            public void PlaceSignpost()
             {
-                // Le chemin de la plage est le premier : on le parcourt depuis la plage.
-                var beachPath = new List<Vector2Int>();
-                for (int s = 0; s < segments.Count && s < 3; s++)
+                int x = _shop.x + (_aquarium.x < _shop.x ? -2 : 2);
+                for (int y = PortBottom - BeachRoadLength; y < PortBottom; y++)
                 {
-                    beachPath.AddRange(segments[s]);
-                }
-
-                for (int i = beachPath.Count - 1; i >= 0; i--)
-                {
-                    Vector2Int cell = beachPath[i];
-                    if (!Result.Paved[cell.x, cell.y])
-                    {
-                        continue;
-                    }
-
-                    // Du côté opposé à la boutique, pour ne pas gêner le raccord de son chemin.
-                    int x = cell.x + (_shop.x > cell.x ? -2 : 2);
-                    if (Grass(x, cell.y + 1))
-                    {
-                        Put(x, cell.y + 1, DecorKind.Signpost);
-                        Result.AquariumToTheRightOfSign = _aquarium.x > x;
-                    }
-
+                    if (!Result.Paved[_shop.x, y] || !Grass(x, y + 1)) continue;
+                    Put(x, y + 1, DecorKind.Signpost);
+                    Result.AquariumToTheRightOfSign = _aquarium.x > x;
                     return;
                 }
             }

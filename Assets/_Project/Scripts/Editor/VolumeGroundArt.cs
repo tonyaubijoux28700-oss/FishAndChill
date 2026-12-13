@@ -6,7 +6,7 @@ namespace FishAndChill.Editor
     /// Sol et mer de l'île principale dans le style en volume (32 px par case, comme <see cref="VolumeCanvas"/>) : herbe, sable,
     /// lagon et mer du large animée. Tableaux [x, y], y = 0 en bas ; tous les motifs sont périodiques sur 32 pixels pour que les tuiles
     /// se raccordent sans couture (les touffes, fleurs et coquillages qui débordent reviennent de l'autre côté).
-    /// Les dalles : <see cref="SlabPavingArt"/>. Les autres zones gardent leurs tuiles à 16 px (<see cref="TileArt"/>).
+    /// Les pavés : <see cref="CobblePavingArt"/>. Les autres zones gardent leurs tuiles à 16 px (<see cref="TileArt"/>).
     /// </summary>
     public static class VolumeGroundArt
     {

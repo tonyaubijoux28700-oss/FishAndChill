@@ -7501,16 +7501,16 @@ MonoBehaviour:
   _camera: {fileID: 519420033}
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
   _tanks:
-  - {fileID: 148596318}
-  - {fileID: 1574226455}
-  - {fileID: 1324183801}
   - {fileID: 1098986844}
-  - {fileID: 1244758331}
-  - {fileID: 1412032831}
   - {fileID: 26758889}
+  - {fileID: 1412032831}
+  - {fileID: 1574226455}
+  - {fileID: 1088656230}
+  - {fileID: 1324183801}
   - {fileID: 360895268}
   - {fileID: 2046593193}
-  - {fileID: 1088656230}
+  - {fileID: 1244758331}
+  - {fileID: 148596318}
 --- !u!114 &332295287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29885,12 +29885,32 @@ MonoBehaviour:
     height: 0.85
   - serializedVersion: 2
     x: -8.68
-    y: -5.92
+    y: -4.92
+    width: 0.36
+    height: 0.3
+  - serializedVersion: 2
+    x: 7.32
+    y: -4.92
     width: 0.36
     height: 0.3
   - serializedVersion: 2
     x: -2.68
-    y: -11.92
+    y: -9.92
+    width: 0.36
+    height: 0.3
+  - serializedVersion: 2
+    x: 1.3199999
+    y: -9.92
+    width: 0.36
+    height: 0.3
+  - serializedVersion: 2
+    x: -2.68
+    y: -14.92
+    width: 0.36
+    height: 0.3
+  - serializedVersion: 2
+    x: 1.3199999
+    y: -14.92
     width: 0.36
     height: 0.3
   - serializedVersion: 2
@@ -29949,15 +29969,15 @@ MonoBehaviour:
     width: 1
     height: 0.5
   - serializedVersion: 2
-    x: 8.32
+    x: 4.32
     y: -20.92
     width: 0.36
     height: 0.3
   - serializedVersion: 2
-    x: 1.05
-    y: -14.95
-    width: 0.9
-    height: 0.45
+    x: 8.32
+    y: -20.92
+    width: 0.36
+    height: 0.3
   - serializedVersion: 2
     x: 11.05
     y: -14.95
@@ -29969,20 +29989,10 @@ MonoBehaviour:
     width: 0.9
     height: 0.45
   - serializedVersion: 2
-    x: -19.9
-    y: -1.4
-    width: 0.8
+    x: -26.95
+    y: 3.05
+    width: 0.9
     height: 0.45
-  - serializedVersion: 2
-    x: -25.68
-    y: -3.92
-    width: 0.36
-    height: 0.3
-  - serializedVersion: 2
-    x: 16.32
-    y: -2.92
-    width: 0.36
-    height: 0.3
   - serializedVersion: 2
     x: 15.05
     y: 1.05
@@ -30008,11 +30018,6 @@ MonoBehaviour:
     y: -12.95
     width: 0.9
     height: 0.45
-  - serializedVersion: 2
-    x: -11.68
-    y: -16.92
-    width: 0.36
-    height: 0.3
   - serializedVersion: 2
     x: -18.95
     y: -9.95
@@ -30059,30 +30064,55 @@ MonoBehaviour:
     width: 0.9
     height: 0.45
   - serializedVersion: 2
-    x: -2.68
-    y: -15.92
+    x: -14.68
+    y: -4.92
     width: 0.36
     height: 0.3
   - serializedVersion: 2
-    x: -19.68
-    y: -5.92
+    x: -16.68
+    y: 3.08
     width: 0.36
     height: 0.3
   - serializedVersion: 2
-    x: 6.32
-    y: -8.92
-    width: 0.36
-    height: 0.3
-  - serializedVersion: 2
-    x: -20.68
+    x: -16.68
     y: 10.08
     width: 0.36
     height: 0.3
   - serializedVersion: 2
     x: 15.32
+    y: -4.92
+    width: 0.36
+    height: 0.3
+  - serializedVersion: 2
+    x: 10.32
+    y: 3.08
+    width: 0.36
+    height: 0.3
+  - serializedVersion: 2
+    x: 14.32
+    y: 9.08
+    width: 0.36
+    height: 0.3
+  - serializedVersion: 2
+    x: -8.68
     y: -15.92
     width: 0.36
     height: 0.3
+  - serializedVersion: 2
+    x: 12.32
+    y: -15.92
+    width: 0.36
+    height: 0.3
+  - serializedVersion: 2
+    x: 4.32
+    y: -23.92
+    width: 0.36
+    height: 0.3
+  - serializedVersion: 2
+    x: -23.95
+    y: -8.95
+    width: 0.9
+    height: 0.45
   - serializedVersion: 2
     x: -22.95
     y: -12.95
@@ -30119,6 +30149,16 @@ MonoBehaviour:
     width: 0.9
     height: 0.45
   - serializedVersion: 2
+    x: 5.05
+    y: -10.95
+    width: 0.9
+    height: 0.45
+  - serializedVersion: 2
+    x: 8.05
+    y: 3.05
+    width: 0.9
+    height: 0.45
+  - serializedVersion: 2
     x: 12.05
     y: -23.95
     width: 0.9
@@ -30126,11 +30166,6 @@ MonoBehaviour:
   - serializedVersion: 2
     x: 12.05
     y: -22.95
-    width: 0.9
-    height: 0.45
-  - serializedVersion: 2
-    x: 14.05
-    y: 6.05
     width: 0.9
     height: 0.45
   - serializedVersion: 2
@@ -30148,11 +30183,6 @@ MonoBehaviour:
     y: 3.05
     width: 0.9
     height: 0.45
-  - serializedVersion: 2
-    x: -4.7
-    y: -14.85
-    width: 0.4
-    height: 0.3
   - serializedVersion: 2
     x: -7.7
     y: -13.85
@@ -30189,7 +30219,7 @@ MonoBehaviour:
     width: 0.4
     height: 0.3
   - serializedVersion: 2
-    x: 13.3
+    x: -14.7
     y: 1.15
     width: 0.4
     height: 0.3
@@ -30199,18 +30229,13 @@ MonoBehaviour:
     width: 0.4
     height: 0.3
   - serializedVersion: 2
-    x: 13.3
-    y: 7.15
-    width: 0.4
-    height: 0.3
-  - serializedVersion: 2
     x: 18.3
     y: 7.15
     width: 0.4
     height: 0.3
   - serializedVersion: 2
-    x: -13.7
-    y: 10.15
+    x: -14.7
+    y: 8.15
     width: 0.4
     height: 0.3
   - serializedVersion: 2

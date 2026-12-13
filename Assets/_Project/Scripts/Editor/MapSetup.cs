@@ -304,8 +304,8 @@ namespace FishAndChill.Editor
                 allowed: (x, y) => !(Mathf.Abs(x - aquariumFoot.x) <= 9 && y >= aquariumFoot.y - 9 && y <= aquariumFoot.y + 24));
 
             // Parvis, chemins pavés et décor autour des bâtiments.
-            TownLayout.Result town = TownLayout.Build(terrain, spawn, shopCell, aquariumCell, houseCell, labCell, petShopCell, cardShopCell, villagerCells, seed);
-            SlabPavingTiles.Fill(pavingLayer, bounds, width, height, (x, y) => town.Paved[x, y], tiles.Paving);
+            TownLayout.Result town = TownLayout.Build(terrain, shopCell, aquariumCell, houseCell, labCell, petShopCell, cardShopCell, villagerCells, seed);
+            CobblePavingTiles.Fill(pavingLayer, bounds, width, height, (x, y) => town.Paved[x, y], tiles.Paving);
             // Pied de chaque élément de décor et tronc de chaque cocotier : infranchissables.
             var staticObstacles = new List<Rect>();
             PlaceDecor(decorMap, bounds, town, tiles, staticObstacles);
@@ -4504,7 +4504,7 @@ namespace FishAndChill.Editor
                 SaveTile("Bords/Herbe_15c", VolumeGroundArt.Grass(2), Vector2.one * 0.5f, VolumeGroundArt.Size),
             };
 
-            set.Paving = SlabPavingTiles.CreateOrUpdate();   // grandes dalles à bordure de pierres
+            set.Paving = CobblePavingTiles.CreateOrUpdate();   // petits pavés ronds à bordure de pierres
 
             CreateDecorTiles(set);
             return set;

@@ -1,70 +1,70 @@
 fileFormatVersion: 2
-guid: c619f3d7745ca33448e951e93d4bdf35
+guid: cb237d6934080a44488b37df06ee4a2c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5620393158903968893
-    second: Dalles_0
+      213: -1980804292835127912
+    second: PavesRonds_0
   - first:
-      213: -8641846813675243476
-    second: Dalles_1
+      213: -6575624278181013449
+    second: PavesRonds_1
   - first:
-      213: -3869273401951839461
-    second: Dalles_2
+      213: 7021628255016273446
+    second: PavesRonds_2
   - first:
-      213: -1321496094605822538
-    second: Dalles_3
+      213: -7767434910420265734
+    second: PavesRonds_3
   - first:
-      213: -6274751775408500926
-    second: Dalles_4
+      213: -1039187429011080115
+    second: PavesRonds_4
   - first:
-      213: 4959261044396544854
-    second: Dalles_5
+      213: 4877053608888146436
+    second: PavesRonds_5
   - first:
-      213: 385452671996458368
-    second: Dalles_6
+      213: 1213646053910037672
+    second: PavesRonds_6
   - first:
-      213: 6672144167564496788
-    second: Dalles_7
+      213: -5620273079024048306
+    second: PavesRonds_7
   - first:
-      213: 4837485159346275124
-    second: Dalles_8
+      213: -6417406209496898515
+    second: PavesRonds_8
   - first:
-      213: -7073654842144379516
-    second: Dalles_9
+      213: -2964138369001216558
+    second: PavesRonds_9
   - first:
-      213: -9207523749722576216
-    second: Dalles_10
+      213: -8322051123448217724
+    second: PavesRonds_10
   - first:
-      213: 8359811993360315541
-    second: Dalles_11
+      213: 4682500037211525513
+    second: PavesRonds_11
   - first:
-      213: 3098098281486998546
-    second: Dalles_12
+      213: -80037387856058182
+    second: PavesRonds_12
   - first:
-      213: -7985198587662840259
-    second: Dalles_13
+      213: -8763269842974334555
+    second: PavesRonds_13
   - first:
-      213: -9072567364661474523
-    second: Dalles_14
+      213: 2225377186318470735
+    second: PavesRonds_14
   - first:
-      213: -4034183859990189617
-    second: Dalles_15
+      213: -1489821671545960471
+    second: PavesRonds_15
   - first:
-      213: 1001774091939462763
-    second: Dalles_16
+      213: 1229889706029374337
+    second: PavesRonds_16
   - first:
-      213: 4288201051488353889
-    second: Dalles_17
+      213: -8821982973903491359
+    second: PavesRonds_17
   - first:
-      213: -1124985670749811624
-    second: Dalles_18
+      213: 6610431203574339653
+    second: PavesRonds_18
   - first:
-      213: 7160270098830548684
-    second: Dalles_19
+      213: 3090029116001966249
+    second: PavesRonds_19
   - first:
-      213: -4985262958230825855
-    second: Dalles_20
+      213: 496611322634067628
+    second: PavesRonds_20
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -175,7 +175,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Dalles_0
+      name: PavesRonds_0
       rect:
         serializedVersion: 2
         x: 0
@@ -190,14 +190,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 38b4e79333a5002b0800000000000000
-      internalID: -5620393158903968893
+      spriteID: 89d4efb8df4c284e0800000000000000
+      internalID: -1980804292835127912
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_1
+      name: PavesRonds_1
       rect:
         serializedVersion: 2
         x: 53
@@ -212,14 +212,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c28bb830c1ef11880800000000000000
-      internalID: -8641846813675243476
+      spriteID: 7381692ee80beb4a0800000000000000
+      internalID: -6575624278181013449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_2
+      name: PavesRonds_2
       rect:
         serializedVersion: 2
         x: 143
@@ -234,14 +234,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b1b1bc957549d4ac0800000000000000
-      internalID: -3869273401951839461
+      spriteID: 626471d12b5d17160800000000000000
+      internalID: 7021628255016273446
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_3
+      name: PavesRonds_3
       rect:
         serializedVersion: 2
         x: 179
@@ -256,14 +256,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6b534f4bd4a19ade0800000000000000
-      internalID: -1321496094605822538
+      spriteID: af49e644a17843490800000000000000
+      internalID: -7767434910420265734
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_4
+      name: PavesRonds_4
       rect:
         serializedVersion: 2
         x: 269
@@ -278,14 +278,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 24f460d518a9be8a0800000000000000
-      internalID: -6274751775408500926
+      spriteID: d4c3eb60a801491f0800000000000000
+      internalID: -1039187429011080115
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_5
+      name: PavesRonds_5
       rect:
         serializedVersion: 2
         x: 341
@@ -300,14 +300,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 65350b305a5d2d440800000000000000
-      internalID: 4959261044396544854
+      spriteID: 40a9054ea66cea340800000000000000
+      internalID: 4877053608888146436
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_6
+      name: PavesRonds_6
       rect:
         serializedVersion: 2
         x: 0
@@ -322,14 +322,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 085f218b927695500800000000000000
-      internalID: 385452671996458368
+      spriteID: 8a4cc56e7acb7d010800000000000000
+      internalID: 1213646053910037672
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_7
+      name: PavesRonds_7
       rect:
         serializedVersion: 2
         x: 0
@@ -344,14 +344,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 49f40e515c7389c50800000000000000
-      internalID: 6672144167564496788
+      spriteID: e47a4108967c002b0800000000000000
+      internalID: -5620273079024048306
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_8
+      name: PavesRonds_8
       rect:
         serializedVersion: 2
         x: 0
@@ -366,14 +366,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4330f015f13322340800000000000000
-      internalID: 4837485159346275124
+      spriteID: d242d87ad0bc0f6a0800000000000000
+      internalID: -6417406209496898515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_9
+      name: PavesRonds_9
       rect:
         serializedVersion: 2
         x: 0
@@ -388,14 +388,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 48d234e166455dd90800000000000000
-      internalID: -7073654842144379516
+      spriteID: 2d5a39aabd34dd6d0800000000000000
+      internalID: -2964138369001216558
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_10
+      name: PavesRonds_10
       rect:
         serializedVersion: 2
         x: 0
@@ -410,14 +410,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8aa20d4eeed483080800000000000000
-      internalID: -9207523749722576216
+      spriteID: 48f7a386892228c80800000000000000
+      internalID: -8322051123448217724
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_11
+      name: PavesRonds_11
       rect:
         serializedVersion: 2
         x: 0
@@ -432,14 +432,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 594ba4d37b4040470800000000000000
-      internalID: 8359811993360315541
+      spriteID: 9811fb299f49bf040800000000000000
+      internalID: 4682500037211525513
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_12
+      name: PavesRonds_12
       rect:
         serializedVersion: 2
         x: 0
@@ -454,14 +454,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 21cd74bf8f7aefa20800000000000000
-      internalID: 3098098281486998546
+      spriteID: ab8e6187b66a3eef0800000000000000
+      internalID: -80037387856058182
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_13
+      name: PavesRonds_13
       rect:
         serializedVersion: 2
         x: 0
@@ -476,14 +476,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d3ec7612130ee2190800000000000000
-      internalID: -7985198587662840259
+      spriteID: 5a12f92f18c926680800000000000000
+      internalID: -8763269842974334555
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_14
+      name: PavesRonds_14
       rect:
         serializedVersion: 2
         x: 0
@@ -498,14 +498,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 52b0d84ec04c71280800000000000000
-      internalID: -9072567364661474523
+      spriteID: f4e45c9a2c022ee10800000000000000
+      internalID: 2225377186318470735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_15
+      name: PavesRonds_15
       rect:
         serializedVersion: 2
         x: 0
@@ -520,14 +520,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fc9aba24723b308c0800000000000000
-      internalID: -4034183859990189617
+      spriteID: 9e703d84517135be0800000000000000
+      internalID: -1489821671545960471
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_16
+      name: PavesRonds_16
       rect:
         serializedVersion: 2
         x: 0
@@ -542,14 +542,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b6ebd3f9a3407ed00800000000000000
-      internalID: 1001774091939462763
+      spriteID: 18b5ac0eb22711110800000000000000
+      internalID: 1229889706029374337
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_17
+      name: PavesRonds_17
       rect:
         serializedVersion: 2
         x: 0
@@ -564,14 +564,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 16e7b6fe220c28b30800000000000000
-      internalID: 4288201051488353889
+      spriteID: 1ee20f1e935029580800000000000000
+      internalID: -8821982973903491359
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_18
+      name: PavesRonds_18
       rect:
         serializedVersion: 2
         x: 0
@@ -586,14 +586,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 85c8d8d2e7f3360f0800000000000000
-      internalID: -1124985670749811624
+      spriteID: 548d435f728fcbb50800000000000000
+      internalID: 6610431203574339653
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_19
+      name: PavesRonds_19
       rect:
         serializedVersion: 2
         x: 0
@@ -608,14 +608,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cce55a8d7b36e5360800000000000000
-      internalID: 7160270098830548684
+      spriteID: 9a859ecfb1df1ea20800000000000000
+      internalID: 3090029116001966249
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dalles_20
+      name: PavesRonds_20
       rect:
         serializedVersion: 2
         x: 0
@@ -630,8 +630,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1841db6a0c9c0dab0800000000000000
-      internalID: -4985262958230825855
+      spriteID: cae5a05ed5154e600800000000000000
+      internalID: 496611322634067628
       vertices: []
       indices: 
       edges: []
@@ -650,27 +650,27 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Dalles_0: -5620393158903968893
-      Dalles_1: -8641846813675243476
-      Dalles_10: -9207523749722576216
-      Dalles_11: 8359811993360315541
-      Dalles_12: 3098098281486998546
-      Dalles_13: -7985198587662840259
-      Dalles_14: -9072567364661474523
-      Dalles_15: -4034183859990189617
-      Dalles_16: 1001774091939462763
-      Dalles_17: 4288201051488353889
-      Dalles_18: -1124985670749811624
-      Dalles_19: 7160270098830548684
-      Dalles_2: -3869273401951839461
-      Dalles_20: -4985262958230825855
-      Dalles_3: -1321496094605822538
-      Dalles_4: -6274751775408500926
-      Dalles_5: 4959261044396544854
-      Dalles_6: 385452671996458368
-      Dalles_7: 6672144167564496788
-      Dalles_8: 4837485159346275124
-      Dalles_9: -7073654842144379516
+      PavesRonds_0: -1980804292835127912
+      PavesRonds_1: -6575624278181013449
+      PavesRonds_10: -8322051123448217724
+      PavesRonds_11: 4682500037211525513
+      PavesRonds_12: -80037387856058182
+      PavesRonds_13: -8763269842974334555
+      PavesRonds_14: 2225377186318470735
+      PavesRonds_15: -1489821671545960471
+      PavesRonds_16: 1229889706029374337
+      PavesRonds_17: -8821982973903491359
+      PavesRonds_18: 6610431203574339653
+      PavesRonds_19: 3090029116001966249
+      PavesRonds_2: 7021628255016273446
+      PavesRonds_20: 496611322634067628
+      PavesRonds_3: -7767434910420265734
+      PavesRonds_4: -1039187429011080115
+      PavesRonds_5: 4877053608888146436
+      PavesRonds_6: 1213646053910037672
+      PavesRonds_7: -5620273079024048306
+      PavesRonds_8: -6417406209496898515
+      PavesRonds_9: -2964138369001216558
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
