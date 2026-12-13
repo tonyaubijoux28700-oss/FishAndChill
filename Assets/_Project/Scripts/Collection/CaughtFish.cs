@@ -30,6 +30,12 @@ namespace FishAndChill.Collection
         public string EggZone { get; }
         public bool IsEgg => EggZone != null;
 
+        /// <summary>Une bestiole prise à l'épuisette : pour la Dr Hina Teva (<see cref="CritterStudy"/>), ni aquarium ni marchand.</summary>
+        public bool IsCritter => Species != null && Species.Method == CatchMethod.Net;
+
+        /// <summary>Un vrai poisson, pour l'aquarium ou le marchand (ni oeuf, ni bestiole).</summary>
+        public bool IsFish => !IsEgg && !IsCritter;
+
         /// <summary>Identifiant de l'espèce (pratique pour la logique et les tests) ; « oeuf:zone » pour un oeuf.</summary>
         public string SpeciesId => IsEgg ? EggPrefix + EggZone : Species != null ? Species.Id : string.Empty;
 

@@ -227,6 +227,8 @@ namespace FishAndChill.Fishing
                 return;
             }
 
+            if (State == FishingState.BagFull && Time.unscaledTime < _chooseAt) return;
+
             if (State == FishingState.BagFull)
             {
                 int slot = FishingInput.SlotPressedThisFrame();
@@ -256,7 +258,7 @@ namespace FishAndChill.Fishing
             PendingFish = null;
             Finish(released.IsEgg
                 ? $"Tu rends ton oeuf de poisson à l'eau et gardes {kept}."
-                : $"Tu relâches {released.Species.Your()} ({released.SizeCm:0} cm) et gardes {kept}.");
+                : $"Tu relâches {released.Species.Your()} ({FishDisplayScale.SizeText(released.SizeCm)}) et gardes {kept}.");
         }
 
         /// <summary>Sac plein : relâche le poisson qui vient d'être attrapé.</summary>
@@ -844,6 +846,21 @@ namespace FishAndChill.Fishing
             if (_savedByPet) detail = $"Ton compagnon l'a rattrapée de justesse !\n{detail}";
             StartPhase(FishingState.Result, _catchResultSeconds, $"{header}\n{detail}");
             FishCaught?.Invoke(fish, isNew, false);
+        }
+
+        /// <summary>Une bestiole de l'épuisette attend une place dans le sac plein : sa carte reste à gauche pendant le choix.</summary>
+        public event Action<CritterCatch> CritterOffered;
+
+        /// <summary>Avant cet instant, les appuis ne comptent pas (ceux de la remontée de l'épuisette).</summary>
+        private float _chooseAt;
+
+        /// <summary>Sac plein : comme pour un poisson, on choisit quoi relâcher pour garder cette bestiole.</summary>
+        public void OfferCritter(CritterCatch caught)
+        {
+            PendingFish = caught.Critter;
+            _chooseAt = Time.unscaledTime + 0.5f;
+            StartPhase(FishingState.BagFull, 0f, "Sac plein !");
+            CritterOffered?.Invoke(caught);
         }
 
         /// <summary>Un oeuf de poisson est remonté : (oeuf, gardé dans le sac ?).</summary>

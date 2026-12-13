@@ -129,12 +129,22 @@
   revient au ver de terreau. Marchand : onglet **« Leurres »** (type, modèle, effet). Inventaire : touche physique Q
   (A en AZERTY) ou X manette pour changer. Carnet : « Ne mord qu'aux … , hameçon … obligatoire » (ou « Mord à tout,
   surtout aux … » pour les communes), indice même pour les « ??? » ; la bouteille à la mer donne aussi le type.
+- **Bestioles pour la Dr Hina Teva** (`Collection/CritterStudy`, logique pure testée) : une bestiole (`CaughtFish.IsCritter`) prend une
+  place dans le sac. Sac plein : la flaque se ferme et l'écran habituel propose quoi relâcher (`FishingController.OfferCritter`,
+  événement `CritterOffered`, carte à gauche). Ni l'aquarium (`Deposit`), ni le marchand (`FishShop.IsSellable`, « Pour la Dr Teva »)
+  ne les prennent (`CaughtFish.IsFish`) ; le conservateur renvoie au laboratoire. Au laboratoire, `LabBuilding.Talk` les prend
+  toutes d'un coup (après la fin de l'introduction et la pierre à fossile, avant les légendes) : prime par espèce nouvelle
+  (commune 20, peu commune 40, rare 80, épique 160, légendaire 320) avec sa description du carnet, le quart pour une espèce
+  déjà connue, et 250 pièces par zone complète, une seule fois (`ClaimZone` ; zones listées par `World/NetZones`, grotte
+  comprise). Sauvegarde : `CrittersStudied`, `CritterZones`. Quête secondaire « Les bestioles de la Dr Teva »
+  (`QuestCatalog.AddCritters`). Les bestioles notées avant ce système doivent être reprises. Les perles de Chiyo dépendent
+  toujours du carnet, pas de ce qu'on rapporte.
 - **Épuisette (pêche à pied, en cours)** : les casiers à crustacés ont été retirés. Chaque espèce a un **engin**
   (`Collection/CatchMethod` : canne ou épuisette, colonne Engin de la table, `FishSpecies.Method`).
   `PrototypeSetup.CreateOrUpdateZone` range les espèces de la canne dans `FishingZone.Species` (carnet, aquarium,
   demandes des habitants, tirage de la canne) et celles de l'épuisette à part dans `FishingZone.NetSpecies` : 69 espèces
   (crustacés, coquillages, oursins, étoiles, méduses, vers, tortues, grenouille, limule, lamproie), 5 à 10 par zone, de
-  commune à légendaire (les bêtes du large). Elles n'iront pas à l'aquarium. La canne ne les attrape jamais
+  commune à légendaire (les bêtes du large). Elles ne vont pas à l'aquarium : elles sont pour la Dr Hina Teva. La canne ne les attrape jamais
   (`FishingController.Cast`). Le calmar veiné (Kraken) et l'écrevisse signal (Bramafan) restent l'espèce de base de leur
   légende. Dessins validés (`Editor/TidePoolArt`) : l'épuisette, les bulles, la flaque de Mahana et une seule bestiole
   sous l'eau pour toutes les espèces (`Critter`).
@@ -153,11 +163,11 @@
   sa course, coquillages et oursins lents mais marge étroite. Pendant la remontée l'épuisette devient transparente. Sans prise, la flaque se ferme toute seule 2,5 s après la fin (un clic la ferme tout de suite). Dessin du filet (`TidePoolArt.Landing`, 60×60 dans l'eau, 32×32 en icône) : cerceau en D au bord droit devant comme un haveneau, poche à mailles en losange qui se resserrent vers le fond, fourche, long manche en bambou.
   Réussie : une **carte de prise** s'ouvre (`CatchCard.ShowCritter`, la même que pour les poissons : photo et tampon pour une nouvelle
   espèce, record), avec taille (au dixième sous 10 cm), rareté, famille et le nombre de bestioles de la zone au carnet, ou la perle
-  trouvée ; Espace, clic ou A la relâche et ferme la flaque. La bête est notée, le coin à bulles se disperse (`FishingSpots.Deplete`) ; ratée : elle s'échappe et la
+  trouvée ; Espace, clic ou A ferme la flaque ; la bête est dans le sac. La bête est notée, le coin à bulles se disperse (`FishingSpots.Deplete`) ; ratée : elle s'échappe et la
   flaque s'inquiète, on peut retenter tant qu'il reste des coups. Réactions (`CritterBehaviour`) : crustacés, limule,
   grenouille se cachent sous le rocher le plus proche ; céphalopodes presque invisibles, encre puis réapparition
   ailleurs ; coquillages, oursins, étoiles, méduses s'enfouissent sur place ; les autres filent. Prises notées dans le
-  journal (`CatchLog`) puis relâchées ; sans prise, le coin s'épuise (`FishingSpots.Consume`). Échap ou B pour revenir. Les coins
+  journal (`CatchLog`) et rangées dans le sac ; sans prise, le coin s'épuise (`FishingSpots.Consume`). Échap ou B pour revenir. Les coins
   à bulles montrent la grappe de bulles (`FishingSpots._cluster`, `Art/Ambient/Bulles_*`). **Une flaque par zone** (`TidePoolArt.Pool(zone)`, `Art/UI/Epuisette/Flaque_<zone>.png`), chacune avec sa disposition :
   Mahana (lave, corail, herbiers), Annecy (galets, branche noyée, characées, nénuphars), Amazone (racines, feuilles mortes,
   nénuphars géants), Izu (sable noir, colonnes de basalte, varech, pétales), Grande Barrière (coraux branchu, cerveau,
@@ -538,7 +548,7 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   (compteurs de la colonne compris) ; chaque espèce y a son vrai dessin, à l'échelle de sa taille (la bestiole `_netCritter` ne sert
   qu'à défaut). Pas de paliers de pièces sur cette page (les
   récompenses restent celles des poissons) ; indice « Ramasse-la à l'épuisette dans les bulles ! », « Sort la nuit » au
-  lieu de « Mord la nuit », et « notée puis relâchée » au lieu de l'aquarium. Le compteur de l'icône reste celui des poissons.
+  lieu de « Mord la nuit », et « À rapporter à la Dr Hina Teva » ou « Étudiée par la Dr Hina Teva » au lieu de l'aquarium. Le compteur de l'icône reste celui des poissons.
 - Le bouton Play lance toujours `FishingPrototype` (`PlayModeStartScene`), même si une autre scène est ouverte.
 - **Ne pas lancer les tests pendant que l'éditeur entre ou sort du Play mode** : le lanceur de tests plante et
   laisse une scène vide ouverte.

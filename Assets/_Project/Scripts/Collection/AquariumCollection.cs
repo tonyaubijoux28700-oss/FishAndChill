@@ -51,7 +51,7 @@ namespace FishAndChill.Collection
             var biggest = new Dictionary<string, int>();
             for (int slot = 0; slot < bag.Count; slot++)
             {
-                if (bag.Fish[slot].IsEgg) continue;   // l'oeuf reste dans le sac, pour le petit aquarium
+                if (!bag.Fish[slot].IsFish) continue;   // oeufs (petit aquarium) et bestioles (Dr Teva) restent dans le sac
                 string id = bag.Fish[slot].SpeciesId;
                 if (!biggest.TryGetValue(id, out int best) || bag.Fish[slot].SizeCm > bag.Fish[best].SizeCm)
                 {
@@ -78,7 +78,11 @@ namespace FishAndChill.Collection
                 result.NewSpecies.Insert(0, fish);
             }
 
-            result.LeftInBag = bag.Count;
+            foreach (CaughtFish left in bag.Fish)
+            {
+                if (left.IsFish) result.LeftInBag++;
+            }
+
             if (!result.IsEmpty)
             {
                 Changed?.Invoke();

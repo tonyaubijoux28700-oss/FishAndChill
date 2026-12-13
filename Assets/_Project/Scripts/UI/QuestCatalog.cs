@@ -138,6 +138,7 @@ namespace FishAndChill.UI
             var list = new List<QuestEntry>();
             if (progress == null) return list;
             AddChiyo(list, progress, fishing);
+            AddCritters(list, progress);
             AddTreasureHunt(list, progress);
             AddFossils(list, progress);
             return list;
@@ -187,6 +188,41 @@ namespace FishAndChill.UI
                 .Step($"Les bêtes de la grotte   {caveFound} / {caveTotal}", caveTotal > 0 && caveFound >= caveTotal, open)
                 .Step("La méduse immortelle", jelly, open && caveFound >= caveTotal - 1);
             list.Add(chiyo);
+        }
+
+        /// <summary>Les bestioles à rapporter à la Dr Hina Teva, dès qu'on a l'épuisette.</summary>
+        private static void AddCritters(List<QuestEntry> list, PlayerProgress progress)
+        {
+            if (!progress.HasNet) return;
+            CritterStudy study = progress.Critters;
+            int total = 0, studied = 0, zones = 0, complete = 0;
+            Sprite picture = null;
+            foreach (FishingZone zone in NetZones.All())
+            {
+                List<string> ids = NetZones.SpeciesIds(zone);
+                int here = study.CountOf(ids);
+                total += ids.Count;
+                studied += here;
+                zones++;
+                if (here >= ids.Count) complete++;
+                if (picture == null) picture = zone.NetSpecies[0].Species != null ? zone.NetSpecies[0].Species.MiniSprite : null;
+            }
+
+            bool done = total > 0 && studied >= total;
+            var quest = new QuestEntry
+            {
+                Title = "Les bestioles de la Dr Teva",
+                Where = "Laboratoire de Mahana",
+                Picture = picture,
+                Done = done,
+                Note = done ? "Plus une seule petite bête n'a de secret pour elle."
+                    : CritterStudy.HasAny(progress.Bag) ? "Tu as des bestioles dans ton sac : passe la voir au laboratoire."
+                    : "Une prime par nouvelle espèce, et une grosse prime par zone complète.",
+            };
+            quest.Step("Rapporter une première bestiole à la Dr Hina Teva", study.Count > 0)
+                .Step($"Espèces étudiées   {studied} / {total}", done, study.Count > 0)
+                .Step($"Zones complètes   {complete} / {zones}", zones > 0 && complete >= zones, study.Count > 0);
+            list.Add(quest);
         }
 
         /// <summary>La chasse au trésor du cartographe, dès qu'il a donné sa pelle.</summary>

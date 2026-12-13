@@ -1017,12 +1017,12 @@ namespace FishAndChill.UI
             _detailScientific.text = $"{s.ScientificName}  •  {s.Kind.DisplayName()}";
             _description.text = (string.IsNullOrEmpty(s.Description) ? "—" : s.Description) + (_netMode ? string.Empty : FavoriteBaitText(s, true));   // pas d'appât à l'épuisette
             _stats[0].text = $"Prises\n{log.CountOf(s.Id)}";
-            _stats[1].text = $"Record\n{log.BestSizeOf(s.Id):0} cm";
+            _stats[1].text = $"Record\n{FishDisplayScale.SizeText(log.BestSizeOf(s.Id))}";
             _stats[2].text = $"Taille\n{range.x:0} à {range.y:0} cm";
             CaughtFish specimen = _progress != null && _progress.Aquarium != null ? _progress.Aquarium.SpecimenOf(s.Id) : null;
-            _aquarium.text = _netMode ? "Ramassée à l'épuisette, notée puis relâchée"
+            _aquarium.text = _netMode ? (_progress != null && _progress.Critters.IsStudied(s.Id) ? "Étudiée par la Dr Hina Teva" : "À rapporter à la Dr Hina Teva, au laboratoire")
                 : specimen != null ? $"Exposé dans l'aquarium ({specimen.SizeCm:0} cm)" : "Pas encore dans l'aquarium";
-            _aquarium.color = specimen != null ? new Color(0.22f, 0.50f, 0.18f) : InkSoft;
+            _aquarium.color = specimen != null || (_netMode && _progress != null && _progress.Critters.IsStudied(s.Id)) ? new Color(0.22f, 0.50f, 0.18f) : InkSoft;
         }
 
         /// <summary>

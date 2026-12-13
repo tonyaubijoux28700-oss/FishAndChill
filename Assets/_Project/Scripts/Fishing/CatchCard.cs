@@ -204,10 +204,7 @@ namespace FishAndChill.Fishing
 
             string bag = bagCount >= 0 ? $"  (sac {bagCount}/{bagCapacity})" : string.Empty;
             // Sac plein : la carte passe à gauche, la fenêtre du sac s'ouvre à droite pour choisir quoi relâcher.
-            _sideScale = bagFull ? 0.82f : 1f;
-            Vector2 place = bagFull ? new Vector2(-500f, 0f) : Vector2.zero;
-            _panel.anchoredPosition = place;
-            _glow.rectTransform.anchoredPosition = place;
+            PlaceCard(bagFull);
             if (bagFull)
             {
                 _footer.text = "Sac plein ! Relâche une prise pour la garder";
@@ -264,11 +261,16 @@ namespace FishAndChill.Fishing
         }
 
         /// <summary>
-        /// Carte d'une bestiole ramassée à l'épuisette : sa famille à la place du prix (elle est relâchée, jamais vendue), et
-        /// où en est la collection de la zone, ou la <paramref name="pearl"/> trouvée au fond du filet (null sinon).
+        /// Carte d'une bestiole ramassée à l'épuisette : sa famille à la place du prix (elle va à la Dr Hina Teva, pas au
+        /// marchand), et où en est la collection de la zone, ou la perle trouvée au fond du filet. Sac plein : la carte
+        /// passe à gauche, comme pour un poisson.
         /// </summary>
-        public void ShowCritter(CaughtFish critter, bool isNew, float beatenRecord, int found, int total, string pearl)
+        public void ShowCritter(CritterCatch caught, bool bagFull, int bagCount, int bagCapacity)
         {
+            CaughtFish critter = caught.Critter;
+            bool isNew = caught.IsNew;
+            float beatenRecord = caught.BeatenRecord;
+            string pearl = caught.Pearl;
             FishSpecies species = critter.Species;
             Color rarityColor = species.Rarity.DisplayColor();
             bool record = !isNew && beatenRecord > 0f;
@@ -293,17 +295,29 @@ namespace FishAndChill.Fishing
             _value.text = species.Kind.DisplayName();
             _value.color = Color.white;
 
-            _sideScale = 1f;
-            _panel.anchoredPosition = Vector2.zero;
-            _glow.rectTransform.anchoredPosition = Vector2.zero;
+            PlaceCard(bagFull);
+            string bag = $"  (sac {bagCount}/{bagCapacity})";
+            string zone = $"Bestioles d'ici : {caught.Found} / {caught.Total}";
             _footer.text = pearl != null ? $"Dans le filet : {pearl} !"
-                : record ? $"Ancien record : {FishDisplayScale.SizeText(beatenRecord)}"
-                : found >= total ? "Toutes les bestioles d'ici sont au carnet !"
-                : $"Bestioles d'ici au carnet : {found} / {total}";
-            _footer.color = Gold;
-            _hint.text = pearl != null ? "Rapporte-la à Chiyo   •   Espace pour continuer" : "Espace : la relâcher à l'eau";
-            _hint.color = pearl != null ? Color.white : Muted;
+                : bagFull ? "Sac plein ! Relâche une prise pour la garder"
+                : record ? $"Ancien record : {FishDisplayScale.SizeText(beatenRecord)}{bag}"
+                : caught.Studied ? $"La Dr Hina Teva la connaît déjà{bag}"
+                : $"La Dr Hina Teva voudra l'étudier !{bag}";
+            _footer.color = pearl == null && !bagFull && !record && caught.Studied ? Muted : Gold;
+            _hint.text = bagFull ? $"1 à {bagCapacity} : relâcher cette prise du sac   •   Espace : relâcher la nouvelle"
+                : pearl != null ? "Rapporte-la à Chiyo   •   Espace : continuer"
+                : $"{zone}   •   Espace : continuer";
+            _hint.color = bagFull || pearl != null ? Color.white : Muted;
             Celebrate(isNew, record, rarityColor);
+        }
+
+        /// <summary>Au milieu, ou à gauche pendant le choix « sac plein ».</summary>
+        private void PlaceCard(bool bagFull)
+        {
+            _sideScale = bagFull ? 0.82f : 1f;
+            Vector2 place = bagFull ? new Vector2(-500f, 0f) : Vector2.zero;
+            _panel.anchoredPosition = place;
+            _glow.rectTransform.anchoredPosition = place;
         }
 
         /// <summary>Carte d'un oeuf de poisson : il ira dans le petit aquarium de la maison (ou il a glissé, sac plein).</summary>
@@ -333,10 +347,7 @@ namespace FishAndChill.Fishing
 
             // Sac plein : comme pour un poisson, la carte passe à gauche et le sac s'ouvre pour choisir quoi relâcher.
             bool bagFull = !kept;
-            _sideScale = bagFull ? 0.82f : 1f;
-            Vector2 place = bagFull ? new Vector2(-500f, 0f) : Vector2.zero;
-            _panel.anchoredPosition = place;
-            _glow.rectTransform.anchoredPosition = place;
+            PlaceCard(bagFull);
             _footer.text = kept
                 ? $"Pour le petit aquarium de la maison  (sac {bagCount}/{bagCapacity})"
                 : "Sac plein ! Relâche une prise pour le garder";

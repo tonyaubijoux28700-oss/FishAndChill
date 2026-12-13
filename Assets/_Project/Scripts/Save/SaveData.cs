@@ -95,6 +95,10 @@ namespace FishAndChill.Save
         public List<string> Fossils = new List<string>();
         public List<int> FossilCracks = new List<int>();
 
+        // Bestioles étudiées par la Dr Teva, et zones complètes déjà payées.
+        public List<string> CrittersStudied = new List<string>();
+        public List<string> CritterZones = new List<string>();
+
         // Album de cartes : une entrée par carte possédée (exemplaires, dont brillants).
         public List<string> CardIds = new List<string>();
         public List<int> CardCounts = new List<int>();

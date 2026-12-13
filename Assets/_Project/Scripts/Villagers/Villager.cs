@@ -440,7 +440,8 @@ namespace FishAndChill.Villagers
             int before = _aquarium.TotalProgress(out _);
             var lines = new List<string>();
             var names = new List<string>();
-            bool deposited = _progress.Bag.Count > 0;
+            bool deposited = false, critters = CritterStudy.HasAny(_progress.Bag);
+            foreach (CaughtFish carried in _progress.Bag.Fish) deposited |= carried.IsFish;
             bool nightFishNow = false;
             if (deposited)
             {
@@ -462,6 +463,8 @@ namespace FishAndChill.Villagers
                         : "L'autre poisson, garde-le : le marchand t'en donnera un bon prix.");
                 }
             }
+
+            if (critters && IntroQuest.Done) lines.Add("Et ces petites bêtes, dans ton sac ? La Dr Hina Teva, au laboratoire, sera ravie de les étudier.");
 
             int shown = _aquarium.TotalProgress(out int total);
             string bait = IntroQuest.SecondBaitName(_progress);

@@ -113,7 +113,7 @@ namespace FishAndChill.UI
                 rarity = fish.Species.Rarity.DisplayColor();
                 place.Fish.color = sprite != null ? Color.white : fish.Species.PlaceholderColor;
                 place.Name.text = fish.Species.CommonName;
-                place.Details.text = $"{fish.SizeCm:0} cm  •  {fish.Species.Rarity.DisplayName()}";
+                place.Details.text = $"{FishDisplayScale.SizeText(fish.SizeCm)}  •  {fish.Species.Rarity.DisplayName()}";
             }
 
             place.Fish.sprite = sprite;

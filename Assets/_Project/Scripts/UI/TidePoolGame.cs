@@ -15,7 +15,7 @@ namespace FishAndChill.UI
     /// quand elle est rare). L'épuisette suit la souris (ou le stick, ZQSD) avec le retard de l'eau ; bougée vite, elle
     /// inquiète les bêtes proches. Un coup (clic, Espace, A) attrape la bête calme la plus proche sous le cercle (<see cref="NetRules"/>), puis vient la remontée : des anneaux se resserrent sur elle (<see cref="RingQte"/>). Une seule prise par flaque.
     /// Chaque bête réagit selon sa nature : se cacher sous un rocher, filer, s'enfouir, ou lâcher de l'encre. Les prises
-    /// sont montrées sur une carte (<see cref="CatchCard.ShowCritter"/>), notées dans le journal (<see cref="CatchLog"/>) puis relâchées. Échap ou B pour revenir.
+    /// sont montrées sur une carte (<see cref="CatchCard.ShowCritter"/>), notées dans le journal (<see cref="CatchLog"/>) et vont dans le sac, pour la Dr Hina Teva (<see cref="CritterStudy"/>). Échap ou B pour revenir.
     /// </summary>
     public sealed class TidePoolGame : MonoBehaviour
     {
@@ -275,13 +275,17 @@ namespace FishAndChill.UI
             // Une bête prise : le coin se disperse (une seule prise par flaque). Sinon il s'épuise et finira par partir.
             if (_caveZone != null && _won && _progress != null) _progress.CaveDay = Today;   // une prise par jour dans la grotte
             _caveZone = null;
-            if (_chiyoAppears)
-            {
-                _chiyoAppears = false;
-                FindAnyObjectByType<DialogueBox>()?.OpenScript("Chiyo", Villagers.ChiyoEnding.Reveal);
-            }
+            ShowChiyo();
             if (_won) _spotSource?.Deplete(_spotCenter);
             else _spotSource?.Consume(_spotCenter);
+        }
+
+        /// <summary>La méduse immortelle est prise : Chiyo arrive, une fois le choix « sac plein » fait.</summary>
+        private void ShowChiyo()
+        {
+            if (!_chiyoAppears || _fishing.State == FishingState.BagFull) return;
+            _chiyoAppears = false;
+            FindAnyObjectByType<DialogueBox>()?.OpenScript("Chiyo", Villagers.ChiyoEnding.Reveal);
         }
 
         private void SpawnCritters()
@@ -336,6 +340,13 @@ namespace FishAndChill.UI
         {
             if (!IsOpen)
             {
+                if (_fishing != null && _fishing.State == FishingState.BagFull)
+                {
+                    _prompt.gameObject.SetActive(false);
+                    return;
+                }
+
+                ShowChiyo();
                 if (UpdateCave()) return;
                 bool aimed = CanStart && TryFindSpot(out _, out _);
                 _prompt.gameObject.SetActive(aimed);
@@ -406,7 +417,7 @@ namespace FishAndChill.UI
             DrawNet();
         }
 
-        /// <summary>La carte de la bête ramassée : Espace, clic, A (ou Échap, B) la relâche et referme la flaque.</summary>
+        /// <summary>La carte de la bête ramassée : Espace, clic, A (ou Échap, B) referme la flaque.</summary>
         private void UpdateCard(float dt, Keyboard k, Gamepad g)
         {
             _card.Animate(dt);
@@ -538,9 +549,19 @@ namespace FishAndChill.UI
                 _fishing.CatchLog.Register(c.Species.Id, size);
                 string pearl = FindPearl();
                 CountZone(out int found, out int total);
+                var caught = new CritterCatch(new CaughtFish(c.Species, size), first, beaten, found, total, pearl,
+                    _progress != null && _progress.Critters.IsStudied(c.Species.Id));
+                if (_progress != null && !_progress.Bag.TryAdd(caught.Critter))
+                {
+                    // Sac plein : la flaque se ferme et on choisit quoi relâcher, comme pour un poisson.
+                    _fishing.OfferCritter(caught);
+                    Close();
+                    return;
+                }
+
                 Say(_caveZone != null ? "La flaque se calme jusqu'à demain." : "Les bulles se dispersent.");
                 _cardAge = 0f;
-                _card.ShowCritter(new CaughtFish(c.Species, size), first, beaten, found, total, pearl);
+                _card.ShowCritter(caught, false, _progress != null ? _progress.Bag.Count : 0, _progress != null ? _progress.Bag.Capacity : 0);
                 return;
             }
 

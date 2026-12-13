@@ -58,6 +58,9 @@ namespace FishAndChill.Collection
         /// <summary>Le collier de Chiyo : une perle par zone dont toutes les bestioles sont au carnet.</summary>
         public PearlNecklace Pearls { get; } = new PearlNecklace();
 
+        /// <summary>Les bestioles de l'épuisette rapportées à la Dr Hina Teva.</summary>
+        public CritterStudy Critters { get; } = new CritterStudy();
+
         /// <summary>La chasse au trésor du cartographe : pelle, cartes, coffres déterrés.</summary>
         public TreasureHunt Treasures { get; } = new TreasureHunt();
 
@@ -139,6 +142,7 @@ namespace FishAndChill.Collection
             Pearls.Changed += RaiseChanged;   // perle trouvée ou enfilée : l'interface et la sauvegarde suivent
             Treasures.Changed += RaiseChanged;
             Fossils.Changed += RaiseChanged;
+            Critters.Changed += RaiseChanged;
             Cards.Changed += RaiseChanged;
             if (_baitCatalog != null && _baitCatalog.Default != null)
             {

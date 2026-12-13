@@ -165,7 +165,12 @@ namespace FishAndChill.Save
                         _species[entry.Species.Id] = entry.Species;
                     }
                 }
+
+                AddNetSpecies(zone);   // une bestiole peut attendre dans le sac
             }
+
+            World.CaveBuilding cave = FindAnyObjectByType<World.CaveBuilding>(FindObjectsInactive.Include);
+            if (cave != null) AddNetSpecies(cave.Zone);
 
             _progress.EnsureCreated();
             if (!InGame)
@@ -262,6 +267,15 @@ namespace FishAndChill.Save
             _timer = _saveDelay;
         }
 
+        private void AddNetSpecies(FishingZone zone)
+        {
+            if (zone == null) return;
+            foreach (FishingZone.SpeciesEntry entry in zone.NetSpecies)
+            {
+                if (entry.Species != null) _species[entry.Species.Id] = entry.Species;
+            }
+        }
+
         /// <summary>Écrit la sauvegarde maintenant.</summary>
         public void Save()
         {
@@ -282,6 +296,8 @@ namespace FishAndChill.Save
             data.HasNet = _progress.HasNet;
             data.PearlsFound = new List<string>(_progress.Pearls.Found);
             data.PearlsThreaded = new List<string>(_progress.Pearls.Threaded);
+            data.CrittersStudied = new List<string>(_progress.Critters.Studied);
+            data.CritterZones = new List<string>(_progress.Critters.RewardedZones);
             data.HasShovel = _progress.Treasures.HasShovel;
             data.TreasureMaps = new List<string>(_progress.Treasures.Maps);
             data.TreasuresDug = new List<string>(_progress.Treasures.Dug);
@@ -444,6 +460,7 @@ namespace FishAndChill.Save
             _progress.Pets.Load(data.Pets, data.EquippedPet);
             _progress.RestoreNet(data.HasNet);
             _progress.Pearls.Restore(data.PearlsFound, data.PearlsThreaded);
+            _progress.Critters.Restore(data.CrittersStudied, data.CritterZones);
             _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
             _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.FossilRockDay, data.Fossils, data.FossilCracks);
             _progress.Cards.Restore(data.CardIds, data.CardCounts, data.CardShiny);

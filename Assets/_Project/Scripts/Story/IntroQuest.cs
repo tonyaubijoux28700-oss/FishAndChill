@@ -151,7 +151,7 @@ namespace FishAndChill.Story
             {
                 foreach (CaughtFish fish in progress.Bag.Fish)
                 {
-                    if (fish != null && fish.Species != null && !progress.Aquarium.Contains(fish.Species.Id)) return Goal.Curator;
+                    if (fish != null && fish.IsFish && fish.Species != null && !progress.Aquarium.Contains(fish.Species.Id)) return Goal.Curator;
                 }
 
                 return Goal.None;

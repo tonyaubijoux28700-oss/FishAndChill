@@ -424,6 +424,7 @@ namespace FishAndChill.World
                 return;
             }
 
+            _metBefore |= Story.IntroQuest.Done;   // partie rechargée : elle te connaît déjà
             Collection.FossilHunt fossils = _progress != null ? _progress.Fossils : null;
             if (fossils != null && _dig != null && (fossils.Step == Collection.FossilStep.Stone || fossils.Step == Collection.FossilStep.Brush))
             {
@@ -434,9 +435,26 @@ namespace FishAndChill.World
                 return;
             }
 
+            System.Collections.Generic.List<string> critterLines = CritterLines();
+            if (critterLines != null)
+            {
+                if (!_metBefore) critterLines.InsertRange(0, FirstMeeting);
+                _metBefore = true;
+                _lines = critterLines.ToArray();
+                OpenDialog();
+                return;
+            }
+
             string[] legendLines = LegendLines();
             _lines = !_metBefore ? FirstMeeting
                 : legendLines ?? new[] { LaterMeetings[Random.Range(0, LaterMeetings.Length)] };
+            if (_metBefore && _progress != null && _progress.HasNet && _progress.Critters.Count == 0)
+            {
+                // Elle n'a encore rien reçu : elle dit ce qu'elle cherche.
+                var more = new System.Collections.Generic.List<string>(_lines) { "Au fait, cette épuisette... Si tu ramasses des petites bêtes, apporte-les-moi ! Je paie une prime pour chaque nouvelle espèce." };
+                _lines = more.ToArray();
+            }
+
             _metBefore = true;
             OpenDialog();
         }
@@ -455,6 +473,50 @@ namespace FishAndChill.World
                 "(Quête terminée : Le secret de Marco.)",
             };
             OpenDialog();
+        }
+
+        /// <summary>
+        /// Les bestioles du sac : elle les prend toutes, paie les nouvelles et dit un mot de chacune. Null s'il n'y en a pas.
+        /// </summary>
+        private System.Collections.Generic.List<string> CritterLines()
+        {
+            if (_progress == null || !Collection.CritterStudy.HasAny(_progress.Bag)) return null;
+            Collection.CritterStudy study = _progress.Critters;
+            bool firstTime = study.Count == 0;
+            Collection.CritterStudy.Delivery delivery = study.Deliver(_progress.Bag, _progress.Wallet);
+            var lines = new System.Collections.Generic.List<string>();
+            if (firstTime)
+            {
+                lines.Add("Oh, mais qu'est-ce que tu m'apportes là ? Des petites bêtes ramassées à l'épuisette ! Tout le monde ne jure que par les poissons, personne ne pense à elles.");
+                lines.Add("Je les étudie, je les dessine, puis je les rends à la mer. Et le laboratoire te verse une prime pour chaque espèce que je n'ai pas encore vue.");
+            }
+
+            foreach (Collection.CaughtFish critter in delivery.New)
+            {
+                Collection.FishSpecies species = critter.Species;
+                lines.Add($"{species.CommonName} ! {species.Description}\n(Prime : +{Collection.CritterStudy.NewReward(species.Rarity)} pièces)");
+            }
+
+            if (delivery.Known.Count > 0)
+            {
+                lines.Add((delivery.Known.Count == 1 ? $"{delivery.Known[0].Species.CommonName}... Je connais déjà, mais ça me permet de comparer les tailles."
+                    : $"Et {delivery.Known.Count} bêtes que je connais déjà. Parfait, ça me permet de comparer les tailles.") + $"\n(+{delivery.KnownCoins} pièces)");
+            }
+
+            int total = 0, studied = 0;
+            foreach (FishingZone zone in NetZones.All())
+            {
+                System.Collections.Generic.List<string> ids = NetZones.SpeciesIds(zone);
+                total += ids.Count;
+                studied += study.CountOf(ids);
+                if (study.ClaimZone(zone.Id, ids, _progress.Wallet))
+                {
+                    lines.Add($"Attends, mais... c'était la dernière ! J'ai étudié toutes les bestioles de « {zone.DisplayName} » grâce à toi.\n(Zone complète : +{Collection.CritterStudy.ZoneReward} pièces)");
+                }
+            }
+
+            if (delivery.New.Count > 0) lines.Add($"Ça nous fait {studied} espèce{(studied > 1 ? "s" : string.Empty)} sur {total}. Reviens me voir dès que tu en as d'autres !");
+            return lines;
         }
 
         private void OpenDialog()

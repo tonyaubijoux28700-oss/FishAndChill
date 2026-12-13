@@ -476,6 +476,12 @@ namespace FishAndChill.UI
                 return 0;
             }
 
+            if (fish.IsCritter)
+            {
+                Say("« Ça gigote, ces bêtes-là ! Porte-la plutôt à la Dr Teva, au laboratoire. »", Gold);
+                return 0;
+            }
+
             int earned = FishShop.Sell(bag, slot, _progress.Wallet, _progress.Aquarium, _progress.SellFactor);
             if (earned > 0)
             {
@@ -835,11 +841,11 @@ namespace FishAndChill.UI
 
                 row.Picture.gameObject.SetActive(true);
                 row.Picture.sprite = fish.Species.Sprite;
-                row.Label.text = $"{i + 1}.   {fish.Species.CommonName}  —  {fish.SizeCm:0} cm";
+                row.Label.text = $"{i + 1}.   {fish.Species.CommonName}  —  {FishDisplayScale.SizeText(fish.SizeCm)}";
                 row.Label.color = Color.white;
 
                 bool sellable = FishShop.IsSellable(bag.Fish, i, _progress.Aquarium);
-                row.Price.text = sellable ? $"{FishShop.PriceOf(fish, _progress.SellFactor)} pièces" : "Pour l'aquarium";
+                row.Price.text = sellable ? $"{FishShop.PriceOf(fish, _progress.SellFactor)} pièces" : fish.IsCritter ? "Pour la Dr Teva" : "Pour l'aquarium";
                 row.Price.color = sellable ? Gold : Muted;
             }
         }
