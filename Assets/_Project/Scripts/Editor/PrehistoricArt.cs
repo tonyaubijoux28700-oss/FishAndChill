@@ -16,7 +16,7 @@ namespace FishAndChill.Editor
         {
             "leedsichthys-problematicus", "xiphactinus-audax", "otodus-megalodon", "helicoprion-bessonowi", "redlichia-chinensis",
             "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "stupendemys-geographica", "dactylioceras-commune",
-            TaniwhasaurusId, StenopterygiusId, KronosaurusId,
+            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId,
         };
 
         /// <summary>Nombre de morceaux de fossile à trouver pour reconstituer l'espèce.</summary>
@@ -105,6 +105,7 @@ namespace FishAndChill.Editor
                 case TaniwhasaurusId: return Taniwhasaurus();
                 case StenopterygiusId: return Stenopterygius();
                 case KronosaurusId: return Kronosaurus();
+                case BasilosaurusId: return Basilosaurus();
                 default: return null;
             }
         }
@@ -1693,6 +1694,7 @@ namespace FishAndChill.Editor
             else if (id == TaniwhasaurusId) slab = TaniwhasaurusSlab();
             else if (id == StenopterygiusId) slab = StenopterygiusSlab();
             else if (id == KronosaurusId) slab = KronosaurusSlab();
+            else if (id == BasilosaurusId) slab = BasilosaurusSlab();
             else if (fish != null) slab = FishSlab(fish);
             else
             {

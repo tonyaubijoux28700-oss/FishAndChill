@@ -360,7 +360,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>La colonne, ses apophyses et les côtes, le long de la ligne du corps ; <paramref name="fluke"/> dresse celles du bout de la queue.</summary>
-        private static void SpineBones(Color[,] p, List<SpinePoint> spine, Vector2 shift, float ribsFrom, float ribsTo, bool fluke)
+        private static void SpineBones(Color[,] p, List<SpinePoint> spine, Vector2 shift, float ribsFrom, float ribsTo, bool fluke, float chevrons = 1f, float stretch = 1f)
         {
             Color shadow = Darker(BoneColor, 0.62f);
             float total = spine[spine.Count - 1].Length, next = 3f;
@@ -368,12 +368,15 @@ namespace FishAndChill.Editor
             {
                 if (point.Length < next) continue;
                 float s = point.Length / total, size = Mathf.Clamp(point.Half * 0.2f, 1f, 3.2f);
-                next = point.Length + size * 2f + 1.2f;
+                next = point.Length + size * stretch * 2f + 1.2f;
                 Vector2 up = new Vector2(-point.Along.y, point.Along.x), at = point.At + shift + up * point.Half * 0.28f;
                 // Les apophyses : en haut partout, en bas sous la queue ; dressées au bout pour porter la nageoire.
                 float crest = point.Half * 0.52f + (fluke && s > 0.05f && s < 0.17f ? 7f : 0f);
                 ThickBone(p, at + up * size, at + up * (size + crest) - point.Along * crest * 0.4f, size > 2f ? 0.9f : 0.5f, shadow);
-                if (s < ribsFrom) ThickBone(p, at - up * size, at - up * (size + point.Half * 0.6f) - point.Along * point.Half * 0.35f, 0.5f, shadow);
+                if (s < ribsFrom)
+                {
+                    if (s < chevrons) ThickBone(p, at - up * size, at - up * (size + point.Half * 0.6f) - point.Along * point.Half * 0.35f, 0.5f, shadow);
+                }
                 else if (s < ribsTo)
                 {
                     // La côte : un arc qui descend en s'enroulant vers la queue.
@@ -389,12 +392,12 @@ namespace FishAndChill.Editor
                 }
 
                 // La vertèbre, en bobine : bords clairs, taille creusée.
-                for (float a = -size; a <= size; a += 0.4f)
+                for (float a = -size * stretch; a <= size * stretch; a += 0.4f)
                 for (float b = -size * 0.85f; b <= size * 0.85f; b += 0.4f)
                 {
                     Vector2 q = at + point.Along * a + up * b;
                     Color c = Color.Lerp(BoneColor, BoneLight, Mathf.Clamp01(b / size + 0.3f));
-                    if (Mathf.Abs(a) > size - 0.8f) c = Shade(BoneLight, 1.2f);
+                    if (Mathf.Abs(a) > size * stretch - 0.8f) c = Shade(BoneLight, 1.2f);
                     if (OnSlab(p, Mathf.RoundToInt(q.x), Mathf.RoundToInt(q.y))) Dot(p, q, c);
                 }
             }
