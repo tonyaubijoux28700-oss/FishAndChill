@@ -432,39 +432,44 @@ namespace FishAndChill.Villagers
 
         /// <summary>
         /// Le conservateur : il installe les nouvelles espèces du sac dans leurs bassins, puis dit où en est l'aquarium ;
-        /// pendant la quête « Introduction » (<see cref="IntroQuest"/>), il guide le pêcheur étape par étape.
+        /// pendant la quête « Introduction » (<see cref="IntroQuest"/>), il guide le pêcheur étape par étape. La quête passe
+        /// avant le sac, sauf au tout début, quand rapporter des espèces est justement la quête.
         /// </summary>
         private void CuratorLines(List<string> pages, bool firstMeeting)
         {
             int need = IntroQuest.Species;
             int before = _aquarium.TotalProgress(out _);
-            var lines = new List<string>();
+            bool questFirst = (IntroQuest.Active && before >= need) || (IntroQuest.Done && !IntroQuest.KeyGiven);
+            var lines = new List<string>();   // la quête
+            var sack = new List<string>();    // les espèces du sac
             var names = new List<string>();
             bool deposited = false, critters = CritterStudy.HasAny(_progress.Bag);
             foreach (CaughtFish carried in _progress.Bag.Fish) deposited |= carried.IsFish;
-            bool nightFishNow = false;
+            bool nightFishNow = false, nightFishWanted = IntroQuest.Active && IntroQuest.BaitBought && IntroQuest.NightFishAsked;
             if (deposited)
             {
                 DepositResult result = _aquarium.Deposit();
+                FishSpecies single = null;
                 foreach (CaughtFish fish in result.NewSpecies)
                 {
-                    if (fish.Species != null) names.Add(fish.Species.CommonName);
-                    if (fish.Species != null && fish.Species.Id == IntroQuest.NightFish) nightFishNow = true;
+                    if (fish.Species == null) continue;
+                    if (questFirst && nightFishWanted && fish.Species.Id == IntroQuest.NightFish) nightFishNow = true;   // annoncé par la quête, pas deux fois
+                    else { names.Add(fish.Species.CommonName); single = fish.Species; }
                 }
 
-                if (names.Count == 1) lines.Add($"Oh ! Une nouvelle espèce : {result.NewSpecies[0].Species.Definite()}. Je l'installe tout de suite dans son bassin.");
-                else if (names.Count > 1) lines.Add($"{names.Count} nouvelles espèces ! {string.Join(", ", names)}. Je les installe tout de suite dans leurs bassins.");
-                else lines.Add("Hmm... Toutes ces espèces sont déjà dans nos bassins.");
+                if (names.Count == 1) sack.Add($"Oh ! Une nouvelle espèce : {single.Definite()}. Je l'installe tout de suite dans son bassin.");
+                else if (names.Count > 1) sack.Add($"{names.Count} nouvelles espèces ! {string.Join(", ", names)}. Je les installe tout de suite dans leurs bassins.");
+                else if (!nightFishNow) sack.Add("Hmm... Toutes ces espèces sont déjà dans nos bassins.");
 
                 if (result.LeftInBag > 0)
                 {
-                    lines.Add(result.LeftInBag > 1
+                    sack.Add(result.LeftInBag > 1
                         ? $"Les {result.LeftInBag} autres poissons, garde-les : le marchand t'en donnera un bon prix."
                         : "L'autre poisson, garde-le : le marchand t'en donnera un bon prix.");
                 }
             }
 
-            if (critters && IntroQuest.Done) lines.Add("Et ces petites bêtes, dans ton sac ? La Dr Hina Teva, au laboratoire, sera ravie de les étudier.");
+            if (critters && IntroQuest.Done) sack.Add("Et ces petites bêtes, dans ton sac ? La Dr Hina Teva, au laboratoire, sera ravie de les étudier.");
 
             int shown = _aquarium.TotalProgress(out int total);
             string bait = IntroQuest.SecondBaitName(_progress);
@@ -501,9 +506,8 @@ namespace FishAndChill.Villagers
                 }
                 else if (nightFishNow)
                 {
-                    // Étape 4 réussie : il a trouvé l'info dans son carnet (pas deux fois « nouvelle espèce »).
-                    if (names.Count == 1) lines.RemoveAt(0);
-                    lines.Insert(0, "Le mérou paon ! Regarde-le, on dirait qu'il a toujours vécu dans ce bassin.");
+                    // Étape 4 réussie : il a trouvé l'info dans son carnet.
+                    lines.Add("Le mérou paon ! Regarde-le, on dirait qu'il a toujours vécu dans ce bassin.");
                     lines.Add("Tu as compris le secret : chaque poisson a ses habitudes. Ton carnet sera ton meilleur allié.");
                     AskGranny(lines);
                 }
@@ -565,6 +569,13 @@ namespace FishAndChill.Villagers
                 lines.Add(shown >= total
                     ? "Et voilà... L'aquarium est complet. Toutes les espèces du monde, ici, à Mahana. Merci."
                     : $"L'aquarium compte maintenant {shown} espèces sur {total}.");
+            }
+
+            if (!questFirst) lines.InsertRange(0, sack);
+            else if (sack.Count > 0)
+            {
+                if (names.Count > 0 || (deposited && !nightFishNow)) lines.Add("Bon, voyons maintenant ce que tu as dans ton sac...");
+                lines.AddRange(sack);
             }
 
             if (lines.Count == 0) return;
