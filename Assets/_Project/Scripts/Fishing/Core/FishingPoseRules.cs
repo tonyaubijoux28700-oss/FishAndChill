@@ -14,6 +14,9 @@ namespace FishAndChill.Fishing
         /// <summary>Durée d'une image de moulinet, en secondes.</summary>
         public const float ReelFrame = 0.12f;
 
+        /// <summary>Joie gardée une fois la carte de prise refermée, en secondes : juste de quoi l'apercevoir.</summary>
+        public const float CheerAfterCard = 0.35f;
+
         public static FishingPose For(FishingState state, float castProgress, float time, bool cheering)
         {
             switch (state)

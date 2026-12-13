@@ -285,10 +285,16 @@ namespace FishAndChill.Fishing
             _splashes.Update(Time.deltaTime);
 
             // La pose du pêcheur suit le moment de la pêche (bras levé, canne tenue, moulinet, joie).
-            // La carte de prise cache le pêcheur : il garde sa joie un instant après l'avoir refermée (sauf s'il repart).
+            // La carte de prise cache le pêcheur : il garde sa joie un court instant après l'avoir refermée (sauf si on touche une direction).
+            bool walking = _playerMovement != null && (_playerMovement.IsMoving || _playerMovement.LastInput != Vector2.zero);
+            if (walking)
+            {
+                _cheering = false;
+            }
+
             if (state == FishingState.Idle && _cheering)
             {
-                _cheerTimer = 1.2f;
+                _cheerTimer = FishingPoseRules.CheerAfterCard;
             }
 
             if (state == FishingState.Idle || state == FishingState.Casting)
@@ -296,7 +302,7 @@ namespace FishAndChill.Fishing
                 _cheering = false;
             }
 
-            _cheerTimer = state == FishingState.Idle && (_playerMovement == null || !_playerMovement.IsMoving) ? _cheerTimer - Time.deltaTime : 0f;
+            _cheerTimer = state == FishingState.Idle && !walking ? _cheerTimer - Time.deltaTime : 0f;
             if (_playerAnimator != null)
             {
                 _playerAnimator.Pose = _cheerTimer > 0f ? FishingPose.Cheer : FishingPoseRules.For(state, _controller.PhaseProgress, Time.time, _cheering);
