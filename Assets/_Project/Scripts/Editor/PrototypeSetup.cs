@@ -888,6 +888,7 @@ namespace FishAndChill.Editor
 
             // Quête des fossiles : marteau de Marco, rocher de la tempête, fouille au laboratoire.
             FossilSetup.Install(partie, skin);
+            PrehistoricSetup.Install(fishIndex);
 
             // Magasin de cartes, en haut de l'île : catalogue des cartes, boosters et leur ouverture.
             CardSetup.Install(partie, movement, progress, skin);

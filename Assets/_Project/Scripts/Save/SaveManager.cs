@@ -314,6 +314,8 @@ namespace FishAndChill.Save
                 data.FossilCracks.Add(fossil.Value);
             }
 
+            data.RevivedFossils.AddRange(_progress.Fossils.Revived);
+
             foreach (string id in _progress.Cards.Ids)
             {
                 data.CardIds.Add(id);
@@ -466,7 +468,7 @@ namespace FishAndChill.Save
             _progress.Critters.Restore(data.CrittersStudied, data.CritterZones, data.CritterJar);
             _progress.Lantern.Restore(data.HasLantern, data.Fireflies);
             _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
-            _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.FossilRockDay, data.Fossils, data.FossilCracks);
+            _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.FossilRockDay, data.Fossils, data.FossilCracks, data.RevivedFossils);
             _progress.Cards.Restore(data.CardIds, data.CardCounts, data.CardShiny);
             _progress.CaveDay = data.CaveDay;
             _progress.HomeTank.Restore(data.TankSpecies, data.TankEggZone, data.TankEggDay, data.TankFedDays, data.TankLastFedDay);

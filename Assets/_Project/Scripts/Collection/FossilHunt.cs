@@ -33,6 +33,7 @@ namespace FishAndChill.Collection
         public const string FirstZone = "IleMahana";
 
         private readonly Dictionary<string, int> _cleaned = new Dictionary<string, int>();
+        private readonly HashSet<string> _revived = new HashSet<string>();
 
         public event Action Changed;
 
@@ -47,8 +48,43 @@ namespace FishAndChill.Collection
         public bool HasHammer => Step >= FossilStep.Hammer;
         public bool HasBrush => Step >= FossilStep.Brush;
 
-        /// <summary>Fossiles dégagés, et leurs fissures (0 : intact).</summary>
+        /// <summary>Morceaux de fossile dégagés (<see cref="PieceKey"/>), et leurs fissures (0 : intact).</summary>
         public IReadOnlyDictionary<string, int> Cleaned => _cleaned;
+
+        /// <summary>Espèces ranimées.</summary>
+        public IReadOnlyCollection<string> Revived => _revived;
+
+        /// <summary>Le nom d'un morceau (à partir de 1) : celui de l'espèce si son fossile est d'un seul tenant, sinon « espèce#2 ».</summary>
+        public static string PieceKey(string speciesId, int piece, int pieces) => pieces <= 1 ? speciesId : $"{speciesId}#{piece}";
+
+        public bool HasPiece(string speciesId, int piece, int pieces) => _cleaned.ContainsKey(PieceKey(speciesId, piece, pieces));
+
+        /// <summary>Nombre de morceaux dégagés d'une espèce dont le fossile en compte <paramref name="pieces"/>.</summary>
+        public int FoundPieces(string speciesId, int pieces)
+        {
+            int found = 0;
+            for (int i = 1; i <= pieces; i++) if (HasPiece(speciesId, i, pieces)) found++;
+            return found;
+        }
+
+        /// <summary>Range un morceau dégagé. Faux s'il n'existe pas ou si on l'a déjà.</summary>
+        public bool AddPiece(string speciesId, int piece, int pieces, int cracks)
+        {
+            if (piece < 1 || piece > pieces || HasPiece(speciesId, piece, pieces)) return false;
+            _cleaned[PieceKey(speciesId, piece, pieces)] = Math.Max(0, cracks);
+            Changed?.Invoke();
+            return true;
+        }
+
+        public bool IsRevived(string speciesId) => _revived.Contains(speciesId);
+
+        /// <summary>Ranime une espèce : il faut tous ses morceaux, et une seule fois.</summary>
+        public bool Revive(string speciesId, int pieces)
+        {
+            if (FoundPieces(speciesId, pieces) < pieces || !_revived.Add(speciesId)) return false;
+            Changed?.Invoke();
+            return true;
+        }
 
         public bool FindHammer(int day)
         {
@@ -99,7 +135,7 @@ namespace FishAndChill.Collection
         }
 
         /// <summary>Chargement d'une partie.</summary>
-        public void Restore(int step, int hammerDay, int rockDay, IList<string> fossils, IList<int> cracks)
+        public void Restore(int step, int hammerDay, int rockDay, IList<string> fossils, IList<int> cracks, IEnumerable<string> revived = null)
         {
             Step = Enum.IsDefined(typeof(FossilStep), step) ? (FossilStep)step : FossilStep.Start;
             HammerDay = hammerDay;
@@ -109,6 +145,9 @@ namespace FishAndChill.Collection
             {
                 if (!string.IsNullOrEmpty(fossils[i])) _cleaned[fossils[i]] = cracks != null && i < cracks.Count ? Math.Max(0, cracks[i]) : 0;
             }
+
+            _revived.Clear();
+            if (revived != null) _revived.UnionWith(revived);
 
             Changed?.Invoke();
         }

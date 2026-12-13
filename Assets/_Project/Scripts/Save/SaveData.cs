@@ -94,6 +94,7 @@ namespace FishAndChill.Save
         public int FossilRockDay = -1;
         public List<string> Fossils = new List<string>();
         public List<int> FossilCracks = new List<int>();
+        public List<string> RevivedFossils = new List<string>();
 
         // Bestioles étudiées par la Dr Teva, et zones complètes déjà payées.
         public List<string> CrittersStudied = new List<string>();

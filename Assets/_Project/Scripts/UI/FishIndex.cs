@@ -103,6 +103,9 @@ namespace FishAndChill.UI
             }
         }
 
+        [SerializeField, Tooltip("Les bêtes de la page Préhistoire (Data/Prehistoire/).")]
+        private PrehistoricSpecies[] _prehistoric = new PrehistoricSpecies[0];
+
         [SerializeField] private FishingController _fishing;
 
         [SerializeField, Tooltip("Aquarium (espèces exposées) et porte-monnaie (récompenses).")]
@@ -159,9 +162,13 @@ namespace FishAndChill.UI
         private readonly List<MilestoneView> _milestones = new List<MilestoneView>();
         private readonly List<List<FishSpecies>> _zoneSpecies = new List<List<FishSpecies>>();
         private readonly List<List<FishSpecies>> _netZoneSpecies = new List<List<FishSpecies>>();
-        private bool _netMode;
+        private IndexTab _tab = IndexTab.Fish;
         private Image _fishTab;
         private Image _netTab;
+        private Image _prehistoryTab;
+        private PrehistoryPage _prehistory;
+        private RectTransform _leftSpecies;    // le contenu des pages Poissons et Épuisette, caché sur la page Préhistoire
+        private RectTransform _rightSpecies;
         private SpeciesIndex _index;
         private Text _badge;
         private GameObject _window;
@@ -212,12 +219,26 @@ namespace FishAndChill.UI
         private CatchLog Log => _fishing != null ? _fishing.CatchLog : null;
 
         /// <summary>Les listes par zone de la page affichée : poissons de la canne, ou bêtes de l'épuisette.</summary>
-        private List<List<FishSpecies>> Lists => _netMode ? _netZoneSpecies : _zoneSpecies;
+        private List<List<FishSpecies>> Lists => NetMode ? _netZoneSpecies : _zoneSpecies;
 
         private List<FishSpecies> Current => Lists.Count > _zone ? Lists[_zone] : new List<FishSpecies>();
 
-        /// <summary>La page Épuisette est-elle affichée ?</summary>
-        public bool NetMode => _netMode;
+        /// <summary>La page affichée.</summary>
+        public IndexTab Tab => _tab;
+
+        private bool NetMode => _tab == IndexTab.Net;
+
+        private bool PrehistoryMode => _tab == IndexTab.Prehistory;
+
+        /// <summary>L'onglet Préhistoire apparaît quand on a trouvé le marteau de Marco.</summary>
+        private bool PrehistoryUnlocked => _prehistoric.Length > 0 && _progress != null && _progress.Fossils.HasHammer;
+
+        private string ZoneId(int zone) => zone >= 0 && zone < _zones.Length && _zones[zone] != null ? _zones[zone].Id : null;
+
+        /// <summary>Nombre de cases de la page affichée, et leur nombre par rangée.</summary>
+        private int EntryCount => PrehistoryMode ? _prehistory.Count(ZoneId(_zone)) : Current.Count;
+
+        private int EntryColumns => PrehistoryMode ? 1 : Columns;
 
         private void Start()
         {
@@ -304,7 +325,7 @@ namespace FishAndChill.UI
 
                 if (SwitchPressedThisFrame())
                 {
-                    SetNetMode(!_netMode);
+                    ShowTab(NextTab());
                 }
 
                 int zoneStep = ZoneStepThisFrame();
@@ -313,16 +334,16 @@ namespace FishAndChill.UI
                 {
                     // Dans la colonne : Haut / Bas changent de zone, Droite ou Entrée passent à la grille des espèces.
                     if (dy != 0) zoneStep = -dy;
-                    if ((dx > 0 || IndexInput.ConfirmPressedThisFrame()) && Current.Count > 0) FocusZoneList(false);
+                    if ((dx > 0 || IndexInput.ConfirmPressedThisFrame()) && EntryCount > 0) FocusZoneList(false);
                 }
-                else if (dx < 0 && _selected % Columns == 0)
+                else if (dx < 0 && _selected % EntryColumns == 0)
                 {
                     // Gauche depuis la première colonne de la grille : retour à la liste des zones.
                     FocusZoneList(true);
                 }
                 else if (dx != 0 || dy != 0)
                 {
-                    Select(SpeciesIndex.Move(_selected, dx, -dy, Columns, Current.Count));
+                    Select(SpeciesIndex.Move(_selected, dx, -dy, EntryColumns, EntryCount));
                 }
 
                 if (zoneStep != 0 && ZoneCount > 1)
@@ -388,7 +409,8 @@ namespace FishAndChill.UI
                 }
             }
 
-            for (int i = 0; i < _cells.Count; i++)
+            if (PrehistoryMode) _hoverCell = _prehistory.CardAt(screen);
+            for (int i = 0; !PrehistoryMode && i < _cells.Count; i++)
             {
                 if (Over(_cells[i].Frame.rectTransform, screen))
                 {
@@ -397,7 +419,7 @@ namespace FishAndChill.UI
                 }
             }
 
-            _hoverArrow = Over(_prevArrow != null && _prevArrow.enabled ? _prevArrow.rectTransform : null, screen) ? -1
+            _hoverArrow = PrehistoryMode ? 0 : Over(_prevArrow != null && _prevArrow.enabled ? _prevArrow.rectTransform : null, screen) ? -1
                 : Over(_nextArrow != null && _nextArrow.enabled ? _nextArrow.rectTransform : null, screen) ? 1 : 0;
 
             float wheel = mouse.scroll.ReadValue().y;
@@ -410,7 +432,7 @@ namespace FishAndChill.UI
                     float max = ZoneListScroll.MaxOffset(ZoneCount, ZoneRowHeight, ZoneRowGap, _zoneViewHeight);
                     _zoneScrollTarget = Mathf.Clamp(_zoneScrollTarget + step * (ZoneRowHeight + ZoneRowGap), 0f, max);
                 }
-                else if (Over(_bookRect, screen) && Current.Count > PerPage)
+                else if (!PrehistoryMode && Over(_bookRect, screen) && Current.Count > PerPage)
                 {
                     StepPage(step);
                 }
@@ -423,11 +445,15 @@ namespace FishAndChill.UI
 
             if (Over(_fishTab != null ? _fishTab.rectTransform : null, screen))
             {
-                SetNetMode(false);
+                ShowTab(IndexTab.Fish);
             }
             else if (Over(_netTab != null ? _netTab.rectTransform : null, screen))
             {
-                SetNetMode(true);
+                ShowTab(IndexTab.Net);
+            }
+            else if (PrehistoryUnlocked && Over(_prehistoryTab != null ? _prehistoryTab.rectTransform : null, screen))
+            {
+                ShowTab(IndexTab.Prehistory);
             }
             else if (_hoverArrow != 0)
             {
@@ -446,7 +472,7 @@ namespace FishAndChill.UI
             else if (_hoverCell >= 0)
             {
                 int number = SpeciesIndex.PageOf(_selected, PerPage) * PerPage + _hoverCell;
-                if (number < Current.Count && Current[number] != null)
+                if (number < EntryCount && (PrehistoryMode || Current[number] != null))
                 {
                     if (_zoneListFocused) FocusZoneList(false);
                     Select(number);
@@ -461,23 +487,28 @@ namespace FishAndChill.UI
             return true;
         }
 
-        /// <summary>Touche physique R (la même en AZERTY) ou X / Carré : passe des poissons à l'épuisette et retour.</summary>
+        /// <summary>Touche physique R (la même en AZERTY) ou X / Carré : passe d'un onglet au suivant.</summary>
         private static bool SwitchPressedThisFrame()
             => (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                || (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame);
 
-        /// <summary>Affiche la page des poissons (faux) ou celle de l'épuisette (vrai), sur la même zone.</summary>
-        public void SetNetMode(bool net)
+        /// <summary>L'onglet qui suit celui affiché (Préhistoire seulement une fois débloqué).</summary>
+        private IndexTab NextTab() => _tab == IndexTab.Fish ? IndexTab.Net
+            : _tab == IndexTab.Net && PrehistoryUnlocked ? IndexTab.Prehistory : IndexTab.Fish;
+
+        /// <summary>Affiche un onglet du carnet, sur la même zone.</summary>
+        public void ShowTab(IndexTab tab)
         {
-            if (net == _netMode)
+            if (tab == _tab || (tab == IndexTab.Prehistory && !PrehistoryUnlocked))
             {
                 return;
             }
 
-            _netMode = net;
+            int direction = tab > _tab ? 1 : -1;
+            _tab = tab;
             _selected = 0;
             _zoneListFocused = true;
-            TurnPage(net ? 1 : -1);
+            TurnPage(direction);
             RefreshOrWait();
         }
 
@@ -594,8 +625,8 @@ namespace FishAndChill.UI
         {
             int before = SpeciesIndex.PageOf(_selected, PerPage);
             int direction = index >= _selected ? 1 : -1;
-            _selected = Mathf.Clamp(index, 0, Mathf.Max(0, Current.Count - 1));
-            _selected = SkipBlank(_selected, direction);
+            _selected = Mathf.Clamp(index, 0, Mathf.Max(0, EntryCount - 1));
+            if (!PrehistoryMode) _selected = SkipBlank(_selected, direction);
             int after = SpeciesIndex.PageOf(_selected, PerPage);
             if (after != before)
             {
@@ -767,6 +798,26 @@ namespace FishAndChill.UI
             // La colonne des zones est hors des pages : elle suit tout de suite, même pendant qu'une page tourne.
             RefreshZoneList();
             RefreshHelp();
+            RefreshTabs();
+            if (left)
+            {
+                _leftSpecies.gameObject.SetActive(!PrehistoryMode);
+                _prehistory.ShowLeft(PrehistoryMode);
+            }
+
+            if (right)
+            {
+                _rightSpecies.gameObject.SetActive(!PrehistoryMode);
+                _prehistory.ShowRight(PrehistoryMode);
+            }
+
+            if (PrehistoryMode)
+            {
+                if (left) _prehistory.RefreshLeft(ZoneId(_zone), _zones[_zone] != null ? _zones[_zone].DisplayName : string.Empty);
+                if (right) _prehistory.RefreshRight(ZoneId(_zone), _selected);
+                return;
+            }
+
             if (!left)
             {
                 if (right) RefreshDetail(log, _zones.Length > _zone ? _zones[_zone] : null);
@@ -794,25 +845,18 @@ namespace FishAndChill.UI
 
             // Page Épuisette : la perle de la zone au bout de la barre (silhouette tant qu'elle n'est pas trouvée).
             PearlState pearl = zone != null && _progress != null ? _progress.Pearls.StateOf(zone.Id) : PearlState.Missing;
-            _pearl.gameObject.SetActive(_netMode);
-            _pearlLabel.gameObject.SetActive(_netMode);
+            _pearl.gameObject.SetActive(NetMode);
+            _pearlLabel.gameObject.SetActive(NetMode);
             _pearl.color = pearl == PearlState.Missing ? new Color(0.30f, 0.24f, 0.18f, 0.32f) : PearlLore.ColorOf(zone.Id);
             _pearlLabel.text = pearl == PearlState.Found ? "À rapporter à Chiyo" : pearl == PearlState.Threaded ? "Sur son collier" : string.Empty;
-            UiFactory.Center(_barText.rectTransform, new Vector2(_netMode ? 330f : 270f, 270f), new Vector2(150f, 34f));
+            UiFactory.Center(_barText.rectTransform, new Vector2(NetMode ? 330f : 270f, 270f), new Vector2(150f, 34f));
 
             _stampRect.gameObject.SetActive(species.Count > 0 && discovered == species.Count);
             foreach (MilestoneView milestone in _milestones)
             {
-                milestone.Coin.gameObject.SetActive(!_netMode);   // les récompenses du carnet sont celles des poissons
-                milestone.Label.gameObject.SetActive(!_netMode);
+                milestone.Coin.gameObject.SetActive(!NetMode);   // les récompenses du carnet sont celles des poissons
+                milestone.Label.gameObject.SetActive(!NetMode);
             }
-
-            if (_fishTab != null)
-            {
-                _fishTab.color = _netMode ? new Color(0.62f, 0.58f, 0.52f) : Color.white;
-                _netTab.color = _netMode ? Color.white : new Color(0.62f, 0.58f, 0.52f);
-            }
-
 
             species = Current;   // les cases : avec les cases vides et les bêtes de la grotte en page 2 d'Ha Long
             int page = SpeciesIndex.PageOf(_selected, PerPage);
@@ -858,6 +902,23 @@ namespace FishAndChill.UI
             if (right) RefreshDetail(log, zone);
         }
 
+        /// <summary>L'onglet affiché en clair ; trois onglets plus serrés une fois la Préhistoire débloquée.</summary>
+        private void RefreshTabs()
+        {
+            var dim = new Color(0.62f, 0.58f, 0.52f);
+            bool three = PrehistoryUnlocked;
+            float width = three ? 220f : 250f, step = three ? 230f : 270f, first = three ? -612f : -560f;
+            Image[] tabs = { _fishTab, _netTab, _prehistoryTab };
+            for (int i = 0; i < tabs.Length; i++)
+            {
+                tabs[i].color = (int)_tab == i ? Color.white : dim;
+                tabs[i].rectTransform.anchoredPosition = new Vector2(first + i * step, 440f);
+                tabs[i].rectTransform.sizeDelta = new Vector2(width, 60f);
+            }
+
+            _prehistoryTab.gameObject.SetActive(three);
+        }
+
         private void RefreshHelp()
         {
             if (_help == null)
@@ -865,12 +926,12 @@ namespace FishAndChill.UI
                 return;
             }
 
-            string page = $"   •   {SwitchKey()} : {(_netMode ? "poissons" : "épuisette")}";
+            string page = $"   •   {SwitchKey()} : {(NextTab() == IndexTab.Net ? "épuisette" : NextTab() == IndexTab.Prehistory ? "préhistoire" : "poissons")}";
 
             if (_zoneListFocused)
             {
                 _help.text = _zoneSpecies.Count > 1
-                    ? "Haut / Bas : changer de zone   •   Droite : voir les espèces" + page + "   •   Tab : fermer"
+                    ? $"Haut / Bas : changer de zone   •   Droite : voir les {(PrehistoryMode ? "bêtes" : "espèces")}" + page + "   •   Tab : fermer"
                     : "Droite : voir les espèces" + page + "   •   Tab : fermer";
                 return;
             }
@@ -902,9 +963,10 @@ namespace FishAndChill.UI
                 entry.Name.color = active ? Color.white : new Color(0.86f, 0.84f, 0.8f);
 
                 List<FishSpecies> species = i < Lists.Count ? Counted(Lists[i]) : new List<FishSpecies>();
-                int discovered = CollectionRewards.Discovered(species, log);
-                bool complete = species.Count > 0 && discovered == species.Count;
-                entry.Count.text = complete ? $"Complet  {discovered} / {species.Count}" : $"{discovered} / {species.Count}";
+                int discovered = PrehistoryMode ? _prehistory.RevivedCount(ZoneId(i)) : CollectionRewards.Discovered(species, log);
+                int total = PrehistoryMode ? _prehistory.Count(ZoneId(i)) : species.Count;
+                bool complete = total > 0 && discovered == total;
+                entry.Count.text = complete ? $"Complet  {discovered} / {total}" : $"{discovered} / {total}";
                 entry.Count.color = complete ? Gold : (active ? new Color(0.96f, 0.94f, 0.88f) : new Color(0.80f, 0.78f, 0.72f));
             }
 
@@ -995,16 +1057,16 @@ namespace FishAndChill.UI
             _rarityText.text = s.Rarity.DisplayName();
             _timeIcon.sprite = s.ActiveTime == ActiveTime.Night ? _moon : _sun;
             _timeIcon.color = Color.white;
-            _timeText.text = _netMode ? TimeAndWeatherText(s).Replace("Mord", "Sort") : TimeAndWeatherText(s);   // une bête de l'épuisette ne « mord » pas
+            _timeText.text = NetMode ? TimeAndWeatherText(s).Replace("Mord", "Sort") : TimeAndWeatherText(s);   // une bête de l'épuisette ne « mord » pas
             _zoneText.text = zone != null ? zone.DisplayName : string.Empty;
 
             if (!known)
             {
                 _detailName.text = FishAndChill.Story.IntroQuest.Named(s.Id) ? s.CommonName : "???";   // le conservateur en a parlé
-                _detailScientific.text = _netMode ? "Pas encore attrapée" : "Espèce pas encore pêchée";
+                _detailScientific.text = NetMode ? "Pas encore attrapée" : "Espèce pas encore pêchée";
                 _description.text = $"Indice : {LowerFirst(_timeText.text)}, {s.Rarity.DisplayName().ToLowerInvariant()}, " +
                       $"de {s.SizeRangeCm.x:0} à {s.SizeRangeCm.y:0} cm."
-                      + (_netMode ? "\nRamasse-la à l'épuisette dans les bulles !" : $"{FavoriteBaitText(s)}\nPêche-la pour en savoir plus !");
+                      + (NetMode ? "\nRamasse-la à l'épuisette dans les bulles !" : $"{FavoriteBaitText(s)}\nPêche-la pour en savoir plus !");
                 _stats[0].text = "Prises\n—";
                 _stats[1].text = "Record\n—";
                 _stats[2].text = "Taille\n?";
@@ -1015,14 +1077,14 @@ namespace FishAndChill.UI
             Vector2 range = s.SizeRangeCm;
             _detailName.text = s.CommonName;
             _detailScientific.text = $"{s.ScientificName}  •  {s.Kind.DisplayName()}";
-            _description.text = (string.IsNullOrEmpty(s.Description) ? "—" : s.Description) + (_netMode ? string.Empty : FavoriteBaitText(s, true));   // pas d'appât à l'épuisette
+            _description.text = (string.IsNullOrEmpty(s.Description) ? "—" : s.Description) + (NetMode ? string.Empty : FavoriteBaitText(s, true));   // pas d'appât à l'épuisette
             _stats[0].text = $"Prises\n{log.CountOf(s.Id)}";
             _stats[1].text = $"Record\n{FishDisplayScale.SizeText(log.BestSizeOf(s.Id))}";
             _stats[2].text = $"Taille\n{range.x:0} à {range.y:0} cm";
             CaughtFish specimen = _progress != null && _progress.Aquarium != null ? _progress.Aquarium.SpecimenOf(s.Id) : null;
-            _aquarium.text = _netMode ? (_progress != null && _progress.Critters.IsStudied(s.Id) ? "Étudiée par la Dr Hina Teva" : "À rapporter à la Dr Hina Teva, au laboratoire")
+            _aquarium.text = NetMode ? (_progress != null && _progress.Critters.IsStudied(s.Id) ? "Étudiée par la Dr Hina Teva" : "À rapporter à la Dr Hina Teva, au laboratoire")
                 : specimen != null ? $"Exposé dans l'aquarium ({specimen.SizeCm:0} cm)" : "Pas encore dans l'aquarium";
-            _aquarium.color = specimen != null || (_netMode && _progress != null && _progress.Critters.IsStudied(s.Id)) ? new Color(0.22f, 0.50f, 0.18f) : InkSoft;
+            _aquarium.color = specimen != null || (NetMode && _progress != null && _progress.Critters.IsStudied(s.Id)) ? new Color(0.22f, 0.50f, 0.18f) : InkSoft;
         }
 
         /// <summary>
@@ -1071,6 +1133,12 @@ namespace FishAndChill.UI
 
         private void Animate()
         {
+            if (PrehistoryMode)
+            {
+                _prehistory.Animate(_selected, _hoverCell);
+                return;
+            }
+
             float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 6f);
             int first = SpeciesIndex.PageOf(_selected, PerPage) * PerPage;
             for (int i = 0; i < _cells.Count; i++)
@@ -1198,14 +1266,20 @@ namespace FishAndChill.UI
 
             UiFactory.TitlePlaque(book, _skin, "Carnet du pêcheur", 32, new Vector2(382f, 440f), new Vector2(440f, 70f), out _);
 
-            // Deux onglets au-dessus de la page de gauche : les poissons de la canne, les bêtes de l'épuisette.
+            // Les onglets au-dessus de la page de gauche (placés par RefreshTabs) : canne, épuisette, préhistoire.
             UiFactory.TitlePlaque(book, _skin, "Poissons", 28, new Vector2(-560f, 440f), new Vector2(250f, 60f), out RectTransform fishTab);
             UiFactory.TitlePlaque(book, _skin, "Épuisette", 28, new Vector2(-290f, 440f), new Vector2(250f, 60f), out RectTransform netTab);
+            UiFactory.TitlePlaque(book, _skin, "Préhistoire", 28, new Vector2(-152f, 440f), new Vector2(220f, 60f), out RectTransform prehistoryTab);
             _fishTab = fishTab.GetComponent<Image>();
             _netTab = netTab.GetComponent<Image>();
+            _prehistoryTab = prehistoryTab.GetComponent<Image>();
 
-            BuildLeftPage(left);
-            BuildRightPage(right);
+            _leftSpecies = BuildLayer(left);
+            _rightSpecies = BuildLayer(right);
+            BuildLeftPage(_leftSpecies);
+            BuildRightPage(_rightSpecies);
+            _prehistory = new PrehistoryPage(left, right, _skin, _cell, _prehistoric, _progress);
+            _help.rectTransform.SetParent(right, false);   // l'aide reste affichée sur tous les onglets
 
             // Ombre et feuille qui tourne, par-dessus les deux pages.
             _flipShadow = UiFactory.Plain(book, "Ombre de la page", new Color(0f, 0f, 0f, 0f));
@@ -1221,6 +1295,15 @@ namespace FishAndChill.UI
             // Bandeau des récompenses (visible même carnet fermé).
             _bannerText = UiFactory.TitlePlaque(root, _skin, string.Empty, 28, new Vector2(0f, -482f), new Vector2(900f, 72f), out _bannerRect);
             _bannerRect.gameObject.SetActive(false);
+        }
+
+        private static RectTransform BuildLayer(RectTransform page)
+        {
+            var layer = new GameObject("Espèces", typeof(RectTransform));
+            layer.transform.SetParent(page, false);
+            var rect = layer.GetComponent<RectTransform>();
+            UiFactory.Stretch(rect);
+            return rect;
         }
 
         private RectTransform BuildPage(RectTransform book, string name, float x)

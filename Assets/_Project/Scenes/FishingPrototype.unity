@@ -7168,6 +7168,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
   - {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
   _cave: {fileID: 11400000, guid: 4af9680ed0dcd6040a259ec0e0eecca2, type: 2}
+  _prehistoric:
+  - {fileID: 11400000, guid: 6a4e13e9db5c74949b3b06df1d0145a2, type: 2}
+  - {fileID: 11400000, guid: 5556359660b4b60418e021ecbfb39c83, type: 2}
+  - {fileID: 11400000, guid: ed4260bc5dd43c544b915bcee1af473f, type: 2}
+  - {fileID: 11400000, guid: bc10afbd4f25b6841b66ceb7b48c10ca, type: 2}
+  - {fileID: 11400000, guid: 5070177b3f022674386db87cd2945324, type: 2}
+  - {fileID: 11400000, guid: 1f0aa8c509c695f448e1385220820feb, type: 2}
+  - {fileID: 11400000, guid: e242e59180798cd42bacd2fb1abeb155, type: 2}
+  - {fileID: 11400000, guid: c6e232e3e0e47ac43b6f9c720cdbaa60, type: 2}
+  - {fileID: 11400000, guid: 96216d138fa94904388a24dfa3998876, type: 2}
+  - {fileID: 11400000, guid: 62d240eaf19da604e926a5c523641efc, type: 2}
+  - {fileID: 11400000, guid: b6bc89e21d09014439437f97b9f3b7b7, type: 2}
+  - {fileID: 11400000, guid: 587221ca69300cc4789317d4fe36babd, type: 2}
+  - {fileID: 11400000, guid: 74c7c7d9b0741c543a6ea71348ff0dc3, type: 2}
+  - {fileID: 11400000, guid: ce013e0970dc0954a866edcc579d4e8e, type: 2}
+  - {fileID: 11400000, guid: 94928c2748464a54fb73c7727c60f8f9, type: 2}
+  - {fileID: 11400000, guid: 0107e03e14c30e846828a694bbf0f6e3, type: 2}
+  - {fileID: 11400000, guid: 184f071e64dec7e429f31eea5f78e299, type: 2}
+  - {fileID: 11400000, guid: 14d733f162ac4264ba96e9b4af9a89ea, type: 2}
+  - {fileID: 11400000, guid: 7403bdc3d4fa6254b92989bbed4232d4, type: 2}
+  - {fileID: 11400000, guid: 7e924425344129d4087565aa598d2762, type: 2}
   _fishing: {fileID: 1235020156}
   _progress: {fileID: 332295271}
   _player: {fileID: 1141459283}

@@ -554,6 +554,11 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   qu'à défaut). Pas de paliers de pièces sur cette page (les
   récompenses restent celles des poissons) ; indice « Ramasse-la à l'épuisette dans les bulles ! », « Sort la nuit » au
   lieu de « Mord la nuit », et « À rapporter à la Dr Hina Teva » ou « Étudiée par la Dr Hina Teva » au lieu de l'aquarium. Le compteur de l'icône reste celui des poissons.
+  **Page Préhistoire** (`UI/PrehistoryPage`, onglet `IndexTab.Prehistory`, touche R pour faire défiler les onglets) : visible dès que
+  le marteau de Marco est trouvé. Deux bêtes par zone : silhouette puis dessin une fois ranimée, morceaux trouvés posés sur
+  l'empreinte du fossile ; fiche à droite (texte et taille cachés avant de ranimer) et frise des époques (`GeologicTime`).
+  Les morceaux et les bêtes ranimées sont suivis par `FossilHunt` (`AddPiece`, `Revive`, testés ; `SaveData.Fossils` et
+  `RevivedFossils`). Aujourd'hui seule l'ammonite se trouve en jeu : gisements des autres zones et table pour ranimer à faire.
 - Le bouton Play lance toujours `FishingPrototype` (`PlayModeStartScene`), même si une autre scène est ouverte.
 - **Ne pas lancer les tests pendant que l'éditeur entre ou sort du Play mode** : le lanceur de tests plante et
   laisse une scène vide ouverte.

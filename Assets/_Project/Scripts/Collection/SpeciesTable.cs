@@ -277,7 +277,7 @@ namespace FishAndChill.Collection
 
         // ---------- Découpage CSV ----------
 
-        private static List<List<string>> SplitLines(string text)
+        internal static List<List<string>> SplitLines(string text)
         {
             var lines = new List<List<string>>();
             var cells = new List<string>();

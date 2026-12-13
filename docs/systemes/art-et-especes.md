@@ -77,7 +77,9 @@
   FleuveAmazone, BaieJaponaise, GrandeBarriere, Maldives, CoteDesSquelettes, FjordsNorvege, BaieHaLong, GrotteHaLong, Banquise), les types de leurres (colonne Appats : naturel, cuillere, ondulante, nageur, souple, surface, jig, turlutte, traine, mouche) et les hameçons (colonne Hamecons : aberdeen, triple, circulaire, forge, texan, mouche), voir `LureRules`. Dernière colonne **Engin** (canne ou épuisette ; vide = canne pour un poisson, épuisette pour le reste, `CreatureKindExtensions.DefaultMethod`). Colonne **Genre** après Engin : « f » pour un nom féminin (accords des messages : « ta perche », « vendue », `Collection/SpeciesGrammar`) ; vide = masculin. Zone `Reserve` = espèces gardées pour plus tard (aucune fiche créée).
   Erreurs de la table (valeur inconnue, nombre mal écrit) affichées dans la console, la ligne est sautée.
 - **Espèces préhistoriques** : table à part, `Assets/_Project/Data/Prehistoire.csv` (période, âge, taille, morceaux du fossile,
-  description ; vingt espèces, deux par zone). Dessins dans `Editor/PrehistoricArt*`, mêmes identifiants. Pas encore lue par le jeu.
+  description ; vingt espèces, deux par zone). Dessins dans `Editor/PrehistoricArt*`, mêmes identifiants. Lue par `Collection/PrehistoricTable` (testé) ; **FishAndChill → Prototype → Générer les espèces préhistoriques**
+  (`Editor/PrehistoricSetup`) redessine tout (`Art/Prehistoire/` : bête ranimée, empreinte vide, un sprite par morceau), refait les
+  fiches `PrehistoricSpecies` (`Data/Prehistoire/`) et les relie au carnet. À relancer après une retouche de texte ou de dessin.
 - Valeurs en français, sans souci des accents : Rarete (commune, peu commune, rare, épique, légendaire), Nature
   (poisson, crustacé, reptile, amphibien, céphalopode, mollusque, échinoderme, cnidaire ou méduse, ver, limule), Forme (ombre sous l'eau : poisson, crabe, langouste, tortue,
   grenouille, poulpe, calmar ou seiche, raie ; un céphalopode sans forme est un poulpe),
