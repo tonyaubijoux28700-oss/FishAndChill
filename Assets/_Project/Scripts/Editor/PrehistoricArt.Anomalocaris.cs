@@ -190,8 +190,8 @@ namespace FishAndChill.Editor
                 }
             }
 
-            for (int x = 0; x < AnomaWidth; x++)
-            for (int y = 0; y < AnomaHeight; y++)
+            for (int x = 0; x < p.GetLength(0); x++)
+            for (int y = 0; y < p.GetLength(1); y++)
             {
                 if (!OnTani(spine, x, y, out SpinePoint at, out float v)) continue;
                 Vector2 up = new Vector2(-at.Along.y, at.Along.x) * v;

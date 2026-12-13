@@ -16,7 +16,7 @@ namespace FishAndChill.Editor
         {
             "leedsichthys-problematicus", "xiphactinus-audax", "otodus-megalodon", "helicoprion-bessonowi", "redlichia-chinensis",
             "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "stupendemys-geographica", "dactylioceras-commune",
-            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId,
+            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId,
         };
 
         /// <summary>Nombre de morceaux de fossile à trouver pour reconstituer l'espèce.</summary>
@@ -26,6 +26,7 @@ namespace FishAndChill.Editor
             {
                 case "redlichia-chinensis":
                 case AnomalocarisId:
+                case MesosaurusId:
                 case "dactylioceras-commune": return 1;
                 case "helicoprion-bessonowi":
                 case "pterygotus-anglicus":
@@ -111,6 +112,7 @@ namespace FishAndChill.Editor
                 case FutabasaurusId: return Futabasaurus();
                 case AnomalocarisId: return Anomalocaris();
                 case StethacanthusId: return Stethacanthus();
+                case MesosaurusId: return Mesosaurus();
                 default: return null;
             }
         }
@@ -1702,6 +1704,7 @@ namespace FishAndChill.Editor
             else if (id == BasilosaurusId) slab = BasilosaurusSlab();
             else if (id == FutabasaurusId) slab = FutabasaurusSlab();
             else if (id == StethacanthusId) slab = StethacanthusSlab();
+            else if (id == MesosaurusId) slab = MesosaurusSlab();
             else if (fish != null) slab = FishSlab(fish);
             else
             {
