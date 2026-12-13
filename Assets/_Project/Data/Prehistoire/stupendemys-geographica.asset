@@ -20,9 +20,18 @@ MonoBehaviour:
   _ageMillionYears: 8
   _sizeRangeCm: {x: 240, y: 330}
   _feminine: 1
+  _taste: 4
   _description: "Une tortue grande comme une voiture. Le m\xE2le portait deux cornes sur sa carapace, et certaines gardent des traces de morsures de ca\xEFmans g\xE9ants."
   _sprite: {fileID: 21300000, guid: 9b511918d3e31bc448f3f026651a0a69, type: 3}
   _imprint: {fileID: 21300000, guid: 1febc40d41627264ea7fbbb21811626b, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 328652975d1a08f40a5d4cca659a06bb, type: 3}
   - {fileID: 21300000, guid: a454db4fccb3bb342a711097cad2ecec, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 1ce3526e736a2e74ba159d66f6487014, type: 3}
+  - {fileID: 21300000, guid: b69a87fc422937542a87eb0abd67113d, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 18c31f4ebd37058488c61a987963b024, type: 3}
+  - {fileID: 21300000, guid: a69782a217809df47a951e238c3df7f8, type: 3}
+  - {fileID: 21300000, guid: c47504fc334eaa14c9dc194ab745a0ed, type: 3}
+  _smallFossil: {fileID: 21300000, guid: decab1429f9bf234f98419d51ad48647, type: 3}

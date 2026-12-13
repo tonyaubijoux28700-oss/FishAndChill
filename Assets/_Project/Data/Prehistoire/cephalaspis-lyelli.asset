@@ -20,8 +20,17 @@ MonoBehaviour:
   _ageMillionYears: 415
   _sizeRangeCm: {x: 15, y: 30}
   _feminine: 0
+  _taste: 0
   _description: "Un poisson sans m\xE2choire, coiff\xE9 d'un bouclier d'os. Ses bandes grenues sentaient sans doute bouger les proies cach\xE9es dans la vase."
   _sprite: {fileID: 21300000, guid: 6bec32232ec9aef4baf901bd61a7b002, type: 3}
   _imprint: {fileID: 21300000, guid: 25541b9ebdd50e844bb27e8bee3dd2bf, type: 3}
   _pieces:
   - {fileID: 21300000, guid: b6a5262292b40ba49a55b3f6730ccced, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 060e3a2cf1bd5974e8b7f7856618b284, type: 3}
+  - {fileID: 21300000, guid: 35cf7b86ce474ea4caca6ae0c58b9274, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 04561caf9b5fc5a468853151b43cf2d0, type: 3}
+  - {fileID: 21300000, guid: 585d3690f19e90e44a748262610362b5, type: 3}
+  - {fileID: 21300000, guid: 44b592404a3c7164d93e06807916299f, type: 3}
+  _smallFossil: {fileID: 21300000, guid: c685bbd24d06d7a40b8f488ec3bd1ff6, type: 3}

@@ -20,9 +20,18 @@ MonoBehaviour:
   _ageMillionYears: 180
   _sizeRangeCm: {x: 240, y: 350}
   _feminine: 0
+  _taste: 0
   _description: "Il a l'air d'un dauphin, mais c'est un reptile ! Ses petits naissaient tout form\xE9s dans l'eau : des fossiles de m\xE8res en portent encore."
   _sprite: {fileID: 21300000, guid: 7d664a104014dce40996d5a2e1e6b574, type: 3}
   _imprint: {fileID: 21300000, guid: 053371c617d61e44d9a4d056b29a62ad, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 8b9463bc7e8f44e48ac62fc678441133, type: 3}
   - {fileID: 21300000, guid: d963f3929797a9d49856334442b13290, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 9c55c3031907c184aa4ae88682f9ba34, type: 3}
+  - {fileID: 21300000, guid: 8247ffc112a4ed547b0e659fb0377fb5, type: 3}
+  _small:
+  - {fileID: 21300000, guid: e11cf0f1211a7964982bfba3da447533, type: 3}
+  - {fileID: 21300000, guid: 7568162234a759f45a91f5db256715f6, type: 3}
+  - {fileID: 21300000, guid: dbac18ca2fc333a459146ecbf845e6dc, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 5996d6d7f5e6c6c48b3f16cd2f9b068e, type: 3}

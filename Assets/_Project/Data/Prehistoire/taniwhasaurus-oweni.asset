@@ -20,6 +20,7 @@ MonoBehaviour:
   _ageMillionYears: 75
   _sizeRangeCm: {x: 500, y: 800}
   _feminine: 0
+  _taste: 2
   _description: "Un mosasaure, cousin marin des varans. Son nom vient du taniwha, le monstre des eaux des l\xE9gendes maories de Nouvelle-Z\xE9lande."
   _sprite: {fileID: 21300000, guid: 09381d867595063438877d9dfb76ab0f, type: 3}
   _imprint: {fileID: 21300000, guid: 87a2e16fd2102e541b2cd7d3c1480fdd, type: 3}
@@ -27,3 +28,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 8177fcea709068b42a9bcfa02a32e0a2, type: 3}
   - {fileID: 21300000, guid: 1ce7362cc3bd67c48a8f699f5265f619, type: 3}
   - {fileID: 21300000, guid: ad49da972b4bdaa49ab69e53d8c51992, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 20c88b173ee67144081b0f6e9c616a9b, type: 3}
+  - {fileID: 21300000, guid: d5760d4cb0a0ec64d82052b0e43dcfdb, type: 3}
+  _small:
+  - {fileID: 21300000, guid: b4f32991058e70e43ab974c566fd44a0, type: 3}
+  - {fileID: 21300000, guid: 5115d80ac778dc04186f0a6d7a2b785e, type: 3}
+  - {fileID: 21300000, guid: 3207e14d3f4e0524e90b10f550fe3216, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 8661a8fad858af547aa004487cb1d092, type: 3}

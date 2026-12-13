@@ -81,6 +81,17 @@ namespace FishAndChill.Editor
             cv.Piece(Box(-1, InteriorHeight - 4, InteriorWidth + 1, InteriorHeight + 1), C(0.16f, 0.12f, 0.10f), 2f);
             cv.Piece(Box(160, InteriorHeight - 10, 192, InteriorHeight - 3), C(0.22f, 0.44f, 0.68f), 2.5f, (x, y, c) => (x + y) % 3 == 0 ? Darker(c, 0.85f) : c);
 
+            // Porte de la nurserie, dans le mur de gauche (cases 2,3 à 3,65 depuis le bas) : baie de laiton, lumière d'eau, tapis.
+            cv.Piece(Box(-1, 134, 11, 188), Darker(brass, 0.8f), 2.5f);
+            cv.Piece(Box(-1, 139, 8, 183), C(0.24f, 0.62f, 0.64f), 1.5f, (x, y, c) => (y - 139) % 11 < 2 ? C(0.56f, 0.88f, 0.86f) : c, 1f, 0.8f);
+            cv.Piece(Box(13, 143, 37, 179), C(0.20f, 0.44f, 0.50f), 2f, (x, y, c) =>
+            {
+                if (y < 147 || y > 175) return brass;
+                float dx = x - 24.5f, dy = y - 161f, r = Mathf.Sqrt(dx * dx + dy * dy);
+                if (r < 9f) return Mathf.Repeat(r - Mathf.Atan2(dy, dx) * 0.6f, 3.8f) < 1.3f ? C(0.50f, 0.30f, 0.18f) : C(0.92f, 0.74f, 0.44f);
+                return (x + y) % 3 == 0 ? Darker(c, 0.84f) : c;
+            }, 0.9f);
+
             // Câble noir au sol, de la cuve d'étude à la porte blindée.
             cv.Piece(Tube(Curve(new Vector2(100, 128), new Vector2(240, 240), new Vector2(380, 100), 40), 1.4f, 1.4f), C(0.08f, 0.08f, 0.10f), 1f, null, 0.9f, 0.5f);
 

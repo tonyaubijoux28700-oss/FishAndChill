@@ -13,6 +13,7 @@ namespace FishAndChill.Collection
         public float MaxSizeCm;
         public int Pieces;
         public bool Feminine;
+        public Diet Taste;
         public string Description;
     }
 }

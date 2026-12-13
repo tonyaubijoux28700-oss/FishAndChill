@@ -78,7 +78,7 @@
   Erreurs de la table (valeur inconnue, nombre mal écrit) affichées dans la console, la ligne est sautée.
 - **Espèces préhistoriques** : table à part, `Assets/_Project/Data/Prehistoire.csv` (période, âge, taille, morceaux du fossile,
   description ; vingt espèces, deux par zone). Dessins dans `Editor/PrehistoricArt*`, mêmes identifiants. Lue par `Collection/PrehistoricTable` (testé) ; **FishAndChill → Prototype → Générer les espèces préhistoriques**
-  (`Editor/PrehistoricSetup`) redessine tout (`Art/Prehistoire/` : bête ranimée, empreinte vide, un sprite par morceau), refait les
+  (`Editor/PrehistoricSetup`) redessine tout (`Art/Prehistoire/` : bête ranimée, empreinte vide, un sprite par morceau, bébé et jeune tirés de l'adulte par `Editor/BabyArt`, versions minuscules pour la nurserie), refait les
   fiches `PrehistoricSpecies` (`Data/Prehistoire/`) et les relie au carnet. À relancer après une retouche de texte ou de dessin.
 - Valeurs en français, sans souci des accents : Rarete (commune, peu commune, rare, épique, légendaire), Nature
   (poisson, crustacé, reptile, amphibien, céphalopode, mollusque, échinoderme, cnidaire ou méduse, ver, limule), Forme (ombre sous l'eau : poisson, crabe, langouste, tortue,

@@ -20,8 +20,17 @@ MonoBehaviour:
   _ageMillionYears: 280
   _sizeRangeCm: {x: 70, y: 100}
   _feminine: 0
+  _taste: 4
   _description: "On le trouve en Afrique et au Br\xE9sil : la preuve que les deux continents se touchaient. Un de ses fossiles a servi de couvercle de marmite !"
   _sprite: {fileID: 21300000, guid: 92d9a54839e317341b2f03e14e8dfaf8, type: 3}
   _imprint: {fileID: 21300000, guid: c8352602b9e919541828bdfe64baa594, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 729b376d4841f8e42b462c6a6914626f, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: a2b40851dd493fc499800043404f24ab, type: 3}
+  - {fileID: 21300000, guid: db640c5ee083e244390be9c52ba0b649, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 8f89eee8e01e561409f3a2b421625ebf, type: 3}
+  - {fileID: 21300000, guid: d5b8beb43303c584b93772a838aefd63, type: 3}
+  - {fileID: 21300000, guid: ee8b0c05198637849a1f7bc9cab208d4, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 39872f6b1254fde43b81314abe28aeb8, type: 3}

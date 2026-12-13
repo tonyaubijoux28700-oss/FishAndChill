@@ -141,7 +141,7 @@ namespace FishAndChill.UI
                 }
 
                 card.Count.text = total == 1 ? (found > 0 ? "Trouvé en un morceau" : "0 / 1 morceau") : $"{found} / {total} morceaux";
-                card.State.text = alive ? (s.Feminine ? "Ranimée" : "Ranimé") : found == total ? "Fossile complet" : found > 0 ? "Incomplet" : "À découvrir";
+                card.State.text = alive ? AgeText(s) : found == total ? "À ranimer au laboratoire" : found > 0 ? "Incomplet" : "À découvrir";
                 card.State.color = alive ? Green : found == total ? Rust : InkSoft;
             }
         }
@@ -162,7 +162,7 @@ namespace FishAndChill.UI
             _scientific.text = known ? s.ScientificName : "Espèce inconnue";
             PaintBeast(_beast, _water, s, alive);
             _description.text = alive ? s.Description
-                : found == total ? "Le fossile est complet. À quoi pouvait bien ressembler cette bête, de son vivant ?"
+                : found == total ? "Le fossile est complet. La Dr Teva a une cuve, au laboratoire, qui pourrait bien le ranimer..."
                 : known ? "Il manque encore des morceaux pour savoir à quoi ressemblait cette bête."
                 : "Son fossile dort encore quelque part, pris dans la roche de cette zone.";
             _stats[0].text = "Taille\n" + (alive ? PrehistoricTable.SizeText(s.SizeRangeCm.x, s.SizeRangeCm.y) : "?");
@@ -194,6 +194,18 @@ namespace FishAndChill.UI
         }
 
         private int Found(PrehistoricSpecies s) => Hunt != null ? Hunt.FoundPieces(s.Id, s.Pieces.Count) : 0;
+
+        /// <summary>Où en est une bête ranimée : bébé, jeune ou adulte.</summary>
+        private string AgeText(PrehistoricSpecies s)
+        {
+            switch (_progress.Nursery.StageOf(s.Id))
+            {
+                case AgeStage.Baby: return "Bébé, à la nurserie";
+                case AgeStage.Young: return "Jeune, à la nurserie";
+                case AgeStage.Adult: return "Adulte";
+                default: return s.Feminine ? "Ranimée" : "Ranimé";
+            }
+        }
 
         private bool Alive(PrehistoricSpecies s) => Hunt != null && Hunt.IsRevived(s.Id);
 

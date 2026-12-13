@@ -8,7 +8,7 @@ namespace FishAndChill.Tests
 {
     public class PrehistoryTests
     {
-        private const string Header = "# note\nId;Nom;Scientifique;Zone;Periode;Age;TailleMin;TailleMax;Morceaux;Genre;Description\n";
+        private const string Header = "# note\nId;Nom;Scientifique;Zone;Periode;Age;TailleMin;TailleMax;Morceaux;Genre;Gout;Description\n";
 
         [Test]
         public void Table_ReadsTwentySpecies_TwoPerZone()
@@ -26,8 +26,8 @@ namespace FishAndChill.Tests
         public void Table_ReportsBadLines_AndKeepsTheOthers()
         {
             PrehistoricTable.Result table = PrehistoricTable.Parse(Header
-                + "a;A;A a;IleMahana;cretace;75;500;800;3;m;Bon\n"
-                + "b;B;B b;IleMahana;Hier;75;500;800;3;m;Époque inconnue\n"
+                + "a;A;A a;IleMahana;cretace;75;500;800;3;m;gros;Bon\n"
+                + "b;B;B b;IleMahana;Hier;75;500;800;3;m;gros;Époque inconnue\n"
                 + "c;C;C c;IleMahana;Crétacé;75;gros;800;3;m;Taille illisible\n"
                 + "d;D;D d;IleMahana;Crétacé;75;900;800;3;f;Tailles inversées\n");
             Assert.AreEqual(1, table.Rows.Count);

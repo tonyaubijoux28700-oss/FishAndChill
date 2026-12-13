@@ -20,8 +20,17 @@ MonoBehaviour:
   _ageMillionYears: 508
   _sizeRangeCm: {x: 20, y: 40}
   _feminine: 0
+  _taste: 4
   _description: "L'un des tout premiers grands chasseurs. Chacun de ses yeux comptait au moins 16 000 facettes : presque rien ne lui \xE9chappait."
   _sprite: {fileID: 21300000, guid: 713da59d282333b4ea510c3ab76bb215, type: 3}
   _imprint: {fileID: 21300000, guid: 0de1e594d62242d408b3fbd71b54f952, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 1b478f3c8cdfa0248b87dce6bff39f5a, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: a53981c402c344a498e85dfd3c290e01, type: 3}
+  - {fileID: 21300000, guid: e90aae1d058a10b4e93e9bb32d53c797, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 8d1c977739e858f4bae1ec5066f1ccdc, type: 3}
+  - {fileID: 21300000, guid: 0bdbb785fb0e75e458e16866a0d3daf5, type: 3}
+  - {fileID: 21300000, guid: c552044df03ab6543a5dbc91a0938d0f, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 68dedc527a9dee6449de561e8fc55e9c, type: 3}

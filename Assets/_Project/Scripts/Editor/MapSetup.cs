@@ -277,7 +277,7 @@ namespace FishAndChill.Editor
             Vector2Int lighthouseCell = FindLighthouseSite(terrain);
 
             // Le laboratoire de la scientifique : dans les terres de l'est, à l'écart des autres bâtiments.
-            Vector2Int labCell = FindBuildingSite(terrain, center + new Vector2Int(22, 2), aquariumCell, 16, halfWidth: 7, front: 6, back: 7, anyDirection: true,
+            Vector2Int labCell = FindBuildingSite(terrain, center + new Vector2Int(22, 2), aquariumCell, 16, halfWidth: 8, front: 6, back: 7, anyDirection: true,
                 alsoAvoid: new[] { shopCell, houseCell });
 
             // L'animalerie : au sud-ouest, entre la maison et la plage, loin du laboratoire (à l'est).
@@ -320,7 +320,7 @@ namespace FishAndChill.Editor
                     bool nearShop = Mathf.Abs(x - shopCell.x) <= 5 && y >= shopCell.y - 4 && y <= shopCell.y + 5;
                     bool nearAquarium = Mathf.Abs(x - aquariumCell.x) <= 8 && y >= aquariumCell.y - 7 && y <= aquariumCell.y + 11;
                     bool nearHouse = Mathf.Abs(x - houseCell.x) <= 5 && y >= houseCell.y - 4 && y <= houseCell.y + 6
-                        || Mathf.Abs(x - labCell.x) <= 5 && y >= labCell.y - 4 && y <= labCell.y + 6
+                        || Mathf.Abs(x - labCell.x) <= 7 && y >= labCell.y - 4 && y <= labCell.y + 6
                         || Mathf.Abs(x - petShopCell.x) <= 5 && y >= petShopCell.y - 4 && y <= petShopCell.y + 6
                         || Mathf.Abs(x - cardShopCell.x) <= 5 && y >= cardShopCell.y - 4 && y <= cardShopCell.y + 6;
                     bool nearLighthouse = Mathf.Abs(x - lighthouseCell.x) <= 3 && Mathf.Abs(y - lighthouseCell.y) <= 3;
@@ -3271,7 +3271,7 @@ namespace FishAndChill.Editor
         {
             const string folder = "Assets/_Project/Art/Buildings";
             int ppu = VolumeCanvas.PixelsPerUnit;
-            Sprite exterior = PixelArt.Save($"{folder}/Laboratoire.png", LabFacadeArt.Exterior(), ppu, LabFacadeArt.Pivot);
+            Sprite exterior = PixelArt.Save($"{folder}/Laboratoire.png", LabFacadeArt.ExteriorWithNursery(), ppu, LabFacadeArt.NurseryPivot);
             Sprite interior = PixelArt.Save($"{folder}/Laboratoire_Interieur.png", LabArt.Interior(), ppu, Vector2.zero);
             Sprite desk = PixelArt.Save($"{folder}/Laboratoire_Bureau.png", LabArt.DeskArt(), ppu, LabArt.DeskPivot);
             Sprite pedestal = PixelArt.Save($"{folder}/Laboratoire_Socle.png", LabArt.PedestalArt(), ppu, LabArt.PedestalPivot);
@@ -3292,9 +3292,9 @@ namespace FishAndChill.Editor
             so.FindProperty("_map").objectReferenceValue = map;
             so.FindProperty("_camera").objectReferenceValue = follow;
             so.FindProperty("_interiorOrigin").vector2Value = interiorOrigin;
-            // Bâtiment principal (5 cases) et aile des spécimens à droite (3 cases) : emprise de 8 cases décalée à droite.
-            so.FindProperty("_footprint").vector2Value = new Vector2(7.8f, 2.6f);
-            so.FindProperty("_footprintShift").floatValue = 1.5f;
+            // Nurserie à gauche (3 cases), bâtiment principal (5) et aile des spécimens à droite (3) : la porte est au milieu.
+            so.FindProperty("_footprint").vector2Value = new Vector2(10.8f, 2.6f);
+            so.FindProperty("_footprintShift").floatValue = 0f;
             so.FindProperty("_skin").objectReferenceValue = UiSkinSetup.CreateOrUpdate();
             // Décor de l'atelier des artefacts, à l'échelle de l'interface (1 pixel = 4 unités, comme la charte).
             const string workshopFolder = "Assets/_Project/Art/UI/Atelier";
@@ -3387,6 +3387,7 @@ namespace FishAndChill.Editor
             lifeSo.ApplyModifiedPropertiesWithoutUndo();
 
             BuildSpecimenRoom(lab, lifeFolder, AssetDatabase.LoadAssetAtPath<Sprite>($"{lifeFolder}/Bulle.png"));
+            NurserySetup.BuildRoom(lab);
             return lab;
         }
 

@@ -20,6 +20,7 @@ MonoBehaviour:
   _ageMillionYears: 85
   _sizeRangeCm: {x: 600, y: 900}
   _feminine: 0
+  _taste: 1
   _description: "Trouv\xE9 en 1968 par un lyc\xE9en, Tadashi Suzuki. Des requins avaient laiss\xE9 leurs dents tout autour de ses os."
   _sprite: {fileID: 21300000, guid: 93004aa48b28c7b4b83ccd4ff1148d49, type: 3}
   _imprint: {fileID: 21300000, guid: 48890616f6eb03d4fbecbcc9829ebcd2, type: 3}
@@ -27,3 +28,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c62c2a90da7689c4fb2d3989f6d0bc75, type: 3}
   - {fileID: 21300000, guid: 53174c42217cce64e9625fd997a64597, type: 3}
   - {fileID: 21300000, guid: 104f1fc915f4005409e89578da0a8126, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: b7c2fda0d229feb4c8dc2aa1f445b7ed, type: 3}
+  - {fileID: 21300000, guid: 3a043992bee94be42baf135c16f1d570, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 3158e87eba8e5504f9891d34fcb24a53, type: 3}
+  - {fileID: 21300000, guid: 7703419f48442814c96985ebc2e1720b, type: 3}
+  - {fileID: 21300000, guid: bae60e1fd43c9d7429055a1c38d32995, type: 3}
+  _smallFossil: {fileID: 21300000, guid: a314128a96d1b134290c0635d8c7d808, type: 3}

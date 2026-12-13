@@ -17,10 +17,15 @@ namespace FishAndChill.Collection
         [SerializeField] private int _ageMillionYears;
         [SerializeField] private Vector2 _sizeRangeCm;
         [SerializeField] private bool _feminine;
+        [SerializeField, Tooltip("Plat préféré du petit, à la nurserie.")] private Diet _taste;
         [SerializeField, TextArea] private string _description;
         [SerializeField, Tooltip("La bête ranimée.")] private Sprite _sprite;
         [SerializeField, Tooltip("L'empreinte vide de tout le fossile.")] private Sprite _imprint;
         [SerializeField, Tooltip("Les morceaux, de gauche à droite, tous à la taille de l'empreinte pour s'y superposer.")] private Sprite[] _pieces = new Sprite[0];
+
+        [SerializeField, Tooltip("Nurserie, gros plan : le bébé puis le jeune (l'adulte est la bête ranimée).")] private Sprite[] _growing = new Sprite[0];
+        [SerializeField, Tooltip("Nurserie, dans la salle : bébé, jeune, adulte, en tout petit.")] private Sprite[] _small = new Sprite[0];
+        [SerializeField, Tooltip("Le fossile entier, en petit, dans la cuve de la salle.")] private Sprite _smallFossil;
 
         public string Id => _id;
         public string DisplayName => _displayName;
@@ -30,6 +35,8 @@ namespace FishAndChill.Collection
         public int AgeMillionYears => _ageMillionYears;
         public Vector2 SizeRangeCm => _sizeRangeCm;
         public bool Feminine => _feminine;
+        public Diet Taste => _taste;
+        public Sprite SmallFossil => _smallFossil;
         public string Description => _description;
         public Sprite Sprite => _sprite;
         public Sprite Imprint => _imprint;
@@ -46,10 +53,25 @@ namespace FishAndChill.Collection
             _ageMillionYears = row.AgeMillionYears;
             _sizeRangeCm = new Vector2(row.MinSizeCm, row.MaxSizeCm);
             _feminine = row.Feminine;
+            _taste = row.Taste;
             _description = row.Description;
             _sprite = sprite;
             _imprint = imprint;
             _pieces = pieces;
         }
+
+        /// <summary>Les dessins de la nurserie (génération).</summary>
+        public void ConfigureNursery(Sprite[] growing, Sprite[] small, Sprite smallFossil)
+        {
+            _growing = growing;
+            _small = small;
+            _smallFossil = smallFossil;
+        }
+
+        /// <summary>Le dessin de la bête à cet âge, pour le gros plan.</summary>
+        public Sprite AtAge(AgeStage stage) => (int)stage < _growing.Length && _growing[(int)stage] != null ? _growing[(int)stage] : _sprite;
+
+        /// <summary>Le même en tout petit, pour les bassins de la salle.</summary>
+        public Sprite SmallAtAge(AgeStage stage) => (int)stage < _small.Length ? _small[(int)stage] : _sprite;
     }
 }

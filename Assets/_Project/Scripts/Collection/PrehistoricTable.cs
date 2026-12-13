@@ -71,6 +71,7 @@ namespace FishAndChill.Collection
                 MaxSizeCm = Number("TailleMax"),
                 Pieces = (int)Number("Morceaux"),
                 Feminine = SpeciesTable.Normalize(Cell("Genre")).StartsWith("f"),
+                Taste = DietRules.Parse(Cell("Gout")),
                 Description = Cell("Description"),
             };
             if (GeologicTime.IndexOf(row.Period) < 0) throw new FormatException($"{id} : époque « {row.Period} » inconnue");

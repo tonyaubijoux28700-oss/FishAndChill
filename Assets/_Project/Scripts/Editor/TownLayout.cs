@@ -154,7 +154,7 @@ namespace FishAndChill.Editor
                 Block(aquarium.x - 6, aquarium.y, aquarium.x + 6, aquarium.y + 10);
                 Block(shop.x - 3, shop.y, shop.x + 3, shop.y + 3);
                 Block(house.x - 3, house.y, house.x + 2, house.y + 4);   // la route de l'ouest passe juste à droite
-                Block(lab.x - 3, lab.y, lab.x + 6, lab.y + 4);   // bâtiment principal et aile des spécimens à droite
+                Block(lab.x - 6, lab.y, lab.x + 6, lab.y + 4);   // nurserie à gauche, bâtiment principal, aile des spécimens à droite
                 Block(petShop.x - 3, petShop.y, petShop.x + 3, petShop.y + 4);
                 Block(cardShop.x - 3, cardShop.y, cardShop.x + 3, cardShop.y + 4);
                 foreach (Vector2Int home in _villagers)
@@ -375,7 +375,7 @@ namespace FishAndChill.Editor
             {
                 int lx = _lab.x;
                 int ly = _lab.y;
-                Put(lx - 4, ly + 1, DecorKind.Bush, 1);
+                Put(lx - 7, ly + 1, DecorKind.Bush, 1);
                 Put(lx + 7, ly + 1, DecorKind.Crates, allowOnPaving: true);
                 Put(lx + 7, ly + 4, DecorKind.Rock, 0);
             }

@@ -96,6 +96,13 @@ namespace FishAndChill.Save
         public List<int> FossilCracks = new List<int>();
         public List<string> RevivedFossils = new List<string>();
 
+        // Nurserie : espèce, crans de croissance et dernier repas de chaque bassin ; adultes élevés ; goûts connus.
+        public List<string> NurserySpecies = new List<string>();
+        public List<int> NurseryMeals = new List<int>();
+        public List<int> NurseryFedDays = new List<int>();
+        public List<string> NurseryGrown = new List<string>();
+        public List<string> NurseryTastes = new List<string>();
+
         // Bestioles étudiées par la Dr Teva, et zones complètes déjà payées.
         public List<string> CrittersStudied = new List<string>();
         public List<string> CritterZones = new List<string>();

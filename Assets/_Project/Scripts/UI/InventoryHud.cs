@@ -451,7 +451,7 @@ namespace FishAndChill.UI
 
             // Devant le bureau du laboratoire, E fait parler la scientifique.
             if (FishAndChill.World.LabBuilding.PlayerAtDesk || FishAndChill.World.LabBuilding.DialogOpen
-                || FishAndChill.World.LabBuilding.PlayerAtPedestal)
+                || FishAndChill.World.LabBuilding.PlayerAtPedestal || NurseryView.Busy)
             {
                 return false;
             }

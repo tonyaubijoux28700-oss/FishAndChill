@@ -315,6 +315,15 @@ namespace FishAndChill.Save
             }
 
             data.RevivedFossils.AddRange(_progress.Fossils.Revived);
+            for (int i = 0; i < Nursery.TankCount; i++)
+            {
+                data.NurserySpecies.Add(_progress.Nursery.SpeciesIn(i) ?? string.Empty);
+                data.NurseryMeals.Add(_progress.Nursery.Meals(i));
+                data.NurseryFedDays.Add(_progress.Nursery.LastFedDay(i));
+            }
+
+            data.NurseryGrown.AddRange(_progress.Nursery.Grown);
+            data.NurseryTastes.AddRange(_progress.Nursery.Tastes);
 
             foreach (string id in _progress.Cards.Ids)
             {
@@ -469,6 +478,7 @@ namespace FishAndChill.Save
             _progress.Lantern.Restore(data.HasLantern, data.Fireflies);
             _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
             _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.FossilRockDay, data.Fossils, data.FossilCracks, data.RevivedFossils);
+            _progress.Nursery.Restore(data.NurserySpecies, data.NurseryMeals, data.NurseryFedDays, data.NurseryGrown, data.NurseryTastes);
             _progress.Cards.Restore(data.CardIds, data.CardCounts, data.CardShiny);
             _progress.CaveDay = data.CaveDay;
             _progress.HomeTank.Restore(data.TankSpecies, data.TankEggZone, data.TankEggDay, data.TankFedDays, data.TankLastFedDay);

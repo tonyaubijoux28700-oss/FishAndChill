@@ -55,9 +55,36 @@ namespace FishAndChill.World
         /// <summary>Le joueur est dans la salle des spécimens.</summary>
         public bool InSpecimenRoom { get; private set; }
 
+        // ---------- Nurserie préhistorique (porte dans le mur de gauche) ----------
+
+        /// <summary>Porte de la nurserie, contre le mur de gauche (relatif à la pièce) : on y entre en poussant vers la gauche.</summary>
+        public static readonly Rect NurseryDoor = new Rect(0f, 2.3f, 1f, 1.35f);
+
+        public const float NurseryWidth = 18f;
+        public const float NurseryHeight = 9f;
+        /// <summary>Haut du sol (le pied du mur), en cases depuis le bas.</summary>
+        public const float NurseryFloorTop = 5.5f;
+        /// <summary>Pied de la cuve de réanimation et des trois bassins (relatif à la salle).</summary>
+        public static readonly Vector2 VatFoot = new Vector2(4.06f, 2.56f);
+        public static readonly Vector2[] NurseryTankFeet = { new Vector2(7.88f, 3.44f), new Vector2(11.66f, 3.44f), new Vector2(15.44f, 3.44f) };
+        public static readonly Vector2 NurseryRackFoot = new Vector2(1.44f, 4.31f);
+        public static readonly Vector2 NurseryTableFoot = new Vector2(12.5f, 0.63f);
+        private const float NurseryExitX = 3.88f;
+
+        /// <summary>Coin bas-gauche de la nurserie (au-dessus de la salle des spécimens, hors de l'île).</summary>
+        public Vector2 NurseryOrigin => InteriorOrigin + new Vector2(20f, 15f);
+
+        public Rect NurseryRect => new Rect(NurseryOrigin, new Vector2(NurseryWidth, NurseryHeight));
+
+        /// <summary>Le joueur est dans la nurserie.</summary>
+        public bool InNursery { get; private set; }
+
+        /// <summary>La Dr Teva ouvre la nurserie une fois le premier fossile dégagé.</summary>
+        public bool NurseryOpen => _progress != null && _progress.Fossils.Step == Collection.FossilStep.Cleaned;
+
         protected override float EntranceX => 5.5f;   // le paillasson reste sous le bureau, la pièce s'élargit à droite
 
-        protected override Rect CameraRect => InSpecimenRoom ? SpecimenRect : InteriorRect;
+        protected override Rect CameraRect => InSpecimenRoom ? SpecimenRect : InNursery ? NurseryRect : InteriorRect;
 
         private SpecimenTube[] _tubes = new SpecimenTube[0];
 
@@ -78,6 +105,7 @@ namespace FishAndChill.World
         private string[] _lines;
         private int _index;
         private bool _metBefore;
+        private bool _nurseryTold;
         [SerializeField, Tooltip("La fouille des fossiles, sur le bureau.")] private FossilDigGame _dig;
         private bool _digAfter;
         private int _openedFrame = -1;
@@ -113,7 +141,7 @@ namespace FishAndChill.World
         public static readonly Rect Pedestal = new Rect(8.4f, 1.5f, 1.2f, 0.6f);
 
         /// <summary>Plante en pot, devant à gauche.</summary>
-        public static readonly Rect Plant = new Rect(0.6f, 1.4f, 0.9f, 0.6f);
+        public static readonly Rect Plant = new Rect(11.5f, 0.5f, 0.9f, 0.6f);
 
         /// <summary>Pied du bureau (pivot de son sprite).</summary>
         public Vector2 DeskSpot => InteriorOrigin + new Vector2(Desk.center.x, Desk.yMin);
@@ -169,6 +197,13 @@ namespace FishAndChill.World
             "Le marteau casse la roche dure, mais il peut fendre le fossile. Le pinceau enlève ce qui s'effrite, sans danger. Allez, on le dégage ensemble !",
         };
 
+        /// <summary>L'ammonite est dégagée mais la cuve n'a pas servi.</summary>
+        private static readonly string[] NurseryLines =
+        {
+            "Ton ammonite t'attend dans la nurserie ! C'est la porte à gauche. Marco et moi, on y avait installé une cuve pour ranimer les fossiles.",
+            "S'il en sort un petit, il faudra l'élever : un repas par jour, avec les poissons que tu as en double. Chacun a son plat préféré, à toi de trouver lequel !",
+        };
+
         private static readonly string[] DigAgainLines =
         {
             "Ton bloc est resté sur mon bureau. On continue ? Marteau sur la roche sombre, pinceau dès qu'elle devient claire.",
@@ -187,6 +222,14 @@ namespace FishAndChill.World
             {
                 map.AddObstacle(new Rect(InteriorOrigin + r.position, r.size));
             }
+
+            // Nurserie : son sol, l'étagère, la cuve, les bassins et la table.
+            map.AddWalkableArea(new Rect(NurseryOrigin + new Vector2(0.3f, 0.15f), new Vector2(NurseryWidth - 0.6f, NurseryFloorTop - 0.15f)));
+            void Block(Vector2 foot, float width, float depth) => map.AddObstacle(new Rect(NurseryOrigin.x + foot.x - width * 0.5f, NurseryOrigin.y + foot.y, width, depth));
+            Block(VatFoot, 2.9f, NurseryFloorTop - VatFoot.y);
+            foreach (Vector2 foot in NurseryTankFeet) Block(foot, 3.8f, NurseryFloorTop - foot.y);
+            Block(NurseryRackFoot, 2.4f, NurseryFloorTop - NurseryRackFoot.y);
+            Block(NurseryTableFoot, 3.4f, 0.7f);
 
             // Salle des spécimens : son sol, et le socle de chaque tube.
             map.AddWalkableArea(new Rect(SpecimenOrigin + new Vector2(0.3f, 0.15f), new Vector2(SpecimenRoomWidth - 0.6f, SpecimenFloorTop - 0.15f)));
@@ -225,6 +268,45 @@ namespace FishAndChill.World
                 FollowCamera.SetBoundsOverride(CameraRect);
                 FollowCamera.SnapToTarget();
             }
+        }
+
+        /// <summary>Passe la porte de la nurserie, ou en ressort devant elle.</summary>
+        public void GoToNursery(bool enter)
+        {
+            InNursery = enter;
+            if (enter) Player.Teleport(NurseryOrigin + new Vector2(NurseryExitX, 1.1f), Vector2.up);
+            else Player.Teleport(InteriorOrigin + new Vector2(NurseryDoor.xMax + 0.3f, NurseryDoor.center.y), Vector2.right);
+            if (FollowCamera != null)
+            {
+                FollowCamera.SetBoundsOverride(CameraRect);
+                FollowCamera.SnapToTarget();
+            }
+        }
+
+        /// <summary>Le bassin devant lequel se tient le joueur dans la nurserie (-1 : aucun).</summary>
+        public int NurseryTankInFront()
+        {
+            if (!InNursery || Player == null) return -1;
+            Vector2 feet = (Vector2)Player.transform.position - NurseryOrigin;
+            return System.Array.FindIndex(NurseryTankFeet, f => Mathf.Abs(feet.x - f.x) < 1.5f && feet.y <= f.y + 0.1f && feet.y > f.y - 1.2f);
+        }
+
+        /// <summary>Le joueur est devant la cuve de réanimation.</summary>
+        public bool AtVat
+        {
+            get
+            {
+                if (!InNursery || Player == null) return false;
+                Vector2 feet = (Vector2)Player.transform.position - NurseryOrigin;
+                return Mathf.Abs(feet.x - VatFoot.x) < 1.6f && feet.y <= VatFoot.y + 0.1f && feet.y > VatFoot.y - 1.1f;
+            }
+        }
+
+        /// <summary>Le joueur est contre la porte de la nurserie, côté laboratoire.</summary>
+        private bool AtNurseryDoor()
+        {
+            Vector2 feet = (Vector2)Player.transform.position - InteriorOrigin;
+            return NurseryDoor.Contains(feet);
         }
 
         /// <summary>Le tube devant lequel se tient le joueur (null : aucun).</summary>
@@ -365,6 +447,18 @@ namespace FishAndChill.World
             if (!IsPlayerInside)
             {
                 InSpecimenRoom = false;
+                InNursery = false;
+            }
+
+            if (InNursery)
+            {
+                // Dans la nurserie : la cuve et les bassins ont leur propre aide (UI.NurseryView) ; on ressort par le tapis.
+                PlayerAtDesk = false;
+                PlayerAtPedestal = false;
+                if (_prompt != null) _prompt.gameObject.SetActive(false);
+                Vector2 spot = (Vector2)Player.transform.position - NurseryOrigin;
+                if (!Player.Locked && Mathf.Abs(spot.x - NurseryExitX) < 0.9f && spot.y < 0.6f && Player.LastInput.y < -0.5f) GoToNursery(false);
+                return;
             }
 
             if (UpdateSpecimenDoors())
@@ -382,6 +476,13 @@ namespace FishAndChill.World
                 return;
             }
 
+            bool atNursery = IsPlayerInside && Player != null && !Player.Locked && AtNurseryDoor();
+            if (atNursery && NurseryOpen && Player.LastInput.x < -0.5f)
+            {
+                GoToNursery(true);
+                return;
+            }
+
             bool workshopOpen = Workshop != null && Workshop.IsOpen;
             base.Update();
             bool free = IsPlayerInside && Player != null && !Player.Locked;
@@ -394,8 +495,9 @@ namespace FishAndChill.World
             {
                 Vector2 doorFront = InteriorOrigin + new Vector2(SpecimenDoor.center.x, SpecimenDoor.yMin);
                 bool atDoor = free && Vector2.Distance(Player.transform.position, doorFront) <= 1.2f;
-                _prompt.gameObject.SetActive((atDesk || atPedestal || atDoor) && !workshopOpen);
-                _prompt.text = atPedestal ? "E : atelier des artefacts" : atDesk ? $"E : parler au {ScientistName}" : "Haut : salle des spécimens";
+                _prompt.gameObject.SetActive((atDesk || atPedestal || atDoor || atNursery) && !workshopOpen);
+                _prompt.text = atPedestal ? "E : atelier des artefacts" : atDesk ? $"E : parler au {ScientistName}" 
+                    : atNursery ? (NurseryOpen ? "Gauche : nurserie" : "Cette porte est fermée à clé") : "Haut : salle des spécimens";
             }
 
             // L'appui sur E qui vient de fermer l'atelier ne le rouvre pas.
@@ -435,6 +537,15 @@ namespace FishAndChill.World
                 return;
             }
 
+            if (NurseryOpen && fossils.Revived.Count == 0 && !_nurseryTold)
+            {
+                // Fossile prêt, cuve jamais essayée : elle rappelle la nurserie, une fois par partie lancée.
+                _nurseryTold = true;
+                _lines = NurseryLines;
+                OpenDialog();
+                return;
+            }
+
             System.Collections.Generic.List<string> critterLines = CritterLines();
             if (critterLines != null)
             {
@@ -468,8 +579,9 @@ namespace FishAndChill.World
                 "Une ammonite ! Une cousine des calmars, avec une coquille en spirale. Elle nageait ici bien avant les premiers poissons que tu connais.",
                 cracks == 0 ? "Et pas une seule fissure ! Tu as la main sûre. Marco aurait été fier de toi."
                     : "Elle a pris un coup ou deux, mais pour une première fois, c'est du beau travail.",
-                "Je la garde ici pour l'étudier. Une bête vieille de 180 millions d'années, sur notre plage... Marco savait, j'en suis sûre.",
-                "Garde bien le marteau et le pinceau. Quelque chose me dit qu'ils resserviront.",
+                "Une bête vieille de 180 millions d'années, sur notre plage... Marco savait, j'en suis sûre.",
+                "Attends, j'ai une idée un peu folle. Tu vois la porte, là, à gauche ? C'est la nurserie. Marco et moi, on y avait installé une cuve pour ranimer les fossiles. On n'a jamais eu de fossile entier à y mettre...",
+                "Aujourd'hui, on en a un. La porte est ouverte : va devant la cuve, et voyons ce qui se passe ! Garde bien le marteau et le pinceau, ils resserviront.",
                 "(Quête terminée : Le secret de Marco.)",
             };
             OpenDialog();

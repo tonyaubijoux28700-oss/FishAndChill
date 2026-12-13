@@ -20,9 +20,18 @@ MonoBehaviour:
   _ageMillionYears: 280
   _sizeRangeCm: {x: 500, y: 800}
   _feminine: 0
+  _taste: 1
   _description: "Une scie circulaire dans la m\xE2choire ! Ses dents ne tombaient jamais : les vieilles s'enroulaient au centre, pouss\xE9es par les neuves."
   _sprite: {fileID: 21300000, guid: afac26c1bd2b6ff46871e9b1fab2a8e9, type: 3}
   _imprint: {fileID: 21300000, guid: 11fdfa7210260194c95e1aa7e9c06371, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 8b49ed3cca032964eac46f9adee44e55, type: 3}
   - {fileID: 21300000, guid: 123bd4d92f6cc3e4aafb42c344be61ba, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 096c0e46c869c6e47988fedd46c8e7df, type: 3}
+  - {fileID: 21300000, guid: 71485510c6710934f8c07df924834f63, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 6bfb4dc6b064f9448b7a87921a528aae, type: 3}
+  - {fileID: 21300000, guid: 49da98ca8a5563f4bbf028d175af1a5d, type: 3}
+  - {fileID: 21300000, guid: f78108620f0e5664e8f2fe2c8f64b4a4, type: 3}
+  _smallFossil: {fileID: 21300000, guid: dd72772d0fe24a444ad94da20a4ed711, type: 3}

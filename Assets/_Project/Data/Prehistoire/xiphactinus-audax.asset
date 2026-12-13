@@ -20,6 +20,7 @@ MonoBehaviour:
   _ageMillionYears: 85
   _sizeRangeCm: {x: 400, y: 550}
   _feminine: 0
+  _taste: 2
   _description: "Un glouton aux dents de travers. On en a retrouv\xE9 un avec un poisson de presque 2 m\xE8tres entier dans le ventre : son dernier repas !"
   _sprite: {fileID: 21300000, guid: 2b6405e1fc4d319409b38b49ffec7a3a, type: 3}
   _imprint: {fileID: 21300000, guid: 5fbbbfa80b160f24f89d3727c71d5350, type: 3}
@@ -27,3 +28,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2d99ee29510c0cd47a7953ec10fe92bb, type: 3}
   - {fileID: 21300000, guid: 9e7bf9a9fdb1ba24bad38ed1a30b7724, type: 3}
   - {fileID: 21300000, guid: f0a377c6d6472a748b6011fb52c03912, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: bfbae37129369bd4687ca146a6ffc36a, type: 3}
+  - {fileID: 21300000, guid: 5d0c595844b970147b059945df3cd672, type: 3}
+  _small:
+  - {fileID: 21300000, guid: e933adb03e44ae14bb0abac975fc8d44, type: 3}
+  - {fileID: 21300000, guid: 2d61b4c1373422a4a8513e673185d7e0, type: 3}
+  - {fileID: 21300000, guid: a184a7824d98d0241a0078e4e261a554, type: 3}
+  _smallFossil: {fileID: 21300000, guid: c4cc6e33e6898d74e8be36b81d86b9ab, type: 3}

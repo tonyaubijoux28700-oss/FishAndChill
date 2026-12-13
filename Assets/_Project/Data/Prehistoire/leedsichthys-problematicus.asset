@@ -20,6 +20,7 @@ MonoBehaviour:
   _ageMillionYears: 165
   _sizeRangeCm: {x: 900, y: 1650}
   _feminine: 0
+  _taste: 4
   _description: "Sans doute le plus grand poisson osseux de tous les temps. Ce g\xE9ant tranquille ne mangeait que du plancton, la gueule grande ouverte."
   _sprite: {fileID: 21300000, guid: 3299c11c67f7d994d8476904c73b7f13, type: 3}
   _imprint: {fileID: 21300000, guid: 6faf8a1975e0a9043a79981a8743145d, type: 3}
@@ -27,3 +28,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 322f381f7dbd02e45bfce84837e8b64a, type: 3}
   - {fileID: 21300000, guid: ae67e009784cb1d40a6fc4d3eb091219, type: 3}
   - {fileID: 21300000, guid: bcf0dfa8282259e41856a58979d64e59, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: e04475ac698a15e478848a69aad39d79, type: 3}
+  - {fileID: 21300000, guid: d1400af357cf23a42ad4273f93dbb7fa, type: 3}
+  _small:
+  - {fileID: 21300000, guid: dcbef08c2dd18244b8112dd1b2d776bb, type: 3}
+  - {fileID: 21300000, guid: 00cf0a158963fd74fa09c6d9cfee61f2, type: 3}
+  - {fileID: 21300000, guid: ec1ccae5ab259f44fb31987c821d6384, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 76da43fc31e0d84409a46a5f8b43e62c, type: 3}

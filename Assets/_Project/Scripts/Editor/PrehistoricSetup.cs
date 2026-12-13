@@ -94,6 +94,15 @@ namespace FishAndChill.Editor
                 }
 
                 asset.Configure(row, sprite, imprint, sprites);
+                asset.ConfigureNursery(
+                    new[] { Save("Bebe", BabyArt.Draw(row.Id, alive, 1f, 170, 110)), Save("Jeune", BabyArt.Draw(row.Id, alive, 0.5f, 260, 150)) },
+                    new[]
+                    {
+                        Save("Petit_Bebe", BabyArt.Draw(row.Id, alive, 1f, 46, 34)),
+                        Save("Petit_Jeune", BabyArt.Draw(row.Id, alive, 0.5f, 62, 42)),
+                        Save("Petit_Adulte", BabyArt.Draw(row.Id, alive, 0f, 80, 48)),
+                    },
+                    Save("Petit_Fossile", NurseryArt.Shrink(fossil, 42, 42)));
                 EditorUtility.SetDirty(asset);
                 result.Add(asset);
             }

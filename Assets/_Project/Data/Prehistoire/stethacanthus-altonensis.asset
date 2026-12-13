@@ -20,9 +20,18 @@ MonoBehaviour:
   _ageMillionYears: 350
   _sizeRangeCm: {x: 70, y: 150}
   _feminine: 0
+  _taste: 0
   _description: "Un requin avec une enclume sur le dos ! Seuls les m\xE2les adultes la portaient, et personne ne sait \xE0 quoi elle servait."
   _sprite: {fileID: 21300000, guid: 6d2b66dbd0b65584c9a83c122a869f7c, type: 3}
   _imprint: {fileID: 21300000, guid: 9f3882fed8ccb904f91940cd32f3d119, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 4705e81aba8ab894f8624b2c5aed7947, type: 3}
   - {fileID: 21300000, guid: 5a300c0dc880f7e4fa106278e4ab5bb4, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 1eb52ed5bf652b543923ecd4c1f99c63, type: 3}
+  - {fileID: 21300000, guid: a4b66b294720d474892cc58ad907a46c, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 0921c8a5e5bbe7c4b850bffa98872906, type: 3}
+  - {fileID: 21300000, guid: 98bff0d093123864490a37be8af5fcf8, type: 3}
+  - {fileID: 21300000, guid: 00713f5e6118a514fbb6c936183a92cc, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 7bef6944ec3a9604d8d6d0bfdaefcb2e, type: 3}

@@ -20,8 +20,17 @@ MonoBehaviour:
   _ageMillionYears: 515
   _sizeRangeCm: {x: 4, y: 10}
   _feminine: 0
+  _taste: 4
   _description: "Un petit blind\xE9 du fond des mers. Pour grandir, il quittait sa carapace : beaucoup de ses fossiles ne sont que de vieux habits."
   _sprite: {fileID: 21300000, guid: 3a57798312a839e43b7db4a8da4a7655, type: 3}
   _imprint: {fileID: 21300000, guid: ebbab64b2c67c9a4fbd22befd3948929, type: 3}
   _pieces:
   - {fileID: 21300000, guid: ec0a34a8c22a0dd4e81a1453a76d19af, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 8dee58b7bce5e2c4f86d57c53ba2092e, type: 3}
+  - {fileID: 21300000, guid: cf08df0a4a3af2d4aa78ab6a96b31d7a, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 81055d6b6fc4e974484a8d079a9844f0, type: 3}
+  - {fileID: 21300000, guid: 99635e8c2990a564dbd4f1760f70efcf, type: 3}
+  - {fileID: 21300000, guid: d8647efe972eef5449753982baa62ccd, type: 3}
+  _smallFossil: {fileID: 21300000, guid: c8c22c923bef343489101264af85cc68, type: 3}

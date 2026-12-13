@@ -20,6 +20,7 @@ MonoBehaviour:
   _ageMillionYears: 37
   _sizeRangeCm: {x: 1500, y: 1800}
   _feminine: 0
+  _taste: 3
   _description: "Son nom veut dire \xAB roi des l\xE9zards \xBB, mais c'est une baleine ! Elle garde deux minuscules pattes arri\xE8re, souvenir du temps o\xF9 elle marchait."
   _sprite: {fileID: 21300000, guid: 3552e9c6187bcdf41a8e871745e8b1fa, type: 3}
   _imprint: {fileID: 21300000, guid: 11ef87a005ff02f4c8c035dbcbc342f2, type: 3}
@@ -27,3 +28,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 976dafc221d584448a274dcce07843b5, type: 3}
   - {fileID: 21300000, guid: b2fa23688b989e940893411247d3066b, type: 3}
   - {fileID: 21300000, guid: f131a363d6eedc146a12ef3f171421d2, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 78d980155e017694d82508e6f2564a77, type: 3}
+  - {fileID: 21300000, guid: 6bdcd4cdb01824346ac7cbb9c1b7b4f9, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 1a499bec2ce8ec94280a31dc21446261, type: 3}
+  - {fileID: 21300000, guid: 91b93c529c72a6446b3e3f3fd12763b8, type: 3}
+  - {fileID: 21300000, guid: 45a44ef66423e1f4890311a33d4fa258, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 29c2844f580ad724bb8f111051914281, type: 3}

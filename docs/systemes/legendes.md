@@ -15,7 +15,7 @@
   dialogue, E/Espace suite, Échap ferme ; `PlayerAtDesk` / `DialogOpen` empêchent le sac de s'ouvrir). Première étape
   des **poissons de légende** (boss) : fragments d'artefact pêchés → artefact complet donné à la scientifique → boss
   invoqué dans sa zone, combat en 3 phases.
-- **Labo redessiné et aile des spécimens** : façade de 256 px (bâtiment principal de 160 px, porte à x = 80, et
+- **Labo redessiné et aile des spécimens** : façade de 352 px (`ExteriorWithNursery` : nurserie de 96 px à gauche, voir `batiments-et-progression.md` ; bâtiment principal de 160 px, porte à x = 176, et
   **aile des spécimens** à droite : serre de verre et de fer blanc en berceau où luisent les tubes, sur un muret de pierre,
   plantes en pot ; dessinée avec la façade dans `LabFacadeArt.Exterior`),
   emprise 7,8 cases décalée de 1,5 à droite (`InteriorBuilding._footprintShift`), place réservée plus large

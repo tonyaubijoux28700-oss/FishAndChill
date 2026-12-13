@@ -20,6 +20,7 @@ MonoBehaviour:
   _ageMillionYears: 110
   _sizeRangeCm: {x: 900, y: 1050}
   _feminine: 0
+  _taste: 2
   _description: "La terreur des mers d'Australie. Son cr\xE2ne d\xE9passe 2 m\xE8tres et ses plus grandes dents sont longues comme une r\xE8gle d'\xE9colier."
   _sprite: {fileID: 21300000, guid: d59889b45ef688c498d84d17f1c87e8f, type: 3}
   _imprint: {fileID: 21300000, guid: 0db5de1b0833a484895ce336110435ec, type: 3}
@@ -27,3 +28,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 7a230c4a80f6f02459be64dc9a055148, type: 3}
   - {fileID: 21300000, guid: ca5ef9238a5947c46bfe5bc7f2001ff6, type: 3}
   - {fileID: 21300000, guid: c22e6580443991748afc825dd545e65f, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: b24b43e0c614c9545b765eece38fc858, type: 3}
+  - {fileID: 21300000, guid: 3abcfbf0635ba8f47b0608f109b2e539, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 0967f398c4df4e5438e486f41a90d671, type: 3}
+  - {fileID: 21300000, guid: cb4b56527320bd8428e5e1d6d4f6beec, type: 3}
+  - {fileID: 21300000, guid: 3e1d6d5a9db180040a677bd2660e81ec, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 88c6d7e41b106f540b8670a7c0453082, type: 3}

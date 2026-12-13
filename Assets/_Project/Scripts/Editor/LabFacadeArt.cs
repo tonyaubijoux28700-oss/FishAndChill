@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static FishAndChill.Editor.VolumeCanvas;
+using static FishAndChill.Editor.CreatureShapes;
 
 namespace FishAndChill.Editor
 {
@@ -23,6 +24,9 @@ namespace FishAndChill.Editor
 
         /// <summary>Pied de la façade : la porte, à x = 80.</summary>
         public static readonly Vector2 Pivot = new Vector2(80f / Width, 6f / Height);
+
+        /// <summary>Pied de la façade avec l'aile de la nurserie : toujours la porte.</summary>
+        public static readonly Vector2 NurseryPivot = new Vector2((80f + NurseryWidth) / (Width + NurseryWidth), 6f / Height);
 
         /// <summary>
         /// Station marine en pierre et cuivre : pierre de taille gris-bleu à chaînes d'angle claires, toit de cuivre
@@ -141,6 +145,115 @@ namespace FishAndChill.Editor
             }
 
             return Finish(cv, C(0.12f, 0.14f, 0.20f));
+        }
+
+        // ---------- Aile de la nurserie, à gauche ----------
+
+        /// <summary>Largeur ajoutée à gauche du bâtiment principal.</summary>
+        public const int NurseryWidth = 96;
+
+        /// <summary>
+        /// Aile de la nurserie préhistorique : même pierre et même cuivre que la station, toit arrondi à lucarne portant une
+        /// ammonite, grande baie en arc où l'on voit un bassin chauffé et un petit qui nage, tuyau de cuivre qui fume.
+        /// </summary>
+        public static Color[,] NurseryWing()
+        {
+            var cv = new VolumeCanvas(NurseryWidth + 14, Height);
+            Color stone = C(0.72f, 0.76f, 0.80f), copper = C(0.38f, 0.68f, 0.60f), quoin = C(0.88f, 0.88f, 0.85f), pipe = C(0.78f, 0.46f, 0.27f);
+
+            // Passage couvert vers le bâtiment principal.
+            cv.Piece(Box(82, 80, 110, 134), stone, 2f, (x, y, c) => (y - 80) % 8 == 0 ? Darker(c, 0.8f) : c);
+            cv.Piece(Box(82, 75, 110, 82), copper, 2f);
+
+            // Cheminée de cuivre de l'eau chaude, et sa vapeur.
+            cv.Piece(Box(15, 26, 22, 62), pipe, 3f, (x, y, c) => y % 14 < 2 ? Darker(c, 0.7f) : c);
+            cv.Piece(Union(Box(12, 22, 25, 27), Ellipse(18.5f, 22f, 6.5f, 2.5f)), Darker(pipe, 0.85f), 2f);
+            cv.Piece(Union(Ellipse(19f, 15f, 4f, 3.4f), Ellipse(24f, 10f, 4.6f, 3.8f), Ellipse(30f, 6f, 3.4f, 2.8f)), C(0.93f, 0.95f, 0.96f), 3f);
+
+            // Murs de pierre de taille, chaînes d'angle, soubassement.
+            cv.Piece(Box(6, 64, 88, 132), stone, 2.5f, (x, y, c) =>
+            {
+                int course = (y - 64) / 8;
+                if ((y - 64) % 8 == 0 || (x + course % 2 * 10) % 20 == 0) return Darker(c, 0.80f);
+                return (x * 7 + y * 3) % 17 == 0 ? Darker(c, 0.93f) : c;
+            });
+            float Corner(float y) => ((int)(y - 64f) / 10) % 2 == 0 ? 11f : 7f;
+            cv.Piece((x, y) => y > 64 && y < 132 && (x > 4 && x < 4 + Corner(y) || x < 90 && x > 90 - Corner(y)), quoin, 2f, (x, y, c) => (y - 64) % 10 == 0 ? Darker(c, 0.8f) : c);
+            cv.Piece(Box(2, 128, 92, 138), C(0.52f, 0.54f, 0.58f), 2.5f, (x, y, c) => x % 18 == 0 || y == 133 ? Darker(c, 0.75f) : c);
+
+            // Grande baie en arc : l'eau chaude, la lampe rouge, un petit qui passe, des algues.
+            const float cx = 47f;
+            cv.Piece(Union(Box(cx - 29, 88, cx + 29, 124), Ellipse(cx, 88f, 29f, 17f)), quoin, 3f,
+                (x, y, c) => y < 88 && (int)(Mathf.Atan2(88f - y, x - cx) * 7f) % 2 == 0 ? Darker(c, 0.88f) : c);
+            cv.Piece(Union(Box(cx - 25, 88, cx + 25, 121), Ellipse(cx, 88f, 25f, 13.5f)), C(0.34f, 0.74f, 0.78f), 2f, (x, y, c) =>
+            {
+                Color water = Color.Lerp(c, C(0.10f, 0.36f, 0.50f), Mathf.Round((y - 76f) / 45f * 6f) / 6f);
+                if (Mathf.Abs(x - cx) < 6f + (y - 82f) * 0.5f) water = Color.Lerp(water, C(1f, 0.80f, 0.42f), 0.34f * (1f - (y - 78f) / 46f));
+                return y > 115 + Mathf.Sin(x * 0.3f) ? C(0.90f, 0.79f, 0.56f) : water;
+            });
+            cv.Piece(Poly(new Vector2(cx - 12, 82), new Vector2(cx - 7, 76), new Vector2(cx + 7, 76), new Vector2(cx + 12, 82)), C(0.72f, 0.26f, 0.18f), 2f);
+            cv.Piece(Box(cx - 10, 81, cx + 10, 84), C(1f, 0.95f, 0.72f), 1f, null, 1f, 1f);
+            foreach (Vector3 weed in new[] { new Vector3(27, 92, 1), new Vector3(31, 101, -1), new Vector3(66, 96, 1) })
+            {
+                cv.Piece(Tube(Curve(new Vector2(weed.x, 117), new Vector2(weed.x + weed.z * 4f, 108), new Vector2(weed.x, weed.y), 14), 1.8f, 0.8f), C(0.26f, 0.56f, 0.34f), 1.5f);
+            }
+
+            Color baby = C(0.18f, 0.26f, 0.32f);
+            cv.Piece(Union(Ellipse(48f, 101f, 9f, 3.6f), Tube(Curve(new Vector2(41, 101), new Vector2(35, 104), new Vector2(32, 99), 12), 2.6f, 0.8f),
+                Ellipse(57f, 99.5f, 4f, 2.6f), Capsule(58f, 99f, 64f, 98.5f, 1.2f), Capsule(51f, 103f, 47f, 108f, 1.2f), Capsule(43f, 103f, 40f, 107f, 1f)), baby, 2.5f);
+            cv.Dot(57, 98, C(1f, 0.84f, 0.36f));
+            foreach (float mx in new[] { cx - 25.5f, cx + 24.5f }) cv.Piece(Box(mx, 88, mx + 1.5f, 121), Brass, 1f);
+            cv.Piece(Box(cx - 31, 121, cx + 31, 126), quoin, 1.5f);
+
+            // Toit de cuivre arrondi à joints debout.
+            cv.Piece((x, y) => y > 32 && y < 68 && Mathf.Abs(x - cx) < 47f * Mathf.Sqrt(Mathf.Clamp01(1f - (68f - y) * (68f - y) / 1500f)), copper, 6f,
+                (x, y, c) => x % 7 == 0 ? Darker(c, 0.74f) : x % 7 == 1 ? Darker(c, 1.15f) : y > 63 ? Darker(c, 0.82f) : (x * 13 + y * 7) % 23 == 0 ? Darker(c, 1.08f) : c);
+
+            // Lucarne ronde : l'ammonite, emblème de la nurserie.
+            cv.Piece(Union(Ellipse(cx, 49f, 15f, 14f), Box(cx - 15, 49, cx + 15, 64)), quoin, 3f);
+            cv.Piece(Ellipse(cx, 49f, 11.5f, 11.5f), Brass, 3f);
+            cv.Piece(Ellipse(cx, 49f, 9f, 9f), C(0.20f, 0.34f, 0.44f), 2f);
+            cv.Piece(Ellipse(cx, 49f, 7.6f, 7.6f), C(0.94f, 0.74f, 0.42f), 3f, (x, y, c) =>
+            {
+                float dx = x + 0.5f - cx, dy = y + 0.5f - 49f, r = Mathf.Sqrt(dx * dx + dy * dy), a = Mathf.Atan2(dy, dx);
+                if (Mathf.Repeat(r - a * 0.56f, 3.5f) < 1.1f) return C(0.46f, 0.26f, 0.16f);
+                return Mathf.Repeat(a * 2.6f, 1f) < 0.3f ? Darker(c, 0.82f) : c;
+            });
+            cv.Piece(Capsule(cx, 26f, cx, 34f, 1f), Brass, 1f);
+            cv.Piece(Ellipse(cx, 26f, 2.2f, 2.2f), Brass, 1.8f);
+
+            // Au pied du mur : caisse de poissons frais et seau.
+            cv.Piece(Box(12, 125, 30, 138), C(0.60f, 0.41f, 0.24f), 2f, (x, y, c) => y == 129 || y == 134 ? Darker(c, 0.66f) : c);
+            foreach (float fx in new[] { 15f, 20f, 25f }) cv.Piece(Capsule(fx, 124.5f, fx + 3.5f, 123.5f, 1.6f), C(0.56f, 0.74f, 0.86f), 1.5f);
+            cv.Piece(Poly(new Vector2(70, 126), new Vector2(82, 126), new Vector2(80, 138), new Vector2(72, 138)), C(0.66f, 0.72f, 0.76f), 3f, (x, y, c) => y == 129 ? Darker(c, 0.74f) : c);
+
+            Color[,] p = cv.Finish(C(0.12f, 0.14f, 0.20f));
+            for (int x = 2; x < p.GetLength(0); x++)
+            {
+                for (int y = 0; y < 6; y++)
+                {
+                    if (p[x, y].a < 0.01f) p[x, y] = C(0.05f, 0.15f, 0.08f, 0.3f);
+                }
+            }
+
+            return p;
+        }
+
+        /// <summary>La station entière avec l'aile de la nurserie : la porte passe à x = 80 + <see cref="NurseryWidth"/>.</summary>
+        public static Color[,] ExteriorWithNursery()
+        {
+            Color[,] wing = NurseryWing(), main = Exterior();
+            var result = new Color[NurseryWidth + Width, Height];
+            for (int y = 0; y < Height; y++)
+            {
+                for (int x = 0; x < wing.GetLength(0); x++) result[x, y] = wing[x, y];
+                for (int x = 0; x < Width; x++)
+                {
+                    if (main[x, y].a > 0.5f || result[x + NurseryWidth, y].a < 0.05f) result[x + NurseryWidth, y] = main[x, y];
+                }
+            }
+
+            return result;
         }
 
         // ======================================================================

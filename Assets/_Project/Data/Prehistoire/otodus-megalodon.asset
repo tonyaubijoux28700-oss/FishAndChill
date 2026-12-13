@@ -20,6 +20,7 @@ MonoBehaviour:
   _ageMillionYears: 10
   _sizeRangeCm: {x: 400, y: 800}
   _feminine: 0
+  _taste: 2
   _description: "Un jeune du plus grand requin de tous les temps. Comme ses os \xE9taient en cartilage, il ne reste presque de lui que des dents, grandes comme la main."
   _sprite: {fileID: 21300000, guid: f50df91877341bb4c857c93efface35a, type: 3}
   _imprint: {fileID: 21300000, guid: 74dcbc7c14b6c86428916572b4f8ed5a, type: 3}
@@ -27,3 +28,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6ff75a1b8596e324e9ec14ce85cccbd1, type: 3}
   - {fileID: 21300000, guid: 9d3397ff60d77db4087c6eb7614e6375, type: 3}
   - {fileID: 21300000, guid: 91d4cd4945b10904db2a51030641ffb7, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: c9059de016a950749bb2bf615297f17e, type: 3}
+  - {fileID: 21300000, guid: b03d6680c3f237d4c9d16d8911fc84f1, type: 3}
+  _small:
+  - {fileID: 21300000, guid: a18f6e7ac72441a45911638e214c629d, type: 3}
+  - {fileID: 21300000, guid: 6d00ce35bdabc1e4c94ec13611b2755c, type: 3}
+  - {fileID: 21300000, guid: 5cb9714d50933954bbe2a032b8dad12f, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 754db2b552c340d4e84b115e7ba665c9, type: 3}

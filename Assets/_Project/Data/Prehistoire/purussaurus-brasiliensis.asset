@@ -20,6 +20,7 @@ MonoBehaviour:
   _ageMillionYears: 8
   _sizeRangeCm: {x: 760, y: 1250}
   _feminine: 0
+  _taste: 3
   _description: "Un ca\xEFman long comme un autobus. On n'a gu\xE8re retrouv\xE9 que ses cr\xE2nes, mais sa morsure compte parmi les plus puissantes jamais estim\xE9es."
   _sprite: {fileID: 21300000, guid: 03cf921057117174383d54655c079db6, type: 3}
   _imprint: {fileID: 21300000, guid: 5778b55d246e514428e4086180e23850, type: 3}
@@ -27,3 +28,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 471a87844fce5c94ba547dce3e0dd1fb, type: 3}
   - {fileID: 21300000, guid: da188181cabe5674f8ea9ff1ba471a5b, type: 3}
   - {fileID: 21300000, guid: 68fa165cd00e79c4f9be03131e9f6bc1, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: b92cc87895725954ea8fe38656c4213d, type: 3}
+  - {fileID: 21300000, guid: 571b14790ed62724aa228b3e7303cb7c, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 465d34c9c1c88564bab3ca6cf7fd24e8, type: 3}
+  - {fileID: 21300000, guid: 85419308c099f754a8141e672983f432, type: 3}
+  - {fileID: 21300000, guid: ecd5d3c92dd7ee744a462379a155b87f, type: 3}
+  _smallFossil: {fileID: 21300000, guid: e16ae9d702ece014a9a99f41edc86531, type: 3}

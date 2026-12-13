@@ -70,6 +70,9 @@ namespace FishAndChill.Collection
         /// <summary>La quête des fossiles : marteau de Marco, pinceau de la scientifique, fossiles dégagés.</summary>
         public FossilHunt Fossils { get; } = new FossilHunt();
 
+        /// <summary>La nurserie du laboratoire : les petits préhistoriques ranimés qu'on élève.</summary>
+        public Nursery Nursery { get; } = new Nursery();
+
         /// <summary>Le petit aquarium de la maison : un oeuf, puis un seul pensionnaire.</summary>
         public HomeTank HomeTank { get; } = new HomeTank();
 
@@ -145,6 +148,7 @@ namespace FishAndChill.Collection
             Pearls.Changed += RaiseChanged;   // perle trouvée ou enfilée : l'interface et la sauvegarde suivent
             Treasures.Changed += RaiseChanged;
             Fossils.Changed += RaiseChanged;
+            Nursery.Changed += RaiseChanged;
             Lantern.Changed += RaiseChanged;
             Critters.Changed += RaiseChanged;
             Cards.Changed += RaiseChanged;
