@@ -26,3 +26,4 @@ MonoBehaviour:
   _lureType: 3
   _model: 'Or, nacre et cristal : tout ce qui nage y mord.'
   _universal: 1
+  _labBait: 0

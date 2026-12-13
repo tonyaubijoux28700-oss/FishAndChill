@@ -30,6 +30,8 @@ namespace FishAndChill.Gear
         [SerializeField, Tooltip("Ce qui le distingue des autres modèles de son type (nage, couleur, solidité).")] private string _model;
         [SerializeField, Tooltip("Leurre de légende : tout mord, sans condition de leurre ni d'hameçon.")] private bool _universal;
 
+        [SerializeField, Tooltip("Appât de la Dr Hina Teva : convient à tous les types de leurre (l'hameçon compte toujours).")] private bool _labBait;
+
         public string Id => name;
         public string DisplayName => string.IsNullOrEmpty(_displayName) ? name : _displayName;
         public Sprite Icon => _icon;
@@ -47,6 +49,14 @@ namespace FishAndChill.Gear
 
         /// <summary>Réglage du leurre de légende (génération des données).</summary>
         public void SetUniversal(bool universal) => _universal = universal;
+
+        /// <summary>L'appât du labo : aucune espèce n'exige un autre leurre, mais l'hameçon compte toujours.</summary>
+        public bool LabBait => _labBait;
+
+        public void SetLabBait(bool labBait) => _labBait = labBait;
+
+        /// <summary>Se vend-il à la boutique ? (ni le leurre de légende, ni l'appât du labo)</summary>
+        public bool ForSale => !_universal && !_labBait;
 
         /// <summary>L'espèce préfère cet appât : elle mord à son type de leurre, ou elle est dans sa liste.</summary>
         public bool IsFavorite(FishSpecies species) => species != null && (_favorites.Contains(species) || ContainsType(species.Lures));
@@ -77,7 +87,7 @@ namespace FishAndChill.Gear
                 return 1f;
             }
 
-            float multiplier = IsFavorite(species) ? _favoriteBonus : _favoritesOnly ? 0.5f : 1f;
+            float multiplier = _labBait ? 1f : IsFavorite(species) ? _favoriteBonus : _favoritesOnly ? 0.5f : 1f;
             if (species.Rarity >= Rarity.Rare)
             {
                 multiplier *= _rareBonus;

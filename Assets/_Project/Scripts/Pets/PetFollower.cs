@@ -292,7 +292,7 @@ namespace FishAndChill.Pets
             var choices = new List<Gear.Bait>();
             foreach (Gear.Bait bait in _progress.BaitCatalog.Baits)
             {
-                if (bait != null && !bait.Unlimited && !bait.Universal) choices.Add(bait);
+                if (bait != null && !bait.Unlimited && bait.ForSale) choices.Add(bait);
             }
 
             if (choices.Count == 0) return;

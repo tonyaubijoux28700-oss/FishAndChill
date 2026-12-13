@@ -98,6 +98,7 @@ namespace FishAndChill.Save
         // Bestioles étudiées par la Dr Teva, et zones complètes déjà payées.
         public List<string> CrittersStudied = new List<string>();
         public List<string> CritterZones = new List<string>();
+        public int CritterJar;   // points du bocal (doublons)
 
         // Album de cartes : une entrée par carte possédée (exemplaires, dont brillants).
         public List<string> CardIds = new List<string>();

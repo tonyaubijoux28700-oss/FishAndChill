@@ -59,6 +59,20 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void LabBait_SuitsEverySpecies_ButRaresMost()
+        {
+            FishSpecies rare = TestFish.Species("lab-rare", 10);
+            JsonUtility.FromJsonOverwrite("{\"_rarity\":2}", rare);
+            var bait = ScriptableObject.CreateInstance<Bait>();
+            bait.hideFlags = HideFlags.HideAndDontSave;
+            bait.Configure("Appât du labo", string.Empty, 0, 5, new FishSpecies[0], rareBonus: 2.5f);
+            bait.SetLabBait(true);
+            Assert.That(bait.ForSale, Is.False);
+            Assert.That(bait.Multiplier(TestFish.Species("lab-common", 5), false), Is.EqualTo(1f));
+            Assert.That(bait.Multiplier(rare, false), Is.EqualTo(2.5f));
+        }
+
+        [Test]
         public void Bait_FavoursItsSpecies_AndNightOrRareBonuses()
         {
             FishSpecies pike = TestFish.Species("bait-pike", 10);

@@ -134,11 +134,16 @@
   événement `CritterOffered`, carte à gauche). Ni l'aquarium (`Deposit`), ni le marchand (`FishShop.IsSellable`, « Pour la Dr Teva »)
   ne les prennent (`CaughtFish.IsFish`) ; le conservateur renvoie au laboratoire. Au laboratoire, `LabBuilding.Talk` les prend
   toutes d'un coup (après la fin de l'introduction et la pierre à fossile, avant les légendes) : prime par espèce nouvelle
-  (commune 20, peu commune 40, rare 80, épique 160, légendaire 320) avec sa description du carnet, le quart pour une espèce
-  déjà connue, et 250 pièces par zone complète, une seule fois (`ClaimZone` ; zones listées par `World/NetZones`, grotte
+  (commune 20, peu commune 40, rare 80, épique 160, légendaire 320) avec sa description du carnet, et 250 pièces par zone complète, une seule fois (`ClaimZone` ; zones listées par `World/NetZones`, grotte
   comprise). Sauvegarde : `CrittersStudied`, `CritterZones`. Quête secondaire « Les bestioles de la Dr Teva »
   (`QuestCatalog.AddCritters`). Les bestioles notées avant ce système doivent être reprises. Les perles de Chiyo dépendent
   toujours du carnet, pas de ce qu'on rapporte.
+- **Appât du labo** (doublons de bestioles) : une espèce déjà étudiée ne rapporte pas de pièces mais remplit le **bocal** d'Hina
+  (`CritterStudy.Jar`, `JarPoints` : 1, 2, 4, 8, 16 de commune à légendaire ; `SaveData.CritterJar`). À 10 points (`JarSize`), elle
+  donne 5 appâts du labo, le surplus reste. L'appât (`Bait.LabBait`, `AppatDuLabo`, créé par `BaitSetup`) convient à tous les types
+  de leurre, multiplie les rares et plus par 2,5, mais l'hameçon des épiques et légendaires compte toujours ; jamais vendu
+  (`Bait.ForSale`) ni trouvé par la poule. Bocal sur le bureau : `World/LabJar`, 11 niveaux dessinés par `Editor/LabBaitArt`, posé
+  par `Editor/LabJarSetup` (appelé par `MapSetup`, ou menu **Installer le bocal et l'appât du labo**).
 - **Épuisette (pêche à pied, en cours)** : les casiers à crustacés ont été retirés. Chaque espèce a un **engin**
   (`Collection/CatchMethod` : canne ou épuisette, colonne Engin de la table, `FishSpecies.Method`).
   `PrototypeSetup.CreateOrUpdateZone` range les espèces de la canne dans `FishingZone.Species` (carnet, aquarium,

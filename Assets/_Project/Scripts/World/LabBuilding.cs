@@ -488,7 +488,7 @@ namespace FishAndChill.World
             if (firstTime)
             {
                 lines.Add("Oh, mais qu'est-ce que tu m'apportes là ? Des petites bêtes ramassées à l'épuisette ! Tout le monde ne jure que par les poissons, personne ne pense à elles.");
-                lines.Add("Je les étudie, je les dessine, puis je les rends à la mer. Et le laboratoire te verse une prime pour chaque espèce que je n'ai pas encore vue.");
+                lines.Add("Je les étudie, je les dessine, puis je les rends à la mer. Et le laboratoire te verse une prime pour chaque espèce que je n'ai pas encore vue. Les autres rempliront mon bocal : quand il est plein, j'en tire un appât formidable !");
             }
 
             foreach (Collection.CaughtFish critter in delivery.New)
@@ -499,8 +499,14 @@ namespace FishAndChill.World
 
             if (delivery.Known.Count > 0)
             {
-                lines.Add((delivery.Known.Count == 1 ? $"{delivery.Known[0].Species.CommonName}... Je connais déjà, mais ça me permet de comparer les tailles."
-                    : $"Et {delivery.Known.Count} bêtes que je connais déjà. Parfait, ça me permet de comparer les tailles.") + $"\n(+{delivery.KnownCoins} pièces)");
+                string jar = delivery.Baits > 0 ? "Le bocal est plein !" : $"Bocal : {study.Jar} / {Collection.CritterStudy.JarSize}";
+                lines.Add((delivery.Known.Count == 1 ? $"{delivery.Known[0].Species.CommonName}... Je connais déjà ! Un peu de gelée marine pour mon bocal, et hop, retour à la mer."
+                    : $"Et {delivery.Known.Count} bêtes que je connais déjà. Un peu de gelée marine pour mon bocal, et hop, retour à la mer.") + $"\n({jar})");
+                if (delivery.Baits > 0)
+                {
+                    _progress.Baits.Add(Collection.CritterStudy.BaitId, delivery.Baits);
+                    lines.Add($"Tiens, voilà {delivery.Baits} appâts du labo ! Les poissons rares en raffolent, quel que soit leur leurre préféré. Accroche-les depuis ton sac.\n(Bocal : {study.Jar} / {Collection.CritterStudy.JarSize})");
+                }
             }
 
             int total = 0, studied = 0;

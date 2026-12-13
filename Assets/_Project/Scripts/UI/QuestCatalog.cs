@@ -217,7 +217,7 @@ namespace FishAndChill.UI
                 Done = done,
                 Note = done ? "Plus une seule petite bête n'a de secret pour elle."
                     : CritterStudy.HasAny(progress.Bag) ? "Tu as des bestioles dans ton sac : passe la voir au laboratoire."
-                    : "Une prime par nouvelle espèce, et une grosse prime par zone complète.",
+                    : $"Une prime par nouvelle espèce et par zone complète. Les doublons remplissent son bocal : {study.Jar} / {CritterStudy.JarSize}.",
             };
             quest.Step("Rapporter une première bestiole à la Dr Hina Teva", study.Count > 0)
                 .Step($"Espèces étudiées   {studied} / {total}", done, study.Count > 0)

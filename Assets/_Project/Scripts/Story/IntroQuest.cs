@@ -194,7 +194,7 @@ namespace FishAndChill.Story
             int seen = 0;
             for (int i = 0; catalog != null && i < catalog.Baits.Count; i++)
             {
-                if (catalog.Baits[i] == null || catalog.Baits[i].Universal) continue;
+                if (catalog.Baits[i] == null || !catalog.Baits[i].ForSale) continue;
                 if (++seen == 2) return catalog.Baits[i];
             }
 

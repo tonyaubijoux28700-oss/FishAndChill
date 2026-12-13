@@ -100,6 +100,12 @@ namespace FishAndChill.Editor
                 0, 0, TreasureArt.LegendLure(), rare: 1.3f);
             all[all.Count - 1].SetUniversal(true);
 
+            // L'appât du labo : jamais vendu, la Dr Hina Teva le donne quand son bocal est plein.
+            Add(Collection.CritterStudy.BaitId, "Appât du labo", LureType.Natural, "Tous les poissons rares y mordent.",
+                "Une bille de gelée lumineuse préparée par la Dr Hina Teva : les poissons rares mordent bien plus souvent, quel que soit leur leurre préféré.",
+                0, Collection.CritterStudy.BaitsPerJar, LabBaitArt.Bait(LureArt.Width, LureArt.Height), rare: 2.5f);
+            all[all.Count - 1].SetLabBait(true);
+
             var catalog = AssetDatabase.LoadAssetAtPath<BaitCatalog>($"{Folder}/CatalogueAppats.asset");
             if (catalog == null)
             {

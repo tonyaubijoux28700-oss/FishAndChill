@@ -26,3 +26,4 @@ MonoBehaviour:
   _lureType: 9
   _model: 'Imite un petit poisson : plus de rares.'
   _universal: 0
+  _labBait: 0

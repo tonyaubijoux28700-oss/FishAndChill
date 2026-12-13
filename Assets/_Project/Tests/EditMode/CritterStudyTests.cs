@@ -28,10 +28,29 @@ namespace FishAndChill.Tests
 
             Assert.That(delivery.New.Count, Is.EqualTo(1));
             Assert.That(delivery.Known.Count, Is.EqualTo(1), "le deuxième crabe, elle le connaît déjà");
-            Assert.That(wallet.Coins, Is.EqualTo(100));
+            Assert.That(wallet.Coins, Is.EqualTo(80), "un doublon ne rapporte pas de pièces");
+            Assert.That(study.Jar, Is.EqualTo(4));
+            Assert.That(delivery.Baits, Is.EqualTo(0));
             Assert.That(bag.Count, Is.EqualTo(2), "le poisson et l'oeuf restent dans le sac");
             Assert.That(study.IsStudied("crabe"), Is.True);
             Assert.That(CritterStudy.HasAny(bag), Is.False);
+        }
+
+        [Test]
+        public void FullJar_GivesBaits_AndKeepsTheRest()
+        {
+            var bag = new Inventory(4);
+            var study = new CritterStudy();
+            study.Restore(new[] { "nautile", "crabe" }, null, 7);
+            bag.TryAdd(Critter("crabe", Rarity.Uncommon));
+            Assert.That(study.Deliver(bag, new Wallet()).Baits, Is.EqualTo(0));
+            Assert.That(study.Jar, Is.EqualTo(9));
+
+            bag.TryAdd(Critter("nautile", Rarity.Legendary));
+            CritterStudy.Delivery delivery = study.Deliver(bag, new Wallet());
+            Assert.That(delivery.Points, Is.EqualTo(16));
+            Assert.That(delivery.Baits, Is.EqualTo(2 * CritterStudy.BaitsPerJar), "25 points : deux bocaux");
+            Assert.That(study.Jar, Is.EqualTo(5));
         }
 
         [Test]

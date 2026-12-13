@@ -33,7 +33,7 @@ namespace FishAndChill.Gear
         {
             for (int i = 1; i < _baits.Count; i++)
             {
-                if (_baits[i] != null && _baits[i].IsFavorite(species))
+                if (_baits[i] != null && _baits[i].ForSale && _baits[i].IsFavorite(species))
                 {
                     return _baits[i];
                 }

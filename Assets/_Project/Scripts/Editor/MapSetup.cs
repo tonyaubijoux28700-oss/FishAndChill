@@ -3322,6 +3322,7 @@ namespace FishAndChill.Editor
             }
 
             Prop("Bureau", lab.DeskSpot, desk);
+            LabJarSetup.Build(lab, room.transform);
             Prop("Scientifique", lab.ScientistSpot, scientist);
             Prop("Socle", lab.PedestalSpot, pedestal);
             Prop("Plante", lab.PlantSpot, plant);

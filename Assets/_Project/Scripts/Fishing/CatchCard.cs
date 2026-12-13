@@ -301,7 +301,7 @@ namespace FishAndChill.Fishing
             _footer.text = pearl != null ? $"Dans le filet : {pearl} !"
                 : bagFull ? "Sac plein ! Relâche une prise pour la garder"
                 : record ? $"Ancien record : {FishDisplayScale.SizeText(beatenRecord)}{bag}"
-                : caught.Studied ? $"La Dr Hina Teva la connaît déjà{bag}"
+                : caught.Studied ? $"En double : pour le bocal de la Dr Teva{bag}"
                 : $"La Dr Hina Teva voudra l'étudier !{bag}";
             _footer.color = pearl == null && !bagFull && !record && caught.Studied ? Muted : Gold;
             _hint.text = bagFull ? $"1 à {bagCapacity} : relâcher cette prise du sac   •   Espace : relâcher la nouvelle"

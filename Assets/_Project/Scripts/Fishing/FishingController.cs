@@ -472,7 +472,7 @@ namespace FishAndChill.Fishing
             Gear.LureType lure = bait != null ? bait.LureType : Gear.LureType.Natural;
             Gear.HookType hook = _progress != null ? (Gear.HookType)_progress.Gear.Level(Gear.GearCategory.Hook) : Gear.HookType.Aberdeen;
             bool starter = bait != null && _progress.BaitCatalog != null && bait == _progress.BaitCatalog.Default;
-            bool Fits(FishSpecies s) => (bait != null && bait.Universal) || Gear.LureRules.Allows(s.Rarity, lure, hook, s.Lures, s.Hooks, starter);
+            bool Fits(FishSpecies s) => (bait != null && bait.Universal) || Gear.LureRules.Allows(s.Rarity, lure, hook, bait != null && bait.LabBait ? null : s.Lures, s.Hooks, starter);
             // Ce qui se ramasse à l'épuisette ne mord jamais à la canne.
             HookedSpecies = _zone.PickSpecies(_random, species =>
                 species.Method == CatchMethod.Rod && Fits(species) && DayCycleMath.IsActive(species.ActiveTime, hour) && WeatherMath.Allows(species.Weather, weather)
