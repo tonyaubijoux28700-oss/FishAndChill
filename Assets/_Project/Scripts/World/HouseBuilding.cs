@@ -59,8 +59,8 @@ namespace FishAndChill.World
         /// <summary>Table de chevet, à droite du lit.</summary>
         public static readonly Rect NightStand = new Rect(2f, 3.25f, 0.56f, 0.7f);
 
-        /// <summary>Caisse de matériel près de la porte.</summary>
-        public static readonly Rect Crate = new Rect(7.62f, 0.37f, 1.13f, 0.94f);
+        /// <summary>Le vieux coffre de marin de Marco, près de la porte (dessin posé par <see cref="FossilSite"/>).</summary>
+        public static readonly Rect Crate = new Rect(7.4f, 0.4f, 1.4f, 0.85f);
 
         /// <summary>Grande plante dans le coin.</summary>
         public static readonly Rect Plant = new Rect(7.94f, 3.94f, 0.75f, 0.62f);

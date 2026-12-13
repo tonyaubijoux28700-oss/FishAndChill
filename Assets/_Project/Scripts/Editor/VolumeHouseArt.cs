@@ -10,8 +10,8 @@ namespace FishAndChill.Editor
     /// Mur du fond : poutre, papier peint, lambris, carte encadrée, fenêtre sur la mer et rideaux, applique, trophée de
     /// pêche, étagère (livres, bocal, bouteille à la mer), guirlande de flotteurs, canne au mur. Parquet : lumière de la
     /// fenêtre, ombre le long des murs. Lit à la taille du pêcheur (oreiller, couette à carreaux), table de chevet et
-    /// lampe, descente de lit, coffre, tapis tissé à franges, table à nappe et deux chaises, grande plante, caisse de
-    /// matériel près de la porte. y compté depuis le haut ; le mur du fond occupe le haut, le parquet le bas.
+    /// lampe, descente de lit, coffre, tapis tissé à franges, table à nappe et deux chaises, grande plante, bottes et
+    /// épuisette au pied du lit. y compté depuis le haut ; le mur du fond occupe le haut, le parquet le bas.
     /// </summary>
     public static class VolumeHouseArt
     {
@@ -196,11 +196,10 @@ namespace FishAndChill.Editor
                     (x, y, c) => (x + y) % 5 == 0 ? Darker(c, 1.12f) : c, 0.85f);
             }
 
-            // ---------- Caisse de matériel près de la porte (bottes, épuisette) ----------
-            cv.Piece(Box(244, 182, 280, 212), wood, 3f, (x, y, c) => y == 192 || y == 202 || x == 246 || x == 278 ? Darker(c, 0.7f) : c);
-            cv.Piece(Capsule(254f, 182f, 268f, 150f, 1.2f), woodDark, 1f);                    // manche d'épuisette
-            cv.Piece((x, y) => Ellipse(270f, 146f, 7f, 6f)(x, y) && (((int)x + (int)y) % 3 == 0 || ((int)x - (int)y + 300) % 3 == 0), rope, 2f);
-            foreach (float bx in new[] { 222f, 233f })
+            // ---------- Épuisette et bottes au pied du lit (le coffre de Marco, à droite, est posé par FossilSite) ----------
+            cv.Piece(Capsule(16f, 204f, 26f, 174f, 1.2f), woodDark, 1f);                    // manche d'épuisette
+            cv.Piece((x, y) => Ellipse(28f, 170f, 7f, 6f)(x, y) && (((int)x + (int)y) % 3 == 0 || ((int)x - (int)y + 300) % 3 == 0), rope, 2f);
+            foreach (float bx in new[] { 34f, 45f })
             {
                 cv.Piece(Union(Box(bx - 4, 190, bx + 4, 208), Ellipse(bx + 2f, 208f, 6f, 3f)), C(0.94f, 0.80f, 0.22f), 4f);   // bottes de pluie
             }

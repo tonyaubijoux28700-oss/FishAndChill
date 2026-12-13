@@ -41,6 +41,9 @@ namespace FishAndChill.Collection
         /// <summary>Jour de jeu où le marteau a été trouvé (-1 : pas encore).</summary>
         public int HammerDay { get; private set; } = -1;
 
+        /// <summary>Jour de jeu où la tempête a dégagé le rocher (-1 : jamais) : la mer le recouvre le lendemain.</summary>
+        public int RockDay { get; private set; } = -1;
+
         public bool HasHammer => Step >= FossilStep.Hammer;
         public bool HasBrush => Step >= FossilStep.Brush;
 
@@ -57,7 +60,26 @@ namespace FishAndChill.Collection
         /// <summary>La première tempête est due : au moins un jour après le marteau, quand on est à Mahana.</summary>
         public bool StormDue(int day, string zoneId) => Step == FossilStep.Hammer && day > HammerDay && zoneId == FirstZone;
 
-        public bool UncoverRock() => Step == FossilStep.Hammer && Advance(FossilStep.RockUncovered);
+        public bool UncoverRock(int day)
+        {
+            if (Step != FossilStep.Hammer) return false;
+            RockDay = Math.Max(0, day);
+            return Advance(FossilStep.RockUncovered);
+        }
+
+        /// <summary>Le rocher (entier ou fendu) est-il encore sur la plage ce jour-là ?</summary>
+        public bool RockVisible(int day) => (Step == FossilStep.RockUncovered || Step == FossilStep.Stone) && day == RockDay;
+
+        /// <summary>
+        /// Le lendemain, la mer a recouvert le rocher. Vrai si on ne l'avait pas frappé : une autre tempête viendra le dégager
+        /// le jour suivant, la quête ne se bloque jamais.
+        /// </summary>
+        public bool BuryRock(int day)
+        {
+            if (Step != FossilStep.RockUncovered || day <= RockDay) return false;
+            HammerDay = day;
+            return Advance(FossilStep.Hammer);
+        }
         public bool TakeStone() => Step == FossilStep.RockUncovered && Advance(FossilStep.Stone);
         public bool ReceiveBrush() => Step == FossilStep.Stone && Advance(FossilStep.Brush);
 
@@ -77,10 +99,11 @@ namespace FishAndChill.Collection
         }
 
         /// <summary>Chargement d'une partie.</summary>
-        public void Restore(int step, int hammerDay, IList<string> fossils, IList<int> cracks)
+        public void Restore(int step, int hammerDay, int rockDay, IList<string> fossils, IList<int> cracks)
         {
             Step = Enum.IsDefined(typeof(FossilStep), step) ? (FossilStep)step : FossilStep.Start;
             HammerDay = hammerDay;
+            RockDay = rockDay;
             _cleaned.Clear();
             for (int i = 0; fossils != null && i < fossils.Count; i++)
             {

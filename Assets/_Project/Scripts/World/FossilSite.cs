@@ -10,17 +10,20 @@ namespace FishAndChill.World
 {
     /// <summary>
     /// Le début de la quête des fossiles sur le terrain (étapes : <see cref="FossilHunt"/>) : le marteau caché dans la
-    /// vieille caisse de la maison de Marco, la tempête du lendemain sur Mahana, et le rocher qu'elle dégage près du rivage,
+    /// vieux coffre de la maison de Marco, la tempête du lendemain sur Mahana, et le rocher qu'elle dégage près du rivage,
     /// d'où l'on détache un bloc au marteau. La suite se passe au laboratoire (<see cref="LabBuilding"/>). L'invite et la
     /// touche E passent par le sac (<see cref="InventoryHud"/>), comme pour creuser un trésor.
     /// </summary>
     public sealed class FossilSite : MonoBehaviour
     {
-        private const float CrateReach = 1.25f;
-        private const float RockReach = 1.9f;
+        private const float ChestReach = 1.45f;
+        private const float RockReach = 1.5f;
         private const float StormHours = 4f;
         private const int Blows = 3;
         private const float BlowSeconds = 0.55f;
+
+        /// <summary>Pas de tempête en fin de soirée : il faut le temps d'aller au rocher avant minuit.</summary>
+        private const float LastStormHour = 18f;
 
         [SerializeField] private PlayerMovement _player;
         [SerializeField] private PlayerProgress _progress;
@@ -36,11 +39,17 @@ namespace FishAndChill.World
         [SerializeField, Tooltip("Le rocher à la spirale, dégagé par la tempête.")] private Sprite _rock;
         [SerializeField, Tooltip("Le même, une fois le bloc détaché.")] private Sprite _rockBroken;
         [SerializeField] private Sprite _hammer;
+        [SerializeField, Tooltip("Le coffre de Marco, dans la maison.")] private Sprite _chestClosed;
+        [SerializeField] private Sprite _chestOpen;
+        [SerializeField, Tooltip("Bulle « ! » au-dessus du coffre tant qu'on ne l'a pas ouvert.")] private Sprite _exclamation;
 
+        private SpriteRenderer _chest;
+        private SpriteRenderer _chestMark;
         private SpriteRenderer _rockRenderer;
         private Rect? _obstacle;
         private bool _striking;
         private bool _stormThought;
+        private bool _buriedThought;
 
         public static FossilSite Instance { get; private set; }
 
@@ -69,6 +78,7 @@ namespace FishAndChill.World
                 if (_progress == null) return null;
                 switch (Hunt.Step)
                 {
+                    case FossilStep.Start: return _house != null && Story.IntroQuest.KeyGiven ? _house.OutsideDoor : (Vector2?)null;
                     case FossilStep.RockUncovered: return RockSpot;
                     case FossilStep.Stone:
                     case FossilStep.Brush: return _lab != null ? _lab.OutsideDoor : (Vector2?)null;
@@ -77,23 +87,23 @@ namespace FishAndChill.World
             }
         }
 
-        private bool AtCrate => Hunt.Step == FossilStep.Start && _house != null && _house.IsPlayerInside
-                                && Vector2.Distance(_player.transform.position, _house.InteriorOrigin + HouseBuilding.Crate.center) <= CrateReach;
+        private bool AtChest => Hunt.Step == FossilStep.Start && _house != null && _house.IsPlayerInside
+                                && Vector2.Distance(_player.transform.position, _house.InteriorOrigin + HouseBuilding.Crate.center) <= ChestReach;
 
         private bool AtRock => Hunt.Step == FossilStep.RockUncovered && _rockRenderer != null && _rockRenderer.gameObject.activeSelf
                                && InteriorBuilding.Occupied == null
                                && Vector2.Distance(_player.transform.position, (Vector2)_rockRenderer.transform.position + Vector2.up * 0.3f) <= RockReach;
 
         /// <summary>Quelque chose à faire ici avec E ?</summary>
-        public bool PlayerCanAct => !_striking && _progress != null && _player != null && !_player.Locked && (AtCrate || AtRock);
+        public bool PlayerCanAct => !_striking && _progress != null && _player != null && !_player.Locked && (AtChest || AtRock);
 
         /// <summary>L'invite, sans la touche.</summary>
-        public string Prompt => AtCrate ? "fouiller la vieille caisse" : "frapper le rocher au marteau";
+        public string Prompt => AtChest ? "ouvrir le coffre de Marco" : "frapper le rocher au marteau";
 
         public void Act()
         {
             if (!PlayerCanAct) return;
-            if (AtCrate) FindHammer();
+            if (AtChest) FindHammer();
             else StartCoroutine(StrikeRock());
         }
 
@@ -102,7 +112,7 @@ namespace FishAndChill.World
             Hunt.FindHammer(Today);
             Think(_hammer,
                 "(Des cordages, un vieux ciré... et tout au fond, enroulé dans un chiffon : un marteau.)",
-                "(La tête est taillée en pointe d'un côté. Ce n'est pas un outil de pêcheur. Sur le manche, deux lettres gravées : « M. R. »)",
+                "(Tout en acier, avec un long pic d'un côté et une poignée bleue. Ce n'est pas un outil de pêcheur. Sur le manche, deux lettres gravées : « M. R. »)",
                 "(Le marteau de Marco. À quoi pouvait-il bien lui servir ?)",
                 "(Le marteau rejoint l'onglet Outils de ton sac.)");
         }
@@ -119,29 +129,60 @@ namespace FishAndChill.World
         private void Update()
         {
             if (!SaveManager.InGame || _progress == null || _player == null) return;
-            if (_weather != null && Hunt.StormDue(Today, _travel != null ? _travel.CurrentZoneId : null))
+            ShowChest();
+            if (!_striking && Hunt.BuryRock(Today)) _buriedThought = true;
+            if (_weather != null && _cycle != null && _cycle.Hour < LastStormHour && Hunt.StormDue(Today, _travel != null ? _travel.CurrentZoneId : null))
             {
                 _weather.StartStorm(StormHours);
-                Hunt.UncoverRock();
+                Hunt.UncoverRock(Today);
                 _stormThought = true;
             }
 
-            if (_stormThought && OnMahana && InteriorBuilding.Occupied == null && !_player.Locked && _dialogue != null && !_dialogue.IsOpen
-                && (_fishing == null || _fishing.State == FishingState.Idle))
+            bool quiet = OnMahana && InteriorBuilding.Occupied == null && !_player.Locked && _dialogue != null && !_dialogue.IsOpen
+                && (_fishing == null || _fishing.State == FishingState.Idle);
+            if (quiet && _buriedThought)
+            {
+                _buriedThought = false;
+                Think(null, "(La marée a recouvert le rocher pendant la nuit... La prochaine tempête le dégagera sûrement.)");
+            }
+            else if (quiet && _stormThought)
             {
                 _stormThought = false;
                 Think(null,
                     "(Quelle tempête ! Les vagues retournent toute la plage...)",
-                    "(On dirait qu'elles ont dégagé quelque chose près du rivage. L'endroit est marqué sur ta carte.)");
+                    "(On dirait qu'elles ont dégagé quelque chose près du rivage. C'est marqué sur ta carte. Vas-y vite : demain, la mer l'aura recouvert.)");
             }
 
             ShowRock();
         }
 
+        /// <summary>Le coffre de Marco dans la maison : fermé avec une bulle « ! », puis ouvert une fois le marteau pris.</summary>
+        private void ShowChest()
+        {
+            if (_house == null) return;
+            if (_chest == null)
+            {
+                _chest = new GameObject("Coffre de Marco").AddComponent<SpriteRenderer>();
+                _chest.transform.SetParent(transform, false);
+                _chest.transform.position = _house.InteriorOrigin + new Vector2(HouseBuilding.Crate.center.x, HouseBuilding.Crate.yMin);
+                _chest.sortingOrder = 10;
+                _chest.spriteSortPoint = SpriteSortPoint.Pivot;
+                _chestMark = new GameObject("Bulle du coffre").AddComponent<SpriteRenderer>();
+                _chestMark.transform.SetParent(_chest.transform, false);
+                _chestMark.sprite = _exclamation;
+                _chestMark.sortingOrder = 12;
+            }
+
+            bool closed = Hunt.Step == FossilStep.Start;
+            _chest.sprite = closed ? _chestClosed : _chestOpen;
+            _chestMark.enabled = closed;
+            _chestMark.transform.localPosition = new Vector3(0f, 1.3f + Mathf.Sin(Time.time * 4f) * 0.06f, 0f);
+        }
+
         private void ShowRock()
         {
             bool whole = Hunt.Step == FossilStep.RockUncovered;
-            Vector2? spot = OnMahana && (whole || Hunt.Step == FossilStep.Stone) ? RockSpot : null;
+            Vector2? spot = OnMahana && (_striking || Hunt.RockVisible(Today)) ? RockSpot : null;
             if (!spot.HasValue)
             {
                 if (_rockRenderer != null) _rockRenderer.gameObject.SetActive(false);
@@ -165,7 +206,7 @@ namespace FishAndChill.World
                 if (Vector2.Distance(_player.transform.position, spot.Value) < 2.5f) return;
                 _rockRenderer.transform.position = spot.Value;
                 _rockRenderer.gameObject.SetActive(true);
-                SetObstacle(new Rect(spot.Value.x - 0.95f, spot.Value.y - 0.05f, 1.9f, 0.6f));
+                SetObstacle(new Rect(spot.Value.x - 0.55f, spot.Value.y - 0.05f, 1.1f, 0.4f));
             }
 
             if (!_striking) _rockRenderer.sprite = whole ? _rock : _rockBroken;
@@ -198,7 +239,7 @@ namespace FishAndChill.World
                 {
                     float k = t / BlowSeconds;
                     float lift = Mathf.Clamp01(k < 0.55f ? k / 0.55f : 1f - (k - 0.55f) / 0.15f);   // il monte, puis s'abat d'un coup
-                    hammer.transform.position = home + new Vector3(side * (0.75f + 0.25f * lift), 1.35f + 0.45f * lift, 0f);
+                    hammer.transform.position = home + new Vector3(side * (0.6f + 0.2f * lift), 0.8f + 0.4f * lift, 0f);
                     hammer.transform.rotation = Quaternion.Euler(0f, 0f, side * Mathf.Lerp(35f, -35f, lift));
                     if (!struck && k > 0.7f)
                     {

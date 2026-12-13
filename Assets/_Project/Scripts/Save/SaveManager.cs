@@ -288,6 +288,7 @@ namespace FishAndChill.Save
             data.TreasureReward = _progress.Treasures.RewardGiven;
             data.FossilStep = (int)_progress.Fossils.Step;
             data.FossilHammerDay = _progress.Fossils.HammerDay;
+            data.FossilRockDay = _progress.Fossils.RockDay;
             foreach (KeyValuePair<string, int> fossil in _progress.Fossils.Cleaned)
             {
                 data.Fossils.Add(fossil.Key);
@@ -444,7 +445,7 @@ namespace FishAndChill.Save
             _progress.RestoreNet(data.HasNet);
             _progress.Pearls.Restore(data.PearlsFound, data.PearlsThreaded);
             _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
-            _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.Fossils, data.FossilCracks);
+            _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.FossilRockDay, data.Fossils, data.FossilCracks);
             _progress.Cards.Restore(data.CardIds, data.CardCounts, data.CardShiny);
             _progress.CaveDay = data.CaveDay;
             _progress.HomeTank.Restore(data.TankSpecies, data.TankEggZone, data.TankEggDay, data.TankFedDays, data.TankLastFedDay);

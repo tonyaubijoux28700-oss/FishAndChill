@@ -220,23 +220,25 @@ namespace FishAndChill.UI
             list.Add(quest);
         }
 
-        /// <summary>Le marteau de Marco et le fossile de la plage, dès que le marteau est trouvé.</summary>
+        /// <summary>Le marteau de Marco et le fossile de la plage, dès que le conservateur a donné la clé de sa maison.</summary>
         private static void AddFossils(List<QuestEntry> list, PlayerProgress progress)
         {
             FossilHunt hunt = progress.Fossils;
-            if (!hunt.HasHammer) return;
+            if (!hunt.HasHammer && !FishAndChill.Story.IntroQuest.KeyGiven) return;
             FossilStep step = hunt.Step;
             var quest = new QuestEntry
             {
                 Title = "Le secret de Marco",
                 Where = "Île Mahana",
-                Picture = FossilSite.Instance != null ? FossilSite.Instance.HammerSprite : null,
+                Picture = hunt.HasHammer && FossilSite.Instance != null ? FossilSite.Instance.HammerSprite : null,
                 Done = step == FossilStep.Cleaned,
                 Note = step == FossilStep.Cleaned ? "Marco cherchait des fossiles. Mais pourquoi en secret ?"
-                    : step == FossilStep.Hammer ? "À quoi servait ce marteau ? L'île finira bien par te le dire."
+                    : step == FossilStep.Start ? "Le conservateur a parlé d'un vieux coffre bleu, à droite de la porte."
+                    : step == FossilStep.Hammer ? (hunt.RockDay >= 0 ? "La mer a recouvert le rocher. La prochaine tempête le dégagera." : "À quoi servait ce marteau ? L'île finira bien par te le dire.")
+                    : step == FossilStep.RockUncovered ? "Dépêche-toi : demain, la mer l'aura recouvert."
                     : null,
             };
-            quest.Step("Trouver le marteau de Marco", true)
+            quest.Step("Fouiller le coffre de Marco, dans ta maison", hunt.HasHammer)
                 .Step("Frapper le rocher dégagé par la tempête", step >= FossilStep.Stone, step >= FossilStep.RockUncovered)
                 .Step("Montrer le bloc à la Dr Hina Teva", step >= FossilStep.Brush, step >= FossilStep.Stone)
                 .Step("Dégager le fossile à son bureau", step >= FossilStep.Cleaned, step >= FossilStep.Brush);

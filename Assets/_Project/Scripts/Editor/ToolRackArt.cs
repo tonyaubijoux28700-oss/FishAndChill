@@ -212,23 +212,32 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
-        /// Le marteau de paléontologue pendu au mur, la tête posée sur le crochet : tête de fer à face carrée d'un côté et
-        /// pic plat de l'autre, manche de frêne, poignée gainée de cuir.
+        /// Le marteau de géologue de Marco, pendu par la tête : tout d'une pièce en acier, long pic effilé d'un côté, face
+        /// carrée de l'autre, poignée de caoutchouc bleu à petits creux (d'après photo, sans marque).
         /// </summary>
         public static Color[,] Hammer()
         {
             var cv = new VolumeCanvas(ToolWidth, ToolHeight);
-            float cx = 32f;
-            Color steel = C(0.50f, 0.52f, 0.56f);
-            // Manche.
-            cv.Piece(Capsule(cx, 12f, cx, 108f, 2.6f), C(0.72f, 0.54f, 0.32f), 1.6f, (x, y, c) => Mathf.Repeat(y * 0.23f + x, 5f) < 0.8f ? Darker(c, 0.88f) : c);
-            // Poignée gainée de cuir, enroulée en spirale.
-            cv.Piece(Capsule(cx, 84f, cx, 108f, 3.4f), C(0.36f, 0.20f, 0.11f), 1.8f, (x, y, c) => Mathf.Repeat(y + x * 0.5f, 4f) < 1f ? Darker(c, 0.7f) : c);
-            // Tête : face de frappe carrée à gauche, pic plat qui s'effile à droite, œil renflé au milieu.
-            cv.Piece(Union(Box(cx - 17f, 6f, cx - 4f, 17f),
-                    Poly(new Vector2(cx - 4f, 7f), new Vector2(cx + 4f, 7f), new Vector2(cx + 20f, 10.5f), new Vector2(cx + 20f, 12.5f), new Vector2(cx + 4f, 16f), new Vector2(cx - 4f, 16f)),
-                    Box(cx - 5f, 5f, cx + 5f, 18f)),
-                steel, 2.4f, (x, y, c) => x < cx - 15f ? Darker(c, 1.15f) : Hash(x, y, 4) > 0.9f ? Darker(c, 0.85f) : c);
+            float cx = 34f;
+            Color steel = C(0.56f, 0.57f, 0.59f), grip = C(0.13f, 0.36f, 0.66f);
+            Color Worn(int x, int y, Color c) => Hash(x, y, 4) > 0.9f ? Darker(c, 0.82f) : Hash(x, y, 6) > 0.95f ? Darker(c, 1.15f) : c;
+            // Tige d'acier, d'une seule pièce avec la tête : évasée en haut, pincée, puis plus large vers la poignée.
+            cv.Piece(Poly(new Vector2(cx - 9f, 12f), new Vector2(cx + 8f, 12f), new Vector2(cx + 4f, 20f), new Vector2(cx + 3f, 34f), new Vector2(cx + 4.5f, 54f),
+                new Vector2(cx - 4.5f, 54f), new Vector2(cx - 3f, 34f), new Vector2(cx - 4f, 20f)), steel, 2f, Worn);
+            // Tête : long pic effilé à gauche, qui plonge un peu ; marteau carré à droite.
+            cv.Piece(Union(
+                    Poly(new Vector2(3f, 16f), new Vector2(14f, 10.5f), new Vector2(cx - 6f, 6f), new Vector2(cx + 8f, 6f), new Vector2(cx + 16f, 8f), new Vector2(cx + 16f, 14f),
+                        new Vector2(cx + 6f, 16f), new Vector2(cx, 18f), new Vector2(cx - 8f, 16f), new Vector2(15f, 15.5f)),
+                    Box(cx + 15f, 5f, cx + 25f, 17f)),
+                steel, 2.6f, (x, y, c) => x > cx + 22f ? Darker(c, 1.15f) : x == (int)cx + 15 ? Darker(c, 0.72f) : Worn(x, y, c));
+            // Poignée de caoutchouc bleu : rangées de petits creux, évasée au bout, trou pour la pendre.
+            cv.Piece(Poly(new Vector2(cx - 5.5f, 52f), new Vector2(cx + 5.5f, 52f), new Vector2(cx + 6f, 60f), new Vector2(cx + 5f, 82f), new Vector2(cx + 7.5f, 108f), new Vector2(cx + 5f, 111f),
+                new Vector2(cx - 5f, 111f), new Vector2(cx - 7.5f, 108f), new Vector2(cx - 5f, 82f), new Vector2(cx - 6f, 60f)), grip, 3f, (x, y, c) =>
+            {
+                if (y > 55 && y < 92 && y % 5 < 2 && Mathf.Repeat(x - cx + (y / 5 % 2) * 2f, 4f) < 2f) return Darker(c, 0.66f);
+                return y == 54 || y == 94 ? Darker(c, 0.75f) : c;
+            });
+            cv.Piece(Ellipse(cx, 105f, 1.6f, 1.6f), C(0.06f, 0.08f, 0.14f), 0.5f);
             return cv.Finish(Ink, 0.5f);
         }
 

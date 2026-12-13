@@ -21,9 +21,12 @@ namespace FishAndChill.Editor
         public static void Install(GameObject partie, UiSkin skin)
         {
             PixelArt.EnsureFolder(Folder);
-            var pivot = new Vector2(0.5f, 8f / FossilArt.RockHeight);
+            var pivot = new Vector2(0.5f, 4f / FossilArt.RockHeight);
             Sprite rock = PixelArt.Save($"{Folder}/Rocher.png", FossilArt.Rock(false), VolumeCanvas.PixelsPerUnit, pivot);
             Sprite broken = PixelArt.Save($"{Folder}/Rocher_Fendu.png", FossilArt.Rock(true), VolumeCanvas.PixelsPerUnit, pivot);
+            var chestPivot = new Vector2(0.5f, (float)FossilArt.ChestFoot / FossilArt.ChestHeight);
+            Sprite chestClosed = PixelArt.Save($"{Folder}/Coffre.png", FossilArt.Chest(false), VolumeCanvas.PixelsPerUnit, chestPivot);
+            Sprite chestOpen = PixelArt.Save($"{Folder}/Coffre_Ouvert.png", FossilArt.Chest(true), VolumeCanvas.PixelsPerUnit, chestPivot);
             string fossilPath = $"{Folder}/Ammonite.png";
             PixelArt.Save(fossilPath, PrehistoricArt.Fossil(FossilHunt.FirstFossil), VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
             // La fouille lit les pixels du fossile pour savoir où il est pris dans la roche.
@@ -57,6 +60,9 @@ namespace FishAndChill.Editor
             so.FindProperty("_rock").objectReferenceValue = rock;
             so.FindProperty("_rockBroken").objectReferenceValue = broken;
             so.FindProperty("_hammer").objectReferenceValue = hammer;
+            so.FindProperty("_chestClosed").objectReferenceValue = chestClosed;
+            so.FindProperty("_chestOpen").objectReferenceValue = chestOpen;
+            so.FindProperty("_exclamation").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/Bulle_Commande.png");
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var game = partie.GetComponent<FossilDigGame>();

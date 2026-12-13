@@ -230,11 +230,11 @@ namespace FishAndChill.UI
             _cursor.enabled = !_finished;
             _cursor.sprite = _brushing ? _brush : _hammer;
             RectTransform rect = _cursor.rectTransform;
-            rect.pivot = _brushing ? new Vector2(0.5f, 0.25f) : new Vector2(0.26f, 0.9f);   // les soies, ou la face du marteau
+            rect.pivot = _brushing ? new Vector2(0.5f, 0.25f) : new Vector2(0.06f, 0.88f);   // les soies, ou la pointe du pic
             rect.anchoredPosition = _at * CellUnits;
             float swing = _hitAge < HitSeconds ? Mathf.Sin(_hitAge / HitSeconds * Mathf.PI) : 0f;
             float stroke = (_at - _lastSweep).sqrMagnitude < 9f ? Mathf.Sin(Time.unscaledTime * 18f) * 5f : 0f;
-            rect.localRotation = Quaternion.Euler(0f, 0f, _brushing ? -32f + stroke : 12f + swing * 26f);
+            rect.localRotation = Quaternion.Euler(0f, 0f, _brushing ? -32f + stroke : -14f + swing * 26f);
         }
 
         private void ShowTexts()

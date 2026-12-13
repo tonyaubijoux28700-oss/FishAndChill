@@ -7882,6 +7882,9 @@ MonoBehaviour:
   _rock: {fileID: 21300000, guid: 655d89447e3e7cb4188fb602be5432ad, type: 3}
   _rockBroken: {fileID: 21300000, guid: f32fec50d353d5d43962b511b5a3c558, type: 3}
   _hammer: {fileID: 21300000, guid: 62229801d4ddd0f4ca088069a762defb, type: 3}
+  _chestClosed: {fileID: 21300000, guid: 661873928424be347be3f084b26460cb, type: 3}
+  _chestOpen: {fileID: 21300000, guid: b161d681f92fb1743bfab69144305692, type: 3}
+  _exclamation: {fileID: 21300000, guid: 353c1f19bbb847a4a8dadec1271c70ae, type: 3}
 --- !u!1 &335281838
 GameObject:
   m_ObjectHideFlags: 0

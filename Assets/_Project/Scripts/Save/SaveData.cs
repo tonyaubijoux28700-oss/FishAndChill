@@ -91,6 +91,7 @@ namespace FishAndChill.Save
         // Quête des fossiles : étape (FossilStep), jour du marteau, fossiles dégagés et leurs fissures.
         public int FossilStep;
         public int FossilHammerDay = -1;
+        public int FossilRockDay = -1;
         public List<string> Fossils = new List<string>();
         public List<int> FossilCracks = new List<int>();
 

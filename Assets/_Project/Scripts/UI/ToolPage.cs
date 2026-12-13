@@ -187,10 +187,10 @@ namespace FishAndChill.UI
                     break;
                 case Tool.Hammer:
                     _name.text = has ? "Le marteau de Marco" : "???";
-                    _giver.text = has ? "Trouvé dans sa vieille caisse" : string.Empty;
+                    _giver.text = has ? "Trouvé dans son vieux coffre" : string.Empty;
                     _note.text = !has ? "La maison du vieux Marco cache peut-être encore quelques affaires."
                         : _progress.Fossils.Step >= FossilStep.Stone ? "Il casse la roche qui enferme les fossiles. Attention : il fend ceux qui affleurent."
-                        : "Une tête taillée en pointe, deux lettres sur le manche : « M. R. ». À quoi lui servait-il ?";
+                        : "Un long pic d'acier, deux lettres sur le manche : « M. R. ». À quoi lui servait-il ?";
                     _count.text = FossilCount();
                     break;
                 default:

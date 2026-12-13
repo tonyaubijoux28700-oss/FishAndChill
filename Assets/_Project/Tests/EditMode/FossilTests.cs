@@ -11,14 +11,14 @@ namespace FishAndChill.Tests
         public void Steps_OnlyInOrder()
         {
             var hunt = new FossilHunt();
-            Assert.IsFalse(hunt.UncoverRock());
+            Assert.IsFalse(hunt.UncoverRock(1));
             Assert.IsFalse(hunt.TakeStone());
             Assert.IsFalse(hunt.ReceiveBrush());
             Assert.IsTrue(hunt.FindHammer(2));
             Assert.IsFalse(hunt.FindHammer(5));
             Assert.IsTrue(hunt.HasHammer);
             Assert.IsFalse(hunt.HasBrush);
-            Assert.IsTrue(hunt.UncoverRock());
+            Assert.IsTrue(hunt.UncoverRock(3));
             Assert.IsTrue(hunt.TakeStone());
             Assert.IsTrue(hunt.ReceiveBrush());
             Assert.IsTrue(hunt.HasBrush);
@@ -36,18 +36,38 @@ namespace FishAndChill.Tests
             Assert.IsFalse(hunt.StormDue(2, FossilHunt.FirstZone));
             Assert.IsFalse(hunt.StormDue(3, "LacAnnecy"));
             Assert.IsTrue(hunt.StormDue(3, FossilHunt.FirstZone));
-            hunt.UncoverRock();
+            hunt.UncoverRock(3);
             Assert.IsFalse(hunt.StormDue(4, FossilHunt.FirstZone));
+        }
+
+        [Test]
+        public void Rock_IsBuriedTheNextDay_AndAnotherStormComes()
+        {
+            var hunt = new FossilHunt();
+            hunt.FindHammer(2);
+            hunt.UncoverRock(3);
+            Assert.IsTrue(hunt.RockVisible(3));
+            Assert.IsFalse(hunt.BuryRock(3));
+            Assert.IsFalse(hunt.RockVisible(4));
+            Assert.IsTrue(hunt.BuryRock(4));
+            Assert.IsFalse(hunt.StormDue(4, FossilHunt.FirstZone));
+            Assert.IsTrue(hunt.StormDue(5, FossilHunt.FirstZone));
+            hunt.UncoverRock(5);
+            hunt.TakeStone();
+            Assert.IsTrue(hunt.RockVisible(5));
+            Assert.IsFalse(hunt.RockVisible(6));
+            Assert.IsFalse(hunt.BuryRock(6));
+            Assert.AreEqual(FossilStep.Stone, hunt.Step);
         }
 
         [Test]
         public void Restore_KeepsStepAndCracks()
         {
             var hunt = new FossilHunt();
-            hunt.Restore((int)FossilStep.Cleaned, 4, new List<string> { FossilHunt.FirstFossil }, new List<int> { 2 });
+            hunt.Restore((int)FossilStep.Cleaned, 4, 5, new List<string> { FossilHunt.FirstFossil }, new List<int> { 2 });
             Assert.AreEqual(FossilStep.Cleaned, hunt.Step);
             Assert.AreEqual(2, hunt.Cleaned[FossilHunt.FirstFossil]);
-            hunt.Restore(99, -1, null, null);
+            hunt.Restore(99, -1, -1, null, null);
             Assert.AreEqual(FossilStep.Start, hunt.Step);
             Assert.AreEqual(0, hunt.Cleaned.Count);
         }
