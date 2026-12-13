@@ -26,5 +26,23 @@ namespace FishAndChill.Tests
             Assert.That(tall.y, Is.EqualTo(210f).Within(0.001f));
             Assert.That(tall.x, Is.LessThan(560f));
         }
+
+        [Test]
+        public void FitLarge_KeepsTinyCrittersReadable()
+        {
+            Vector2 tiny = FishDisplayScale.FitLarge(new Vector2(560f, 210f), new Vector2(40f, 30f), 2f);
+            Vector2 big = FishDisplayScale.FitLarge(new Vector2(560f, 210f), new Vector2(40f, 30f), 200f);
+            Assert.AreEqual(147f, tiny.y, 0.5f);
+            Assert.AreEqual(210f, big.y, 0.5f);
+        }
+
+        [TestCase(2.46f, "2,5 cm")]
+        [TestCase(3f, "3 cm")]
+        [TestCase(34.6f, "35 cm")]
+        [TestCase(0.02f, "0,1 cm")]
+        public void SizeText_ShowsTenthsOnlyWhenSmall(float size, string expected)
+        {
+            Assert.AreEqual(expected, FishDisplayScale.SizeText(size));
+        }
     }
 }

@@ -15,7 +15,7 @@ namespace FishAndChill.UI
     /// quand elle est rare). L'épuisette suit la souris (ou le stick, ZQSD) avec le retard de l'eau ; bougée vite, elle
     /// inquiète les bêtes proches. Un coup (clic, Espace, A) attrape la bête calme la plus proche sous le cercle (<see cref="NetRules"/>), puis vient la remontée : des anneaux se resserrent sur elle (<see cref="RingQte"/>). Une seule prise par flaque.
     /// Chaque bête réagit selon sa nature : se cacher sous un rocher, filer, s'enfouir, ou lâcher de l'encre. Les prises
-    /// sont notées dans le journal (<see cref="CatchLog"/>) puis relâchées. Échap ou B pour revenir.
+    /// sont montrées sur une carte (<see cref="CatchCard.ShowCritter"/>), notées dans le journal (<see cref="CatchLog"/>) puis relâchées. Échap ou B pour revenir.
     /// </summary>
     public sealed class TidePoolGame : MonoBehaviour
     {
@@ -157,6 +157,11 @@ namespace FishAndChill.UI
         private RingQte _qte;
         private Critter _hooked;
         private bool _won;
+        private CatchCard _card;
+        private float _cardAge;
+
+        /// <summary>Le temps de voir la carte : un appui en trop sur le dernier anneau ne la ferme pas.</summary>
+        private const float CardDelay = 0.5f;
         private float _flash;
         private float _endTimer;
 
@@ -264,6 +269,7 @@ namespace FishAndChill.UI
         private void Close()
         {
             _closedFrame = Time.frameCount;
+            _card.Hide();
             _window.SetActive(false);
             if (_player != null) _player.Locked = false;
             // Une bête prise : le coin se disperse (une seule prise par flaque). Sinon il s'épuise et finira par partir.
@@ -341,6 +347,12 @@ namespace FishAndChill.UI
             float dt = Time.deltaTime;
             Keyboard k = Keyboard.current;
             Gamepad g = Gamepad.current;
+            if (_card.IsVisible)
+            {
+                UpdateCard(dt, k, g);
+                return;
+            }
+
             if ((k != null && k.escapeKey.wasPressedThisFrame) || (g != null && g.buttonEast.wasPressedThisFrame))
             {
                 Close();
@@ -394,6 +406,18 @@ namespace FishAndChill.UI
             DrawNet();
         }
 
+        /// <summary>La carte de la bête ramassée : Espace, clic, A (ou Échap, B) la relâche et referme la flaque.</summary>
+        private void UpdateCard(float dt, Keyboard k, Gamepad g)
+        {
+            _card.Animate(dt);
+            _cardAge += dt;
+            if (_cardAge < CardDelay) return;
+            bool done = (k != null && (k.spaceKey.wasPressedThisFrame || k.escapeKey.wasPressedThisFrame))
+                || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+                || (g != null && (g.buttonSouth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame));
+            if (done) Close();
+        }
+
         /// <summary>La souris pointe la cible ; le stick et ZQSD (touches physiques WASD) la déplacent.</summary>
         private void MoveTarget(float dt)
         {
@@ -441,7 +465,7 @@ namespace FishAndChill.UI
         /// <summary>La flaque est finie : une bête prise, ou plus de coups.</summary>
         private bool Finished => _won || _triesLeft <= 0;
 
-        private string EndLine => _won ? string.Empty : "\nPlus de coups : la bête a gagné cette fois.";
+        private string EndLine => "\nPlus de coups : la bête a gagné cette fois.";
 
         /// <summary>Le cercle se referme : une seule bête au plus, la plus proche ; sa remontée commence.</summary>
         private void FinishScoop()
@@ -509,11 +533,14 @@ namespace FishAndChill.UI
                 bool first = !_fishing.CatchLog.IsDiscovered(c.Species.Id);
                 if (first && _caveZone != null && c.Species.Id == CaveRules.LastId) _chiyoAppears = true;   // la méduse immortelle : Chiyo arrive
                 Vector2 range = c.Species.SizeRangeCm;
-                _fishing.CatchLog.Register(c.Species.Id, Mathf.Lerp(range.x, range.y, (float)_random.NextDouble()));
-                string color = ColorUtility.ToHtmlStringRGB(c.Species.Rarity.DisplayColor());
+                float size = Mathf.Lerp(range.x, range.y, (float)_random.NextDouble());
+                float beaten = _fishing.CatchLog.WouldBeRecord(c.Species.Id, size) ? _fishing.CatchLog.BestSizeOf(c.Species.Id) : 0f;
+                _fishing.CatchLog.Register(c.Species.Id, size);
                 string pearl = FindPearl();
-                Say($"Dans l'épuisette : <color=#{color}>{c.Species.CommonName}</color>{(first ? " (nouvelle espèce !)" : string.Empty)}, "
-                    + (pearl != null ? $"notée puis relâchée.\nQuelque chose brille au fond du filet : {pearl} ! Rapporte-la à Chiyo." : "notée puis relâchée.\n" + (_caveZone != null ? "La flaque se calme jusqu'à demain." : "Les bulles se dispersent.")));
+                CountZone(out int found, out int total);
+                Say(_caveZone != null ? "La flaque se calme jusqu'à demain." : "Les bulles se dispersent.");
+                _cardAge = 0f;
+                _card.ShowCritter(new CaughtFish(c.Species, size), first, beaten, found, total, pearl);
                 return;
             }
 
@@ -526,6 +553,18 @@ namespace FishAndChill.UI
             }
 
             Say("Elle s'est échappée du filet !" + (Finished ? EndLine : $"   Encore {_triesLeft} coup{(_triesLeft > 1 ? "s" : string.Empty)}."));
+        }
+
+        /// <summary>Bestioles de la zone déjà au carnet, et combien il y en a.</summary>
+        private void CountZone(out int found, out int total)
+        {
+            found = total = 0;
+            foreach (FishingZone.SpeciesEntry entry in CurrentZone.NetSpecies)
+            {
+                if (entry.Species == null) continue;
+                total++;
+                if (_fishing.CatchLog.IsDiscovered(entry.Species.Id)) found++;
+            }
         }
 
         /// <summary>
@@ -779,6 +818,7 @@ namespace FishAndChill.UI
             _ringSprite = MakeRing();
             _ringTarget = RingImage("Contour de la bête");
             _ring = RingImage("Anneau qui se resserre");
+            _card = new CatchCard(root, _skin);   // par-dessus la flaque
         }
 
         private Image RingImage(string name)

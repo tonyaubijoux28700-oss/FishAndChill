@@ -125,6 +125,10 @@ namespace FishAndChill.Fishing
             _footer = UiFactory.Label(_panel, "Pied", 27, TextAnchor.MiddleCenter, Gold);
             UiFactory.Bold(_footer);
             _footer.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _footer.verticalOverflow = VerticalWrapMode.Truncate;
+            _footer.resizeTextForBestFit = true;   // une longue phrase rétrécit au lieu de passer à la ligne
+            _footer.resizeTextMaxSize = _footer.fontSize;
+            _footer.resizeTextMinSize = UiFactory.Size(18);
             UiFactory.Center(_footer.rectTransform, new Vector2(0f, -224f), new Vector2(640f, 40f));
 
             _hint = UiFactory.Label(_panel, "Aide", 21, TextAnchor.MiddleCenter, Muted);
@@ -219,8 +223,15 @@ namespace FishAndChill.Fishing
                 _hint.color = Muted;
             }
 
-            // Nouvelle espèce : c'est une photo souvenir (flash, bord blanc, tampon, confettis).
-            // Nouveau record : tampon doré et pluie de confettis dorés, sans le flash ni la photo.
+            Celebrate(isNew, record, rarityColor);
+        }
+
+        /// <summary>
+        /// Nouvelle espèce : c'est une photo souvenir (flash, bord blanc, tampon, confettis).
+        /// Nouveau record : tampon doré, sans le flash ni la photo.
+        /// </summary>
+        private void Celebrate(bool isNew, bool record, Color rarityColor)
+        {
             _celebrate = isNew || record;
             _photoMode = isNew;
             _photoFrame.gameObject.SetActive(isNew);
@@ -247,6 +258,49 @@ namespace FishAndChill.Fishing
             _age = 0f;
             _root.SetActive(true);
             Animate(0f);
+        }
+
+        /// <summary>
+        /// Carte d'une bestiole ramassée à l'épuisette : sa famille à la place du prix (elle est relâchée, jamais vendue), et
+        /// où en est la collection de la zone, ou la <paramref name="pearl"/> trouvée au fond du filet (null sinon).
+        /// </summary>
+        public void ShowCritter(CaughtFish critter, bool isNew, float beatenRecord, int found, int total, string pearl)
+        {
+            FishSpecies species = critter.Species;
+            Color rarityColor = species.Rarity.DisplayColor();
+            bool record = !isNew && beatenRecord > 0f;
+            _title.text = isNew ? "Nouvelle espèce !" : record ? "Nouveau record !" : "Dans l'épuisette !";
+            _glowColor = rarityColor;
+            _glowColor.a = GlowStrength(species.Rarity);
+
+            _fish.sprite = species.Sprite;
+            _wiggles = species.Kind == CreatureKind.Fish && species.Sprite != null;
+            _shine.SetRarity(species.Rarity, species.Sprite != null);
+            _fish.color = species.Sprite != null ? Color.white : species.PlaceholderColor;
+            Vector2 pixels = species.Sprite != null ? species.Sprite.rect.size : new Vector2(2f, 1f);
+            _fishRect.sizeDelta = FishDisplayScale.FitLarge(FishBox, pixels, critter.SizeCm);
+
+            _name.text = species.CommonName;
+            _scientificName.text = species.ScientificName;
+            _size.text = FishDisplayScale.SizeText(critter.SizeCm);
+            _rarity.text = $"     {species.Rarity.DisplayName()}";
+            _rarity.color = rarityColor;
+            _gem.color = rarityColor;
+            _valueCaption.text = "FAMILLE";
+            _value.text = species.Kind.DisplayName();
+            _value.color = Color.white;
+
+            _sideScale = 1f;
+            _panel.anchoredPosition = Vector2.zero;
+            _glow.rectTransform.anchoredPosition = Vector2.zero;
+            _footer.text = pearl != null ? $"Dans le filet : {pearl} !"
+                : record ? $"Ancien record : {FishDisplayScale.SizeText(beatenRecord)}"
+                : found >= total ? "Toutes les bestioles d'ici sont au carnet !"
+                : $"Bestioles d'ici au carnet : {found} / {total}";
+            _footer.color = Gold;
+            _hint.text = pearl != null ? "Rapporte-la à Chiyo   •   Espace pour continuer" : "Espace : la relâcher à l'eau";
+            _hint.color = pearl != null ? Color.white : Muted;
+            Celebrate(isNew, record, rarityColor);
         }
 
         /// <summary>Carte d'un oeuf de poisson : il ira dans le petit aquarium de la maison (ou il a glissé, sac plein).</summary>

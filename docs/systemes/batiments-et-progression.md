@@ -150,8 +150,10 @@
   légendaire 3 ; plus rare = anneaux un peu plus rapides et marge plus fine ; deux ratés permis pour commune et peu commune,
   un au-delà ; un anneau qui passe la bête compte raté. Rythme par famille : crabes et crustacés serrent en hésitant (sans à-coups),
   crevettes, poissons et vers changent de vitesse à chaque anneau, l'encre des céphalopodes cache l'anneau au milieu de
-  sa course, coquillages et oursins lents mais marge étroite. Pendant la remontée l'épuisette devient transparente. La flaque se ferme toute seule 2,5 s après la fin (un clic la ferme tout de suite). Dessin du filet (`TidePoolArt.Landing`, 60×60 dans l'eau, 32×32 en icône) : cerceau en D au bord droit devant comme un haveneau, poche à mailles en losange qui se resserrent vers le fond, fourche, long manche en bambou.
-  Réussie : la bête est notée, le coin à bulles se disperse (`FishingSpots.Deplete`) ; ratée : elle s'échappe et la
+  sa course, coquillages et oursins lents mais marge étroite. Pendant la remontée l'épuisette devient transparente. Sans prise, la flaque se ferme toute seule 2,5 s après la fin (un clic la ferme tout de suite). Dessin du filet (`TidePoolArt.Landing`, 60×60 dans l'eau, 32×32 en icône) : cerceau en D au bord droit devant comme un haveneau, poche à mailles en losange qui se resserrent vers le fond, fourche, long manche en bambou.
+  Réussie : une **carte de prise** s'ouvre (`CatchCard.ShowCritter`, la même que pour les poissons : photo et tampon pour une nouvelle
+  espèce, record), avec taille (au dixième sous 10 cm), rareté, famille et le nombre de bestioles de la zone au carnet, ou la perle
+  trouvée ; Espace, clic ou A la relâche et ferme la flaque. La bête est notée, le coin à bulles se disperse (`FishingSpots.Deplete`) ; ratée : elle s'échappe et la
   flaque s'inquiète, on peut retenter tant qu'il reste des coups. Réactions (`CritterBehaviour`) : crustacés, limule,
   grenouille se cachent sous le rocher le plus proche ; céphalopodes presque invisibles, encre puis réapparition
   ailleurs ; coquillages, oursins, étoiles, méduses s'enfouissent sur place ; les autres filent. Prises notées dans le
