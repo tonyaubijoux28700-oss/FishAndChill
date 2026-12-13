@@ -202,7 +202,7 @@
   dans l'axe de la porte (lampadaires en paires), chemins **droits à angles droits** de 3 cases (`BestZPath` : un seul
   virage choisi pour éviter l'eau, les bâtiments et le sable) : plage → bout de l'allée, boutique → chemin principal
   en T. Décor de l'aquarium posé en miroir (`Mirror`, variantes imposées), lampadaires espacés (deux aux coins avant du parvis, paires toutes les 7 cases dans l'allée, un toutes les 12 cases le long des chemins, `LampSpacing`) à 4 cases minimum
-  les uns des autres. Pavés sur la couche `Rendu - Pavés` (double grille, bords arrondis). Décor sur `Décor`
+  les uns des autres. **Grandes dalles** de tailles mélangées à bordure de pierres (`Editor/SlabPavingArt`, motif qui se répète toutes les 4 cases ; tuiles `Editor/SlabPavingTiles` dans un seul asset, `Bords/Dalles_Tuiles.asset`, choisies selon la case du monde) sur la couche `Rendu - Pavés` (double grille, bords arrondis) ; menu **Installer les dalles de Mahana** pour les redessiner sans régénérer la carte. Décor sur `Décor`
   (`Art/Tiles/Decor/`, en volume à 32 px par case : `VolumeDecorArt`) : haies en touffes arrondies au pied des façades,
   massifs à bordure de pierres, lampadaires de fonte verte, tonneaux et caisses de la boutique, panneau indicateur à
   flèches, buissons en trois touffes, et rochers (`VolumeIslandArt`). Les cocotiers évitent tout ça (`Result.Reserved`).

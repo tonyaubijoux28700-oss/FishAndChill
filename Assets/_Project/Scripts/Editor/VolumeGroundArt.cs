@@ -4,9 +4,9 @@ namespace FishAndChill.Editor
 {
     /// <summary>
     /// Sol et mer de l'île principale dans le style en volume (32 px par case, comme <see cref="VolumeCanvas"/>) : herbe, sable,
-    /// pavés, lagon et mer du large animée. Tableaux [x, y], y = 0 en bas ; tous les motifs sont périodiques sur 32 pixels pour que les tuiles
+    /// lagon et mer du large animée. Tableaux [x, y], y = 0 en bas ; tous les motifs sont périodiques sur 32 pixels pour que les tuiles
     /// se raccordent sans couture (les touffes, fleurs et coquillages qui débordent reviennent de l'autre côté).
-    /// Les autres zones gardent leurs tuiles à 16 px (<see cref="TileArt"/>).
+    /// Les dalles : <see cref="SlabPavingArt"/>. Les autres zones gardent leurs tuiles à 16 px (<see cref="TileArt"/>).
     /// </summary>
     public static class VolumeGroundArt
     {
@@ -193,70 +193,6 @@ namespace FishAndChill.Editor
                 Ball(p, 18f, 18f, 2f, 2f, star, shadow: false);
                 Set(p, 18, 21, C(1f, 0.80f, 0.55f));
                 Set(p, 15, 18, C(1f, 0.80f, 0.55f));
-            }
-
-            return p;
-        }
-
-        // ---------- Pavés ----------
-
-        /// <summary>
-        /// Pavés de pierre bombés, en rangées décalées de 8 px : arête du haut et de gauche éclairée, bas à l'ombre,
-        /// coins arrondis, quelques taches ; variante 1 = brins d'herbe dans les joints.
-        /// </summary>
-        public static Color[,] Paving(int variant)
-        {
-            Color grout = C(0.50f, 0.47f, 0.42f);
-            Color[] stones = { C(0.82f, 0.78f, 0.70f), C(0.76f, 0.72f, 0.65f), C(0.86f, 0.83f, 0.76f), C(0.79f, 0.75f, 0.69f) };
-            var p = new Color[Size, Size];
-            int[][] rows = { new[] { 12, 10, 10 }, new[] { 9, 12, 11 }, new[] { 11, 11, 10 }, new[] { 10, 9, 13 } };
-            int[] offsets = { 0, 6, 3, 9 };
-            const int rowHeight = 8;
-
-            for (int r = 0; r < 4; r++)
-            {
-                int start = offsets[r];
-                for (int s = 0; s < rows[r].Length; s++)
-                {
-                    int width = rows[r][s];
-                    Color stone = stones[(r * 3 + s) % stones.Length];
-                    for (int lx = 0; lx < width; lx++)
-                    {
-                        for (int ly = 0; ly < rowHeight; ly++)
-                        {
-                            int x = start + lx, y = r * rowHeight + ly;
-                            bool joint = lx == width - 1 || ly == 0;
-                            bool corner = (lx == 0 || lx == width - 2) && (ly == 1 || ly == rowHeight - 1);
-                            if (joint || corner)
-                            {
-                                Set(p, x, y, joint && ly == 0 && lx < width - 1 ? Shade(grout, 0.88f) : grout);
-                                continue;
-                            }
-
-                            // Bombé : lumière d'en haut à gauche.
-                            float k = 1f;
-                            if (ly == rowHeight - 1 || lx == 0) k = 1.12f;
-                            else if (ly == 1 || lx == width - 2) k = 0.86f;
-                            else if (ly == rowHeight - 2 && lx < width / 2) k = 1.05f;
-                            if ((x * 7 + y * 13 + r) % 23 == 0) k -= 0.08f; // tache
-                            Set(p, x, y, Shade(stone, Mathf.Round(k * 12f) / 12f));
-                        }
-                    }
-
-                    start += width;
-                }
-            }
-
-            if (variant == 1)
-            {
-                Color leaf = C(0.36f, 0.62f, 0.30f);
-                foreach ((int x, int y) in new[] { (11, 8), (21, 16), (7, 24) })
-                {
-                    Set(p, x, y, Shade(leaf, 0.85f));
-                    Set(p, x, y + 1, leaf);
-                    Set(p, x - 1, y + 2, C(0.52f, 0.78f, 0.38f));
-                    Set(p, x + 1, y + 1, C(0.52f, 0.78f, 0.38f));
-                }
             }
 
             return p;

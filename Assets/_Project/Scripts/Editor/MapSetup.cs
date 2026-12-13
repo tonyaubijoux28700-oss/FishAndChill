@@ -58,8 +58,7 @@ namespace FishAndChill.Editor
             public Tile[] GrassFull;
 
             // Pavés des parvis et chemins (double grille), et décor posé autour des bâtiments.
-            public Tile[] PavingEdges;
-            public Tile[] PavingFull;
+            public Tile[] Paving;
             // Eau intermédiaire (île principale seulement) : prolonge le lagon de deux cases vers le large, à demi transparente.
             public Tile[] MidWaterEdges;
             public Tile[] MidWaterFull;
@@ -306,7 +305,7 @@ namespace FishAndChill.Editor
 
             // Parvis, chemins pavés et décor autour des bâtiments.
             TownLayout.Result town = TownLayout.Build(terrain, spawn, shopCell, aquariumCell, houseCell, labCell, petShopCell, cardShopCell, villagerCells, seed);
-            FillDualLayer(pavingLayer, bounds, width, height, (x, y) => town.Paved[x, y], tiles.PavingEdges, tiles.PavingFull, seed + 5);
+            SlabPavingTiles.Fill(pavingLayer, bounds, width, height, (x, y) => town.Paved[x, y], tiles.Paving);
             // Pied de chaque élément de décor et tronc de chaque cocotier : infranchissables.
             var staticObstacles = new List<Rect>();
             PlaceDecor(decorMap, bounds, town, tiles, staticObstacles);
@@ -4505,16 +4504,7 @@ namespace FishAndChill.Editor
                 SaveTile("Bords/Herbe_15c", VolumeGroundArt.Grass(2), Vector2.one * 0.5f, VolumeGroundArt.Size),
             };
 
-            var paving = new TransitionArt.Style
-            {
-                Fill = VolumeGroundArt.Paving(0),
-                InnerBand = 0.07f, InnerColor = new Color(0.58f, 0.54f, 0.47f), InnerBlend = 1f,         // bordure de pierres
-                OuterBand = 0.06f, OuterColor = new Color(0.36f, 0.56f, 0.28f), DitherOuter = true,    // herbe foulée
-            };
-            set.PavingEdges = SaveEdges("Paves", paving);
-            // Pavés propres presque partout ; quelques brins d'herbe entre les pierres, rarement (5 %).
-            Tile pavingGrassy = SaveTile("Bords/Paves_15b", VolumeGroundArt.Paving(1), Vector2.one * 0.5f, VolumeGroundArt.Size);
-            set.PavingFull = new[] { set.PavingEdges[15], set.PavingEdges[15], pavingGrassy };
+            set.Paving = SlabPavingTiles.CreateOrUpdate();   // grandes dalles à bordure de pierres
 
             CreateDecorTiles(set);
             return set;

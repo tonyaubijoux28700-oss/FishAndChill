@@ -14,7 +14,7 @@
     frame)`, `MapSetup.SaveAnimatedWater` ; île et lac) ; **reflets qui scintillent** sur l'eau autour du joueur
     (`AmbientLife._glint`, `LakeLifeArt.Glint`, ordre -17 donc seulement sur l'eau) ;
     sable (coquillage, étoile de mer), herbe (hibiscus, frangipanier), variantes choisies par `CellHash` ; sur l'île
-    principale, sable, herbe, pavés, lagon et mer du large animée sont en volume à 32 px (`VolumeGroundArt`, motifs
+    principale, sable, herbe, lagon et mer du large animée sont en volume à 32 px (`VolumeGroundArt`, motifs
     périodiques sur 32 px ; houle identique sur les variantes pour se raccorder) ; le lagon s'y fond dans le large sur environ
     trois cases : il s'efface en transparence (`TransitionArt.Style.Fade` / `InnerFade` / `MaxAlpha`, paliers de 1/8 tramés
     en Bayer 4×4) sur une couche `Rendu - Eau moyenne` (ordre -19, `VolumeGroundArt.MidWater`, à 60 % d'opacité) qui
@@ -195,5 +195,5 @@
   déjà en volume). Un dessin en volume à 16 px passe à 32 px sans être
   réécrit avec `new VolumeCanvas(largeur, hauteur, 2)` (contours et volumes fins, textures au grain d'origine).
   Personnages : le propriétaire garde le pêcheur actuel à 16 px (deux essais en volume refusés, dont un corps de base
-  habillé par couches : « terrifiant »). Sol et mer aussi (`Editor/VolumeGroundArt` : herbe, sable, pavés, lagon, mer du large).
+  habillé par couches : « terrifiant »). Sol et mer aussi (`Editor/VolumeGroundArt` : herbe, sable, lagon, mer du large).
   À faire ensuite : les autres zones, une par une.

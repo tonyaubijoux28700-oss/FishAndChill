@@ -5,7 +5,7 @@ namespace FishAndChill.Editor
     /// <summary>
     /// Décor qui « incruste » les bâtiments dans l'île (16 px par case, même style que les personnages :
     /// formes rondes éclairées par paliers et contour sélectif) : le petit rocher des lacs. Le reste
-    /// du décor de l'île est passé en volume (<see cref="VolumeDecorArt"/>, pavés : <see cref="VolumeGroundArt"/>).
+    /// du décor de l'île est passé en volume (<see cref="VolumeDecorArt"/>, dalles : <see cref="SlabPavingArt"/>).
     /// </summary>
     public static class DecorArt
     {
