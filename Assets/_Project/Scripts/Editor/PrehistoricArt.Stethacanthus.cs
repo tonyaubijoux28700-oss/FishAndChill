@@ -38,11 +38,16 @@ namespace FishAndChill.Editor
             Color back = C(26, 44, 74), side = C(74, 122, 150), belly = C(224, 226, 218), bronze = C(112, 98, 74), ink = C(12, 20, 38);
 
             BasiloFin(p, StethaFarPectoral, B(271, 50), C(34, 58, 88), ink, 3, false);
+            Swing(p, "Pectorale", B(271, 52), 13f, 32f, 0.4f, 0.7f, 0.5f, 0.5f);
             Whip(p, B(262, 40), B(240, 30), B(206, 24), B(176, 27), Darker(belly, 0.72f), C(28, 46, 74));
+            Swing(p, "Fouet", B(262, 40), 13f, 90f, 0.9f, 3f, 1.2f, 0.5f);
             BasiloFin(p, StethaTail, B(74, 68), C(46, 82, 118), ink, 4, false);
+            BeastCutter.Active?.Cut(p, Tail(B(72, 68), 0.45f));
             BasiloFin(p, StethaDorsal, B(160, 86), C(42, 74, 108), ink, 5, false);
+            Swing(p, "Dorsale", B(162, 84), 5f, 36f, 0.7f, 0.6f);
             StethaAnvilArt(p, back, side, ink);
 
+            Still(p, "Enclume");
             for (int x = 46; x < 320; x++)
             for (int y = 0; y < StethaHeight; y++)
             {
@@ -73,10 +78,16 @@ namespace FishAndChill.Editor
             }
 
             StethaHead(p, ink);
+            Still(p, "Museau");
             BasiloFin(p, StethaPelvic, B(161, 58), C(48, 84, 118), ink, 7, true);
+            Swing(p, "Pelvienne", B(163, 56), 11f, 36f, 0.4f, 0.7f, 1.8f, 0.5f);
             Whip(p, B(150, 40), B(138, 42), B(124, 43), B(106, 48), belly, C(28, 46, 74));
+            Swing(p, "Fouet", B(150, 40), 13f, 46f, 0.8f, 2.4f, 2f, 0.5f);
             Whip(p, B(234, 50), B(212, 38), B(180, 29), B(146, 33), belly, C(28, 46, 74));
+            Swing(p, "Fouet", B(234, 50), 14f, 92f, 0.9f, 3f, 0f, 0.5f);
             BasiloFin(p, StethaNearPectoral, B(243, 60), C(52, 90, 124), ink, 8, true);
+            Swing(p, "Pectorale", B(243, 56), 14f, 52f, 0.4f, 0.7f, 0f, 0.5f);
+            Body(p, 215f, 7f, 1.5f, 2.6f, 9f, C(8, 14, 28), 0.6f);
             PixelArt.SelectiveOutline(p, C(8, 14, 28), 0.6f);
             return p;
         }
@@ -175,13 +186,19 @@ namespace FishAndChill.Editor
                 Dot(p, q + new Vector2(-1f, 0f), Color.Lerp(p[(int)q.x - 1, (int)q.y], C(190, 206, 212), 0.45f));
             }
 
+            bool Jawed(int x, int y) => x >= 286 && y <= Mathf.RoundToInt(Chin(x)) + (x > 294 ? 1 : 0);
+            Still(p, "Corps", (x, y) => !Jawed(x, y));
+            Jaw(p, new Vector2(288f, Chin(288f)), 0f, -15f, 14f);
+
             // Grand œil rond et pâle, narine, pores du museau.
             Vector2 eye = B(302f, 66.5f);
             Disc(p, eye.x, eye.y, 5f, C(24, 38, 60));
             Disc(p, eye.x, eye.y, 3.9f, C(178, 188, 152));
+            Still(p, "Oeil");
             Disc(p, eye.x, eye.y, 2.2f, C(10, 12, 18));
             Dot(p, eye + new Vector2(-1.2f, 1.4f), Color.white);
             Dot(p, eye + new Vector2(-0.4f, 1.4f), C(220, 228, 232));
+            EyeMoves(p, eye, 4.9f, 4.9f, C(46, 76, 104));
             Dot(p, B(314f, 62f), ink);
             Dot(p, B(313.2f, 62.4f), ink);
             for (int i = 0; i < 7; i++) Dot(p, B(307f + Hash(i, 1, 8) * 7f, 59f + Hash(i, 2, 8) * 8f), C(38, 62, 88));

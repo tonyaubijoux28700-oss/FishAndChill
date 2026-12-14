@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "Trouv\xE9 en 1968 par un lyc\xE9en, Tadashi Suzuki. Des requins avaient laiss\xE9 leurs dents tout autour de ses os."
   _sprite: {fileID: 21300000, guid: 93004aa48b28c7b4b83ccd4ff1148d49, type: 3}
+  _rig: {fileID: 11400000, guid: a84e499e9486c064ca04613380748554, type: 2}
   _imprint: {fileID: 21300000, guid: 48890616f6eb03d4fbecbcc9829ebcd2, type: 3}
   _pieces:
   - {fileID: 21300000, guid: c62c2a90da7689c4fb2d3989f6d0bc75, type: 3}

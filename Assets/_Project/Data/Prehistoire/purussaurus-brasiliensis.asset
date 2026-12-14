@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "Un ca\xEFman long comme un autobus. On n'a gu\xE8re retrouv\xE9 que ses cr\xE2nes, mais sa morsure compte parmi les plus puissantes jamais estim\xE9es."
   _sprite: {fileID: 21300000, guid: 03cf921057117174383d54655c079db6, type: 3}
+  _rig: {fileID: 11400000, guid: c8a5cb1b544f0c14ab5ac5e6b81c22d7, type: 2}
   _imprint: {fileID: 21300000, guid: 5778b55d246e514428e4086180e23850, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 471a87844fce5c94ba547dce3e0dd1fb, type: 3}

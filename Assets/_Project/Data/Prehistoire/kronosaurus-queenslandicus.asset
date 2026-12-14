@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "La terreur des mers d'Australie. Son cr\xE2ne d\xE9passe 2 m\xE8tres et ses plus grandes dents sont longues comme une r\xE8gle d'\xE9colier."
   _sprite: {fileID: 21300000, guid: d59889b45ef688c498d84d17f1c87e8f, type: 3}
+  _rig: {fileID: 11400000, guid: 77a52ee691db65e46b88bddeb823102e, type: 2}
   _imprint: {fileID: 21300000, guid: 0db5de1b0833a484895ce336110435ec, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 7a230c4a80f6f02459be64dc9a055148, type: 3}

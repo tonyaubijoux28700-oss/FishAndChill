@@ -1,4 +1,5 @@
 using System;
+using FishAndChill.Collection;
 using UnityEngine;
 using static FishAndChill.Editor.DetailedFish;
 using static FishAndChill.Editor.VolumeCanvas;
@@ -256,6 +257,9 @@ namespace FishAndChill.Editor
                 PixelArt.Set(p, 220, Mathf.RoundToInt(cy - 8f), Color.Lerp(brown, C(0.70f, 0.62f, 0.50f), 0.5f));
                 PixelArt.Set(p, 245, Mathf.RoundToInt(cy - 3f), brown);
                 PixelArt.Set(p, 246, Mathf.RoundToInt(cy - 3f), brown);
+                bool Chin(int x, int y) => x >= 220 && y <= Mathf.RoundToInt(cy - 8f - Mathf.InverseLerp(222f, 250f, x)) - 1;
+                Still(p, "Corps", (x, y) => !Chin(x, y));
+                Jaw(p, new Vector2(221f, cy - 8f), 0f, -13f, 22f);
             });
 
             // La queue (derrière le corps) : grande, fourchue, lobe du haut plus long et plus fin, lobe du bas plus large.
@@ -267,15 +271,15 @@ namespace FishAndChill.Editor
                     new Vector2(12f, cy + 42f), new Vector2(22f, cy + 22f), new Vector2(28f, cy + 8f), new Vector2(31f, cy + 1f),
                     new Vector2(27f, cy - 7f), new Vector2(18f, cy - 26f), new Vector2(10f, cy - 40f), new Vector2(6f, cy - 47f), new Vector2(22f, cy - 41f),
                     new Vector2(37f, cy - 24f), new Vector2(48f, cy - 6f));
-                FinFan(f, p, tail, new Vector2(50f, cy), fin, ray, edge, 0.34f, false);
+                FinFan(f, p, tail, new Vector2(50f, cy), fin, ray, edge, 0.34f, false, Tail(new Vector2(48f, cy), 0.4f));
 
                 // Dorsale, pelvienne et anale : triangles dont la pointe file vers la queue (bord avant droit, bord arrière creusé).
                 var dorsal = CreatureShapes.Poly(new Vector2(174f, cy + 24f), new Vector2(160f, cy + 38f), new Vector2(145f, cy + 50f), new Vector2(147f, cy + 42f), new Vector2(148f, cy + 33f), new Vector2(146f, cy + 24f));
-                FinFan(f, p, dorsal, new Vector2(162f, cy + 24f), fin, ray, edge, 0.3f, false);
+                FinFan(f, p, dorsal, new Vector2(162f, cy + 24f), fin, ray, edge, 0.3f, false, Limb("Dorsale", new Vector2(164f, cy + 24f), 4f, 30f));
                 var pelvic = CreatureShapes.Poly(new Vector2(140f, cy - 17f), new Vector2(126f, cy - 28f), new Vector2(113f, cy - 37f), new Vector2(115f, cy - 30f), new Vector2(118f, cy - 17f));
-                FinFan(f, p, pelvic, new Vector2(130f, cy - 17f), fin, ray, edge, 0.3f, false);
+                FinFan(f, p, pelvic, new Vector2(130f, cy - 17f), fin, ray, edge, 0.3f, false, Limb("Pelvienne", new Vector2(132f, cy - 15f), 9f, 26f, 0.5f, 0.6f, 1.5f));
                 var anal = CreatureShapes.Poly(new Vector2(82f, cy - 10f), new Vector2(70f, cy - 17f), new Vector2(59f, cy - 23f), new Vector2(62f, cy - 16f), new Vector2(64f, cy - 8f));
-                FinFan(f, p, anal, new Vector2(74f, cy - 9f), fin, ray, edge, 0.3f, false);
+                FinFan(f, p, anal, new Vector2(74f, cy - 9f), fin, ray, edge, 0.3f, false, Limb("Anale", new Vector2(76f, cy - 7f), 8f, 20f, 0.5f, 0.6f, 1f));
             });
 
             // Les pectorales : grandes palettes larges, attachées bas juste derrière la tête, qui pendent vers l'arrière.
@@ -286,8 +290,9 @@ namespace FishAndChill.Editor
                     new Vector2(212f, cy - 13f), new Vector2(202f, cy - 26f), new Vector2(190f, cy - 40f), new Vector2(180f, cy - 51f), new Vector2(172f, cy - 55f),
                     new Vector2(164f, cy - 54f), new Vector2(160f, cy - 49f), new Vector2(168f, cy - 40f), new Vector2(180f, cy - 28f), new Vector2(192f, cy - 19f),
                     new Vector2(198f, cy - 15f));
-                FinFan(f, p, pectoral, new Vector2(205f, cy - 13f), fin, ray, edge, 0.5f, true);
+                FinFan(f, p, pectoral, new Vector2(205f, cy - 13f), fin, ray, edge, 0.5f, true, Limb("Pectorale", new Vector2(206f, cy - 14f), 13f, 58f, 0.5f, 0.9f, 0.5f, 0.5f));
             });
+            Swims(fish, 190f, 7f, 1.5f, 2.6f, 8f, C(0.60f, 0.57f, 0.51f));
             return fish;
         }
 
@@ -295,9 +300,20 @@ namespace FishAndChill.Editor
         /// Nageoire de forme libre : remplie, rayons en éventail depuis <paramref name="origin"/>, bord clair, plus sombre
         /// vers le bout (<paramref name="shadow"/>). Sans <paramref name="overBody"/>, elle reste derrière le corps.
         /// </summary>
-        private static void FinFan(DetailedFish f, Color[,] p, Func<float, float, bool> shape, Vector2 origin, Color fin, Color ray, Color edge, float shadow, bool overBody)
+        private static void FinFan(DetailedFish f, Color[,] p, Func<float, float, bool> shape, Vector2 origin, Color fin, Color ray, Color edge, float shadow, bool overBody, BeastPart move = null)
         {
             int w = p.GetLength(0), h = p.GetLength(1);
+            if (Cutting && move != null)
+            {
+                if (!overBody)
+                {
+                    BeastCutter.Active.Behind(w, h, q => FinFan(f, q, shape, origin, fin, ray, edge, shadow, true), move);
+                    return;
+                }
+
+                Still(p, "Corps");
+            }
+
             float reach = 1f;
             for (int x = 0; x < w; x++) for (int y = 0; y < h; y++) if (shape(x + 0.5f, y + 0.5f)) reach = Mathf.Max(reach, Vector2.Distance(origin, new Vector2(x, y)));
             for (int x = 0; x < w; x++)
@@ -312,8 +328,10 @@ namespace FishAndChill.Editor
                 if (border) c = Color.Lerp(edge, ray, k * 0.4f);
                 if (Hash(x, y, 41) > 0.93f) c = Darker(c, 0.92f);
                 c.a = 1f;
-                p[x, y] = overBody ? c : c;
+                p[x, y] = c;
             }
+
+            if (move != null) BeastCutter.Active?.Cut(p, move);
         }
 
         /// <summary>
@@ -396,13 +414,13 @@ namespace FishAndChill.Editor
                     new Vector2(16f, cy + 42f), new Vector2(27f, cy + 21f), new Vector2(35f, cy + 2f), new Vector2(27f, cy - 18f),
                     new Vector2(16f, cy - 40f), new Vector2(8f, cy - 55f), new Vector2(26f, cy - 39f), new Vector2(44f, cy - 20f),
                     new Vector2(56f, cy - 6f));
-                FinFan(f, p, tail, new Vector2(58f, cy), fin, ray, edge, 0.3f, false);
+                FinFan(f, p, tail, new Vector2(58f, cy), fin, ray, edge, 0.3f, false, Tail(new Vector2(56f, cy), 0.45f));
                 var dorsal = CreatureShapes.Poly(new Vector2(126f, cy + 16f), new Vector2(112f, cy + 33f), new Vector2(97f, cy + 49f), new Vector2(100f, cy + 38f), new Vector2(103f, cy + 14f));
-                FinFan(f, p, dorsal, new Vector2(114f, cy + 16f), fin, ray, edge, 0.3f, false);
+                FinFan(f, p, dorsal, new Vector2(114f, cy + 16f), fin, ray, edge, 0.3f, false, Limb("Dorsale", new Vector2(114f, cy + 20f), 6f, 34f));
                 var anal = CreatureShapes.Poly(new Vector2(106f, cy - 13f), new Vector2(94f, cy - 26f), new Vector2(83f, cy - 37f), new Vector2(86f, cy - 26f), new Vector2(88f, cy - 10f));
-                FinFan(f, p, anal, new Vector2(97f, cy - 12f), fin, ray, edge, 0.3f, false);
+                FinFan(f, p, anal, new Vector2(97f, cy - 12f), fin, ray, edge, 0.3f, false, Limb("Anale", new Vector2(98f, cy - 12f), 8f, 28f, 0.5f, 0.6f, 1f));
                 var pelvic = CreatureShapes.Poly(new Vector2(172f, cy - 20f), new Vector2(162f, cy - 29f), new Vector2(149f, cy - 36f), new Vector2(153f, cy - 28f), new Vector2(156f, cy - 18f));
-                FinFan(f, p, pelvic, new Vector2(164f, cy - 19f), fin, ray, edge, 0.3f, false);
+                FinFan(f, p, pelvic, new Vector2(164f, cy - 19f), fin, ray, edge, 0.3f, false, Limb("Pelvienne", new Vector2(165f, cy - 18f), 10f, 24f, 0.5f, 0.6f, 2f));
             });
 
             // La gueule (comme sur les reconstitutions) : coin de la bouche sous l'œil ; mâchoire du haut courte qui
@@ -418,6 +436,7 @@ namespace FishAndChill.Editor
                     new Vector2(232f, cy - 27f), new Vector2(252f, cy - 29f), new Vector2(270f, cy - 22f), new Vector2(282f, cy - 12f),
                     new Vector2(286f, cy - 5f), new Vector2(286f, cy + 1f), chin, new Vector2(266f, cy - 6.5f), corner, new Vector2(236f, cy - 17f));
                 var mouth = CreatureShapes.Poly(corner, snout, new Vector2(277f, cy + 3f), chin, new Vector2(266f, cy - 6.8f));
+                Still(p, "Corps");
                 for (int x = 228; x < f.Width; x++)
                 for (int y = 0; y < f.Height; y++)
                 {
@@ -475,11 +494,18 @@ namespace FishAndChill.Editor
 
                 var random = new System.Random(7231);
                 float[] upperLen = { 3f, 4f, 3f, 5f, 4f, 6f, 8f };
-                for (int i = 0; i < upperLen.Length; i++)
+                for (int i = 0; i < upperLen.Length; i++) upperLen[i] += (float)random.NextDouble();
+                void UpperFangs()
                 {
-                    float t = (i + 0.5f) / upperLen.Length;
-                    Fang(Vector2.Lerp(corner, snout, t), new Vector2(0.55f + t * 0.3f, -1f), upperLen[i] + (float)random.NextDouble(), 0.6f + t * 0.6f);
+                    for (int i = 0; i < upperLen.Length; i++)
+                    {
+                        float t = (i + 0.5f) / upperLen.Length;
+                        Fang(Vector2.Lerp(corner, snout, t), new Vector2(0.55f + t * 0.3f, -1f), upperLen[i], 0.6f + t * 0.6f);
+                    }
                 }
+
+                if (!Cutting) UpperFangs();
+                Still(p, "Tête", (x, y) => !jaw(x + 0.5f, y + 0.5f) || mouth(x + 0.5f, y + 0.5f));
 
                 float[] lowerLen = { 3f, 5f, 4f, 6f, 5f, 8f, 7f, 10f };
                 for (int i = 0; i < lowerLen.Length; i++)
@@ -489,9 +515,16 @@ namespace FishAndChill.Editor
                 }
 
                 // Les grands crocs de devant : un au bout du museau, deux au menton, pointés vers l'avant.
-                Fang(snout + new Vector2(-1f, 0f), new Vector2(0.8f, -1f), 9f, 1.3f);
+                if (!Cutting) Fang(snout + new Vector2(-1f, 0f), new Vector2(0.8f, -1f), 9f, 1.3f);
                 Fang(chin + new Vector2(0f, 0.5f), new Vector2(0.3f, 1f), 9f, 1.3f);
                 Fang(chin + new Vector2(1.5f, -0.5f), new Vector2(1f, 0.9f), 6f, 1f);
+                if (Cutting)
+                {
+                    Jaw(p, corner, 9f, -15f, 24f);
+                    UpperFangs();
+                    Fang(snout + new Vector2(-1f, 0f), new Vector2(0.8f, -1f), 9f, 1.3f);
+                    Still(p, "Crocs");
+                }
             });
 
             // Les pectorales : longues faux bronze, attachées bas derrière la tête, couchées le long du ventre.
@@ -501,8 +534,9 @@ namespace FishAndChill.Editor
                 var pectoral = CreatureShapes.Poly(
                     new Vector2(228f, cy - 20f), new Vector2(208f, cy - 30f), new Vector2(186f, cy - 38f), new Vector2(160f, cy - 47f),
                     new Vector2(168f, cy - 41f), new Vector2(190f, cy - 33f), new Vector2(212f, cy - 25f), new Vector2(219f, cy - 22f));
-                FinFan(f, p, pectoral, new Vector2(224f, cy - 21f), fin, ray, edge, 0.35f, true);
+                FinFan(f, p, pectoral, new Vector2(224f, cy - 21f), fin, ray, edge, 0.35f, true, Limb("Pectorale", new Vector2(224f, cy - 21f), 11f, 70f, 0.5f, 0.9f, 0.5f, 0.5f));
             });
+            Swims(fish, 205f, 8f, 1.5f, 2.8f, 9f, C(0.24f, 0.31f, 0.46f));
             return fish;
         }
 
@@ -587,15 +621,22 @@ namespace FishAndChill.Editor
                     new Vector2(14f, cy + 48f), new Vector2(26f, cy + 28f), new Vector2(38f, cy + 8f), new Vector2(40f, cy + 2f),
                     new Vector2(36f, cy - 8f), new Vector2(28f, cy - 24f), new Vector2(20f, cy - 41f), new Vector2(36f, cy - 28f),
                     new Vector2(50f, cy - 16f), new Vector2(62f, cy - 6f));
-                FinFan(f, p, tail, new Vector2(64f, cy), fin, ray, edge, 0.25f, false);
-                FinFan(f, p, CreatureShapes.Poly(new Vector2(186f, cy + 28f), new Vector2(170f, cy + 42f), new Vector2(152f, cy + 57f), new Vector2(150f, cy + 49f), new Vector2(152f, cy + 37f), new Vector2(146f, cy + 25f)),
-                    new Vector2(166f, cy + 28f), fin, ray, edge, 0.25f, false);
-                FinFan(f, p, CreatureShapes.Poly(new Vector2(90f, cy + 17f), new Vector2(82f, cy + 25f), new Vector2(76f, cy + 25f), new Vector2(77f, cy + 14f)),
-                    new Vector2(84f, cy + 16f), fin, ray, edge, 0.2f, false);
-                FinFan(f, p, CreatureShapes.Poly(new Vector2(132f, cy - 24f), new Vector2(120f, cy - 34f), new Vector2(113f, cy - 35f), new Vector2(116f, cy - 22f)),
-                    new Vector2(124f, cy - 24f), fin, ray, edge, 0.2f, false);
-                FinFan(f, p, CreatureShapes.Poly(new Vector2(86f, cy - 14f), new Vector2(78f, cy - 22f), new Vector2(72f, cy - 21f), new Vector2(74f, cy - 12f)),
-                    new Vector2(80f, cy - 13f), fin, ray, edge, 0.2f, false);
+                void Fan(Func<float, float, bool> shape, Vector2 origin, float shadow, BeastPart part)
+                {
+                    if (Cutting) BeastCutter.Active.Behind(f.Width, f.Height, q => FinFan(f, q, shape, origin, fin, ray, edge, shadow, true), part);
+                    else FinFan(f, p, shape, origin, fin, ray, edge, shadow, false);
+                }
+
+                Still(p, "Corps");
+                Fan(tail, new Vector2(64f, cy), 0.25f, new BeastPart { Name = "Queue", Move = BeastMove.Fold, Pivot = new Vector2(62f, cy), Amount = 0.45f });
+                Fan(CreatureShapes.Poly(new Vector2(186f, cy + 28f), new Vector2(170f, cy + 42f), new Vector2(152f, cy + 57f), new Vector2(150f, cy + 49f), new Vector2(152f, cy + 37f), new Vector2(146f, cy + 25f)),
+                    new Vector2(166f, cy + 28f), 0.25f, Limb("Dorsale", new Vector2(166f, cy + 28f), 3f, 34f, 0.8f, 0.6f, 0f));
+                Fan(CreatureShapes.Poly(new Vector2(90f, cy + 17f), new Vector2(82f, cy + 25f), new Vector2(76f, cy + 25f), new Vector2(77f, cy + 14f)),
+                    new Vector2(84f, cy + 16f), 0.2f, Limb("Petite dorsale", new Vector2(84f, cy + 14f), 9f, 14f, 0.5f, 0.5f, 1f));
+                Fan(CreatureShapes.Poly(new Vector2(132f, cy - 24f), new Vector2(120f, cy - 34f), new Vector2(113f, cy - 35f), new Vector2(116f, cy - 22f)),
+                    new Vector2(124f, cy - 24f), 0.2f, Limb("Pelvienne", new Vector2(124f, cy - 22f), 10f, 16f, 0.5f, 0.5f, 2f));
+                Fan(CreatureShapes.Poly(new Vector2(86f, cy - 14f), new Vector2(78f, cy - 22f), new Vector2(72f, cy - 21f), new Vector2(74f, cy - 12f)),
+                    new Vector2(80f, cy - 13f), 0.2f, Limb("Anale", new Vector2(80f, cy - 11f), 9f, 12f, 0.5f, 0.5f, 1.4f));
             });
 
             // La gueule grande ouverte : mâchoire du bas abaissée, gencives rouges, dents triangulaires, gorge noire.
@@ -609,10 +650,12 @@ namespace FishAndChill.Editor
                     new Vector2(230f, cy - 37f), new Vector2(246f, cy - 40f), new Vector2(260f, cy - 42f), new Vector2(271f, cy - 41f),
                     new Vector2(278f, cy - 38f), new Vector2(281f, cy - 34f), lowerFront, corner, new Vector2(232f, cy - 10f));
                 var gape = CreatureShapes.Poly(corner, upperFront, new Vector2(286f, cy + 1f), new Vector2(283f, cy - 14f), lowerFront);
+                for (int pass = 0; pass < 2; pass++)
                 for (int x = 200; x < f.Width; x++)
                 for (int y = 0; y < f.Height; y++)
                 {
-                    if (jaw(x + 0.5f, y + 0.5f))
+                    bool inJaw = jaw(x + 0.5f, y + 0.5f);
+                    if (pass == 1 && inJaw)
                     {
                         float k = Mathf.InverseLerp(cy - 42f, cy - 8f, y);
                         Color c = Color.Lerp(Darker(white, 0.82f), white, k);
@@ -620,16 +663,24 @@ namespace FishAndChill.Editor
                         if (p[x, y].a > 0.5f && x < 248) c = Color.Lerp(p[x, y], c, Mathf.InverseLerp(230f, 248f, x));   // fondu avec la gorge
                         p[x, y] = c;
                     }
-                    else if (gape(x + 0.5f, y + 0.5f))
+                    else if (pass == 0 && !inJaw && gape(x + 0.5f, y + 0.5f))
                     {
                         // Gencives en bordure, puis le fond qui s'enfonce vers le noir.
                         float dUp = DistToSegment(new Vector2(x, y), corner, upperFront);
                         float dLow = DistToSegment(new Vector2(x, y), corner, lowerFront);
                         float d = Mathf.Min(dUp, dLow);
+                        if (Cutting && dLow < dUp) continue;   // la gencive du bas suit la mâchoire
                         Color c = d < 3.2f ? Color.Lerp(gum, Darker(gum, 0.75f), d / 3.2f)
                             : PixelArt.Clear;   // le fond de la gueule reste vide
                         p[x, y] = c;
                     }
+                }
+
+                if (Cutting)
+                {
+                    for (int x = 200; x < f.Width; x++)
+                    for (int y = 0; y < f.Height; y++)
+                        if (!jaw(x + 0.5f, y + 0.5f) && gape(x + 0.5f, y + 0.5f) && DistToSegment(new Vector2(x, y), corner, lowerFront) < 3.2f) p[x, y] = Darker(gum, 0.9f);
                 }
 
                 // Les lèvres : bord clair autour de la gueule.
@@ -637,6 +688,10 @@ namespace FishAndChill.Editor
                 {
                     var a = Vector2.Lerp(corner, upperFront, t);
                     PixelArt.Set(p, Mathf.RoundToInt(a.x), Mathf.RoundToInt(a.y) + 1, white);
+                }
+
+                for (float t = 0f; t <= 1f; t += 0.01f)
+                {
                     var b = Vector2.Lerp(corner, lowerFront, t);
                     PixelArt.Set(p, Mathf.RoundToInt(b.x) + 1, Mathf.RoundToInt(b.y), white);
                 }
@@ -674,6 +729,10 @@ namespace FishAndChill.Editor
                     float t = (i + 0.6f) / 9.4f;
                     Tooth(Vector2.Lerp(corner, lowerFront, t) - lowDir * 1f, lowDir, Mathf.Lerp(3f, 6.5f, t), Mathf.Lerp(1.3f, 2.2f, t));
                 }
+
+                bool Below(int x, int y) => x >= 226 && DistToSegment(new Vector2(x, y), corner, lowerFront) < DistToSegment(new Vector2(x, y), corner, upperFront) && y < cy + 2f || jaw(x + 0.5f, y + 0.5f);
+                Still(p, "Tête", (x, y) => !Below(x, y));
+                Jaw(p, corner, 25f, -25f, 44f);
             });
 
             // Les pectorales, par-dessus : grandes faux grises.
@@ -683,7 +742,9 @@ namespace FishAndChill.Editor
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(216f, cy - 26f), new Vector2(200f, cy - 40f), new Vector2(180f, cy - 54f), new Vector2(158f, cy - 66f),
                         new Vector2(166f, cy - 56f), new Vector2(184f, cy - 42f), new Vector2(196f, cy - 32f)),
                     new Vector2(208f, cy - 28f), fin, ray, edge, 0.3f, true);
+                Swing(p, "Pectorale", new Vector2(210f, cy - 28f), 10f, 64f, 0.5f, 0.9f, 0.6f, 0.5f);
             });
+            Swims(fish, 205f, 6f, 1.5f, 2.6f, 9f, C(0.36f, 0.38f, 0.40f));
             return fish;
         }
 
@@ -778,14 +839,14 @@ namespace FishAndChill.Editor
                     new Vector2(70f, cy + 5f), new Vector2(58f, cy + 20f), new Vector2(44f, cy + 40f), new Vector2(26f, cy + 63f),
                     new Vector2(34f, cy + 44f), new Vector2(44f, cy + 22f), new Vector2(50f, cy + 6f), new Vector2(49f, cy - 4f),
                     new Vector2(43f, cy - 14f), new Vector2(36f, cy - 28f), new Vector2(48f, cy - 20f), new Vector2(60f, cy - 10f), new Vector2(70f, cy - 5f));
-                FinFan(f, p, tail, new Vector2(72f, cy), tailFin, Darker(tailFin, 0.9f), C(0.44f, 0.46f, 0.48f), 0.2f, false);
+                FinFan(f, p, tail, new Vector2(72f, cy), tailFin, Darker(tailFin, 0.9f), C(0.44f, 0.46f, 0.48f), 0.2f, false, Tail(new Vector2(70f, cy), 0.45f));
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(186f, cy + 28f), new Vector2(172f, cy + 44f), new Vector2(156f, cy + 60f), new Vector2(150f, cy + 61f),
                         new Vector2(150f, cy + 48f), new Vector2(146f, cy + 28f)),
-                    new Vector2(166f, cy + 28f), fin, ray, edge, 0.25f, false);
+                    new Vector2(166f, cy + 28f), fin, ray, edge, 0.25f, false, Limb("Dorsale", new Vector2(166f, cy + 28f), 3f, 34f));
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(138f, cy - 22f), new Vector2(126f, cy - 31f), new Vector2(112f, cy - 40f), new Vector2(114f, cy - 30f), new Vector2(118f, cy - 20f)),
-                    new Vector2(128f, cy - 22f), fin, ray, edge, 0.2f, false);
+                    new Vector2(128f, cy - 22f), fin, ray, edge, 0.2f, false, Limb("Pelvienne", new Vector2(129f, cy - 20f), 10f, 24f, 0.5f, 0.6f, 2f));
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(98f, cy - 14f), new Vector2(90f, cy - 22f), new Vector2(83f, cy - 23f), new Vector2(85f, cy - 12f)),
-                    new Vector2(91f, cy - 14f), fin, ray, edge, 0.2f, false);
+                    new Vector2(91f, cy - 14f), fin, ray, edge, 0.2f, false, Limb("Anale", new Vector2(92f, cy - 12f), 9f, 14f, 0.5f, 0.6f, 1f));
             });
 
             // La bouche entrouverte sous le rostre, et la mâchoire du bas qui porte la spirale de dents.
@@ -797,6 +858,7 @@ namespace FishAndChill.Editor
                 var jaw = CreatureShapes.Poly(corner, new Vector2(250f, cy - 12f), jawTip, new Vector2(268f, cy - 18f),
                     new Vector2(262f, cy - 25f), new Vector2(248f, cy - 25f), new Vector2(234f, cy - 22f), new Vector2(226f, cy - 18f));
                 var gape = CreatureShapes.Poly(corner, new Vector2(246f, cy - 5f), new Vector2(258f, cy - 1.5f), new Vector2(270f, cy - 1f), jawTip, new Vector2(250f, cy - 12f));
+                Still(p, "Corps");
                 for (int x = 220; x < 280; x++)
                 for (int y = 0; y < f.Height; y++)
                 {
@@ -823,8 +885,11 @@ namespace FishAndChill.Editor
                     PixelArt.Set(p, x, y - 1, C(0.86f, 0.84f, 0.78f));
                 }
 
+                bool Low(int x, int y) => jaw(x + 0.5f, y + 0.5f) || gape(x + 0.5f, y + 0.5f) && y < cy - 4f && DistToSegment(new Vector2(x, y), corner, jawTip) < 2.5f;
+                Still(p, "Tête", (x, y) => !Low(x, y));
                 ToothWhorl(p, new Vector2(WhorlOffset.x, cy + WhorlOffset.y), WhorlRadius,
                     C(0.98f, 0.97f, 0.92f), C(0.80f, 0.78f, 0.72f), C(0.84f, 0.78f, 0.76f), C(0.40f, 0.36f, 0.36f), Mathf.PI * 0.85f);
+                Jaw(p, corner, 9f, -17f, 24f);
             });
 
             // La pectorale, par-dessus : grande faux pointée vers l'arrière.
@@ -833,8 +898,9 @@ namespace FishAndChill.Editor
                 float cy = f.CenterY;
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(216f, cy - 15f), new Vector2(204f, cy - 28f), new Vector2(188f, cy - 44f), new Vector2(170f, cy - 57f),
                         new Vector2(178f, cy - 45f), new Vector2(192f, cy - 29f), new Vector2(200f, cy - 18f)),
-                    new Vector2(208f, cy - 17f), fin, ray, edge, 0.3f, true);
+                    new Vector2(208f, cy - 17f), fin, ray, edge, 0.3f, true, Limb("Pectorale", new Vector2(209f, cy - 18f), 11f, 56f, 0.5f, 0.9f, 0.5f, 0.5f));
             });
+            Swims(fish, 200f, 7f, 1.5f, 2.6f, 9f, C(0.38f, 0.46f, 0.50f));
             return fish;
         }
 
@@ -960,6 +1026,13 @@ namespace FishAndChill.Editor
                 PixelArt.Set(p, 291, Mathf.RoundToInt(cy + 1f), C(0.14f, 0.10f, 0.06f));
             });
 
+            fish.Overlays.Add((f, p) =>
+            {
+                bool Chin(int x, int y) => x >= 248 && y < Mathf.RoundToInt(f.CenterY - 3f - Mathf.InverseLerp(295f, 248f, x) * 2.5f);
+                Still(p, "Corps", (x, y) => !Chin(x, y));
+                Jaw(p, new Vector2(249f, f.CenterY - 5.5f), 0f, -13f, 14f, null, 0.55f);
+            });
+
             // La frange de nageoire autour de la queue effilée.
             fish.Overlays.Add((f, p) =>
             {
@@ -967,7 +1040,7 @@ namespace FishAndChill.Editor
                 var fringe = CreatureShapes.Poly(
                     new Vector2(124f, cy + 11f), new Vector2(100f, cy + 14f), new Vector2(72f, cy + 15f), new Vector2(44f, cy + 12f), new Vector2(20f, cy + 6f), new Vector2(2f, cy + 1f),
                     new Vector2(20f, cy - 5f), new Vector2(44f, cy - 10f), new Vector2(70f, cy - 12f), new Vector2(92f, cy - 11f), new Vector2(108f, cy - 8f));
-                FinFan(f, p, fringe, new Vector2(80f, cy), fin, ray, edge, 0.2f, false);
+                FinFan(f, p, fringe, new Vector2(80f, cy), fin, ray, edge, 0.2f, false, new BeastPart { Name = "Frange" });
             });
 
             // Les nageoires-pattes : lobe charnu tacheté, puis éventail de rayons en palette, couchés vers l'arrière.
@@ -993,15 +1066,19 @@ namespace FishAndChill.Editor
             fish.Overlays.Add((f, p) =>
             {
                 float cy = f.CenterY;
+                Still(p, "Corps");
                 // Pelvienne, plus petite, vers l'arrière.
                 Limb(p, f, new Vector2(126f, cy - 8f), new Vector2(120f, cy - 12f), new Vector2(114f, cy - 16f), 5f, 3f,
                     CreatureShapes.Poly(new Vector2(118f, cy - 13f), new Vector2(104f, cy - 20f), new Vector2(94f, cy - 25f), new Vector2(102f, cy - 27f), new Vector2(114f, cy - 23f), new Vector2(120f, cy - 17f)),
                     new Vector2(114f, cy - 16f));
+                Swing(p, "Patte arrière", new Vector2(126f, cy - 8f), 15f, 34f, 0.3f, 0.5f, 2.4f);
                 // Pectorale : épaule, coude plié, poignet, et l'éventail de rayons au bout.
                 Limb(p, f, new Vector2(226f, cy - 9f), new Vector2(218f, cy - 17f), new Vector2(210f, cy - 24f), 7f, 4f,
                     CreatureShapes.Poly(new Vector2(214f, cy - 20f), new Vector2(200f, cy - 28f), new Vector2(186f, cy - 35f), new Vector2(178f, cy - 40f), new Vector2(190f, cy - 41f), new Vector2(204f, cy - 37f), new Vector2(214f, cy - 30f), new Vector2(218f, cy - 24f)),
                     new Vector2(210f, cy - 24f));
+                Swing(p, "Patte avant", new Vector2(226f, cy - 9f), 15f, 52f, 0.3f, 0.5f, 0f);
             });
+            Swims(fish, 215f, 9f, 2f, 3.4f, 0f, C(0.34f, 0.27f, 0.14f));
             return fish;
         }
 
@@ -1080,20 +1157,20 @@ namespace FishAndChill.Editor
                 // Lobes du haut et du bas, attachés le long de l'arrière du corps, et le petit lobe du milieu.
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(80f, cy + 28f), new Vector2(60f, cy + 38f), new Vector2(40f, cy + 44f), new Vector2(22f, cy + 42f),
                         new Vector2(10f, cy + 32f), new Vector2(14f, cy + 20f), new Vector2(26f, cy + 6f), new Vector2(50f, cy + 14f)),
-                    new Vector2(56f, cy + 8f), fin, ray, edge, 0.2f, false);
+                    new Vector2(56f, cy + 8f), fin, ray, edge, 0.2f, false, Tail(new Vector2(80f, cy), 0.22f));
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(80f, cy - 26f), new Vector2(60f, cy - 36f), new Vector2(40f, cy - 42f), new Vector2(22f, cy - 40f),
                         new Vector2(10f, cy - 30f), new Vector2(14f, cy - 18f), new Vector2(26f, cy - 5f), new Vector2(50f, cy - 13f)),
-                    new Vector2(56f, cy - 7f), fin, ray, edge, 0.2f, false);
+                    new Vector2(56f, cy - 7f), fin, ray, edge, 0.2f, false, Tail(new Vector2(80f, cy), 0.22f));
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(26f, cy + 6f), new Vector2(12f, cy + 8f), new Vector2(3f, cy + 5f), new Vector2(1f, cy),
                         new Vector2(3f, cy - 4f), new Vector2(12f, cy - 6f), new Vector2(26f, cy - 5f)),
-                    new Vector2(30f, cy + 1f), Darker(fin, 0.9f), ray, edge, 0.2f, false);
+                    new Vector2(30f, cy + 1f), Darker(fin, 0.9f), ray, edge, 0.2f, false, Limb("Petit lobe", new Vector2(30f, cy + 1f), 14f, 30f, 0.5f, 0.8f));
                 // Première dorsale en éventail.
                 FinFan(f, p, CreatureShapes.Poly(new Vector2(206f, cy + 36f), new Vector2(196f, cy + 52f), new Vector2(180f, cy + 70f), new Vector2(168f, cy + 78f),
                         new Vector2(170f, cy + 64f), new Vector2(174f, cy + 48f), new Vector2(176f, cy + 43f)),
-                    new Vector2(190f, cy + 38f), fin, ray, edge, 0.25f, false);
+                    new Vector2(190f, cy + 38f), fin, ray, edge, 0.25f, false, Limb("Dorsale", new Vector2(192f, cy + 38f), 6f, 44f));
                 // Seconde dorsale et anale, lobées.
-                LobedFin(f, p, new Vector2(132f, cy + 40f), new Vector2(122f, cy + 49f), 6.5f, 4.5f, 34f, 10f, fin, ray, edge, fish.Flank, pale, false, 6f);
-                LobedFin(f, p, new Vector2(132f, cy - 38f), new Vector2(122f, cy - 47f), 6.5f, 4.5f, 34f, 10f, fin, ray, edge, fish.Flank, pale, false, -6f);
+                LobedFin(f, p, new Vector2(132f, cy + 40f), new Vector2(122f, cy + 49f), 6.5f, 4.5f, 34f, 10f, fin, ray, edge, fish.Flank, pale, false, 6f, Limb("Seconde dorsale", new Vector2(132f, cy + 40f), 15f, 46f, 0.3f, 0.8f, 1f));
+                LobedFin(f, p, new Vector2(132f, cy - 38f), new Vector2(122f, cy - 47f), 6.5f, 4.5f, 34f, 10f, fin, ray, edge, fish.Flank, pale, false, -6f, Limb("Anale", new Vector2(132f, cy - 38f), 15f, 46f, 0.3f, 0.8f, 4.1f));
             });
             // La gueule ouverte : mâchoire du bas abaissée, bord de gencive sombre, fond vide.
             fish.Overlays.Add((f, p) =>
@@ -1105,6 +1182,7 @@ namespace FishAndChill.Editor
                 var jaw = CreatureShapes.Poly(corner, new Vector2(270f, cy - 26f), new Vector2(284f, cy - 29f), chin, new Vector2(293f, cy - 36f),
                     new Vector2(288f, cy - 40f), new Vector2(274f, cy - 42f), new Vector2(258f, cy - 44f), new Vector2(244f, cy - 44f), new Vector2(238f, cy - 40f));
                 var gape = CreatureShapes.Poly(corner, new Vector2(270f, cy - 15f), new Vector2(284f, cy - 11f), snout, chin, new Vector2(284f, cy - 29f), new Vector2(270f, cy - 26f));
+                Still(p, "Corps");
                 for (int x = 230; x < f.Width; x++)
                 for (int y = 0; y < f.Height; y++)
                 {
@@ -1131,15 +1209,21 @@ namespace FishAndChill.Editor
                     var l = Vector2.Lerp(corner, chin, i / 9f);
                     PixelArt.Set(p, Mathf.RoundToInt(l.x) - 1, Mathf.RoundToInt(l.y) + 1, C(0.92f, 0.90f, 0.82f));
                 }
+
+                bool Low(int x, int y) => jaw(x + 0.5f, y + 0.5f) || gape(x + 0.5f, y + 0.5f) && DistToSegment(new Vector2(x, y), corner, chin) < DistToSegment(new Vector2(x, y), corner, snout);
+                Still(p, "Tête", (x, y) => !Low(x, y));
+                Jaw(p, corner, 17f, -21f, 30f);
             });
 
             // Par-dessus : pectorale et pelvienne lobées.
             fish.Overlays.Add((f, p) =>
             {
                 float cy = f.CenterY;
-                LobedFin(f, p, new Vector2(226f, cy - 16f), new Vector2(213f, cy - 20f), 7f, 5f, 42f, 11f, fin, ray, edge, fish.Flank, pale, true, -6f);
-                LobedFin(f, p, new Vector2(186f, cy - 41f), new Vector2(177f, cy - 49f), 6.5f, 4.5f, 32f, 9f, fin, ray, edge, fish.Flank, pale, true, -6f);
-            });            return fish;
+                LobedFin(f, p, new Vector2(226f, cy - 16f), new Vector2(213f, cy - 20f), 7f, 5f, 42f, 11f, fin, ray, edge, fish.Flank, pale, true, -6f, Limb("Pectorale", new Vector2(226f, cy - 16f), 20f, 54f, 0.3f, 0.8f, 0f));
+                LobedFin(f, p, new Vector2(186f, cy - 41f), new Vector2(177f, cy - 49f), 6.5f, 4.5f, 32f, 9f, fin, ray, edge, fish.Flank, pale, true, -6f, Limb("Pelvienne", new Vector2(186f, cy - 41f), 18f, 44f, 0.3f, 0.8f, 3.1f));
+            });
+            Swims(fish, 210f, 5f, 1.5f, 2.4f, 5f, C(0.40f, 0.43f, 0.42f));
+            return fish;
         }
 
         /// <summary>
@@ -1148,8 +1232,19 @@ namespace FishAndChill.Editor
         /// (<paramref name="sweep"/> : décalage latéral du bout, en pixels).
         /// </summary>
         private static void LobedFin(DetailedFish f, Color[,] p, Vector2 a, Vector2 b, float ra, float rb, float fanLength, float fanWidth,
-            Color fin, Color ray, Color edge, Color flesh, Color speck, bool overBody, float sweep = 0f)
+            Color fin, Color ray, Color edge, Color flesh, Color speck, bool overBody, float sweep = 0f, BeastPart move = null)
         {
+            if (Cutting && move != null)
+            {
+                if (!overBody)
+                {
+                    BeastCutter.Active.Behind(f.Width, f.Height, q => LobedFin(f, q, a, b, ra, rb, fanLength, fanWidth, fin, ray, edge, flesh, speck, true, sweep), move);
+                    return;
+                }
+
+                Still(p, "Corps");
+            }
+
             Vector2 dir = (b - a).normalized, side = new Vector2(-dir.y, dir.x);
             Vector2 start = Vector2.Lerp(a, b, 0.35f);
             float total = Vector2.Distance(start, b) + fanLength;
@@ -1168,7 +1263,9 @@ namespace FishAndChill.Editor
             left.AddRange(right);
             FinFan(f, p, CreatureShapes.Poly(left.ToArray()), a, fin, ray, edge, 0.25f, overBody);
             FleshyLobe(p, a, b, ra, rb, flesh, speck);
+            if (move != null) BeastCutter.Active?.Cut(p, move);
         }
+
         /// <summary>Moignon charnu d'une nageoire lobée : éclairé dessus, ombré dessous, piqué d'écailles claires.</summary>
         private static void FleshyLobe(Color[,] p, Vector2 a, Vector2 b, float ra, float rb, Color flesh, Color speck)
         {
@@ -1228,6 +1325,7 @@ namespace FishAndChill.Editor
                     v.Piece(Taper(p0, p1, 1.4f, 1.1f), dark, 1f);
                     v.Piece(Taper(p1, p2, 1.1f, 0.9f), dark, 1f);
                     v.Piece(Taper(p2, p3, 0.9f, 0.5f), dark, 1f);
+                    if (Cutting) Swing(v.Snapshot(), "Antenne", new Vector2(p0.x, 200f - p0.y), 15f, 50f, 0.7f, 1.6f, s * 0.9f, 0.5f);
                 }
             }
 
@@ -1248,6 +1346,8 @@ namespace FishAndChill.Editor
 
                     v.Piece(Taper(a, m, 3.2f, 2.2f), pink, 1.5f, Tip);
                     v.Piece(Taper(m, b, 2.2f, 0.3f), pink, 1.2f, Tip);
+                    // Les pointes rament en vague, de la tête vers la queue.
+                    if (Cutting) Swing(v.Snapshot(), "Pointe", new Vector2(a.x, 200f - a.y), 13f, 24f, 0.3f, 0.4f, -i * 0.6f + (s > 0 ? 0f : Mathf.PI));
                 }
             }
 
@@ -1319,6 +1419,7 @@ namespace FishAndChill.Editor
                 v.Piece((x, y) => Arc(x, y, 13.5f, 18.5f), C(40, 38, 42), 3f, (x, y, c) => Hash(x, y, 5) > 0.85f ? C(96, 96, 104) : c);
             }
 
+            if (Cutting) Body(v.Snapshot(), 70f, 0f, 0f, 0f, 0f, C(36, 36, 32), 0.5f);
             return v.Finish(C(36, 36, 32), 0.5f);
         }
 
@@ -1343,7 +1444,7 @@ namespace FishAndChill.Editor
             }
 
             // Une patte articulée : segments qui s'affinent, articulations sombres, épines sur un côté.
-            void Leg(Vector2[] joints, float r0, float r1, int spineSide, float spineLength, float spacing)
+            void Leg(Vector2[] joints, float r0, float r1, int spineSide, float spineLength, float spacing, float phase = 99f)
             {
                 for (int i = 0; i + 1 < joints.Length; i++)
                 {
@@ -1368,6 +1469,8 @@ namespace FishAndChill.Editor
                         return Bumps(x, y, Vector2.Distance(new Vector2(x, y), a) < ra + 1f ? legLight : c);
                     });
                 }
+
+                if (Cutting && phase < 99f) Swing(v.Snapshot(), "Patte", new Vector2(joints[0].x, 240f - joints[0].y), 9f, Vector2.Distance(joints[0], joints[joints.Length - 1]), 0.6f, 0.7f, phase);
             }
 
             foreach (int s in new[] { -1, 1 })
@@ -1377,12 +1480,13 @@ namespace FishAndChill.Editor
                 Leg(new[] { P(22f, 68f), P(40f, 78f), P(50f, 90f) }, 4.5f, 4f, 0, 0f, 0f);
                 v.Piece((x, y) => { var q = new Vector2(x, y) - P(55f, 104f); float u = (q.x * 0.94f + q.y * 0.34f * s) / 9f, t = (-q.x * 0.34f * s + q.y * 0.94f) / 15f; return u * u + t * t <= 1f; },
                     leg, 4f, (x, y, c) => Bumps(x, y, Mathf.Abs((y - 92) % 7) < 1 ? Darker(c, 0.78f) : c));
+                if (Cutting) Swing(v.Snapshot(), "Palette", new Vector2(P(22f, 68f).x, 240f - 68f), 17f, 60f, 0.4f, 0.7f, s > 0 ? 0f : Mathf.PI);
                 // La patte marcheuse, sur le côté.
-                Leg(new[] { P(24f, 62f), P(42f, 62f), P(58f, 70f), P(68f, 82f) }, 3f, 1.6f, -1, 3f, 4f);
+                Leg(new[] { P(24f, 62f), P(42f, 62f), P(58f, 70f), P(68f, 82f) }, 3f, 1.6f, -1, 3f, 4f, 1.2f + s * 1.57f);
                 // Les trois paires de pattes ravisseuses, tendues vers l'avant, hérissées de longues épines.
-                Leg(new[] { P(22f, 54f), P(42f, 46f), P(58f, 36f), P(70f, 22f) }, 3f, 1.4f, s, 8f, 3f);
-                Leg(new[] { P(20f, 46f), P(36f, 32f), P(48f, 18f), P(56f, 4f) }, 3f, 1.4f, s, 9f, 3f);
-                Leg(new[] { P(16f, 40f), P(24f, 24f), P(30f, 10f), P(34f, 1.5f) }, 2.6f, 1.2f, s, 7f, 3f);
+                Leg(new[] { P(22f, 54f), P(42f, 46f), P(58f, 36f), P(70f, 22f) }, 3f, 1.4f, s, 8f, 3f, 2.4f + s * 1.57f);
+                Leg(new[] { P(20f, 46f), P(36f, 32f), P(48f, 18f), P(56f, 4f) }, 3f, 1.4f, s, 9f, 3f, 3.6f + s * 1.57f);
+                Leg(new[] { P(16f, 40f), P(24f, 24f), P(30f, 10f), P(34f, 1.5f) }, 2.6f, 1.2f, s, 7f, 3f, 4.8f + s * 1.57f);
             }
 
             // Le telson : longue pointe effilée avec son arête.
@@ -1408,6 +1512,8 @@ namespace FishAndChill.Editor
                         v.Piece(Taper(new Vector2(cx + s * (hf - 2f), yy0 + hh - 2f), new Vector2(cx + s * (hf + 1.5f), yy0 + hh + 3f), 1.4f, 0.3f), shell, 1f);
             }
 
+            // L'abdomen et le telson ondulent de plus en plus vers la pointe.
+            if (Cutting) Swing(v.Snapshot(), "Abdomen", new Vector2(cx, 240f - 72f), 9f, 166f, 1.1f, 1.8f, 0f, 1f);
             // Le prosome : grande plaque presque carrée aux coins arrondis, bosselée.
             v.Piece((x, y) =>
             {
@@ -1423,6 +1529,7 @@ namespace FishAndChill.Editor
                 v.Dot(Mathf.RoundToInt(cx + s * 2.5f), 47, C(46, 30, 20));
             }
 
+            if (Cutting) Body(v.Snapshot(), 80f, 0f, 0f, 0f, 0f, C(52, 32, 18), 0.5f);
             return v.Finish(C(52, 32, 18), 0.5f);
         }
 
@@ -1443,8 +1550,9 @@ namespace FishAndChill.Editor
             }
 
             // Une patte palmée : bras, puis palette ovale dans l'axe, griffes au bout.
-            void Flipper(Vector2 a, Vector2 b, float r0, float r1, float paddle)
+            void Flipper(Vector2 a, Vector2 b, float r0, float r1, float paddle, float phase)
             {
+                if (Cutting) Still(v.Snapshot(), "Corps");
                 v.Piece(Taper(a, b, r0, r1), skin, 4f, Skin);
                 Vector2 dir = (b - a).normalized, side = new Vector2(-dir.y, dir.x);
                 var center = b + dir * (paddle * 0.5f);
@@ -1460,15 +1568,18 @@ namespace FishAndChill.Editor
                     var root = center + dir * (paddle * 0.85f) + side * (k * paddle * 0.22f);
                     v.Piece(Taper(root, root + (dir + side * k * 0.2f).normalized * 5f, 1.2f, 0.4f), claw, 1f);
                 }
+
+                if (Cutting) Swing(v.Snapshot(), "Patte", new Vector2(a.x, 150f - a.y), 21f, (b - a).magnitude + paddle * 1.6f, 0.3f, 0.6f, phase);
             }
 
             if (soft)
             {
                 // Côté éloigné, à moitié caché par la carapace : patte avant et patte arrière.
-                Flipper(new Vector2(184f, 40f), new Vector2(204f, 26f), 7f, 5.5f, 11f);
-                Flipper(new Vector2(46f, 42f), new Vector2(26f, 32f), 7f, 5.5f, 9f);
+                Flipper(new Vector2(184f, 40f), new Vector2(204f, 26f), 7f, 5.5f, 11f, 3.3f);
+                Flipper(new Vector2(46f, 42f), new Vector2(26f, 32f), 7f, 5.5f, 9f, 0.6f);
                 // La queue.
                 v.Piece(Taper(new Vector2(30f, 76f), new Vector2(8f, 86f), 6f, 0.8f), skin, 3f, Skin);
+                if (Cutting) Swing(v.Snapshot(), "Queue", new Vector2(30f, 74f), 14f, 24f, 0.5f, 0.8f, 1f);
                 // Le long cou qui sort de sous la carapace.
                 v.Piece(Taper(new Vector2(182f, 68f), new Vector2(222f, 90f), 14f, 10f), skin, 6f, (x, y, c) => Skin(x, y, (x + y) % 7 == 0 ? Darker(c, 0.85f) : c));
             }
@@ -1531,8 +1642,8 @@ namespace FishAndChill.Editor
                 // Côté proche, devant la carapace : patte avant et patte arrière.
                 // La corne proche, devant la base du cou.
                 v.Piece(Taper(new Vector2(188f, 76f), new Vector2(218f, 72f), 8f, 1f), shell, 5f, (x, y, c) => x > 208 ? Shade(c, 1.1f) : c);
-                Flipper(new Vector2(168f, 100f), new Vector2(190f, 122f), 11f, 9f, 16f);
-                Flipper(new Vector2(64f, 102f), new Vector2(52f, 124f), 11f, 9f, 14f);
+                Flipper(new Vector2(168f, 100f), new Vector2(190f, 122f), 11f, 9f, 16f, 0f);
+                Flipper(new Vector2(64f, 102f), new Vector2(52f, 124f), 11f, 9f, 14f, 2.8f);
                 // La tête, un peu penchée : museau arrondi, œil, tache rougeâtre sur le dessus.
                 var head = new Vector2(238f, 96f);
                 v.Piece((x, y) =>
@@ -1550,6 +1661,12 @@ namespace FishAndChill.Editor
                 v.Piece(Ellipse(244f, 92f, 3f, 2.6f), C(30, 26, 22), 1.5f, (x, y, c) => Hash(x, y, 2) > 0.7f ? C(150, 130, 70) : c);
                 for (int x = 236; x < 254; x++) v.Dot(x, Mathf.RoundToInt(101f + (x - 236) * 0.34f), C(40, 34, 32));
                 v.Dot(254, 98, C(30, 26, 22));
+            }
+
+            if (Cutting)
+            {
+                Body(v.Snapshot(), 130f, 1f, 8f, 1.6f, 0f, C(34, 30, 28), 0.5f);
+                BeastCutter.Active.Lid(new Vector2(244f, 58f), 3.8f, 3.4f, skin);
             }
 
             return v.Finish(C(34, 30, 28), 0.5f);
@@ -1606,6 +1723,7 @@ namespace FishAndChill.Editor
                 }
 
                 v.Piece(Ellipse(prev.x, prev.y, 2.4f, 1.8f), col, 1.5f);
+                if (Cutting) Swing(v.Snapshot(), "Bras", new Vector2(from.x, 192f - from.y), 17f, d.magnitude, 0.9f, 3.1f, phaseShift * 2.3f, 0.5f);
             }
 
             if (soft)
@@ -1648,6 +1766,7 @@ namespace FishAndChill.Editor
 
             if (soft)
             {
+                if (Cutting) Still(v.Snapshot(), "Coquille");
                 // La tête, d'un seul tenant avec l'ouverture : aussi haute que la loge à l'arrière, collée au bord de la coquille
                 // (le corps continue dedans), puis elle s'affine vers les bras.
                 float Face(float y) => Mathf.Lerp(78.7f, 72.1f, Mathf.InverseLerp(114.3f, 146.6f, y));   // le bord de l'ouverture
@@ -1672,14 +1791,22 @@ namespace FishAndChill.Editor
                 // Le gros œil : orbite claire, iris doré, pupille en W.
                 v.Piece(Ellipse(108f, 126f, 7f, 6.5f), C(236, 206, 180), 2f);
                 v.Piece(Ellipse(108.5f, 126f, 5f, 4.6f), C(170, 120, 40), 1.5f);
+                if (Cutting) Still(v.Snapshot(), "Tête");
                 for (int x = 106; x <= 111; x++) v.Dot(x, x % 2 == 0 ? 127 : 128, C(16, 12, 10));
                 v.Dot(107, 125, C(250, 248, 240));
+                if (Cutting)
+                {
+                    Gaze(v.Snapshot(), new Vector2(108f, 66f), 2f);
+                    BeastCutter.Active.Lid(new Vector2(108f, 65.5f), 7f, 6.5f, skin);
+                }
+
                 // Bras du devant, plus clairs, en gerbe ondulante.
                 var frontEnds = new[] { new Vector2(214f, 142f), new Vector2(234f, 172f), new Vector2(208f, 184f), new Vector2(174f, 182f) };
                 for (int i = 0; i < frontEnds.Length; i++)
                     Arm(new Vector2(120f, 124f + i * 3.5f), frontEnds[i], 14f - i * 2f, 2.4f + i * 1.4f, 5f, i % 2 == 0 ? skin : Color.Lerp(skin, skinLight, 0.3f));
             }
 
+            if (Cutting) Body(v.Snapshot(), 100f, 0f, 0f, 0f, 0f, C(30, 26, 16), 0.5f);
             return v.Finish(C(30, 26, 16), 0.5f);
         }
 

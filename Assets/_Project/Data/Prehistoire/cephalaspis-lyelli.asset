@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 1
   _description: "Un poisson sans m\xE2choire, coiff\xE9 d'un bouclier d'os. Ses bandes grenues sentaient sans doute bouger les proies cach\xE9es dans la vase."
   _sprite: {fileID: 21300000, guid: 6bec32232ec9aef4baf901bd61a7b002, type: 3}
+  _rig: {fileID: 11400000, guid: fac0a95fad4c2dd4bacf1b6ddefdb8de, type: 2}
   _imprint: {fileID: 21300000, guid: 25541b9ebdd50e844bb27e8bee3dd2bf, type: 3}
   _pieces:
   - {fileID: 21300000, guid: b6a5262292b40ba49a55b3f6730ccced, type: 3}

@@ -57,9 +57,11 @@ namespace FishAndChill.Editor
             Color back = C(64, 36, 100), side = C(98, 58, 140), belly = C(220, 216, 208), glow = C(88, 200, 198), ink = C(30, 18, 52);
 
             BasiloFin(p, FutaFarFront, N(134, 50), C(80, 50, 116), ink, 3, false);
-            BasiloFin(p, FutaFarBack, N(90, 52), C(80, 50, 116), ink, 4, false);
             PaleUnder(p, FutaFarFront, N(134, 50), 1f, belly, 0.62f);
+            Swing(p, "Rame", N(136, 54), 24f, 42f, 0.3f, 0.6f, 0.4f);
+            BasiloFin(p, FutaFarBack, N(90, 52), C(80, 50, 116), ink, 4, false);
             PaleUnder(p, FutaFarBack, N(90, 52), -1f, belly, 0.62f);
+            Swing(p, "Rame", N(92, 56), 20f, 66f, 0.4f, 0.7f, -1.5f);
 
             for (int x = 0; x < FutaWidth; x++)
             for (int y = 0; y < FutaHeight; y++)
@@ -107,10 +109,14 @@ namespace FishAndChill.Editor
                 p[x, y] = c;
             }
 
+            Still(p, "Corps");
             FutaHeadArt(p, back, side, belly, glow, ink);
             BasiloFin(p, FutaNearFront, N(147, 60), C(106, 68, 150), ink, 7, true);
             PaleUnder(p, FutaNearFront, N(147, 60), -1f, belly, 0.8f, 3.4f);
+            Swing(p, "Rame", N(147, 60), 24f, 80f, 0.3f, 0.7f, 0f);
             BasiloFin(p, FutaNearBack, N(116, 59), C(112, 74, 156), ink, 8, true);
+            Swing(p, "Rame", N(116, 59), 17f, 104f, 0.4f, 0.8f, -1.9f);
+            Body(p, 130f, 5f, 9f, 2.2f, 0f, C(18, 10, 34), 0.6f);
             PixelArt.SelectiveOutline(p, C(18, 10, 34), 0.6f);
             return p;
         }
@@ -169,22 +175,35 @@ namespace FishAndChill.Editor
                 if (u > 1f && u < 32f) Dot(p, FutaHead(u, FutaMouth(u) - 0.8f), C(92, 40, 62));
             }
 
-            FutaTeeth(p, C(244, 240, 222));
+            bool Under(int x, int y)
+            {
+                Vector2 q = FutaLocal(x, y);
+                return q.x > -16f && q.y < FutaMouth(q.x) + 0.4f;
+            }
+
+            Still(p, "Tête", (x, y) => !Under(x, y));
+            FutaTeeth(p, C(244, 240, 222), 1);
+            Jaw(p, FutaHead(-7f, 0f), 0f, -23f, 14f, null, 0.7f);
+            FutaTeeth(p, C(244, 240, 222), 0);
 
             // L'œil turquoise sous une arcade, la narine, et les plis de la commissure.
             Vector2 eye = FutaHead(4.5f, 5.4f);
             Disc(p, eye.x, eye.y, 3.3f, ink);
             Disc(p, eye.x, eye.y, 2.2f, C(74, 190, 206));
+            Still(p, "Oeil");
             Disc(p, eye.x, eye.y + 0.2f, 1f, C(8, 10, 20));
             Dot(p, eye + new Vector2(-1.1f, 1f), Color.white);
+            Gaze(p, eye, 1f);
+            BeastCutter.Active?.Lid(eye, 3.4f, 3.4f, C(92, 56, 132));
             for (float u = 0.5f; u < 10f; u += 0.3f) Dot(p, FutaHead(u, 8.9f - (u - 0.5f) * 0.2f), C(150, 108, 184));
             Dot(p, FutaHead(15f, 4f), ink);
             Dot(p, FutaHead(15.8f, 3.9f), ink);
+            Still(p, "Museau");
         }
 
-        private static void FutaTeeth(Color[,] p, Color color)
+        private static void FutaTeeth(Color[,] p, Color color, int first)
         {
-            for (int i = 0; i < 12; i++)
+            for (int i = first; i < 12; i += 2)
             {
                 float u = 4f + i * 2.45f, size = 2.3f + (i * 7 % 4) * 0.45f + (i > 7 ? 0.7f : 0f), way = i % 2 == 0 ? -1f : 1f;
                 for (float s = 0f; s <= size; s += 0.3f)
@@ -235,7 +254,8 @@ namespace FishAndChill.Editor
             }
 
             var teeth = new Color[FutaWidth, FutaHeight];
-            FutaTeeth(teeth, C(0.90f, 0.80f, 0.62f));
+            FutaTeeth(teeth, C(0.90f, 0.80f, 0.62f), 1);
+            FutaTeeth(teeth, C(0.90f, 0.80f, 0.62f), 0);
             for (int x = 0; x < FutaWidth; x++)
             for (int y = 0; y < FutaHeight; y++)
                 if (teeth[x, y].a > 0.5f && OnSlab(p, x + Margin, y + Margin)) p[x + Margin, y + Margin] = teeth[x, y];

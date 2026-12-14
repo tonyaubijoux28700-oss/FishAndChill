@@ -59,8 +59,10 @@ namespace FishAndChill.Editor
 
             AnomaTube(p, MesoFarLeg, C(52, 36, 32), C(92, 62, 44), false, 0f);
             WebFoot(p, N(165, 73), -118f, 25f, C(84, 56, 42), C(128, 84, 48), ink);
+            Swing(p, "Patte", MesoFarLeg[0], 15f, 62f, 0.3f, 0.6f, 3.6f);
             AnomaTube(p, MesoFarArm, C(52, 36, 32), C(92, 62, 44), false, 0f);
             WebFoot(p, N(231.5f, 45), -108f, 19f, C(84, 56, 42), C(128, 84, 48), ink);
+            Swing(p, "Bras", MesoFarArm[0], 15f, 55f, 0.3f, 0.6f, 0.5f);
 
             for (int x = 0; x < MesoWidth; x++)
             for (int y = 0; y < MesoHeight; y++)
@@ -110,13 +112,18 @@ namespace FishAndChill.Editor
                 Line(p, foot - spine[i].Along, foot - spine[i].Along + up * 0.9f, ink);
             }
 
+            Still(p, "Corps");
             MesoHeadArt(p, back, side, amber, ink);
+            Still(p, "Museau");
             AnomaTube(p, MesoNearLeg, C(78, 52, 40), C(138, 92, 54), false, 0f);
             WebFoot(p, N(120, 88.5f), -150f, 31f, C(112, 74, 48), C(188, 126, 62), ink);
+            FoldLimb(p, MesoNearLeg, ink);
+            Swing(p, "Patte", MesoNearLeg[0], 16f, 74f, 0.3f, 0.6f, 3f);
             AnomaTube(p, MesoNearArm, C(78, 52, 40), C(138, 92, 54), false, 0f);
             WebFoot(p, N(197.5f, 58.5f), -136f, 23f, C(112, 74, 48), C(188, 126, 62), ink);
-            FoldLimb(p, MesoNearLeg, ink);
             FoldLimb(p, MesoNearArm, ink);
+            Swing(p, "Bras", MesoNearArm[0], 16f, 60f, 0.3f, 0.6f, 0f);
+            Body(p, 205f, 8f, 2f, 3f, 0f, C(16, 10, 12), 0.6f);
             PixelArt.SelectiveOutline(p, C(16, 10, 12), 0.6f);
             return p;
         }
@@ -201,14 +208,21 @@ namespace FishAndChill.Editor
                 p[x, y] = c;
             }
 
-            MesoNeedles(p, C(246, 238, 210), C(184, 160, 120));
+            Mouth(p, () => MesoNeedles(p, C(246, 238, 210), C(184, 160, 120)), (x, y) =>
+            {
+                Vector2 q = MesoLocal(x, y), j = MesoLocal(x, y, MesoGape);
+                bool skull = q.x >= -14f && q.x <= 60f && q.y <= MesoSkullTop(q.x) && q.y >= MesoSkullLow(q.x);
+                return !skull && j.x >= -11f && j.x <= 56f && j.y <= MesoJawTop(j.x) && j.y >= MesoJawLow(j.x);
+            }, MesoJaw, MesoGape);
 
             Vector2 eye = MesoHead(3.5f, 6.4f);
             Disc(p, eye.x, eye.y, 4.4f, ink);
             Disc(p, eye.x, eye.y, 3.3f, C(222, 172, 60));
             Disc(p, eye.x - 0.6f, eye.y - 0.7f, 1.8f, C(246, 214, 112));
+            Still(p, "Oeil");
             for (float o = -2f; o <= 2f; o += 0.5f) Dot(p, eye + new Vector2(0.2f, o), C(12, 10, 10));
             Dot(p, eye + new Vector2(-1.4f, 1.4f), Color.white);
+            EyeMoves(p, eye, 3.9f, 3.9f, C(88, 58, 40));
             for (float u = -2f; u < 9f; u += 0.4f) Dot(p, MesoHead(u, 10.2f - Mathf.Max(0f, u - 4f) * 0.35f), C(142, 98, 60));
             for (float u = 15f; u <= 17.5f; u += 0.4f) Dot(p, MesoHead(u, 4.6f), ink);
         }
@@ -222,8 +236,8 @@ namespace FishAndChill.Editor
                 for (float s = 0f; s <= size; s += 0.3f)
                 {
                     Color c = s < 1f ? foot : light;
-                    Dot(p, MesoHead(u + s * 0.3f, -s), c);
-                    if (u < 54f) Dot(p, MesoHead(u + 1f + s * 0.3f, s + 0.2f, MesoGape), c);
+                    if (!NotThisJaw(-1f)) Dot(p, MesoHead(u + s * 0.3f, -s), c);
+                    if (u < 54f && !NotThisJaw(1f)) Dot(p, MesoHead(u + 1f + s * 0.3f, s + 0.2f, MesoGape), c);
                 }
             }
         }

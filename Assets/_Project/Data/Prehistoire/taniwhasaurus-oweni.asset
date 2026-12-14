@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "Un mosasaure, cousin marin des varans. Son nom vient du taniwha, le monstre des eaux des l\xE9gendes maories de Nouvelle-Z\xE9lande."
   _sprite: {fileID: 21300000, guid: 09381d867595063438877d9dfb76ab0f, type: 3}
+  _rig: {fileID: 11400000, guid: dcfa5869c2c1c4042ac072ac3cfe11a1, type: 2}
   _imprint: {fileID: 21300000, guid: 87a2e16fd2102e541b2cd7d3c1480fdd, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 8177fcea709068b42a9bcfa02a32e0a2, type: 3}

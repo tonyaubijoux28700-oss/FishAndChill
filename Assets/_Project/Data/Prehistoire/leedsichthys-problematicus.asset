@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "Sans doute le plus grand poisson osseux de tous les temps. Ce g\xE9ant tranquille ne mangeait que du plancton, la gueule grande ouverte."
   _sprite: {fileID: 21300000, guid: 3299c11c67f7d994d8476904c73b7f13, type: 3}
+  _rig: {fileID: 11400000, guid: a62693d1d4010f4499a6583dc480c1a5, type: 2}
   _imprint: {fileID: 21300000, guid: 6faf8a1975e0a9043a79981a8743145d, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 322f381f7dbd02e45bfce84837e8b64a, type: 3}

@@ -60,8 +60,11 @@ namespace FishAndChill.Editor
             Color back = C(34, 58, 54), side = C(66, 98, 86), belly = C(222, 222, 202), stripe = C(158, 188, 168), ink = C(18, 32, 32);
 
             TaniPaddle(p, KronoFarFront, N(236, 64), C(40, 60, 56), 3);
+            Swing(p, "Rame", N(236, 66), 20f, 56f, 0.4f, 0.7f, 0.5f);
             TaniPaddle(p, KronoFarBack, N(138, 68), C(40, 60, 56), 4);
+            Swing(p, "Rame", N(140, 72), 18f, 50f, 0.4f, 0.7f, 2.6f);
             TaniPaddle(p, KronoTailFin, N(46, 126), C(48, 76, 68), 5);
+            Still(p, "Queue");
 
             for (int x = 0; x < KronoWidth; x++)
             for (int y = 0; y < KronoHeight; y++)
@@ -113,9 +116,14 @@ namespace FishAndChill.Editor
                 Dot(p, foot + up * 0.8f - spine[i].Along, ink);
             }
 
+            Still(p, "Corps");
             KronoHeadArt(p, back, side, belly, stripe, ink);
+            Still(p, "Museau");
             TaniPaddle(p, KronoNearBack, N(121, 88), C(58, 90, 80), 6);
+            Swing(p, "Rame", N(121, 82), 20f, 72f, 0.4f, 0.7f, 2.1f);
             TaniPaddle(p, KronoNearFront, N(216, 78), C(58, 90, 80), 7);
+            Swing(p, "Rame", N(216, 74), 21f, 82f, 0.4f, 0.7f, 0f);
+            Body(p, 200f, 9f, 2.5f, 2.6f, 0f, C(10, 20, 22), 0.62f);
             PixelArt.SelectiveOutline(p, C(10, 20, 22), 0.62f);
             return p;
         }
@@ -167,7 +175,12 @@ namespace FishAndChill.Editor
                 p[x, y] = c;
             }
 
-            KronoTeeth(p, 1f, C(240, 232, 204), 0f);
+            Mouth(p, () => KronoTeeth(p, 1f, C(240, 232, 204), 0f), (x, y) =>
+            {
+                Vector2 q = KronoLocal(x, y), j = KronoLocal(x, y, KronoGape);
+                bool skull = q.x >= -18f && q.x <= 65f && q.y <= KronoSkullTop(q.x) && q.y >= KronoSkullLow(q.x);
+                return !skull && j.x >= -14f && j.x <= 60f && j.y <= KronoJawTop(j.x) && j.y >= KronoJawLow(j.x);
+            }, KronoJaw, KronoGape);
 
             // Trois cicatrices de combat sur le museau.
             for (int i = 0; i < 3; i++) Line(p, KronoHead(29f + i * 3.4f, 9.6f - i * 0.3f), KronoHead(26.5f + i * 3.4f, 5.4f), Color.Lerp(stripe, side, 0.2f));
@@ -177,8 +190,10 @@ namespace FishAndChill.Editor
             Disc(p, eye.x, eye.y, 4.3f, Color.Lerp(back, ink, 0.6f));
             Disc(p, eye.x, eye.y, 2.5f, C(206, 178, 52));
             Disc(p, eye.x - 0.5f, eye.y - 0.8f, 1.2f, C(240, 222, 112));
+            Still(p, "Oeil");
             for (float o = -2f; o <= 2f; o += 0.5f) Dot(p, eye + new Vector2(0.4f, o), C(10, 12, 10));
             Dot(p, eye + new Vector2(-1.2f, 1f), Color.white);
+            EyeMoves(p, eye, 3.4f, 3.4f, C(44, 70, 64));
             for (float u = 1.5f; u <= 14.5f; u += 0.4f)
             {
                 float arch = 17f - Mathf.Pow((u - 5f) / 9f, 2f) * 3.2f;
@@ -210,6 +225,7 @@ namespace FishAndChill.Editor
 
         private static void KronoTooth(Color[,] p, float u, float root, float way, float size, float turn, Color color)
         {
+            if (NotThisJaw(way)) return;
             for (float s = 0f; s <= size; s += 0.3f)
             {
                 float half = Mathf.Lerp(1.5f, 0.2f, s / size), bend = s * s / size * 0.3f;

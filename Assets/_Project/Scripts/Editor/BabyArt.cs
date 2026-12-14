@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FishAndChill.Collection;
 using UnityEngine;
 
 namespace FishAndChill.Editor
@@ -53,8 +54,12 @@ namespace FishAndChill.Editor
         /// Dessine la bête à l'âge voulu dans la place donnée : <paramref name="youth"/> = 1 pour le bébé, 0,5 pour le jeune,
         /// 0 pour l'adulte (tel quel, seulement réduit).
         /// </summary>
-        public static Color[,] Draw(string id, Color[,] adult, float youth, int maxWidth, int maxHeight)
+        public static Color[,] Draw(string id, Color[,] adult, float youth, int maxWidth, int maxHeight) => Draw(id, adult, youth, maxWidth, maxHeight, out _);
+
+        /// <summary>Le même, avec la déformation à rejouer en jeu pour animer le petit (<paramref name="motion"/>).</summary>
+        public static Color[,] Draw(string id, Color[,] adult, float youth, int maxWidth, int maxHeight, out YoungShape motion)
         {
+            motion = null;
             if (youth <= 0f || !Shapes.TryGetValue(id, out Shape shape))
             {
                 return NurseryArt.Shrink(adult, maxWidth, maxHeight);
@@ -97,17 +102,65 @@ namespace FishAndChill.Editor
             Color[,] small = NurseryArt.Shrink(trimmed, limitW, limitH);
             float k = small.GetLength(0) / (float)trimmed.GetLength(0);
             float size = Mathf.Max(small.GetLength(0), small.GetLength(1));
-            int radius = Mathf.Max(1, Mathf.RoundToInt(size * 0.025f * shape.EyeSize * youth));
-            foreach (Vector2 eye in shape.Eyes)
+            Vector2Int EyeAt(Vector2 eye)
             {
                 float ex = shape.HeadUp ? w - 1 - eye.y : eye.x;
                 float ey = shape.HeadUp ? h - 1 - eye.x : h - 1 - eye.y;
                 int c = Mathf.Clamp((int)ex, 0, w - 1);
                 float px = (at[c] + at[c + 1]) * 0.5f - corner.x, py = (ey + 0.5f - h * 0.5f) * tall[c] + nh * 0.5f - corner.y;
-                NurseryArt.BabyEye(small, Mathf.FloorToInt(px * k), Mathf.FloorToInt(py * k), radius, shape.Iris, !shape.HeadUp);
+                return new Vector2Int(Mathf.FloorToInt(px * k), Mathf.FloorToInt(py * k));
+            }
+
+            int radius = Mathf.Max(1, Mathf.RoundToInt(size * 0.025f * shape.EyeSize * youth));
+            RectInt frame = NurseryArt.Bounds(adult);
+            Vector2Int eyeAt = EyeAt(shape.Eyes[0]);
+            motion = new YoungShape
+            {
+                Size = new Vector2Int(small.GetLength(0), small.GetLength(1)),
+                RowStart = corner.y,
+                RowStep = trimmed.GetLength(1) / (float)small.GetLength(1),
+                WarpedMiddle = nh * 0.5f,
+                AdultMiddle = h * 0.5f,
+                HeadUp = shape.HeadUp,
+                EyeRadius = radius,
+                Iris = shape.Iris,
+                Lid = LidColor(small, new Vector2(eyeAt.x, eyeAt.y), radius),
+                Eyes = System.Array.ConvertAll(shape.Eyes, eye => new Vector2(frame.x + eye.x + 0.5f, frame.yMax - eye.y - 0.5f)),
+                Columns = new float[(small.GetLength(0) + YoungShape.Margin * 2) * YoungShape.Fine],
+                Stretch = new float[(small.GetLength(0) + YoungShape.Margin * 2) * YoungShape.Fine],
+            };
+            for (int i = 0; i < motion.Columns.Length; i++)
+            {
+                float x = corner.x + ((i + 0.5f) / YoungShape.Fine - YoungShape.Margin) * trimmed.GetLength(0) / small.GetLength(0);
+                int c = 0;
+                while (c < w - 1 && at[c + 1] < x) c++;
+                motion.Columns[i] = c + (x - at[c]) / (at[c + 1] - at[c]);
+                motion.Stretch[i] = tall[c];
+            }
+
+            foreach (Vector2 eye in shape.Eyes)
+            {
+                Vector2Int on = EyeAt(eye);
+                NurseryArt.BabyEye(small, on.x, on.y, radius, shape.Iris, !shape.HeadUp);
             }
 
             return shape.HeadUp ? TurnHeadUp(small) : small;
+        }
+
+        /// <summary>La couleur moyenne (la médiane) de la peau qui entoure un oeil, sans les pixels trop sombres.</summary>
+        private static Color LidColor(Color[,] art, Vector2 eye, int radius)
+        {
+            var skin = new List<Color>();
+            for (int x = 0; x < art.GetLength(0); x++)
+            for (int y = 0; y < art.GetLength(1); y++)
+            {
+                float d = Vector2.Distance(new Vector2(x, y), eye);
+                if (d > radius + 0.5f && d < radius + 5f && art[x, y].a > 0.5f && art[x, y].maxColorComponent > 0.28f) skin.Add(art[x, y]);
+            }
+
+            if (skin.Count == 0) return Color.gray;
+            skin.Sort((a, b) => a.grayscale.CompareTo(b.grayscale));
+            return skin[skin.Count / 2];
         }
 
         private static Vector2Int Corner(Color[,] a)

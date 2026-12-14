@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "Une tortue grande comme une voiture. Le m\xE2le portait deux cornes sur sa carapace, et certaines gardent des traces de morsures de ca\xEFmans g\xE9ants."
   _sprite: {fileID: 21300000, guid: 9b511918d3e31bc448f3f026651a0a69, type: 3}
+  _rig: {fileID: 11400000, guid: fffbe4f7edd3b6b4188074d01e52d6a0, type: 2}
   _imprint: {fileID: 21300000, guid: 1febc40d41627264ea7fbbb21811626b, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 328652975d1a08f40a5d4cca659a06bb, type: 3}

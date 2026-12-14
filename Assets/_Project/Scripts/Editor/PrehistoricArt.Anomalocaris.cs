@@ -44,8 +44,12 @@ namespace FishAndChill.Editor
             {
                 var thread = new[] { W3(38f, side * 2f, 1.6f), W3(27f, side * 5f, 1.4f), W3(16f, side * 7f, 1.1f), W3(7f, side * 12f, 0.8f) };
                 AnomaTube(p, thread, deep, shell, false, 0f);
+                Swing(p, "Filet", AnomaAt(40f, side * 2f), 16f, 40f, 0.8f, 2.2f, side, 0.5f);
                 for (int i = 2; i >= 0; i--)
+                {
                     AnomaBlade(p, 42f + i * 4f, side * (3f + i * 2f), side, 72f - i * 15f, 34f - i * 3f, 8.5f, Color.Lerp(deep, shell, 0.45f + i * 0.2f), Color.Lerp(shell, pale, 0.35f), ink, 40 + i);
+                    Swing(p, "Queue", AnomaAt(42f + i * 4f, side * (3f + i * 2f)), 9f, 34f, 0.5f, 0.6f, i * 0.5f + side * 0.4f);
+                }
             }
 
             // Les rames, de l'arrière vers l'avant : chacune recouvre la suivante et lui fait de l'ombre.
@@ -56,17 +60,27 @@ namespace FishAndChill.Editor
                 float length = Curve(t, 0f, 34f, 0.12f, 47f, 0.35f, 55f, 0.6f, 47f, 0.8f, 36f, 1f, 25f);
                 float back = Mathf.Lerp(12f, 52f, t) + Mathf.Sin(i * 0.9f + side) * 6f;
                 AnomaBlade(p, s, side * (AnomaHalf(s) - 4f), side, back, length, Mathf.Lerp(13f, 9.5f, t), shell, pale, ink, i * 2 + side);
+                // L'ondulation court de la tête vers la queue, d'une rame à l'autre.
+                Swing(p, "Rame", AnomaAt(s, side * (AnomaHalf(s) - 4f)), 15f, length, 0.35f, 0.7f, -i * 0.75f + (side > 0 ? 0f : 0.5f), 2f);
             }
 
             // Les pinces et les tiges des yeux partent de dessous la tête.
             AnomaTube(p, new[] { W3(188f, 9f, 8.5f), W3(204f, 15f, 8f), W3(221f, 19f, 7f), W3(238f, 17f, 5.8f), W3(250f, 9f, 4.5f), W3(254f, -1f, 3.2f), W3(250f, -8f, 1.6f) }, shell, bright, true, -1f);
+            Swing(p, "Pince", AnomaAt(188f, 9f), 17f, 75f, 1f, 0.9f, 0f, 1f);
             AnomaTube(p, new[] { W3(188f, -9f, 8.5f), W3(202f, -18f, 8f), W3(216f, -27f, 7f), W3(232f, -32f, 5.8f), W3(246f, -30f, 4.5f), W3(254f, -22f, 3.2f), W3(254f, -14f, 1.6f) }, shell, bright, true, 1f);
+            Swing(p, "Pince", AnomaAt(188f, -9f), 17f, 75f, 1f, 0.9f, 2.6f, 1f);
             AnomaTube(p, new[] { W3(176f, 15f, 5f), W3(183f, 25f, 4f), W3(188f, 33f, 4.6f) }, shell, bright, false, 0f);
+            Swing(p, "Tige", AnomaAt(176f, 15f), 11f, 26f, 0.2f, 0f, 1f, 0.5f);
             AnomaTube(p, new[] { W3(176f, -15f, 5f), W3(182f, -26f, 4f), W3(186f, -35f, 4.6f) }, shell, bright, false, 0f);
+            Swing(p, "Tige", AnomaAt(176f, -15f), 11f, 26f, 0.2f, 0f, 2.2f, 0.5f);
 
             AnomaBody(p, shell, bright, pale, deep, ink);
+            Still(p, "Corps");
             AnomaEye(p, AnomaAt(190f, 38f), 8.2f);
+            Swing(p, "Oeil", AnomaAt(176f, 15f), 11f, 26f, 0.2f, 0f, 1f, 0.5f);
             AnomaEye(p, AnomaAt(188f, -40f), 8.8f);
+            Swing(p, "Oeil", AnomaAt(176f, -15f), 11f, 26f, 0.2f, 0f, 2.2f, 0.5f);
+            Body(p, 175f, 6f, 1f, 2.5f, 0f, C(44, 10, 20), 0.6f);
             PixelArt.SelectiveOutline(p, C(44, 10, 20), 0.6f);
             return p;
         }

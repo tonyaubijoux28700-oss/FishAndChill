@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "Un glouton aux dents de travers. On en a retrouv\xE9 un avec un poisson de presque 2 m\xE8tres entier dans le ventre : son dernier repas !"
   _sprite: {fileID: 21300000, guid: 2b6405e1fc4d319409b38b49ffec7a3a, type: 3}
+  _rig: {fileID: 11400000, guid: ceb8a40e4e3b6124abe836c866cfa0d1, type: 2}
   _imprint: {fileID: 21300000, guid: 5fbbbfa80b160f24f89d3727c71d5350, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 2d99ee29510c0cd47a7953ec10fe92bb, type: 3}

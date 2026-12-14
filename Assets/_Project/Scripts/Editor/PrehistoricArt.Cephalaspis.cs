@@ -59,16 +59,31 @@ namespace FishAndChill.Editor
             float[,] toShield = DistanceTo(mask), depth = DistanceTo(rest);
 
             CephaPaddle(p, CephaFarFin, C(96, 84, 88), 137);
+            Swing(p, "Nageoire", N(180, 108), 14f, 60f, 0.4f, 0.7f, 0.5f);
             BasiloFin(p, Smooth(CephaCaudal), N(62, 122), C(78, 74, 94), ink, 32, true);
+            Swing(p, "Queue", N(72, 116), 11f, 80f, 0.5f, 0.8f, 2.4f);
 
             CephaBody(p, back, side, pale, ink, toShield);
+            // L'ombre du bouclier tombe sur le corps et sur la nageoire.
+            void Shadow(bool freshOnly)
+            {
+                for (int x = 100; x < CephaWidth; x++)
+                for (int y = 0; y < CephaHeight; y++)
+                    if (p[x, y].a > 0.5f && (!freshOnly || BeastCutter.Active.Fresh(p, x, y)) && toShield[x, y] < 5f) p[x, y] = Darker(p[x, y], Mathf.Lerp(0.55f, 1f, toShield[x, y] / 5f));
+            }
+
+            if (Cutting)
+            {
+                Shadow(false);
+                Still(p, "Corps");
+            }
+
             CephaPaddle(p, CephaNearFin, C(132, 106, 100), 138);
-            // L'ombre du bouclier tombe aussi sur la nageoire.
-            for (int x = 100; x < CephaWidth; x++)
-            for (int y = 0; y < CephaHeight; y++)
-                if (p[x, y].a > 0.5f && toShield[x, y] < 5f) p[x, y] = Darker(p[x, y], Mathf.Lerp(0.55f, 1f, toShield[x, y] / 5f));
+            Shadow(Cutting);
+            Swing(p, "Nageoire", N(160, 56), 14f, 72f, 0.4f, 0.7f, 0f);
 
             CephaShieldArt(p, mask, depth, soft);
+            Body(p, 225f, 9f, 1f, 3f, 0f, C(18, 14, 22), 0.6f);
             PixelArt.SelectiveOutline(p, C(18, 14, 22), 0.6f);
             return p;
         }
@@ -265,9 +280,11 @@ namespace FishAndChill.Editor
             Disc(p, at.x, at.y + 0.4f, 4.8f, C(224, 200, 176));
             Disc(p, at.x, at.y, 3.7f, C(24, 20, 30));
             if (!soft) return;
+            Still(p, "Bouclier");
             for (float a = 200f; a < 340f; a += 12f) Dot(p, at + 2.6f * new Vector2(Mathf.Cos(a * Mathf.Deg2Rad), Mathf.Sin(a * Mathf.Deg2Rad)), C(92, 108, 140));
             Dot(p, at + new Vector2(-1.2f, 1.4f), Color.white);
             Dot(p, at + new Vector2(-0.2f, 1.4f), C(200, 214, 230));
+            EyeMoves(p, at, 4.6f, 4.6f, C(176, 138, 122));
         }
     }
 }

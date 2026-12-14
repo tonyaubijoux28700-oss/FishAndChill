@@ -97,8 +97,11 @@ namespace FishAndChill.Editor
                 asset.Configure(row, sprite, imprint, sprites);
                 Habitat habitat = HabitatSetup.Find(row.Habitat);
                 if (habitat == null) Debug.LogError($"[FishAndChill] {row.Id} : milieu « {row.Habitat} » inconnu (HabitatSetup).");
+                Color[,] baby = BabyArt.Draw(row.Id, alive, 1f, 170, 110, out YoungShape babyMotion), young = BabyArt.Draw(row.Id, alive, 0.5f, 260, 150, out YoungShape youngMotion);
+                BeastRig rig = BeastRigSetup.Save(row.Id, $"{ArtFolder}/{row.Id}/Pieces.png", $"{DataFolder}/{row.Id}_Mouvement.asset", new[] { babyMotion, youngMotion });
                 asset.ConfigureNursery(
-                    new[] { Save("Bebe", BabyArt.Draw(row.Id, alive, 1f, 170, 110)), Save("Jeune", BabyArt.Draw(row.Id, alive, 0.5f, 260, 150)) },
+                    rig,
+                    new[] { Save("Bebe", baby), Save("Jeune", young) },
                     new[]
                     {
                         Save("Petit_Bebe", BabyArt.Draw(row.Id, alive, 1f, 46, 34)),

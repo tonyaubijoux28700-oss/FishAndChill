@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 1
   _description: "Un scorpion de mer plus long qu'un enfant. Les ouvriers des carri\xE8res d'\xC9cosse prenaient ses plaques pour des ailes d'ange."
   _sprite: {fileID: 21300000, guid: f4e5d28ab004b1540b2efd5e435cc18e, type: 3}
+  _rig: {fileID: 11400000, guid: 0fc5c870bc29ad64d948b8ca949852b3, type: 2}
   _imprint: {fileID: 21300000, guid: 9e22abc0df1fb0b43ad548f2d0c95ec6, type: 3}
   _pieces:
   - {fileID: 21300000, guid: c0fdcdafd0ab96a4cb5bee5499a1884c, type: 3}

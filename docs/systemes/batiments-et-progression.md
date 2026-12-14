@@ -312,6 +312,8 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   une bête à la fois dans son **milieu naturel** (`Collection/Habitat`, fiches `Data/Milieux/`, dessins `Editor/HabitatArt`, créés par `Editor/HabitatSetup`) ;
   Gauche / Droite pour en changer. Elle nage ou marche au fond (colonne « Allure »), charge un banc, file d'un trait ou fouille le sable ;
   lumière de l'heure du jeu. Un milieu sert à plusieurs espèces (colonne « Milieu » : mer, froide, fleuve, lagune, aube, coquillages) : un nouveau fossile n'a qu'à choisir le sien.
+  Bêtes animées pièce par pièce, ici comme dans le gros plan des bassins (`UI/BeastImage`, voir art-et-especes.md) : elles ouvrent grand la gueule en
+  chargeant le banc ou en fonçant sur leur repas.
 - **Animalerie** (`World/PetShopBuilding`, objet « Animalerie », façade `Editor/PetShopFacadeArt`, intérieur `Editor/PetShopArt`, style en
   volume 32 px par case) : au sud-ouest de l'île, entre la maison et la plage, loin du laboratoire (`MapSetup`, site cherché depuis
   centre + (-16, -12)), petite cour pavée et chemin vers le chemin principal (`TownLayout.DecoratePetShop` : massifs,

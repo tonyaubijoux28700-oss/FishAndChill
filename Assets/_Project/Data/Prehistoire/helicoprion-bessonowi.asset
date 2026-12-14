@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "Une scie circulaire dans la m\xE2choire ! Ses dents ne tombaient jamais : les vieilles s'enroulaient au centre, pouss\xE9es par les neuves."
   _sprite: {fileID: 21300000, guid: afac26c1bd2b6ff46871e9b1fab2a8e9, type: 3}
+  _rig: {fileID: 11400000, guid: bae702aef112514438a6a98da76ec405, type: 2}
   _imprint: {fileID: 21300000, guid: 11fdfa7210260194c95e1aa7e9c06371, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 8b49ed3cca032964eac46f9adee44e55, type: 3}

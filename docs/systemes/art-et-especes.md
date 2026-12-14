@@ -80,6 +80,13 @@
   description ; vingt espèces, deux par zone). Dessins dans `Editor/PrehistoricArt*`, mêmes identifiants. Lue par `Collection/PrehistoricTable` (testé) ; **FishAndChill → Prototype → Générer les espèces préhistoriques**
   (`Editor/PrehistoricSetup`) redessine tout (`Art/Prehistoire/` : bête ranimée, empreinte vide, un sprite par morceau, bébé et jeune tirés de l'adulte par `Editor/BabyArt`, versions minuscules pour la nurserie), refait les
   fiches `PrehistoricSpecies` (`Data/Prehistoire/`) et les relie au carnet. À relancer après une retouche de texte ou de dessin.
+- **Bêtes préhistoriques animées** : chaque bête est faite de pièces qui bougent (nageoires, rames, pattes, tentacules, queue, mâchoire, pupille,
+  paupière). Pendant le dessin, `PrehistoricArt.Motion` (`Still`, `Swing`, `Jaw`, `Mouth`, `Gaze`, `EyeMoves`, `Swims` pour un `DetailedFish`, `Body` à la fin)
+  range ce qui vient d'être dessiné dans une pièce (`Editor/BeastCutter`) ; hors découpe, ces appels ne font rien. **Après le dernier détail de la tête,
+  toujours un `Still`**, sinon il part avec le membre suivant. `Editor/BeastRigSetup` enregistre `Pieces.png` et la fiche `<id>_Mouvement.asset`
+  (`Collection/BeastRig`). En jeu : `UI/BeastImage` (15 images par seconde) assemble avec `Collection/BeastPainter` (testé) dans la pose de
+  `Collection/BeastMotion` (nage, élan, respiration, clignements et regards au hasard, gueule ouverte sur demande). Bébé et jeune :
+  `YoungPainter` rejoue sur l'adulte animé la déformation de `BabyArt` (`YoungShape`) et pose leurs gros yeux par-dessus.
 - Valeurs en français, sans souci des accents : Rarete (commune, peu commune, rare, épique, légendaire), Nature
   (poisson, crustacé, reptile, amphibien, céphalopode, mollusque, échinoderme, cnidaire ou méduse, ver, limule), Forme (ombre sous l'eau : poisson, crabe, langouste, tortue,
   grenouille, poulpe, calmar ou seiche, raie ; un céphalopode sans forme est un poulpe),

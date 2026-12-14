@@ -58,16 +58,23 @@ namespace FishAndChill.Editor
 
             WebFoot(p, N(187, 37), -38f, 19f, Darker(far, 0.95f), Darker(far, 0.8f), ink);
             PuruLimb(p, PuruFarLeg, far, fleck, ink);
+            Swing(p, "Patte", N(172, 72), 13f, 48f, 0.3f, 0.5f, 3.6f);
             WebFoot(p, N(272, 56), -28f, 17f, Darker(far, 0.95f), Darker(far, 0.8f), ink);
             PuruLimb(p, PuruFarArm, far, fleck, ink);
+            Swing(p, "Patte", N(250, 88), 13f, 50f, 0.3f, 0.5f, 0.5f);
 
             PuruBody(p, spine, back, side, pale, fleck, ink);
+            Still(p, "Corps");
             PuruHeadArt(p, back, side, pale, fleck, ink);
+            Still(p, "Museau");
 
             WebFoot(p, N(152, 36), -50f, 25f, near, C(128, 122, 76), ink);
             PuruLimb(p, PuruNearLeg, near, fleck, ink);
+            Swing(p, "Patte", N(138, 80), 13f, 66f, 0.4f, 0.5f, 3f);
             WebFoot(p, N(241, 48), -36f, 21f, near, C(128, 122, 76), ink);
             PuruLimb(p, PuruNearArm, near, fleck, ink);
+            Swing(p, "Patte", N(226, 86), 14f, 58f, 0.4f, 0.5f, 0f);
+            Body(p, 200f, 6f, 2f, 2.8f, 0f, C(14, 16, 14), 0.6f);
             PixelArt.SelectiveOutline(p, C(14, 16, 14), 0.6f);
             return p;
         }
@@ -249,7 +256,12 @@ namespace FishAndChill.Editor
                 p[x, y] = c;
             }
 
-            PuruTeeth(p, C(240, 230, 196), C(178, 156, 108));
+            Mouth(p, () => PuruTeeth(p, C(240, 230, 196), C(178, 156, 108)), (x, y) =>
+            {
+                Vector2 q = PuruLocal(x, y), j = PuruLocal(x, y, PuruGape);
+                bool skull = q.x >= -24f && q.x <= 59.6f && q.y <= PuruSkullTop(q.x) && q.y >= PuruSkullLow(q.x);
+                return !skull && j.x >= -24f && j.x <= 56f && j.y <= PuruJawTop(j.x) && j.y >= PuruJawLow(j.x);
+            }, PuruJaw, PuruGape);
 
             // Coin de la gueule, pli du cou, oreille.
             for (float u = -5f; u < 1f; u += 0.4f) Dot(p, PuruHead(u, 0.8f + u * u * 0.06f), ink);
@@ -263,8 +275,10 @@ namespace FishAndChill.Editor
             Disc(p, eye.x, eye.y, 4.3f, ink);
             Disc(p, eye.x, eye.y, 3.2f, C(206, 166, 40));
             Disc(p, eye.x - 0.6f, eye.y - 0.7f, 1.7f, C(244, 216, 96));
+            Still(p, "Oeil");
             for (float o = -2.4f; o <= 2.4f; o += 0.5f) Dot(p, eye + new Vector2(0.2f, o), C(10, 12, 10));
             Dot(p, eye + new Vector2(-1.4f, 1.4f), Color.white);
+            EyeMoves(p, eye, 3.8f, 3.8f, C(84, 88, 58));
             // Lourde paupière : elle lui donne son air mauvais.
             for (float u = 5f; u < 17f; u += 0.35f)
             {
@@ -287,6 +301,7 @@ namespace FishAndChill.Editor
 
         private static void PuruTooth(Color[,] p, float u, float root, float way, float size, float turn, Color light, Color foot)
         {
+            if (NotThisJaw(way)) return;
             for (float s = 0f; s <= size; s += 0.3f)
             for (float o = -1f; o <= 1f; o += 0.25f)
             {

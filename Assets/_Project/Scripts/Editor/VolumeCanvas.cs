@@ -155,6 +155,14 @@ namespace FishAndChill.Editor
             }
         }
 
+        /// <summary>Le dessin en l'état, sans contour (y depuis le bas).</summary>
+        public Color[,] Snapshot()
+        {
+            var p = new Color[Width, Height];
+            for (int x = 0; x < Width; x++) for (int y = 0; y < Height; y++) p[x, Height - 1 - y] = _pixels[x, y];
+            return p;
+        }
+
         /// <summary>Retourne le dessin (y depuis le bas) avec son contour sélectif teinté.</summary>
         public Color[,] Finish(Color outline, float ink = 0.55f)
         {

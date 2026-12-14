@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "On le trouve en Afrique et au Br\xE9sil : la preuve que les deux continents se touchaient. Un de ses fossiles a servi de couvercle de marmite !"
   _sprite: {fileID: 21300000, guid: 92d9a54839e317341b2f03e14e8dfaf8, type: 3}
+  _rig: {fileID: 11400000, guid: d2109dad59d94eb429eddba60a7bc7b3, type: 2}
   _imprint: {fileID: 21300000, guid: c8352602b9e919541828bdfe64baa594, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 729b376d4841f8e42b462c6a6914626f, type: 3}

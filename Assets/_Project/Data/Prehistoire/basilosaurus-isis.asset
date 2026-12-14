@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "Son nom veut dire \xAB roi des l\xE9zards \xBB, mais c'est une baleine ! Elle garde deux minuscules pattes arri\xE8re, souvenir du temps o\xF9 elle marchait."
   _sprite: {fileID: 21300000, guid: 3552e9c6187bcdf41a8e871745e8b1fa, type: 3}
+  _rig: {fileID: 11400000, guid: 2f7edc4f8fb8d574e8b478b258903f4f, type: 2}
   _imprint: {fileID: 21300000, guid: 11ef87a005ff02f4c8c035dbcbc342f2, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 976dafc221d584448a274dcce07843b5, type: 3}

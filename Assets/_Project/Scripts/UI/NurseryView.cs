@@ -53,7 +53,7 @@ namespace FishAndChill.UI
         // Gros plan d'un bassin.
         private GameObject _window;
         private Image _view;
-        private WigglingImage _baby;
+        private BeastImage _baby;
         private Image _food;
         private Text _name;
         private Text _meals;
@@ -329,8 +329,8 @@ namespace FishAndChill.UI
         {
             PrehistoricSpecies s = Species;
             if (s == null) return;
-            Sprite sprite = s.AtAge(_eating ? _shownStage : Babies.Stage(_tank));
-            Vector2 size = sprite.rect.size * 2f;
+            AgeStage stage = _eating ? _shownStage : Babies.Stage(_tank);
+            Vector2 size = s.AtAge(stage).rect.size * 2f;
             float speed = 90f;
             if (_eating)
             {
@@ -357,14 +357,13 @@ namespace FishAndChill.UI
 
             _pop = Mathf.Max(0f, _pop - dt);
             float grow = 1f + Mathf.Sin(_pop / 0.5f * Mathf.PI) * 0.14f;
-            _baby.sprite = sprite;
+            _baby.Show(s, stage);
+            _baby.SetScale(2f);
             RectTransform rect = _baby.rectTransform;
-            rect.sizeDelta = size;
             rect.anchoredPosition = _position + new Vector2(0f, Mathf.Sin(Time.unscaledTime * 2f) * 6f);
             rect.localScale = new Vector3(_facing * grow, grow, 1f);
-            _baby.Phase = Time.unscaledTime * (_eating ? 16f : 7f);
-            _baby.Amplitude = size.y > size.x ? 0f : _eating ? 3f : 1.5f;   // vues de dessus : elles ne battent pas de la queue
-            _baby.Refresh();
+            // Il fonce sur son repas la gueule ouverte.
+            _baby.Step(dt, _eating ? 1.5f : 1f, _eating && Vector2.Distance(_position, _target) < 260f ? 1f : 0f);
         }
 
         private Vector2 PickWander()
@@ -573,9 +572,9 @@ namespace FishAndChill.UI
             _window = w.gameObject;
             _view = Picture(w, "Gros plan", Vector2.zero, new Vector2(1920f, 1080f));
             _food = Picture(w, "Repas", Vector2.zero, new Vector2(120f, 60f));
-            var babyObject = new GameObject("Petit", typeof(RectTransform), typeof(WigglingImage));
+            var babyObject = new GameObject("Petit", typeof(RectTransform), typeof(BeastImage));
             babyObject.transform.SetParent(w, false);
-            _baby = babyObject.GetComponent<WigglingImage>();
+            _baby = babyObject.GetComponent<BeastImage>();
             _baby.raycastTarget = false;
 
             RectTransform left = UiFactory.Sliced(w, "Fiche", _skin.Panel, Color.white).rectTransform;

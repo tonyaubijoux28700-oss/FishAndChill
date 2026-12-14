@@ -22,6 +22,7 @@ namespace FishAndChill.Collection
         [SerializeField, Tooltip("Vit au fond au lieu de nager en pleine eau.")] private bool _bottomDweller;
         [SerializeField, TextArea] private string _description;
         [SerializeField, Tooltip("La bête ranimée.")] private Sprite _sprite;
+        [SerializeField, Tooltip("La même en pièces animées.")] private BeastRig _rig;
         [SerializeField, Tooltip("L'empreinte vide de tout le fossile.")] private Sprite _imprint;
         [SerializeField, Tooltip("Les morceaux, de gauche à droite, tous à la taille de l'empreinte pour s'y superposer.")] private Sprite[] _pieces = new Sprite[0];
 
@@ -43,6 +44,7 @@ namespace FishAndChill.Collection
         public Sprite SmallFossil => _smallFossil;
         public string Description => _description;
         public Sprite Sprite => _sprite;
+        public BeastRig Rig => _rig;
         public Sprite Imprint => _imprint;
         public IReadOnlyList<Sprite> Pieces => _pieces;
 
@@ -66,8 +68,9 @@ namespace FishAndChill.Collection
         }
 
         /// <summary>Les dessins de la nurserie (génération).</summary>
-        public void ConfigureNursery(Sprite[] growing, Sprite[] small, Sprite smallFossil, Habitat habitat)
+        public void ConfigureNursery(BeastRig rig, Sprite[] growing, Sprite[] small, Sprite smallFossil, Habitat habitat)
         {
+            _rig = rig;
             _habitat = habitat;
             _growing = growing;
             _small = small;

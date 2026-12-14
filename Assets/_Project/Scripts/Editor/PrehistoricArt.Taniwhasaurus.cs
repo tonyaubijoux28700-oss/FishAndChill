@@ -110,8 +110,11 @@ namespace FishAndChill.Editor
             Color back = C(58, 68, 72), side = C(112, 120, 116), belly = C(226, 218, 196), ink = C(34, 41, 45);
 
             TaniPaddle(p, TaniFarFront, N(229, 97), Darker(side, 0.62f), 3);
+            Swing(p, "Rame", N(232, 100), 17f, 46f, 0.4f, 0.7f, 0.5f);
             TaniPaddle(p, TaniFarBack, N(142, 70), Darker(side, 0.62f), 4);
+            Swing(p, "Rame", N(144, 74), 15f, 42f, 0.4f, 0.7f, 2.4f);
             TaniPaddle(p, TaniFluke, N(72, 42), Color.Lerp(back, side, 0.25f), 5);
+            Swing(p, "Queue", N(72, 42), 7f, 56f, 0.5f, 0.7f, 2.4f);
 
             // Le corps : ardoise sur le dos, ventre crème ; écailles en losange, barres sombres sur la queue, taches sur les flancs.
             for (int x = 0; x < TaniWidth; x++)
@@ -165,9 +168,14 @@ namespace FishAndChill.Editor
                 Line(p, foot, foot + (up * 1.8f - spine[i].Along * 1.5f), i % 10 == 0 ? ink : back);
             }
 
+            Still(p, "Corps");
             TaniHeadArt(p, back, side, belly, ink);
+            Still(p, "Museau");
             TaniPaddle(p, TaniBackPaddle, N(129, 66), side, 6);
+            Swing(p, "Rame", N(131, 68), 17f, 56f, 0.4f, 0.7f, 2f);
             TaniPaddle(p, TaniFrontPaddle, N(226, 106), side, 7);
+            Swing(p, "Rame", N(226, 104), 18f, 64f, 0.4f, 0.7f, 0f);
+            Body(p, 215f, 11f, 2f, 3.2f, 0f, C(18, 24, 28), 0.6f);
             PixelArt.SelectiveOutline(p, C(18, 24, 28), 0.6f);
             return p;
         }
@@ -245,7 +253,12 @@ namespace FishAndChill.Editor
                 p[x, y] = c;
             }
 
-            TaniTeeth(p, 2.3f, C(236, 226, 196));
+            Mouth(p, () => TaniTeeth(p, 2.3f, C(236, 226, 196)), (x, y) =>
+            {
+                Vector2 q = TaniLocal(x, y), j = TaniLocal(x, y, TaniGape);
+                bool skull = q.x >= -11f && q.x <= 47f && q.y <= SkullTop(q.x) && q.y >= SkullLow(q.x);
+                return !skull && j.x >= -9f && j.x <= 43f && j.y <= JawTop(j.x) && j.y >= JawLow(j.x);
+            }, TaniJaw, TaniGape);
 
             // L'œil : sombre, ovale, enfoncé dans un cercle de plis bruns ; un trait clair file vers la narine.
             Vector2 eye = TaniHead(7.5f, 8f);
@@ -257,8 +270,10 @@ namespace FishAndChill.Editor
                 else if (Oval(q, eye.x, eye.y, 5.3f, 4.1f)) PixelArt.Set(p, x, y, y > eye.y ? C(156, 144, 118) : C(92, 78, 62));
             }
 
+            Still(p, "Oeil");
             Dot(p, eye + new Vector2(-1f, 1f), C(236, 232, 216));
             Dot(p, eye + new Vector2(1f, -1f), C(104, 70, 40));
+            EyeMoves(p, eye, 4f, 3.1f, C(126, 112, 90));
             for (float u = 13f; u < 27f; u += 0.4f) Dot(p, TaniHead(u, Mathf.Lerp(8.2f, 7.2f, (u - 13f) / 14f)), C(166, 154, 128));
             for (float u = 25f; u <= 28.5f; u += 0.4f) Dot(p, TaniHead(u, 9f), ink);
             // Les plis de la joue.
@@ -280,6 +295,7 @@ namespace FishAndChill.Editor
 
         private static void TaniTooth(Color[,] p, float u, float root, float way, float size, float turn, Color color)
         {
+            if (NotThisJaw(way)) return;
             for (float s = 0f; s <= size; s += 0.3f)
             {
                 float half = Mathf.Lerp(0.8f, 0.1f, s / size), bend = s * s / size * 0.35f;

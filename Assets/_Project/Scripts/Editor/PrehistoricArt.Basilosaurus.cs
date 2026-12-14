@@ -59,7 +59,9 @@ namespace FishAndChill.Editor
             Color back = C(70, 60, 66), side = C(116, 100, 104), belly = C(228, 226, 212), ink = C(34, 28, 34);
 
             BasiloFin(p, BasiloFarPaddle, N(294, 68), C(72, 62, 68), ink, 3, false);
+            Swing(p, "Patte", N(296, 68), 14f, 28f, 0.4f, 0.6f, 0.5f);
             BasiloFin(p, BasiloFarFluke, N(24, 54), C(66, 57, 64), ink, 4, false);
+            Swing(p, "Queue", N(24, 54), 16f, 34f, 0.5f, 0.6f, 2.2f);
 
             for (int x = 0; x < BasiloWidth; x++)
             for (int y = 0; y < BasiloHeight; y++)
@@ -107,10 +109,16 @@ namespace FishAndChill.Editor
                 }
             }
 
+            Still(p, "Corps");
             BasiloHeadArt(p, back, side, belly, ink);
+            Still(p, "Museau");
             BasiloFin(p, BasiloNearFluke, N(25, 54), C(92, 80, 86), ink, 5, false);
+            Swing(p, "Queue", N(25, 54), 16f, 42f, 0.5f, 0.6f, 2f);
             BasiloFin(p, BasiloLeg, N(125, 98), C(104, 90, 94), ink, 6, true);
+            Swing(p, "Petite patte", N(126, 97), 13f, 18f, 0.3f, 0.5f, 1f);
             BasiloFin(p, BasiloNearPaddle, N(279, 70), C(96, 83, 88), ink, 7, true);
+            Swing(p, "Patte", N(280, 68), 16f, 40f, 0.4f, 0.6f, 0f);
+            Body(p, 265f, 8f, 2f, 3.6f, 0f, C(20, 16, 22), 0.6f);
             PixelArt.SelectiveOutline(p, C(20, 16, 22), 0.6f);
             return p;
         }
@@ -180,15 +188,22 @@ namespace FishAndChill.Editor
                 p[x, y] = c;
             }
 
-            BasiloTeeth(p, C(240, 234, 212));
+            Mouth(p, () => BasiloTeeth(p, C(240, 234, 212)), (x, y) =>
+            {
+                Vector2 q = BasiloLocal(x, y), j = BasiloLocal(x, y, BasiloGape);
+                bool skull = q.x >= -16f && q.x <= 59f && q.y <= BasiloSkullTop(q.x) && q.y >= BasiloSkullLow(q.x);
+                return !skull && j.x >= -13f && j.x <= 55f && j.y <= BasiloJawTop(j.x) && j.y >= BasiloJawLow(j.x);
+            }, BasiloJaw, BasiloGape);
 
             // Petit œil brun et doux, bas sur la tête, cerné de plis ; narines en fente au milieu du museau.
             Vector2 eye = BasiloHead(5.5f, 6.8f);
             for (float a = 0.1f; a < 3f; a += 0.08f) Dot(p, eye + new Vector2(Mathf.Cos(a) * 5f, Mathf.Sin(a) * 4.2f), C(146, 130, 132));
             Disc(p, eye.x, eye.y, 3.1f, ink);
             Disc(p, eye.x, eye.y, 1.9f, C(126, 78, 42));
+            Still(p, "Oeil");
             Disc(p, eye.x, eye.y, 1f, C(12, 10, 10));
             Dot(p, eye + new Vector2(-1f, 1f), Color.white);
+            EyeMoves(p, eye, 3.2f, 3.2f, C(92, 80, 86));
             for (float u = 27.5f; u <= 31f; u += 0.4f) Dot(p, BasiloHead(u, 6.4f + (u - 27.5f) * 0.1f), ink);
             for (float u = 12f; u < 26f; u += 0.4f) Dot(p, BasiloHead(u, Mathf.Lerp(5.8f, 4.6f, (u - 12f) / 14f)), Darker(side, 0.8f));
         }
@@ -199,6 +214,7 @@ namespace FishAndChill.Editor
             for (int jaw = 0; jaw < 2; jaw++)
             {
                 float turn = jaw == 0 ? 0f : BasiloGape, way = jaw == 0 ? -1f : 1f;
+                if (NotThisJaw(way)) continue;
                 for (int i = 0; i < 6; i++)
                 {
                     float u = 33f + i * 4.2f - jaw * 2.2f;

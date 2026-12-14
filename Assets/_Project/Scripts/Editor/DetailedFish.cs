@@ -136,6 +136,12 @@ namespace FishAndChill.Editor
 
         private float[,] _light;
 
+        /// <summary>Appelé quand tout est dessiné, juste avant le contour (découpe des bêtes animées).</summary>
+        public Action<DetailedFish, Color[,]> Finished;
+
+        /// <summary>Appelé entre l'iris et la pupille.</summary>
+        public Action<DetailedFish, Color[,]> IrisDrawn;
+
         public Color[,] Draw()
         {
             var p = new Color[Width, Height];
@@ -172,6 +178,7 @@ namespace FishAndChill.Editor
             }
 
             DrawEye(p);
+            Finished?.Invoke(this, p);
             PixelArt.SelectiveOutline(p, OutlineColor);
             return p;
         }
@@ -405,6 +412,7 @@ namespace FishAndChill.Editor
                 }
             }
 
+            IrisDrawn?.Invoke(this, p);
             PixelArt.Set(p, EyeX, ey, Pupil);
             if (r >= 2)
             {

@@ -466,6 +466,22 @@ namespace FishAndChill.Editor
 
         // ---------- Outils ----------
 
+        public static RectInt Bounds(Color[,] a)
+        {
+            int x0 = a.GetLength(0), x1 = -1, y0 = a.GetLength(1), y1 = -1;
+            for (int x = 0; x < a.GetLength(0); x++)
+            for (int y = 0; y < a.GetLength(1); y++)
+            {
+                if (a[x, y].a < 0.05f) continue;
+                x0 = Mathf.Min(x0, x);
+                x1 = Mathf.Max(x1, x);
+                y0 = Mathf.Min(y0, y);
+                y1 = Mathf.Max(y1, y);
+            }
+
+            return new RectInt(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+        }
+
         public static Color[,] Trim(Color[,] a)
         {
             int w = a.GetLength(0), h = a.GetLength(1), x0 = w, x1 = -1, y0 = h, y1 = -1;

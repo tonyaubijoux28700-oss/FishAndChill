@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "Il a l'air d'un dauphin, mais c'est un reptile ! Ses petits naissaient tout form\xE9s dans l'eau : des fossiles de m\xE8res en portent encore."
   _sprite: {fileID: 21300000, guid: 7d664a104014dce40996d5a2e1e6b574, type: 3}
+  _rig: {fileID: 11400000, guid: 7d77678e6fd257e4aaa260200aa5facf, type: 2}
   _imprint: {fileID: 21300000, guid: 053371c617d61e44d9a4d056b29a62ad, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 8b9463bc7e8f44e48ac62fc678441133, type: 3}

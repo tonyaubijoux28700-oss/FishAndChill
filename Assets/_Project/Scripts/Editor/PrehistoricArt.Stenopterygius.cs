@@ -38,9 +38,13 @@ namespace FishAndChill.Editor
             Color back = C(84, 90, 72), side = C(134, 136, 104), belly = C(206, 208, 160), throat = C(206, 214, 208), ink = C(34, 38, 34);
 
             StenoFin(p, StenoFarFront, N(232, 78), C(62, 66, 60), ink, 3);
+            Swing(p, "Rame", N(236, 78), 14f, 46f, 0.4f, 0.7f, 0.5f, 0.5f);
             StenoFin(p, StenoFarBack, N(125, 66), C(62, 66, 60), ink, 4);
+            Swing(p, "Rame", N(127, 68), 12f, 22f, 0.4f, 0.7f, 1.5f);
             StenoFin(p, StenoDorsal, N(174, 108), C(104, 108, 86), ink, 5);
+            Swing(p, "Dorsale", N(176, 106), 4f, 36f, 0.7f, 0.6f);
             StenoFin(p, StenoFluke, N(64, 72), C(122, 124, 94), ink, 6);
+            BeastCutter.Active?.Cut(p, Tail(N(62, 74), 0.24f));
 
             // Le corps : dos olive, flanc plus clair, ventre jaune pâle et gorge blanche.
             for (int x = 30; x < 320; x++)
@@ -88,8 +92,12 @@ namespace FishAndChill.Editor
                 Line(p, scar, scar + N(5f, -8f), C(168, 170, 140));
 
             StenoHead(p, side, throat, ink);
+            Still(p, "Museau");
             StenoFin(p, StenoNearBack, N(118, 79), C(74, 78, 68), ink, 7);
+            Swing(p, "Rame", N(118, 76), 13f, 32f, 0.4f, 0.7f, 1f);
             StenoFin(p, StenoNearFront, N(227, 88), C(78, 84, 78), ink, 8);
+            Swing(p, "Rame", N(228, 84), 15f, 64f, 0.4f, 0.7f, 0f, 0.5f);
+            Body(p, 215f, 8f, 1.5f, 2.6f, 9f, C(20, 24, 22), 0.6f);
             PixelArt.SelectiveOutline(p, C(20, 24, 22), 0.6f);
             return p;
         }
@@ -126,6 +134,10 @@ namespace FishAndChill.Editor
                 if (x % 2 == 0) Dot(p, N(x + 1, StenoMouth(x + 1) + 1f), C(206, 198, 172));
             }
 
+            bool Chin(int x, int y) => x >= 258 && y < StenoMouth(x) - 0.4f;
+            Still(p, "Corps", (x, y) => !Chin(x, y));
+            Jaw(p, N(260f, StenoMouth(260f)), 0f, -11f, 16f, null, 0.4f);
+
             // Marque claire sous l'œil, gros œil à l'iris cuivré et narine juste devant.
             Vector2 eye = N(257f, StenoLow(257f) + (StenoTop(257f) - StenoLow(257f)) * 0.63f);
             Splotch(p, eye.x + 1f, eye.y - 9f, 5f, 1.8f, ink);
@@ -133,14 +145,19 @@ namespace FishAndChill.Editor
             for (int y = (int)eye.y - 8; y <= eye.y + 8; y++)
             {
                 float d = Vector2.Distance(N(x, y), eye);
-                if (d < 2.1f) p[x, y] = C(14, 14, 16);
-                else if (d < 3.9f) p[x, y] = y > eye.y ? C(104, 70, 38) : C(156, 112, 60);
+                if (d < 3.9f) p[x, y] = y > eye.y ? C(104, 70, 38) : C(156, 112, 60);
                 else if (d < 4.9f) p[x, y] = ink;
                 else if (d < 6.1f) p[x, y] = Color.Lerp(p[x, y], y > eye.y ? C(172, 174, 146) : C(70, 72, 62), 0.75f);
             }
 
+            Still(p, "Oeil");
+            for (int x = (int)eye.x - 3; x <= eye.x + 3; x++)
+            for (int y = (int)eye.y - 3; y <= eye.y + 3; y++)
+                if (Vector2.Distance(N(x, y), eye) < 2.1f) p[x, y] = C(14, 14, 16);
+
             Dot(p, eye + N(-1f, 1.4f), Color.white);
             Dot(p, eye + N(-1.6f, 1.4f), C(230, 226, 210));
+            EyeMoves(p, eye, 4.9f, 4.9f, C(92, 96, 78));
             for (float o = 0f; o < 3.5f; o += 0.5f) Dot(p, N(267f + o, StenoTop(267f + o) - 4.4f), ink);
         }
 

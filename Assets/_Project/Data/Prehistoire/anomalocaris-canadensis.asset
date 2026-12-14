@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 0
   _description: "L'un des tout premiers grands chasseurs. Chacun de ses yeux comptait au moins 16 000 facettes : presque rien ne lui \xE9chappait."
   _sprite: {fileID: 21300000, guid: 713da59d282333b4ea510c3ab76bb215, type: 3}
+  _rig: {fileID: 11400000, guid: 0f438c0bd73cf7146b635c1ea8d668a9, type: 2}
   _imprint: {fileID: 21300000, guid: 0de1e594d62242d408b3fbd71b54f952, type: 3}
   _pieces:
   - {fileID: 21300000, guid: 1b478f3c8cdfa0248b87dce6bff39f5a, type: 3}

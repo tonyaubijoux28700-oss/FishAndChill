@@ -25,6 +25,7 @@ MonoBehaviour:
   _bottomDweller: 1
   _description: "Le poisson qui faisait des pompes ! Il avait un cou et des bras cach\xE9s dans ses nageoires. Son nom vient des Inuits du Grand Nord canadien."
   _sprite: {fileID: 21300000, guid: 0b89b2f9bcfa7b347989811cc51f4034, type: 3}
+  _rig: {fileID: 11400000, guid: 31ec16f8db8cace4db7c02ae022b0161, type: 2}
   _imprint: {fileID: 21300000, guid: 9613e1f058363a04aaeada79f4e52155, type: 3}
   _pieces:
   - {fileID: 21300000, guid: ac7f8bbcab37b3442892e2d711321b3c, type: 3}

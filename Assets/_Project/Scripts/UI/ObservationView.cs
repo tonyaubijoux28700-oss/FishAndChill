@@ -42,7 +42,7 @@ namespace FishAndChill.UI
         private readonly List<Image> _plants = new List<Image>();
         private readonly List<Image> _bubbles = new List<Image>();
         private readonly List<Image> _puffs = new List<Image>();
-        private WigglingImage _beast;
+        private BeastImage _beast;
         private Text _place;
         private Text _name;
         private Text _where;
@@ -128,7 +128,7 @@ namespace FishAndChill.UI
             AnimateHabitat(dt, light);
             if (Current.BottomDweller) Crawl(dt);
             else Swim(dt);
-            DrawBeast(light);
+            DrawBeast(dt, light);
             _flashTime = Mathf.Max(0f, _flashTime - dt);
             _flash.color = new Color(1f, 1f, 1f, _flashTime);
         }
@@ -165,7 +165,7 @@ namespace FishAndChill.UI
             }
 
             foreach (Image puff in _puffs) puff.enabled = false;
-            _beast.sprite = s.Sprite;
+            _beast.Show(s, AgeStage.Adult);
             _depth = _targetDepth = 0.15f;
             _position = s.BottomDweller ? new Vector2(-120f, FloorY()) : new Vector2(-160f, SwimArea().center.y);
             _dash = 0f;
@@ -287,20 +287,19 @@ namespace FishAndChill.UI
             }
         }
 
-        private void DrawBeast(Color light)
+        private void DrawBeast(float dt, Color light)
         {
-            Sprite sprite = Current.Sprite;
             RectTransform rect = _beast.rectTransform;
-            rect.sizeDelta = sprite.rect.size * Scale;
+            _beast.SetScale(Scale);
             rect.localScale = FromAbove ? new Vector3(_facing * Flattened, 1f, 1f) : new Vector3(_facing, 1f, 1f);
             rect.anchoredPosition = _position + new Vector2(0f, Current.BottomDweller ? 0f : Mathf.Sin(Time.unscaledTime * 1.6f) * 9f);
             float tilt = _dig > 0f ? -6f + Mathf.Sin(Time.unscaledTime * 14f) * 2f
                 : Current.BottomDweller ? Mathf.Sin(Time.unscaledTime * 3f) : Mathf.Clamp((_target.y - _position.y) * 0.03f, -9f, 9f);
             rect.localRotation = Quaternion.Euler(0f, 0f, (tilt - (FromAbove ? 90f : 0f)) * _facing);
             _beast.color = Color.Lerp(Color.white, Far, _depth * 0.85f) * light;
-            _beast.Phase = Time.unscaledTime * (_dash > 0f ? 17f : 6f);
-            _beast.Amplitude = FromAbove ? 0f : _dash > 0f ? 5f : 3f;
-            _beast.Refresh();
+            // Gueule grande ouverte en arrivant sur le banc ; petites bouchées en fouillant le fond.
+            float gape = _dig > 0f ? 0.35f + 0.35f * Mathf.Sin(Time.unscaledTime * 8f) : _dash > 0.35f && _dash < 1.5f ? 1f : 0f;
+            _beast.Step(dt, _dash > 0f ? 1.5f : _dig > 0f ? 0.6f : 1f, gape);
         }
 
         // ---------- Le milieu ----------
@@ -386,9 +385,9 @@ namespace FishAndChill.UI
                 _bubbles.Add(bubble);
             }
 
-            var beast = new GameObject("Bête", typeof(RectTransform), typeof(WigglingImage));
+            var beast = new GameObject("Bête", typeof(RectTransform), typeof(BeastImage));
             beast.transform.SetParent(w, false);
-            _beast = beast.GetComponent<WigglingImage>();
+            _beast = beast.GetComponent<BeastImage>();
             _beast.raycastTarget = false;
             for (int i = 0; i < PuffCount; i++)
             {
