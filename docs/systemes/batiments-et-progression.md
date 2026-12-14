@@ -292,15 +292,23 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   **coffre bleu « M. R. »** (bulle « ! » tant qu'il est fermé, épingle de la minimap sur la maison, signalé par le conservateur) donne son
   **marteau de géologue**. 2) Au moins un jour de jeu après, dès qu'on
   est à Mahana, `WeatherSystem.StartStorm` force un orage qui dégage un **rocher à spirale** près du rivage (`TreasureDig.ShoreSpot`,
-  toujours le même endroit, épingle dorée de la minimap) ; E le frappe et détache un bloc. Le rocher ne reste que **le jour même**
-  (`RockDay`) ; s'il n'a pas été frappé, une autre tempête vient le jour suivant (`BuryRock`). Pas de tempête après 18 h. 3) Au bureau du labo,
+  toujours le même endroit, épingle dorée de la minimap) ; E le frappe et détache un bloc. Le rocher **reste là tant
+  qu'on ne l'a pas frappé**. 3) Au bureau du labo,
   la Dr Teva reconnaît un fossile et donne son **pinceau** (`LabBuilding.Talk`), puis la fouille s'ouvre ; on peut la
   quitter et la reprendre en lui reparlant (le bloc entamé n'est pas sauvegardé). Premier fossile : l'ammonite, en un morceau.
   **La fouille** (`UI/FossilDigGame`, dessin `UI/FossilDigArt`, règles `Collection/FossilBlock`, testées) : marteau pour la
   roche dure (un coup par appui), pinceau pour la roche friable et la poussière (frotter). Le fossile se fend seulement si la pointe
   du marteau vise le fossile à nu ; à 3 fissures le marteau est rangé et tout devient friable : jamais d'échec. Dessins du rocher et du coffre :
   `Editor/FossilArt` ; mise en scène : `Editor/FossilSetup` (menu **Prototype → Installer les fossiles** pour la
-  scène ouverte). Reste à faire : gisements dans les autres zones après les tempêtes.
+  scène ouverte). 
+- **Gisements** (`FossilHunt.Deposits` / `Stones`, testés ; `SaveData.FossilDeposits` / `FossilStones`) : une fois l'ammonite dégagée,
+  **chaque orage dégage un gisement dans la zone où l'on est** (`WeatherSystem.StormCount`, compté à l'éclatement ; les tempêtes des
+  boss ne comptent pas). Il **reste tant qu'on ne l'a pas ouvert**, plusieurs peuvent attendre dans la même zone. Un gisement est désigné
+  par le morceau qu'il renferme (`PieceKey`), choisi dès l'orage : d'abord ceux d'un fossile déjà commencé de la zone ; plus rien à
+  trouver, plus de gisement. Son endroit (`FossilSite.DepositSpot`) dépend du morceau, donc ne bouge jamais. Repères : épingle de la
+  minimap sur le plus proche, « Gisement de fossile » sous la région dans la carte du monde, quête secondaire « Les gisements de
+  fossiles ». Frappé, il donne un bloc ; la Dr Teva ouvre la fouille du plus ancien (un par conversation), avec le dessin du morceau
+  réduit à la taille du bloc (`FossilDigArt.Fitted` ; textures des morceaux lisibles, `PrehistoricSetup.Readable`).
 - **Nurserie** (`Collection/Nursery`, testé ; `PlayerProgress.Nursery`, `SaveData.Nursery*`) : salle du laboratoire, porte dans le mur de
   gauche (`LabBuilding.NurseryDoor`, pousser vers la gauche), fermée à clé tant que l'ammonite n'est pas dégagée. **Cuve** : E ranime le
   premier fossile complet (`FossilHunt.Revive` puis `Nursery.Welcome`). **Trois bassins**, un petit par bassin, un repas par jour pris
@@ -571,7 +579,7 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   le marteau de Marco est trouvé. Deux bêtes par zone : silhouette puis dessin une fois ranimée, morceaux trouvés posés sur
   l'empreinte du fossile ; fiche à droite (texte et taille cachés avant de ranimer) et frise des époques (`GeologicTime`).
   Les morceaux et les bêtes ranimées sont suivis par `FossilHunt` (`AddPiece`, `Revive`, testés ; `SaveData.Fossils` et
-  `RevivedFossils`). Aujourd'hui seule l'ammonite se trouve en jeu : gisements des autres zones à faire. Une fois ranimée, l'état devient Bébé, Jeune, Adulte puis Relâché (voir Nurserie).
+  `RevivedFossils`). Les vingt bêtes se trouvent en jeu, par les gisements des orages. Une fois ranimée, l'état devient Bébé, Jeune, Adulte puis Relâché (voir Nurserie).
 - Le bouton Play lance toujours `FishingPrototype` (`PlayModeStartScene`), même si une autre scène est ouverte.
 - **Ne pas lancer les tests pendant que l'éditeur entre ou sort du Play mode** : le lanceur de tests plante et
   laisse une scène vide ouverte.

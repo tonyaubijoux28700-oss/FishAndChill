@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using FishAndChill.Collection;
 using FishAndChill.Fishing;
 using FishAndChill.Player;
@@ -13,17 +15,29 @@ namespace FishAndChill.World
     /// vieux coffre de la maison de Marco, la tempête du lendemain sur Mahana, et le rocher qu'elle dégage près du rivage,
     /// d'où l'on détache un bloc au marteau. La suite se passe au laboratoire (<see cref="LabBuilding"/>). L'invite et la
     /// touche E passent par le sac (<see cref="InventoryHud"/>), comme pour creuser un trésor.
+    /// Une fois l'ammonite dégagée, chaque orage dégage un gisement dans la zone où l'on est : son rocher y reste, marqué sur
+    /// la carte, tant qu'on ne l'a pas ouvert.
     /// </summary>
     public sealed class FossilSite : MonoBehaviour
     {
         private const float ChestReach = 1.45f;
         private const float RockReach = 1.5f;
         private const float StormHours = 4f;
+        private const float BrokenRange = 14f;
         private const int Blows = 3;
         private const float BlowSeconds = 0.55f;
 
-        /// <summary>Pas de tempête en fin de soirée : il faut le temps d'aller au rocher avant minuit.</summary>
-        private const float LastStormHour = 18f;
+        /// <summary>Nom du tout premier rocher, celui de l'ammonite (les autres portent le nom de leur morceau).</summary>
+        private const string FirstRock = "";
+
+        /// <summary>Un rocher en place : son dessin, la place qu'il tient au sol, et s'il est déjà fendu.</summary>
+        private sealed class Rock
+        {
+            public string Key;
+            public SpriteRenderer Renderer;
+            public Rect Obstacle;
+            public bool Broken;
+        }
 
         [SerializeField] private PlayerMovement _player;
         [SerializeField] private PlayerProgress _progress;
@@ -45,11 +59,13 @@ namespace FishAndChill.World
 
         private SpriteRenderer _chest;
         private SpriteRenderer _chestMark;
-        private SpriteRenderer _rockRenderer;
-        private Rect? _obstacle;
+        private readonly List<Rock> _rocks = new List<Rock>();
+        private readonly Dictionary<string, Vector2?> _spots = new Dictionary<string, Vector2?>();
         private bool _striking;
         private bool _stormThought;
-        private bool _buriedThought;
+        private bool _depositThought;
+        private int _stormsSeen;
+        private NurseryRoom _nursery;
 
         public static FossilSite Instance { get; private set; }
 
@@ -67,6 +83,54 @@ namespace FishAndChill.World
         /// <summary>Le marteau, pour le journal de quêtes.</summary>
         public Sprite HammerSprite => _hammer;
 
+        private string Zone => _travel != null ? _travel.CurrentZoneId : null;
+
+        /// <summary>Toutes les espèces préhistoriques (la liste de la nurserie).</summary>
+        public IReadOnlyList<PrehistoricSpecies> Species
+        {
+            get
+            {
+                if (_nursery == null) _nursery = FindAnyObjectByType<NurseryRoom>(FindObjectsInactive.Include);
+                return _nursery != null ? _nursery.Species : System.Array.Empty<PrehistoricSpecies>();
+            }
+        }
+
+        /// <summary>L'espèce à qui appartient un morceau (<see cref="FossilHunt.PieceKey"/>).</summary>
+        public PrehistoricSpecies SpeciesOf(string piece)
+        {
+            string id = FossilHunt.SpeciesOf(piece, out _);
+            return Species.FirstOrDefault(s => s != null && s.Id == id);
+        }
+
+        /// <summary>Les gisements qui attendent dans cette zone.</summary>
+        public IEnumerable<string> DepositsIn(string zoneId) => _progress == null ? Enumerable.Empty<string>()
+            : Hunt.Deposits.Where(piece => SpeciesOf(piece)?.ZoneId == zoneId);
+
+        /// <summary>Les zones où attendent des gisements, par leur nom affiché, avec leur nombre.</summary>
+        public IEnumerable<(string Zone, int Count)> DepositZones() => _travel == null ? Enumerable.Empty<(string, int)>()
+            : _travel.Destinations.Where(d => d.Zone != null).Select(d => (d.Zone.DisplayName, DepositsIn(d.Zone.Id).Count())).Where(z => z.Item2 > 0);
+
+        /// <summary>Où attend un gisement : toujours le même endroit pour un même morceau.</summary>
+        private Vector2? DepositSpot(string piece)
+        {
+            if (_spots.TryGetValue(piece, out Vector2? known)) return known;
+            PrehistoricSpecies species = SpeciesOf(piece);
+            if (TreasureDig.Instance == null || species == null) return null;
+            // Les rochers déjà là ne comptent pas dans la recherche : l'endroit serait différent en rechargeant la partie.
+            foreach (Rock rock in _rocks) _map.RemoveObstacle(rock.Obstacle);
+            Vector2? spot = TreasureDig.Instance.ShoreSpot(species.ZoneId, "fossile " + piece);
+            foreach (Rock rock in _rocks) _map.AddObstacle(rock.Obstacle);
+            _spots[piece] = spot;
+            return spot;
+        }
+
+        /// <summary>Le gisement le plus proche dans la zone où l'on est.</summary>
+        private Vector2? NearestDeposit()
+        {
+            Vector2 at = _player.transform.position;
+            return DepositsIn(Zone).Select(DepositSpot).Where(s => s.HasValue).OrderBy(s => (s.Value - at).sqrMagnitude).FirstOrDefault();
+        }
+
         /// <summary>Où se trouve le rocher : terre ferme près du rivage de Mahana, toujours le même endroit.</summary>
         public Vector2? RockSpot => TreasureDig.Instance != null ? TreasureDig.Instance.ShoreSpot(FossilHunt.FirstZone, "fossile") : null;
 
@@ -82,6 +146,9 @@ namespace FishAndChill.World
                     case FossilStep.RockUncovered: return RockSpot;
                     case FossilStep.Stone:
                     case FossilStep.Brush: return _lab != null ? _lab.OutsideDoor : (Vector2?)null;
+                    case FossilStep.Cleaned:
+                        return Hunt.Deposits.Count > 0 && NearestDeposit() is Vector2 deposit ? deposit
+                            : Hunt.Stones.Count > 0 && _lab != null ? _lab.OutsideDoor : (Vector2?)null;
                     default: return null;
                 }
             }
@@ -90,12 +157,12 @@ namespace FishAndChill.World
         private bool AtChest => Hunt.Step == FossilStep.Start && _house != null && _house.IsPlayerInside
                                 && Vector2.Distance(_player.transform.position, _house.InteriorOrigin + HouseBuilding.Crate.center) <= ChestReach;
 
-        private bool AtRock => Hunt.Step == FossilStep.RockUncovered && _rockRenderer != null && _rockRenderer.gameObject.activeSelf
-                               && InteriorBuilding.Occupied == null
-                               && Vector2.Distance(_player.transform.position, (Vector2)_rockRenderer.transform.position + Vector2.up * 0.3f) <= RockReach;
+        /// <summary>Le rocher entier à portée de marteau (null : aucun).</summary>
+        private Rock RockInReach => InteriorBuilding.Occupied != null ? null : _rocks.Find(r => !r.Broken
+            && Vector2.Distance(_player.transform.position, (Vector2)r.Renderer.transform.position + Vector2.up * 0.3f) <= RockReach);
 
         /// <summary>Quelque chose à faire ici avec E ?</summary>
-        public bool PlayerCanAct => !_striking && _progress != null && _player != null && !_player.Locked && (AtChest || AtRock);
+        public bool PlayerCanAct => !_striking && _progress != null && _player != null && !_player.Locked && (AtChest || RockInReach != null);
 
         /// <summary>L'invite, sans la touche.</summary>
         public string Prompt => AtChest ? "ouvrir le coffre de Marco" : "frapper le rocher au marteau";
@@ -104,7 +171,7 @@ namespace FishAndChill.World
         {
             if (!PlayerCanAct) return;
             if (AtChest) FindHammer();
-            else StartCoroutine(StrikeRock());
+            else StartCoroutine(StrikeRock(RockInReach));
         }
 
         private void FindHammer()
@@ -130,37 +197,36 @@ namespace FishAndChill.World
         {
             if (!SaveManager.InGame || _progress == null || _player == null) return;
             ShowChest();
-            if (!_striking && Hunt.BuryRock(Today))
-            {
-                // Tempête pas encore annoncée : on ne parle pas d'un rocher déjà recouvert.
-                _buriedThought = !_stormThought;
-                _stormThought = false;
-            }
-
             // Joueur libre seulement : pas pendant son sommeil, l'orage passerait sans qu'il le voie.
-            if (_weather != null && _cycle != null && !_player.Locked && _cycle.Hour < LastStormHour && Hunt.StormDue(Today, _travel != null ? _travel.CurrentZoneId : null))
+            if (_weather != null && _cycle != null && !_player.Locked && Hunt.StormDue(Today, Zone))
             {
                 _weather.StartStorm(StormHours);
                 Hunt.UncoverRock(Today);
                 _stormThought = true;
             }
 
-            bool quiet = OnMahana && InteriorBuilding.Occupied == null && !_player.Locked && _dialogue != null && !_dialogue.IsOpen
-                && (_fishing == null || _fishing.State == FishingState.Idle);
-            if (quiet && _buriedThought)
+            if (_weather != null && _weather.StormCount != _stormsSeen)
             {
-                _buriedThought = false;
-                Think(null, "(La marée a recouvert le rocher pendant la nuit... La prochaine tempête le dégagera sûrement.)");
+                _stormsSeen = _weather.StormCount;
+                _depositThought |= Zone != null && Hunt.RevealDeposit(Zone, Species);
             }
-            else if (quiet && _stormThought)
+
+            bool quiet = InteriorBuilding.Occupied == null && !_player.Locked && _dialogue != null && !_dialogue.IsOpen
+                && (_fishing == null || _fishing.State == FishingState.Idle);
+            if (quiet && _depositThought)
+            {
+                _depositThought = false;
+                if (DepositsIn(Zone).Any()) Think(_hammer, "(L'orage a mis un rocher à nu, par ici... Un gisement ! Il est marqué sur ta carte, et il t'attendra.)");
+            }
+            else if (quiet && OnMahana && _stormThought)
             {
                 _stormThought = false;
                 Think(null,
                     "(Quelle tempête ! Les vagues retournent toute la plage...)",
-                    "(On dirait qu'elles ont dégagé quelque chose près du rivage. C'est marqué sur ta carte. Vas-y vite : demain, la mer l'aura recouvert.)");
+                    "(On dirait qu'elles ont dégagé quelque chose près du rivage. C'est marqué sur ta carte. Va voir quand tu veux.)");
             }
 
-            ShowRock();
+            ShowRocks();
         }
 
         /// <summary>Le coffre de Marco dans la maison : fermé avec une bulle « ! », puis ouvert une fois le marteau pris.</summary>
@@ -186,53 +252,50 @@ namespace FishAndChill.World
             _chestMark.transform.localPosition = new Vector3(0f, 1.3f + Mathf.Sin(Time.time * 4f) * 0.06f, 0f);
         }
 
-        private void ShowRock()
+        /// <summary>Pose les rochers de la zone, et enlève ceux qui n'ont plus rien à faire là.</summary>
+        private void ShowRocks()
         {
-            bool whole = Hunt.Step == FossilStep.RockUncovered;
-            Vector2? spot = OnMahana && (_striking || Hunt.RockVisible(Today)) ? RockSpot : null;
-            if (!spot.HasValue)
+            if (_striking || _map == null) return;
+            Vector2 at = _player.transform.position;
+            var wanted = new List<string>();
+            if (OnMahana && Hunt.Step == FossilStep.RockUncovered) wanted.Add(FirstRock);
+            if (Hunt.Deposits.Count > 0) wanted.AddRange(DepositsIn(Zone));
+
+            for (int i = _rocks.Count - 1; i >= 0; i--)
             {
-                if (_rockRenderer != null) _rockRenderer.gameObject.SetActive(false);
-                SetObstacle(null);
-                return;
+                Rock rock = _rocks[i];
+                // Un rocher fendu reste en place jusqu'à ce qu'on s'éloigne.
+                bool keep = rock.Broken ? Vector2.Distance(at, rock.Renderer.transform.position) < BrokenRange : wanted.Contains(rock.Key);
+                if (keep) continue;
+                _map.RemoveObstacle(rock.Obstacle);
+                Destroy(rock.Renderer.gameObject);
+                _rocks.RemoveAt(i);
             }
 
-            if (_rockRenderer == null)
+            foreach (string key in wanted)
             {
-                var go = new GameObject("Rocher au fossile");
-                go.transform.SetParent(transform, false);
-                go.SetActive(false);
-                _rockRenderer = go.AddComponent<SpriteRenderer>();
-                _rockRenderer.sortingOrder = 10;
-                _rockRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
-            }
-
-            if (!_rockRenderer.gameObject.activeSelf)
-            {
+                if (_rocks.Exists(r => !r.Broken && r.Key == key)) continue;
+                Vector2? spot = key == FirstRock ? RockSpot : DepositSpot(key);
                 // Jamais sur le joueur : on attend qu'il s'écarte.
-                if (Vector2.Distance(_player.transform.position, spot.Value) < 2.5f) return;
-                _rockRenderer.transform.position = spot.Value;
-                _rockRenderer.gameObject.SetActive(true);
-                SetObstacle(new Rect(spot.Value.x - 0.55f, spot.Value.y - 0.05f, 1.1f, 0.4f));
+                if (!spot.HasValue || Vector2.Distance(at, spot.Value) < 2.5f) continue;
+                var rock = new Rock { Key = key, Renderer = new GameObject("Rocher au fossile").AddComponent<SpriteRenderer>() };
+                rock.Renderer.transform.SetParent(transform, false);
+                rock.Renderer.transform.position = spot.Value;
+                rock.Renderer.sprite = _rock;
+                rock.Renderer.sortingOrder = 10;
+                rock.Renderer.spriteSortPoint = SpriteSortPoint.Pivot;
+                rock.Obstacle = new Rect(spot.Value.x - 0.55f, spot.Value.y - 0.05f, 1.1f, 0.4f);
+                _map.AddObstacle(rock.Obstacle);
+                _rocks.Add(rock);
             }
-
-            if (!_striking) _rockRenderer.sprite = whole ? _rock : _rockBroken;
-        }
-
-        private void SetObstacle(Rect? area)
-        {
-            if (_map == null) return;
-            if (_obstacle.HasValue) _map.RemoveObstacle(_obstacle.Value);
-            _obstacle = area;
-            if (area.HasValue) _map.AddObstacle(area.Value);
         }
 
         /// <summary>Trois coups de marteau : le rocher tremble, puis le bloc se détache.</summary>
-        private IEnumerator StrikeRock()
+        private IEnumerator StrikeRock(Rock rock)
         {
             _striking = true;
             _player.Locked = true;
-            Vector3 home = _rockRenderer.transform.position;
+            Vector3 home = rock.Renderer.transform.position;
             var hammer = new GameObject("Marteau qui frappe").AddComponent<SpriteRenderer>();
             hammer.sprite = _hammer;
             hammer.sortingOrder = 12;
@@ -252,19 +315,27 @@ namespace FishAndChill.World
                     {
                         struck = true;
                         if (_camera != null) _camera.Shake(0.07f, 0.18f);
-                        if (blow == Blows - 1) _rockRenderer.sprite = _rockBroken;
+                        if (blow == Blows - 1) rock.Renderer.sprite = _rockBroken;
                     }
 
-                    _rockRenderer.transform.position = home + (struck ? new Vector3(Mathf.Sin(t * 90f) * 0.03f, 0f, 0f) : Vector3.zero);
+                    rock.Renderer.transform.position = home + (struck ? new Vector3(Mathf.Sin(t * 90f) * 0.03f, 0f, 0f) : Vector3.zero);
                     yield return null;
                 }
             }
 
-            _rockRenderer.transform.position = home;
+            rock.Renderer.transform.position = home;
             Destroy(hammer.gameObject);
-            Hunt.TakeStone();
+            rock.Broken = true;
             _striking = false;
             _player.Locked = false;
+            if (rock.Key != FirstRock)
+            {
+                Hunt.OpenDeposit(rock.Key);
+                Think(_hammer, "(Un bloc se détache, avec quelque chose pris dedans. À dégager au bureau de la Dr Teva !)");
+                yield break;
+            }
+
+            Hunt.TakeStone();
             Think(_hammer,
                 "(Un gros morceau se détache d'un coup. Le marteau de Marco était fait pour ça !)",
                 "(Il y a une drôle de spirale à l'intérieur... mais elle est prise dans la roche.)",

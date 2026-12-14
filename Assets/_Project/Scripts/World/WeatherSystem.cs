@@ -45,6 +45,9 @@ namespace FishAndChill.World
         public float Rain { get; private set; }
         public float Fog { get; private set; }
 
+        /// <summary>Combien d'orages ont éclaté depuis le lancement (un orage relu dans une sauvegarde ne compte pas).</summary>
+        public int StormCount { get; private set; }
+
         /// <summary>Le temps vient de changer.</summary>
         public event Action<Weather> Changed;
 
@@ -88,6 +91,7 @@ namespace FishAndChill.World
         /// <summary>Un orage se lève ici pour ce nombre d'heures de jeu, en fondu (la tempête de la quête des fossiles).</summary>
         public void StartStorm(float hours)
         {
+            StormCount++;
             Current = Weather.Storm;
             HoursLeft = hours;
             Changed?.Invoke(Current);
@@ -98,6 +102,7 @@ namespace FishAndChill.World
         {
             FishingZone zone = _fishing != null ? _fishing.Zone : null;
             Weather next = WeatherMath.Pick(_random, zone != null ? zone.Climate : null);
+            if (next == Weather.Storm) StormCount++;
             Current = next;
             HoursLeft = WeatherMath.Duration(_random);
             Changed?.Invoke(Current);

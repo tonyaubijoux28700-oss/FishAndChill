@@ -85,7 +85,7 @@ namespace FishAndChill.Editor
 
                 Sprite sprite = Save("Ranime", Trim(alive));
                 Sprite imprint = Save("Empreinte", Imprint(fossil));
-                Sprite[] sprites = pieces.Select((piece, i) => Save($"Morceau_{i + 1}", piece)).ToArray();
+                Sprite[] sprites = pieces.Select((piece, i) => Readable(Save($"Morceau_{i + 1}", piece))).ToArray();
 
                 var asset = AssetDatabase.LoadAssetAtPath<PrehistoricSpecies>(AssetPath(row.Id));
                 if (asset == null)
@@ -115,6 +115,16 @@ namespace FishAndChill.Editor
 
             AssetDatabase.SaveAssets();
             return result.ToArray();
+        }
+
+        /// <summary>La fouille lit les pixels des morceaux pour savoir où ils sont pris dans la roche.</summary>
+        public static Sprite Readable(Sprite sprite)
+        {
+            string path = AssetDatabase.GetAssetPath(sprite);
+            if (!(AssetImporter.GetAtPath(path) is TextureImporter importer) || importer.isReadable) return sprite;
+            importer.isReadable = true;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         /// <summary>Ôte les bords vides du dessin.</summary>

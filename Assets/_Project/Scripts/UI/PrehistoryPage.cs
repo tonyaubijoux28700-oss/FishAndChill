@@ -164,7 +164,7 @@ namespace FishAndChill.UI
             _description.text = alive ? s.Description
                 : found == total ? "Le fossile est complet. La Dr Teva a une cuve, au laboratoire, qui pourrait bien le ranimer..."
                 : known ? "Il manque encore des morceaux pour savoir à quoi ressemblait cette bête."
-                : "Son fossile dort encore quelque part, pris dans la roche de cette zone.";
+                : "Son fossile dort encore dans la roche de cette zone. Un orage finira par le dégager...";
             _stats[0].text = "Taille\n" + (alive ? PrehistoricTable.SizeText(s.SizeRangeCm.x, s.SizeRangeCm.y) : "?");
             _stats[1].text = "Il y a\n" + (known ? $"{s.AgeMillionYears} millions d'années" : "?");
             _stats[2].text = $"Fossile\n{found} / {total}";

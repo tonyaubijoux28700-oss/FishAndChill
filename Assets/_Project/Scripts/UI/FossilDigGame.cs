@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using FishAndChill.Collection;
 using FishAndChill.Player;
 using UnityEngine;
@@ -57,15 +58,30 @@ namespace FishAndChill.UI
         private int _nextChip;
         private int _openedFrame = -1;
         private Action _whenCleaned;
+        // Le bloc de gisement en cours (null : l'ammonite du début).
+        private PrehistoricSpecies _species;
+        private string _piece;
 
         public bool IsOpen => _window != null && _window.activeSelf;
 
         private void Start() => BuildUi();
 
-        /// <summary>Ouvre la fouille ; <paramref name="whenCleaned"/> est appelé une fois le fossile dégagé et l'écran refermé.</summary>
-        public void Open(Action whenCleaned)
+        private FossilHunt Hunt => _progress.Fossils;
+
+        /// <summary>Le bloc entamé est toujours à dégager (faux si une autre partie a été chargée).</summary>
+        private bool StillThere => _piece == null ? Hunt.Step == FossilStep.Brush : Hunt.Stones.Contains(_piece);
+
+        /// <summary>
+        /// Ouvre la fouille de l'ammonite, ou d'un bloc de gisement (<paramref name="piece"/>, morceau de <paramref name="species"/>) ;
+        /// <paramref name="whenCleaned"/> est appelé une fois le fossile dégagé et l'écran refermé.
+        /// </summary>
+        public void Open(Action whenCleaned, PrehistoricSpecies species = null, string piece = null)
         {
-            if (IsOpen || _progress == null || _progress.Fossils.Step != FossilStep.Brush) return;
+            if (IsOpen || _progress == null) return;
+            if (_piece != piece) _block = null;
+            _species = species;
+            _piece = piece;
+            if (!StillThere) return;
             _whenCleaned = whenCleaned;
             if (_block == null) NewBlock();
             _brushing = !_block.NeedsHammer;
@@ -81,9 +97,17 @@ namespace FishAndChill.UI
         private void NewBlock()
         {
             _finished = false;
-            Texture2D source = _fossil.texture;
-            _art = new FossilDigArt(source.GetPixels32(), source.width, source.height);
-            _block = new FossilBlock(FossilDigArt.CellsWide, FossilDigArt.CellsHigh, _art.IsFossilCell, 11);
+            int number = 1, seed = 11;
+            if (_piece != null)
+            {
+                FossilHunt.SpeciesOf(_piece, out number);
+                seed = _piece.Length * 7 + number;
+            }
+
+            Texture2D source = (_piece == null ? _fossil : _species.Pieces[number - 1]).texture;
+            _art = _piece == null ? new FossilDigArt(source.GetPixels32(), source.width, source.height)
+                : FossilDigArt.Fitted(source.GetPixels32(), source.width, source.height);
+            _block = new FossilBlock(FossilDigArt.CellsWide, FossilDigArt.CellsHigh, _art.IsFossilCell, seed);
         }
 
         private void Close()
@@ -102,7 +126,7 @@ namespace FishAndChill.UI
             if (!IsOpen)
             {
                 // Une autre partie a été chargée : le bloc commencé n'est pas le sien.
-                if (_block != null && _progress.Fossils.Step != FossilStep.Brush) _block = null;
+                if (_block != null && !StillThere) _block = null;
                 return;
             }
 
@@ -190,7 +214,8 @@ namespace FishAndChill.UI
             {
                 _block.Finish();
                 _finished = true;
-                _progress.Fossils.CleanFirst(_block.Cracks);
+                if (_piece == null) Hunt.CleanFirst(_block.Cracks);
+                else Hunt.CleanStone(_piece, _block.Cracks);
             }
 
             Repaint();
@@ -248,6 +273,13 @@ namespace FishAndChill.UI
 
         private string Hint()
         {
+            if (_finished && _piece != null)
+            {
+                int total = _species.Pieces.Count, found = Hunt.FoundPieces(_species.Id, total);
+                string what = total == 1 ? "un fossile entier" : $"{found} / {total} morceaux";
+                return $"{_species.DisplayName} : {what}, vieux de {_species.AgeMillionYears} millions d'années !   •   Espace : continuer";
+            }
+
             if (_finished)
             {
                 return _block.Cracks == 0 ? "Une ammonite, intacte ! Elle nageait il y a 180 millions d'années.   •   Espace : continuer"

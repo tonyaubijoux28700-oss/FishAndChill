@@ -370,7 +370,8 @@ namespace FishAndChill.UI
             }
 
             _name.text = chosen.DisplayName;
-            _region.text = chosen.Region;
+            bool deposit = World.FossilSite.Instance != null && World.FossilSite.Instance.DepositsIn(chosen.Id).GetEnumerator().MoveNext();
+            _region.text = deposit ? $"{chosen.Region}   •   Gisement de fossile" : chosen.Region;
             _description.text = _selected == _travel.Current ? $"{chosen.Description}\nTu es ici." : chosen.Description;
 
             int discovered = 0;

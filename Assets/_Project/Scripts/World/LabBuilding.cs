@@ -206,6 +206,11 @@ namespace FishAndChill.World
             "S'il en sort un petit, il faudra l'élever : un repas par jour, avec les poissons que tu as en double. Chacun a son plat préféré, à toi de trouver lequel !",
         };
 
+        private static readonly string[] DepositLines =
+        {
+            "Un bloc de gisement ! Pose-le là, on va voir ce qu'il cache. Marteau sur la roche sombre, pinceau dès qu'elle devient claire.",
+        };
+
         private static readonly string[] DigAgainLines =
         {
             "Ton bloc est resté sur mon bureau. On continue ? Marteau sur la roche sombre, pinceau dès qu'elle devient claire.",
@@ -553,6 +558,14 @@ namespace FishAndChill.World
                 return;
             }
 
+            if (_dig != null && FossilSite.Instance != null && NurseryOpen && fossils.Stones.Count > 0)
+            {
+                _lines = DepositLines;
+                _digAfter = true;
+                OpenDialog();
+                return;
+            }
+
             System.Collections.Generic.List<string> critterLines = CritterLines();
             if (critterLines != null)
             {
@@ -577,6 +590,37 @@ namespace FishAndChill.World
             OpenDialog();
         }
 
+        /// <summary>La fouille : l'ammonite du début, ou le plus ancien des blocs de gisement.</summary>
+        private void OpenDig()
+        {
+            Collection.FossilHunt fossils = _progress.Fossils;
+            if (fossils.Step != Collection.FossilStep.Cleaned)
+            {
+                _dig.Open(PraiseFossil);
+                return;
+            }
+
+            string piece = fossils.Stones[0];
+            Collection.PrehistoricSpecies species = FossilSite.Instance.SpeciesOf(piece);
+            if (species != null) _dig.Open(() => PraisePiece(species, piece), species, piece);
+        }
+
+        /// <summary>Un morceau de gisement est dégagé : complet, le fossile peut aller dans la cuve.</summary>
+        private void PraisePiece(Collection.PrehistoricSpecies species, string piece)
+        {
+            int total = species.Pieces.Count, missing = total - _progress.Fossils.FoundPieces(species.Id, total);
+            bool intact = _progress.Fossils.Cleaned.TryGetValue(piece, out int cracks) && cracks == 0;
+            var lines = new System.Collections.Generic.List<string>
+            {
+                intact ? "Pas une fissure, quel travail !" : "Un peu fendu, mais on voit très bien ce que c'est.",
+                missing == 0 ? $"Et le fossile est complet : {species.DisplayName} ! Va le ranimer dans la cuve de la nurserie, s'il te reste un bassin."
+                    : $"Il manque encore {(missing == 1 ? "un morceau" : missing + " morceaux")} à cette bête. Guette les prochains orages, là où tu as trouvé celui-ci.",
+            };
+            if (_progress.Fossils.Stones.Count > 0) lines.Add("Et tu as encore un bloc sur toi ! Reparle-moi quand tu veux t'y mettre.");
+            _lines = lines.ToArray();
+            OpenDialog();
+        }
+
         /// <summary>Le premier fossile est dégagé : ce qu'elle en dit.</summary>
         private void PraiseFossil()
         {
@@ -588,7 +632,7 @@ namespace FishAndChill.World
                     : "Elle a pris un coup ou deux, mais pour une première fois, c'est du beau travail.",
                 "Une bête vieille de 180 millions d'années, sur notre plage... Marco savait, j'en suis sûre.",
                 "Attends, j'ai une idée un peu folle. Tu vois la porte, là, à gauche ? C'est la nurserie. Marco et moi, on y avait installé une cuve pour ranimer les fossiles. On n'a jamais eu de fossile entier à y mettre...",
-                "Aujourd'hui, on en a un. La porte est ouverte : va devant la cuve, et voyons ce qui se passe ! Garde bien le marteau et le pinceau, ils resserviront.",
+                "Aujourd'hui, on en a un. La porte est ouverte : va devant la cuve, et voyons ce qui se passe ! Et garde bien le marteau et le pinceau : chaque orage peut dégager un gisement, ici comme ailleurs.",
                 "(Quête terminée : Le secret de Marco.)",
             };
             OpenDialog();
@@ -762,7 +806,7 @@ namespace FishAndChill.World
             {
                 bool dig = _digAfter;
                 CloseDialog();
-                if (dig) _dig.Open(PraiseFossil);
+                if (dig) OpenDig();
                 return;
             }
 

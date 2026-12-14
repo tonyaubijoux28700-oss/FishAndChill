@@ -315,6 +315,8 @@ namespace FishAndChill.Save
             }
 
             data.RevivedFossils.AddRange(_progress.Fossils.Revived);
+            data.FossilDeposits.AddRange(_progress.Fossils.Deposits);
+            data.FossilStones.AddRange(_progress.Fossils.Stones);
             for (int i = 0; i < Nursery.TankCount; i++)
             {
                 data.NurserySpecies.Add(_progress.Nursery.SpeciesIn(i) ?? string.Empty);
@@ -477,7 +479,7 @@ namespace FishAndChill.Save
             _progress.Critters.Restore(data.CrittersStudied, data.CritterZones, data.CritterJar);
             _progress.Lantern.Restore(data.HasLantern, data.Fireflies);
             _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
-            _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.FossilRockDay, data.Fossils, data.FossilCracks, data.RevivedFossils);
+            _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.FossilRockDay, data.Fossils, data.FossilCracks, data.RevivedFossils, data.FossilDeposits, data.FossilStones);
             _progress.Nursery.Restore(data.NurserySpecies, data.NurseryMeals, data.NurseryFedDays, data.NurseryGrown, data.NurseryTastes);
             _progress.Cards.Restore(data.CardIds, data.CardCounts, data.CardShiny);
             _progress.CaveDay = data.CaveDay;

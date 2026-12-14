@@ -95,6 +95,9 @@ namespace FishAndChill.Save
         public List<string> Fossils = new List<string>();
         public List<int> FossilCracks = new List<int>();
         public List<string> RevivedFossils = new List<string>();
+        // Gisements qui attendent et blocs à dégager, désignés par leur morceau (FossilHunt.PieceKey).
+        public List<string> FossilDeposits = new List<string>();
+        public List<string> FossilStones = new List<string>();
 
         // Nurserie : espèce, crans de croissance et dernier repas de chaque bassin ; adultes élevés ; goûts connus.
         public List<string> NurserySpecies = new List<string>();

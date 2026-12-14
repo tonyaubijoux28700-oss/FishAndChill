@@ -291,14 +291,46 @@ namespace FishAndChill.UI
                 Done = step == FossilStep.Cleaned,
                 Note = step == FossilStep.Cleaned ? "Marco cherchait des fossiles. Mais pourquoi en secret ?"
                     : step == FossilStep.Start ? "Le conservateur a parlé d'un vieux coffre bleu, à droite de la porte."
-                    : step == FossilStep.Hammer ? (hunt.RockDay >= 0 ? "La mer a recouvert le rocher. La prochaine tempête le dégagera." : "À quoi servait ce marteau ? L'île finira bien par te le dire.")
-                    : step == FossilStep.RockUncovered ? "Dépêche-toi : demain, la mer l'aura recouvert."
+                    : step == FossilStep.Hammer ? "À quoi servait ce marteau ? L'île finira bien par te le dire."
+                    : step == FossilStep.RockUncovered ? "Le rocher est marqué sur ta carte."
                     : null,
             };
             quest.Step("Fouiller le coffre de Marco, dans ta maison", hunt.HasHammer)
                 .Step("Frapper le rocher dégagé par la tempête", step >= FossilStep.Stone, step >= FossilStep.RockUncovered)
                 .Step("Montrer le bloc à la Dr Hina Teva", step >= FossilStep.Brush, step >= FossilStep.Stone)
                 .Step("Dégager le fossile à son bureau", step >= FossilStep.Cleaned, step >= FossilStep.Brush);
+            list.Add(quest);
+            if (step == FossilStep.Cleaned) AddDeposits(list, hunt);
+        }
+
+        /// <summary>Les gisements que les orages ont dégagés, zone par zone, et les blocs à apporter au laboratoire.</summary>
+        private static void AddDeposits(List<QuestEntry> list, FossilHunt hunt)
+        {
+            FossilSite site = FossilSite.Instance;
+            if (site == null) return;
+            int total = 0, found = 0;
+            foreach (PrehistoricSpecies s in site.Species)
+            {
+                total += s.Pieces.Count;
+                found += hunt.FoundPieces(s.Id, s.Pieces.Count);
+            }
+
+            if (total == 0) return;
+            var zones = new List<string>();
+            foreach ((string name, int count) in site.DepositZones()) zones.Add(count > 1 ? $"{name} ({count})" : name);
+            int stones = hunt.Stones.Count;
+            var quest = new QuestEntry
+            {
+                Title = "Les gisements de fossiles",
+                Where = "Toutes les zones",
+                Picture = site.HammerSprite,
+                Done = found >= total,
+                Note = found >= total ? "Tous les fossiles sont sortis de la roche."
+                    : stones > 0 ? (stones == 1 ? "Un bloc attend dans ton sac : dégage-le au bureau de la Dr Teva." : $"{stones} blocs attendent dans ton sac : dégage-les au bureau de la Dr Teva.")
+                    : "Chaque orage dégage un gisement là où tu es. Il reste sur la carte tant que tu ne l'as pas ouvert.",
+            };
+            quest.Step($"Trouver tous les morceaux   {found} / {total}", found >= total);
+            foreach (string zone in zones) quest.Step($"Ouvrir le gisement : {zone}", false);
             list.Add(quest);
         }
 

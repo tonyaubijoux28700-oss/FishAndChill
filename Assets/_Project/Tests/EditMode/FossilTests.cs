@@ -41,23 +41,37 @@ namespace FishAndChill.Tests
         }
 
         [Test]
-        public void Rock_IsBuriedTheNextDay_AndAnotherStormComes()
+        public void EachStorm_RevealsADeposit_ThatStaysUntilOpened()
         {
+            PrehistoricSpecies[] all = { Species("a", "Lac", 1), Species("b", "Lac", 3), Species("c", "Ile", 1) };
             var hunt = new FossilHunt();
-            hunt.FindHammer(2);
-            hunt.UncoverRock(3);
-            Assert.IsTrue(hunt.RockVisible(3));
-            Assert.IsFalse(hunt.BuryRock(3));
-            Assert.IsFalse(hunt.RockVisible(4));
-            Assert.IsTrue(hunt.BuryRock(4));
-            Assert.IsFalse(hunt.StormDue(4, FossilHunt.FirstZone));
-            Assert.IsTrue(hunt.StormDue(5, FossilHunt.FirstZone));
-            hunt.UncoverRock(5);
-            hunt.TakeStone();
-            Assert.IsTrue(hunt.RockVisible(5));
-            Assert.IsFalse(hunt.RockVisible(6));
-            Assert.IsFalse(hunt.BuryRock(6));
-            Assert.AreEqual(FossilStep.Stone, hunt.Step);
+            Assert.IsFalse(hunt.RevealDeposit("Lac", all), "pas avant la fin de la quête");
+            hunt.Restore((int)FossilStep.Cleaned, 1, 2, new List<string> { "b#1" }, new List<int> { 0 });
+            Assert.IsTrue(hunt.RevealDeposit("Lac", all));
+            Assert.IsTrue(hunt.RevealDeposit("Ile", all));
+            Assert.IsTrue(hunt.RevealDeposit("Lac", all), "un deuxième orage, un deuxième gisement");
+            CollectionAssert.AreEqual(new[] { "b#2", "c", "b#3" }, hunt.Deposits, "le fossile commencé d'abord");
+
+            Assert.IsTrue(hunt.OpenDeposit("b#2"));
+            Assert.IsFalse(hunt.OpenDeposit("b#2"));
+            CollectionAssert.AreEqual(new[] { "b#2" }, hunt.Stones);
+            CollectionAssert.AreEqual(new[] { "c", "b#3" }, hunt.Deposits);
+            Assert.IsTrue(hunt.RevealDeposit("Lac", all));
+            Assert.IsFalse(hunt.RevealDeposit("Lac", all), "plus rien à trouver ici");
+
+            Assert.AreEqual(1, hunt.FoundPieces("b", 3), "un bloc fermé ne compte pas");
+            Assert.IsTrue(hunt.CleanStone("b#2", 1));
+            Assert.IsFalse(hunt.CleanStone("b#2", 1));
+            Assert.AreEqual(2, hunt.FoundPieces("b", 3));
+            Assert.AreEqual("b", FossilHunt.SpeciesOf("b#2", out int number));
+            Assert.AreEqual(2, number);
+        }
+
+        private static PrehistoricSpecies Species(string id, string zone, int pieces)
+        {
+            var species = ScriptableObject.CreateInstance<PrehistoricSpecies>();
+            species.Configure(new PrehistoricRow { Id = id, Zone = zone }, null, null, new Sprite[pieces]);
+            return species;
         }
 
         [Test]
@@ -67,7 +81,11 @@ namespace FishAndChill.Tests
             hunt.Restore((int)FossilStep.Cleaned, 4, 5, new List<string> { FossilHunt.FirstFossil }, new List<int> { 2 });
             Assert.AreEqual(FossilStep.Cleaned, hunt.Step);
             Assert.AreEqual(2, hunt.Cleaned[FossilHunt.FirstFossil]);
+            hunt.Restore((int)FossilStep.Cleaned, 4, 5, null, null, null, new[] { "a" }, new[] { "b#2" });
+            CollectionAssert.AreEqual(new[] { "a" }, hunt.Deposits);
+            CollectionAssert.AreEqual(new[] { "b#2" }, hunt.Stones);
             hunt.Restore(99, -1, -1, null, null);
+            Assert.AreEqual(0, hunt.Deposits.Count + hunt.Stones.Count);
             Assert.AreEqual(FossilStep.Start, hunt.Step);
             Assert.AreEqual(0, hunt.Cleaned.Count);
         }

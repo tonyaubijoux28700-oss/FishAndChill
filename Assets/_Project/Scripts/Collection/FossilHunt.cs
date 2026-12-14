@@ -22,7 +22,8 @@ namespace FishAndChill.Collection
 
     /// <summary>
     /// La quête des fossiles (logique pure, testée) : le marteau de Marco, la tempête du lendemain, le rocher de la plage,
-    /// le pinceau de la scientifique, et les fossiles dégagés avec leur nombre de fissures.
+    /// le pinceau de la scientifique, puis les gisements que les orages dégagent là où l'on est, leurs blocs à dégager, et les
+    /// fossiles dégagés avec leur nombre de fissures.
     /// </summary>
     public sealed class FossilHunt
     {
@@ -34,6 +35,8 @@ namespace FishAndChill.Collection
 
         private readonly Dictionary<string, int> _cleaned = new Dictionary<string, int>();
         private readonly HashSet<string> _revived = new HashSet<string>();
+        private readonly List<string> _deposits = new List<string>();
+        private readonly List<string> _stones = new List<string>();
 
         public event Action Changed;
 
@@ -42,7 +45,7 @@ namespace FishAndChill.Collection
         /// <summary>Jour de jeu où le marteau a été trouvé (-1 : pas encore).</summary>
         public int HammerDay { get; private set; } = -1;
 
-        /// <summary>Jour de jeu où la tempête a dégagé le rocher (-1 : jamais) : la mer le recouvre le lendemain.</summary>
+        /// <summary>Jour de jeu où la tempête a dégagé le rocher (-1 : jamais) : il reste là tant qu'on ne l'a pas frappé.</summary>
         public int RockDay { get; private set; } = -1;
 
         public bool HasHammer => Step >= FossilStep.Hammer;
@@ -53,6 +56,76 @@ namespace FishAndChill.Collection
 
         /// <summary>Espèces ranimées.</summary>
         public IReadOnlyCollection<string> Revived => _revived;
+
+        /// <summary>
+        /// Gisements dégagés par les orages, désignés par le morceau qu'ils renferment (<see cref="PieceKey"/>) : ils attendent
+        /// dans leur zone tant qu'on ne les a pas ouverts.
+        /// </summary>
+        public IReadOnlyList<string> Deposits => _deposits;
+
+        /// <summary>Blocs détachés des gisements, à dégager au laboratoire, du plus ancien au plus récent.</summary>
+        public IReadOnlyList<string> Stones => _stones;
+
+        /// <summary>Un orage éclate dans cette zone : il dégage un gisement, s'il y reste un morceau à trouver.</summary>
+        public bool RevealDeposit(string zoneId, IEnumerable<PrehistoricSpecies> species)
+        {
+            string piece = Step == FossilStep.Cleaned ? NextPiece(zoneId, species) : null;
+            if (piece == null) return false;
+            _deposits.Add(piece);
+            Changed?.Invoke();
+            return true;
+        }
+
+        /// <summary>Ouvre un gisement au marteau : son bloc rejoint le sac.</summary>
+        public bool OpenDeposit(string piece)
+        {
+            if (!_deposits.Remove(piece)) return false;
+            _stones.Add(piece);
+            Changed?.Invoke();
+            return true;
+        }
+
+        /// <summary>Un bloc de gisement est entièrement dégagé.</summary>
+        public bool CleanStone(string piece, int cracks)
+        {
+            if (!_stones.Remove(piece)) return false;
+            _cleaned[piece] = Math.Max(0, cracks);
+            Changed?.Invoke();
+            return true;
+        }
+
+        /// <summary>Le morceau du prochain gisement de la zone : d'abord ceux d'un fossile déjà commencé. Null s'il n'en reste pas.</summary>
+        private string NextPiece(string zoneId, IEnumerable<PrehistoricSpecies> species)
+        {
+            string best = null;
+            int most = -1;
+            foreach (PrehistoricSpecies s in species)
+            {
+                if (s == null || s.ZoneId != zoneId) continue;
+                int taken = 0;
+                string missing = null;
+                for (int i = 1; i <= s.Pieces.Count; i++)
+                {
+                    string key = PieceKey(s.Id, i, s.Pieces.Count);
+                    if (_cleaned.ContainsKey(key) || _stones.Contains(key) || _deposits.Contains(key)) taken++;
+                    else missing ??= key;
+                }
+
+                if (missing == null || taken <= most) continue;
+                most = taken;
+                best = missing;
+            }
+
+            return best;
+        }
+
+        /// <summary>L'espèce et le numéro (à partir de 1) d'un nom de morceau.</summary>
+        public static string SpeciesOf(string piece, out int number)
+        {
+            int mark = piece.IndexOf('#');
+            number = mark >= 0 && int.TryParse(piece.Substring(mark + 1), out int n) ? n : 1;
+            return mark >= 0 ? piece.Substring(0, mark) : piece;
+        }
 
         /// <summary>Le nom d'un morceau (à partir de 1) : celui de l'espèce si son fossile est d'un seul tenant, sinon « espèce#2 ».</summary>
         public static string PieceKey(string speciesId, int piece, int pieces) => pieces <= 1 ? speciesId : $"{speciesId}#{piece}";
@@ -103,19 +176,6 @@ namespace FishAndChill.Collection
             return Advance(FossilStep.RockUncovered);
         }
 
-        /// <summary>Le rocher (entier ou fendu) est-il encore sur la plage ce jour-là ?</summary>
-        public bool RockVisible(int day) => (Step == FossilStep.RockUncovered || Step == FossilStep.Stone) && day == RockDay;
-
-        /// <summary>
-        /// Le lendemain, la mer a recouvert le rocher. Vrai si on ne l'avait pas frappé : une autre tempête viendra le dégager
-        /// le jour suivant, la quête ne se bloque jamais.
-        /// </summary>
-        public bool BuryRock(int day)
-        {
-            if (Step != FossilStep.RockUncovered || day <= RockDay) return false;
-            HammerDay = day;
-            return Advance(FossilStep.Hammer);
-        }
         public bool TakeStone() => Step == FossilStep.RockUncovered && Advance(FossilStep.Stone);
         public bool ReceiveBrush() => Step == FossilStep.Stone && Advance(FossilStep.Brush);
 
@@ -135,7 +195,8 @@ namespace FishAndChill.Collection
         }
 
         /// <summary>Chargement d'une partie.</summary>
-        public void Restore(int step, int hammerDay, int rockDay, IList<string> fossils, IList<int> cracks, IEnumerable<string> revived = null)
+        public void Restore(int step, int hammerDay, int rockDay, IList<string> fossils, IList<int> cracks, IEnumerable<string> revived = null,
+            IEnumerable<string> deposits = null, IEnumerable<string> stones = null)
         {
             Step = Enum.IsDefined(typeof(FossilStep), step) ? (FossilStep)step : FossilStep.Start;
             HammerDay = hammerDay;
@@ -148,6 +209,10 @@ namespace FishAndChill.Collection
 
             _revived.Clear();
             if (revived != null) _revived.UnionWith(revived);
+            _deposits.Clear();
+            if (deposits != null) _deposits.AddRange(deposits);
+            _stones.Clear();
+            if (stones != null) _stones.AddRange(stones);
 
             Changed?.Invoke();
         }

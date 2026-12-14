@@ -55,6 +55,45 @@ namespace FishAndChill.UI
             }
         }
 
+        /// <summary>Le fossile sans ses bords vides, réduit au besoin pour tenir dans le bloc.</summary>
+        public static FossilDigArt Fitted(Color32[] source, int width, int height)
+        {
+            int x0 = width, x1 = -1, y0 = height, y1 = -1;
+            for (int i = 0; i < source.Length; i++)
+            {
+                if (source[i].a <= 127) continue;
+                x0 = Mathf.Min(x0, i % width);
+                x1 = Mathf.Max(x1, i % width);
+                y0 = Mathf.Min(y0, i / width);
+                y1 = Mathf.Max(y1, i / width);
+            }
+
+            if (x1 < 0) return new FossilDigArt(source, width, height);
+            const int Fine = 3;
+            int w = x1 - x0 + 1, h = y1 - y0 + 1;
+            float k = Mathf.Min(1f, Mathf.Min((Width - 40f) / w, (Height - 16f) / h));
+            int nw = Mathf.Max(1, Mathf.RoundToInt(w * k)), nh = Mathf.Max(1, Mathf.RoundToInt(h * k));
+            var result = new Color32[nw * nh];
+            for (int i = 0; i < result.Length; i++)
+            {
+                int r = 0, g = 0, b = 0, count = 0;
+                for (int s = 0; s < Fine * Fine; s++)
+                {
+                    int x = x0 + (int)((i % nw + (s % Fine + 0.5f) / Fine) * w / nw), y = y0 + (int)((i / nw + (s / Fine + 0.5f) / Fine) * h / nh);
+                    Color32 c = source[y * width + x];
+                    if (c.a <= 127) continue;
+                    r += c.r;
+                    g += c.g;
+                    b += c.b;
+                    count++;
+                }
+
+                if (count * 2 > Fine * Fine) result[i] = new Color32((byte)(r / count), (byte)(g / count), (byte)(b / count), 255);
+            }
+
+            return new FossilDigArt(result, nw, nh);
+        }
+
         public bool IsFossilCell(int cx, int cy) =>
             _inside[(cy * Scale + 1) * Width + cx * Scale + 1] && FossilPixel(cx * Scale + 1, cy * Scale + 1).a > 127;
 

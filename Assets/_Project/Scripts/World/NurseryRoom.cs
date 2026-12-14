@@ -31,6 +31,9 @@ namespace FishAndChill.World
         private readonly float[] _x = new float[Nursery.TankCount];
         private readonly float[] _direction = { 1f, -1f, 1f };
 
+        /// <summary>Toutes les espèces préhistoriques, dans l'ordre de la table.</summary>
+        public System.Collections.Generic.IReadOnlyList<PrehistoricSpecies> Species => _species;
+
         public PrehistoricSpecies Find(string id) => System.Array.Find(_species, s => s != null && s.Id == id);
 
         /// <summary>Le premier fossile complet qui attend d'être ranimé (null : aucun).</summary>
