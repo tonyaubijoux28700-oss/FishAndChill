@@ -7292,6 +7292,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0a897595845977442b5baf82b2b6a42e, type: 2}
   - {fileID: 11400000, guid: 3afcf572dfc79bb4dbcc56a7a52d43e8, type: 2}
   - {fileID: 11400000, guid: a0a089e8a913b204b998e2bf984c7b14, type: 2}
+  - {fileID: 11400000, guid: e36231bd78aebb24981b9a0ec60fbd08, type: 2}
   _fishing: {fileID: 1235020156}
   _progress: {fileID: 332295271}
   _player: {fileID: 1141459283}
@@ -29134,6 +29135,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0a897595845977442b5baf82b2b6a42e, type: 2}
   - {fileID: 11400000, guid: 3afcf572dfc79bb4dbcc56a7a52d43e8, type: 2}
   - {fileID: 11400000, guid: a0a089e8a913b204b998e2bf984c7b14, type: 2}
+  - {fileID: 11400000, guid: e36231bd78aebb24981b9a0ec60fbd08, type: 2}
   _litBacks:
   - {fileID: 21300000, guid: abe6825d9630ccc409704a1872349bde, type: 3}
   - {fileID: 21300000, guid: 63868375e1c9e1348946c31eeae3c102, type: 3}

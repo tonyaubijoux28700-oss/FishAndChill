@@ -40,6 +40,7 @@ namespace FishAndChill.Editor
             ["helicoprion-bessonowi"] = new Shape { Eyes = new[] { new Vector2(220, 53) }, Iris = C(0.40f, 0.62f, 0.66f), Snout = 0.88f },
             ["kronosaurus-queenslandicus"] = new Shape { Eyes = new[] { new Vector2(268, 75) }, Iris = C(0.96f, 0.80f, 0.24f), Snout = 0.84f },
             ["leedsichthys-problematicus"] = new Shape { Eyes = new[] { new Vector2(229, 47) }, Iris = C(0.72f, 0.58f, 0.34f) },
+            ["livyatan-melvillei"] = new Shape { Eyes = new[] { new Vector2(244, 59) }, Iris = C(0.66f, 0.46f, 0.26f), EyeSize = 1.2f },
             ["mawsonia-gigas"] = new Shape { Eyes = new[] { new Vector2(266, 78) }, Iris = C(0.74f, 0.76f, 0.34f), EyeSize = 1.1f },
             ["mesosaurus-tenuidens"] = new Shape { Eyes = new[] { new Vector2(259, 91) }, Iris = C(0.98f, 0.76f, 0.26f), Snout = 0.85f },
             ["nipponites-mirabilis"] = new Shape { Eyes = new[] { new Vector2(199, 157) }, Iris = C(0.92f, 0.66f, 0.26f), EyeSize = 1.6f, Warp = 0f, Snout = 0.72f },

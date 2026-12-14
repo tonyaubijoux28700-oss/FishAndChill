@@ -17,7 +17,7 @@ namespace FishAndChill.Editor
         {
             "leedsichthys-problematicus", "xiphactinus-audax", "otodus-megalodon", "helicoprion-bessonowi", "redlichia-chinensis",
             "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "stupendemys-geographica", "dactylioceras-commune",
-            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId, DunkleosteusId, EndocerasId, HallucigeniaId, NipponitesId, AquilolamnaId, ProteroctopusId, RolfosteusId, PalaeophisId, OnchopristisId,
+            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId, DunkleosteusId, EndocerasId, HallucigeniaId, NipponitesId, AquilolamnaId, ProteroctopusId, RolfosteusId, PalaeophisId, OnchopristisId, LivyatanId,
         };
 
         /// <summary>Nombre de morceaux de fossile à trouver pour reconstituer l'espèce.</summary>
@@ -131,6 +131,7 @@ namespace FishAndChill.Editor
                 case RolfosteusId: return Rolfosteus();
                 case PalaeophisId: return Palaeophis();
                 case OnchopristisId: return Onchopristis();
+                case LivyatanId: return Livyatan();
                 default: return null;
             }
         }
@@ -1858,6 +1859,7 @@ namespace FishAndChill.Editor
             else if (id == RolfosteusId) slab = RolfosteusSlab();
             else if (id == PalaeophisId) slab = PalaeophisSlab();
             else if (id == OnchopristisId) slab = OnchopristisSlab();
+            else if (id == LivyatanId) slab = LivyatanSlab();
             else if (fish != null) slab = FishSlab(fish);
             else
             {
