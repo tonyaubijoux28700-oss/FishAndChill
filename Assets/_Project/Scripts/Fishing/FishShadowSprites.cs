@@ -438,7 +438,7 @@ namespace FishAndChill.Fishing
         }
 
         /// <summary>
-        /// Requin scie squelette (Spectre des épaves), vu de dessus : corps de requin fuselé qui ondule vers l'arrière,
+        /// Requin scie (le Naufrageur), vu de dessus : corps de requin fuselé qui ondule vers l'arrière,
         /// longue scie plate bordée de dents devant le museau, grandes pectorales en faux, queue en croissant ; les
         /// orbites luisent et la cage des côtes laisse passer une lueur (rangée de points clairs le long du dos).
         /// </summary>

@@ -30,7 +30,7 @@ namespace FishAndChill.Collection
         /// <summary>Tortue géante au long cou (Moha-moha) : carapace ovale couverte de corail, long cou, quatre nageoires qui pagaient, queue en nageoire, yeux qui luisent.</summary>
         MohaMoha,
 
-        /// <summary>Requin scie squelette (Spectre des épaves) : corps de requin fuselé, longue scie dentée devant, côtes à nu, orbites qui luisent.</summary>
+        /// <summary>Requin scie (le Naufrageur) : corps de requin fuselé, longue scie dentée devant, côtes à nu, orbites qui luisent.</summary>
         BoneSawShark,
 
         /// <summary>Calmar colossal (Kraken) : long manteau à nageoires en losange, gros yeux qui luisent, huit bras et deux longues tentacules à massues qui ondulent.</summary>

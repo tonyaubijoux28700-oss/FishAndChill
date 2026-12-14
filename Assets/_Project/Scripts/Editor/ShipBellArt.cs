@@ -6,7 +6,7 @@ using static FishAndChill.Editor.CreatureShapes;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Artefact du Spectre des épaves (Côte des Squelettes) : la Cloche de l'épave, cloche de navire en bronze sauvée
+    /// Artefact du Naufrageur (Côte des Squelettes) : la Cloche de l'épave, cloche de navire en bronze sauvée
     /// d'un naufrage : anneau et corde effilochée en haut, bandes gravées, vert-de-gris et bernacles, battant qui pend,
     /// et une lueur verte au fond de la cloche. Même cadre que l'Idole de corail (48×64), coupée en 4 fragments en
     /// quartiers. Tableaux [x, y] avec y depuis le bas.

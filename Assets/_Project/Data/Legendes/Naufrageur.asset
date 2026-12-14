@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4994546c4687664eb5edd8a7a9bb9e2, type: 3}
-  m_Name: SpectreDesEpaves
+  m_Name: Naufrageur
   m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.LegendFish
   _id: spectre-des-epaves
-  _title: "Spectre des \xE9paves"
-  _kindName: Requin scie squelette
+  _title: Le Naufrageur
+  _kindName: "Requin scie des \xE9paves"
   _art: {fileID: 21300000, guid: f24fd026abeab6649bcfcad857f1af9e, type: 3}
-  _rig: {fileID: 0}
+  _rig: {fileID: 11400000, guid: b055248c5c4fd7b4bb458cbf67444c8d, type: 2}
   _comparesToSpecies: 1
-  _surgeEffect: 0
+  _surgeEffect: 6
   _shadowShape: 12
   _species: {fileID: 11400000, guid: 6d3693f898d4f5b4a8304faee3701fb8, type: 2}
   _zone: {fileID: 11400000, guid: 27bf4c31fbfd77b4fb3b24008c86517e, type: 2}
@@ -30,21 +30,21 @@ MonoBehaviour:
       _zoneWidth: 0.13
       _requiredHits: 6
       _maxMisses: 2
-    _cry: Il fauche l'eau de sa scie !
+    _cry: Sa lanterne approche, il fauche de sa scie !
   - _style: 3
     _difficulty:
       _cursorSpeed: 2.2
       _zoneWidth: 0.12
       _requiredHits: 7
       _maxMisses: 2
-    _cry: "Il file entre les \xE9paves !"
+    _cry: "Il file toutes voiles dehors entre les \xE9paves !"
   - _style: 4
     _difficulty:
       _cursorSpeed: 1.8
       _zoneWidth: 0.12
       _requiredHits: 7
       _maxMisses: 1
-    _cry: Il plonge vers les navires engloutis !
+    _cry: Il jette l'ancre et te tire vers le fond !
   _rewardCoins: 2500
   _artifactName: "Cloche de l'\xE9pave"
   _fragmentCount: 4

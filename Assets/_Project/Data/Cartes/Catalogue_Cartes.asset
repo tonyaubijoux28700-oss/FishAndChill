@@ -2329,7 +2329,7 @@ MonoBehaviour:
     _zone: {fileID: 11400000, guid: 27bf4c31fbfd77b4fb3b24008c86517e, type: 2}
     _rarity: 5
     _beast: {fileID: 0}
-    _smallArt: {fileID: 0}
+    _smallArt: {fileID: 21300000, guid: 38e5b90123a52734384c9071cd4652ed, type: 3}
   - _id: legende-kraken
     _species: {fileID: 0}
     _legend: {fileID: 11400000, guid: 8916cc8d66dced9498556b398bb1cb85, type: 2}

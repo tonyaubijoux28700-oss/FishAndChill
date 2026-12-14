@@ -1,0 +1,626 @@
+fileFormatVersion: 2
+guid: 2465d0c7ad8c39442823eb11318638d3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 105887390568343422
+    second: Naufrageur_Pieces_0
+  - first:
+      213: -8413756176009687503
+    second: Naufrageur_Pieces_1
+  - first:
+      213: 3863221335900279727
+    second: Naufrageur_Pieces_2
+  - first:
+      213: 1899931932511836072
+    second: Naufrageur_Pieces_3
+  - first:
+      213: 214037049923398110
+    second: Naufrageur_Pieces_4
+  - first:
+      213: -6141377798706070307
+    second: Naufrageur_Pieces_5
+  - first:
+      213: -6230461718792856046
+    second: Naufrageur_Pieces_6
+  - first:
+      213: 1464224562262515585
+    second: Naufrageur_Pieces_7
+  - first:
+      213: -3692128467061648774
+    second: Naufrageur_Pieces_8
+  - first:
+      213: -7321610783004747741
+    second: Naufrageur_Pieces_9
+  - first:
+      213: -1604017629587591179
+    second: Naufrageur_Pieces_10
+  - first:
+      213: -2934824225685451148
+    second: Naufrageur_Pieces_11
+  - first:
+      213: -9210904002917468933
+    second: Naufrageur_Pieces_12
+  - first:
+      213: -2080280221593833315
+    second: Naufrageur_Pieces_13
+  - first:
+      213: -8792540820154957216
+    second: Naufrageur_Pieces_14
+  - first:
+      213: 7430148376936742623
+    second: Naufrageur_Pieces_15
+  - first:
+      213: -4400849590545862354
+    second: Naufrageur_Pieces_16
+  - first:
+      213: -4660212675709526347
+    second: Naufrageur_Pieces_17
+  - first:
+      213: 7166448621952458328
+    second: Naufrageur_Pieces_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 322
+        width: 24
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77e40d4500387100800000000000000
+      internalID: 105887390568343422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 215
+        width: 108
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13e813ef5555c3b80800000000000000
+      internalID: -8413756176009687503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_2
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 322
+        width: 67
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa3db07365bec9530800000000000000
+      internalID: 3863221335900279727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_3
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 322
+        width: 121
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a71aceb60aed5a10800000000000000
+      internalID: 1899931932511836072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_4
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 322
+        width: 52
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed9e479109968f200800000000000000
+      internalID: 214037049923398110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_5
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 322
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc77a43e6175caa0800000000000000
+      internalID: -6141377798706070307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_6
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 215
+        width: 59
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e9ea0c314f889a0800000000000000
+      internalID: -6230461718792856046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_7
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 215
+        width: 47
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f1f094b78f15410800000000000000
+      internalID: 1464224562262515585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_8
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 215
+        width: 44
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72deaf88bce2ccc0800000000000000
+      internalID: -3692128467061648774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_9
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 215
+        width: 40
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328155fc8c9646a90800000000000000
+      internalID: -7321610783004747741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_10
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 217
+        width: 14
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ffa7fed6726db9e0800000000000000
+      internalID: -1604017629587591179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_11
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 215
+        width: 12
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ecec58ae86547d0800000000000000
+      internalID: -2934824225685451148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_12
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 225
+        width: 15
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf471ed5c9b4c2080800000000000000
+      internalID: -9210904002917468933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_13
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 215
+        width: 27
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90f0a6092c5123e0800000000000000
+      internalID: -2080280221593833315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_14
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 226
+        width: 12
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062ca8d75be9af580800000000000000
+      internalID: -8792540820154957216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_15
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 222
+        width: 15
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde72cb05903d1760800000000000000
+      internalID: 7430148376936742623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_16
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 215
+        width: 108
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2137953d9a0de2c0800000000000000
+      internalID: -4400849590545862354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 79
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be9f862349935fb0800000000000000
+      internalID: -4660212675709526347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Naufrageur_Pieces_18
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 0
+        width: 398
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e509c5d07547360800000000000000
+      internalID: 7166448621952458328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Naufrageur_Pieces_0: 105887390568343422
+      Naufrageur_Pieces_1: -8413756176009687503
+      Naufrageur_Pieces_10: -1604017629587591179
+      Naufrageur_Pieces_11: -2934824225685451148
+      Naufrageur_Pieces_12: -9210904002917468933
+      Naufrageur_Pieces_13: -2080280221593833315
+      Naufrageur_Pieces_14: -8792540820154957216
+      Naufrageur_Pieces_15: 7430148376936742623
+      Naufrageur_Pieces_16: -4400849590545862354
+      Naufrageur_Pieces_17: -4660212675709526347
+      Naufrageur_Pieces_18: 7166448621952458328
+      Naufrageur_Pieces_2: 3863221335900279727
+      Naufrageur_Pieces_3: 1899931932511836072
+      Naufrageur_Pieces_4: 214037049923398110
+      Naufrageur_Pieces_5: -6141377798706070307
+      Naufrageur_Pieces_6: -6230461718792856046
+      Naufrageur_Pieces_7: 1464224562262515585
+      Naufrageur_Pieces_8: -3692128467061648774
+      Naufrageur_Pieces_9: -7321610783004747741
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

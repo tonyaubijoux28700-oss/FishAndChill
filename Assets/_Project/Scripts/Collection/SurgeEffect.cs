@@ -14,5 +14,7 @@ namespace FishAndChill.Collection
         Bite,
         /// <summary>Le givre gagne l'écran depuis les bords, puis éclate en morceaux (Skalugsuak).</summary>
         Frost,
+        /// <summary>Le brouillard noie l'écran, une lanterne y approche, puis un coup de scie le déchire (le Naufrageur).</summary>
+        Fog,
     }
 }

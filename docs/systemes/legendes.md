@@ -150,20 +150,17 @@
   (« Il tire de tout son poids vers le fond ! »), rush (« Il fonce le long du récif ! »), nerveux (« Il secoue son long
   cou dans tous les sens ! »), le plus dur jusqu'ici, 1800 pièces. Remous « Remous légendaire du récif » dans la région 4.
   Tube n° 6 de la salle des spécimens.
-- **Septième et dernière légende : le Spectre des épaves**, requin scie squelette de 750 cm de la **Côte des Squelettes**
-  (espèce de base le grand requin blanc ; créature inventée, morte depuis longtemps, qui nage encore parmi les épaves de
-  ce rivage). Choisi parmi trois têtes de requin squelette (tigre, marteau, scie) ; `Editor/BoneSharkArt.Draw(v)` garde
-  les trois, `Draw()` la scie retenue → `Art/Legendes/SpectreDesEpaves.png` (de profil : corps fuselé en lambeaux de chair
-  grise pourrie, colonne et côtes à nu au milieu avec une lueur verte dans la cage, nageoires en rayons d'os et membrane
-  trouée, queue au grand lobe du haut, gueule en croissant sous le museau aux rangées de dents, fentes des ouïes
-  déchirées, orbite où brûle une lueur verte, long rostre d'os bordé de dents inégales, deux barbillons, chaîne d'ancre
-  rouillée enroulée autour de la queue, bernacles). Silhouette sous l'eau `BodyShape.BoneSawShark`
+- **Septième légende : Le Naufrageur**, requin scie de 750 cm de la **Côte des Squelettes** (espèce de base le grand requin
+  blanc ; créature inventée, morte depuis longtemps, qui s'est rebâti un corps avec les navires coulés et les attire avec une
+  fausse lumière, comme les naufrageurs des légendes de marins). Il a remplacé le Spectre des épaves et garde son identifiant
+  `spectre-des-epaves` pour que les sauvegardes suivent. Dessin `Editor/WreckSharkArt` (470×290) et pièces animées : crâne et scie
+  d'os, coque de planches éventrée d'où sort un feu follet vert (`BeastMove.Spark`), côtes refermées sur la coque, voiles déchirées sur
+  des bouts de mât pour nageoires, ancre qui traîne, lanterne pendue devant la gueule. Silhouette sous l'eau `BodyShape.BoneSawShark`
   (`FishShadowSprites.BoneSawShark` : corps fuselé, scie dentée, pectorales en faux, queue en croissant, orbites et
   côtes qui luisent). Artefact **Cloche de l'épave** (`Editor/ShipBellArt`, 48×64 : cloche de navire en bronze, corde
   effilochée dans l'anneau, bandes gravées, vert-de-gris, bernacles et étoile de mer, battant, lueur verte au fond ;
-  la cloche étant étroite, elle se casse en 4 morceaux égaux haut / bas et gauche / droite). Combat : nerveux (« Il
-  fauche l'eau de sa scie ! »), rush (« Il file entre les épaves ! »), lourd (« Il plonge vers les navires
-  engloutis ! »), le plus dur de tous, 2500 pièces. Remous « Remous légendaire de la Côte des Squelettes » dans la région
+  la cloche étant étroite, elle se casse en 4 morceaux égaux haut / bas et gauche / droite). Combat : nerveux (il fauche de sa scie), rush (toutes
+  voiles dehors), lourd (il jette l'ancre), 2500 pièces. Remous « Remous légendaire de la Côte des Squelettes » dans la région
   6. Tube n° 7 : les sept premiers tubes de la salle des spécimens sont pris.
 - **Huitième légende : le Kraken**, calmar colossal de 1400 cm des **fjords de Norvège** (espèce de base le **calmar
   veiné**, ajouté pour l'occasion : dessin = calmar colossal réduit et éclairci, `CreatureArt` ; dans les récits des marins
@@ -213,7 +210,7 @@
 
 ## Légendes animées
 
-Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan, Ipupiara et Skalugsuak faits le 2026-12-14). Une légende redessinée est découpée en pièces
+Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan, Ipupiara, Skalugsuak et Le Naufrageur faits le 2026-12-14). Une légende redessinée est découpée en pièces
 comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/Legendes/<Nom>_Pieces.png` et
 `Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
 
@@ -222,7 +219,8 @@ comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/L
   Tuna ; pour le Kraken, nuage d'encre `SurgeCloud` qui noie l'écran puis se déchire avant que la jauge reparte ;
   pour Bramafan, coup de pince qui secoue l'écran et soulève la vase du fond avec une volée de cailloux, même `SurgeCloud` ;
   pour Ipupiara, coup de crocs : écran rouge et deux griffures qui saignent, `FangSlashes` ; pour Skalugsuak, givre qui
-  gagne l'écran depuis les bords puis éclate en morceaux, `FrostScreen` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
+  gagne l'écran depuis les bords puis éclate en morceaux, `FrostScreen` ; pour Le Naufrageur, brouillard où
+  approche la lueur de sa lanterne, déchiré d'un coup de scie, `FogBank` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
   replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
 - Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
 - `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).

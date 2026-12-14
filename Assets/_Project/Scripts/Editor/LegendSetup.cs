@@ -11,8 +11,8 @@ namespace FishAndChill.Editor
     /// Tuna, l'anguille électrique géante de l'île Mahana (Idole de corail), Bramafan, l'écrevisse titan du Lac d'Annecy (Médaillon
     /// des palafittes), Ipupiara, le payara titan du Fleuve Amazone (Grenouille de jade), l'Isonade, la rascasse titan de
     /// la Baie d'Izu (Miroir des marées), Rannamaari, le djinn des abysses de l'Atoll des Maldives (Lanterne de
-    /// corail), le Moha-moha, la tortue géante au long cou de la Grande Barrière (Bouclier d'écaille), le Spectre des
-    /// épaves, requin scie squelette de la Côte des Squelettes (Cloche de l'épave), et le Kraken, calmar colossal des fjords
+    /// corail), le Moha-moha, la tortue géante au long cou de la Grande Barrière (Bouclier d'écaille), le
+    /// Naufrageur, requin scie fait d'épaves de la Côte des Squelettes (Cloche de l'épave), et le Kraken, calmar colossal des fjords
     /// de Norvège (Corne des marins), chacun avec un
     /// artefact en 4 fragments.
     /// Appelé par le menu du prototype, après la création des espèces et des zones.
@@ -71,7 +71,7 @@ namespace FishAndChill.Editor
                 new LegendPhase(FightStyle.Nervous, new QteDifficulty(1.55f, 0.17f, 4, 2), "Il décharge toute son électricité !"),
             }, 600);
             EditorUtility.SetDirty(tuna);
-            return new[] { tuna, Bramafan(ppu, pivot), Ipupiara(ppu, pivot), Isonade(ppu, pivot), Rannamaari(ppu, pivot), MohaMoha(ppu, pivot), WreckSpectre(ppu, pivot), Kraken(ppu, pivot), LongVuong(ppu, pivot), Skalugsuak(ppu, pivot) };
+            return new[] { tuna, Bramafan(ppu, pivot), Ipupiara(ppu, pivot), Isonade(ppu, pivot), Rannamaari(ppu, pivot), MohaMoha(ppu, pivot), Wrecker(ppu, pivot), Kraken(ppu, pivot), LongVuong(ppu, pivot), Skalugsuak(ppu, pivot) };
         }
 
         /// <summary>
@@ -203,11 +203,12 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
-        /// Le Spectre des épaves, requin scie squelette de la Côte des Squelettes (espèce de base : le grand requin blanc).
-        /// Mort depuis longtemps, il nage encore parmi les épaves de ce rivage où tant de navires se sont échoués.
+        /// Le Naufrageur, requin scie mort de la Côte des Squelettes (espèce de base : le grand requin blanc), qui s'est rebâti un
+        /// corps avec les navires qu'il a coulés et les attire avec sa lanterne, comme les naufrageurs des légendes. Il a remplacé le
+        /// Spectre des épaves, dont il garde l'identifiant pour que les sauvegardes suivent.
         /// Artefact : la Cloche de l'épave, en 4 fragments.
         /// </summary>
-        private static LegendFish WreckSpectre(int ppu, Vector2 pivot)
+        private static LegendFish Wrecker(int ppu, Vector2 pivot)
         {
             Sprite bell = PixelArt.Save($"{ArtFolder}/Cloche_Epave.png", ShipBellArt.Bell(), ppu, pivot);
             Sprite silhouette = PixelArt.Save($"{ArtFolder}/Cloche_Epave_Silhouette.png", ShipBellArt.Silhouette(), ppu, pivot);
@@ -221,8 +222,8 @@ namespace FishAndChill.Editor
 
             var species = FindSpecies("carcharodon-carcharias", "Assets/_Project/Data/Species/CarcharodonCarcharias.asset");
             var zone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/CoteDesSquelettes.asset");
-            LegendFish spectre = LoadOrCreate(Folder + "/SpectreDesEpaves.asset");
-            spectre.Configure("spectre-des-epaves", "Spectre des épaves", species, zone, 750f, "Cloche de l'épave", ShipBellArt.Fragments,
+            LegendFish wrecker = LoadOrCreate(Folder + "/Naufrageur.asset");
+            wrecker.Configure("spectre-des-epaves", "Le Naufrageur", species, zone, 750f, "Cloche de l'épave", ShipBellArt.Fragments,
                 FragmentRules.DefaultChance, bell, fragments, centers, silhouette, new[]
                 {
                     "Le haut d'une cloche de bronze, encore pris dans sa corde. Le vert-de-gris a mangé le nom du navire.",
@@ -230,18 +231,19 @@ namespace FishAndChill.Editor
                     "Le bas de la cloche, cabossé, comme mordu par quelque chose d'énorme.",
                     "La lèvre de la cloche. Au fond, une lueur verte qui ne s'éteint jamais.",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/SpectreDesEpaves.png", BoneSharkArt.Draw(), ppu, pivot);
-            spectre.ConfigureLook("Requin scie squelette", art, BodyShape.BoneSawShark);
+            Sprite art = PixelArt.Save($"{ArtFolder}/Naufrageur.png", NurseryArt.Trim(WreckSharkArt.Draw()), ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(WreckSharkArt.Animated(), WreckSharkArt.Draw(), $"{ArtFolder}/Naufrageur_Pieces.png", $"{Folder}/Naufrageur_Mouvement.asset", new YoungShape[0]);
+            wrecker.ConfigureLook("Requin scie des épaves", art, BodyShape.BoneSawShark, rig, true, SurgeEffect.Fog);
             // Le combat : il fauche l'eau de sa scie, file entre les épaves, puis plonge vers le fond où dorment les
             // navires. Le dernier gardien, le plus dur de tous.
-            spectre.ConfigureFight(new[]
+            wrecker.ConfigureFight(new[]
             {
-                new LegendPhase(FightStyle.Nervous, new QteDifficulty(2f, 0.13f, 6, 2), "Il fauche l'eau de sa scie !"),
-                new LegendPhase(FightStyle.Rusher, new QteDifficulty(2.2f, 0.12f, 7, 2), "Il file entre les épaves !"),
-                new LegendPhase(FightStyle.Heavy, new QteDifficulty(1.8f, 0.12f, 7, 1), "Il plonge vers les navires engloutis !"),
+                new LegendPhase(FightStyle.Nervous, new QteDifficulty(2f, 0.13f, 6, 2), "Sa lanterne approche, il fauche de sa scie !"),
+                new LegendPhase(FightStyle.Rusher, new QteDifficulty(2.2f, 0.12f, 7, 2), "Il file toutes voiles dehors entre les épaves !"),
+                new LegendPhase(FightStyle.Heavy, new QteDifficulty(1.8f, 0.12f, 7, 1), "Il jette l'ancre et te tire vers le fond !"),
             }, 2500);
-            EditorUtility.SetDirty(spectre);
-            return spectre;
+            EditorUtility.SetDirty(wrecker);
+            return wrecker;
         }
 
         /// <summary>
