@@ -1,0 +1,736 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: hallucigenia-sparsa_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 8b946f6c37f5666409537c76eb7dbb58, type: 3}
+  _parts:
+  - Name: Piquant
+    Area:
+      x: 20
+      y: 104
+      width: 47
+      height: 36
+    Move: 1
+    Pivot: {x: 61.371666, y: 108.92549}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 0
+    Flex: 0.2
+    Lag: 0.5
+    Length: 50.399998
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 57
+      y: 112
+      width: 36
+      height: 57
+    Move: 1
+    Pivot: {x: 87.39349, y: 117.415}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 0.7
+    Flex: 0.2
+    Lag: 0.5
+    Length: 57.6
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 101
+      y: 118
+      width: 19
+      height: 69
+    Move: 1
+    Pivot: {x: 113.801125, y: 123.055115}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 1.4
+    Flex: 0.2
+    Lag: 0.5
+    Length: 63
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 135
+      y: 118
+      width: 12
+      height: 72
+    Move: 1
+    Pivot: {x: 139.80475, y: 123.55956}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 2.1
+    Flex: 0.2
+    Lag: 0.5
+    Length: 64.799995
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 162
+      y: 115
+      width: 27
+      height: 67
+    Move: 1
+    Pivot: {x: 167.42961, y: 120.24118}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 2.8
+    Flex: 0.2
+    Lag: 0.5
+    Length: 63
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 190
+      y: 107
+      width: 41
+      height: 56
+    Move: 1
+    Pivot: {x: 194.77092, y: 112.1824}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 3.5
+    Flex: 0.2
+    Lag: 0.5
+    Length: 59.399998
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 214
+      y: 94
+      width: 51
+      height: 36
+    Move: 1
+    Pivot: {x: 219.0712, y: 99.58259}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 4.2
+    Flex: 0.2
+    Lag: 0.5
+    Length: 52.199997
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 39
+      y: 34
+      width: 20
+      height: 63
+    Move: 1
+    Pivot: {x: 53.609184, y: 94.20574}
+    Amount: 9
+    Rate: 1
+    Phase: 0
+    Flex: 0.25
+    Lag: 0.5
+    Length: 57.66
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 46
+      y: 34
+      width: 35
+      height: 70
+    Move: 1
+    Pivot: {x: 75.07342, y: 102.12927}
+    Amount: 9
+    Rate: 1
+    Phase: 2.2
+    Flex: 0.25
+    Lag: 0.5
+    Length: 70.68
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 93
+      y: 24
+      width: 14
+      height: 85
+    Move: 1
+    Pivot: {x: 99.191956, y: 107.00244}
+    Amount: 9
+    Rate: 1
+    Phase: 4.4
+    Flex: 0.25
+    Lag: 0.5
+    Length: 79.05
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 102
+      y: 24
+      width: 27
+      height: 89
+    Move: 1
+    Pivot: {x: 124.14105, y: 109.70776}
+    Amount: 9
+    Rate: 1
+    Phase: 6.6000004
+    Flex: 0.25
+    Lag: 0.5
+    Length: 83.7
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 146
+      y: 25
+      width: 31
+      height: 89
+    Move: 1
+    Pivot: {x: 149.53232, y: 110.479774}
+    Amount: 9
+    Rate: 1
+    Phase: 8.8
+    Flex: 0.25
+    Lag: 0.5
+    Length: 84.63
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 167
+      y: 22
+      width: 13
+      height: 86
+    Move: 1
+    Pivot: {x: 175.02657, y: 105.9382}
+    Amount: 9
+    Rate: 1
+    Phase: 11
+    Flex: 0.25
+    Lag: 0.5
+    Length: 79.98
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 193
+      y: 28
+      width: 39
+      height: 72
+    Move: 1
+    Pivot: {x: 198.105, y: 98.41846}
+    Amount: 9
+    Rate: 1
+    Phase: 13.200001
+    Flex: 0.25
+    Lag: 0.5
+    Length: 72.54
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule
+    Area:
+      x: 203
+      y: 47
+      width: 13
+      height: 45
+    Move: 1
+    Pivot: {x: 212.48128, y: 91.105385}
+    Amount: 12
+    Rate: 1
+    Phase: 0
+    Flex: 0.9
+    Lag: 1.8
+    Length: 44
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule
+    Area:
+      x: 221
+      y: 48
+      width: 20
+      height: 38
+    Move: 1
+    Pivot: {x: 223.52806, y: 84.49693}
+    Amount: 12
+    Rate: 1
+    Phase: 1.3
+    Flex: 0.9
+    Lag: 1.8
+    Length: 39
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule
+    Area:
+      x: 233
+      y: 43
+      width: 7
+      height: 36
+    Move: 1
+    Pivot: {x: 234.62437, y: 77.682335}
+    Amount: 12
+    Rate: 1
+    Phase: 2.6
+    Flex: 0.9
+    Lag: 1.8
+    Length: 34
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule
+    Area:
+      x: 244
+      y: 46
+      width: 20
+      height: 26
+    Move: 1
+    Pivot: {x: 245.59904, y: 70.69374}
+    Amount: 12
+    Rate: 1
+    Phase: 3.8999999
+    Flex: 0.9
+    Lag: 1.8
+    Length: 29
+    Rest: 0
+    Soft: 0
+  - Name: Corps
+    Area:
+      x: 24
+      y: 36
+      width: 284
+      height: 92
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "T\xEAte"
+    Area:
+      x: 286
+      y: 38
+      width: 19
+      height: 18
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Pupille
+    Area:
+      x: 288
+      y: 51
+      width: 3
+      height: 3
+    Move: 4
+    Pivot: {x: 289, y: 52}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 286
+      y: 49
+      width: 7
+      height: 7
+    Move: 5
+    Pivot: {x: 289, y: 52}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule
+    Area:
+      x: 181
+      y: 51
+      width: 29
+      height: 45
+    Move: 1
+    Pivot: {x: 207.01973, y: 94.05621}
+    Amount: 12
+    Rate: 1
+    Phase: 5.2
+    Flex: 0.9
+    Lag: 1.8
+    Length: 50
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule
+    Area:
+      x: 215
+      y: 43
+      width: 9
+      height: 47
+    Move: 1
+    Pivot: {x: 217.64577, y: 88.482796}
+    Amount: 12
+    Rate: 1
+    Phase: 6.5
+    Flex: 0.9
+    Lag: 1.8
+    Length: 45
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule
+    Area:
+      x: 215
+      y: 43
+      width: 17
+      height: 40
+    Move: 1
+    Pivot: {x: 228.80762, y: 81.77168}
+    Amount: 12
+    Rate: 1
+    Phase: 7.7999997
+    Flex: 0.9
+    Lag: 1.8
+    Length: 40
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule
+    Area:
+      x: 238
+      y: 41
+      width: 14
+      height: 35
+    Move: 1
+    Pivot: {x: 239.82234, y: 74.828255}
+    Amount: 12
+    Rate: 1
+    Phase: 9.099999
+    Flex: 0.9
+    Lag: 1.8
+    Length: 35
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 11
+      y: 31
+      width: 35
+      height: 61
+    Move: 1
+    Pivot: {x: 40.848, y: 90.1432}
+    Amount: 9
+    Rate: 1
+    Phase: 15.400001
+    Flex: 0.25
+    Lag: 0.5
+    Length: 62
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 48
+      y: 21
+      width: 20
+      height: 82
+    Move: 1
+    Pivot: {x: 62.91634, y: 100.32229}
+    Amount: 9
+    Rate: 1
+    Phase: 17.6
+    Flex: 0.25
+    Lag: 0.5
+    Length: 76
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 61
+      y: 22
+      width: 30
+      height: 89
+    Move: 1
+    Pivot: {x: 86.566345, y: 107.082924}
+    Amount: 9
+    Rate: 1
+    Phase: 19.800001
+    Flex: 0.25
+    Lag: 0.5
+    Length: 85
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 108
+      y: 19
+      width: 21
+      height: 96
+    Move: 1
+    Pivot: {x: 112.07113, y: 112.204895}
+    Amount: 9
+    Rate: 1
+    Phase: 22
+    Flex: 0.25
+    Lag: 0.5
+    Length: 90
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 125
+      y: 18
+      width: 18
+      height: 97
+    Move: 1
+    Pivot: {x: 138.06982, y: 112.90687}
+    Amount: 9
+    Rate: 1
+    Phase: 24.2
+    Flex: 0.25
+    Lag: 0.5
+    Length: 91
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 159
+      y: 24
+      width: 31
+      height: 88
+    Move: 1
+    Pivot: {x: 163.48465, y: 110.62742}
+    Amount: 9
+    Rate: 1
+    Phase: 26.400002
+    Flex: 0.25
+    Lag: 0.5
+    Length: 86
+    Rest: 0
+    Soft: 0
+  - Name: Patte
+    Area:
+      x: 183
+      y: 25
+      width: 21
+      height: 84
+    Move: 1
+    Pivot: {x: 186.98933, y: 105.89461}
+    Amount: 9
+    Rate: 1
+    Phase: 28.6
+    Flex: 0.25
+    Lag: 0.5
+    Length: 78
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 0
+      y: 97
+      width: 58
+      height: 30
+    Move: 1
+    Pivot: {x: 52.34612, y: 102.1988}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 4.9
+    Flex: 0.2
+    Lag: 0.5
+    Length: 56
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 33
+      y: 108
+      width: 51
+      height: 54
+    Move: 1
+    Pivot: {x: 77.901886, y: 112.90549}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 5.6
+    Flex: 0.2
+    Lag: 0.5
+    Length: 64
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 74
+      y: 114
+      width: 35
+      height: 71
+    Move: 1
+    Pivot: {x: 102.77841, y: 119.07927}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 6.2999997
+    Flex: 0.2
+    Lag: 0.5
+    Length: 70
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 119
+      y: 116
+      width: 17
+      height: 78
+    Move: 1
+    Pivot: {x: 129.85954, y: 121.11825}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 7
+    Flex: 0.2
+    Lag: 0.5
+    Length: 72
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 152
+      y: 115
+      width: 15
+      height: 77
+    Move: 1
+    Pivot: {x: 157.05284, y: 120.247925}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 7.7
+    Flex: 0.2
+    Lag: 0.5
+    Length: 70
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 178
+      y: 110
+      width: 33
+      height: 67
+    Move: 1
+    Pivot: {x: 182.94481, y: 114.63677}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 8.4
+    Flex: 0.2
+    Lag: 0.5
+    Length: 66
+    Rest: 0
+    Soft: 0
+  - Name: Piquant
+    Area:
+      x: 203
+      y: 99
+      width: 49
+      height: 47
+    Move: 1
+    Pivot: {x: 207.83183, y: 103.659775}
+    Amount: 3.2
+    Rate: 0.5
+    Phase: 9.099999
+    Flex: 0.2
+    Lag: 0.5
+    Length: 58
+    Rest: 0
+    Soft: 0
+  _places:
+  - {x: 66, y: 175}
+  - {x: 287, y: 97}
+  - {x: 153, y: 97}
+  - {x: 32, y: 97}
+  - {x: 172, y: 97}
+  - {x: 323, y: 97}
+  - {x: 113, y: 175}
+  - {x: 232, y: 97}
+  - {x: 118, y: 97}
+  - {x: 455, y: 0}
+  - {x: 323, y: 0}
+  - {x: 350, y: 0}
+  - {x: 442, y: 0}
+  - {x: 44, y: 97}
+  - {x: 473, y: 97}
+  - {x: 46, y: 175}
+  - {x: 164, y: 175}
+  - {x: 243, y: 175}
+  - {x: 39, y: 0}
+  - {x: 263, y: 175}
+  - {x: 289, y: 175}
+  - {x: 282, y: 175}
+  - {x: 0, y: 175}
+  - {x: 415, y: 97}
+  - {x: 29, y: 175}
+  - {x: 171, y: 175}
+  - {x: 252, y: 97}
+  - {x: 490, y: 0}
+  - {x: 381, y: 0}
+  - {x: 18, y: 0}
+  - {x: 0, y: 0}
+  - {x: 411, y: 0}
+  - {x: 469, y: 0}
+  - {x: 185, y: 175}
+  - {x: 364, y: 97}
+  - {x: 83, y: 97}
+  - {x: 0, y: 97}
+  - {x: 17, y: 97}
+  - {x: 199, y: 97}
+  - {x: 424, y: 97}
+  _size: {x: 320, y: 196}
+  _frame:
+    x: 0
+    y: 17
+    width: 309
+    height: 178
+  _wave:
+    Center: 130
+    Tail: 1.5
+    Head: 2.5
+    Lag: 1.6
+    Squeeze: 0
+  _ink: {r: 0.08627451, g: 0.047058824, b: 0.0627451, a: 1}
+  _inkForce: 0.6
+  _young:
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
