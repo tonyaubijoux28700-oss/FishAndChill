@@ -61,7 +61,7 @@ namespace FishAndChill.Editor
             Color[,] drawn = NurseryArt.Trim(TunaArt.Draw());
             Sprite art = PixelArt.Save($"{ArtFolder}/Tuna.png", drawn, ppu, pivot);
             BeastRig rig = BeastRigSetup.Save(TunaArt.Animated(), TunaArt.Draw(), $"{ArtFolder}/Tuna_Pieces.png", $"{Folder}/Tuna_Mouvement.asset", new YoungShape[0]);
-            tuna.ConfigureLook("Anguille électrique géante", art, BodyShape.Moray, rig, false);
+            tuna.ConfigureLook("Anguille électrique géante", art, BodyShape.Moray, rig, false, new Color(0.78f, 0.94f, 1f, 0.4f));
             // Le combat, d'après les vraies murènes : elle file se réfugier dans son trou, puis s'enroule autour du corail
             // et tire de tout son poids, et finit par tout électriser en se tordant.
             tuna.ConfigureFight(new[]
@@ -185,8 +185,9 @@ namespace FishAndChill.Editor
                     "Un morceau de la corne, couvert de petites cicatrices rondes, comme des marques de ventouses.",
                     "L'embouchure, cerclée d'argent. Les anciens marins ne la portaient jamais à leurs lèvres.",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/Kraken.png", KrakenArt.Draw(), ppu, pivot);
-            kraken.ConfigureLook("Calmar colossal", art, BodyShape.Kraken);
+            Sprite art = PixelArt.Save($"{ArtFolder}/Kraken.png", NurseryArt.Trim(KrakenMonsterArt.Draw()), ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(KrakenMonsterArt.Animated(), KrakenMonsterArt.Draw(), $"{ArtFolder}/Kraken_Pieces.png", $"{Folder}/Kraken_Mouvement.asset", new YoungShape[0]);
+            kraken.ConfigureLook("Calmar colossal", art, BodyShape.Kraken, rig);
             // Le combat : il enroule ses bras autour de la ligne, file vers le fond du fjord, puis se débat de ses dix
             // bras à la fois. Le plus dur de tous.
             kraken.ConfigureFight(new[]

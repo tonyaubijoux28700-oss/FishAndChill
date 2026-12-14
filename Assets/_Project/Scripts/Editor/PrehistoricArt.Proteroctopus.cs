@@ -31,7 +31,7 @@ namespace FishAndChill.Editor
         private static readonly Vector2[] ProtoSideFin = { N(126, 95), N(112, 98), N(96, 91), N(80, 80), N(68, 68), N(62, 56), N(74, 58), N(92, 66), N(110, 78) };
 
         private static Vector3[] _protoPath;
-        private static Vector3[] ProtoPath => _protoPath ??= SpinePath(ProtoSpine);
+        internal static Vector3[] ProtoPath => _protoPath ??= SpinePath(ProtoSpine);
 
         private static Color[,] Proteroctopus()
         {
@@ -66,7 +66,7 @@ namespace FishAndChill.Editor
         // =====================================================================
 
         /// <summary>Une échine (position, demi-épaisseur) lissée en petits pas.</summary>
-        private static Vector3[] SpinePath(Vector3[] spine)
+        internal static Vector3[] SpinePath(Vector3[] spine)
         {
             var path = new List<Vector3>();
             for (int i = 0; i < spine.Length - 1; i++)
@@ -81,7 +81,7 @@ namespace FishAndChill.Editor
 
         /// <summary>Le point de l'échine le plus proche, en comptant l'épaisseur : <paramref name="u"/> va du ventre (-1) au dos (1),
         /// <paramref name="along"/> de l'avant (0) à l'arrière (1), <paramref name="near"/> est négatif dans le corps.</summary>
-        private static bool OnSpine(Vector3[] path, float x, float y, out float along, out float u, out float near)
+        internal static bool OnSpine(Vector3[] path, float x, float y, out float along, out float u, out float near)
         {
             int best = 0;
             near = float.MaxValue;

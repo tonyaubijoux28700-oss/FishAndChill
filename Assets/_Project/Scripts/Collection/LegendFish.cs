@@ -30,6 +30,9 @@ namespace FishAndChill.Collection
         [SerializeField, Tooltip("La carte de victoire rappelle la taille habituelle de l'espèce (faux si la bête n'en est plus vraiment une).")]
         private bool _comparesToSpecies = true;
 
+        [SerializeField, Tooltip("Éclair qui blanchit l'écran quand elle surgit (couleur et force) ; transparent : aucun.")]
+        private Color _surgeFlash = Color.clear;
+
         [SerializeField, Tooltip("Sa silhouette sous l'eau.")]
         private BodyShape _shadowShape = BodyShape.Monster;
 
@@ -80,6 +83,7 @@ namespace FishAndChill.Collection
         public Sprite Art => _art != null ? _art : _species != null ? _species.Sprite : null;
         public BeastRig Rig => _rig;
         public bool ComparesToSpecies => _comparesToSpecies;
+        public Color SurgeFlash => _surgeFlash;
         public BodyShape ShadowShape => _shadowShape;
         public FishingZone Zone => _zone;
         public float SizeCm => _sizeCm;
@@ -102,8 +106,9 @@ namespace FishAndChill.Collection
 
 #if UNITY_EDITOR
         /// <summary>Règle l'apparence (menu de génération).</summary>
-        public void ConfigureLook(string kindName, Sprite art, BodyShape shadowShape, BeastRig rig = null, bool comparesToSpecies = true)
+        public void ConfigureLook(string kindName, Sprite art, BodyShape shadowShape, BeastRig rig = null, bool comparesToSpecies = true, Color surgeFlash = default)
         {
+            _surgeFlash = surgeFlash;
             _rig = rig;
             _comparesToSpecies = comparesToSpecies;
             _kindName = kindName;

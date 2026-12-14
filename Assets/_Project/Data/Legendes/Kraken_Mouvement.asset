@@ -1,0 +1,411 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: Kraken_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: b8ef15843e95d254cb8cbbdd4c45d9a0, type: 3}
+  _parts:
+  - Name: Nageoire du fond
+    Area:
+      x: 26
+      y: 191
+      width: 116
+      height: 85
+    Move: 1
+    Pivot: {x: 108, y: 204}
+    Amount: 11
+    Rate: 1
+    Phase: 0.4
+    Flex: 0.8
+    Lag: 1.2
+    Length: 72
+    Rest: 0
+    Soft: 0
+  - Name: Bras 1
+    Area:
+      x: 267
+      y: 149
+      width: 56
+      height: 93
+    Move: 1
+    Pivot: {x: 280, y: 160}
+    Amount: 11
+    Rate: 1
+    Phase: 1.7
+    Flex: 1.1
+    Lag: 2.1
+    Length: 93
+    Rest: 0
+    Soft: 0
+  - Name: Bras 2
+    Area:
+      x: 278
+      y: 145
+      width: 97
+      height: 100
+    Move: 1
+    Pivot: {x: 288, y: 156}
+    Amount: 11
+    Rate: 1
+    Phase: 3.4
+    Flex: 1.1
+    Lag: 2.1
+    Length: 104.16
+    Rest: 0
+    Soft: 0
+  - Name: Bras 3
+    Area:
+      x: 279
+      y: 16
+      width: 92
+      height: 128
+    Move: 1
+    Pivot: {x: 290, y: 132}
+    Amount: 11
+    Rate: 2
+    Phase: 5.1000004
+    Flex: 1.1
+    Lag: 2.1
+    Length: 106.64
+    Rest: 0
+    Soft: 0
+  - Name: Bras 4
+    Area:
+      x: 269
+      y: 26
+      width: 65
+      height: 109
+    Move: 1
+    Pivot: {x: 280, y: 124}
+    Amount: 11
+    Rate: 1
+    Phase: 6.8
+    Flex: 1.1
+    Lag: 2.1
+    Length: 90.520004
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule 1
+    Area:
+      x: 282
+      y: 137
+      width: 181
+      height: 50
+    Move: 1
+    Pivot: {x: 284, y: 164}
+    Amount: 8
+    Rate: 1
+    Phase: 6.5
+    Flex: 1
+    Lag: 1.8
+    Length: 124.6
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule 2
+    Area:
+      x: 282
+      y: 84
+      width: 170
+      height: 43
+    Move: 1
+    Pivot: {x: 284, y: 122}
+    Amount: 8
+    Rate: 1
+    Phase: 7
+    Flex: 1
+    Lag: 1.8
+    Length: 117.6
+    Rest: 0
+    Soft: 0
+  - Name: Creux de la gueule
+    Area:
+      x: 274
+      y: 117
+      width: 33
+      height: 53
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Bec du bas
+    Area:
+      x: 288
+      y: 125
+      width: 47
+      height: 18
+    Move: 3
+    Pivot: {x: 290, y: 143}
+    Amount: -30
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 13
+    Soft: 0
+  - Name: Bec du haut
+    Area:
+      x: 286
+      y: 139
+      width: 52
+      height: 27
+    Move: 3
+    Pivot: {x: 290, y: 143}
+    Amount: 22
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: -13
+    Soft: 0
+  - Name: Bras 5
+    Area:
+      x: 224
+      y: 149
+      width: 60
+      height: 106
+    Move: 1
+    Pivot: {x: 270, y: 162}
+    Amount: 11
+    Rate: 1
+    Phase: 11.900001
+    Flex: 1.1
+    Lag: 2.1
+    Length: 93
+    Rest: 0
+    Soft: 0
+  - Name: Bras 6
+    Area:
+      x: 266
+      y: 144
+      width: 131
+      height: 67
+    Move: 1
+    Pivot: {x: 280, y: 160}
+    Amount: 11
+    Rate: 1
+    Phase: 13.6
+    Flex: 1.1
+    Lag: 2.1
+    Length: 109.12
+    Rest: 0
+    Soft: 0
+  - Name: Bras 7
+    Area:
+      x: 249
+      y: 35
+      width: 68
+      height: 101
+    Move: 1
+    Pivot: {x: 268, y: 122}
+    Amount: 11
+    Rate: 2
+    Phase: 15.3
+    Flex: 1.1
+    Lag: 2.1
+    Length: 90.520004
+    Rest: 0
+    Soft: 0
+  - Name: Bras 8
+    Area:
+      x: 266
+      y: 47
+      width: 132
+      height: 94
+    Move: 1
+    Pivot: {x: 280, y: 126}
+    Amount: 11
+    Rate: 1
+    Phase: 17
+    Flex: 1.1
+    Lag: 2.1
+    Length: 112.840004
+    Rest: 0
+    Soft: 0
+  - Name: Corps
+    Area:
+      x: 23
+      y: 113
+      width: 273
+      height: 115
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Harpon
+    Area:
+      x: 175
+      y: 197
+      width: 34
+      height: 56
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Corde
+    Area:
+      x: 145
+      y: 214
+      width: 47
+      height: 27
+    Move: 1
+    Pivot: {x: 191.0188, y: 223.07489}
+    Amount: 12
+    Rate: 2
+    Phase: 1
+    Flex: 0.9
+    Lag: 2
+    Length: 46
+    Rest: 0
+    Soft: 0
+  - Name: Oeil
+    Area:
+      x: 241
+      y: 132
+      width: 43
+      height: 42
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Pupille
+    Area:
+      x: 253
+      y: 147
+      width: 19
+      height: 15
+    Move: 4
+    Pivot: {x: 262, y: 153}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 248
+      y: 139
+      width: 29
+      height: 29
+    Move: 5
+    Pivot: {x: 262, y: 153}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Arcade
+    Area:
+      x: 241
+      y: 154
+      width: 43
+      height: 22
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Nageoire
+    Area:
+      x: 16
+      y: 111
+      width: 118
+      height: 106
+    Move: 1
+    Pivot: {x: 108, y: 186}
+    Amount: 12
+    Rate: 1
+    Phase: 2
+    Flex: 0.8
+    Lag: 1.2
+    Length: 78
+    Rest: 0
+    Soft: 0
+  _places:
+  - {x: 0, y: 234}
+  - {x: 415, y: 128}
+  - {x: 186, y: 128}
+  - {x: 0, y: 0}
+  - {x: 365, y: 0}
+  - {x: 314, y: 234}
+  - {x: 0, y: 319}
+  - {x: 281, y: 234}
+  - {x: 384, y: 319}
+  - {x: 242, y: 319}
+  - {x: 430, y: 0}
+  - {x: 116, y: 234}
+  - {x: 118, y: 128}
+  - {x: 283, y: 128}
+  - {x: 92, y: 0}
+  - {x: 247, y: 234}
+  - {x: 294, y: 319}
+  - {x: 170, y: 319}
+  - {x: 431, y: 319}
+  - {x: 213, y: 319}
+  - {x: 341, y: 319}
+  - {x: 0, y: 128}
+  _size: {x: 470, y: 290}
+  _frame:
+    x: 15
+    y: 15
+    width: 449
+    height: 262
+  _wave:
+    Center: 268
+    Tail: 6
+    Head: 0
+    Lag: 1.5
+    Squeeze: 7
+    Coil: 0
+    Period: 0
+    Axis: 0
+    Phase: 0
+    Girth: 0
+  _ink: {r: 0.05490196, g: 0.019607844, b: 0.039215688, a: 1}
+  _inkForce: 0.6
+  _young: []

@@ -84,7 +84,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Le reste du dessin, puis l'ondulation du corps et l'encre du contour.</summary>
-        private static void Body(Color[,] p, float center, float tail, float head, float lag, float squeeze, Color ink, float force)
+        internal static void Body(Color[,] p, float center, float tail, float head, float lag, float squeeze, Color ink, float force)
         {
             if (!Cutting) return;
             Still(p, "Reste");

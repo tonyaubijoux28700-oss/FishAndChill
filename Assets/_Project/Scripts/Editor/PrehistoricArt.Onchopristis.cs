@@ -38,7 +38,7 @@ namespace FishAndChill.Editor
         private static readonly Vector2[] OnchoTail = { N(54, 108), N(38, 116), N(22, 134), N(10, 156), N(5, 157), N(9, 138), N(18, 118), N(21, 104), N(14, 91), N(18, 86), N(34, 93), N(54, 101) };
 
         private static Vector3[] _onchoPath;
-        private static Vector3[] OnchoPath => _onchoPath ??= SpinePath(OnchoSpine);
+        internal static Vector3[] OnchoPath => _onchoPath ??= SpinePath(OnchoSpine);
 
         private static float OnchoSawMid(float x) => Curve(x, 240f, 93f, 262f, 92f, 300f, 89f, 340f, 85f, 372f, 82f);
         private static float OnchoSawHalf(float x) => Curve(x, 240f, 15f, 262f, 10.6f, 282f, 8f, 310f, 6.8f, 345f, 6f, 358f, 5.8f, 365f, 4f, 368f, 0.6f);

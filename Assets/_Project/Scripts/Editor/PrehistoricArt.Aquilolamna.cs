@@ -60,7 +60,7 @@ namespace FishAndChill.Editor
         private static readonly Vector2[] AquiTailTrail = { AquiAt(99, 141), AquiAt(91, 128), AquiAt(80, 110), AquiAt(77, 124), AquiAt(74, 140), AquiAt(66, 158), AquiAt(52, 181), AquiAt(32, 204), AquiAt(11, 227) };
 
         private static Vector3[] _aquiPath;
-        private static Vector3[] AquiPath => _aquiPath ??= SpinePath(AquiSpine);
+        internal static Vector3[] AquiPath => _aquiPath ??= SpinePath(AquiSpine);
 
         private static Color[,] Aquilolamna()
         {
@@ -97,7 +97,7 @@ namespace FishAndChill.Editor
         // =====================================================================
 
         /// <summary>Une ligne lissée par des points, en petits pas.</summary>
-        private static List<Vector2> AquiSmooth(Vector2[] points)
+        internal static List<Vector2> AquiSmooth(Vector2[] points)
         {
             var line = new List<Vector2>();
             for (int i = 0; i < points.Length - 1; i++)
@@ -111,7 +111,7 @@ namespace FishAndChill.Editor
             return line;
         }
 
-        private static float AquiNearest(List<Vector2> line, Vector2 q, out float along)
+        internal static float AquiNearest(List<Vector2> line, Vector2 q, out float along)
         {
             float best = float.MaxValue;
             along = 0f;
@@ -127,7 +127,7 @@ namespace FishAndChill.Editor
             return Mathf.Sqrt(best);
         }
 
-        private static bool AquiInside(List<Vector2> shape, float x, float y)
+        internal static bool AquiInside(List<Vector2> shape, float x, float y)
         {
             bool inside = false;
             for (int i = 0, j = shape.Count - 1; i < shape.Count; j = i++)

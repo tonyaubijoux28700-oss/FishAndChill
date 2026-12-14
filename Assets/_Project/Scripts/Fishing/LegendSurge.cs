@@ -6,13 +6,13 @@ using UnityEngine.UI;
 namespace FishAndChill.Fishing
 {
     /// <summary>
-    /// La légende surgit en grand à l'écran au début de chaque phase de son combat : elle traverse l'écran gueule ouverte, dans
-    /// un éclair, avec son cri écrit du côté où la jauge n'est pas, puis replonge. Seulement pour les légendes en pièces animées
+    /// La légende surgit en grand à l'écran au début de chaque phase de son combat : elle traverse l'écran gueule ouverte, avec son cri écrit du côté où la jauge n'est pas, puis replonge. Seulement pour les légendes en pièces animées
     /// (<see cref="LegendFish.Rig"/>). Trajectoire : <see cref="LegendSurgeMath"/>.
     /// </summary>
     public sealed class LegendSurge
     {
         private const float Scale = 3f;
+        private const float Tallest = 700f;
         private const float Edge = 1750f;
         private static readonly Color Gold = new Color(1f, 0.84f, 0.30f);
 
@@ -22,6 +22,7 @@ namespace FishAndChill.Fishing
         private readonly BeastImage _beast;
         private readonly Text _title;
         private readonly Text _cry;
+        private Color _light;
         private float _age;
 
         public bool IsVisible => _root.activeSelf;
@@ -52,7 +53,8 @@ namespace FishAndChill.Fishing
             _cry.rectTransform.anchoredPosition = new Vector2(0f, gaugeOnTop ? -415f : 365f);
             _root.SetActive(true);
             _beast.Show(legend.Rig);
-            _beast.SetScale(Scale);
+            _beast.SetScale(legend.Art != null ? Mathf.Min(Scale, Tallest / legend.Art.rect.height) : Scale);
+            _light = legend.SurgeFlash;
             _title.text = $"{legend.Title}   •   Phase {phase + 1} / {phaseCount}";
             _cry.text = cry;
             _age = 0f;
@@ -75,14 +77,14 @@ namespace FishAndChill.Fishing
 
             _beast.Step(deltaTime, 1.15f, LegendSurgeMath.Gape(t));
             float flash = LegendSurgeMath.Flash(t), veil = LegendSurgeMath.Veil(t);
-            // Elle tremble au moment de l'éclair.
+            // Elle tremble en passant devant nous.
             float shake = flash * 14f;
             _beast.rectTransform.anchoredPosition = new Vector2(
                 LegendSurgeMath.Across(t) * Edge + Mathf.Sin(_age * 91f) * shake,
                 Mathf.Lerp(-680f, 20f, LegendSurgeMath.Rise(t)) + Mathf.Sin(_age * 77f) * shake);
             _beast.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(16f, -16f, t));
             _veil.color = new Color(0.01f, 0.03f, 0.07f, 0.62f * veil);
-            _flash.color = new Color(0.78f, 0.94f, 1f, 0.4f * flash);
+            _flash.color = new Color(_light.r, _light.g, _light.b, _light.a * flash);
             _title.color = new Color(1f, 1f, 1f, veil);
             _cry.color = new Color(Gold.r, Gold.g, Gold.b, veil);
             _cry.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.35f, 1f, Mathf.Clamp01(t / 0.1f));

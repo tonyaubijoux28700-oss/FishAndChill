@@ -169,10 +169,10 @@
   veiné**, ajouté pour l'occasion : dessin = calmar colossal réduit et éclairci, `CreatureArt` ; dans les récits des marins
   norvégiens, le Kraken était si grand qu'on prenait son dos pour une île). Choisi parmi trois esquisses (calmar
   colossal, pieuvre des abysses, Kraken des légendes au dos de rocher) ; `Editor/KrakenArt.Draw(v)` garde les trois,
-  `Draw()` le calmar retenu → `Art/Legendes/Kraken.png` (de profil : long manteau rouge presque noir aux points
-  pigmentés, crête plus claire, cicatrices rondes de ventouses de cachalot, nageoires en losange nervurées et déchirées,
-  œil gigantesque cerclé, iris doré et reflet, bec noir entre les bras, huit bras épais aux ventouses (crochets sur les
-  deux plus longs), deux longues tentacules à massues armées de crochets). Silhouette sous l'eau `BodyShape.Kraken`
+  `Draw()` sert encore de modèle au calmar veiné. Le boss est redessiné par `Editor/KrakenMonsterArt` (470×290) →
+  `Art/Legendes/Kraken.png` et ses pièces animées : calmar rouge sang de profil, cicatrices rondes, bernacles, vieux harpon
+  planté dans le dos avec sa corde, oeil doré à pupille ondulée sous une arcade, grand bec noir qui claque, huit bras à ventouses
+  et deux tentacules à massues griffues (refusés : proue de drakkar dans un bras, corolle de chair à dents autour du bec). Silhouette sous l'eau `BodyShape.Kraken`
   (`FishShadowSprites.Kraken` : manteau, nageoires, yeux qui luisent, bras qui ondulent, tentacules à massues).
   Artefact **Corne des marins** (`Editor/SeaHornArt`, 48×64 : corne d'appel viking en os jauni, trois bagues d'argent
   gravées de runes, lanière de cuir tressé, lueur dorée au fond du pavillon ; cassée en **4 tronçons le long de sa
@@ -212,12 +212,12 @@
 
 ## Légendes animées
 
-Refonte des dessins en cours, une légende à la fois (Tuna faite le 2026-12-14). Une légende redessinée est découpée en pièces
+Refonte des dessins en cours, une légende à la fois (Tuna et le Kraken faits le 2026-12-14). Une légende redessinée est découpée en pièces
 comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/Legendes/<Nom>_Pieces.png` et
 `Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
 
 - **Elle surgit pendant le combat** (`Fishing/LegendSurge`, trajectoire `LegendSurgeMath`, testée) : au début de chaque phase,
-  elle traverse l'écran en grand (2,3 s), ralentit au milieu gueule ouverte dans un éclair, son cri écrit à l'opposé de la jauge, puis
+  elle traverse l'écran en grand (2,3 s), ralentit au milieu gueule ouverte (dans un éclair si sa fiche a une `SurgeFlash` : Tuna seulement), son cri écrit à l'opposé de la jauge, puis
   replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
 - Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
 - `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).

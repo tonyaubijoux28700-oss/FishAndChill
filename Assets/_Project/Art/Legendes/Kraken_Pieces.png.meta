@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: b8ef15843e95d254cb8cbbdd4c45d9a0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6986051260773464547
+    second: Kraken_Pieces_0
+  - first:
+      213: -589998057086981843
+    second: Kraken_Pieces_1
+  - first:
+      213: 8508325647258718315
+    second: Kraken_Pieces_2
+  - first:
+      213: -3818448078957336516
+    second: Kraken_Pieces_3
+  - first:
+      213: -4500115321144036751
+    second: Kraken_Pieces_4
+  - first:
+      213: 585450457306463363
+    second: Kraken_Pieces_5
+  - first:
+      213: 3577056004915101560
+    second: Kraken_Pieces_6
+  - first:
+      213: 4250913695313602108
+    second: Kraken_Pieces_7
+  - first:
+      213: 731760546301117680
+    second: Kraken_Pieces_8
+  - first:
+      213: -3703554427782246133
+    second: Kraken_Pieces_9
+  - first:
+      213: 8355973752152309627
+    second: Kraken_Pieces_10
+  - first:
+      213: 5767092202986337836
+    second: Kraken_Pieces_11
+  - first:
+      213: 6384433103408882224
+    second: Kraken_Pieces_12
+  - first:
+      213: 6896460936598596101
+    second: Kraken_Pieces_13
+  - first:
+      213: -7792645141012567589
+    second: Kraken_Pieces_14
+  - first:
+      213: -1819927400672495302
+    second: Kraken_Pieces_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Kraken_Pieces_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 318
+        width: 214
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e97215ab9073f060800000000000000
+      internalID: 6986051260773464547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 233
+        width: 248
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d29e82d94e7efc7f0800000000000000
+      internalID: -589998057086981843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_2
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 318
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b60933ed815a31670800000000000000
+      internalID: 8508325647258718315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_3
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 318
+        width: 54
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38a97404b5220bc0800000000000000
+      internalID: -3818448078957336516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_4
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 318
+        width: 49
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172bae245f06c81c0800000000000000
+      internalID: -4500115321144036751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_5
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 318
+        width: 111
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38c775dc610ff1800800000000000000
+      internalID: 585450457306463363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 127
+        width: 187
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f74a20c7144a130800000000000000
+      internalID: 3577056004915101560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_7
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 233
+        width: 36
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36a20ccb774efa30800000000000000
+      internalID: 4250913695313602108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_8
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 233
+        width: 35
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f48ceef65cb72a00800000000000000
+      internalID: 731760546301117680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_9
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 233
+        width: 183
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01d6b5ced45a9cc0800000000000000
+      internalID: -3703554427782246133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 93
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7fb6811bd166f370800000000000000
+      internalID: 8355973752152309627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_11
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 127
+        width: 231
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c26fce1adc3d80050800000000000000
+      internalID: 5767092202986337836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_12
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 127
+        width: 58
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0326ee4d4101a9850800000000000000
+      internalID: 6384433103408882224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_13
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 0
+        width: 275
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50a215dcea625bf50800000000000000
+      internalID: 6896460936598596101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_14
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 0
+        width: 67
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9a54d0886fad390800000000000000
+      internalID: -7792645141012567589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kraken_Pieces_15
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 0
+        width: 62
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a397ae5eba15eb6e0800000000000000
+      internalID: -1819927400672495302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Kraken_Pieces_0: 6986051260773464547
+      Kraken_Pieces_1: -589998057086981843
+      Kraken_Pieces_10: 8355973752152309627
+      Kraken_Pieces_11: 5767092202986337836
+      Kraken_Pieces_12: 6384433103408882224
+      Kraken_Pieces_13: 6896460936598596101
+      Kraken_Pieces_14: -7792645141012567589
+      Kraken_Pieces_15: -1819927400672495302
+      Kraken_Pieces_2: 8508325647258718315
+      Kraken_Pieces_3: -3818448078957336516
+      Kraken_Pieces_4: -4500115321144036751
+      Kraken_Pieces_5: 585450457306463363
+      Kraken_Pieces_6: 3577056004915101560
+      Kraken_Pieces_7: 4250913695313602108
+      Kraken_Pieces_8: 731760546301117680
+      Kraken_Pieces_9: -3703554427782246133
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
