@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46baf115360ae02469079171ab8542ae, type: 3}
+  m_Name: aquilolamna-milarcae
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.PrehistoricSpecies
+  _id: aquilolamna-milarcae
+  _displayName: Aquilolamna
+  _scientificName: Aquilolamna milarcae
+  _zoneId: IleMahana
+  _period: "Cr\xE9tac\xE9"
+  _ageMillionYears: 93
+  _sizeRangeCm: {x: 130, y: 190}
+  _feminine: 0
+  _taste: 4
+  _habitat: {fileID: 11400000, guid: 5c68cdfc90f984946a9a4dab2e320523, type: 2}
+  _bottomDweller: 0
+  _description: Un requin qui volait sous l'eau ! Ses nageoires, plus larges que son corps n'est long, le faisaient planer comme une raie manta.
+  _sprite: {fileID: 21300000, guid: 062c6a57ceb6f904197def75b089074b, type: 3}
+  _rig: {fileID: 11400000, guid: 121607695f1fb314ebf98e7dd995eeff, type: 2}
+  _imprint: {fileID: 21300000, guid: 7b2867c5e1ac74440a438f36ada6942b, type: 3}
+  _pieces:
+  - {fileID: 21300000, guid: e016ba9d23d352b498e5196a23f1c0ce, type: 3}
+  - {fileID: 21300000, guid: c35d1144126e18f46b38c81b13a6906d, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: ae45fd8e0e386e54fb28f4a972105a38, type: 3}
+  - {fileID: 21300000, guid: ae691a2343d7a0244977fc0881fb564b, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 7b56065198576ed449bf3aabd6e5b262, type: 3}
+  - {fileID: 21300000, guid: 16617cb2ad666ea4197e7ea446a16f4b, type: 3}
+  - {fileID: 21300000, guid: 0f7e3d7eb4740ac42a9d3c8522e5a552, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 122ff912bf621ce47bb406de981bf05d, type: 3}

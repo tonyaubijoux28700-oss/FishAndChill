@@ -1,0 +1,226 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: aquilolamna-milarcae_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: beb7524fbadb5694b823f8684cebba6b, type: 3}
+  _parts:
+  - Name: Aile
+    Area:
+      x: 245
+      y: 161
+      width: 54
+      height: 101
+    Move: 1
+    Pivot: {x: 273.7144, y: 169.04764}
+    Amount: 19
+    Rate: 0.5
+    Phase: 3.1415927
+    Flex: 1.1
+    Lag: 1.1
+    Length: 100
+    Rest: 0
+    Soft: 0
+  - Name: Nageoire de queue
+    Area:
+      x: 5
+      y: 110
+      width: 112
+      height: 82
+    Move: 1
+    Pivot: {x: 131.17201, y: 148.12697}
+    Amount: 8
+    Rate: 1
+    Phase: 0.4
+    Flex: 1.1
+    Lag: 1.2
+    Length: 130
+    Rest: 0
+    Soft: 0
+  - Name: Petites nageoires
+    Area:
+      x: 129
+      y: 129
+      width: 42
+      height: 45
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Queue
+    Area:
+      x: 3
+      y: 141
+      width: 123
+      height: 51
+    Move: 1
+    Pivot: {x: 131.17201, y: 148.12697}
+    Amount: 8
+    Rate: 1
+    Phase: 0.4
+    Flex: 1.1
+    Lag: 1.2
+    Length: 130
+    Rest: 0
+    Soft: 0
+  - Name: "M\xE2choire"
+    Area:
+      x: 298
+      y: 119
+      width: 43
+      height: 15
+    Move: 3
+    Pivot: {x: 299.11295, y: 127.539665}
+    Amount: -21
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 14
+  - Name: Corps
+    Area:
+      x: 121
+      y: 119
+      width: 220
+      height: 56
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Oeil
+    Area:
+      x: 263
+      y: 134
+      width: 73
+      height: 22
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Pupille
+    Area:
+      x: 313
+      y: 139
+      width: 5
+      height: 5
+    Move: 4
+    Pivot: {x: 315, y: 141}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 311
+      y: 137
+      width: 9
+      height: 9
+    Move: 5
+    Pivot: {x: 315, y: 141}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Aile
+    Area:
+      x: 95
+      y: 23
+      width: 189
+      height: 125
+    Move: 1
+    Pivot: {x: 252.64177, y: 141.12013}
+    Amount: 17
+    Rate: 0.5
+    Phase: 0
+    Flex: 1.15
+    Lag: 1.2
+    Length: 190
+    Rest: 0
+    Soft: 0
+  _places:
+  - {x: 189, y: 0}
+  - {x: 243, y: 0}
+  - {x: 343, y: 125}
+  - {x: 220, y: 125}
+  - {x: 458, y: 125}
+  - {x: 0, y: 125}
+  - {x: 385, y: 125}
+  - {x: 0, y: 181}
+  - {x: 501, y: 125}
+  - {x: 0, y: 0}
+  _size: {x: 350, y: 276}
+  _frame:
+    x: 2
+    y: 22
+    width: 340
+    height: 241
+  _wave:
+    Center: 200
+    Tail: 7
+    Head: 1
+    Lag: 1.8
+    Squeeze: 0
+  _ink: {r: 0.05490196, g: 0.07058824, b: 0.09411765, a: 1}
+  _inkForce: 0.6
+  _young:
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
