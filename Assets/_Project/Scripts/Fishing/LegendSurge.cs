@@ -59,7 +59,21 @@ namespace FishAndChill.Fishing
             _cry = UiFactory.Label(rect, "Cri", 52, TextAnchor.MiddleCenter, Gold);
             UiFactory.Bold(_cry);
             UiFactory.Center(_cry.rectTransform, new Vector2(0f, 365f), new Vector2(1700f, 70f));
+            Ring(_title, 3f);
+            Ring(_cry, 4f);
             _root.SetActive(false);
+        }
+
+        /// <summary>Cerne un texte de bleu nuit (deux passes : droit et en biais), lisible même sur la glace blanche.</summary>
+        private static void Ring(Text text, float width)
+        {
+            var ink = new Color(0.03f, 0.05f, 0.12f, 1f);
+            for (int i = 0; i < 2; i++)
+            {
+                Outline ring = text.gameObject.AddComponent<Outline>();
+                ring.effectColor = ink;
+                ring.effectDistance = i == 0 ? new Vector2(width, 0f) : new Vector2(width * 0.5f, width);
+            }
         }
 
         /// <param name="gaugeOnTop">La jauge est en haut de l'écran : le cri s'écrit en bas, sinon en haut.</param>
@@ -75,6 +89,7 @@ namespace FishAndChill.Fishing
             {
                 SurgeEffect.Ink or SurgeEffect.Mud => new SurgeCloud(_effect, new System.Random()),
                 SurgeEffect.Bite => new FangSlashes(new System.Random()),
+                SurgeEffect.Frost => new FrostScreen(new System.Random()),
                 _ => null,
             };
             _snapped = false;
@@ -123,14 +138,15 @@ namespace FishAndChill.Fishing
                 return;
             }
 
-            if ((_effect == SurgeEffect.Mud || _effect == SurgeEffect.Bite) && !_snapped && t >= LegendSurgeMath.Snap)
+            // Le coup de pince ou de crocs, ou la glace qui éclate, secoue tout l'écran.
+            float blowAt = _effect == SurgeEffect.Frost ? FrostScreen.Shatter : LegendSurgeMath.Snap;
+            if (_effect >= SurgeEffect.Mud && !_snapped && t >= blowAt)
             {
                 _snapped = true;
                 if (Camera.main != null && Camera.main.TryGetComponent(out CameraFollow follow)) follow.Shake(0.45f, 0.7f);
             }
 
-            // Le coup de pince ou de crocs secoue tout l'écran.
-            float blow = _snapped ? Mathf.Clamp01(1f - (t - LegendSurgeMath.Snap) / 0.22f) * 26f : 0f;
+            float blow = _snapped ? Mathf.Clamp01(1f - (t - blowAt) / 0.22f) * 26f : 0f;
             ((RectTransform)_root.transform).anchoredPosition = new Vector2(Mathf.Sin(_age * 83f), Mathf.Sin(_age * 97f)) * blow;
             _beast.Step(deltaTime, 1.15f, LegendSurgeMath.Gape(t));
             float flash = LegendSurgeMath.Flash(t), veil = LegendSurgeMath.Veil(t);

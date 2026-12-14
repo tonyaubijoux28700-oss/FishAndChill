@@ -1,0 +1,808 @@
+fileFormatVersion: 2
+guid: 82679293fb3e7ba4bbf012cfc9e6452d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8214861321130760648
+    second: Skalugsuak_Pieces_0
+  - first:
+      213: -8995885327103063913
+    second: Skalugsuak_Pieces_1
+  - first:
+      213: -1504380063979496486
+    second: Skalugsuak_Pieces_2
+  - first:
+      213: 8802160122747011358
+    second: Skalugsuak_Pieces_3
+  - first:
+      213: 1924060104715839889
+    second: Skalugsuak_Pieces_4
+  - first:
+      213: -5189089551092827001
+    second: Skalugsuak_Pieces_5
+  - first:
+      213: -7465693706641211265
+    second: Skalugsuak_Pieces_6
+  - first:
+      213: -1382887928288896568
+    second: Skalugsuak_Pieces_7
+  - first:
+      213: 1732336985572716386
+    second: Skalugsuak_Pieces_8
+  - first:
+      213: -2450094315640036180
+    second: Skalugsuak_Pieces_9
+  - first:
+      213: -8559893649942550380
+    second: Skalugsuak_Pieces_10
+  - first:
+      213: -2974872598246199171
+    second: Skalugsuak_Pieces_11
+  - first:
+      213: -3072077628177456846
+    second: Skalugsuak_Pieces_12
+  - first:
+      213: -6295488755324886112
+    second: Skalugsuak_Pieces_13
+  - first:
+      213: -755410390490839573
+    second: Skalugsuak_Pieces_14
+  - first:
+      213: -7410799439173976091
+    second: Skalugsuak_Pieces_15
+  - first:
+      213: 3069274909276520961
+    second: Skalugsuak_Pieces_16
+  - first:
+      213: -5246807175694677331
+    second: Skalugsuak_Pieces_17
+  - first:
+      213: 4896672326091296026
+    second: Skalugsuak_Pieces_18
+  - first:
+      213: -322061367689025658
+    second: Skalugsuak_Pieces_19
+  - first:
+      213: 1338881722095342390
+    second: Skalugsuak_Pieces_20
+  - first:
+      213: -1504955026022304586
+    second: Skalugsuak_Pieces_21
+  - first:
+      213: -344587049003172812
+    second: Skalugsuak_Pieces_22
+  - first:
+      213: -2962582728198205310
+    second: Skalugsuak_Pieces_23
+  - first:
+      213: 9214065409476635469
+    second: Skalugsuak_Pieces_24
+  - first:
+      213: 2956455274243429154
+    second: Skalugsuak_Pieces_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 360
+        width: 152
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 836a7e21723fefd80800000000000000
+      internalID: -8214861321130760648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_1
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 364
+        width: 53
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7988fdd05f1382380800000000000000
+      internalID: -8995885327103063913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_2
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 360
+        width: 79
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb92576d4e5f1be0800000000000000
+      internalID: -1504380063979496486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_3
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 360
+        width: 52
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11c17ceefd872a70800000000000000
+      internalID: 8802160122747011358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_4
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 360
+        width: 52
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199a61c9872a3ba10800000000000000
+      internalID: 1924060104715839889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_5
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 360
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78cbb67db86acf7b0800000000000000
+      internalID: -5189089551092827001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 220
+        width: 382
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7008c5f027846890800000000000000
+      internalID: -7465693706641211265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_7
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 121
+        width: 260
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c91a2e81cefecce0800000000000000
+      internalID: -1382887928288896568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_8
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 220
+        width: 88
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f25506f4f7a0810800000000000000
+      internalID: 1732336985572716386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 53
+        width: 11
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4621a73348ffdd0800000000000000
+      internalID: -2450094315640036180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_10
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 60
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4986d00e316253980800000000000000
+      internalID: -8559893649942550380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_11
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 60
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d70fd79222127b6d0800000000000000
+      internalID: -2974872598246199171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_12
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 0
+        width: 52
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 231ee0a7ca9cd55d0800000000000000
+      internalID: -3072077628177456846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_13
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 63
+        width: 83
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a3e46bf45ee1a8a0800000000000000
+      internalID: -6295488755324886112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_14
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 0
+        width: 85
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be5872f804e3485f0800000000000000
+      internalID: -755410390490839573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_15
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 19
+        width: 12
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5effe569c2d872990800000000000000
+      internalID: -7410799439173976091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_16
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 31
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 102427da441489a20800000000000000
+      internalID: 3069274909276520961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_17
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 22
+        width: 13
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa8fb72ca89f27b0800000000000000
+      internalID: -5246807175694677331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_18
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 30
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d4822798974f340800000000000000
+      internalID: 4896672326091296026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_19
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 22
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687e40774eec78bf0800000000000000
+      internalID: -322061367689025658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_20
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 16
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63391c125d9a49210800000000000000
+      internalID: 1338881722095342390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_21
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 7
+        width: 13
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4700f90635d1be0800000000000000
+      internalID: -1504955026022304586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_22
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 25
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c37f597e7c73bf0800000000000000
+      internalID: -344587049003172812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_23
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 31
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 280d90484bac2e6d0800000000000000
+      internalID: -2962582728198205310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_24
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 22
+        width: 13
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ba115fbafeedf70800000000000000
+      internalID: 9214065409476635469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skalugsuak_Pieces_25
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 25
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2231c9f6860770920800000000000000
+      internalID: 2956455274243429154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Skalugsuak_Pieces_0: -8214861321130760648
+      Skalugsuak_Pieces_1: -8995885327103063913
+      Skalugsuak_Pieces_10: -8559893649942550380
+      Skalugsuak_Pieces_11: -2974872598246199171
+      Skalugsuak_Pieces_12: -3072077628177456846
+      Skalugsuak_Pieces_13: -6295488755324886112
+      Skalugsuak_Pieces_14: -755410390490839573
+      Skalugsuak_Pieces_15: -7410799439173976091
+      Skalugsuak_Pieces_16: 3069274909276520961
+      Skalugsuak_Pieces_17: -5246807175694677331
+      Skalugsuak_Pieces_18: 4896672326091296026
+      Skalugsuak_Pieces_19: -322061367689025658
+      Skalugsuak_Pieces_2: -1504380063979496486
+      Skalugsuak_Pieces_20: 1338881722095342390
+      Skalugsuak_Pieces_21: -1504955026022304586
+      Skalugsuak_Pieces_22: -344587049003172812
+      Skalugsuak_Pieces_23: -2962582728198205310
+      Skalugsuak_Pieces_24: 9214065409476635469
+      Skalugsuak_Pieces_25: 2956455274243429154
+      Skalugsuak_Pieces_3: 8802160122747011358
+      Skalugsuak_Pieces_4: 1924060104715839889
+      Skalugsuak_Pieces_5: -5189089551092827001
+      Skalugsuak_Pieces_6: -7465693706641211265
+      Skalugsuak_Pieces_7: -1382887928288896568
+      Skalugsuak_Pieces_8: 1732336985572716386
+      Skalugsuak_Pieces_9: -2450094315640036180
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

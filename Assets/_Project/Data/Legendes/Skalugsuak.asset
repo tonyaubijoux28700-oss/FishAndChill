@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4994546c4687664eb5edd8a7a9bb9e2, type: 3}
-  m_Name: DunkleosteusGlaces
+  m_Name: Skalugsuak
   m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.LegendFish
   _id: dunkleosteus-glaces
-  _title: Dunkleosteus des glaces
-  _kindName: "Poisson cuirass\xE9 pr\xE9historique"
+  _title: Skalugsuak
+  _kindName: Requin dormeur de glace
   _art: {fileID: 21300000, guid: 12d81b6de76c0d549828379db8f6fb20, type: 3}
-  _rig: {fileID: 0}
+  _rig: {fileID: 11400000, guid: faf882c30e3d8244ba113748b776e773, type: 2}
   _comparesToSpecies: 1
-  _surgeEffect: 0
+  _surgeEffect: 5
   _shadowShape: 5
-  _species: {fileID: 11400000, guid: ebad31a5991b4ce4598f711a989ac5e8, type: 2}
+  _species: {fileID: 11400000, guid: dcab80929f2689048a9d59e46a0ee7dc, type: 2}
   _zone: {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
   _sizeCm: 900
   _phases:
@@ -30,7 +30,7 @@ MonoBehaviour:
       _zoneWidth: 0.12
       _requiredHits: 7
       _maxMisses: 2
-    _cry: "Il charge et cisaille l'eau de sa m\xE2choire !"
+    _cry: "Il se r\xE9veille et fonce, la gueule pleine de glace !"
   - _style: 4
     _difficulty:
       _cursorSpeed: 2.4
@@ -62,7 +62,7 @@ MonoBehaviour:
   - {x: 0.5625, y: 0.28125}
   _silhouette: {fileID: 21300000, guid: 0927b73738dc85c4c85c07afd68c019d, type: 3}
   _fragmentLines:
-  - Le grand cristal du milieu. Tout au fond, une lame d'os sombre, plus vieille que les montagnes.
+  - Le grand cristal du milieu. Tout au fond, une dent sombre, longue comme la main.
   - "Un \xE9clat de glace bleut\xE9e qui ne fond pas, m\xEAme serr\xE9 dans la main."
   - "Un cristal taill\xE9 en pointe. Coll\xE9 contre l'oreille, on dirait que la glace craque."
   - "Le plus petit des cristaux. Les p\xEAcheurs du camp disent qu'il a \xE9t\xE9 rejet\xE9 par une crevasse qui s'est ouverte sans bruit."

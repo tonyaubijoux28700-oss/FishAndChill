@@ -190,12 +190,13 @@
   lourd (« Il plonge en spirale vers le fond de la baie ! »), nerveux (« Il frappe la mer de sa queue, les vagues se
   lèvent ! »), le plus dur de tous, 3500 pièces. Remous « Remous légendaire de la baie d'Ha Long » dans la région 8.
   Tube n° 9 : la salle des spécimens passe à 38 cases et 9 tubes.
-- **Dixième légende : le Dunkleosteus des glaces**, 900 cm, de la **banquise** (10e zone, région 9) : poisson cuirassé du
-  Dévonien prisonnier de la banquise depuis des centaines de millions d'années et réveillé quand la glace a craqué. Espèce
-  de base : l'esturgeon de Sibérie. Dessin `DunkleosteusArt` (256×144, organique, tons froids : tête bombée cuirassée de
-  plaques d'os aux jointures creusées, mâchoire en deux lames courbes à crocs givrés, glaçons, plaques de glace taillées
-  collées au corps, seul l'œil luit). Artefact : le **Cristal du dégel** (`IceCrystalArt` : gerbe de cristaux où dort une
-  lame de mâchoire fossile, cœur qui luit), 4 fragments (un par cristal). Combat : il charge en cisaillant l'eau, plonge
+- **Dixième légende : Skalugsuak**, requin dormeur de glace de 900 cm, de la **banquise** (10e zone, région 9) : nom inuit du requin du
+  Groenland (dans la légende, le premier requin, né d'un linge emporté dans la mer). Espèce de base : le requin dormeur du Pacifique.
+  Il a remplacé le Dunkleosteus des glaces, qui faisait doublon avec la bête préhistorique ; il garde son identifiant
+  `dunkleosteus-glaces` pour que les sauvegardes suivent. Dessin `IceSharkArt` (470×290) et pièces animées : bloc de glace bleu nuit à
+  facettes où l'on voit l'échine, les côtes, deux poissons avalés et un cristal pour coeur, qui bat (`BeastMove.Spark`) ; givre et cristaux
+  sur le dos, stalactites dessous, dents en glaçons. Artefact : le **Cristal du dégel** (`IceCrystalArt` : gerbe de cristaux où dort une
+  dent de requin, coeur qui luit), 4 fragments (un par cristal). Combat : il fonce gueule ouverte, plonge
   sous la banquise, puis se débat dans les éclats de glace. Remous « Remous légendaire de la banquise ». Tube n° 10 : la
   salle des spécimens passe à 42 cases et 10 tubes.
 - **Nouvelle légende** : une méthode dans `LegendSetup` (découpe des fragments avec `LegendArt.Cut` /
@@ -212,7 +213,7 @@
 
 ## Légendes animées
 
-Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan et Ipupiara faits le 2026-12-14). Une légende redessinée est découpée en pièces
+Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan, Ipupiara et Skalugsuak faits le 2026-12-14). Une légende redessinée est découpée en pièces
 comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/Legendes/<Nom>_Pieces.png` et
 `Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
 
@@ -220,7 +221,8 @@ comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/L
   elle traverse l'écran en grand (2,3 s), ralentit au milieu gueule ouverte (avec l'effet `SurgeEffect` de sa fiche : éclair blanc pour
   Tuna ; pour le Kraken, nuage d'encre `SurgeCloud` qui noie l'écran puis se déchire avant que la jauge reparte ;
   pour Bramafan, coup de pince qui secoue l'écran et soulève la vase du fond avec une volée de cailloux, même `SurgeCloud` ;
-  pour Ipupiara, coup de crocs : écran rouge et deux griffures qui saignent, `FangSlashes` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
+  pour Ipupiara, coup de crocs : écran rouge et deux griffures qui saignent, `FangSlashes` ; pour Skalugsuak, givre qui
+  gagne l'écran depuis les bords puis éclate en morceaux, `FrostScreen` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
   replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
 - Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
 - `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).

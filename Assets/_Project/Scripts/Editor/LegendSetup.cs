@@ -71,7 +71,7 @@ namespace FishAndChill.Editor
                 new LegendPhase(FightStyle.Nervous, new QteDifficulty(1.55f, 0.17f, 4, 2), "Il décharge toute son électricité !"),
             }, 600);
             EditorUtility.SetDirty(tuna);
-            return new[] { tuna, Bramafan(ppu, pivot), Ipupiara(ppu, pivot), Isonade(ppu, pivot), Rannamaari(ppu, pivot), MohaMoha(ppu, pivot), WreckSpectre(ppu, pivot), Kraken(ppu, pivot), LongVuong(ppu, pivot), IceDunkleosteus(ppu, pivot) };
+            return new[] { tuna, Bramafan(ppu, pivot), Ipupiara(ppu, pivot), Isonade(ppu, pivot), Rannamaari(ppu, pivot), MohaMoha(ppu, pivot), WreckSpectre(ppu, pivot), Kraken(ppu, pivot), LongVuong(ppu, pivot), Skalugsuak(ppu, pivot) };
         }
 
         /// <summary>
@@ -80,11 +80,12 @@ namespace FishAndChill.Editor
         /// barrer la route aux envahisseurs. Artefact : le Tambour de bronze, en 4 morceaux.
         /// </summary>
         /// <summary>
-        /// Le Dunkleosteus des glaces, poisson cuirassé du Dévonien prisonnier de la banquise depuis des centaines de millions
-        /// d'années et réveillé quand la glace a craqué (espèce de base : l'esturgeon de Sibérie, autre poisson cuirassé très
-        /// ancien). Artefact : le Cristal du dégel, en 4 cristaux.
+        /// Skalugsuak, requin dormeur géant fait de glace, de la banquise (nom inuit du requin du Groenland ; dans la légende, le
+        /// premier requin, né d'un linge emporté par le vent dans la mer). Espèce de base : le requin dormeur du Pacifique. Il a
+        /// remplacé le Dunkleosteus des glaces, dont il garde l'identifiant pour que les sauvegardes suivent.
+        /// Artefact : le Cristal du dégel, en 4 cristaux.
         /// </summary>
-        private static LegendFish IceDunkleosteus(int ppu, Vector2 pivot)
+        private static LegendFish Skalugsuak(int ppu, Vector2 pivot)
         {
             Sprite crystal = PixelArt.Save($"{ArtFolder}/Cristal_Degel.png", IceCrystalArt.Crystal(), ppu, pivot);
             Sprite silhouette = PixelArt.Save($"{ArtFolder}/Cristal_Degel_Silhouette.png", IceCrystalArt.Silhouette(), ppu, pivot);
@@ -96,23 +97,24 @@ namespace FishAndChill.Editor
                 centers[i] = IceCrystalArt.PieceCenter(i);
             }
 
-            var species = FindSpecies("acipenser-baerii", "Assets/_Project/Data/Species/AcipenserBaerii.asset");
+            var species = FindSpecies("somniosus-pacificus", "Assets/_Project/Data/Species/SomniosusPacificus.asset");
             var zone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/Banquise.asset");
-            LegendFish beast = LoadOrCreate(Folder + "/DunkleosteusGlaces.asset");
-            beast.Configure("dunkleosteus-glaces", "Dunkleosteus des glaces", species, zone, 900f, "Cristal du dégel", IceCrystalArt.Fragments,
+            LegendFish beast = LoadOrCreate(Folder + "/Skalugsuak.asset");
+            beast.Configure("dunkleosteus-glaces", "Skalugsuak", species, zone, 900f, "Cristal du dégel", IceCrystalArt.Fragments,
                 FragmentRules.DefaultChance, crystal, fragments, centers, silhouette, new[]
                 {
-                    "Le grand cristal du milieu. Tout au fond, une lame d'os sombre, plus vieille que les montagnes.",
+                    "Le grand cristal du milieu. Tout au fond, une dent sombre, longue comme la main.",
                     "Un éclat de glace bleutée qui ne fond pas, même serré dans la main.",
                     "Un cristal taillé en pointe. Collé contre l'oreille, on dirait que la glace craque.",
                     "Le plus petit des cristaux. Les pêcheurs du camp disent qu'il a été rejeté par une crevasse qui s'est ouverte sans bruit.",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/DunkleosteusGlaces.png", DunkleosteusArt.Draw(), ppu, pivot);
-            beast.ConfigureLook("Poisson cuirassé préhistorique", art, BodyShape.Monster);
-            // Le combat : il charge en cisaillant la ligne, plonge sous la banquise, puis se débat dans les éclats de glace.
+            Sprite art = PixelArt.Save($"{ArtFolder}/Skalugsuak.png", NurseryArt.Trim(IceSharkArt.Draw()), ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(IceSharkArt.Animated(), IceSharkArt.Draw(), $"{ArtFolder}/Skalugsuak_Pieces.png", $"{Folder}/Skalugsuak_Mouvement.asset", new YoungShape[0]);
+            beast.ConfigureLook("Requin dormeur de glace", art, BodyShape.Monster, rig, true, SurgeEffect.Frost);
+            // Le combat : il fonce gueule ouverte, plonge sous la banquise, puis se débat dans les éclats de glace.
             beast.ConfigureFight(new[]
             {
-                new LegendPhase(FightStyle.Rusher, new QteDifficulty(2.0f, 0.12f, 7, 2), "Il charge et cisaille l'eau de sa mâchoire !"),
+                new LegendPhase(FightStyle.Rusher, new QteDifficulty(2.0f, 0.12f, 7, 2), "Il se réveille et fonce, la gueule pleine de glace !"),
                 new LegendPhase(FightStyle.Heavy, new QteDifficulty(2.4f, 0.11f, 7, 2), "Il plonge sous la banquise, la glace craque au-dessus de lui !"),
                 new LegendPhase(FightStyle.Nervous, new QteDifficulty(2.6f, 0.10f, 8, 1), "Il se débat et fait voler des éclats de glace !"),
             }, 3500);

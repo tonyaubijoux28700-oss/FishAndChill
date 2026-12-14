@@ -12,5 +12,7 @@ namespace FishAndChill.Collection
         Mud,
         /// <summary>Un coup de crocs : l'écran vire au rouge et deux griffures le déchirent (Ipupiara).</summary>
         Bite,
+        /// <summary>Le givre gagne l'écran depuis les bords, puis éclate en morceaux (Skalugsuak).</summary>
+        Frost,
     }
 }
