@@ -17,7 +17,7 @@ namespace FishAndChill.Editor
         {
             "leedsichthys-problematicus", "xiphactinus-audax", "otodus-megalodon", "helicoprion-bessonowi", "redlichia-chinensis",
             "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "stupendemys-geographica", "dactylioceras-commune",
-            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId, DunkleosteusId, EndocerasId, HallucigeniaId, NipponitesId, AquilolamnaId, ProteroctopusId, RolfosteusId,
+            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId, DunkleosteusId, EndocerasId, HallucigeniaId, NipponitesId, AquilolamnaId, ProteroctopusId, RolfosteusId, PalaeophisId,
         };
 
         /// <summary>Nombre de morceaux de fossile à trouver pour reconstituer l'espèce.</summary>
@@ -129,6 +129,8 @@ namespace FishAndChill.Editor
                 case AquilolamnaId: return Aquilolamna();
                 case ProteroctopusId: return Proteroctopus();
                 case RolfosteusId: return Rolfosteus();
+                case PalaeophisId: return Palaeophis();
+                case OnchopristisId: return Onchopristis();
                 default: return null;
             }
         }
@@ -1854,6 +1856,8 @@ namespace FishAndChill.Editor
             else if (id == NipponitesId) slab = NipponitesSlab();
             else if (id == AquilolamnaId) slab = AquilolamnaSlab();
             else if (id == RolfosteusId) slab = RolfosteusSlab();
+            else if (id == PalaeophisId) slab = PalaeophisSlab();
+            else if (id == OnchopristisId) slab = OnchopristisSlab();
             else if (fish != null) slab = FishSlab(fish);
             else
             {

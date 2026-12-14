@@ -29,19 +29,28 @@ namespace FishAndChill.Editor
         private static readonly Dictionary<string, Shape> Shapes = new Dictionary<string, Shape>
         {
             ["anomalocaris-canadensis"] = new Shape { Eyes = new[] { new Vector2(191, 75), new Vector2(157, 146) }, Iris = Black, EyeSize = 2.6f, Warp = 0.7f },
+            ["aquilolamna-milarcae"] = new Shape { Eyes = new[] { new Vector2(313, 121) }, Iris = C(0.86f, 0.70f, 0.34f), EyeSize = 1.2f },
             ["basilosaurus-isis"] = new Shape { Eyes = new[] { new Vector2(314, 43) }, Iris = C(0.62f, 0.38f, 0.20f), Snout = 0.87f, EyeSize = 0.9f },
             ["cephalaspis-lyelli"] = new Shape { Eyes = new[] { new Vector2(234, 85), new Vector2(223, 100) }, Iris = C(0.42f, 0.48f, 0.68f), EyeSize = 1.1f, Warp = 0.7f },
             ["dactylioceras-commune"] = new Shape { Eyes = new[] { new Vector2(84, 100) }, Iris = C(0.94f, 0.68f, 0.20f), EyeSize = 2f, Warp = 0f, Snout = 0.48f },
+            ["dunkleosteus-terrelli"] = new Shape { Eyes = new[] { new Vector2(295, 58) }, Iris = C(0.66f, 0.60f, 0.40f), EyeSize = 1.2f },
+            ["endoceras-proteiforme"] = new Shape { Eyes = new[] { new Vector2(225, 98) }, Iris = C(0.92f, 0.68f, 0.28f), EyeSize = 1.5f, Warp = 0.8f, Snout = 0.8f },
             ["futabasaurus-suzukii"] = new Shape { Eyes = new[] { new Vector2(340, 18) }, Iris = C(0.40f, 0.86f, 0.84f), Neck = new Vector2(0.44f, 0.80f), EyeSize = 0.9f },
+            ["hallucigenia-sparsa"] = new Shape { Eyes = new[] { new Vector2(289, 142) }, Iris = C(0.60f, 0.34f, 0.24f), EyeSize = 1f },
             ["helicoprion-bessonowi"] = new Shape { Eyes = new[] { new Vector2(220, 53) }, Iris = C(0.40f, 0.62f, 0.66f), Snout = 0.88f },
             ["kronosaurus-queenslandicus"] = new Shape { Eyes = new[] { new Vector2(268, 75) }, Iris = C(0.96f, 0.80f, 0.24f), Snout = 0.84f },
             ["leedsichthys-problematicus"] = new Shape { Eyes = new[] { new Vector2(229, 47) }, Iris = C(0.72f, 0.58f, 0.34f) },
             ["mawsonia-gigas"] = new Shape { Eyes = new[] { new Vector2(266, 78) }, Iris = C(0.74f, 0.76f, 0.34f), EyeSize = 1.1f },
             ["mesosaurus-tenuidens"] = new Shape { Eyes = new[] { new Vector2(259, 91) }, Iris = C(0.98f, 0.76f, 0.26f), Snout = 0.85f },
+            ["nipponites-mirabilis"] = new Shape { Eyes = new[] { new Vector2(199, 157) }, Iris = C(0.92f, 0.66f, 0.26f), EyeSize = 1.6f, Warp = 0f, Snout = 0.72f },
+            ["onchopristis-numida"] = new Shape { Eyes = new[] { new Vector2(236, 76) }, Iris = C(0.90f, 0.72f, 0.30f), EyeSize = 1.2f, Snout = 0.7f },
             ["otodus-megalodon"] = new Shape { Eyes = new[] { new Vector2(272, 41) }, Iris = C(0.34f, 0.40f, 0.48f) },
+            ["palaeophis-colossaeus"] = new Shape { Eyes = new[] { new Vector2(344, 37) }, Iris = C(0.94f, 0.74f, 0.26f), EyeSize = 1.1f },
+            ["proteroctopus-ribeti"] = new Shape { Eyes = new[] { new Vector2(157, 78) }, Iris = C(0.56f, 0.72f, 0.28f), EyeSize = 2f, Warp = 0.5f, Snout = 0.64f },
             ["pterygotus-anglicus"] = new Shape { Eyes = new[] { new Vector2(60, 37), new Vector2(94, 37) }, Iris = C(0.66f, 0.30f, 0.16f), HeadUp = true, EyeSize = 1.8f },
             ["purussaurus-brasiliensis"] = new Shape { Eyes = new[] { new Vector2(275, 8) }, Iris = C(0.98f, 0.80f, 0.26f), Snout = 0.86f, EyeSize = 0.9f },
             ["redlichia-chinensis"] = new Shape { Eyes = new[] { new Vector2(46, 44), new Vector2(86, 44) }, Iris = C(0.50f, 0.56f, 0.70f), HeadUp = true, EyeSize = 2f, Warp = 0.8f },
+            ["rolfosteus-canningensis"] = new Shape { Eyes = new[] { new Vector2(260, 55) }, Iris = C(0.90f, 0.66f, 0.26f), EyeSize = 1.3f, Snout = 0.82f },
             ["stenopterygius-quadriscissus"] = new Shape { Eyes = new[] { new Vector2(249, 46) }, Iris = C(0.66f, 0.42f, 0.22f), Snout = 0.82f, EyeSize = 1.1f },
             ["stethacanthus-altonensis"] = new Shape { Eyes = new[] { new Vector2(292, 69) }, Iris = C(0.72f, 0.84f, 0.60f) },
             ["stupendemys-geographica"] = new Shape { Eyes = new[] { new Vector2(238, 84) }, Iris = C(0.80f, 0.62f, 0.28f), Warp = 0.9f, EyeSize = 0.9f },
@@ -60,10 +69,10 @@ namespace FishAndChill.Editor
         public static Color[,] Draw(string id, Color[,] adult, float youth, int maxWidth, int maxHeight, out YoungShape motion)
         {
             motion = null;
-            if (youth <= 0f || !Shapes.TryGetValue(id, out Shape shape))
-            {
-                return NurseryArt.Shrink(adult, maxWidth, maxHeight);
-            }
+            if (youth <= 0f) return NurseryArt.Shrink(adult, maxWidth, maxHeight);
+
+            // Sans réglage, le petit ne pourrait pas être animé dans son bassin.
+            if (!Shapes.TryGetValue(id, out Shape shape)) throw new System.ArgumentException($"Pas de réglage de bébé pour « {id} » : à ajouter dans BabyArt.Shapes.");
 
             Color[,] src = NurseryArt.Trim(adult);
             if (shape.HeadUp) src = TurnHeadRight(src);

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46baf115360ae02469079171ab8542ae, type: 3}
+  m_Name: palaeophis-colossaeus
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.PrehistoricSpecies
+  _id: palaeophis-colossaeus
+  _displayName: Palaeophis
+  _scientificName: Palaeophis colossaeus
+  _zoneId: Maldives
+  _period: "\xC9oc\xE8ne"
+  _ageMillionYears: 50
+  _sizeRangeCm: {x: 800, y: 1200}
+  _feminine: 0
+  _taste: 2
+  _habitat: {fileID: 11400000, guid: 5c68cdfc90f984946a9a4dab2e320523, type: 2}
+  _bottomDweller: 0
+  _description: "Un serpent de mer long comme un autobus ! On le conna\xEEt surtout par ses vert\xE8bres, retrouv\xE9es en plein Sahara, l\xE0 o\xF9 il y avait une mer."
+  _sprite: {fileID: 21300000, guid: 296e29af114c15e40a1c0728967f4f19, type: 3}
+  _rig: {fileID: 11400000, guid: 9545187de39af19408856f2a1541497d, type: 2}
+  _imprint: {fileID: 21300000, guid: 63d15866862f85a4c8be0d08bc2d5649, type: 3}
+  _pieces:
+  - {fileID: 21300000, guid: 5694efd7f964603499354ceec68536c1, type: 3}
+  - {fileID: 21300000, guid: c8b4a6c3c59aef0418d63a9d5b1314b7, type: 3}
+  - {fileID: 21300000, guid: db5c099aec5433e4d96a6e54e20ebf92, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 063f011e7f28c98429be741f8a48d830, type: 3}
+  - {fileID: 21300000, guid: 971d03f619e51b14fb2fc80fc2889eb0, type: 3}
+  _small:
+  - {fileID: 21300000, guid: e63e5229f654d564d978ef6e459d6b3f, type: 3}
+  - {fileID: 21300000, guid: 2a289ac7f42e6124782c79712e0f64cc, type: 3}
+  - {fileID: 21300000, guid: b3d615d5b5ab41146972eeb9ff0c1f05, type: 3}
+  _smallFossil: {fileID: 21300000, guid: e1a301a7573aa4048b60d034057d2fce, type: 3}

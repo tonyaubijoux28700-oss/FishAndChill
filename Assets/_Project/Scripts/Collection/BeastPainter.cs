@@ -16,6 +16,10 @@ namespace FishAndChill.Collection
         private readonly Color _ink;
         private readonly float _inkForce;
         private readonly Color32[] _work;
+        // Seulement pour un corps de serpent : sa courbe dans le dessin, celle de la pose, et l'image avant de la courber.
+        private readonly SerpentCurve _rest;
+        private readonly SerpentCurve _bent;
+        private readonly Color32[] _straight;
         private readonly int[] _dy;
         private readonly int[] _dx;
         private int _high;
@@ -42,6 +46,10 @@ namespace FishAndChill.Collection
             _work = new Color32[Width * Height];
             _dx = new int[Width];
             _dy = new int[Width];
+            if (wave.Coil <= 0f) return;
+            _rest = new SerpentCurve(wave);
+            _bent = new SerpentCurve(wave);
+            _straight = new Color32[_work.Length];
         }
 
         public void Paint(BeastPose pose)
@@ -74,7 +82,39 @@ namespace FishAndChill.Collection
                 else Draw(part, pose, 0f, false);
             }
 
+            if (_rest != null) Bend(pose);
             Outline();
+        }
+
+        /// <summary>Repose le corps dessiné sur la vague de cette pose : chaque point garde sa place le long du serpent.</summary>
+        private void Bend(BeastPose pose)
+        {
+            _bent.Set(pose.Swim, pose.Effort);
+            Array.Copy(_work, _straight, _work.Length);
+            Array.Clear(_work, 0, _work.Length);
+            _left = 1;
+            _right = Width - 2;
+            _low = Height;
+            _top = 0;
+            int last = Mathf.Min(Width - 1, Mathf.CeilToInt(_wave.Center) + Margin + 16);
+            for (int x = 1; x < last; x++)
+            {
+                float girth = _wave.Center - (x - Margin) > SerpentCurve.Neck ? _wave.Girth * 0.45f : _wave.Girth, foot = x - Margin;
+                float spine = _bent.Height(x - Margin, out float slope) + Margin, reach = girth * Mathf.Sqrt(1f + slope * slope);
+                int y0 = Mathf.Max(1, Mathf.FloorToInt(spine - reach)), y1 = Mathf.Min(Height - 1, Mathf.CeilToInt(spine + reach));
+                for (int y = y0; y < y1; y++)
+                {
+                    _bent.ToBody(x - Margin, y - Margin, ref foot, y == y0 ? 6 : 1, out float along, out float off);
+                    Vector2 from = _rest.ToImage(along, off);
+                    int sx = Round(from.x) + Margin, sy = Round(from.y) + Margin;
+                    if (sx < 0 || sy < 0 || sx >= Width || sy >= Height) continue;
+                    Color32 pixel = _straight[sy * Width + sx];
+                    if (pixel.a == 0) continue;
+                    _work[y * Width + x] = pixel;
+                    _low = Mathf.Min(_low, y);
+                    _top = Mathf.Max(_top, y);
+                }
+            }
         }
 
         /// <summary>L'angle d'un membre à une distance de son attache (radians).</summary>
@@ -102,6 +142,12 @@ namespace FishAndChill.Collection
                 }
 
                 break;
+            }
+
+            if (_rest != null)
+            {
+                _rest.ToBody(point.x, point.y, out float along, out float off);
+                return _bent.ToImage(along, off);
             }
 
             int column = Mathf.Clamp(Mathf.FloorToInt(point.x) + Margin, 0, Width - 1);

@@ -265,6 +265,11 @@ MonoBehaviour:
     Head: 1.5
     Lag: 2.4
     Squeeze: 5
+    Coil: 0
+    Period: 0
+    Axis: 0
+    Phase: 0
+    Girth: 0
   _ink: {r: 0.12, g: 0.12, b: 0.1, a: 1}
   _inkForce: 0.45
   _young:

@@ -87,6 +87,9 @@
   (`Collection/BeastRig`). En jeu : `UI/BeastImage` (15 images par seconde) assemble avec `Collection/BeastPainter` (testé) dans la pose de
   `Collection/BeastMotion` (nage, élan, respiration, clignements et regards au hasard, gueule ouverte sur demande). Bébé et jeune :
   `YoungPainter` rejoue sur l'adulte animé la déformation de `BabyArt` (`YoungShape`) et pose leurs gros yeux par-dessus.
+  Toute nouvelle bête doit avoir sa ligne dans `BabyArt.Shapes` (place de l'oeil, couleur, museau), sinon la génération s'arrête.
+  Un corps de serpent (`BodyWave.Coil` > 0, Palaeophis) est posé sur une vague qui descend de la tête à la queue sans changer sa
+  longueur : `Collection/SerpentCurve` (testé), appliquée par `BeastPainter.Bend` après l'assemblage des pièces.
 - Valeurs en français, sans souci des accents : Rarete (commune, peu commune, rare, épique, légendaire), Nature
   (poisson, crustacé, reptile, amphibien, céphalopode, mollusque, échinoderme, cnidaire ou méduse, ver, limule), Forme (ombre sous l'eau : poisson, crabe, langouste, tortue,
   grenouille, poulpe, calmar ou seiche, raie ; un céphalopode sans forme est un poulpe),

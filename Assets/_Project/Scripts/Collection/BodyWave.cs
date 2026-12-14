@@ -13,5 +13,15 @@ namespace FishAndChill.Collection
         public float Lag;
         /// <summary>Recul de la queue vers le corps quand elle bat vers nous (pixels).</summary>
         public float Squeeze;
+
+        /// <summary>Corps de serpent (<see cref="SerpentCurve"/>) : hauteur de la vague qui descend de la tête à la queue ; 0 pour les autres
+        /// bêtes. <see cref="Center"/> est alors le museau.</summary>
+        public float Coil;
+        /// <summary>Longueur d'une vague, hauteur de la ligne de nage, et point de départ de la vague dans le dessin (radians).</summary>
+        public float Period;
+        public float Axis;
+        public float Phase;
+        /// <summary>Jusqu'où le dessin s'écarte de l'échine, gueule ouverte comprise.</summary>
+        public float Girth;
     }
 }
