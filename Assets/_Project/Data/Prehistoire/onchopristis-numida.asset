@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46baf115360ae02469079171ab8542ae, type: 3}
+  m_Name: onchopristis-numida
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.PrehistoricSpecies
+  _id: onchopristis-numida
+  _displayName: Onchopristis
+  _scientificName: Onchopristis numida
+  _zoneId: CoteDesSquelettes
+  _period: "Cr\xE9tac\xE9"
+  _ageMillionYears: 95
+  _sizeRangeCm: {x: 300, y: 450}
+  _feminine: 0
+  _taste: 1
+  _habitat: {fileID: 11400000, guid: 453aaed14521bc94c8a3678985eefec5, type: 2}
+  _bottomDweller: 0
+  _description: "Un g\xE9ant des fleuves d'Afrique au nez en scie. Le Spinosaure en mangeait : on a trouv\xE9 une de ses \xE9pines coinc\xE9e dans une m\xE2choire !"
+  _sprite: {fileID: 21300000, guid: 518862644761e0441ab76ee37b0b03ff, type: 3}
+  _rig: {fileID: 11400000, guid: 5ded35c6adf0a3c4bad6b3f873d46b4e, type: 2}
+  _imprint: {fileID: 21300000, guid: 3bbeeb7d27e199946857807742a654a5, type: 3}
+  _pieces:
+  - {fileID: 21300000, guid: ab5da1ec854f9814bb954f9d90c46d2a, type: 3}
+  - {fileID: 21300000, guid: e7507950560e12942b30d531eeb41ea9, type: 3}
+  - {fileID: 21300000, guid: feba593926796e24b905687053146e18, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: e1b1531bfb7ba144d825648553abb164, type: 3}
+  - {fileID: 21300000, guid: 0533c56290495b949b6afb03573d2ec2, type: 3}
+  _small:
+  - {fileID: 21300000, guid: c2476daa2b67d7e4591f0dd0385ca281, type: 3}
+  - {fileID: 21300000, guid: 6bf4ee5214dbd1944908b32db17b093b, type: 3}
+  - {fileID: 21300000, guid: 900a1eabcaadac7459bf7ec6f1d7aed5, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 9b0a7eddadbc0b14d8cd2888f02a4263, type: 3}

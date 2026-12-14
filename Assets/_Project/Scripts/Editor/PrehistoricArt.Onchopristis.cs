@@ -7,7 +7,7 @@ namespace FishAndChill.Editor
 {
     /// <summary>
     /// L'Onchopristis, poisson-scie géant des fleuves du Crétacé, vu d'un peu au-dessus : une longue scie aux dents en harpon, un
-    /// corps aplati brun et bleu-vert, trois rangées d'épines blanches sur le dos, de larges nageoires et deux ailerons sur la queue.
+    /// corps aplati tout en bruns, trois rangées d'épines blanches sur le dos, de larges nageoires et deux ailerons sur la queue.
     /// </summary>
     public static partial class PrehistoricArt
     {
@@ -15,12 +15,12 @@ namespace FishAndChill.Editor
         private const int OnchoWidth = 376;
         private const int OnchoHeight = 180;
 
-        private static readonly Color OnchoBrown = C(134, 110, 82);
-        private static readonly Color OnchoTeal = C(94, 124, 122);
-        private static readonly Color OnchoDeep = C(48, 64, 68);
-        private static readonly Color OnchoPale = C(178, 174, 168);
+        private static readonly Color OnchoBrown = C(142, 112, 76);
+        private static readonly Color OnchoUmber = C(112, 84, 56);
+        private static readonly Color OnchoDeep = C(66, 46, 30);
+        private static readonly Color OnchoPale = C(182, 152, 110);
         private static readonly Color OnchoIvory = C(236, 226, 204);
-        private static readonly Color OnchoInk = C(22, 26, 30);
+        private static readonly Color OnchoInk = C(30, 20, 14);
 
         // Du front à la queue : position et demi-largeur.
         private static readonly Vector3[] OnchoSpine =
@@ -77,7 +77,7 @@ namespace FishAndChill.Editor
         // Les nageoires
         // =====================================================================
 
-        /// <summary>Une nageoire bleu-vert marbrée, rosée vers la pointe et le bord de fuite ; <paramref name="melt"/> la fond dans le corps.</summary>
+        /// <summary>Une nageoire brune marbrée, plus sombre vers la pointe et le bord de fuite ; <paramref name="melt"/> la fond dans le corps.</summary>
         private static void OnchoFin(Color[,] p, Vector2[] outline, Vector2 root, float dim, float melt)
         {
             var closed = new Vector2[outline.Length + 1];
@@ -94,9 +94,9 @@ namespace FishAndChill.Editor
                 float edge = AquiNearest(shape, q, out _), t = Vector2.Distance(q, root) / reach;
                 float grain = Mathf.PerlinNoise(x * 0.3f + 6f, y * 0.3f) - 0.5f, cloud = Mathf.PerlinNoise(x * 0.08f + 2f, y * 0.08f + 33f) - 0.5f;
                 float spot = Mathf.PerlinNoise(x * 0.19f + 40f, y * 0.19f);
-                Color c = Color.Lerp(OnchoTeal, OnchoDeep, Mathf.Clamp01(0.2f + cloud * 1.3f));
+                Color c = Color.Lerp(OnchoUmber, OnchoDeep, Mathf.Clamp01(0.2f + cloud * 1.3f));
                 if (spot > 0.62f) c = Color.Lerp(c, OnchoPale, Mathf.InverseLerp(0.62f, 0.8f, spot) * 0.5f);
-                c = Color.Lerp(c, C(170, 138, 146), Mathf.InverseLerp(0.72f, 1.04f, t + cloud * 0.4f) * 0.6f);
+                c = Color.Lerp(c, C(72, 50, 34), Mathf.InverseLerp(0.72f, 1.04f, t + cloud * 0.4f) * 0.6f);
                 float ray = Mathf.Repeat(Mathf.Atan2(q.y - root.y, q.x - root.x) * 20f + grain * 0.35f, 1f), light = 1f + grain * 0.2f;
                 if (t > 0.42f) light += ray < 0.26f ? -0.12f : ray < 0.5f ? 0.06f : 0f;
                 bool over = melt > 0f && p[x, y].a > 0.5f;
@@ -136,13 +136,13 @@ namespace FishAndChill.Editor
 
         private static Color OnchoSkin(float x, float y, float u, float cloud, float grain)
         {
-            // Large bande brune au milieu, flancs bleu-vert, lisière pâle en bas.
+            // Large bande brune au milieu, flancs plus sombres, lisière pâle en bas.
             float h = Mathf.Abs(u - 0.12f) + cloud * 0.5f + grain * 0.16f;
-            Color c = Color.Lerp(OnchoBrown, OnchoTeal, Mathf.InverseLerp(0.38f, 0.66f, h));
+            Color c = Color.Lerp(OnchoBrown, OnchoUmber, Mathf.InverseLerp(0.38f, 0.66f, h));
             float spot = Mathf.PerlinNoise(x * 0.17f + 60f, y * 0.17f + 8f);
             if (spot > 0.63f) c = Color.Lerp(c, OnchoPale, Mathf.InverseLerp(0.63f, 0.8f, spot) * 0.4f);
             else if (spot < 0.34f) c = Color.Lerp(c, OnchoDeep, Mathf.InverseLerp(0.34f, 0.2f, spot) * 0.6f);
-            if (u < -0.7f) c = Color.Lerp(c, C(164, 154, 164), Mathf.InverseLerp(-0.7f, -0.95f, u) * 0.7f);
+            if (u < -0.7f) c = Color.Lerp(c, C(190, 164, 124), Mathf.InverseLerp(-0.7f, -0.95f, u) * 0.7f);
             return c;
         }
 
@@ -174,7 +174,7 @@ namespace FishAndChill.Editor
                 Vector2 q = N(227, 84) + new Vector2(-2.4f * Mathf.Sin(k * Mathf.PI), Mathf.Lerp(-3f, 3f, k));
                 Dot(p, q, OnchoInk);
                 Dot(p, q + N(1, 0), Darker(OnchoDeep, 0.8f));
-                Dot(p, q + N(-1, 0), Shade(OnchoTeal, 1.24f));
+                Dot(p, q + N(-1, 0), Shade(OnchoUmber, 1.24f));
             }
 
             for (int i = 0; i < 9; i++) Dot(p, N(246 + i * 3, 88 + i * 5 % 11), Darker(OnchoBrown, 0.6f));
