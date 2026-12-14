@@ -8,5 +8,7 @@ namespace FishAndChill.Collection
         Lightning,
         /// <summary>Un nuage d'encre noire qui envahit l'écran, puis se déchire (le Kraken).</summary>
         Ink,
+        /// <summary>Un coup de pince qui secoue l'écran et soulève la vase du fond (Bramafan).</summary>
+        Mud,
     }
 }

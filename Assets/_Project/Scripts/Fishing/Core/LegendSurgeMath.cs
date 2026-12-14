@@ -11,6 +11,9 @@ namespace FishAndChill.Fishing
         /// <summary>Durée du surgissement ; la jauge attend pendant ce temps.</summary>
         public const float Seconds = 2.3f;
 
+        /// <summary>L'instant où la gueule (ou la pince) claque.</summary>
+        public const float Snap = 0.54f;
+
         /// <summary>Place d'un bord à l'autre : -1 hors de l'écran à gauche, 0 au milieu, 1 hors de l'écran à droite.</summary>
         public static float Across(float t)
         {

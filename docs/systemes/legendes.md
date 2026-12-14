@@ -86,9 +86,10 @@
   `Fishing/LegendVictoryCard` (la bête en grand, rayons dorés, confettis), le remous disparaît. Par script :
   `FishingController.DebugWinLegendPhase()`. Trophée à l'aquarium et légende dans le carnet : reportés (idée pas encore choisie).
 - **Deuxième légende : Bramafan**, écrevisse titan de 380 cm du **Lac d'Annecy** (espèce de base l'écrevisse signal ;
-  « qui crie famine » en patois savoyard), même fonctionnement que Tuna de bout en bout. Dessin `Editor/LakeCrayfishArt`
-  → `Art/Legendes/Bramafan.png` (vue de dessus : armure fissurée couverte de vase, galets et moules, pince-marteau et
-  pince-cisaille, tache claire de l'écrevisse signal qui luit, grappes d'yeux, antenne arrachée, œufs qui luisent).
+  « qui crie famine » en patois savoyard), même fonctionnement que Tuna de bout en bout. Dessin `Editor/BramafanArt`
+  (470×290) → `Art/Legendes/Bramafan.png` et ses pièces animées : de profil, dressé sur ses pattes, armure de bronze sombre fendue et
+  verdie par les algues, moules sur le dos, oeil bleu glacé à facettes sous une arcade, deux pinces énormes à dents rondes marquées de
+  la tache claire de l'écrevisse signal, queue repliée en éventail.
   Silhouette sous l'eau `BodyShape.Crayfish` (`FishShadowSprites.Crayfish` : pinces qui claquent, pattes qui marchent).
   Artefact **Médaillon des palafittes** (`Editor/MedallionArt`, même cadre 48×64 que l'idole : pendentif de bronze
   verdi, bord perlé, pinces gravées en spirale autour d'une ambre ; 4 quartiers dentelés, haut puis sens horaire).
@@ -212,16 +213,18 @@
 
 ## Légendes animées
 
-Refonte des dessins en cours, une légende à la fois (Tuna et le Kraken faits le 2026-12-14). Une légende redessinée est découpée en pièces
+Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken et Bramafan faits le 2026-12-14). Une légende redessinée est découpée en pièces
 comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/Legendes/<Nom>_Pieces.png` et
 `Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
 
 - **Elle surgit pendant le combat** (`Fishing/LegendSurge`, trajectoire `LegendSurgeMath`, testée) : au début de chaque phase,
   elle traverse l'écran en grand (2,3 s), ralentit au milieu gueule ouverte (avec l'effet `SurgeEffect` de sa fiche : éclair blanc pour
-  Tuna ; pour le Kraken, nuage d'encre `InkCloud` qui noie l'écran puis se déchire avant que la jauge reparte), son cri écrit à l'opposé de la jauge, puis
+  Tuna ; pour le Kraken, nuage d'encre `SurgeCloud` qui noie l'écran puis se déchire avant que la jauge reparte ;
+  pour Bramafan, coup de pince qui secoue l'écran et soulève la vase du fond avec une volée de cailloux, même `SurgeCloud`), son cri écrit à l'opposé de la jauge, puis
   replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
 - Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
 - `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).
+- `BeastPart.Carrier` / `Carry` : mâchoire portée par un membre raide (le doigt de la pince au bout du bras de Bramafan).
 - Mouvement `BeastMove.Spark` : pièce qui n'apparaît qu'un instant à chaque battement. Pour Tuna (`TunaArt`, 452×216), les veines
   s'allument de la queue à la tête et des arcs claquent entre ses crocs et autour du corps ; tout est allumé sur le dessin fixe.
 

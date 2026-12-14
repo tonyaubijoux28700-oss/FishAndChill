@@ -1,0 +1,569 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: Bramafan_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 2d5611b41a8045d409ffaf4a216da4ff, type: 3}
+  _parts:
+  - Name: Antenne du fond
+    Area:
+      x: 321
+      y: 169
+      width: 127
+      height: 26
+    Move: 1
+    Pivot: {x: 322, y: 172}
+    Amount: 7
+    Rate: 1
+    Phase: 2
+    Flex: 1
+    Lag: 1.4
+    Length: 130
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Patte du fond 1
+    Area:
+      x: 266
+      y: 29
+      width: 63
+      height: 103
+    Move: 1
+    Pivot: {x: 272, y: 124}
+    Amount: 10
+    Rate: 1
+    Phase: 1.9
+    Flex: 0.8
+    Lag: 0.5
+    Length: 108.40664
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Patte du fond 2
+    Area:
+      x: 241
+      y: 24
+      width: 38
+      height: 101
+    Move: 1
+    Pivot: {x: 250, y: 120}
+    Amount: 10
+    Rate: 1
+    Phase: 3.8
+    Flex: 0.8
+    Lag: 0.5
+    Length: 99.458534
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Patte du fond 3
+    Area:
+      x: 212
+      y: 24
+      width: 26
+      height: 94
+    Move: 1
+    Pivot: {x: 228, y: 116}
+    Amount: 10
+    Rate: 1
+    Phase: 5.7
+    Flex: 0.8
+    Lag: 0.5
+    Length: 92.541885
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Patte du fond 4
+    Area:
+      x: 164
+      y: 30
+      width: 49
+      height: 94
+    Move: 1
+    Pivot: {x: 204, y: 118}
+    Amount: 10
+    Rate: 1
+    Phase: 7.6
+    Flex: 0.8
+    Lag: 0.5
+    Length: 95.85406
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Pince du fond
+    Area:
+      x: 279
+      y: 150
+      width: 158
+      height: 98
+    Move: 1
+    Pivot: {x: 288, y: 158}
+    Amount: 8
+    Rate: 1
+    Phase: 2
+    Flex: 0
+    Lag: 0
+    Length: 150
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Doigt du fond
+    Area:
+      x: 367
+      y: 227
+      width: 65
+      height: 41
+    Move: 3
+    Pivot: {x: 378.6675, y: 235.74037}
+    Amount: 32
+    Rate: 1
+    Phase: 2
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: -20
+    Soft: 0
+    Carrier: {x: 288, y: 158}
+    Carry: 8
+  - Name: Tache du fond
+    Area:
+      x: 369
+      y: 225
+      width: 20
+      height: 22
+    Move: 1
+    Pivot: {x: 288, y: 158}
+    Amount: 8
+    Rate: 1
+    Phase: 2
+    Flex: 0
+    Lag: 0
+    Length: 150
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Queue
+    Area:
+      x: 0
+      y: 35
+      width: 200
+      height: 174
+    Move: 1
+    Pivot: {x: 182, y: 150}
+    Amount: 8
+    Rate: 1
+    Phase: 1
+    Flex: 1
+    Lag: 0.9
+    Length: 150
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Patte 1
+    Area:
+      x: 142
+      y: 16
+      width: 69
+      height: 108
+    Move: 1
+    Pivot: {x: 204, y: 116}
+    Amount: 10
+    Rate: 1
+    Phase: 11.4
+    Flex: 0.8
+    Lag: 0.5
+    Length: 116.61904
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Patte 2
+    Area:
+      x: 192
+      y: 10
+      width: 42
+      height: 106
+    Move: 1
+    Pivot: {x: 224, y: 112}
+    Amount: 10
+    Rate: 1
+    Phase: 13.3
+    Flex: 0.8
+    Lag: 0.5
+    Length: 106.320274
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Patte 3
+    Area:
+      x: 237
+      y: 8
+      width: 24
+      height: 106
+    Move: 1
+    Pivot: {x: 246, y: 112}
+    Amount: 10
+    Rate: 1
+    Phase: 15.2
+    Flex: 0.8
+    Lag: 0.5
+    Length: 104.172935
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Patte 4
+    Area:
+      x: 260
+      y: 12
+      width: 49
+      height: 112
+    Move: 1
+    Pivot: {x: 268, y: 118}
+    Amount: 10
+    Rate: 1
+    Phase: 17.1
+    Flex: 0.8
+    Lag: 0.5
+    Length: 112.60551
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "M\xE2choire 3"
+    Area:
+      x: 298
+      y: 116
+      width: 34
+      height: 38
+    Move: 1
+    Pivot: {x: 300, y: 146}
+    Amount: 7
+    Rate: 2
+    Phase: 4
+    Flex: 0.5
+    Lag: 0.5
+    Length: 44
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "M\xE2choire 2"
+    Area:
+      x: 290
+      y: 110
+      width: 35
+      height: 39
+    Move: 1
+    Pivot: {x: 293, y: 142}
+    Amount: 7
+    Rate: 2
+    Phase: 2
+    Flex: 0.5
+    Lag: 0.5
+    Length: 44
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "M\xE2choire 1"
+    Area:
+      x: 283
+      y: 104
+      width: 35
+      height: 41
+    Move: 1
+    Pivot: {x: 286, y: 138}
+    Amount: 7
+    Rate: 2
+    Phase: 0
+    Flex: 0.5
+    Lag: 0.5
+    Length: 44
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Carapace
+    Area:
+      x: 168
+      y: 104
+      width: 180
+      height: 109
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Algues 1
+    Area:
+      x: 215
+      y: 76
+      width: 19
+      height: 31
+    Move: 1
+    Pivot: {x: 224, y: 106}
+    Amount: 14
+    Rate: 2
+    Phase: 3
+    Flex: 0.9
+    Lag: 1.6
+    Length: 34
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Algues 2
+    Area:
+      x: 177
+      y: 87
+      width: 20
+      height: 26
+    Move: 1
+    Pivot: {x: 186, y: 112}
+    Amount: 14
+    Rate: 2
+    Phase: 7
+    Flex: 0.9
+    Lag: 1.6
+    Length: 26
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Oeil
+    Area:
+      x: 299
+      y: 151
+      width: 31
+      height: 25
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Pupille
+    Area:
+      x: 312
+      y: 155
+      width: 8
+      height: 17
+    Move: 4
+    Pivot: {x: 317, y: 163}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 305
+      y: 151
+      width: 25
+      height: 25
+    Move: 5
+    Pivot: {x: 317, y: 163}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Arcade
+    Area:
+      x: 294
+      y: 171
+      width: 50
+      height: 16
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Socle de l'antenne
+    Area:
+      x: 309
+      y: 139
+      width: 30
+      height: 20
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Antenne
+    Area:
+      x: 203
+      y: 148
+      width: 145
+      height: 142
+    Move: 1
+    Pivot: {x: 336, y: 150}
+    Amount: 11
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 1.8
+    Length: 200
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: 'Pince '
+    Area:
+      x: 275
+      y: 67
+      width: 194
+      height: 78
+    Move: 1
+    Pivot: {x: 286, y: 136}
+    Amount: 8
+    Rate: 1
+    Phase: 4
+    Flex: 0
+    Lag: 0
+    Length: 150
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: 'Doigt '
+    Area:
+      x: 384
+      y: 113
+      width: 84
+      height: 44
+    Move: 3
+    Pivot: {x: 397.49582, y: 125.26648}
+    Amount: 36
+    Rate: 1
+    Phase: 4
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: -24
+    Soft: 0
+    Carrier: {x: 286, y: 136}
+    Carry: 8
+  - Name: 'Tache '
+    Area:
+      x: 385
+      y: 112
+      width: 26
+      height: 27
+    Move: 1
+    Pivot: {x: 286, y: 136}
+    Amount: 8
+    Rate: 1
+    Phase: 4
+    Flex: 0
+    Lag: 0
+    Length: 150
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  _places:
+  - {x: 214, y: 381}
+  - {x: 315, y: 174}
+  - {x: 378, y: 174}
+  - {x: 158, y: 283}
+  - {x: 184, y: 283}
+  - {x: 0, y: 283}
+  - {x: 0, y: 381}
+  - {x: 417, y: 381}
+  - {x: 0, y: 0}
+  - {x: 180, y: 174}
+  - {x: 249, y: 174}
+  - {x: 291, y: 174}
+  - {x: 345, y: 0}
+  - {x: 135, y: 381}
+  - {x: 100, y: 381}
+  - {x: 65, y: 381}
+  - {x: 0, y: 174}
+  - {x: 169, y: 381}
+  - {x: 341, y: 381}
+  - {x: 361, y: 381}
+  - {x: 467, y: 381}
+  - {x: 392, y: 381}
+  - {x: 0, y: 422}
+  - {x: 437, y: 381}
+  - {x: 200, y: 0}
+  - {x: 233, y: 283}
+  - {x: 427, y: 283}
+  - {x: 188, y: 381}
+  _size: {x: 470, y: 290}
+  _frame:
+    x: 0
+    y: 7
+    width: 470
+    height: 283
+  _wave:
+    Center: 240
+    Tail: 3
+    Head: 5
+    Lag: 1
+    Squeeze: 0
+    Coil: 0
+    Period: 0
+    Axis: 0
+    Phase: 0
+    Girth: 0
+  _ink: {r: 0.039215688, g: 0.03137255, b: 0.043137256, a: 1}
+  _inkForce: 0.62
+  _young: []

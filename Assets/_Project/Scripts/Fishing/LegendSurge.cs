@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using FishAndChill.Collection;
 using FishAndChill.UI;
+using FishAndChill.World;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,9 +27,10 @@ namespace FishAndChill.Fishing
         private readonly RawImage _inkImage;
         private readonly Texture2D _inkPicture;
         private SurgeEffect _effect;
-        private InkCloud _ink;
+        private SurgeCloud _ink;
         private Task _inkWork;
         private float _inkWait;
+        private bool _snapped;
         private float _age;
 
         public bool IsVisible => _root.activeSelf;
@@ -48,7 +50,7 @@ namespace FishAndChill.Fishing
             _inkImage = ink.AddComponent<RawImage>();
             _inkImage.raycastTarget = false;
             UiFactory.Stretch(_inkImage.rectTransform);
-            _inkPicture = new Texture2D(InkCloud.Width, InkCloud.Height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
+            _inkPicture = new Texture2D(SurgeCloud.Width, SurgeCloud.Height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
             _inkImage.texture = _inkPicture;
             _flash = UiFactory.Plain(rect, "Éclair", Color.clear);
             UiFactory.Stretch(_flash.rectTransform);
@@ -69,7 +71,8 @@ namespace FishAndChill.Fishing
             _beast.Show(legend.Rig);
             _beast.SetScale(legend.Art != null ? Mathf.Min(Scale, Tallest / legend.Art.rect.height) : Scale);
             _effect = legend.SurgeEffect;
-            _ink = _effect == SurgeEffect.Ink ? new InkCloud(new System.Random()) : null;
+            _ink = _effect == SurgeEffect.Ink || _effect == SurgeEffect.Mud ? new SurgeCloud(_effect, new System.Random()) : null;
+            _snapped = false;
             _inkImage.gameObject.SetActive(_ink != null);
             _inkWait = 0f;
             _inkWork = null;
@@ -97,7 +100,7 @@ namespace FishAndChill.Fishing
 
             if (_inkWait > 0f) return;
             _inkWait = Mathf.Max(0f, _inkWait + 1f / 15f);
-            InkCloud ink = _ink;
+            SurgeCloud ink = _ink;
             _inkWork = Task.Run(() => ink.Paint(t));
         }
 
@@ -115,6 +118,15 @@ namespace FishAndChill.Fishing
                 return;
             }
 
+            if (_effect == SurgeEffect.Mud && !_snapped && t >= LegendSurgeMath.Snap)
+            {
+                _snapped = true;
+                if (Camera.main != null && Camera.main.TryGetComponent(out CameraFollow follow)) follow.Shake(0.45f, 0.7f);
+            }
+
+            // Le coup de pince secoue tout l'écran.
+            float blow = _snapped ? Mathf.Clamp01(1f - (t - LegendSurgeMath.Snap) / 0.22f) * 26f : 0f;
+            ((RectTransform)_root.transform).anchoredPosition = new Vector2(Mathf.Sin(_age * 83f), Mathf.Sin(_age * 97f)) * blow;
             _beast.Step(deltaTime, 1.15f, LegendSurgeMath.Gape(t));
             float flash = LegendSurgeMath.Flash(t), veil = LegendSurgeMath.Veil(t);
             // Elle tremble en passant devant nous.

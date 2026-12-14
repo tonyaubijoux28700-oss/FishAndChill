@@ -1,0 +1,652 @@
+fileFormatVersion: 2
+guid: 2d5611b41a8045d409ffaf4a216da4ff
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8885916626352149253
+    second: Bramafan_Pieces_0
+  - first:
+      213: 793992052737186771
+    second: Bramafan_Pieces_1
+  - first:
+      213: 547161432128046520
+    second: Bramafan_Pieces_2
+  - first:
+      213: -2009097242862109193
+    second: Bramafan_Pieces_3
+  - first:
+      213: 6516295069471475401
+    second: Bramafan_Pieces_4
+  - first:
+      213: 3425576262667373618
+    second: Bramafan_Pieces_5
+  - first:
+      213: -6591083345830465711
+    second: Bramafan_Pieces_6
+  - first:
+      213: 862612464852180400
+    second: Bramafan_Pieces_7
+  - first:
+      213: -7120329967367675111
+    second: Bramafan_Pieces_8
+  - first:
+      213: 4798119846366956549
+    second: Bramafan_Pieces_9
+  - first:
+      213: -64326291093493709
+    second: Bramafan_Pieces_10
+  - first:
+      213: 7190590559376141222
+    second: Bramafan_Pieces_11
+  - first:
+      213: -8546296347112452726
+    second: Bramafan_Pieces_12
+  - first:
+      213: -1786167408593484242
+    second: Bramafan_Pieces_13
+  - first:
+      213: -1895233267045985468
+    second: Bramafan_Pieces_14
+  - first:
+      213: -309933846608678294
+    second: Bramafan_Pieces_15
+  - first:
+      213: -7065127513392711844
+    second: Bramafan_Pieces_16
+  - first:
+      213: 6923843185456907163
+    second: Bramafan_Pieces_17
+  - first:
+      213: -1769066142803281432
+    second: Bramafan_Pieces_18
+  - first:
+      213: 2042045188934558587
+    second: Bramafan_Pieces_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bramafan_Pieces_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 421
+        width: 51
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5031571971e115b70800000000000000
+      internalID: 8885916626352149253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 380
+        width: 66
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db12e1b093d40b00800000000000000
+      internalID: 793992052737186771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 380
+        width: 37
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b549cc6c68e79700800000000000000
+      internalID: 547161432128046520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_3
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 380
+        width: 37
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fdbcf7c3b04e14e0800000000000000
+      internalID: -2009097242862109193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 282
+        width: 159
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c60a7347d78e6a50800000000000000
+      internalID: 6516295069471475401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_5
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 380
+        width: 81
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c8c4f16771a8f20800000000000000
+      internalID: 3425576262667373618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_6
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 380
+        width: 205
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f28c63e94c784a0800000000000000
+      internalID: -6591083345830465711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_7
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 380
+        width: 60
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bd965a677d98fb00800000000000000
+      internalID: 862612464852180400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 173
+        width: 181
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9132b7bae918f2d90800000000000000
+      internalID: -7120329967367675111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_9
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 282
+        width: 28
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c44782498569240800000000000000
+      internalID: 4798119846366956549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_10
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 173
+        width: 71
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33867ad34977b1ff0800000000000000
+      internalID: -64326291093493709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_11
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 282
+        width: 51
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab64e0340c1ac360800000000000000
+      internalID: 7190590559376141222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_12
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 282
+        width: 196
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8dc425a0c4756980800000000000000
+      internalID: -8546296347112452726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_13
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 282
+        width: 86
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26c76594324637e0800000000000000
+      internalID: -1786167408593484242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 346
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443983f8267c2b5e0800000000000000
+      internalID: -1895233267045985468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_15
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 173
+        width: 44
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62f4010fc4e2bbf0800000000000000
+      internalID: -309933846608678294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_16
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 173
+        width: 26
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57736f85ff93fd90800000000000000
+      internalID: -7065127513392711844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_17
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 173
+        width: 65
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b930bad61be661060800000000000000
+      internalID: 6923843185456907163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_18
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 173
+        width: 40
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e93a0e47b30377e0800000000000000
+      internalID: -1769066142803281432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bramafan_Pieces_19
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 0
+        width: 51
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b736db5b74dc65c10800000000000000
+      internalID: 2042045188934558587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bramafan_Pieces_0: 8885916626352149253
+      Bramafan_Pieces_1: 793992052737186771
+      Bramafan_Pieces_10: -64326291093493709
+      Bramafan_Pieces_11: 7190590559376141222
+      Bramafan_Pieces_12: -8546296347112452726
+      Bramafan_Pieces_13: -1786167408593484242
+      Bramafan_Pieces_14: -1895233267045985468
+      Bramafan_Pieces_15: -309933846608678294
+      Bramafan_Pieces_16: -7065127513392711844
+      Bramafan_Pieces_17: 6923843185456907163
+      Bramafan_Pieces_18: -1769066142803281432
+      Bramafan_Pieces_19: 2042045188934558587
+      Bramafan_Pieces_2: 547161432128046520
+      Bramafan_Pieces_3: -2009097242862109193
+      Bramafan_Pieces_4: 6516295069471475401
+      Bramafan_Pieces_5: 3425576262667373618
+      Bramafan_Pieces_6: -6591083345830465711
+      Bramafan_Pieces_7: 862612464852180400
+      Bramafan_Pieces_8: -7120329967367675111
+      Bramafan_Pieces_9: 4798119846366956549
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

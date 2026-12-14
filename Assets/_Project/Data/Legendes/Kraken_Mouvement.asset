@@ -30,6 +30,8 @@ MonoBehaviour:
     Length: 72
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bras 1
     Area:
       x: 267
@@ -46,6 +48,8 @@ MonoBehaviour:
     Length: 93
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bras 2
     Area:
       x: 278
@@ -62,6 +66,8 @@ MonoBehaviour:
     Length: 104.16
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bras 3
     Area:
       x: 279
@@ -78,6 +84,8 @@ MonoBehaviour:
     Length: 106.64
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bras 4
     Area:
       x: 269
@@ -94,6 +102,8 @@ MonoBehaviour:
     Length: 90.520004
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Tentacule 1
     Area:
       x: 282
@@ -110,6 +120,8 @@ MonoBehaviour:
     Length: 124.6
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Tentacule 2
     Area:
       x: 282
@@ -126,6 +138,8 @@ MonoBehaviour:
     Length: 117.6
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Creux de la gueule
     Area:
       x: 274
@@ -142,6 +156,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bec du bas
     Area:
       x: 288
@@ -158,6 +174,8 @@ MonoBehaviour:
     Length: 1
     Rest: 13
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bec du haut
     Area:
       x: 286
@@ -174,6 +192,8 @@ MonoBehaviour:
     Length: 1
     Rest: -13
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bras 5
     Area:
       x: 224
@@ -190,6 +210,8 @@ MonoBehaviour:
     Length: 93
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bras 6
     Area:
       x: 266
@@ -206,6 +228,8 @@ MonoBehaviour:
     Length: 109.12
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bras 7
     Area:
       x: 249
@@ -222,6 +246,8 @@ MonoBehaviour:
     Length: 90.520004
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Bras 8
     Area:
       x: 266
@@ -238,6 +264,8 @@ MonoBehaviour:
     Length: 112.840004
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Corps
     Area:
       x: 23
@@ -254,6 +282,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Harpon
     Area:
       x: 175
@@ -270,6 +300,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Corde
     Area:
       x: 145
@@ -286,6 +318,8 @@ MonoBehaviour:
     Length: 46
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Oeil
     Area:
       x: 241
@@ -302,6 +336,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Pupille
     Area:
       x: 253
@@ -318,6 +354,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: "Paupi\xE8re"
     Area:
       x: 248
@@ -334,6 +372,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Arcade
     Area:
       x: 241
@@ -350,6 +390,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Nageoire
     Area:
       x: 16
@@ -366,6 +408,8 @@ MonoBehaviour:
     Length: 78
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   _places:
   - {x: 0, y: 234}
   - {x: 415, y: 128}

@@ -49,5 +49,9 @@ namespace FishAndChill.Collection
         /// <summary>Mâchoire : angle au repos (gueule fermée = 0 quand elle est dessinée fermée), et largeur du pli de la gorge.</summary>
         public float Rest;
         public float Soft;
+        /// <summary>Mâchoire portée par un membre raide (le doigt d'une pince au bout d'un bras) : l'attache de ce membre et ses
+        /// degrés ; elle suit son battement (<see cref="Rate"/>, <see cref="Phase"/>). 0 degré : elle ne suit rien.</summary>
+        public Vector2 Carrier;
+        public float Carry;
     }
 }

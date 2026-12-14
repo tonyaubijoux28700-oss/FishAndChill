@@ -30,6 +30,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: "Deuxi\xE8me m\xE2choire"
     Area:
       x: 366
@@ -46,6 +48,8 @@ MonoBehaviour:
     Length: 44
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: "M\xE2choire"
     Area:
       x: 365
@@ -62,6 +66,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 22
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Corps
     Area:
       x: 21
@@ -78,6 +84,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Oeil
     Area:
       x: 398
@@ -94,6 +102,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Pupille
     Area:
       x: 405
@@ -110,6 +120,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: "Paupi\xE8re"
     Area:
       x: 400
@@ -126,6 +138,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Veines 1
     Area:
       x: 40
@@ -142,6 +156,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Veines 2
     Area:
       x: 78
@@ -158,6 +174,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Veines 3
     Area:
       x: 129
@@ -174,6 +192,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Veines 4
     Area:
       x: 188
@@ -190,6 +210,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Veines 5
     Area:
       x: 244
@@ -206,6 +228,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Veines 6
     Area:
       x: 303
@@ -222,6 +246,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Veines 7
     Area:
       x: 370
@@ -238,6 +264,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Arc entre les crocs
     Area:
       x: 408
@@ -254,6 +282,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Arc dans la gueule
     Area:
       x: 404
@@ -270,6 +300,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: "Arc des \xE9paules"
     Area:
       x: 205
@@ -286,6 +318,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Arc du dos
     Area:
       x: 116
@@ -302,6 +336,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Arc de la queue
     Area:
       x: 75
@@ -318,6 +354,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   - Name: Arc du ventre
     Area:
       x: 224
@@ -334,6 +372,8 @@ MonoBehaviour:
     Length: 1
     Rest: 0
     Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
   _places:
   - {x: 0, y: 0}
   - {x: 332, y: 334}

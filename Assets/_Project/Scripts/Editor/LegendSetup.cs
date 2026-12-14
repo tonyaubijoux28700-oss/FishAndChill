@@ -438,8 +438,9 @@ namespace FishAndChill.Editor
                     "Une moitié d'ambre sertie brille dans ce fragment, comme une braise sous l'eau froide.",
                     "Le dernier quartier. On y lit, gravé : « Bramafan a faim. Bramafan attend sous les pilotis ».",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/Bramafan.png", LakeCrayfishArt.Draw(), ppu, pivot);
-            bramafan.ConfigureLook("Écrevisse titan", art, BodyShape.Crayfish);
+            Sprite art = PixelArt.Save($"{ArtFolder}/Bramafan.png", NurseryArt.Trim(BramafanArt.Draw()), ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(BramafanArt.Animated(), BramafanArt.Draw(), $"{ArtFolder}/Bramafan_Pieces.png", $"{Folder}/Bramafan_Mouvement.asset", new YoungShape[0]);
+            bramafan.ConfigureLook("Écrevisse titan", art, BodyShape.Crayfish, rig, true, SurgeEffect.Mud);
             // Le combat, d'après les vraies écrevisses : elle fuit à reculons d'un grand coup de queue, s'agrippe au fond
             // avec ses pinces, puis se retourne et claque des pinces dans tous les sens. Un peu plus dure que Tuna.
             bramafan.ConfigureFight(new[]

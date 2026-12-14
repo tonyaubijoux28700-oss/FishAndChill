@@ -179,7 +179,7 @@ namespace FishAndChill.Collection
             if (part.Pixels == null || part.Pixels.Length == 0 || (part.Move == BeastMove.Lid && pose.Blink <= 0.02f)) return;
             if (part.Move == BeastMove.Spark && !Sparking(part, pose)) return;
             RectInt area = part.Area;
-            float px = part.Pivot.x, py = part.Pivot.y, fold = 1f, slideX = 0f, slideY = 0f;
+            float px = part.Pivot.x, py = part.Pivot.y, fold = 1f, slideX = 0f, slideY = 0f, moveX = 0f, moveY = 0f;
             int lidFloor = int.MinValue, reach = 1;
             switch (part.Move)
             {
@@ -206,8 +206,16 @@ namespace FishAndChill.Collection
                     break;
                 }
                 case BeastMove.Jaw:
-                    reach = 2 + Mathf.CeilToInt(2f * Mathf.Sin(Mathf.Abs(jaw) * Mathf.Deg2Rad * 0.5f) * Farthest(part));
+                {
+                    // Portée par un membre, elle tourne avec lui et sa charnière se déplace.
+                    float turn = part.Carry * pose.Effort * Mathf.Sin(pose.Swim * part.Rate + part.Phase), a = turn * Mathf.Deg2Rad;
+                    Vector2 arm = part.Pivot - part.Carrier;
+                    moveX = arm.x * Mathf.Cos(a) - arm.y * Mathf.Sin(a) - arm.x;
+                    moveY = arm.x * Mathf.Sin(a) + arm.y * Mathf.Cos(a) - arm.y;
+                    jaw += turn;
+                    reach = 2 + Mathf.CeilToInt(2f * Mathf.Sin(Mathf.Abs(jaw) * Mathf.Deg2Rad * 0.5f) * Farthest(part) + Mathf.Abs(moveX) + Mathf.Abs(moveY));
                     break;
+                }
                 case BeastMove.Fold:
                     fold = 1f - part.Amount * Mathf.Clamp01(pose.Effort) * (0.5f - 0.5f * Mathf.Cos(pose.Swim * 2f * part.Rate + part.Phase));
                     break;
@@ -241,7 +249,7 @@ namespace FishAndChill.Collection
                 int down = Margin + _dy[x];
                 if (part.Move == BeastMove.Swing || part.Move == BeastMove.Jaw)
                 {
-                    float ax = qx - px;
+                    float ax = qx - px - moveX;
                     bool swing = part.Move == BeastMove.Swing;
                     float c = 1f, s = 0f;
                     if (!swing)
@@ -253,7 +261,7 @@ namespace FishAndChill.Collection
 
                     for (int y = y0; y < y1; y++)
                     {
-                        float ay = y - down - py;
+                        float ay = y - down - py - moveY;
                         if (swing)
                         {
                             int d = (int)((float)Math.Sqrt(ax * ax + ay * ay) + 0.5f);

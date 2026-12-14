@@ -16,9 +16,9 @@ MonoBehaviour:
   _title: Bramafan
   _kindName: "\xC9crevisse titan"
   _art: {fileID: 21300000, guid: a32f4c50f91911f4996381190d751b18, type: 3}
-  _rig: {fileID: 0}
+  _rig: {fileID: 11400000, guid: 7b676725365f4144788f80c375200755, type: 2}
   _comparesToSpecies: 1
-  _surgeEffect: 0
+  _surgeEffect: 3
   _shadowShape: 7
   _species: {fileID: 11400000, guid: bc46845ef1e23874793514f9243b417e, type: 2}
   _zone: {fileID: 11400000, guid: e71143147af136242879c044a37974a4, type: 2}

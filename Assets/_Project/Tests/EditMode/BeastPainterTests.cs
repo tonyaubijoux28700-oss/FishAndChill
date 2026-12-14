@@ -8,6 +8,7 @@ namespace FishAndChill.Tests
     public sealed class BeastPainterTests
     {
         private static readonly Color32 Red = new Color32(200, 40, 40, 255);
+        private static readonly Color32 Blue = new Color32(40, 60, 200, 255);
 
         private static BeastPart Block(int x, int y, int w, int h, Color32 color, BeastMove move = BeastMove.Still) => new BeastPart
         {
@@ -48,6 +49,22 @@ namespace FishAndChill.Tests
             Vector2 tip = painter.Follow(new Vector2(38.5f, 20.5f), pose);
             Assert.That(tip.y, Is.GreaterThan(28f));
             Assert.That(At(painter, Mathf.FloorToInt(tip.x), Mathf.FloorToInt(tip.y)), Is.EqualTo(Red));
+        }
+
+        [Test]
+        public void CarriedJaw_FollowsItsArm()
+        {
+            BeastPart arm = Block(20, 18, 14, 4, Red, BeastMove.Swing);
+            arm.Amount = 60f;
+            arm.Flex = 0f;
+            BeastPart finger = Block(34, 18, 8, 4, Blue, BeastMove.Jaw);
+            finger.Carrier = arm.Pivot;
+            finger.Carry = 60f;
+            BeastPainter painter = Painter(default, arm, finger);
+            painter.Paint(new BeastPose { Swim = Mathf.PI * 0.5f, Effort = 1f });
+            Assert.That(At(painter, 38, 20).a, Is.Zero);
+            // Au bout du bras levé de 60 degrés : 18 cases plus loin dans cette direction.
+            Assert.That(At(painter, 29, 35), Is.EqualTo(Blue));
         }
 
         [Test]
