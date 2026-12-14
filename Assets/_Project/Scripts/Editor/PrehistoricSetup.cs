@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using FishAndChill.Collection;
 using FishAndChill.UI;
+using FishAndChill.World;
 using UnityEditor;
 using UnityEngine;
 
@@ -19,7 +20,7 @@ namespace FishAndChill.Editor
         private const string DataFolder = "Assets/_Project/Data/Prehistoire";
         private const string ArtFolder = "Assets/_Project/Art/Prehistoire";
 
-        /// <summary>Redessine tout, refait les fiches et les relie au carnet de la scène ouverte.</summary>
+        /// <summary>Redessine tout, refait les fiches et les relie au carnet et à la nurserie de la scène ouverte.</summary>
         [MenuItem("FishAndChill/Prototype/Générer les espèces préhistoriques")]
         public static void GenerateAndInstall()
         {
@@ -41,13 +42,20 @@ namespace FishAndChill.Editor
             Debug.Log($"[FishAndChill] {count} espèces préhistoriques prêtes.");
         }
 
-        /// <summary>Relie les fiches au carnet (en les générant la première fois).</summary>
+        /// <summary>Relie les fiches au carnet et, si elle est déjà construite, à la nurserie : gisements, bassins, longue-vue (en les générant la première fois).</summary>
         public static void Install(FishIndex index)
         {
             PrehistoricSpecies[] species = Rows().Select(r => AssetDatabase.LoadAssetAtPath<PrehistoricSpecies>(AssetPath(r.Id))).ToArray();
             if (species.Any(s => s == null)) species = Generate();
-            var so = new SerializedObject(index);
-            SerializedProperty list = so.FindProperty("_prehistoric");
+            Fill(index, "_prehistoric", species);
+            var room = Object.FindAnyObjectByType<NurseryRoom>(FindObjectsInactive.Include);
+            if (room != null) Fill(room, "_species", species);
+        }
+
+        private static void Fill(Object target, string field, PrehistoricSpecies[] species)
+        {
+            var so = new SerializedObject(target);
+            SerializedProperty list = so.FindProperty(field);
             list.arraySize = species.Length;
             for (int i = 0; i < species.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = species[i];
             so.ApplyModifiedPropertiesWithoutUndo();

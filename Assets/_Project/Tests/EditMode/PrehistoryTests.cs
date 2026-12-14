@@ -15,9 +15,9 @@ namespace FishAndChill.Tests
         {
             PrehistoricTable.Result table = PrehistoricTable.Parse(File.ReadAllText("Assets/_Project/Data/Prehistoire.csv", Encoding.UTF8));
             Assert.IsEmpty(table.Errors);
-            Assert.AreEqual(20, table.Rows.Count);
-            Assert.AreEqual(20, table.Rows.Select(r => r.Id).Distinct().Count());
-            Assert.IsTrue(table.Rows.GroupBy(r => r.Zone).All(g => g.Count() == 2));
+            Assert.AreEqual(21, table.Rows.Count);
+            Assert.AreEqual(table.Rows.Count, table.Rows.Select(r => r.Id).Distinct().Count());
+            Assert.IsTrue(table.Rows.GroupBy(r => r.Zone).All(g => g.Count() >= 2 && g.Count() <= UI.PrehistoryPage.PerZone));
             Assert.IsTrue(table.Rows.Any(r => r.Id == FossilHunt.FirstFossil && r.Zone == FossilHunt.FirstZone && r.Pieces == 1));
             Assert.IsFalse(table.Rows.Any(r => r.Description.Contains("œ")));
         }

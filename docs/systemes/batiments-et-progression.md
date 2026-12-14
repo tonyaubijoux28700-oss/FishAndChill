@@ -576,10 +576,10 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   récompenses restent celles des poissons) ; indice « Ramasse-la à l'épuisette dans les bulles ! », « Sort la nuit » au
   lieu de « Mord la nuit », et « À rapporter à la Dr Hina Teva » ou « Étudiée par la Dr Hina Teva » au lieu de l'aquarium. Le compteur de l'icône reste celui des poissons.
   **Page Préhistoire** (`UI/PrehistoryPage`, onglet `IndexTab.Prehistory`, touche R pour faire défiler les onglets) : visible dès que
-  le marteau de Marco est trouvé. Deux bêtes par zone : silhouette puis dessin une fois ranimée, morceaux trouvés posés sur
+  le marteau de Marco est trouvé. Deux ou trois bêtes par zone (lignes plus basses à partir de trois) : silhouette puis dessin une fois ranimée, morceaux trouvés posés sur
   l'empreinte du fossile ; fiche à droite (texte et taille cachés avant de ranimer) et frise des époques (`GeologicTime`).
   Les morceaux et les bêtes ranimées sont suivis par `FossilHunt` (`AddPiece`, `Revive`, testés ; `SaveData.Fossils` et
-  `RevivedFossils`). Les vingt bêtes se trouvent en jeu, par les gisements des orages. Une fois ranimée, l'état devient Bébé, Jeune, Adulte puis Relâché (voir Nurserie).
+  `RevivedFossils`). Toutes les bêtes se trouvent en jeu, par les gisements des orages. Une fois ranimée, l'état devient Bébé, Jeune, Adulte puis Relâché (voir Nurserie).
 - Le bouton Play lance toujours `FishingPrototype` (`PlayModeStartScene`), même si une autre scène est ouverte.
 - **Ne pas lancer les tests pendant que l'éditeur entre ou sort du Play mode** : le lanceur de tests plante et
   laisse une scène vide ouverte.

@@ -7,14 +7,14 @@ using UnityEngine.UI;
 namespace FishAndChill.UI
 {
     /// <summary>
-    /// La page « Préhistoire » du carnet (<see cref="FishIndex"/>). À gauche, les deux bêtes de la zone : leur dessin
+    /// La page « Préhistoire » du carnet (<see cref="FishIndex"/>). À gauche, les deux ou trois bêtes de la zone : leur dessin
     /// (une silhouette tant qu'elles ne sont pas ranimées) et leur fossile, dont les morceaux trouvés se posent sur
     /// l'empreinte. À droite, la fiche de la bête choisie et une frise des époques.
     /// </summary>
     public sealed class PrehistoryPage
     {
-        /// <summary>Bêtes par zone : une par ligne sur la page de gauche.</summary>
-        public const int PerZone = 2;
+        /// <summary>Bêtes par zone, au plus : une par ligne sur la page de gauche.</summary>
+        public const int PerZone = 3;
 
         private static readonly Color Ink = new Color(0.26f, 0.16f, 0.08f);
         private static readonly Color InkSoft = new Color(0.50f, 0.38f, 0.24f);
@@ -42,6 +42,7 @@ namespace FishAndChill.UI
             public FossilView Fossil;
             public Text Count;
             public Text State;
+            public Text Title;
         }
 
         /// <summary>L'empreinte du fossile et, par-dessus, les morceaux trouvés.</summary>
@@ -101,7 +102,7 @@ namespace FishAndChill.UI
 
         public void ShowRight(bool shown) => _right.gameObject.SetActive(shown);
 
-        /// <summary>La bête sous le pointeur (0 ou 1), -1 s'il n'y en a pas.</summary>
+        /// <summary>La bête sous le pointeur (0 à 2), -1 s'il n'y en a pas.</summary>
         public int CardAt(Vector2 screen)
         {
             for (int i = 0; i < _cards.Length; i++)
@@ -127,6 +128,7 @@ namespace FishAndChill.UI
                 card.Frame.gameObject.SetActive(exists);
                 if (!exists) continue;
 
+                Place(card, i, species.Count > 2);
                 PrehistoricSpecies s = species[i];
                 int total = s.Pieces.Count, found = Found(s);
                 bool alive = Alive(s);
@@ -270,7 +272,8 @@ namespace FishAndChill.UI
                     Name = Label(rect, "Nom", 30, TextAnchor.MiddleCenter, Ink, new Vector2(-150f, -112f), new Vector2(330f, 40f)),
                     Fossil = new FossilView(),
                 };
-                Label(rect, "Titre du fossile", 20, TextAnchor.MiddleCenter, InkSoft, new Vector2(170f, 114f), new Vector2(260f, 26f)).text = "Fossile";
+                card.Title = Label(rect, "Titre du fossile", 20, TextAnchor.MiddleCenter, InkSoft, new Vector2(170f, 114f), new Vector2(260f, 26f));
+                card.Title.text = "Fossile";
                 var place = new Vector2(170f, 22f);
                 var box = new Vector2(280f, 140f);
                 card.Fossil.Imprint = Picture(rect, "Empreinte", place, box);
@@ -279,6 +282,25 @@ namespace FishAndChill.UI
                 card.State = Label(rect, "État", 22, TextAnchor.MiddleCenter, InkSoft, new Vector2(170f, -112f), new Vector2(280f, 30f));
                 _cards[i] = card;
             }
+        }
+
+        /// <summary>Range une ligne : hautes pour deux bêtes, plus basses pour trois.</summary>
+        private static void Place(CardView card, int row, bool compact)
+        {
+            void Put(Graphic part, float x, float y, float w, float h)
+            {
+                part.rectTransform.anchoredPosition = new Vector2(x, y);
+                part.rectTransform.sizeDelta = new Vector2(w, h);
+            }
+
+            Put(card.Frame, 0f, compact ? 205f - row * 214f : 160f - row * 322f, 660f, compact ? 204f : 296f);
+            Put(card.Water, -150f, compact ? 19f : 24f, 330f, compact ? 142f : 212f);
+            Put(card.Beast, 0f, 0f, 296f, compact ? 122f : 170f);
+            Put(card.Name, -150f, compact ? -75f : -112f, 330f, 40f);
+            Put(card.Title, 170f, compact ? 80f : 114f, 260f, 26f);
+            foreach (Image part in card.Fossil.Pieces.Append(card.Fossil.Imprint)) Put(part, 170f, compact ? 15f : 22f, 280f, compact ? 100f : 140f);
+            Put(card.Count, 170f, compact ? -51f : -80f, 280f, 30f);
+            Put(card.State, 170f, compact ? -78f : -112f, 280f, 30f);
         }
 
         private void BuildRight()

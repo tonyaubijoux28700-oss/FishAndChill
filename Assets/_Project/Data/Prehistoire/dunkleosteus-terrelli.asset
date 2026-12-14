@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46baf115360ae02469079171ab8542ae, type: 3}
+  m_Name: dunkleosteus-terrelli
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.PrehistoricSpecies
+  _id: dunkleosteus-terrelli
+  _displayName: Dunkleosteus
+  _scientificName: Dunkleosteus terrelli
+  _zoneId: Banquise
+  _period: "D\xE9vonien"
+  _ageMillionYears: 360
+  _sizeRangeCm: {x: 350, y: 600}
+  _feminine: 0
+  _taste: 2
+  _habitat: {fileID: 11400000, guid: 147d26debbee9604d9652a413130be22, type: 2}
+  _bottomDweller: 0
+  _description: 'Pas une seule dent : des lames d''os qui s''aiguisaient l''une contre l''autre ! Il ouvrait la gueule si vite qu''il aspirait ses proies.'
+  _sprite: {fileID: 21300000, guid: 89cc13c5e72d2b441b660871d29c9e14, type: 3}
+  _rig: {fileID: 11400000, guid: 13b0c39ffc26e5745a97a16ff06b12b2, type: 2}
+  _imprint: {fileID: 21300000, guid: c42708b03686d7c4a9db8dc63bb50834, type: 3}
+  _pieces:
+  - {fileID: 21300000, guid: 702caa25690c308469edbd401e6af929, type: 3}
+  - {fileID: 21300000, guid: 589e11379aa84b14dafb32bdc82356e2, type: 3}
+  - {fileID: 21300000, guid: d29d73b72951d2b44beb2881f4d9a064, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 56d5b2bb547a65345a88b141c53fd57c, type: 3}
+  - {fileID: 21300000, guid: 65515f966f32cf24482f1f0942a428db, type: 3}
+  _small:
+  - {fileID: 21300000, guid: ab59ac822e6a6254d8919140a46fb241, type: 3}
+  - {fileID: 21300000, guid: 667f1e86c149e904c987387618f5e1d7, type: 3}
+  - {fileID: 21300000, guid: b1dd2fba196be1e4fbde242b916c7d8a, type: 3}
+  _smallFossil: {fileID: 21300000, guid: 3a539e36c8f505a4a98e97bcb1af3557, type: 3}

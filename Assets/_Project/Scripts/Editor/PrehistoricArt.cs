@@ -17,7 +17,7 @@ namespace FishAndChill.Editor
         {
             "leedsichthys-problematicus", "xiphactinus-audax", "otodus-megalodon", "helicoprion-bessonowi", "redlichia-chinensis",
             "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "stupendemys-geographica", "dactylioceras-commune",
-            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId,
+            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId, DunkleosteusId,
         };
 
         /// <summary>Nombre de morceaux de fossile à trouver pour reconstituer l'espèce.</summary>
@@ -117,6 +117,7 @@ namespace FishAndChill.Editor
                 case MesosaurusId: return Mesosaurus();
                 case CephalaspisId: return Cephalaspis();
                 case PurussaurusId: return Purussaurus();
+                case DunkleosteusId: return Dunkleosteus();
                 default: return null;
             }
         }
@@ -1837,6 +1838,7 @@ namespace FishAndChill.Editor
             else if (id == MesosaurusId) slab = MesosaurusSlab();
             else if (id == CephalaspisId) slab = CreatureSlab(Cephalaspis(false), false);
             else if (id == PurussaurusId) slab = PurussaurusSlab();
+            else if (id == DunkleosteusId) slab = DunkleosteusSlab();
             else if (fish != null) slab = FishSlab(fish);
             else
             {

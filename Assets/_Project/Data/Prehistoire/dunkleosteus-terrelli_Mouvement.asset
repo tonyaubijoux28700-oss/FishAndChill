@@ -1,0 +1,226 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: dunkleosteus-terrelli_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 287f67fd432731b4b8fe5fc31e195da8, type: 3}
+  _parts:
+  - Name: Pectorale
+    Area:
+      x: 224
+      y: 10
+      width: 26
+      height: 40
+    Move: 1
+    Pivot: {x: 237, y: 54}
+    Amount: 13
+    Rate: 1
+    Phase: 0.5
+    Flex: 0.4
+    Lag: 0.7
+    Length: 42
+    Rest: 0
+    Soft: 0
+  - Name: Queue
+    Area:
+      x: 8
+      y: 36
+      width: 72
+      height: 80
+    Move: 1
+    Pivot: {x: 52, y: 94}
+    Amount: 9
+    Rate: 1
+    Phase: 1.4
+    Flex: 0.7
+    Lag: 0.9
+    Length: 58
+    Rest: 0
+    Soft: 0
+  - Name: Dorsale
+    Area:
+      x: 115
+      y: 102
+      width: 81
+      height: 58
+    Move: 1
+    Pivot: {x: 150, y: 120}
+    Amount: 5
+    Rate: 1
+    Phase: 0
+    Flex: 0.7
+    Lag: 0.6
+    Length: 42
+    Rest: 0
+    Soft: 0
+  - Name: Corps
+    Area:
+      x: 4
+      y: 40
+      width: 302
+      height: 93
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "M\xE2choire"
+    Area:
+      x: 246
+      y: 32
+      width: 64
+      height: 45
+    Move: 3
+    Pivot: {x: 263, y: 66}
+    Amount: -31.35
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 24.42
+    Soft: 16
+  - Name: Oeil
+    Area:
+      x: 184
+      y: 39
+      width: 141
+      height: 97
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Pupille
+    Area:
+      x: 297
+      y: 101
+      width: 3
+      height: 3
+    Move: 4
+    Pivot: {x: 298, y: 102}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 294
+      y: 98
+      width: 9
+      height: 9
+    Move: 5
+    Pivot: {x: 298, y: 102}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Pelvienne
+    Area:
+      x: 110
+      y: 32
+      width: 37
+      height: 34
+    Move: 1
+    Pivot: {x: 132, y: 60}
+    Amount: 11
+    Rate: 0.5
+    Phase: 1.8
+    Flex: 0.4
+    Lag: 0.7
+    Length: 38
+    Rest: 0
+    Soft: 0
+  - Name: Pectorale
+    Area:
+      x: 156
+      y: 5
+      width: 65
+      height: 67
+    Move: 1
+    Pivot: {x: 203, y: 62}
+    Amount: 15
+    Rate: 0.5
+    Phase: 0
+    Flex: 0.4
+    Lag: 0.7
+    Length: 62
+    Rest: 0
+    Soft: 0
+  _places:
+  - {x: 282, y: 97}
+  - {x: 0, y: 97}
+  - {x: 137, y: 97}
+  - {x: 141, y: 0}
+  - {x: 218, y: 97}
+  - {x: 0, y: 0}
+  - {x: 354, y: 97}
+  - {x: 345, y: 97}
+  - {x: 308, y: 97}
+  - {x: 72, y: 97}
+  _size: {x: 336, y: 176}
+  _frame:
+    x: 3
+    y: 4
+    width: 323
+    height: 157
+  _wave:
+    Center: 250
+    Tail: 12
+    Head: 1
+    Lag: 2.6
+    Squeeze: 12
+  _ink: {r: 0.05490196, g: 0.05490196, b: 0.08627451, a: 1}
+  _inkForce: 0.62
+  _young:
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
