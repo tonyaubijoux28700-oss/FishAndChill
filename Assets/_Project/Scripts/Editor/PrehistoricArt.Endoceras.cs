@@ -252,10 +252,13 @@ namespace FishAndChill.Editor
             EyeMoves(p, e, 7.4f, 7.4f, flesh);
         }
 
-        /// <summary>Un bras : il part de la bouche, ondule, s'affine et s'enroule au bout ; ventouses claires du côté intérieur.</summary>
-        private static void EndoArm(Color[,] p, int index, float from, float heading, float length, float curl, float phase, float thick, Color flesh, Color ink, bool near)
+        private static void EndoArm(Color[,] p, int index, float from, float heading, float length, float curl, float phase, float thick, Color flesh, Color ink, bool near) =>
+            SuckerArm(p, index, EndoAt(near ? 263f : 260f, from), heading, length, curl, phase, thick, flesh, ink, near);
+
+        /// <summary>Un bras de céphalopode : il part de la bouche, ondule, s'affine et s'enroule au bout ; ventouses claires du côté intérieur.</summary>
+        private static void SuckerArm(Color[,] p, int index, Vector2 start, float heading, float length, float curl, float phase, float thick, Color flesh, Color ink, bool near)
         {
-            Vector2 start = EndoAt(near ? 263f : 260f, from), q = start;
+            Vector2 q = start;
             const float step = 0.35f;
             int count = Mathf.CeilToInt(length / step);
             var path = new Vector2[count + 1];

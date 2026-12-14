@@ -1,0 +1,311 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: nipponites-mirabilis_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: cd012475e12b6bc4fa4e1901423842e1, type: 3}
+  _parts:
+  - Name: Tentacule
+    Area:
+      x: 245
+      y: 54
+      width: 79
+      height: 21
+    Move: 1
+    Pivot: {x: 246.1674, y: 56.394146}
+    Amount: 12
+    Rate: 0.5
+    Phase: 0
+    Flex: 0.9
+    Lag: 2.2
+    Length: 67.200005
+    Rest: 0
+    Soft: 0
+  - Name: Bras
+    Area:
+      x: 243
+      y: 56
+      width: 41
+      height: 48
+    Move: 1
+    Pivot: {x: 245.59467, y: 59.504128}
+    Amount: 15
+    Rate: 0.5
+    Phase: 1.9
+    Flex: 0.9
+    Lag: 2.6
+    Length: 43.5
+    Rest: 0
+    Soft: 0
+  - Name: Bras
+    Area:
+      x: 246
+      y: 6
+      width: 38
+      height: 53
+    Move: 1
+    Pivot: {x: 245.7499, y: 53.423344}
+    Amount: 15
+    Rate: 0.5
+    Phase: 3.8
+    Flex: 0.9
+    Lag: 2.6
+    Length: 49.5
+    Rest: 0
+    Soft: 0
+  - Name: Bras
+    Area:
+      x: 239
+      y: 6
+      width: 19
+      height: 41
+    Move: 1
+    Pivot: {x: 242.5168, y: 44.789276}
+    Amount: 15
+    Rate: 0.5
+    Phase: 5.7
+    Flex: 0.9
+    Lag: 2.6
+    Length: 34.5
+    Rest: 0
+    Soft: 0
+  - Name: "T\xEAte"
+    Area:
+      x: 191
+      y: 37
+      width: 66
+      height: 44
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Coquille
+    Area:
+      x: 30
+      y: 34
+      width: 210
+      height: 179
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Oeil
+    Area:
+      x: 219
+      y: 48
+      width: 19
+      height: 17
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Pupille
+    Area:
+      x: 225
+      y: 55
+      width: 7
+      height: 4
+    Move: 4
+    Pivot: {x: 228, y: 56}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 222
+      y: 52
+      width: 13
+      height: 9
+    Move: 5
+    Pivot: {x: 228, y: 56}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Bras
+    Area:
+      x: 247
+      y: 57
+      width: 28
+      height: 50
+    Move: 1
+    Pivot: {x: 248.84383, y: 61.06714}
+    Amount: 13
+    Rate: 0.5
+    Phase: 7.6
+    Flex: 0.9
+    Lag: 2.6
+    Length: 49.5
+    Rest: 0
+    Soft: 0
+  - Name: Bras
+    Area:
+      x: 238
+      y: 7
+      width: 24
+      height: 40
+    Move: 1
+    Pivot: {x: 244.35815, y: 43.52066}
+    Amount: 13
+    Rate: 0.5
+    Phase: 9.5
+    Flex: 0.9
+    Lag: 2.6
+    Length: 40.5
+    Rest: 0
+    Soft: 0
+  - Name: Tentacule
+    Area:
+      x: 246
+      y: 32
+      width: 98
+      height: 20
+    Move: 1
+    Pivot: {x: 248.164, y: 49.044754}
+    Amount: 12
+    Rate: 0.5
+    Phase: 10.200001
+    Flex: 0.9
+    Lag: 2.2
+    Length: 76.8
+    Rest: 0
+    Soft: 0
+  - Name: Bras
+    Area:
+      x: 249
+      y: 17
+      width: 51
+      height: 45
+    Move: 1
+    Pivot: {x: 249.13821, y: 55.976627}
+    Amount: 13
+    Rate: 0.5
+    Phase: 13.3
+    Flex: 0.9
+    Lag: 2.6
+    Length: 52.5
+    Rest: 0
+    Soft: 0
+  - Name: Bras
+    Area:
+      x: 244
+      y: 33
+      width: 44
+      height: 32
+    Move: 1
+    Pivot: {x: 246.8954, y: 47.20339}
+    Amount: 13
+    Rate: 0.5
+    Phase: 15.2
+    Flex: 0.9
+    Lag: 2.6
+    Length: 45
+    Rest: 0
+    Soft: 0
+  - Name: Bras
+    Area:
+      x: 246
+      y: 9
+      width: 26
+      height: 48
+    Move: 1
+    Pivot: {x: 248.58153, y: 52.015556}
+    Amount: 13
+    Rate: 0.5
+    Phase: 17.1
+    Flex: 0.9
+    Lag: 2.6
+    Length: 48
+    Rest: 0
+    Soft: 0
+  _places:
+  - {x: 44, y: 179}
+  - {x: 276, y: 0}
+  - {x: 210, y: 0}
+  - {x: 460, y: 0}
+  - {x: 394, y: 0}
+  - {x: 0, y: 0}
+  - {x: 221, y: 179}
+  - {x: 253, y: 179}
+  - {x: 240, y: 179}
+  - {x: 248, y: 0}
+  - {x: 479, y: 0}
+  - {x: 123, y: 179}
+  - {x: 343, y: 0}
+  - {x: 0, y: 179}
+  - {x: 317, y: 0}
+  _size: {x: 352, y: 226}
+  _frame:
+    x: 29
+    y: 5
+    width: 316
+    height: 209
+  _wave:
+    Center: 150
+    Tail: 0
+    Head: 0
+    Lag: 0
+    Squeeze: 0
+  _ink: {r: 0.101960786, g: 0.05490196, b: 0.101960786, a: 1}
+  _inkForce: 0.58
+  _young:
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
