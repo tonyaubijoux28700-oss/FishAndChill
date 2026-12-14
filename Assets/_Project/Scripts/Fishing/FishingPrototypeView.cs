@@ -879,6 +879,9 @@ namespace FishAndChill.Fishing
         private float _legendCryAge = -1f;
         private float _shownStamina = 1f;
 
+        /// <summary>La ligne part vers le bas : la jauge passe en haut de l'écran.</summary>
+        private bool GaugeOnTop => _player != null && _castPoint.y < _player.position.y;
+
         /// <summary>Une phase du combat de légende commence : son cri s'affiche en grand, la jauge tremble et flashe.</summary>
         private void OnLegendPhaseStarted(int phase)
         {
@@ -894,7 +897,7 @@ namespace FishAndChill.Fishing
             if (legend != null && legend.Rig != null)
             {
                 // Elle surgit en grand, avec son cri : inutile de l'écrire aussi au-dessus de la jauge.
-                _surge.Show(legend, phase, fight.PhaseCount, fight.CurrentPhase.Cry);
+                _surge.Show(legend, phase, fight.PhaseCount, fight.CurrentPhase.Cry, GaugeOnTop);
                 _legendCryAge = -1f;
                 _legendCry.color = Color.clear;
             }
@@ -1056,7 +1059,7 @@ namespace FishAndChill.Fishing
             _shakeTimer = Mathf.Max(0f, _shakeTimer - dt);
             float shake = _shakeTimer > 0f ? Mathf.Sin(Time.time * 90f) * 10f * (_shakeTimer / 0.25f) : 0f;
             // La jauge se place du côté opposé au bouchon pour ne jamais cacher le poisson.
-            bool lineBelow = _player != null && _castPoint.y < _player.position.y;
+            bool lineBelow = GaugeOnTop;
             _qteRect.anchoredPosition = new Vector2(Mathf.Round(shake / 4f) * 4f, lineBelow ? 730f : 40f);
             // Le cri de la légende se place du côté libre de l'écran (sous la jauge quand elle est en haut).
             _legendCry.rectTransform.anchoredPosition = new Vector2(0f, lineBelow ? -125f : 215f);

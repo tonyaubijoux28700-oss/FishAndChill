@@ -7,7 +7,7 @@ namespace FishAndChill.Fishing
 {
     /// <summary>
     /// La légende surgit en grand à l'écran au début de chaque phase de son combat : elle traverse l'écran gueule ouverte, dans
-    /// un éclair, avec son cri écrit en haut, puis replonge. Seulement pour les légendes en pièces animées
+    /// un éclair, avec son cri écrit du côté où la jauge n'est pas, puis replonge. Seulement pour les légendes en pièces animées
     /// (<see cref="LegendFish.Rig"/>). Trajectoire : <see cref="LegendSurgeMath"/>.
     /// </summary>
     public sealed class LegendSurge
@@ -45,8 +45,11 @@ namespace FishAndChill.Fishing
             _root.SetActive(false);
         }
 
-        public void Show(LegendFish legend, int phase, int phaseCount, string cry)
+        /// <param name="gaugeOnTop">La jauge est en haut de l'écran : le cri s'écrit en bas, sinon en haut.</param>
+        public void Show(LegendFish legend, int phase, int phaseCount, string cry, bool gaugeOnTop)
         {
+            _title.rectTransform.anchoredPosition = new Vector2(0f, gaugeOnTop ? -355f : 425f);
+            _cry.rectTransform.anchoredPosition = new Vector2(0f, gaugeOnTop ? -415f : 365f);
             _root.SetActive(true);
             _beast.Show(legend.Rig);
             _beast.SetScale(Scale);

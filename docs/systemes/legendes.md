@@ -217,7 +217,7 @@ comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/L
 `Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
 
 - **Elle surgit pendant le combat** (`Fishing/LegendSurge`, trajectoire `LegendSurgeMath`, testée) : au début de chaque phase,
-  elle traverse l'écran en grand (2,3 s), ralentit au milieu gueule ouverte dans un éclair, son cri écrit en haut, puis
+  elle traverse l'écran en grand (2,3 s), ralentit au milieu gueule ouverte dans un éclair, son cri écrit à l'opposé de la jauge, puis
   replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
 - Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
 - `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).
