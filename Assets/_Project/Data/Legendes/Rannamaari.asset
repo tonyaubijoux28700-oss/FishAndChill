@@ -18,7 +18,7 @@ MonoBehaviour:
   _art: {fileID: 21300000, guid: 0300eba37a52992479224ae491897949, type: 3}
   _rig: {fileID: 0}
   _comparesToSpecies: 1
-  _surgeFlash: {r: 0, g: 0, b: 0, a: 0}
+  _surgeEffect: 0
   _shadowShape: 10
   _species: {fileID: 11400000, guid: f3503a384ff62ed4586ee968acf924fe, type: 2}
   _zone: {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}

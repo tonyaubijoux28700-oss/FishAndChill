@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using FishAndChill.Collection;
 using FishAndChill.UI;
 using UnityEngine;
@@ -22,7 +23,12 @@ namespace FishAndChill.Fishing
         private readonly BeastImage _beast;
         private readonly Text _title;
         private readonly Text _cry;
-        private Color _light;
+        private readonly RawImage _inkImage;
+        private readonly Texture2D _inkPicture;
+        private SurgeEffect _effect;
+        private InkCloud _ink;
+        private Task _inkWork;
+        private float _inkWait;
         private float _age;
 
         public bool IsVisible => _root.activeSelf;
@@ -36,6 +42,14 @@ namespace FishAndChill.Fishing
             _veil = UiFactory.Plain(rect, "Voile", Color.clear);
             UiFactory.Stretch(_veil.rectTransform);
             _beast = BeastImage.Create(rect, "La légende");
+            // L'encre passe devant la bête, mais sous son cri.
+            var ink = new GameObject("Encre", typeof(RectTransform), typeof(CanvasRenderer));
+            ink.transform.SetParent(rect, false);
+            _inkImage = ink.AddComponent<RawImage>();
+            _inkImage.raycastTarget = false;
+            UiFactory.Stretch(_inkImage.rectTransform);
+            _inkPicture = new Texture2D(InkCloud.Width, InkCloud.Height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
+            _inkImage.texture = _inkPicture;
             _flash = UiFactory.Plain(rect, "Éclair", Color.clear);
             UiFactory.Stretch(_flash.rectTransform);
             _title = UiFactory.Label(rect, "Phase", 34, TextAnchor.MiddleCenter, Color.white);
@@ -54,11 +68,37 @@ namespace FishAndChill.Fishing
             _root.SetActive(true);
             _beast.Show(legend.Rig);
             _beast.SetScale(legend.Art != null ? Mathf.Min(Scale, Tallest / legend.Art.rect.height) : Scale);
-            _light = legend.SurgeFlash;
+            _effect = legend.SurgeEffect;
+            _ink = _effect == SurgeEffect.Ink ? new InkCloud(new System.Random()) : null;
+            _inkImage.gameObject.SetActive(_ink != null);
+            _inkWait = 0f;
+            _inkWork = null;
+            _inkImage.enabled = false;   // jusqu'à la première image prête
             _title.text = $"{legend.Title}   •   Phase {phase + 1} / {phaseCount}";
             _cry.text = cry;
             _age = 0f;
             Animate(0f, true);
+        }
+
+        /// <summary>L'encre, redessinée une quinzaine de fois par seconde dans une tâche à part.</summary>
+        private void Spread(float deltaTime, float t)
+        {
+            _inkWait -= deltaTime;
+            if (_ink == null) return;
+            if (_inkWork != null)
+            {
+                if (!_inkWork.IsCompleted) return;
+                if (_inkWork.IsFaulted) Debug.LogException(_inkWork.Exception);
+                _inkWork = null;
+                _inkPicture.SetPixels32(_ink.Pixels);
+                _inkPicture.Apply(false);
+                _inkImage.enabled = true;
+            }
+
+            if (_inkWait > 0f) return;
+            _inkWait = Mathf.Max(0f, _inkWait + 1f / 15f);
+            InkCloud ink = _ink;
+            _inkWork = Task.Run(() => ink.Paint(t));
         }
 
         public void Hide() => _root.SetActive(false);
@@ -84,7 +124,8 @@ namespace FishAndChill.Fishing
                 Mathf.Lerp(-680f, 20f, LegendSurgeMath.Rise(t)) + Mathf.Sin(_age * 77f) * shake);
             _beast.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(16f, -16f, t));
             _veil.color = new Color(0.01f, 0.03f, 0.07f, 0.62f * veil);
-            _flash.color = new Color(_light.r, _light.g, _light.b, _light.a * flash);
+            _flash.color = new Color(0.78f, 0.94f, 1f, _effect == SurgeEffect.Lightning ? 0.4f * flash : 0f);
+            Spread(deltaTime, t);
             _title.color = new Color(1f, 1f, 1f, veil);
             _cry.color = new Color(Gold.r, Gold.g, Gold.b, veil);
             _cry.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.35f, 1f, Mathf.Clamp01(t / 0.1f));
