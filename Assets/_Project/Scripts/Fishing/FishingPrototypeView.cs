@@ -34,6 +34,7 @@ namespace FishAndChill.Fishing
         private FragmentCard _fragmentCard;
         private TreasureCard _treasureCard;
         private LegendVictoryCard _victoryCard;
+        private LegendSurge _surge;
         private bool _cardWasBagFull;
         private Sprite _square;
         private FishShadowSprites _fishShadows;
@@ -693,6 +694,7 @@ namespace FishAndChill.Fishing
             _bottleCard = new BottleCard(root, _skin);
             _fragmentCard = new FragmentCard(root, _skin);
             _treasureCard = new TreasureCard(root, _skin);
+            _surge = new LegendSurge(root);
             _victoryCard = new LegendVictoryCard(root, _skin);
         }
 
@@ -888,6 +890,15 @@ namespace FishAndChill.Fishing
 
             _legendCry.text = phase == 0 ? fight.CurrentPhase.Cry : $"Phase {phase + 1} / {fight.PhaseCount} : {fight.CurrentPhase.Cry}";
             _legendCryAge = 0f;
+            LegendFish legend = _controller.HookedLegend;
+            if (legend != null && legend.Rig != null)
+            {
+                // Elle surgit en grand, avec son cri : inutile de l'écrire aussi au-dessus de la jauge.
+                _surge.Show(legend, phase, fight.PhaseCount, fight.CurrentPhase.Cry);
+                _legendCryAge = -1f;
+                _legendCry.color = Color.clear;
+            }
+
             if (phase == 0)
             {
                 _shownStamina = 1f;
@@ -905,6 +916,7 @@ namespace FishAndChill.Fishing
         {
             LegendFight fight = _controller.LegendFight;
             bool show = fight != null && _controller.State == FishingState.Reeling;
+            _surge.Animate(Time.deltaTime, show);
             _staminaGroup.SetActive(show);
             if (show)
             {

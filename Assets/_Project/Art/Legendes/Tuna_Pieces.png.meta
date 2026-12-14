@@ -1,0 +1,626 @@
+fileFormatVersion: 2
+guid: 70579a3e8ab698649ba26a1cf497faa2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8980989599456495680
+    second: Tuna_Pieces_0
+  - first:
+      213: -2488094279821902827
+    second: Tuna_Pieces_1
+  - first:
+      213: -8242726680850391084
+    second: Tuna_Pieces_2
+  - first:
+      213: -3499408041423301248
+    second: Tuna_Pieces_3
+  - first:
+      213: 3205847381421333235
+    second: Tuna_Pieces_4
+  - first:
+      213: 2601826717467904933
+    second: Tuna_Pieces_5
+  - first:
+      213: 4120234878664013691
+    second: Tuna_Pieces_6
+  - first:
+      213: -6370053914847304858
+    second: Tuna_Pieces_7
+  - first:
+      213: 6101879290580364282
+    second: Tuna_Pieces_8
+  - first:
+      213: 5825761398372145576
+    second: Tuna_Pieces_9
+  - first:
+      213: -4559313858358812488
+    second: Tuna_Pieces_10
+  - first:
+      213: 9137568835569503845
+    second: Tuna_Pieces_11
+  - first:
+      213: -1875016727839522735
+    second: Tuna_Pieces_12
+  - first:
+      213: -4337124098911990761
+    second: Tuna_Pieces_13
+  - first:
+      213: -3826609478812105401
+    second: Tuna_Pieces_14
+  - first:
+      213: 4192404036924726061
+    second: Tuna_Pieces_15
+  - first:
+      213: -7498493567967032180
+    second: Tuna_Pieces_16
+  - first:
+      213: -6951109773076587547
+    second: Tuna_Pieces_17
+  - first:
+      213: -3664437030134213809
+    second: Tuna_Pieces_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tuna_Pieces_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 333
+        width: 85
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c7fae8ea8d1d5380800000000000000
+      internalID: -8980989599456495680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_1
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 333
+        width: 162
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51cb88b5f63887dd0800000000000000
+      internalID: -2488094279821902827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_2
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 333
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df174f61c3fb9d80800000000000000
+      internalID: -8242726680850391084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_3
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 336
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08591de4dea9f6fc0800000000000000
+      internalID: -3499408041423301248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_4
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 333
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa1cb545357d7c20800000000000000
+      internalID: 3205847381421333235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_5
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 333
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab8bcd4d9b8b1420800000000000000
+      internalID: 2601826717467904933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_6
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 346
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7771fdcac30e2930800000000000000
+      internalID: 4120234878664013691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_7
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 333
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 663a075e6b50997a0800000000000000
+      internalID: -6370053914847304858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_8
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 333
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afbea59b2ea3ea450800000000000000
+      internalID: 6101879290580364282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 131
+        width: 424
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a99728202349d050800000000000000
+      internalID: 5825761398372145576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_10
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 255
+        width: 82
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0e10db3301ab0c0800000000000000
+      internalID: -4559313858358812488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_11
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 255
+        width: 76
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56eccca617a2fce70800000000000000
+      internalID: 9137568835569503845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_12
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 302
+        width: 31
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 150c535683a9af5e0800000000000000
+      internalID: -1875016727839522735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_13
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 255
+        width: 128
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c80917c907fc3c0800000000000000
+      internalID: -4337124098911990761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_14
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 138
+        width: 80
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745034904f625eac0800000000000000
+      internalID: -3826609478812105401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_15
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 204
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bdfcf52496e2a30800000000000000
+      internalID: 4192404036924726061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 335
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c06c224dfffe790800000000000000
+      internalID: -7498493567967032180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_17
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 131
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb160d6d72b88f90800000000000000
+      internalID: -6951109773076587547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tuna_Pieces_18
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 11
+        width: 91
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f431015afed452dc0800000000000000
+      internalID: -3664437030134213809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tuna_Pieces_0: -8980989599456495680
+      Tuna_Pieces_1: -2488094279821902827
+      Tuna_Pieces_10: -4559313858358812488
+      Tuna_Pieces_11: 9137568835569503845
+      Tuna_Pieces_12: -1875016727839522735
+      Tuna_Pieces_13: -4337124098911990761
+      Tuna_Pieces_14: -3826609478812105401
+      Tuna_Pieces_15: 4192404036924726061
+      Tuna_Pieces_16: -7498493567967032180
+      Tuna_Pieces_17: -6951109773076587547
+      Tuna_Pieces_18: -3664437030134213809
+      Tuna_Pieces_2: -8242726680850391084
+      Tuna_Pieces_3: -3499408041423301248
+      Tuna_Pieces_4: 3205847381421333235
+      Tuna_Pieces_5: 2601826717467904933
+      Tuna_Pieces_6: 4120234878664013691
+      Tuna_Pieces_7: -6370053914847304858
+      Tuna_Pieces_8: 6101879290580364282
+      Tuna_Pieces_9: 5825761398372145576
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

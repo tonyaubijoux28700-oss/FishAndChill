@@ -44,8 +44,8 @@ namespace FishAndChill.Editor
             }
         }
 
-        private static Color C(float r, float g, float b) => new Color(r, g, b);
-        private static Color C(int r, int g, int b) => new Color(r / 255f, g / 255f, b / 255f);
+        internal static Color C(float r, float g, float b) => new Color(r, g, b);
+        internal static Color C(int r, int g, int b) => new Color(r / 255f, g / 255f, b / 255f);
 
         private static Vector2[] V(params (int x, float h)[] points)
         {
@@ -54,7 +54,7 @@ namespace FishAndChill.Editor
             return result;
         }
 
-        private static float Hash(int x, int y, int seed = 0)
+        internal static float Hash(int x, int y, int seed = 0)
         {
             uint h = (uint)(x * 374761393 + y * 668265263 + seed * 2246822519);
             h = (h ^ (h >> 13)) * 1274126177u;
@@ -73,7 +73,7 @@ namespace FishAndChill.Editor
             };
         }
 
-        private static void Line(Color[,] p, Vector2 a, Vector2 b, Color color)
+        internal static void Line(Color[,] p, Vector2 a, Vector2 b, Color color)
         {
             int steps = Mathf.CeilToInt(Vector2.Distance(a, b) * 1.5f);
             for (int i = 0; i <= steps; i++)
@@ -83,7 +83,7 @@ namespace FishAndChill.Editor
             }
         }
 
-        private static void Disc(Color[,] p, float cx, float cy, float r, Color color)
+        internal static void Disc(Color[,] p, float cx, float cy, float r, Color color)
         {
             for (int x = Mathf.FloorToInt(cx - r); x <= Mathf.CeilToInt(cx + r); x++)
             for (int y = Mathf.FloorToInt(cy - r); y <= Mathf.CeilToInt(cy + r); y++)

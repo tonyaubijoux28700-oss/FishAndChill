@@ -24,6 +24,12 @@ namespace FishAndChill.Collection
         [SerializeField, Tooltip("Le dessin de la légende (de profil, tête à droite), pour la carte de victoire et le trophée.")]
         private Sprite _art;
 
+        [SerializeField, Tooltip("La même en pièces animées : elle surgit à l'écran pendant son combat. Vide : dessin fixe.")]
+        private BeastRig _rig;
+
+        [SerializeField, Tooltip("La carte de victoire rappelle la taille habituelle de l'espèce (faux si la bête n'en est plus vraiment une).")]
+        private bool _comparesToSpecies = true;
+
         [SerializeField, Tooltip("Sa silhouette sous l'eau.")]
         private BodyShape _shadowShape = BodyShape.Monster;
 
@@ -72,6 +78,8 @@ namespace FishAndChill.Collection
         public FishSpecies Species => _species;
         public string KindName => string.IsNullOrEmpty(_kindName) ? (_species != null ? _species.CommonName : "Légende") : _kindName;
         public Sprite Art => _art != null ? _art : _species != null ? _species.Sprite : null;
+        public BeastRig Rig => _rig;
+        public bool ComparesToSpecies => _comparesToSpecies;
         public BodyShape ShadowShape => _shadowShape;
         public FishingZone Zone => _zone;
         public float SizeCm => _sizeCm;
@@ -94,8 +102,10 @@ namespace FishAndChill.Collection
 
 #if UNITY_EDITOR
         /// <summary>Règle l'apparence (menu de génération).</summary>
-        public void ConfigureLook(string kindName, Sprite art, BodyShape shadowShape)
+        public void ConfigureLook(string kindName, Sprite art, BodyShape shadowShape, BeastRig rig = null, bool comparesToSpecies = true)
         {
+            _rig = rig;
+            _comparesToSpecies = comparesToSpecies;
             _kindName = kindName;
             _art = art;
             _shadowShape = shadowShape;

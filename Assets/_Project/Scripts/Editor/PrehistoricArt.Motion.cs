@@ -10,20 +10,20 @@ namespace FishAndChill.Editor
     /// </summary>
     public static partial class PrehistoricArt
     {
-        private static bool Cutting => BeastCutter.Active != null;
+        internal static bool Cutting => BeastCutter.Active != null;
 
         /// <summary>La bête en pièces animées.</summary>
         public static BeastCutter Animated(string id) => BeastCutter.Run(() => Revived(id));
 
         /// <summary>Ce qui vient d'être dessiné suit le corps.</summary>
-        private static void Still(Color[,] p, string name, Func<int, int, bool> where = null) =>
+        internal static void Still(Color[,] p, string name, Func<int, int, bool> where = null) =>
             BeastCutter.Active?.Cut(p, new BeastPart { Name = name }, where);
 
         private static BeastPart Limb(string name, Vector2 pivot, float degrees, float length, float flex = 0.7f, float lag = 0.8f, float phase = 0f, float rate = 1f) =>
             new BeastPart { Name = name, Move = BeastMove.Swing, Pivot = pivot, Amount = degrees, Length = Mathf.Max(1f, length), Flex = flex, Lag = lag, Phase = phase, Rate = rate };
 
         /// <summary>Ce qui vient d'être dessiné bat autour de <paramref name="pivot"/>.</summary>
-        private static void Swing(Color[,] p, string name, Vector2 pivot, float degrees, float length, float flex = 0.7f, float lag = 0.8f, float phase = 0f, float rate = 1f) =>
+        internal static void Swing(Color[,] p, string name, Vector2 pivot, float degrees, float length, float flex = 0.7f, float lag = 0.8f, float phase = 0f, float rate = 1f) =>
             BeastCutter.Active?.Cut(p, Limb(name, pivot, degrees, length, flex, lag, phase, rate));
 
         /// <summary>Ce qui vient d'être dessiné est la mâchoire du bas. <paramref name="rest"/> : angle qui la ferme ;
@@ -37,7 +37,7 @@ namespace FishAndChill.Editor
         private static BeastPart Tail(Vector2 pivot, float amount) => new BeastPart { Name = "Queue", Move = BeastMove.Fold, Pivot = pivot, Amount = amount };
 
         /// <summary>Pupille et reflets (tout juste dessinés) qui suivent le regard, et paupière de la couleur de la peau.</summary>
-        private static void EyeMoves(Color[,] p, Vector2 eye, float rx, float ry, Color skin)
+        internal static void EyeMoves(Color[,] p, Vector2 eye, float rx, float ry, Color skin)
         {
             Gaze(p, eye, 1f);
             BeastCutter.Active?.Lid(eye, rx, ry, skin);

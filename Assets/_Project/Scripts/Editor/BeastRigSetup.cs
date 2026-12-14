@@ -11,9 +11,12 @@ namespace FishAndChill.Editor
     {
         private const int SheetWidth = 512;
 
-        public static BeastRig Save(string id, string sheetPath, string assetPath, YoungShape[] young)
+        public static BeastRig Save(string id, string sheetPath, string assetPath, YoungShape[] young) =>
+            Save(PrehistoricArt.Animated(id), PrehistoricArt.Revived(id), sheetPath, assetPath, young);
+
+        /// <summary>Pareil pour une légende : <paramref name="still"/> est son dessin immobile.</summary>
+        public static BeastRig Save(BeastCutter cut, Color[,] still, string sheetPath, string assetPath, YoungShape[] young)
         {
-            BeastCutter cut = PrehistoricArt.Animated(id);
             BeastPart[] parts = cut.Parts.ToArray();
             Vector2Int[] places = Pack(parts, out int height);
             var sheet = new Color[SheetWidth, height];
@@ -40,7 +43,7 @@ namespace FishAndChill.Editor
             }
 
             rig.Configure(AssetDatabase.LoadAssetAtPath<Texture2D>(sheetPath), parts, places, new Vector2Int(cut.Width, cut.Height),
-                NurseryArt.Bounds(PrehistoricArt.Revived(id)), cut.Wave, cut.Ink, cut.InkForce, young);
+                NurseryArt.Bounds(still), cut.Wave, cut.Ink, cut.InkForce, young);
             EditorUtility.SetDirty(rig);
             return rig;
         }

@@ -18,6 +18,8 @@ namespace FishAndChill.Collection
         Gaze,
         /// <summary>Paupière : descend sur l'oeil.</summary>
         Lid,
+        /// <summary>Éclair : n'apparaît qu'un court moment à chaque battement (<see cref="BeastPart.Flex"/> : part du temps où il se voit).</summary>
+        Spark,
     }
 
     /// <summary>

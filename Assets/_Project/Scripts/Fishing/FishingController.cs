@@ -647,6 +647,7 @@ namespace FishAndChill.Fishing
                 ? legend.Phases
                 : new[] { new LegendPhase(legend.Species.FightStyle, legend.Species.Difficulty, "Il se débat !") };
             LegendFight = new LegendFight(phases, phase => new QteChallenge(gear.Apply(phase.Difficulty), _random, phase.Style, tension, nervous, rush, drift));
+            if (legend.Rig != null) LegendFight.Hold(LegendSurgeMath.Seconds);
             Challenge = LegendFight.Challenge;
             _shownPhase = 0;
             StartPhase(FishingState.Reeling, 0f, $"{legend.Title} est ferré ! {phases[0].Cry}");
@@ -666,6 +667,7 @@ namespace FishAndChill.Fishing
             if (LegendFight.Phase != _shownPhase)
             {
                 _shownPhase = LegendFight.Phase;
+                if (HookedLegend != null && HookedLegend.Rig != null) LegendFight.Hold(LegendSurgeMath.Seconds);
                 Message = $"Phase {_shownPhase + 1} / {LegendFight.PhaseCount} : {LegendFight.CurrentPhase.Cry}";
                 LegendPhaseStarted?.Invoke(_shownPhase);
                 StateChanged?.Invoke();

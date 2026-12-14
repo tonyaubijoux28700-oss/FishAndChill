@@ -21,6 +21,7 @@ namespace FishAndChill.Fishing
         private readonly RectTransform _rays;
         private readonly RectTransform _fish;
         private readonly Image _fishImage;
+        private readonly BeastImage _alive;
         private readonly Text _name;
         private readonly Text _size;
         private readonly Text _usualSize;
@@ -80,6 +81,7 @@ namespace FishAndChill.Fishing
             _fishImage.preserveAspect = true;
             _fish = _fishImage.rectTransform;
             UiFactory.Center(_fish, Vector2.zero, new Vector2(800f, 300f));
+            _alive = BeastImage.Create(_fish, "La légende animée");
 
             _name = UiFactory.Label(_panel, "Nom", 46, TextAnchor.MiddleCenter, Gold);
             UiFactory.Bold(_name);
@@ -131,9 +133,19 @@ namespace FishAndChill.Fishing
         {
             FishSpecies species = legend.Species;
             _fishImage.sprite = legend.Art;
+            // En pièces animées, elle nage sur la carte, un peu plus petite que le dessin fixe pour garder la place d'onduler.
+            bool alive = legend.Rig != null && legend.Art != null;
+            _fishImage.enabled = !alive;
+            _alive.gameObject.SetActive(alive);
+            if (alive)
+            {
+                _alive.Show(legend.Rig);
+                _alive.SetScale(Mathf.Min(760f / legend.Art.rect.width, 270f / legend.Art.rect.height));
+            }
+
             _name.text = legend.Title;
             _size.text = $"{legend.KindName} — {legend.SizeCm:0} cm";
-            _usualSize.text = species != null
+            _usualSize.text = species != null && legend.ComparesToSpecies
                 ? $"({SpeciesGrammar.Lower(species.CommonName)} : {species.SizeRangeCm.y:0} cm au plus d'habitude)"
                 : string.Empty;
             _line.text = $"L'artefact « {legend.ArtifactName} » repose, apaisé. Le Dr Hina Teva n'en croira pas ses yeux !";
@@ -156,6 +168,7 @@ namespace FishAndChill.Fishing
             }
 
             _age += deltaTime;
+            if (_alive.gameObject.activeSelf) _alive.Step(deltaTime, 0.9f, 0f);
             float t = Mathf.Clamp01(_age / 0.4f);
             _panel.localScale = Vector3.one * Mathf.Lerp(0.5f, 1f, t) * (1f + Mathf.Sin(t * Mathf.PI) * 0.12f);
             _rays.localRotation = Quaternion.Euler(0f, 0f, _age * 12f);

@@ -77,5 +77,22 @@ namespace FishAndChill.Tests
             Assert.That(fight.FailReason, Is.EqualTo(QteFailReason.Escaped));
             Assert.That(fight.Press(), Is.EqualTo(QtePressResult.Ignored));
         }
+
+        [Test]
+        public void Hold_FreezesTheGauge()
+        {
+            var phases = new[] { new LegendPhase(FightStyle.Calm, new QteDifficulty(1f, 0.2f, 2, 2), "") };
+            var random = new System.Random(5);
+            var fight = new LegendFight(phases, phase => new QteChallenge(phase.Difficulty, random, phase.Style));
+            float before = fight.Challenge.Gauge.Position;
+            fight.Hold(2f);
+            fight.Tick(1f);
+            Assert.AreEqual(before, fight.Challenge.Gauge.Position);
+            Assert.AreEqual(QtePressResult.Ignored, fight.Press());
+            fight.Tick(1f);
+            Assert.IsFalse(fight.InBreak);
+            fight.Tick(0.1f);
+            Assert.AreNotEqual(before, fight.Challenge.Gauge.Position);
+        }
     }
 }

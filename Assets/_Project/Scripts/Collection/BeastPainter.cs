@@ -154,6 +154,13 @@ namespace FishAndChill.Collection
             return point + new Vector2(_dx[column], _dy[column]);
         }
 
+        /// <summary>L'éclair se voit-il dans cette pose ? Il s'éteint un instant au milieu, pour crépiter.</summary>
+        private static bool Sparking(BeastPart part, BeastPose pose)
+        {
+            float at = Mathf.Repeat((pose.Swim * part.Rate - part.Phase) / (Mathf.PI * 2f), 1f) / Mathf.Max(0.01f, part.Flex);
+            return at < 0.5f || (at > 0.66f && at < 1f);
+        }
+
         private static float JawAngle(BeastPart part, BeastPose pose) => part.Rest + part.Amount * pose.Jaw;
 
         /// <summary>Arrondi rapide (les coordonnées restent loin au-dessus de -1000).</summary>
@@ -170,6 +177,7 @@ namespace FishAndChill.Collection
         private void Draw(BeastPart part, BeastPose pose, float jaw, bool throat)
         {
             if (part.Pixels == null || part.Pixels.Length == 0 || (part.Move == BeastMove.Lid && pose.Blink <= 0.02f)) return;
+            if (part.Move == BeastMove.Spark && !Sparking(part, pose)) return;
             RectInt area = part.Area;
             float px = part.Pivot.x, py = part.Pivot.y, fold = 1f, slideX = 0f, slideY = 0f;
             int lidFloor = int.MinValue, reach = 1;

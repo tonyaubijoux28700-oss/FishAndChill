@@ -69,7 +69,10 @@ namespace FishAndChill.Editor
             legends.Sort((a, b) => ZoneOrder(zones, a.Zone).CompareTo(ZoneOrder(zones, b.Zone)));
             foreach (LegendFish legend in legends)
             {
-                cards.Add(new CardCatalog.Card($"legende-{legend.Id}", null, legend, legend.Zone, CardRarity.Legend));
+                Sprite small = null;
+                if (legend.Art != null && legend.Rig != null)
+                    small = PixelArt.Save($"{ArtFolder}/Legendes/{legend.Id}.png", NurseryArt.Shrink(PixelArt.Load(AssetDatabase.GetAssetPath(legend.Art)), 162, 102), 96, new Vector2(0.5f, 0.5f), Vector4.zero, FilterMode.Bilinear);
+                cards.Add(new CardCatalog.Card($"legende-{legend.Id}", null, legend, legend.Zone, CardRarity.Legend, small));
             }
 
             foreach (PrehistoricSpecies beast in beasts)

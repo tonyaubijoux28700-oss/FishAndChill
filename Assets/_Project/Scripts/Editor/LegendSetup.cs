@@ -8,7 +8,7 @@ namespace FishAndChill.Editor
 {
     /// <summary>
     /// Crée ou met à jour les poissons de légende (Data/Legendes) et dessine leurs artefacts (Art/Legendes).
-    /// Tuna, la murène géante de l'île Mahana (Idole de corail), Bramafan, l'écrevisse titan du Lac d'Annecy (Médaillon
+    /// Tuna, l'anguille électrique géante de l'île Mahana (Idole de corail), Bramafan, l'écrevisse titan du Lac d'Annecy (Médaillon
     /// des palafittes), Ipupiara, le payara titan du Fleuve Amazone (Grenouille de jade), l'Isonade, la rascasse titan de
     /// la Baie d'Izu (Miroir des marées), Rannamaari, le djinn des abysses de l'Atoll des Maldives (Lanterne de
     /// corail), le Moha-moha, la tortue géante au long cou de la Grande Barrière (Bouclier d'écaille), le Spectre des
@@ -58,15 +58,17 @@ namespace FishAndChill.Editor
                     "Un bras sculpté, poli par la mer. Une longue dent recourbée y est restée plantée.",
                     "Le socle de l'idole. Gravé dessous : « Tuna, gardien du lagon, dort sous la passe ».",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/Tuna.png", MorayArt.Draw(), ppu, pivot);
-            tuna.ConfigureLook("Murène géante", art, BodyShape.Moray);
+            Color[,] drawn = NurseryArt.Trim(TunaArt.Draw());
+            Sprite art = PixelArt.Save($"{ArtFolder}/Tuna.png", drawn, ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(TunaArt.Animated(), TunaArt.Draw(), $"{ArtFolder}/Tuna_Pieces.png", $"{Folder}/Tuna_Mouvement.asset", new YoungShape[0]);
+            tuna.ConfigureLook("Anguille électrique géante", art, BodyShape.Moray, rig, false);
             // Le combat, d'après les vraies murènes : elle file se réfugier dans son trou, puis s'enroule autour du corail
-            // et tire de tout son poids, et finit par se tordre dans tous les sens.
+            // et tire de tout son poids, et finit par tout électriser en se tordant.
             tuna.ConfigureFight(new[]
             {
                 new LegendPhase(FightStyle.Rusher, new QteDifficulty(1.25f, 0.20f, 3, 2), "Il file se réfugier dans sa grotte !"),
                 new LegendPhase(FightStyle.Heavy, new QteDifficulty(1.1f, 0.22f, 4, 2), "Il s'enroule autour du corail et tire !"),
-                new LegendPhase(FightStyle.Nervous, new QteDifficulty(1.55f, 0.17f, 4, 2), "Il se tord dans tous les sens !"),
+                new LegendPhase(FightStyle.Nervous, new QteDifficulty(1.55f, 0.17f, 4, 2), "Il décharge toute son électricité !"),
             }, 600);
             EditorUtility.SetDirty(tuna);
             return new[] { tuna, Bramafan(ppu, pivot), Ipupiara(ppu, pivot), Isonade(ppu, pivot), Rannamaari(ppu, pivot), MohaMoha(ppu, pivot), WreckSpectre(ppu, pivot), Kraken(ppu, pivot), LongVuong(ppu, pivot), IceDunkleosteus(ppu, pivot) };

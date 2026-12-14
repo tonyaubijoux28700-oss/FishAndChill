@@ -82,6 +82,9 @@ namespace FishAndChill.Fishing
         /// <summary>Pause entre deux phases en cours (secondes restantes, 0 sinon).</summary>
         public float Break { get; private set; }
 
+        /// <summary>Retient la jauge au moins ce temps (la légende surgit à l'écran) : elle n'avance pas et les appuis ne comptent pas.</summary>
+        public void Hold(float seconds) => Break = Mathf.Max(Break, seconds);
+
         public bool InBreak => Break > 0f;
 
         /// <summary>Endurance de la légende, de 1 (fraîche) à 0 (épuisée), sur tout le combat.</summary>

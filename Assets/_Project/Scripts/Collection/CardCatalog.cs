@@ -22,10 +22,11 @@ namespace FishAndChill.Collection
             [SerializeField] private FishingZone _zone;
             [SerializeField] private CardRarity _rarity;
             [SerializeField] private PrehistoricSpecies _beast;
-            [SerializeField, Tooltip("Bête préhistorique réduite à la taille de la carte.")] private Sprite _beastArt;
+            [SerializeField, Tooltip("Grand dessin (bête préhistorique, nouvelle légende) réduit à la taille de la carte.")] private Sprite _smallArt;
 
-            public Card(string id, FishSpecies species, LegendFish legend, FishingZone zone, CardRarity rarity)
+            public Card(string id, FishSpecies species, LegendFish legend, FishingZone zone, CardRarity rarity, Sprite smallArt = null)
             {
+                _smallArt = smallArt;
                 _id = id;
                 _species = species;
                 _legend = legend;
@@ -38,7 +39,7 @@ namespace FishAndChill.Collection
             {
                 _id = id;
                 _beast = beast;
-                _beastArt = art;
+                _smallArt = art;
                 _zone = zone;
                 _rarity = CardRarity.Prehistoric;
             }
@@ -52,7 +53,7 @@ namespace FishAndChill.Collection
 
             public string Name => _beast != null ? _beast.DisplayName : _legend != null ? _legend.Title : _species != null ? _species.CommonName : _id;
 
-            public Sprite Art => _beast != null ? _beastArt : _legend != null ? _legend.Art : _species != null ? _species.Sprite : null;
+            public Sprite Art => _smallArt != null ? _smallArt : _legend != null ? _legend.Art : _species != null ? _species.Sprite : null;
 
             /// <summary>Première ligne de la plaque : le nom scientifique (le genre de bête pour une légende).</summary>
             public string FirstLine => _beast != null ? _beast.ScientificName : _legend != null ? _legend.KindName

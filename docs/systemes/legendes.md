@@ -39,8 +39,8 @@
   écrans qui défilent, vapeur, écrans de console et poisson animés par `World/SpecimenRoomLife`. Animé seulement quand
   on est dans la salle.
 - **Poissons de légende** (`Collection/LegendFish`, ScriptableObjects dans `Data/Legendes/`, générés par `LegendSetup` ;
-  champ `_legends` du `FishingController`). Premier : **Tuna**, murène géante de 420 cm de l'île Mahana (espèce de base la
-  murène javanaise ; nom de l'anguille géante d'une légende polynésienne), dessin `MorayArt` → `Art/Legendes/Tuna.png`
+  champ `_legends` du `FishingController`). Premier : **Tuna**, anguille électrique géante de 420 cm de l'île Mahana (espèce de base la
+  murène javanaise ; nom de l'anguille géante d'une légende polynésienne), dessin `TunaArt` → `Art/Legendes/Tuna.png` et ses pièces animées (`LegendFish.Rig`, voir « Légendes animées »)
   (`LegendFish.Art`, `KindName`), artefact
   **Idole de corail** en 4 fragments (`LegendArt` : idole en volume, fragments aux cassures dentelées dans le même cadre,
   silhouette ; `Art/Legendes/`). **Fragments** (`FragmentRules`, testé) : dans la zone de la légende, une prise réussie (tirée dès le lancer, combat et silhouette d'un poisson commun)
@@ -210,10 +210,24 @@
   3 tracés, pied = point d'impact) qui frappe souvent le remous, avec une lueur d'impact et une secousse de la caméra
   (`CameraFollow.Shake`). L'en-tête affiche « Tempête ». Le temps de la zone reprend ensuite son cours.
 
+## Légendes animées
+
+Refonte des dessins en cours, une légende à la fois (Tuna faite le 2026-12-14). Une légende redessinée est découpée en pièces
+comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/Legendes/<Nom>_Pieces.png` et
+`Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
+
+- **Elle surgit pendant le combat** (`Fishing/LegendSurge`, trajectoire `LegendSurgeMath`, testée) : au début de chaque phase,
+  elle traverse l'écran en grand (2,3 s), ralentit au milieu gueule ouverte dans un éclair, son cri écrit en haut, puis
+  replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
+- Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
+- `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).
+- Mouvement `BeastMove.Spark` : pièce qui n'apparaît qu'un instant à chaque battement. Pour Tuna (`TunaArt`, 452×216), les veines
+  s'allument de la queue à la tête et des arcs claquent entre ses crocs et autour du corps ; tout est allumé sur le dessin fixe.
+
 ## Dessins des légendes
 
 
-- Ce sont de **vrais monstres marins**, pas des poissons, dans le style très détaillé et sombre de `Editor/MorayArt`
+- Ce sont de **vrais monstres marins**, pas des poissons, dans le style très détaillé et sombre de `Editor/TunaArt`
   et `Editor/HaLongDragonArt` (outils communs dans `Editor/CreatureShapes` : épine dorsale avec repère local pour
   peindre écailles et motifs qui suivent la courbe, tubes qui s'affinent, courbes, polygones, bruit doux `Noise`,
   anneaux `Ring`, nageoires `FinAlong`). Une créature unique et

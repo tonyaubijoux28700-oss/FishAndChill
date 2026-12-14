@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: Moha-moha
   _kindName: "Tortue g\xE9ante au long cou"
   _art: {fileID: 21300000, guid: 0d01ff2a7791b6646a48796927cfe7b2, type: 3}
+  _rig: {fileID: 0}
+  _comparesToSpecies: 1
   _shadowShape: 11
   _species: {fileID: 11400000, guid: 48b13a29e26720b43b34363048d6e37b, type: 2}
   _zone: {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}

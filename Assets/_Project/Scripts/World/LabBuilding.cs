@@ -179,7 +179,7 @@ namespace FishAndChill.World
             "(Tu lui racontes l'ombre immense aperçue du phare, et la légende du conservateur.)",
             "Une ombre qui ondule, avec une crête dentelée... sous la passe ? Attends, ne bouge pas.",
             "Regarde ce relevé : depuis des semaines, mes sondes enregistrent quelque chose d'énorme sous le lagon. Je croyais à une panne.",
-            "Alors c'est vrai. Tuna, le gardien du lagon... Une murène géante, et elle s'est réveillée à moitié.",
+            "Alors c'est vrai. Tuna, le gardien du lagon... Une anguille électrique géante, réveillée à moitié. Voilà ce qui grille mes sondes !",
             "J'étudie les poissons de légende : chacun garde un artefact ancien, brisé et dispersé au fond de ses eaux. Celui de Tuna, c'est l'Idole de corail.",
             "Pêche autour de Mahana : les morceaux de l'idole remontent parfois au bout de la ligne, comme un poisson. Rapporte-les-moi, et pose-les sur le socle, là.",
             "Une fois l'idole complète, elle le fera remonter. Et ce jour-là... il faudra le capturer. Ce sera le combat de ta vie !",

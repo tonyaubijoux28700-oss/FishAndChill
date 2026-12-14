@@ -1,0 +1,377 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: Tuna_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 70579a3e8ab698649ba26a1cf497faa2, type: 3}
+  _parts:
+  - Name: Nageoires et gorge
+    Area:
+      x: 14
+      y: 56
+      width: 414
+      height: 132
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "Deuxi\xE8me m\xE2choire"
+    Area:
+      x: 366
+      y: 78
+      width: 44
+      height: 23
+    Move: 1
+    Pivot: {x: 368.02112, y: 84.41743}
+    Amount: 5
+    Rate: 2
+    Phase: 0
+    Flex: 0.4
+    Lag: 0.4
+    Length: 44
+    Rest: 0
+    Soft: 0
+  - Name: "M\xE2choire"
+    Area:
+      x: 365
+      y: 52
+      width: 81
+      height: 37
+    Move: 3
+    Pivot: {x: 363.95786, y: 83.30306}
+    Amount: -17
+    Rate: 1
+    Phase: 0
+    Flex: 0.42
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 22
+  - Name: Corps
+    Area:
+      x: 21
+      y: 50
+      width: 423
+      height: 124
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Oeil
+    Area:
+      x: 398
+      y: 113
+      width: 15
+      height: 15
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Pupille
+    Area:
+      x: 405
+      y: 117
+      width: 2
+      height: 5
+    Move: 4
+    Pivot: {x: 405, y: 120}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 400
+      y: 115
+      width: 11
+      height: 11
+    Move: 5
+    Pivot: {x: 405, y: 120}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Veines 1
+    Area:
+      x: 40
+      y: 68
+      width: 43
+      height: 36
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0.36
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Veines 2
+    Area:
+      x: 78
+      y: 65
+      width: 71
+      height: 49
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0.62
+    Flex: 0.36
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Veines 3
+    Area:
+      x: 129
+      y: 93
+      width: 74
+      height: 66
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 1.24
+    Flex: 0.36
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Veines 4
+    Area:
+      x: 188
+      y: 112
+      width: 80
+      height: 52
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 1.86
+    Flex: 0.36
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Veines 5
+    Area:
+      x: 244
+      y: 71
+      width: 78
+      height: 80
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 2.48
+    Flex: 0.36
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Veines 6
+    Area:
+      x: 303
+      y: 54
+      width: 87
+      height: 78
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 3.1
+    Flex: 0.36
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Veines 7
+    Area:
+      x: 370
+      y: 62
+      width: 29
+      height: 60
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 3.72
+    Flex: 0.36
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Arc entre les crocs
+    Area:
+      x: 408
+      y: 75
+      width: 28
+      height: 29
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 4.3
+    Flex: 0.3
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Arc dans la gueule
+    Area:
+      x: 404
+      y: 78
+      width: 17
+      height: 26
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 1.2
+    Flex: 0.12
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "Arc des \xE9paules"
+    Area:
+      x: 205
+      y: 158
+      width: 84
+      height: 40
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 3.1
+    Flex: 0.2
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Arc du dos
+    Area:
+      x: 116
+      y: 121
+      width: 69
+      height: 58
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 1.3
+    Flex: 0.2
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Arc de la queue
+    Area:
+      x: 75
+      y: 51
+      width: 79
+      height: 39
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0.2
+    Flex: 0.18
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Arc du ventre
+    Area:
+      x: 224
+      y: 71
+      width: 55
+      height: 47
+    Move: 6
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 2.4
+    Flex: 0.18
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  _places:
+  - {x: 0, y: 0}
+  - {x: 332, y: 334}
+  - {x: 163, y: 334}
+  - {x: 0, y: 132}
+  - {x: 376, y: 334}
+  - {x: 402, y: 334}
+  - {x: 391, y: 334}
+  - {x: 244, y: 334}
+  - {x: 339, y: 256}
+  - {x: 87, y: 256}
+  - {x: 259, y: 256}
+  - {x: 423, y: 132}
+  - {x: 0, y: 256}
+  - {x: 161, y: 256}
+  - {x: 287, y: 334}
+  - {x: 315, y: 334}
+  - {x: 0, y: 334}
+  - {x: 190, y: 256}
+  - {x: 84, y: 334}
+  - {x: 410, y: 256}
+  _size: {x: 452, y: 216}
+  _frame:
+    x: 13
+    y: 49
+    width: 434
+    height: 150
+  _wave:
+    Center: 440
+    Tail: 0
+    Head: 0
+    Lag: 0
+    Squeeze: 0
+    Coil: 33
+    Period: 268
+    Axis: 112
+    Phase: 0.5
+    Girth: 124
+  _ink: {r: 0.039215688, g: 0.039215688, b: 0.047058824, a: 1}
+  _inkForce: 0.7
+  _young: []

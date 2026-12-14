@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: Dunkleosteus des glaces
   _kindName: "Poisson cuirass\xE9 pr\xE9historique"
   _art: {fileID: 21300000, guid: 12d81b6de76c0d549828379db8f6fb20, type: 3}
+  _rig: {fileID: 0}
+  _comparesToSpecies: 1
   _shadowShape: 5
   _species: {fileID: 11400000, guid: ebad31a5991b4ce4598f711a989ac5e8, type: 2}
   _zone: {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}

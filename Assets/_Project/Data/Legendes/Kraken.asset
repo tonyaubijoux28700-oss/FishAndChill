@@ -16,6 +16,8 @@ MonoBehaviour:
   _title: Kraken
   _kindName: Calmar colossal
   _art: {fileID: 21300000, guid: 1c7e24b420685514ea1bd48c0df3b967, type: 3}
+  _rig: {fileID: 0}
+  _comparesToSpecies: 1
   _shadowShape: 13
   _species: {fileID: 11400000, guid: b7d18dadd4cbfd241881f6e3972a96c9, type: 2}
   _zone: {fileID: 11400000, guid: 8bcd8d84eef02ef4da0fef7bccc6df31, type: 2}

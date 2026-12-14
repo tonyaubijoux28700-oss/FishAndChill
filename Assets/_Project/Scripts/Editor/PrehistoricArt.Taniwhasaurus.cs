@@ -81,7 +81,7 @@ namespace FishAndChill.Editor
             return new Vector2(d.x * Mathf.Cos(a) + d.y * Mathf.Sin(a), -d.x * Mathf.Sin(a) + d.y * Mathf.Cos(a));
         }
 
-        private static float Curve(float u, params float[] points)
+        internal static float Curve(float u, params float[] points)
         {
             for (int i = 0; i + 3 < points.Length; i += 2)
                 if (u <= points[i + 2]) return Mathf.Lerp(points[i + 1], points[i + 3], Mathf.InverseLerp(points[i], points[i + 2], u));
@@ -94,7 +94,7 @@ namespace FishAndChill.Editor
         private static float JawTop(float u) => Curve(u, -9f, 5f, 0f, 0.5f, 43f, 0f);
         private static float JawLow(float u) => Curve(u, -9f, -16f, -3f, -15.4f, 10f, -12f, 23f, -8f, 37f, -3.8f, 43f, -0.6f);
 
-        private static Vector2 N(float x, float y) => new Vector2(x, y);
+        internal static Vector2 N(float x, float y) => new Vector2(x, y);
 
         // Les quatre palettes natatoires et la nageoire de la queue : contour, puis attache et bout.
         private static readonly Vector2[] TaniFrontPaddle = { N(232, 105), N(232, 93), N(228, 80), N(221, 68), N(212, 59), N(207, 57), N(207, 65), N(210, 77), N(214, 91), N(219, 105) };
@@ -304,7 +304,7 @@ namespace FishAndChill.Editor
             }
         }
 
-        private static void Dot(Color[,] p, Vector2 at, Color color) => PixelArt.Set(p, Mathf.RoundToInt(at.x), Mathf.RoundToInt(at.y), color);
+        internal static void Dot(Color[,] p, Vector2 at, Color color) => PixelArt.Set(p, Mathf.RoundToInt(at.x), Mathf.RoundToInt(at.y), color);
 
         /// <summary>Le même contour, arrondi.</summary>
         private static Vector2[] Smooth(Vector2[] v)

@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.LegendFish
   _id: tuna
   _title: Tuna
-  _kindName: "Mur\xE8ne g\xE9ante"
+  _kindName: "Anguille \xE9lectrique g\xE9ante"
   _art: {fileID: 21300000, guid: dc19c1086b3ab8941a449ea423a903f2, type: 3}
+  _rig: {fileID: 11400000, guid: 60bebc5471fda4445abaaa223586b4f7, type: 2}
+  _comparesToSpecies: 0
   _shadowShape: 6
   _species: {fileID: 11400000, guid: 040cbb2c9bee0194f948cc349dff99cd, type: 2}
   _zone: {fileID: 11400000, guid: 7ea8dcc9fb1ff8c4382048a784d597fd, type: 2}
@@ -41,7 +43,7 @@ MonoBehaviour:
       _zoneWidth: 0.17
       _requiredHits: 4
       _maxMisses: 2
-    _cry: Il se tord dans tous les sens !
+    _cry: "Il d\xE9charge toute son \xE9lectricit\xE9 !"
   _rewardCoins: 600
   _artifactName: Idole de corail
   _fragmentCount: 4
