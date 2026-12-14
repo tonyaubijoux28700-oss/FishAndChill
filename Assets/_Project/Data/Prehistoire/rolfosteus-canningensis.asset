@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46baf115360ae02469079171ab8542ae, type: 3}
+  m_Name: rolfosteus-canningensis
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.PrehistoricSpecies
+  _id: rolfosteus-canningensis
+  _displayName: Rolfosteus
+  _scientificName: Rolfosteus canningensis
+  _zoneId: GrandeBarriere
+  _period: "D\xE9vonien"
+  _ageMillionYears: 380
+  _sizeRangeCm: {x: 20, y: 35}
+  _feminine: 0
+  _taste: 4
+  _habitat: {fileID: 11400000, guid: d924b4533aa765e4c90317a5750bc464, type: 2}
+  _bottomDweller: 0
+  _description: "Un petit poisson en armure, avec un long nez d'os pointu. Il vivait sur un r\xE9cif d'Australie, bien avant les premiers dinosaures."
+  _sprite: {fileID: 21300000, guid: 3d64e072a8134d54db184c4d7bc0bbac, type: 3}
+  _rig: {fileID: 11400000, guid: 9de14714186989744983e8e0c4de71a4, type: 2}
+  _imprint: {fileID: 21300000, guid: 914a050cb0370a54e9eea57dfc194ef5, type: 3}
+  _pieces:
+  - {fileID: 21300000, guid: ede6df54359e5e64792c6e2ac33e141d, type: 3}
+  - {fileID: 21300000, guid: c79f3fafcf0899b439ecb0ad94d62013, type: 3}
+  _growing:
+  - {fileID: 21300000, guid: 070f14f020ae02e40a27b3fb5d140760, type: 3}
+  - {fileID: 21300000, guid: cba30886eeaa31b43a02c99bd5770b2b, type: 3}
+  _small:
+  - {fileID: 21300000, guid: 2584f8a4369ede34ba65ec7524746d7a, type: 3}
+  - {fileID: 21300000, guid: b104d41ef9b1d384db595f89ff7105df, type: 3}
+  - {fileID: 21300000, guid: c0a1a32f6a346e94d97747a637a09361, type: 3}
+  _smallFossil: {fileID: 21300000, guid: cb0d8559bb0f5b0448b57f7435a075c9, type: 3}

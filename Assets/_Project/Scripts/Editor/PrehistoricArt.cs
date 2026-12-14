@@ -17,7 +17,7 @@ namespace FishAndChill.Editor
         {
             "leedsichthys-problematicus", "xiphactinus-audax", "otodus-megalodon", "helicoprion-bessonowi", "redlichia-chinensis",
             "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "stupendemys-geographica", "dactylioceras-commune",
-            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId, DunkleosteusId, EndocerasId, HallucigeniaId, NipponitesId, AquilolamnaId, ProteroctopusId,
+            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId, DunkleosteusId, EndocerasId, HallucigeniaId, NipponitesId, AquilolamnaId, ProteroctopusId, RolfosteusId,
         };
 
         /// <summary>Nombre de morceaux de fossile à trouver pour reconstituer l'espèce.</summary>
@@ -34,6 +34,7 @@ namespace FishAndChill.Editor
                 case "dactylioceras-commune": return 1;
                 case NipponitesId:
                 case AquilolamnaId:
+                case RolfosteusId:
                 case "helicoprion-bessonowi":
                 case "pterygotus-anglicus":
                 case StenopterygiusId:
@@ -127,6 +128,7 @@ namespace FishAndChill.Editor
                 case NipponitesId: return Nipponites();
                 case AquilolamnaId: return Aquilolamna();
                 case ProteroctopusId: return Proteroctopus();
+                case RolfosteusId: return Rolfosteus();
                 default: return null;
             }
         }
@@ -1851,6 +1853,7 @@ namespace FishAndChill.Editor
             else if (id == EndocerasId) slab = EndocerasSlab();
             else if (id == NipponitesId) slab = NipponitesSlab();
             else if (id == AquilolamnaId) slab = AquilolamnaSlab();
+            else if (id == RolfosteusId) slab = RolfosteusSlab();
             else if (fish != null) slab = FishSlab(fish);
             else
             {

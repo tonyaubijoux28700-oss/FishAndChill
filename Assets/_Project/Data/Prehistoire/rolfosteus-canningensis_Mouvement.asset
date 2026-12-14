@@ -1,0 +1,243 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: rolfosteus-canningensis_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 641f2ca12c696964494ec18a9b8340f6, type: 3}
+  _parts:
+  - Name: Pectorale
+    Area:
+      x: 215
+      y: 36
+      width: 26
+      height: 41
+    Move: 1
+    Pivot: {x: 228, y: 76}
+    Amount: 14
+    Rate: 1
+    Phase: 0.6
+    Flex: 0.6
+    Lag: 0.8
+    Length: 40
+    Rest: 0
+    Soft: 0
+  - Name: Queue
+    Area:
+      x: 5
+      y: 51
+      width: 80
+      height: 95
+    Move: 1
+    Pivot: {x: 72, y: 99}
+    Amount: 11
+    Rate: 1
+    Phase: 1.4
+    Flex: 0.8
+    Lag: 1
+    Length: 66
+    Rest: 0
+    Soft: 0
+  - Name: Dorsale
+    Area:
+      x: 123
+      y: 112
+      width: 53
+      height: 43
+    Move: 1
+    Pivot: {x: 152, y: 116}
+    Amount: 6
+    Rate: 1
+    Phase: 0
+    Flex: 0.7
+    Lag: 0.7
+    Length: 40
+    Rest: 0
+    Soft: 0
+  - Name: Anale
+    Area:
+      x: 82
+      y: 71
+      width: 22
+      height: 24
+    Move: 1
+    Pivot: {x: 95, y: 90}
+    Amount: 9
+    Rate: 1
+    Phase: 2.2
+    Flex: 0.5
+    Lag: 0.7
+    Length: 22
+    Rest: 0
+    Soft: 0
+  - Name: "M\xE2choire"
+    Area:
+      x: 251
+      y: 74
+      width: 32
+      height: 17
+    Move: 3
+    Pivot: {x: 250, y: 80}
+    Amount: -22
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 10
+  - Name: Corps
+    Area:
+      x: 50
+      y: 68
+      width: 295
+      height: 61
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Oeil
+    Area:
+      x: 257
+      y: 93
+      width: 81
+      height: 15
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Pupille
+    Area:
+      x: 262
+      y: 98
+      width: 5
+      height: 5
+    Move: 4
+    Pivot: {x: 264, y: 100}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 259
+      y: 95
+      width: 11
+      height: 11
+    Move: 5
+    Pivot: {x: 264, y: 100}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+  - Name: Pelvienne
+    Area:
+      x: 119
+      y: 49
+      width: 29
+      height: 36
+    Move: 1
+    Pivot: {x: 136, y: 80}
+    Amount: 12
+    Rate: 0.5
+    Phase: 1.8
+    Flex: 0.5
+    Lag: 0.8
+    Length: 34
+    Rest: 0
+    Soft: 0
+  - Name: Pectorale
+    Area:
+      x: 178
+      y: 23
+      width: 43
+      height: 62
+    Move: 1
+    Pivot: {x: 206, y: 80}
+    Amount: 17
+    Rate: 0.5
+    Phase: 0
+    Flex: 0.6
+    Lag: 0.8
+    Length: 60
+    Rest: 0
+    Soft: 0
+  _places:
+  - {x: 471, y: 0}
+  - {x: 0, y: 0}
+  - {x: 418, y: 0}
+  - {x: 29, y: 95}
+  - {x: 51, y: 95}
+  - {x: 123, y: 0}
+  - {x: 83, y: 95}
+  - {x: 175, y: 95}
+  - {x: 164, y: 95}
+  - {x: 0, y: 95}
+  - {x: 80, y: 0}
+  _size: {x: 350, y: 168}
+  _frame:
+    x: 4
+    y: 22
+    width: 342
+    height: 134
+  _wave:
+    Center: 244
+    Tail: 11
+    Head: 1.4
+    Lag: 2.6
+    Squeeze: 6
+  _ink: {r: 0.10980392, g: 0.09411765, b: 0.09411765, a: 1}
+  _inkForce: 0.62
+  _young:
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
+  - Size: {x: 0, y: 0}
+    Columns: []
+    Stretch: []
+    RowStart: 0
+    RowStep: 0
+    WarpedMiddle: 0
+    AdultMiddle: 0
+    HeadUp: 0
+    Eyes: []
+    EyeRadius: 0
+    Iris: {r: 0, g: 0, b: 0, a: 0}
+    Lid: {r: 0, g: 0, b: 0, a: 0}
