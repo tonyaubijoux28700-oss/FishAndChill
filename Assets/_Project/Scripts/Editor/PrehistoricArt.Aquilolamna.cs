@@ -59,7 +59,8 @@ namespace FishAndChill.Editor
         private static readonly Vector2[] AquiTailLead = { AquiAt(94, 152), AquiAt(78, 168), AquiAt(58, 192), AquiAt(36, 211), AquiAt(11, 227) };
         private static readonly Vector2[] AquiTailTrail = { AquiAt(99, 141), AquiAt(91, 128), AquiAt(80, 110), AquiAt(77, 124), AquiAt(74, 140), AquiAt(66, 158), AquiAt(52, 181), AquiAt(32, 204), AquiAt(11, 227) };
 
-        private static Vector3[] AquiPath;
+        private static Vector3[] _aquiPath;
+        private static Vector3[] AquiPath => _aquiPath ??= SpinePath(AquiSpine);
 
         private static Color[,] Aquilolamna()
         {
@@ -198,38 +199,8 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Le point de l'échine le plus proche, en comptant l'épaisseur : <paramref name="u"/> va du ventre (-1) au dos (1).</summary>
-        private static bool AquiOnBody(float x, float y, out float along, out float u, out float near)
-        {
-            if (AquiPath == null)
-            {
-                var path = new List<Vector3>();
-                for (int i = 0; i < AquiSpine.Length - 1; i++)
-                {
-                    Vector3 a = AquiSpine[Mathf.Max(0, i - 1)], b = AquiSpine[i], c = AquiSpine[i + 1], d = AquiSpine[Mathf.Min(AquiSpine.Length - 1, i + 2)];
-                    for (float k = 0f; k < 1f; k += 0.05f)
-                        path.Add(0.5f * (2f * b + (c - a) * k + (2f * a - 5f * b + 4f * c - d) * (k * k) + (3f * b - a - 3f * c + d) * (k * k * k)));
-                }
-
-                AquiPath = path.ToArray();
-            }
-
-            int best = 0;
-            near = float.MaxValue;
-            for (int i = 0; i < AquiPath.Length; i++)
-            {
-                Vector3 s = AquiPath[i];
-                float dx = x - s.x, dy = y - s.y, d = Mathf.Sqrt(dx * dx + dy * dy) - s.z;
-                if (d >= near) continue;
-                near = d;
-                best = i;
-            }
-
-            along = best / (float)(AquiPath.Length - 1);
-            Vector3 at = AquiPath[best], next = AquiPath[Mathf.Min(AquiPath.Length - 1, best + 1)], prev = AquiPath[Mathf.Max(0, best - 1)];
-            var way = new Vector2(prev.x - next.x, prev.y - next.y).normalized;
-            u = ((x - at.x) * -way.y + (y - at.y) * way.x) / at.z;
-            return near <= 0f;
-        }
+        private static bool AquiOnBody(float x, float y, out float along, out float u, out float near) =>
+            OnSpine(AquiPath, x, y, out along, out u, out near);
 
         // =====================================================================
         // Le corps

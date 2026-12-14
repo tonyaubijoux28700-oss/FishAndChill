@@ -17,7 +17,7 @@ namespace FishAndChill.Editor
         {
             "leedsichthys-problematicus", "xiphactinus-audax", "otodus-megalodon", "helicoprion-bessonowi", "redlichia-chinensis",
             "tiktaalik-roseae", "mawsonia-gigas", "pterygotus-anglicus", "stupendemys-geographica", "dactylioceras-commune",
-            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId, DunkleosteusId, EndocerasId, HallucigeniaId, NipponitesId, AquilolamnaId,
+            TaniwhasaurusId, StenopterygiusId, KronosaurusId, BasilosaurusId, FutabasaurusId, AnomalocarisId, StethacanthusId, MesosaurusId, CephalaspisId, PurussaurusId, DunkleosteusId, EndocerasId, HallucigeniaId, NipponitesId, AquilolamnaId, ProteroctopusId,
         };
 
         /// <summary>Nombre de morceaux de fossile à trouver pour reconstituer l'espèce.</summary>
@@ -28,6 +28,7 @@ namespace FishAndChill.Editor
                 case "redlichia-chinensis":
                 case AnomalocarisId:
                 case HallucigeniaId:
+                case ProteroctopusId:
                 case MesosaurusId:
                 case CephalaspisId:
                 case "dactylioceras-commune": return 1;
@@ -125,6 +126,7 @@ namespace FishAndChill.Editor
                 case HallucigeniaId: return Hallucigenia();
                 case NipponitesId: return Nipponites();
                 case AquilolamnaId: return Aquilolamna();
+                case ProteroctopusId: return Proteroctopus();
                 default: return null;
             }
         }

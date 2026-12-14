@@ -256,7 +256,7 @@ namespace FishAndChill.Editor
             SuckerArm(p, index, EndoAt(near ? 263f : 260f, from), heading, length, curl, phase, thick, flesh, ink, near);
 
         /// <summary>Un bras de céphalopode : il part de la bouche, ondule, s'affine et s'enroule au bout ; ventouses claires du côté intérieur.</summary>
-        private static void SuckerArm(Color[,] p, int index, Vector2 start, float heading, float length, float curl, float phase, float thick, Color flesh, Color ink, bool near)
+        private static void SuckerArm(Color[,] p, int index, Vector2 start, float heading, float length, float curl, float phase, float thick, Color flesh, Color ink, bool near, bool melt = false)
         {
             Vector2 q = start;
             const float step = 0.35f;
@@ -294,6 +294,9 @@ namespace FishAndChill.Editor
                     Color c = tone < 0f ? Color.Lerp(flesh, dark, -tone * 1.15f) : Color.Lerp(flesh, light, tone * 1.2f);
                     // Marbrures en travers, plus fortes vers le bout.
                     if (Mathf.PerlinNoise(along * 0.19f + index * 5f, 2f) > 0.56f && u * inner < 0.3f) c = Color.Lerp(c, dark, 0.2f + 0.3f * t);
+                    // Attache fondue dans la peau de la tête.
+                    if (melt && along < 15f && x >= 0 && y >= 0 && x < p.GetLength(0) && y < p.GetLength(1) && p[x, y].a > 0.5f)
+                        c = Color.Lerp(p[x, y], c, 0.12f + 0.06f * along);
                     c.a = 1f;
                     PixelArt.Set(p, x, y, c);
                 }
