@@ -82,10 +82,10 @@ MonoBehaviour:
   _mapPosition: {x: 0.52, y: 0.74}
   _region: Haute-Savoie, France
   _climate:
-    _clear: 35
+    _clear: 28
     _cloudy: 25
     _rain: 20
-    _storm: 5
+    _storm: 12
     _fog: 15
   _ambient: {r: 1, g: 1, b: 1, a: 1}
   _minimumFog: 0

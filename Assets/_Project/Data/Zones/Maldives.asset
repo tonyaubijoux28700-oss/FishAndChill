@@ -90,10 +90,10 @@ MonoBehaviour:
   _mapPosition: {x: 0.69, y: 0.47}
   _region: "Oc\xE9an Indien, Maldives"
   _climate:
-    _clear: 60
+    _clear: 53
     _cloudy: 20
     _rain: 15
-    _storm: 5
+    _storm: 12
     _fog: 0
   _ambient: {r: 1, g: 1, b: 1, a: 1}
   _minimumFog: 0

@@ -82,10 +82,10 @@ MonoBehaviour:
   _mapPosition: {x: 0.53, y: 0.86}
   _region: "Norv\xE8ge"
   _climate:
-    _clear: 30
-    _cloudy: 30
+    _clear: 26
+    _cloudy: 27
     _rain: 25
-    _storm: 5
+    _storm: 12
     _fog: 10
   _ambient: {r: 0.84, g: 0.9, b: 1, a: 1}
   _minimumFog: 0.05

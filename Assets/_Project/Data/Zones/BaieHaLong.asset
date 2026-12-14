@@ -78,10 +78,10 @@ MonoBehaviour:
   _mapPosition: {x: 0.77, y: 0.58}
   _region: "Quang Ninh, Vi\xEAt Nam"
   _climate:
-    _clear: 35
+    _clear: 33
     _cloudy: 25
     _rain: 20
-    _storm: 10
+    _storm: 12
     _fog: 10
   _ambient: {r: 1, g: 1, b: 1, a: 1}
   _minimumFog: 0

@@ -37,7 +37,7 @@
 - **Le temps** (`World/WeatherSystem`, objet « Météo » sous « Partie ») : beau temps, nuageux, pluie, orage ou brouillard
   (`Weather`), tiré selon le **climat de la zone** (`FishingZone.Climate`, `WeatherClimate` : fréquence de chaque temps,
   réglée par `PrototypeSetup.SetClimate` d'après le vrai climat : orages des tropiques, forêt pluviale, brumes du lac
-  alpin et de la côte japonaise). Il dure 3 à 7 heures de jeu puis change ; un voyage tire le temps de la nouvelle zone.
+  alpin et de la côte japonaise ; mais au moins 12 % d'orages partout, pour les gisements de fossiles). Il dure 3 à 7 heures de jeu puis change ; un voyage tire le temps de la nouvelle zone.
   Nouvelle partie au beau temps. Sauvegardé (`SaveData.Weather`, `WeatherHours` ; -1 = ancienne sauvegarde).
   **Zones sombres** : `FishingZone.Ambient` (lumière multipliée à la teinte du ciel, blanc = normale) et `MinimumFog`
   (brume toujours présente), lus par `WeatherSystem` ; `Gloom` (1 - luminosité de la lumière de zone) garde les lanternes
