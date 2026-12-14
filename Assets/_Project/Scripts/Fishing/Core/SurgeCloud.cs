@@ -10,7 +10,7 @@ namespace FishAndChill.Fishing
     /// en lambeaux et laisse revoir la jauge. Calcul pur, testé ; le temps va de 0 à 1 comme dans
     /// <see cref="LegendSurgeMath"/>.
     /// </summary>
-    public sealed class SurgeCloud
+    public sealed class SurgeCloud : ISurgePicture
     {
         public const int Width = 240;
         public const int Height = 135;

@@ -396,8 +396,9 @@ namespace FishAndChill.Editor
                     "Un morceau du dos, gravé de chevrons. La pierre est froide comme l'eau du fond.",
                     "Les pattes arrière. Gravé dessous : « Ipupiara chasse là où le fleuve est noir ».",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/Ipupiara.png", PayaraArt.Draw(), ppu, pivot);
-            ipupiara.ConfigureLook("Payara titan", art, BodyShape.Payara);
+            Sprite art = PixelArt.Save($"{ArtFolder}/Ipupiara.png", NurseryArt.Trim(IpupiaraArt.Draw()), ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(IpupiaraArt.Animated(), IpupiaraArt.Draw(), $"{ArtFolder}/Ipupiara_Pieces.png", $"{Folder}/Ipupiara_Mouvement.asset", new YoungShape[0]);
+            ipupiara.ConfigureLook("Payara titan", art, BodyShape.Payara, rig, true, SurgeEffect.Bite);
             // Le combat, d'après les vrais payaras : il fonce dans le courant, bondit hors de l'eau en secouant la tête,
             // puis plonge au fond et tire de tout son poids. Plus dur que Bramafan.
             ipupiara.ConfigureFight(new[]

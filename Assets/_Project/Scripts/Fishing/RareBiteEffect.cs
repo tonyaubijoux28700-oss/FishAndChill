@@ -170,7 +170,8 @@ namespace FishAndChill.Fishing
                 bool still = _controller.State == FishingState.Bite;
                 if (!still)
                 {
-                    _bannerTime = Mathf.Min(_bannerTime, 0.25f);
+                    // Face à une légende, il laisse tout de suite la place à son cri.
+                    _bannerTime = Mathf.Min(_bannerTime, _controller.LegendFight != null ? 0f : 0.25f);
                 }
 
                 float shown = _bannerSeconds - _bannerTime;

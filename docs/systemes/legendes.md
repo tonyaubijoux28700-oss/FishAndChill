@@ -98,10 +98,9 @@
   région 1.
 - **Troisième légende : Ipupiara**, payara titan de 340 cm du **Fleuve Amazone** (espèce de base le payara, le
   « poisson-vampire » ; nom tupi d'un monstre des eaux décrit par les premiers voyageurs au Brésil), même fonctionnement
-  de bout en bout. Dessin `Editor/PayaraArt` → `Art/Legendes/Ipupiara.png` (de profil, lancé à l'attaque : écailles
-  d'acier terni, queue fourchue et pectorale en faux déchirées, gueule ouverte vers le haut d'où se dressent les deux
-  crocs géants, œil d'argent à la pupille rouge qui luit, isopode parasite, ouïes rouges, lignes cassées et hameçons qui
-  pendent de la mâchoire, vieille cuillère rouillée). Silhouette sous l'eau `BodyShape.Payara` (`FishShadowSprites.Payara` :
+  de bout en bout. Dessin `Editor/IpupiaraArt` (470×290) → `Art/Legendes/Ipupiara.png` et ses pièces animées : de profil, écailles
+  d'acier, côtes saillantes et veines rouges, nageoires en ailes de chauve-souris griffues et déchirées, oeil rouge sang, deux crocs géants
+  plantés dans la mâchoire du bas qui passent devant le museau gueule fermée (lignes cassées et cuillère rouillée retirées). Silhouette sous l'eau `BodyShape.Payara` (`FishShadowSprites.Payara` :
   corps fuselé, crocs devant le museau, pectorales qui battent, queue fourchue déchirée). Artefact **Grenouille de jade**
   (`Editor/JadeFrogArt`, même cadre 48×64 : amulette-grenouille de pierre verte veinée, pattes repliées gravées, yeux d'or
   qui luisent, cordon tressé dans deux trous ; 4 quartiers dentelés comme le médaillon). Combat : rush (« Il fonce dans le
@@ -213,14 +212,15 @@
 
 ## Légendes animées
 
-Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken et Bramafan faits le 2026-12-14). Une légende redessinée est découpée en pièces
+Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan et Ipupiara faits le 2026-12-14). Une légende redessinée est découpée en pièces
 comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/Legendes/<Nom>_Pieces.png` et
 `Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
 
 - **Elle surgit pendant le combat** (`Fishing/LegendSurge`, trajectoire `LegendSurgeMath`, testée) : au début de chaque phase,
   elle traverse l'écran en grand (2,3 s), ralentit au milieu gueule ouverte (avec l'effet `SurgeEffect` de sa fiche : éclair blanc pour
   Tuna ; pour le Kraken, nuage d'encre `SurgeCloud` qui noie l'écran puis se déchire avant que la jauge reparte ;
-  pour Bramafan, coup de pince qui secoue l'écran et soulève la vase du fond avec une volée de cailloux, même `SurgeCloud`), son cri écrit à l'opposé de la jauge, puis
+  pour Bramafan, coup de pince qui secoue l'écran et soulève la vase du fond avec une volée de cailloux, même `SurgeCloud` ;
+  pour Ipupiara, coup de crocs : écran rouge et deux griffures qui saignent, `FangSlashes` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
   replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
 - Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
 - `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).

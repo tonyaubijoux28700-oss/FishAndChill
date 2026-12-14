@@ -10,5 +10,7 @@ namespace FishAndChill.Collection
         Ink,
         /// <summary>Un coup de pince qui secoue l'écran et soulève la vase du fond (Bramafan).</summary>
         Mud,
+        /// <summary>Un coup de crocs : l'écran vire au rouge et deux griffures le déchirent (Ipupiara).</summary>
+        Bite,
     }
 }

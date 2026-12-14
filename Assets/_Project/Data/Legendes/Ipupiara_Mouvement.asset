@@ -1,0 +1,284 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: Ipupiara_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 1f935c9fda5905e4d9d518bbc91e1531, type: 3}
+  _parts:
+  - Name: Aile du fond
+    Area:
+      x: 289
+      y: 8
+      width: 88
+      height: 92
+    Move: 1
+    Pivot: {x: 302, y: 94}
+    Amount: 18
+    Rate: 1
+    Phase: 0.9
+    Flex: 0.5
+    Lag: 0.8
+    Length: 90
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Queue
+    Area:
+      x: 5
+      y: 26
+      width: 78
+      height: 211
+    Move: 1
+    Pivot: {x: 78, y: 131}
+    Amount: 13
+    Rate: 1
+    Phase: 1.6
+    Flex: 0.7
+    Lag: 0.9
+    Length: 96
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Dorsale
+    Area:
+      x: 110
+      y: 160
+      width: 114
+      height: 121
+    Move: 1
+    Pivot: {x: 182, y: 178}
+    Amount: 6
+    Rate: 1
+    Phase: 0.5
+    Flex: 0.9
+    Lag: 0.9
+    Length: 90
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Anale
+    Area:
+      x: 83
+      y: 25
+      width: 127
+      height: 93
+    Move: 1
+    Pivot: {x: 152, y: 94}
+    Amount: 7
+    Rate: 1
+    Phase: 2.4
+    Flex: 0.9
+    Lag: 0.9
+    Length: 70
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Palais
+    Area:
+      x: 338
+      y: 125
+      width: 96
+      height: 40
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Gueule
+    Area:
+      x: 338
+      y: 89
+      width: 105
+      height: 72
+    Move: 3
+    Pivot: {x: 338, y: 130}
+    Amount: -46
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 42
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Corps
+    Area:
+      x: 66
+      y: 58
+      width: 373
+      height: 156
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Oeil
+    Area:
+      x: 340
+      y: 162
+      width: 29
+      height: 29
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Pupille
+    Area:
+      x: 348
+      y: 166
+      width: 10
+      height: 21
+    Move: 4
+    Pivot: {x: 354, y: 176}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 340
+      y: 162
+      width: 29
+      height: 29
+    Move: 5
+    Pivot: {x: 354, y: 176}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Arcade
+    Area:
+      x: 332
+      y: 180
+      width: 50
+      height: 20
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "M\xE2choire"
+    Area:
+      x: 318
+      y: 83
+      width: 126
+      height: 93
+    Move: 3
+    Pivot: {x: 338, y: 130}
+    Amount: -46
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 42
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Aile
+    Area:
+      x: 182
+      y: 6
+      width: 124
+      height: 96
+    Move: 1
+    Pivot: {x: 284, y: 94}
+    Amount: 21
+    Rate: 1
+    Phase: 0
+    Flex: 0.5
+    Lag: 0.8
+    Length: 100
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  _places:
+  - {x: 0, y: 332}
+  - {x: 0, y: 0}
+  - {x: 0, y: 211}
+  - {x: 238, y: 211}
+  - {x: 193, y: 332}
+  - {x: 88, y: 332}
+  - {x: 78, y: 0}
+  - {x: 289, y: 332}
+  - {x: 347, y: 332}
+  - {x: 318, y: 332}
+  - {x: 357, y: 332}
+  - {x: 365, y: 211}
+  - {x: 114, y: 211}
+  _size: {x: 470, y: 290}
+  _frame:
+    x: 4
+    y: 5
+    width: 441
+    height: 277
+  _wave:
+    Center: 330
+    Tail: 15
+    Head: 3
+    Lag: 2.2
+    Squeeze: 3
+    Coil: 0
+    Period: 0
+    Axis: 0
+    Phase: 0
+    Girth: 0
+  _ink: {r: 0.03529412, g: 0.03137255, b: 0.050980393, a: 1}
+  _inkForce: 0.62
+  _young: []

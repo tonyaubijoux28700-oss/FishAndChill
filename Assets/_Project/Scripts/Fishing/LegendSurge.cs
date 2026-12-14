@@ -27,7 +27,7 @@ namespace FishAndChill.Fishing
         private readonly RawImage _inkImage;
         private readonly Texture2D _inkPicture;
         private SurgeEffect _effect;
-        private SurgeCloud _ink;
+        private ISurgePicture _ink;
         private Task _inkWork;
         private float _inkWait;
         private bool _snapped;
@@ -44,6 +44,8 @@ namespace FishAndChill.Fishing
             _veil = UiFactory.Plain(rect, "Voile", Color.clear);
             UiFactory.Stretch(_veil.rectTransform);
             _beast = BeastImage.Create(rect, "La légende");
+            _flash = UiFactory.Plain(rect, "Éclair", Color.clear);
+            UiFactory.Stretch(_flash.rectTransform);
             // L'encre passe devant la bête, mais sous son cri.
             var ink = new GameObject("Encre", typeof(RectTransform), typeof(CanvasRenderer));
             ink.transform.SetParent(rect, false);
@@ -52,8 +54,6 @@ namespace FishAndChill.Fishing
             UiFactory.Stretch(_inkImage.rectTransform);
             _inkPicture = new Texture2D(SurgeCloud.Width, SurgeCloud.Height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
             _inkImage.texture = _inkPicture;
-            _flash = UiFactory.Plain(rect, "Éclair", Color.clear);
-            UiFactory.Stretch(_flash.rectTransform);
             _title = UiFactory.Label(rect, "Phase", 34, TextAnchor.MiddleCenter, Color.white);
             UiFactory.Center(_title.rectTransform, new Vector2(0f, 425f), new Vector2(1400f, 44f));
             _cry = UiFactory.Label(rect, "Cri", 52, TextAnchor.MiddleCenter, Gold);
@@ -71,7 +71,12 @@ namespace FishAndChill.Fishing
             _beast.Show(legend.Rig);
             _beast.SetScale(legend.Art != null ? Mathf.Min(Scale, Tallest / legend.Art.rect.height) : Scale);
             _effect = legend.SurgeEffect;
-            _ink = _effect == SurgeEffect.Ink || _effect == SurgeEffect.Mud ? new SurgeCloud(_effect, new System.Random()) : null;
+            _ink = _effect switch
+            {
+                SurgeEffect.Ink or SurgeEffect.Mud => new SurgeCloud(_effect, new System.Random()),
+                SurgeEffect.Bite => new FangSlashes(new System.Random()),
+                _ => null,
+            };
             _snapped = false;
             _inkImage.gameObject.SetActive(_ink != null);
             _inkWait = 0f;
@@ -100,7 +105,7 @@ namespace FishAndChill.Fishing
 
             if (_inkWait > 0f) return;
             _inkWait = Mathf.Max(0f, _inkWait + 1f / 15f);
-            SurgeCloud ink = _ink;
+            ISurgePicture ink = _ink;
             _inkWork = Task.Run(() => ink.Paint(t));
         }
 
@@ -118,13 +123,13 @@ namespace FishAndChill.Fishing
                 return;
             }
 
-            if (_effect == SurgeEffect.Mud && !_snapped && t >= LegendSurgeMath.Snap)
+            if ((_effect == SurgeEffect.Mud || _effect == SurgeEffect.Bite) && !_snapped && t >= LegendSurgeMath.Snap)
             {
                 _snapped = true;
                 if (Camera.main != null && Camera.main.TryGetComponent(out CameraFollow follow)) follow.Shake(0.45f, 0.7f);
             }
 
-            // Le coup de pince secoue tout l'écran.
+            // Le coup de pince ou de crocs secoue tout l'écran.
             float blow = _snapped ? Mathf.Clamp01(1f - (t - LegendSurgeMath.Snap) / 0.22f) * 26f : 0f;
             ((RectTransform)_root.transform).anchoredPosition = new Vector2(Mathf.Sin(_age * 83f), Mathf.Sin(_age * 97f)) * blow;
             _beast.Step(deltaTime, 1.15f, LegendSurgeMath.Gape(t));
@@ -136,7 +141,9 @@ namespace FishAndChill.Fishing
                 Mathf.Lerp(-680f, 20f, LegendSurgeMath.Rise(t)) + Mathf.Sin(_age * 77f) * shake);
             _beast.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(16f, -16f, t));
             _veil.color = new Color(0.01f, 0.03f, 0.07f, 0.62f * veil);
-            _flash.color = new Color(0.78f, 0.94f, 1f, _effect == SurgeEffect.Lightning ? 0.4f * flash : 0f);
+            _flash.color = _effect == SurgeEffect.Bite
+                ? new Color(0.62f, 0.02f, 0.05f, _snapped ? 0.5f * Mathf.Clamp01(1f - (t - LegendSurgeMath.Snap) / 0.36f) : 0f)
+                : new Color(0.78f, 0.94f, 1f, _effect == SurgeEffect.Lightning ? 0.4f * flash : 0f);
             Spread(deltaTime, t);
             _title.color = new Color(1f, 1f, 1f, veil);
             _cry.color = new Color(Gold.r, Gold.g, Gold.b, veil);
