@@ -386,8 +386,6 @@ namespace FishAndChill.UI
 
         private static Vector2 SlotPosition(int i) => new Vector2((i - 1) * CardSpacing, -10f);
 
-        private Color GlowColor(CardRarity rarity) => rarity == CardRarity.Legend ? LegendRed : ((Rarity)(int)rarity).DisplayColor();
-
         private void ShowRevealed(Slot slot, bool burst)
         {
             slot.Revealed = true;
@@ -395,7 +393,7 @@ namespace FishAndChill.UI
             slot.RevealedAt = Time.unscaledTime;
             slot.View.ShowFace(slot.Card, slot.Shiny);
             slot.View.Root.localScale = Vector3.one;
-            Color glow = GlowColor(slot.Card.Rarity);
+            Color glow = slot.Card.Rarity.DisplayColor();
             slot.Glow.color = new Color(glow.r, glow.g, glow.b, 0f);
             slot.Glow.gameObject.SetActive(true);
             string badge = slot.Shiny ? (slot.IsNew ? "Nouvelle et brillante !" : "Brillante !") : slot.IsNew ? "Nouvelle !" : null;
@@ -740,7 +738,7 @@ namespace FishAndChill.UI
                 offer.Pack.sprite = catalog != null ? catalog.Booster(i) : null;
                 UiFactory.Center(offer.Pack.rectTransform, new Vector2(0f, 60f), pack);
                 Image plate = UiFactory.Sliced(offer.Root, "Panneau", _skin != null ? _skin.Panel : null, new Color(1f, 1f, 1f, 0.96f));
-                UiFactory.Center(plate.rectTransform, new Vector2(0f, -208f), new Vector2(470f, 205f));
+                UiFactory.Center(plate.rectTransform, new Vector2(0f, -222f), new Vector2(470f, 233f));
                 offer.Name = UiFactory.Label(offer.Root, "Nom", 34, TextAnchor.MiddleCenter, Color.white);
                 UiFactory.Bold(offer.Name);
                 offer.Name.text = kind.Name;
@@ -751,8 +749,9 @@ namespace FishAndChill.UI
                 UiFactory.Center(offer.Price.rectTransform, new Vector2(0f, -188f), new Vector2(460f, 40f));
                 offer.Odds = UiFactory.Label(offer.Root, "Chances", 24, TextAnchor.UpperCenter, Muted);
                 offer.Odds.text = $"Rare ou mieux : {Percent(kind.RareOrBetter)} par carte\n"
-                    + $"Légende : {Percent(kind.Chances[(int)CardRarity.Legend])}   •   Brillante : {Percent(kind.ShinyChance)}";
-                UiFactory.Center(offer.Odds.rectTransform, new Vector2(0f, -258f), new Vector2(460f, 70f));
+                    + $"Préhistorique : {Percent(kind.Chances[(int)CardRarity.Prehistoric])}   •   Légende : {Percent(kind.Chances[(int)CardRarity.Legend])}\n"
+                    + $"Brillante : {Percent(kind.ShinyChance)}";
+                UiFactory.Center(offer.Odds.rectTransform, new Vector2(0f, -270f), new Vector2(460f, 96f));
                 _offers.Add(offer);
             }
 

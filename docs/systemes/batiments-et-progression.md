@@ -402,8 +402,8 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
   les cartes rares (`CardShopArt.Animation`, calque « Animation - Guirlande ») ; comptoir vitré plein de boosters et vendeuse
   (`CharacterArt.CardKeeper` : chignon, lunettes rondes dorées, sweat prune) en sprites à part.
   - **Cartes** (`Collection/CardCatalog`, généré par `Editor/CardSetup` dans `Data/Cartes/Catalogue_Cartes.asset`) : une
-    carte par espèce de chaque zone (canne et épuisette, grotte de Chiyo comprise) et les dix légendes. Rareté de la
-    carte (`CardRarity`) = celle de l'espèce, et au-dessus **Légende** pour les dix boss. Toutes sont dans les boosters
+    carte par espèce de chaque zone (canne et épuisette, grotte de Chiyo comprise), les dix légendes et les bêtes préhistoriques (`Data/Prehistoire.csv`). Rareté de la
+    carte (`CardRarity`) = celle de l'espèce, au-dessus **Légende** pour les dix boss, et à part **Préhistorique** (cadre de roche ébréchée à l'ammonite et aux gouttes d'ambre, `Editor/FossilCardArt` ; « Époque  •  taille » en bas ; pas de booster à elles, choix du propriétaire). Toutes sont dans les boosters
     dès le début, même les espèces jamais pêchées. Carte 72×100 px (`CardLayout`, dessins `Editor/CardArt`) : cadre de la
     couleur de la rareté (gris, vert, bleu, violet, or ; noir à griffes dorées et abysses rougeoyants pour une légende),
     pierres de rareté en bas, nom en haut, grande plaque du bas (25 px de haut, fenêtre du dessin réduite à 40 px) sur
@@ -411,14 +411,14 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
     Dos bleu nuit à losanges dorés.
   - **Boosters** (`Collection/CardRules.Boosters`, testé) : trois sortes de 3 cartes, plus chères et plus généreuses
     (dessins `CardArt.Booster(kind)`, `Art/UI/Cartes/Booster_Lagon` / `_Profondeurs` / `_Abysses`). Chances par carte
-    (Commun / Peu commun / Rare / Épique / Légendaire / Légende ; brillante) :
-    - **Booster du lagon** (bleu, poisson doré), 25 pièces : 50 / 27 / 14 / 6,5 / 2,2 / 0,3 % ; brillante 5 %.
-    - **Booster des profondeurs** (violet étoilé, poisson argenté), 150 pièces : 15 / 30 / 32 / 16 / 6 / 1 % ; 8 %.
-    - **Booster des abysses** (noir et rouge, braises, bords dorés), 600 pièces : 0 / 8 / 32 / 36 / 19 / 5 % ; 12 %.
+    (Commun / Peu commun / Rare / Épique / Légendaire / Légende / Préhistorique ; brillante) :
+    - **Booster du lagon** (bleu, poisson doré), 25 pièces : 50 / 26 / 13 / 6,5 / 2,2 / 0,3 / 2 % ; brillante 5 %.
+    - **Booster des profondeurs** (violet étoilé, poisson argenté), 150 pièces : 13 / 28 / 30 / 16 / 6 / 1 / 6 % ; 8 %.
+    - **Booster des abysses** (noir et rouge, braises, bords dorés), 600 pièces : 0 / 6 / 26 / 32 / 19 / 5 / 12 % ; 12 %.
     Sans carte de la rareté tirée : la plus proche en dessous. Brillante : reflet arc-en-ciel qui glisse dessus
     (`CardView.Tick`).
   - **Vitrine** : devant le comptoir, « E : choisir un booster ». Les trois boosters côte à côte, chacun avec un
-    panneau (nom, prix, « Rare ou mieux : X % par carte », « Légende : X %  •  Brillante : X % ») ; celui choisi
+    panneau (nom, prix, « Rare ou mieux : X % par carte », « Préhistorique : X %  •  Légende : X % », « Brillante : X % ») ; celui choisi
     rebondit sous un halo. Gauche / Droite ou souris pour choisir, E, Espace ou clic pour acheter, Échap pour sortir.
   - **Ouverture** (`UI/CardShopMenu`, canvas ordre 14, cartes ×5) : titre au nom du booster acheté. Les
     cartes sont tirées et rangées dans l'album **dès l'achat** (fermer ne fait rien perdre). Le booster arrive en
@@ -428,7 +428,7 @@ visible dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.M
     étincelles à partir de Rare (et pour une brillante), éclair doré pour une Légendaire, rouge et tremblement pour une
     légende ; « Nouvelle ! » / « Brillante ! » au-dessus. Ensuite : clic ou Espace range les cartes (elles filent vers
     le bas), E rachète un booster de la même sorte. Échap retourne tout d'un coup. Il manque des pièces : la vendeuse le dit.
-  - **Album** : onglet « Cartes » du sac (`UI/CardAlbumPage`) : zones et légendes à gauche, chacune avec son compte et
+  - **Album** : onglet « Cartes » du sac (`UI/CardAlbumPage`) : zones, légendes et préhistoire à gauche, chacune avec son compte et
     une barre de progression dorée, la zone choisie sous un liseré doré (Haut / Bas ou clic ; les noms longs
     rapetissent pour tenir sur une ligne). Au-dessus des cartes, des **pastilles de filtre** (`Collection/CardFilter`,
     testé) : Tout, Manquantes, Brillantes, puis une par rareté (Commun à Légendaire, seulement les cartes déjà

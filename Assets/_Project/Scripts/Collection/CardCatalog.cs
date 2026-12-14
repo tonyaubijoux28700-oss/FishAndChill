@@ -7,7 +7,7 @@ namespace FishAndChill.Collection
 {
     /// <summary>
     /// Toutes les cartes à collectionner (généré par <c>Editor/CardSetup</c>) : une par espèce de chaque zone (canne et
-    /// épuisette), rangées par zone, puis les dix légendes. Chaque carte connaît sa rareté et les deux lignes de sa
+    /// épuisette), rangées par zone, puis les dix légendes et les bêtes préhistoriques. Chaque carte connaît sa rareté et les deux lignes de sa
     /// plaque du bas (nom scientifique, zone et taille).
     /// </summary>
     [CreateAssetMenu(menuName = "FishAndChill/Catalogue des cartes")]
@@ -21,6 +21,8 @@ namespace FishAndChill.Collection
             [SerializeField] private LegendFish _legend;
             [SerializeField] private FishingZone _zone;
             [SerializeField] private CardRarity _rarity;
+            [SerializeField] private PrehistoricSpecies _beast;
+            [SerializeField, Tooltip("Bête préhistorique réduite à la taille de la carte.")] private Sprite _beastArt;
 
             public Card(string id, FishSpecies species, LegendFish legend, FishingZone zone, CardRarity rarity)
             {
@@ -31,25 +33,37 @@ namespace FishAndChill.Collection
                 _rarity = rarity;
             }
 
+            /// <summary>La carte d'une bête préhistorique.</summary>
+            public Card(string id, PrehistoricSpecies beast, Sprite art, FishingZone zone)
+            {
+                _id = id;
+                _beast = beast;
+                _beastArt = art;
+                _zone = zone;
+                _rarity = CardRarity.Prehistoric;
+            }
+
             public string Id => _id;
+            public PrehistoricSpecies Beast => _beast;
             public FishSpecies Species => _species;
             public LegendFish Legend => _legend;
             public FishingZone Zone => _zone;
             public CardRarity Rarity => _rarity;
 
-            public string Name => _legend != null ? _legend.Title : _species != null ? _species.CommonName : _id;
+            public string Name => _beast != null ? _beast.DisplayName : _legend != null ? _legend.Title : _species != null ? _species.CommonName : _id;
 
-            public Sprite Art => _legend != null ? _legend.Art : _species != null ? _species.Sprite : null;
+            public Sprite Art => _beast != null ? _beastArt : _legend != null ? _legend.Art : _species != null ? _species.Sprite : null;
 
             /// <summary>Première ligne de la plaque : le nom scientifique (le genre de bête pour une légende).</summary>
-            public string FirstLine => _legend != null ? _legend.KindName
+            public string FirstLine => _beast != null ? _beast.ScientificName : _legend != null ? _legend.KindName
                 : _species != null && !string.IsNullOrEmpty(_species.ScientificName) ? _species.ScientificName : string.Empty;
 
-            /// <summary>Deuxième ligne : « Zone  •  10 à 20 cm » (la taille de la bête pour une légende).</summary>
+            /// <summary>Deuxième ligne : « Zone  •  10 à 20 cm » (la taille de la bête pour une légende, « Époque  •  taille » pour une bête préhistorique).</summary>
             public string SecondLine
             {
                 get
                 {
+                    if (_beast != null) return $"{_beast.Period}  •  {PrehistoricTable.SizeText(_beast.SizeRangeCm.x, _beast.SizeRangeCm.y)}";
                     string zone = _zone != null ? _zone.DisplayName : string.Empty;
                     string size;
                     if (_legend != null)

@@ -12,8 +12,8 @@ namespace FishAndChill.Tests
             double sum = 0.0;
             foreach (double c in CardRules.Basic.Chances) sum += c;
             Assert.AreEqual(1.0, sum, 1e-9);
-            Assert.AreEqual(6, CardRules.Basic.Chances.Length);
-            for (int i = 1; i < CardRules.Basic.Chances.Length; i++) Assert.Less(CardRules.Basic.Chances[i], CardRules.Basic.Chances[i - 1]);
+            Assert.AreEqual(7, CardRules.Basic.Chances.Length);
+            for (int i = 1; i <= (int)CardRarity.Legend; i++) Assert.Less(CardRules.Basic.Chances[i], CardRules.Basic.Chances[i - 1]);
         }
 
         [Test]
@@ -24,8 +24,10 @@ namespace FishAndChill.Tests
             Assert.AreEqual(CardRarity.Uncommon, CardRules.RollRarity(0.5));
             Assert.AreEqual(CardRarity.Rare, CardRules.RollRarity(0.80));
             Assert.AreEqual(CardRarity.Epic, CardRules.RollRarity(0.95));
-            Assert.AreEqual(CardRarity.Legendary, CardRules.RollRarity(0.99));
-            Assert.AreEqual(CardRarity.Legend, CardRules.RollRarity(0.9995));
+            Assert.AreEqual(CardRarity.Legendary, CardRules.RollRarity(0.97));
+            Assert.AreEqual(CardRarity.Legend, CardRules.RollRarity(0.979));
+            Assert.AreEqual(CardRarity.Prehistoric, CardRules.RollRarity(0.99));
+            Assert.AreEqual(CardRarity.Prehistoric, CardRules.RollRarity(0.9999999));
         }
 
         [Test]
@@ -74,12 +76,13 @@ namespace FishAndChill.Tests
                 double sum = 0.0;
                 foreach (double c in booster.Chances) sum += c;
                 Assert.AreEqual(1.0, sum, 1e-9, booster.Name);
-                Assert.AreEqual(6, booster.Chances.Length);
+                Assert.AreEqual(7, booster.Chances.Length);
                 if (b == 0) continue;
                 CardRules.Booster cheaper = CardRules.Boosters[b - 1];
                 Assert.Greater(booster.Price, cheaper.Price);
                 Assert.Greater(booster.RareOrBetter, cheaper.RareOrBetter);
                 Assert.Greater(booster.Chances[(int)CardRarity.Legend], cheaper.Chances[(int)CardRarity.Legend]);
+                Assert.Greater(booster.Chances[(int)CardRarity.Prehistoric], cheaper.Chances[(int)CardRarity.Prehistoric]);
                 Assert.Greater(booster.ShinyChance, cheaper.ShinyChance);
             }
         }

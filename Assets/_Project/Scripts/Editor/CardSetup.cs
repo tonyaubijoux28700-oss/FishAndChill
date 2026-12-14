@@ -10,7 +10,7 @@ namespace FishAndChill.Editor
     /// <summary>
     /// Les cartes à collectionner : dessins des cadres, du dos, du reflet, du halo et du booster (<c>Art/UI/Cartes/</c>),
     /// le catalogue <c>Data/Cartes/Catalogue_Cartes.asset</c> (une carte par espèce de chaque zone, canne et épuisette,
-    /// dans l'ordre des zones du carnet puis la grotte de Chiyo, et les dix légendes), relié au <see cref="PlayerProgress"/>,
+    /// dans l'ordre des zones du carnet puis la grotte de Chiyo, les dix légendes et les bêtes préhistoriques), relié au <see cref="PlayerProgress"/>,
     /// et la boutique de la vendeuse (<see cref="UI.CardShopMenu"/>) sur l'objet « Partie ».
     /// </summary>
     public static class CardSetup
@@ -19,14 +19,14 @@ namespace FishAndChill.Editor
         private const string DataFolder = "Assets/_Project/Data/Cartes";
         private const string CatalogPath = DataFolder + "/Catalogue_Cartes.asset";
 
-        public static CardCatalog CreateOrUpdateCatalog(IReadOnlyList<FishingZone> zones)
+        public static CardCatalog CreateOrUpdateCatalog(IReadOnlyList<FishingZone> zones, IReadOnlyList<PrehistoricSpecies> beasts)
         {
             PixelArt.EnsureFolder(ArtFolder);
             PixelArt.EnsureFolder(DataFolder);
-            var frames = new Sprite[6];
+            var frames = new Sprite[7];
             for (int i = 0; i < frames.Length; i++)
             {
-                frames[i] = PixelArt.Save($"{ArtFolder}/Cadre_{(CardRarity)i}.png", CardArt.Frame((CardRarity)i), 32, new Vector2(0.5f, 0.5f));
+                frames[i] = PixelArt.Save($"{ArtFolder}/Cadre_{(CardRarity)i}.png", (CardRarity)i == CardRarity.Prehistoric ? FossilCardArt.Frame() : CardArt.Frame((CardRarity)i), 32, new Vector2(0.5f, 0.5f));
             }
 
             Sprite back = PixelArt.Save($"{ArtFolder}/Dos.png", CardArt.Back(), 32, new Vector2(0.5f, 0.5f));
@@ -72,6 +72,20 @@ namespace FishAndChill.Editor
                 cards.Add(new CardCatalog.Card($"legende-{legend.Id}", null, legend, legend.Zone, CardRarity.Legend));
             }
 
+            foreach (PrehistoricSpecies beast in beasts)
+            {
+                // Réduite une fois pour toutes (trois pixels par pixel de carte) : le grand dessin scintillerait en petit.
+                Sprite art = PixelArt.Save($"{ArtFolder}/Prehistoire/{beast.Id}.png", NurseryArt.Shrink(PrehistoricArt.Revived(beast.Id), 162, 102), 96, new Vector2(0.5f, 0.5f), Vector4.zero, FilterMode.Bilinear);
+                FishingZone home = null;
+                foreach (FishingZone zone in zones)
+                {
+                    if (zone != null && zone.name == beast.ZoneId) home = zone;
+                }
+
+                if (home == null) Debug.LogError($"[FishAndChill] {beast.Id} : zone « {beast.ZoneId} » introuvable pour sa carte.");
+                cards.Add(new CardCatalog.Card($"prehistoire-{beast.Id}", beast, art, home));
+            }
+
             var catalog = AssetDatabase.LoadAssetAtPath<CardCatalog>(CatalogPath);
             if (catalog == null)
             {
@@ -82,7 +96,7 @@ namespace FishAndChill.Editor
             catalog.Configure(cards, frames, back, shine, boosters, glow, critter);
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[FishAndChill] Catalogue des cartes : {cards.Count} cartes ({legends.Count} légendes).");
+            Debug.Log($"[FishAndChill] Catalogue des cartes : {cards.Count} cartes ({legends.Count} légendes, {beasts.Count} préhistoriques).");
             return catalog;
         }
 
@@ -120,9 +134,27 @@ namespace FishAndChill.Editor
             return zones;
         }
 
+        /// <summary>Bêtes préhistoriques du carnet.</summary>
+        private static List<PrehistoricSpecies> Beasts(GameObject partie)
+        {
+            var beasts = new List<PrehistoricSpecies>();
+            var index = partie.GetComponent<UI.FishIndex>();
+            if (index == null) return beasts;
+            SerializedProperty list = new SerializedObject(index).FindProperty("_prehistoric");
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                if (list.GetArrayElementAtIndex(i).objectReferenceValue is PrehistoricSpecies beast) beasts.Add(beast);
+            }
+
+            return beasts;
+        }
+
+        /// <summary>Refait le catalogue d'après le carnet de l'objet « Partie ».</summary>
+        public static CardCatalog Refresh(GameObject partie) => CreateOrUpdateCatalog(IndexZones(partie), Beasts(partie));
+
         public static void Install(GameObject partie, PlayerMovement player, PlayerProgress progress, UI.UiSkin skin)
         {
-            CardCatalog catalog = CreateOrUpdateCatalog(IndexZones(partie));
+            CardCatalog catalog = Refresh(partie);
             var progressSo = new SerializedObject(progress);
             progressSo.FindProperty("_cardCatalog").objectReferenceValue = catalog;
             progressSo.ApplyModifiedPropertiesWithoutUndo();

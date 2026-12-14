@@ -35,6 +35,7 @@ namespace FishAndChill.Editor
             if (index != null)
             {
                 Install(index);
+                CardSetup.Refresh(index.gameObject);
                 UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(index.gameObject.scene);
                 UnityEditor.SceneManagement.EditorSceneManager.SaveScene(index.gameObject.scene);
             }

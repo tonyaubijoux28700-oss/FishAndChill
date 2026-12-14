@@ -130,7 +130,7 @@ namespace FishAndChill.UI
         {
             _back.gameObject.SetActive(false);
             _face.gameObject.SetActive(true);
-            _frame.sprite = _catalog.Frame(CardRarity.Common);
+            _frame.sprite = _catalog.Frame(card.Beast != null ? CardRarity.Prehistoric : CardRarity.Common);
             _frame.color = new Color(0.55f, 0.55f, 0.58f);
             Sprite art = card.Art != null ? card.Art : _catalog.Critter;
             _art.sprite = art;

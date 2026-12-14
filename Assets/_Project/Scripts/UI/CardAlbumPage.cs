@@ -8,7 +8,7 @@ namespace FishAndChill.UI
 {
     /// <summary>
     /// Onglet « Cartes » de l'inventaire (<see cref="InventoryHud"/>) : l'album des cartes à collectionner. À gauche, les
-    /// zones (et les légendes) avec leur compte et une barre de progression ; au-dessus des cartes, des pastilles de
+    /// zones (puis les légendes et la préhistoire) avec leur compte et une barre de progression ; au-dessus des cartes, des pastilles de
     /// filtre (Tout, Manquantes, Brillantes, une rareté) ; au milieu, 10 grandes cartes par page avec leur nom et leur
     /// rareté écrits dessous (les manquantes en silhouette) ; à droite, une fiche sur parchemin : la carte survolée en
     /// grand, sa rareté en pierres, ses exemplaires et la description de l'espèce.
@@ -33,7 +33,6 @@ namespace FishAndChill.UI
         private static readonly Color RowSelected = Color.white;
         private static readonly Color Ink = new Color(0.22f, 0.13f, 0.07f);
         private static readonly Color InkSoft = new Color(0.44f, 0.31f, 0.18f);
-        private static readonly Color LegendRed = new Color(0.95f, 0.30f, 0.25f);
 
         private sealed class Group
         {
@@ -175,8 +174,9 @@ namespace FishAndChill.UI
 
         private void BuildGroups()
         {
-            // Une zone après l'autre (dans l'ordre du catalogue), puis les légendes.
+            // Une zone après l'autre (dans l'ordre du catalogue), puis les légendes et la préhistoire.
             var legends = new Group { Title = "Légendes" };
+            var beasts = new Group { Title = "Préhistoire" };
             if (_catalog != null)
             {
                 var byZone = new Dictionary<Object, Group>();
@@ -185,6 +185,12 @@ namespace FishAndChill.UI
                     if (card.Rarity == CardRarity.Legend)
                     {
                         legends.Cards.Add(card);
+                        continue;
+                    }
+
+                    if (card.Rarity == CardRarity.Prehistoric)
+                    {
+                        beasts.Cards.Add(card);
                         continue;
                     }
 
@@ -202,6 +208,7 @@ namespace FishAndChill.UI
             }
 
             if (legends.Cards.Count > 0) _groups.Add(legends);
+            if (beasts.Cards.Count > 0) _groups.Add(beasts);
         }
 
         private void BuildZoneColumn(RectTransform page)
@@ -256,15 +263,9 @@ namespace FishAndChill.UI
         private static Color ChipColor(CardFilter.Kind kind)
         {
             CardRarity? rarity = CardFilter.RarityOf(kind);
-            if (rarity.HasValue) return RarityColor(rarity.Value);
+            if (rarity.HasValue) return rarity.Value.DisplayColor();
             return kind == CardFilter.Kind.Shiny ? new Color(0.70f, 0.92f, 1f) : Color.white;
         }
-
-        private static Color RarityColor(CardRarity rarity) =>
-            rarity == CardRarity.Legend ? LegendRed : ((Rarity)(int)rarity).DisplayColor();
-
-        private static string RarityName(CardRarity rarity) =>
-            rarity == CardRarity.Legend ? "Légende" : ((Rarity)(int)rarity).DisplayName();
 
         private void BuildGrid(RectTransform page)
         {
@@ -365,8 +366,8 @@ namespace FishAndChill.UI
                     cell.Card.ShowFace(card, shiny > 0);
                     cell.Name.text = card.Name;
                     cell.Name.color = i == _hover ? Gold : Color.white;
-                    cell.Detail.text = count > 1 ? $"{RarityName(card.Rarity)}  •  x{count}" : RarityName(card.Rarity);
-                    cell.Detail.color = RarityColor(card.Rarity);
+                    cell.Detail.text = count > 1 ? $"{card.Rarity.DisplayName()}  •  x{count}" : card.Rarity.DisplayName();
+                    cell.Detail.color = card.Rarity.DisplayColor();
                 }
                 else
                 {
@@ -418,22 +419,23 @@ namespace FishAndChill.UI
                 _big.ShowFace(card, shiny > 0);
                 _name.text = card.Name;
                 _latin.text = card.FirstLine;
-                Color color = RarityColor(card.Rarity);
-                int stones = Mathf.Min(_gems.Count, (int)card.Rarity + 1);
+                Color color = card.Rarity.DisplayColor();
+                // Une bête préhistorique est hors échelle : pas de pierres de rareté.
+                int stones = card.Beast != null ? 0 : Mathf.Min(_gems.Count, (int)card.Rarity + 1);
                 for (int i = 0; i < stones; i++)
                 {
                     _gems[i].gameObject.SetActive(true);
                     _gems[i].color = color;
                 }
 
-                _rarity.text = RarityName(card.Rarity);
+                _rarity.text = card.Rarity.DisplayName();
                 _rarity.color = Color.Lerp(color, Ink, 0.45f);
                 _owned.text = shiny > 0
                     ? $"{count} exemplaire{(count > 1 ? "s" : "")}\ndont {shiny} brillant{(shiny > 1 ? "s" : "")}"
                     : $"{count} exemplaire{(count > 1 ? "s" : "")}";
                 _owned.color = Ink;
-                _where.text = card.SecondLine;
-                _description.text = card.Legend != null ? $"La légende de {card.Zone?.DisplayName}." : card.Species != null ? card.Species.Description : string.Empty;
+                _where.text = card.Beast != null && card.Zone != null ? $"{card.Zone.DisplayName}  •  {card.SecondLine}" : card.SecondLine;
+                _description.text = card.Beast != null ? card.Beast.Description : card.Legend != null ? $"La légende de {card.Zone?.DisplayName}." : card.Species != null ? card.Species.Description : string.Empty;
             }
             else
             {
@@ -446,20 +448,20 @@ namespace FishAndChill.UI
                 _description.text = string.Empty;
             }
 
-            LayoutSheet(count > 0);
+            LayoutSheet(count > 0 && card.Beast == null);
         }
 
         /// <summary>
         /// Range la fiche : à droite de la grande carte, le nom, le nom scientifique, les pierres de rareté et les
         /// exemplaires, l'un sous l'autre à leur hauteur réelle ; sous la carte, un filet, la zone et la description.
         /// </summary>
-        private void LayoutSheet(bool owned)
+        private void LayoutSheet(bool gems)
         {
             const float x = 96f, width = 270f;
             float y = 250f;
             Stack(_name, x, width, ref y, 4f);
             Stack(_latin, x, width, ref y, 12f);
-            if (owned)
+            if (gems)
             {
                 for (int i = 0; i < _gems.Count; i++) _gems[i].rectTransform.anchoredPosition = new Vector2(x - width * 0.5f + 11f + i * 26f, y - 11f);
                 y -= 28f;

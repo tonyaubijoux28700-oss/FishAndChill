@@ -28,15 +28,15 @@ namespace FishAndChill.Collection
                 ShinyChance = shinyChance;
             }
 
-            /// <summary>Chance qu'une carte soit Rare ou mieux.</summary>
+            /// <summary>Chance qu'une carte soit Rare ou mieux (bêtes préhistoriques à part).</summary>
             public double RareOrBetter => Chances[2] + Chances[3] + Chances[4] + Chances[5];
         }
 
         public static readonly Booster[] Boosters =
         {
-            new Booster("Booster du lagon", 25, new[] { 0.50, 0.27, 0.14, 0.065, 0.022, 0.003 }, 0.05),
-            new Booster("Booster des profondeurs", 150, new[] { 0.15, 0.30, 0.32, 0.16, 0.06, 0.01 }, 0.08),
-            new Booster("Booster des abysses", 600, new[] { 0.00, 0.08, 0.32, 0.36, 0.19, 0.05 }, 0.12),
+            new Booster("Booster du lagon", 25, new[] { 0.50, 0.26, 0.13, 0.065, 0.022, 0.003, 0.02 }, 0.05),
+            new Booster("Booster des profondeurs", 150, new[] { 0.13, 0.28, 0.30, 0.16, 0.06, 0.01, 0.06 }, 0.08),
+            new Booster("Booster des abysses", 600, new[] { 0.00, 0.06, 0.26, 0.32, 0.19, 0.05, 0.12 }, 0.12),
         };
 
         /// <summary>Le booster de base (le moins cher).</summary>
@@ -55,7 +55,7 @@ namespace FishAndChill.Collection
                 if (roll < sum) return (CardRarity)i;
             }
 
-            return CardRarity.Legend;
+            return (CardRarity)(chances.Count - 1);
         }
 
         public static bool RollShiny(double roll, Booster booster = null) => roll < (booster ?? Basic).ShinyChance;
@@ -68,7 +68,7 @@ namespace FishAndChill.Collection
         {
             if (cards == null || cards.Count == 0) return -1;
             int wanted = (int)RollRarity(random.NextDouble(), chances);
-            for (int step = 0; step < 12; step++)
+            for (int step = 0; step < 14; step++)
             {
                 int rarity = step <= wanted ? wanted - step : step;
                 var pool = new List<int>();
