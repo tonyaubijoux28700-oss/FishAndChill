@@ -15,7 +15,7 @@ namespace FishAndChill.Tests
         {
             PrehistoricTable.Result table = PrehistoricTable.Parse(File.ReadAllText("Assets/_Project/Data/Prehistoire.csv", Encoding.UTF8));
             Assert.IsEmpty(table.Errors);
-            Assert.AreEqual(21, table.Rows.Count);
+            Assert.AreEqual(22, table.Rows.Count);
             Assert.AreEqual(table.Rows.Count, table.Rows.Select(r => r.Id).Distinct().Count());
             Assert.IsTrue(table.Rows.GroupBy(r => r.Zone).All(g => g.Count() >= 2 && g.Count() <= UI.PrehistoryPage.PerZone));
             Assert.IsTrue(table.Rows.Any(r => r.Id == FossilHunt.FirstFossil && r.Zone == FossilHunt.FirstZone && r.Pieces == 1));
@@ -32,7 +32,7 @@ namespace FishAndChill.Tests
                 + "d;D;D d;IleMahana;Crétacé;75;900;800;3;f;Tailles inversées\n");
             Assert.AreEqual(1, table.Rows.Count);
             Assert.AreEqual(3, table.Errors.Count);
-            Assert.AreEqual(5, GeologicTime.IndexOf(table.Rows[0].Period));
+            Assert.AreEqual(GeologicTime.IndexOf("Crétacé"), GeologicTime.IndexOf(table.Rows[0].Period));
         }
 
         [Test]

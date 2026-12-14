@@ -27,11 +27,11 @@ namespace FishAndChill.UI
 
         private static readonly Color[] PeriodColors =
         {
-            new Color(0.45f, 0.62f, 0.45f), new Color(0.80f, 0.56f, 0.28f), new Color(0.40f, 0.62f, 0.64f), new Color(0.82f, 0.42f, 0.30f),
+            new Color(0.45f, 0.62f, 0.45f), new Color(0.58f, 0.48f, 0.72f), new Color(0.80f, 0.56f, 0.28f), new Color(0.40f, 0.62f, 0.64f), new Color(0.82f, 0.42f, 0.30f),
             new Color(0.28f, 0.60f, 0.78f), new Color(0.50f, 0.72f, 0.34f), new Color(0.88f, 0.64f, 0.40f), new Color(0.90f, 0.80f, 0.34f),
         };
 
-        private static readonly float[] PeriodWidths = { 80f, 80f, 98f, 72f, 88f, 70f, 64f, 70f };
+        private static readonly float[] PeriodWidths = { 70f, 80f, 70f, 86f, 62f, 76f, 62f, 56f, 64f };
 
         private sealed class CardView
         {

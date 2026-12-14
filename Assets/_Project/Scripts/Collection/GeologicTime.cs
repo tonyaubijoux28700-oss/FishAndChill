@@ -7,7 +7,7 @@ namespace FishAndChill.Collection
     {
         public static readonly string[] Periods =
         {
-            "Cambrien", "Dévonien", "Carbonifère", "Permien", "Jurassique", "Crétacé", "Éocène", "Miocène",
+            "Cambrien", "Ordovicien", "Dévonien", "Carbonifère", "Permien", "Jurassique", "Crétacé", "Éocène", "Miocène",
         };
 
         /// <summary>Rang de l'époque dans la frise, sans souci des accents ; -1 si elle n'y est pas.</summary>
