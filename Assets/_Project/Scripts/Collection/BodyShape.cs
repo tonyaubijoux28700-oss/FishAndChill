@@ -21,7 +21,7 @@ namespace FishAndChill.Collection
         /// <summary>Payara titan : corps fuselé, grande queue fourchue qui bat, longues pectorales en faux, deux crocs qui dépassent du museau, yeux qui luisent.</summary>
         Payara,
 
-        /// <summary>Rascasse titan (Isonade) : tête énorme, grandes pectorales en éventail, épines du dos, queue en éventail hérissée de crochets.</summary>
+        /// <summary>Rascasse démon (Isonade) : tête énorme à deux cornes, grandes pectorales en éventail, queue dont chaque rayon finit en hameçon.</summary>
         Isonade,
 
         /// <summary>Démon aux mille yeux (Rannamaari) : long corps de barracuda, couronne de cornes, perle lumineuse devant la gueule, photophores le long des flancs.</summary>

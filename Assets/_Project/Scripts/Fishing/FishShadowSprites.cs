@@ -545,8 +545,8 @@ namespace FishAndChill.Fishing
         }
 
         /// <summary>
-        /// Isonade (rascasse titan), vue de dessus : tête énorme et large hérissée d'épines, grandes pectorales en éventail
-        /// qui battent lentement, queue en éventail bordée de crochets, deux yeux qui luisent.
+        /// Isonade (rascasse titan), vue de dessus : tête énorme et large aux deux cornes, hérissée d'épines, grandes pectorales en
+        /// éventail qui battent lentement, queue en éventail dont chaque rayon finit en hameçon, deux yeux qui luisent.
         /// </summary>
         private static int Isonade(float u, float v, int phase)
         {
@@ -561,8 +561,8 @@ namespace FishAndChill.Fishing
             if (u <= 0.9f && u >= -0.55f)
             {
                 width = u >= 0.45f
-                    ? 0.24f * Mathf.Pow(Mathf.Max(0f, 1f - Mathf.Pow((u - 0.45f) / 0.45f, 2f)), 0.4f)
-                    : 0.05f + 0.19f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-0.55f, 0.45f, u));
+                    ? 0.28f * Mathf.Pow(Mathf.Max(0f, 1f - Mathf.Pow((u - 0.45f) / 0.45f, 2f)), 0.4f)
+                    : 0.05f + 0.23f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-0.55f, 0.45f, u));
             }
 
             if (width > 0f && av <= width)
@@ -582,15 +582,20 @@ namespace FishAndChill.Fishing
             float du = u - 0.32f, dv = av - 0.16f;
             float r = Mathf.Sqrt(du * du + dv * dv);
             float a = Mathf.Atan2(dv, -du);
-            if (a > 0.1f - flap && a < 1.5f && r < 0.34f - (Mathf.Repeat(a * 8f, 1f) < 0.3f ? 0.04f : 0f)) return r > 0.3f ? EdgeTone : BodyTone;
+            if (a > 0.1f - flap && a < 1.5f && r < 0.42f - (Mathf.Repeat(a * 5f, 1f) < 0.35f ? 0.07f : 0f)) return r > 0.36f ? EdgeTone : BodyTone;
 
-            // Queue en éventail, festonnée, hérissée de crochets.
-            if (u < -0.5f && u >= -1f)
+            // Les cornes, qui s'écartent devant la tête.
+            if (OnTaper(u, av, 0.62f, 0.2f, 0.76f, 0.35f, 0.07f, 0.05f) || OnTaper(u, av, 0.76f, 0.35f, 0.98f, 0.33f, 0.05f, 0.008f)) return BodyTone;
+
+            // Queue : une petite membrane, et cinq rayons qui finissent en hameçons ouverts.
+            if (u < -0.48f && u > -0.74f && av <= 0.05f + (-0.48f - u) * 0.75f) return BodyTone;
+            for (int k = 0; k < 3; k++)
             {
-                float k = (-0.5f - u) / 0.5f;
-                float outer = 0.05f + k * 0.3f;
-                if (av <= outer) return k > 0.75f ? EdgeTone : BodyTone;
-                if (av <= outer + 0.05f && Mathf.Repeat(u * 22f, 1f) < 0.3f) return EdgeTone;   // crochets
+                float turn = k * 0.52f, length = 0.36f - k * 0.02f, eu = -0.5f - Mathf.Cos(turn) * length, ev = Mathf.Sin(turn) * length;
+                if (OnSegment(u, av, -0.5f, 0f, eu, ev, 0.018f)) return BodyTone;
+                // La courbe du crochet : un anneau ouvert vers l'avant, à côté du bout du rayon.
+                float hu = u - eu + 0.01f, hv = (k == 0 ? v : av) - ev - 0.075f, ring = Mathf.Sqrt(hu * hu + hv * hv);
+                if (ring > 0.05f && ring < 0.098f && (hu < 0.01f || (hv > 0f && hu < 0.06f))) return hu > 0.02f ? EdgeTone : CoreTone;
             }
 
             return None;

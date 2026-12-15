@@ -20,5 +20,7 @@ namespace FishAndChill.Collection
         Eyes,
         /// <summary>Des filaments brûlants s'abattent sur l'écran et y laissent leurs brûlures (la Guêpe de mer).</summary>
         Sting,
+        /// <summary>Des hameçons se plantent dans l'écran, puis l'arrachent en lambeaux (l'Isonade).</summary>
+        Hooks,
     }
 }

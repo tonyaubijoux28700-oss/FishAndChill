@@ -107,19 +107,18 @@
   courant du fleuve ! »), nerveux (« Il bondit hors de l'eau en secouant la tête ! »), lourd (« Il plonge au fond et tire
   de tout son poids ! »), plus dur que Bramafan, 1000 pièces. Remous « Remous légendaire du fleuve » dans la région 2.
   Esquisses écartées (non branchées) : `MatamataArt` (matamata titan) et `PlecoArt` (pléco titan).
-- **Quatrième légende : l'Isonade**, rascasse titan de 400 cm de la **Baie d'Izu** (espèce de base la rascasse marbrée ;
+- **Quatrième légende : l'Isonade**, rascasse démon de 400 cm de la **Baie d'Izu** (espèce de base la rascasse marbrée ;
   monstre des légendes de pêcheurs japonais dont la queue hérissée de crochets arrache les marins des barques), même
-  fonctionnement de bout en bout. Dessin `Editor/IsonadeArt` → `Art/Legendes/Isonade.png` (de profil : peau marbrée rouge
-  sang et noire à lambeaux de peau, épines venimeuses du dos tendues de voiles déchirées, gueule en gouffre aux crocs en
-  aiguille, œil d'ambre à pupille fendue sous une corne, pectorale en éventail, queue en éventail couverte de crochets
-  d'os avec une rame brisée et un lambeau de filet, bernacles, corde sacrée shimenawa effilochée avec ses papiers en
-  zigzag autour du cou). Silhouette sous l'eau `BodyShape.Isonade` (`FishShadowSprites.Isonade` : tête énorme à épines,
-  pectorales en éventail qui battent, queue bordée de crochets). Artefact **Miroir des marées** (`Editor/TideMirrorArt`,
-  même cadre 48×64 : miroir de bronze à manche vu de dos, vert-de-gris, vagues en écailles gravées, queue à crochets
-  enroulée autour d'une perle qui luit, manche entouré de soie rouge et gland ; 4 quartiers dentelés). Combat : rush
-  (« Il fouette l'eau de sa queue à crochets ! »), nerveux (« Il hérisse ses épines et se secoue ! »), lourd (« Il se
-  plaque au fond comme un rocher ! »), plus dur qu'Ipupiara, 1200 pièces. Remous « Remous légendaire de la baie » dans la
-  région 3.
+  fonctionnement de bout en bout. Redessiné par `Editor/IsonadeDemonArt` (470×290) → `Art/Legendes/Isonade.png` et ses pièces
+  animées : masque d'os craquelé aux traînées rouges de kabuki, deux cornes annelées, mâchoire du bas énorme à défenses, oeil
+  d'ambre à pupille fendue ; écailles rouges et noires, neuf épines venimeuses tendues de voiles déchirées, pectorales en éventail ;
+  queue dont chaque rayon finit en gros hameçon de fer rouillé, une rame brisée prise dedans ; corde sacrée shimenawa au cou, avec ses
+  papiers pliés qui flottent. L'ancien dessin (`IsonadeArt`) est supprimé. Silhouette sous l'eau `BodyShape.Isonade`
+  (`FishShadowSprites.Isonade` : deux cornes devant la tête, pectorales en éventail, cinq rayons finis en hameçons). Artefact **Miroir
+  des marées** (`Editor/TideMirrorArt`, même cadre 48×64 : miroir de bronze à manche vu de dos, vert-de-gris, vagues en écailles
+  gravées, queue à crochets enroulée autour d'une perle qui luit, manche entouré de soie rouge et gland ; 4 quartiers dentelés). Combat :
+  rush (« Sa queue à crochets fouette l'eau ! »), nerveux (« Il hérisse ses épines et se secoue ! »), lourd (« Il se plaque au fond
+  comme un rocher ! »), plus dur qu'Ipupiara, 1200 pièces. Remous « Remous légendaire de la baie » dans la région 3.
 - **Cinquième légende : Rannamaari**, démon aux mille yeux de 460 cm de l'**Atoll des Maldives** (espèce de base la bécune à
   nageoires noires ; démon de la mer de la légende maldivienne, qui surgissait de l'horizon les nuits de pleine lune
   « comme un navire couvert de lumières » : ici, ces lumières sont des yeux). Redessiné par `Editor/RannamaariDemonArt` (470×290) →
@@ -208,7 +207,7 @@
 
 ## Légendes animées
 
-Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan, Ipupiara, Skalugsuak, Le Naufrageur, Rannamaari et la Guêpe de mer faits ; restent l'Isonade et Long Vuong). Une légende redessinée est découpée en pièces
+Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan, Ipupiara, Skalugsuak, Le Naufrageur, Rannamaari, la Guêpe de mer et l'Isonade faits ; reste Long Vuong). Une légende redessinée est découpée en pièces
 comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/Legendes/<Nom>_Pieces.png` et
 `Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
 
@@ -220,7 +219,8 @@ comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/L
   gagne l'écran depuis les bords puis éclate en morceaux, `FrostScreen` ; pour Le Naufrageur, brouillard où
   approche la lueur de sa lanterne, déchiré d'un coup de scie, `FogBank` ; pour Rannamaari,
   nuit où des dizaines d'yeux s'ouvrent deux par deux puis se ferment d'un coup, `WakingEyes` ; pour la Guêpe de mer, filaments
-  annelés qui s'abattent du haut de l'écran, s'arrachent et laissent des brûlures rouges, `StingingStrands` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
+  annelés qui s'abattent du haut de l'écran, s'arrachent et laissent des brûlures rouges, `StingingStrands` ; pour l'Isonade,
+  hameçons au bout de cordes qui se plantent dans l'écran puis l'arrachent en lambeaux, `HookTear` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
   replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
 - Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
 - `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).

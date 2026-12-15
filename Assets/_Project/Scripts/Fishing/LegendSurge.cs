@@ -93,6 +93,7 @@ namespace FishAndChill.Fishing
                 SurgeEffect.Fog => new FogBank(new System.Random()),
                 SurgeEffect.Eyes => new WakingEyes(new System.Random()),
                 SurgeEffect.Sting => new StingingStrands(new System.Random()),
+                SurgeEffect.Hooks => new HookTear(new System.Random()),
                 _ => null,
             };
             _snapped = false;
@@ -141,8 +142,8 @@ namespace FishAndChill.Fishing
                 return;
             }
 
-            // Le coup de pince, de crocs ou de scie, la glace qui éclate ou les filaments qui s'arrachent, secoue tout l'écran.
-            float blowAt = _effect switch { SurgeEffect.Frost => FrostScreen.Shatter, SurgeEffect.Fog => FogBank.Tear, SurgeEffect.Sting => StingingStrands.Lash, _ => LegendSurgeMath.Snap };
+            // Le coup de pince, de crocs ou de scie, la glace qui éclate, les filaments ou les hameçons qui s'arrachent, secoue tout l'écran.
+            float blowAt = _effect switch { SurgeEffect.Frost => FrostScreen.Shatter, SurgeEffect.Fog => FogBank.Tear, SurgeEffect.Sting => StingingStrands.Lash, SurgeEffect.Hooks => HookTear.Yank, _ => LegendSurgeMath.Snap };
             if (_effect >= SurgeEffect.Mud && !_snapped && t >= blowAt)
             {
                 _snapped = true;

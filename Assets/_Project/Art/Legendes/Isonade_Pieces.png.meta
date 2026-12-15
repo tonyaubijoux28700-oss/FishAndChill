@@ -1,0 +1,496 @@
+fileFormatVersion: 2
+guid: 03e7e89dd0cafe54abb84b1c188f937f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7520709702503891585
+    second: Isonade_Pieces_0
+  - first:
+      213: 4761252499798851555
+    second: Isonade_Pieces_1
+  - first:
+      213: -8381995630512100982
+    second: Isonade_Pieces_2
+  - first:
+      213: -4149535970586102735
+    second: Isonade_Pieces_3
+  - first:
+      213: -4609925394978197500
+    second: Isonade_Pieces_4
+  - first:
+      213: 7863499136654535685
+    second: Isonade_Pieces_5
+  - first:
+      213: -7066707804475122468
+    second: Isonade_Pieces_6
+  - first:
+      213: 2871554876510245876
+    second: Isonade_Pieces_7
+  - first:
+      213: -3454778145628222421
+    second: Isonade_Pieces_8
+  - first:
+      213: 4978156332510619909
+    second: Isonade_Pieces_9
+  - first:
+      213: -2508657553675666247
+    second: Isonade_Pieces_10
+  - first:
+      213: 3637482260324618911
+    second: Isonade_Pieces_11
+  - first:
+      213: -9135770675176198150
+    second: Isonade_Pieces_12
+  - first:
+      213: -5862037365675422680
+    second: Isonade_Pieces_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Isonade_Pieces_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 558
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7dfb6b3f5211a790800000000000000
+      internalID: -7520709702503891585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 475
+        width: 117
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ef73702ced531240800000000000000
+      internalID: 4761252499798851555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 367
+        width: 259
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89237e326b2dab80800000000000000
+      internalID: -8381995630512100982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_3
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 475
+        width: 102
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134728a1503e966c0800000000000000
+      internalID: -4149535970586102735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_4
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 475
+        width: 110
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 400b54717414600c0800000000000000
+      internalID: -4609925394978197500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_5
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 475
+        width: 143
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c62eb5dc2c02d60800000000000000
+      internalID: 7863499136654535685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_6
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 475
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc97ce51b20eed90800000000000000
+      internalID: -7066707804475122468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 210
+        width: 349
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f31f6f22ffc9d720800000000000000
+      internalID: 2871554876510245876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_8
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 367
+        width: 93
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c0c0ca4992e00d0800000000000000
+      internalID: -3454778145628222421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_9
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 367
+        width: 37
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50928ab1fc6f51540800000000000000
+      internalID: 4978156332510619909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_10
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 367
+        width: 87
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bcbf021f357f2dd0800000000000000
+      internalID: -2508657553675666247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 120
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f921f63f7deea7230800000000000000
+      internalID: 3637482260324618911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_12
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 210
+        width: 150
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff21bc69f8373180800000000000000
+      internalID: -9135770675176198150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isonade_Pieces_13
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 0
+        width: 53
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c89d6031cd5aea0800000000000000
+      internalID: -5862037365675422680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Isonade_Pieces_0: -7520709702503891585
+      Isonade_Pieces_1: 4761252499798851555
+      Isonade_Pieces_10: -2508657553675666247
+      Isonade_Pieces_11: 3637482260324618911
+      Isonade_Pieces_12: -9135770675176198150
+      Isonade_Pieces_13: -5862037365675422680
+      Isonade_Pieces_2: -8381995630512100982
+      Isonade_Pieces_3: -4149535970586102735
+      Isonade_Pieces_4: -4609925394978197500
+      Isonade_Pieces_5: 7863499136654535685
+      Isonade_Pieces_6: -7066707804475122468
+      Isonade_Pieces_7: 2871554876510245876
+      Isonade_Pieces_8: -3454778145628222421
+      Isonade_Pieces_9: 4978156332510619909
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

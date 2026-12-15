@@ -333,7 +333,8 @@ namespace FishAndChill.Editor
 
         /// <summary>
         /// L'Isonade, la rascasse titan de la Baie d'Izu (espèce de base : la rascasse marbrée). Dans les légendes de
-        /// pêcheurs japonais, l'isonade est un monstre dont la queue hérissée de crochets arrache les marins des barques.
+        /// pêcheurs japonais, l'isonade est un monstre dont la queue hérissée de crochets arrache les marins des barques : ici, un
+        /// masque de démon à cornes et des hameçons de fer au bout de chaque rayon de la queue.
         /// Artefact : le Miroir des marées, miroir de bronze de sanctuaire, en 4 fragments.
         /// </summary>
         private static LegendFish Isonade(int ppu, Vector2 pivot)
@@ -359,13 +360,14 @@ namespace FishAndChill.Editor
                     "Un éclat du bord, poli d'un côté comme un miroir. On y voit passer une ombre qui n'est pas la tienne.",
                     "Le manche, encore entouré de soie rouge. Gravé dessous : « Quand la mer se tait, l'Isonade est là ».",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/Isonade.png", IsonadeArt.Draw(), ppu, pivot);
-            isonade.ConfigureLook("Rascasse titan", art, BodyShape.Isonade);
+            Sprite art = PixelArt.Save($"{ArtFolder}/Isonade.png", NurseryArt.Trim(IsonadeDemonArt.Draw()), ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(IsonadeDemonArt.Animated(), IsonadeDemonArt.Draw(), $"{ArtFolder}/Isonade_Pieces.png", $"{Folder}/Isonade_Mouvement.asset", new YoungShape[0]);
+            isonade.ConfigureLook("Rascasse démon", art, BodyShape.Isonade, rig, true, SurgeEffect.Hooks);
             // Le combat : il fouette l'eau de sa queue à crochets, hérisse ses épines et se secoue, puis se plaque au
             // fond comme une rascasse sur son rocher. Plus dur qu'Ipupiara.
             isonade.ConfigureFight(new[]
             {
-                new LegendPhase(FightStyle.Rusher, new QteDifficulty(1.55f, 0.17f, 4, 2), "Il fouette l'eau de sa queue à crochets !"),
+                new LegendPhase(FightStyle.Rusher, new QteDifficulty(1.55f, 0.17f, 4, 2), "Sa queue à crochets fouette l'eau !"),
                 new LegendPhase(FightStyle.Nervous, new QteDifficulty(1.85f, 0.14f, 5, 2), "Il hérisse ses épines et se secoue !"),
                 new LegendPhase(FightStyle.Heavy, new QteDifficulty(1.35f, 0.17f, 5, 1), "Il se plaque au fond comme un rocher !"),
             }, 1200);

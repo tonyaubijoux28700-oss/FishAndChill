@@ -1,0 +1,400 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: Isonade_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 03e7e89dd0cafe54abb84b1c188f937f, type: 3}
+  _parts:
+  - Name: Pectorale du fond
+    Area:
+      x: 260
+      y: 7
+      width: 74
+      height: 83
+    Move: 1
+    Pivot: {x: 288, y: 88}
+    Amount: 14
+    Rate: 1
+    Phase: 1.1
+    Flex: 0.6
+    Lag: 0.8
+    Length: 80
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Corne du fond
+    Area:
+      x: 379
+      y: 183
+      width: 42
+      height: 80
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Queue
+    Area:
+      x: 1
+      y: 34
+      width: 119
+      height: 211
+    Move: 1
+    Pivot: {x: 112, y: 139}
+    Amount: 17
+    Rate: 1
+    Phase: 1.6
+    Flex: 0.6
+    Lag: 0.8
+    Length: 100
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Dorsale molle
+    Area:
+      x: 115
+      y: 153
+      width: 85
+      height: 87
+    Move: 1
+    Pivot: {x: 168, y: 166}
+    Amount: 9
+    Rate: 1
+    Phase: 0.6
+    Flex: 0.8
+    Lag: 0.9
+    Length: 70
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Anale
+    Area:
+      x: 119
+      y: 23
+      width: 91
+      height: 94
+    Move: 1
+    Pivot: {x: 174, y: 100}
+    Amount: 9
+    Rate: 1
+    Phase: 2.4
+    Flex: 0.8
+    Lag: 0.9
+    Length: 70
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "\xC9pines"
+    Area:
+      x: 171
+      y: 176
+      width: 148
+      height: 111
+    Move: 1
+    Pivot: {x: 246, y: 196}
+    Amount: 4
+    Rate: 1
+    Phase: 0.3
+    Flex: 0.9
+    Lag: 0.8
+    Length: 90
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Palais
+    Area:
+      x: 326
+      y: 108
+      width: 108
+      height: 45
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Gueule
+    Area:
+      x: 326
+      y: 67
+      width: 100
+      height: 57
+    Move: 3
+    Pivot: {x: 326, y: 116}
+    Amount: -46
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 44
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Corps
+    Area:
+      x: 100
+      y: 58
+      width: 348
+      height: 157
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Oeil
+    Area:
+      x: 351
+      y: 159
+      width: 31
+      height: 31
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Pupille
+    Area:
+      x: 360
+      y: 164
+      width: 9
+      height: 21
+    Move: 4
+    Pivot: {x: 366, y: 174}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 352
+      y: 160
+      width: 29
+      height: 29
+    Move: 5
+    Pivot: {x: 366, y: 174}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Arcade
+    Area:
+      x: 335
+      y: 168
+      width: 69
+      height: 33
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "M\xE2choire"
+    Area:
+      x: 303
+      y: 32
+      width: 148
+      height: 100
+    Move: 3
+    Pivot: {x: 326, y: 116}
+    Amount: -46
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 44
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Corne
+    Area:
+      x: 344
+      y: 195
+      width: 35
+      height: 90
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Corde
+    Area:
+      x: 269
+      y: 56
+      width: 51
+      height: 167
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Papier 1
+    Area:
+      x: 260
+      y: 140
+      width: 36
+      height: 35
+    Move: 1
+    Pivot: {x: 286.408, y: 174.93921}
+    Amount: 24
+    Rate: 1
+    Phase: 0
+    Flex: 0.6
+    Lag: 0.7
+    Length: 34
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Papier 2
+    Area:
+      x: 249
+      y: 81
+      width: 36
+      height: 33
+    Move: 1
+    Pivot: {x: 275.768, y: 114.4432}
+    Amount: 24
+    Rate: 1
+    Phase: 0.8
+    Flex: 0.6
+    Lag: 0.7
+    Length: 34
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Pectorale
+    Area:
+      x: 163
+      y: 5
+      width: 110
+      height: 108
+    Move: 1
+    Pivot: {x: 262, y: 106}
+    Amount: 20
+    Rate: 1
+    Phase: 0
+    Flex: 0.5
+    Lag: 0.8
+    Length: 100
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  _places:
+  - {x: 0, y: 476}
+  - {x: 74, y: 476}
+  - {x: 0, y: 0}
+  - {x: 384, y: 368}
+  - {x: 258, y: 368}
+  - {x: 348, y: 211}
+  - {x: 216, y: 476}
+  - {x: 116, y: 476}
+  - {x: 0, y: 211}
+  - {x: 465, y: 476}
+  - {x: 29, y: 559}
+  - {x: 0, y: 559}
+  - {x: 360, y: 476}
+  - {x: 110, y: 368}
+  - {x: 349, y: 368}
+  - {x: 119, y: 0}
+  - {x: 324, y: 476}
+  - {x: 429, y: 476}
+  - {x: 0, y: 368}
+  _size: {x: 470, y: 290}
+  _frame:
+    x: 0
+    y: 4
+    width: 452
+    height: 284
+  _wave:
+    Center: 330
+    Tail: 13
+    Head: 3
+    Lag: 2.1
+    Squeeze: 3
+    Coil: 0
+    Period: 0
+    Axis: 0
+    Phase: 0
+    Girth: 0
+    Pulse: 0
+    Mouth: 0
+  _ink: {r: 0.039215688, g: 0.023529412, b: 0.03529412, a: 1}
+  _inkForce: 0.62
+  _young: []
