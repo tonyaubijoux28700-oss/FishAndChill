@@ -19,7 +19,7 @@ namespace FishAndChill.Collection
         // Seulement pour un corps de serpent : sa courbe dans le dessin, celle de la pose, et l'image avant de la courber.
         private readonly SerpentCurve _rest;
         private readonly SerpentCurve _bent;
-        private readonly Color32[] _straight;
+        private readonly Color32[] _straight;   // aussi pour une méduse : l'image avant de serrer la cloche
         private readonly int[] _dy;
         private readonly int[] _dx;
         private int _high;
@@ -46,6 +46,7 @@ namespace FishAndChill.Collection
             _work = new Color32[Width * Height];
             _dx = new int[Width];
             _dy = new int[Width];
+            if (wave.Pulse > 0f) _straight = new Color32[_work.Length];
             if (wave.Coil <= 0f) return;
             _rest = new SerpentCurve(wave);
             _bent = new SerpentCurve(wave);
@@ -83,6 +84,7 @@ namespace FishAndChill.Collection
             }
 
             if (_rest != null) Bend(pose);
+            else if (_wave.Pulse > 0f) Pulse(pose);
             Outline();
         }
 
@@ -113,6 +115,45 @@ namespace FishAndChill.Collection
                     _work[y * Width + x] = pixel;
                     _low = Mathf.Min(_low, y);
                     _top = Mathf.Max(_top, y);
+                }
+            }
+        }
+
+        /// <summary>La poussée d'une méduse dans un battement : 0 cloche ouverte, 1 serrée. Elle se serre vite et se rouvre lentement.</summary>
+        public static float Beat(float swim)
+        {
+            float t = Mathf.Repeat(swim / (Mathf.PI * 2f), 1f);
+            return t < 0.3f ? Mathf.SmoothStep(0f, 1f, t / 0.3f) : Mathf.SmoothStep(1f, 0f, (t - 0.3f) / 0.7f);
+        }
+
+        /// <summary>Combien la cloche (ou les tentacules, en retard sur elle) est serrée à cette colonne du dessin.</summary>
+        private float Narrowing(float x, BeastPose pose)
+        {
+            float behind = Mathf.Max(0f, _wave.Mouth - x) / Mathf.Max(1f, _wave.Mouth);
+            return 1f - _wave.Pulse * Mathf.Clamp01(pose.Effort) * Beat(pose.Swim - behind * 2.4f) * (1f - behind * 0.4f);
+        }
+
+        /// <summary>De combien la cloche s'allonge vers l'avant quand elle se serre.</summary>
+        private float Stretch(BeastPose pose) => 1f + _wave.Pulse * 0.5f * Mathf.Clamp01(pose.Effort) * Beat(pose.Swim);
+
+        /// <summary>Serre le dessin autour de l'axe de la méduse et allonge sa cloche.</summary>
+        private void Pulse(BeastPose pose)
+        {
+            Array.Copy(_work, _straight, _work.Length);
+            Array.Clear(_work, 0, _work.Length);
+            float stretch = Stretch(pose);
+            _right = Mathf.Min(Width - 1, Mathf.CeilToInt(Margin + _wave.Mouth + (_right - Margin - _wave.Mouth) * stretch) + 1);
+            for (int x = Mathf.Max(1, _left); x < _right; x++)
+            {
+                float at = x - Margin;
+                if (at > _wave.Mouth) at = _wave.Mouth + (at - _wave.Mouth) / stretch;
+                int from = Round(at) + Margin;
+                if (from < 1 || from >= Width - 1) continue;
+                float narrow = Narrowing(at, pose);
+                for (int y = Mathf.Max(1, _low); y < Mathf.Min(Height - 1, _top); y++)
+                {
+                    int source = Round(_wave.Axis + (y - Margin - _wave.Axis) / narrow) + Margin;
+                    if (source > 0 && source < Height - 1) _work[y * Width + x] = _straight[source * Width + from];
                 }
             }
         }
@@ -151,7 +192,12 @@ namespace FishAndChill.Collection
             }
 
             int column = Mathf.Clamp(Mathf.FloorToInt(point.x) + Margin, 0, Width - 1);
-            return point + new Vector2(_dx[column], _dy[column]);
+            point += new Vector2(_dx[column], _dy[column]);
+            if (_wave.Pulse <= 0f) return point;
+            float narrow = Narrowing(point.x, pose);
+            if (point.x > _wave.Mouth) point.x = _wave.Mouth + (point.x - _wave.Mouth) * Stretch(pose);
+            return new Vector2(point.x, _wave.Axis + (point.y - _wave.Axis) * narrow);
+
         }
 
         /// <summary>L'éclair se voit-il dans cette pose ? Il s'éteint un instant au milieu, pour crépiter.</summary>

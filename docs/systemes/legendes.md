@@ -192,7 +192,8 @@
   Il a remplacé le Dunkleosteus des glaces, qui faisait doublon avec la bête préhistorique ; il garde son identifiant
   `dunkleosteus-glaces` pour que les sauvegardes suivent. Dessin `IceSharkArt` (470×290) et pièces animées : bloc de glace bleu nuit à
   facettes où l'on voit l'échine, les côtes, deux poissons avalés et un cristal pour coeur, qui bat (`BeastMove.Spark`) ; givre et cristaux
-  sur le dos, stalactites dessous, dents en glaçons. Artefact : le **Cristal du dégel** (`IceCrystalArt` : gerbe de cristaux où dort une
+  sur le dos, stalactites dessous, dents en glaçons. Silhouette sous l'eau `BodyShape.SleeperShark` (gros corps en cigare au
+  museau rond, petites nageoires, coeur qui luit et bat dans le dos). Artefact : le **Cristal du dégel** (`IceCrystalArt` : gerbe de cristaux où dort une
   dent de requin, coeur qui luit), 4 fragments (un par cristal). Combat : il fonce gueule ouverte, plonge
   sous la banquise, puis se débat dans les éclats de glace. Remous « Remous légendaire de la banquise ». Tube n° 10 : la
   salle des spécimens passe à 42 cases et 10 tubes.

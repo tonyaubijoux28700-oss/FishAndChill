@@ -23,5 +23,10 @@ namespace FishAndChill.Collection
         public float Phase;
         /// <summary>Jusqu'où le dessin s'écarte de l'échine, gueule ouverte comprise.</summary>
         public float Girth;
+
+        /// <summary>Méduse : part de sa largeur que la cloche perd quand elle se serre pour avancer (0 pour les autres bêtes), autour de
+        /// <see cref="Axis"/>. <see cref="Mouth"/> : l'ouverture de la cloche ; devant elle s'allonge, derrière la poussée descend les tentacules.</summary>
+        public float Pulse;
+        public float Mouth;
     }
 }

@@ -78,6 +78,24 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void Pulse_SqueezesTheBell_AndStretchesItForward()
+        {
+            var wave = new BodyWave { Center = 40f, Pulse = 0.3f, Mouth = 20f, Axis = 20f };
+            BeastPainter painter = Painter(wave, Block(10, 5, 40, 30, Red));
+            painter.Paint(new BeastPose { Swim = 0f, Effort = 1f });
+            Assert.That(At(painter, 30, 6), Is.EqualTo(Red), "cloche ouverte");
+            var pose = new BeastPose { Swim = Mathf.PI * 2f * 0.3f, Effort = 1f };
+            painter.Paint(pose);
+            Assert.That(BeastPainter.Beat(pose.Swim), Is.EqualTo(1f).Within(0.01f));
+            Assert.That(At(painter, 30, 6).a, Is.Zero, "cloche serrée");
+            Assert.That(At(painter, 30, 20), Is.EqualTo(Red));
+            Assert.That(At(painter, 52, 20), Is.EqualTo(Red), "elle s'allonge vers l'avant");
+            Vector2 edge = painter.Follow(new Vector2(30.5f, 33.5f), pose);
+            Assert.That(edge.y, Is.EqualTo(20f + 13.5f * 0.7f).Within(0.2f));
+            Assert.That(edge.x, Is.GreaterThan(31f));
+        }
+
+        [Test]
         public void Lid_OnlyShowsWhenBlinking()
         {
             var skin = new Color32(90, 90, 90, 255);

@@ -564,6 +564,8 @@ MonoBehaviour:
     Axis: 0
     Phase: 0
     Girth: 0
+    Pulse: 0
+    Mouth: 0
   _ink: {r: 0.039215688, g: 0.03137255, b: 0.043137256, a: 1}
   _inkForce: 0.62
   _young: []

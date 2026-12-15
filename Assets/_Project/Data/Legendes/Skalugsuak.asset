@@ -19,7 +19,7 @@ MonoBehaviour:
   _rig: {fileID: 11400000, guid: faf882c30e3d8244ba113748b776e773, type: 2}
   _comparesToSpecies: 1
   _surgeEffect: 5
-  _shadowShape: 5
+  _shadowShape: 19
   _species: {fileID: 11400000, guid: dcab80929f2689048a9d59e46a0ee7dc, type: 2}
   _zone: {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
   _sizeCm: 900

@@ -117,6 +117,8 @@ namespace FishAndChill.Fishing
                         case BodyShape.Squid: tone = Squid(u, v, phase); break;
                         case BodyShape.Ray: tone = Ray(u, v, phase); break;
                         case BodyShape.Dragon: tone = Dragon(u, v, phase); break;
+                        case BodyShape.SeaWasp: tone = SeaWasp(u, v, phase); break;
+                        case BodyShape.SleeperShark: tone = SleeperShark(u, v, phase); break;
                         default: tone = Fish(u, v, phase); break;
                     }
 
@@ -637,6 +639,91 @@ namespace FishAndChill.Fishing
                 float outer = 0.05f + k * 0.3f;
                 if (av <= outer) return k > 0.75f ? EdgeTone : BodyTone;
                 if (av <= outer + 0.05f && Mathf.Repeat(u * 22f, 1f) < 0.3f) return EdgeTone;   // crochets
+            }
+
+            return None;
+        }
+
+        /// <summary>
+        /// Guêpe de mer, vue de dessus : cloche carrée à l'ouverture et ronde devant, qui se serre et s'allonge pour
+        /// avancer ; ses gonades et ses yeux luisent à travers ; une palette à chaque coin, d'où traînent les tentacules.
+        /// </summary>
+        private static int SeaWasp(float u, float v, int phase)
+        {
+            float av = Mathf.Abs(v);
+            float squeeze = phase * 0.045f;         // la cloche se serre quand elle s'allonge
+            float front = 0.94f + squeeze, half = 0.33f - squeeze;
+            const float Margin = 0.2f;
+
+            if (u >= Margin && u <= front)
+            {
+                float width = half * Mathf.Pow(Mathf.Max(0f, 1f - Mathf.Pow((u - Margin) / (front - Margin), 3f)), 0.5f);
+                if (av <= width)
+                {
+                    if (InEllipse(u, av, 0.31f, half * 0.68f, 0.04f, 0.04f)) return EyeTone;
+                    if (InEllipse(u, av, 0.58f, half * 0.42f, 0.15f, 0.03f)) return EyeTone;
+                    if (InEllipse(u, av, 0.58f, half * 0.42f, 0.22f, 0.08f)) return CoreTone;
+                    return av > width - 0.05f || u < Margin + 0.04f ? BodyTone : av < 0.03f ? CoreTone : BodyTone;
+                }
+            }
+
+            // Les palettes des coins, puis les gerbes de tentacules : elles s'ouvrent et ondulent en traînant.
+            if (OnTaper(u, av, Margin + 0.02f, half - 0.04f, 0.04f, half + 0.03f, 0.05f, 0.045f)) return BodyTone;
+            if (u > 0.08f || u < -0.98f) return u > 0.08f && u < Margin && av < 0.05f ? BodyTone : None;
+            float back = (0.08f - u) / 1.06f;       // 0 sous la cloche, 1 au bout des tentacules
+            for (int k = 0; k < 8; k++)
+            {
+                int side = k < 4 ? -1 : 1, strand = k % 4;
+                float root = strand < 3 ? half + 0.03f : 0.03f;
+                float spread = strand < 3 ? (strand - 1) * 0.16f + 0.02f : 0.07f;
+                float length = strand == 1 ? 1f : strand == 3 ? 0.9f : 0.78f;
+                if (back > length) continue;
+                float center = side * (root + spread * Mathf.Pow(back, 0.7f)) + 0.065f * back * Mathf.Sin(back * 7f + k * 1.7f - phase * 1.4f);
+                if (Mathf.Abs(v - center) <= Mathf.Lerp(0.034f, 0.018f, back)) return back > 0.6f * length ? EdgeTone : BodyTone;
+            }
+
+            return None;
+        }
+
+        /// <summary>
+        /// Requin dormeur (Skalugsuak), vu de dessus : gros corps en cigare au museau rond, qui ondule à peine ; petites
+        /// pectorales courtes, dorsale basse, petite queue en croissant ; deux yeux pâles et le coeur qui luit dans le dos.
+        /// </summary>
+        private static int SleeperShark(float u, float v, int phase)
+        {
+            float s = Mathf.Clamp01((0.5f - u) * 0.67f);
+            v -= phase * 0.14f * s * s;
+            float av = Mathf.Abs(v);
+
+            if (InEllipse(u, av, 0.74f, 0.15f, 0.035f, 0.03f)) return EyeTone;
+
+            // Le coeur dans la glace du dos, d'où partent des fêlures pâles.
+            if (InEllipse(u, v, 0.28f, 0f, 0.07f + phase * 0.012f, 0.05f + phase * 0.012f)) return EyeTone;
+
+            float width = 0f;
+            if (u <= 0.96f && u >= -0.68f)
+            {
+                width = u >= 0.3f
+                    ? 0.25f * Mathf.Pow(Mathf.Max(0f, 1f - Mathf.Pow((u - 0.3f) / 0.66f, 3f)), 0.5f)
+                    : 0.045f + 0.205f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-0.68f, 0.25f, u));
+            }
+
+            if (width > 0f && av <= width)
+            {
+                if (av > width * 0.84f) return EdgeTone;
+                return InEllipse(u, v, 0.1f, 0f, 0.56f, 0.1f) ? CoreTone : BodyTone;
+            }
+
+            // Pectorales courtes et larges, pelviennes : petites pour un si gros corps.
+            float beat = phase * 0.02f;
+            if (OnTaper(u, av, 0.34f, 0.2f, 0.14f, 0.42f + beat, 0.085f, 0.03f)) return BodyTone;
+            if (OnTaper(u, av, -0.26f, 0.12f, -0.38f, 0.23f, 0.045f, 0.015f)) return EdgeTone;
+
+            // Petite queue en croissant.
+            if (u < -0.64f && u >= -0.98f)
+            {
+                float k = (-0.64f - u) / 0.34f;
+                if (av <= 0.05f + k * 0.24f && av >= Mathf.Max(0f, k - 0.4f) * 0.32f) return k > 0.75f ? EdgeTone : BodyTone;
             }
 
             return None;

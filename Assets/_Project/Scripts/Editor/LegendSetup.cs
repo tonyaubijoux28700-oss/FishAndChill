@@ -110,7 +110,7 @@ namespace FishAndChill.Editor
                 });
             Sprite art = PixelArt.Save($"{ArtFolder}/Skalugsuak.png", NurseryArt.Trim(IceSharkArt.Draw()), ppu, pivot);
             BeastRig rig = BeastRigSetup.Save(IceSharkArt.Animated(), IceSharkArt.Draw(), $"{ArtFolder}/Skalugsuak_Pieces.png", $"{Folder}/Skalugsuak_Mouvement.asset", new YoungShape[0]);
-            beast.ConfigureLook("Requin dormeur de glace", art, BodyShape.Monster, rig, true, SurgeEffect.Frost);
+            beast.ConfigureLook("Requin dormeur de glace", art, BodyShape.SleeperShark, rig, true, SurgeEffect.Frost);
             // Le combat : il fonce gueule ouverte, plonge sous la banquise, puis se débat dans les éclats de glace.
             beast.ConfigureFight(new[]
             {

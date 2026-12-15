@@ -42,5 +42,11 @@ namespace FishAndChill.Collection
         /// <summary>Raie : disque plat aux ailes qui battent lentement, longue queue fine.</summary>
         Ray,
         Dragon,
+
+        /// <summary>Cuboméduse géante (Guêpe de mer) : cloche carrée qui se contracte, quatre gerbes de tentacules qui traînent, gonades et yeux qui luisent.</summary>
+        SeaWasp,
+
+        /// <summary>Requin dormeur (Skalugsuak) : gros corps en cigare au museau rond, petites nageoires, coeur qui luit dans le dos.</summary>
+        SleeperShark,
     }
 }
