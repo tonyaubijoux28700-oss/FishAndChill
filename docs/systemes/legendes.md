@@ -174,14 +174,14 @@
   Remous « Remous légendaire du fjord » dans la région 7. Tube n° 8 : la salle des spécimens passe à 34 cases et 8 tubes.
 - **Neuvième légende : Long Vuong**, le Roi-Dragon de 1600 cm de la **baie d'Ha Long** (« Long Vương » sans accents, la
   police ne les a pas ; espèce de base le **platycéphale**, le « poisson-crocodile » ; selon la légende, un dragon a semé
-  les pitons de la baie en frappant la mer de sa queue). Dessin `Editor/HaLongDragonArt` → `Art/Legendes/LongVuong.png`
-  (voir plus bas). Silhouette sous l'eau `BodyShape.Dragon` (`FishShadowSprites.Dragon` : serpent mince qui ondule,
-  quatre pattes, cornes, longues moustaches, crête en dents de scie, yeux qui luisent). Artefact **Tambour de bronze**
+  les pitons de la baie en frappant la mer de sa queue). Redessiné par `Editor/PearlDragonArt` (572×276) →
+  `Art/Legendes/LongVuong.png` et ses pièces animées (voir plus bas). Silhouette sous l'eau `BodyShape.Dragon`
+  (`FishShadowSprites.Dragon` : bois de cerf, crinière, moustaches, quatre pattes, pitons ronds sur l'échine, perle et yeux
+  qui luisent). Artefact **Tambour de bronze**
   (`Editor/BronzeDrumArt`, 48×64 : tambour ancien couvert de vert-de-gris, étoile et anneaux d'oiseaux gravés sur la
   face, quatre grenouilles sur le bord, vagues gravées sur le fût, deux anses, lueur de jade ; cassé en **4 quarts** :
-  haut gauche, haut droit, bas gauche, bas droit). Combat : rush (« Il ondule entre les pitons et file vers le large ! »),
-  lourd (« Il plonge en spirale vers le fond de la baie ! »), nerveux (« Il frappe la mer de sa queue, les vagues se
-  lèvent ! »), le plus dur de tous, 3500 pièces. Remous « Remous légendaire de la baie d'Ha Long » dans la région 8.
+  haut gauche, haut droit, bas gauche, bas droit). Combat : rush (« Il ondule et file entre les pitons ! »),
+  lourd (« Il plonge en spirale vers le fond ! »), nerveux (« Sa queue frappe la mer, la vague se lève ! »), le plus dur de tous, 3500 pièces. Remous « Remous légendaire de la baie d'Ha Long » dans la région 8.
   Tube n° 9 : la salle des spécimens passe à 38 cases et 9 tubes.
 - **Dixième légende : Skalugsuak**, requin dormeur de glace de 900 cm, de la **banquise** (10e zone, région 9) : nom inuit du requin du
   Groenland (dans la légende, le premier requin, né d'un linge emporté dans la mer). Espèce de base : le requin dormeur du Pacifique.
@@ -207,7 +207,7 @@
 
 ## Légendes animées
 
-Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan, Ipupiara, Skalugsuak, Le Naufrageur, Rannamaari, la Guêpe de mer et l'Isonade faits ; reste Long Vuong). Une légende redessinée est découpée en pièces
+Les dix légendes ont été redessinées et animées. Chacune est découpée en pièces
 comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/Legendes/<Nom>_Pieces.png` et
 `Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
 
@@ -220,11 +220,14 @@ comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/L
   approche la lueur de sa lanterne, déchiré d'un coup de scie, `FogBank` ; pour Rannamaari,
   nuit où des dizaines d'yeux s'ouvrent deux par deux puis se ferment d'un coup, `WakingEyes` ; pour la Guêpe de mer, filaments
   annelés qui s'abattent du haut de l'écran, s'arrachent et laissent des brûlures rouges, `StingingStrands` ; pour l'Isonade,
-  hameçons au bout de cordes qui se plantent dans l'écran puis l'arrachent en lambeaux, `HookTear` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
+  hameçons au bout de cordes qui se plantent dans l'écran puis l'arrachent en lambeaux, `HookTear` ; pour Long Vuong, pitons qui
+  jaillissent de la mer, volent en éclats d'un coup de queue, et vague qui balaie l'écran, `KarstWave` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
   replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
 - Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
 - `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).
 - `BeastPart.Carrier` / `Carry` : mâchoire portée par un membre raide (le doigt de la pince au bout du bras de Bramafan).
+- `BeastPart.Held` / `Anchor` / `Turn` (`BeastCutter.Hold` / `Release`) : sur un corps de serpent (`SerpentCurve`), pièce portée par l'échine
+  sans se courber avec elle : tête, pattes et pitons de Long Vuong. `BodyWave.Neck` : la vague ne commence qu'après la tête.
 - Mouvement `BeastMove.Spark` : pièce qui n'apparaît qu'un instant à chaque battement. Pour Tuna (`TunaArt`, 452×216), les veines
   s'allument de la queue à la tête et des arcs claquent entre ses crocs et autour du corps ; tout est allumé sur le dessin fixe.
 
@@ -232,12 +235,12 @@ comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/L
 
 
 - Ce sont de **vrais monstres marins**, pas des poissons, dans le style très détaillé et sombre de `Editor/TunaArt`
-  et `Editor/HaLongDragonArt` (outils communs dans `Editor/CreatureShapes` : épine dorsale avec repère local pour
+  et `Editor/PearlDragonArt` (outils communs dans `Editor/CreatureShapes` : épine dorsale avec repère local pour
   peindre écailles et motifs qui suivent la courbe, tubes qui s'affinent, courbes, polygones, bruit doux `Noise`,
   anneaux `Ring`, nageoires `FinAlong`). Une créature unique et
   cohérente avec sa zone, de plus en plus impressionnante au fil des zones.
-- `HaLongDragonArt` (320×176) : **dragon vietnamien**, la légende de la **baie d'Ha Long** (Long Vuong, 9e zone). Corps de serpent mince en deux vagues, écailles de jade sombre, ventre en plaques de bronze, crête
-  continue de petites flammes, quatre pattes à trois griffes avec touffes de flammes aux coudes, queue en gerbe de
-  flammes ; museau en volute, petites cornes en bois de cerf, crinière, barbe, longues moustaches, œil d'ambre, langue
-  enroulée, et la perle lumineuse qu'il poursuit devant sa gueule. Il remplace l'ancien dragon des mers
-  (`LagoonDragonArt`, supprimé).
+- `PearlDragonArt` (572×276) : **dragon vietnamien**, la légende de la **baie d'Ha Long** (Long Vuong, 9e zone). Long corps mince
+  de serpent qui ondule vraiment (`SerpentCurve`), écailles de jade sombre dont certaines bordées d'or, ventre en plaques de
+  bronze, crête de flammes, queue en gerbe ; grosse tête au museau en volute, bois de cerf couverts de balanes, crinière et
+  barbe d'or sombre, deux longues moustaches, langue fourchue, oeil d'ambre ; quatre **pitons de calcaire** couverts de jungle sur le
+  dos, et sa **perle** serrée dans la griffe de devant. Il remplace `HaLongDragonArt` (supprimé).

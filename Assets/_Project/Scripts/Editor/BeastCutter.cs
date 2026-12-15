@@ -39,6 +39,29 @@ namespace FishAndChill.Editor
             }
         }
 
+        /// <summary>Les prochaines pièces sont portées par l'échine à ce point, sans se courber (corps de serpent).</summary>
+        public void Hold(Vector2 anchor, float turn)
+        {
+            _held = true;
+            _anchor = anchor;
+            _turn = turn;
+        }
+
+        /// <summary>Les prochaines pièces se courbent de nouveau avec le corps.</summary>
+        public void Release() => _held = false;
+
+        private bool _held;
+        private Vector2 _anchor;
+        private float _turn;
+
+        private void Add(BeastPart part)
+        {
+            part.Held = _held;
+            part.Anchor = _anchor;
+            part.Turn = _turn;
+            Parts.Add(part);
+        }
+
         public BeastPainter Painter() => new BeastPainter(Parts.ToArray(), Width, Height, Wave, Ink, InkForce);
 
         /// <summary>Tout ce qui a changé depuis la dernière découpe devient une pièce (ou seulement ce que retient <paramref name="where"/>).</summary>
@@ -57,7 +80,7 @@ namespace FishAndChill.Editor
             }
 
             Fill(part, mine);
-            if (part.Pixels.Length > 0) Parts.Add(part);
+            if (part.Pixels.Length > 0) Add(part);
         }
 
         /// <summary>Une pièce dessinée à part, entière, et glissée derrière toutes les autres (nageoire dont l'attache est cachée par le corps).</summary>
@@ -86,7 +109,7 @@ namespace FishAndChill.Editor
 
             var part = new BeastPart { Name = "Paupière", Move = BeastMove.Lid, Pivot = at };
             Fill(part, p);
-            Parts.Add(part);
+            Add(part);
         }
 
         private static Color PixelArtShade(Color c, float light) => Player.PixelShading.Shade(c, light);

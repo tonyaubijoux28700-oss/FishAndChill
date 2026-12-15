@@ -22,5 +22,7 @@ namespace FishAndChill.Collection
         Sting,
         /// <summary>Des hameçons se plantent dans l'écran, puis l'arrachent en lambeaux (l'Isonade).</summary>
         Hooks,
+        /// <summary>Des pitons de roche jaillissent de la mer, éclatent, et une vague balaie l'écran (Long Vuong).</summary>
+        Pitons,
     }
 }

@@ -32,6 +32,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bras 1
     Area:
       x: 267
@@ -50,6 +53,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bras 2
     Area:
       x: 278
@@ -68,6 +74,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bras 3
     Area:
       x: 279
@@ -86,6 +95,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bras 4
     Area:
       x: 269
@@ -104,6 +116,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Tentacule 1
     Area:
       x: 282
@@ -122,6 +137,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Tentacule 2
     Area:
       x: 282
@@ -140,6 +158,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Creux de la gueule
     Area:
       x: 274
@@ -158,6 +179,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bec du bas
     Area:
       x: 288
@@ -176,6 +200,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bec du haut
     Area:
       x: 286
@@ -194,6 +221,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bras 5
     Area:
       x: 224
@@ -212,6 +242,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bras 6
     Area:
       x: 266
@@ -230,6 +263,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bras 7
     Area:
       x: 249
@@ -248,6 +284,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Bras 8
     Area:
       x: 266
@@ -266,6 +305,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Corps
     Area:
       x: 23
@@ -284,6 +326,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Harpon
     Area:
       x: 175
@@ -302,6 +347,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Corde
     Area:
       x: 145
@@ -320,6 +368,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Oeil
     Area:
       x: 241
@@ -338,6 +389,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Pupille
     Area:
       x: 253
@@ -356,6 +410,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: "Paupi\xE8re"
     Area:
       x: 248
@@ -374,6 +431,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Arcade
     Area:
       x: 241
@@ -392,6 +452,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Nageoire
     Area:
       x: 16
@@ -410,6 +473,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   _places:
   - {x: 0, y: 234}
   - {x: 415, y: 128}
@@ -450,6 +516,7 @@ MonoBehaviour:
     Axis: 0
     Phase: 0
     Girth: 0
+    Neck: 0
     Pulse: 0
     Mouth: 0
   _ink: {r: 0.05490196, g: 0.019607844, b: 0.039215688, a: 1}

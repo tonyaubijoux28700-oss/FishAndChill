@@ -38,7 +38,7 @@ namespace FishAndChill.Collection
             for (int i = 0; i < _y.Length; i++)
             {
                 // La tête reste calme, la vague grandit vers la queue.
-                float back = i - Ahead, grown = Mathf.SmoothStep(0.26f, 1f, (back - 20f) / 170f);
+                float back = i - Ahead, grown = _wave.Neck > 0f ? Mathf.SmoothStep(0.05f, 1f, (back - _wave.Neck) / 110f) : Mathf.SmoothStep(0.26f, 1f, (back - 20f) / 170f);
                 _y[i] = _wave.Axis + height * grown * Mathf.Sin(_wave.Phase - back * turn + swim);
             }
 

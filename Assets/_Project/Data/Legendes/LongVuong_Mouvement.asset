@@ -1,0 +1,612 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: LongVuong_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 8d738612d0fee11419b08bf558ff7186, type: 3}
+  _parts:
+  - Name: Patte avant du fond
+    Area:
+      x: 304
+      y: 74
+      width: 75
+      height: 74
+    Move: 1
+    Pivot: {x: 335.52872, y: 145.46298}
+    Amount: 24
+    Rate: 1
+    Phase: 2.2
+    Flex: 0.75
+    Lag: 1.3
+    Length: 60.72
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 335.52872, y: 145.46298}
+    Turn: 0.55
+  - Name: "Patte arri\xE8re du fond"
+    Area:
+      x: 139
+      y: 23
+      width: 70
+      height: 67
+    Move: 1
+    Pivot: {x: 169.51498, y: 88.00184}
+    Amount: 24
+    Rate: 1
+    Phase: 0.4
+    Flex: 0.75
+    Lag: 1.3
+    Length: 55.2
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 169.51498, y: 88.00184}
+    Turn: 0.55
+  - Name: Piton 9
+    Area:
+      x: 203
+      y: 111
+      width: 35
+      height: 53
+    Move: 1
+    Pivot: {x: 226.01302, y: 116.78541}
+    Amount: 1.5
+    Rate: 1
+    Phase: 9
+    Flex: 1
+    Lag: 0.5
+    Length: 70
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 226.01302, y: 116.78541}
+    Turn: 0.8
+  - Name: Piton 3
+    Area:
+      x: 318
+      y: 175
+      width: 31
+      height: 64
+    Move: 1
+    Pivot: {x: 328.62155, y: 178.22176}
+    Amount: 1.5
+    Rate: 1
+    Phase: 3
+    Flex: 1
+    Lag: 0.5
+    Length: 70
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 328.62155, y: 178.22176}
+    Turn: 0.8
+  - Name: Piton 5
+    Area:
+      x: 220
+      y: 138
+      width: 45
+      height: 67
+    Move: 1
+    Pivot: {x: 248.94928, y: 143.76901}
+    Amount: 1.5
+    Rate: 1
+    Phase: 5
+    Flex: 1
+    Lag: 0.5
+    Length: 70
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 248.94928, y: 143.76901}
+    Turn: 0.8
+  - Name: Piton 1
+    Area:
+      x: 246
+      y: 169
+      width: 50
+      height: 87
+    Move: 1
+    Pivot: {x: 279.72742, y: 173.4934}
+    Amount: 1.5
+    Rate: 1
+    Phase: 1
+    Flex: 1
+    Lag: 0.5
+    Length: 70
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 279.72742, y: 173.4934}
+    Turn: 0.8
+  - Name: Flammes de la queue
+    Area:
+      x: 2
+      y: 86
+      width: 34
+      height: 81
+    Move: 1
+    Pivot: {x: 28.276672, y: 125.91037}
+    Amount: 20
+    Rate: 1
+    Phase: 1.2
+    Flex: 0.6
+    Lag: 0.8
+    Length: 40
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 28.276672, y: 125.91037}
+    Turn: 1
+  - Name: Corps
+    Area:
+      x: 21
+      y: 67
+      width: 432
+      height: 146
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 0
+    Anchor: {x: 28.276672, y: 125.91037}
+    Turn: 1
+  - Name: "Patte arri\xE8re"
+    Area:
+      x: 172
+      y: 1
+      width: 81
+      height: 80
+    Move: 1
+    Pivot: {x: 205.85422, y: 78.538605}
+    Amount: 24
+    Rate: 1
+    Phase: 1.5
+    Flex: 0.75
+    Lag: 1.3
+    Length: 66.240005
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 205.85422, y: 78.538605}
+    Turn: 0.55
+  - Name: Bois du fond
+    Area:
+      x: 419
+      y: 176
+      width: 59
+      height: 79
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: "Crini\xE8re 1"
+    Area:
+      x: 335
+      y: 154
+      width: 96
+      height: 56
+    Move: 1
+    Pivot: {x: 424, y: 170}
+    Amount: 15
+    Rate: 1
+    Phase: 0
+    Flex: 0.8
+    Lag: 1.6
+    Length: 80
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: "Crini\xE8re 2"
+    Area:
+      x: 335
+      y: 119
+      width: 92
+      height: 53
+    Move: 1
+    Pivot: {x: 420, y: 146}
+    Amount: 15
+    Rate: 1
+    Phase: 0.9
+    Flex: 0.8
+    Lag: 1.6
+    Length: 80
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: "Crini\xE8re 3"
+    Area:
+      x: 337
+      y: 74
+      width: 85
+      height: 66
+    Move: 1
+    Pivot: {x: 416, y: 122}
+    Amount: 15
+    Rate: 1
+    Phase: 1.8
+    Flex: 0.8
+    Lag: 1.6
+    Length: 80
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: Palais
+    Area:
+      x: 438
+      y: 124
+      width: 102
+      height: 28
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: Gueule
+    Area:
+      x: 438
+      y: 80
+      width: 90
+      height: 55
+    Move: 3
+    Pivot: {x: 438, y: 134}
+    Amount: -43
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 41
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: Langue
+    Area:
+      x: 463
+      y: 87
+      width: 80
+      height: 50
+    Move: 3
+    Pivot: {x: 438, y: 134}
+    Amount: -21.5
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 20.5
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: "T\xEAte"
+    Area:
+      x: 386
+      y: 95
+      width: 169
+      height: 126
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: Oeil
+    Area:
+      x: 452
+      y: 156
+      width: 23
+      height: 23
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: Pupille
+    Area:
+      x: 459
+      y: 160
+      width: 7
+      height: 15
+    Move: 4
+    Pivot: {x: 463, y: 167}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 453
+      y: 157
+      width: 21
+      height: 21
+    Move: 5
+    Pivot: {x: 463, y: 167}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: Sourcil
+    Area:
+      x: 415
+      y: 163
+      width: 77
+      height: 40
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: "M\xE2choire"
+    Area:
+      x: 411
+      y: 41
+      width: 120
+      height: 103
+    Move: 3
+    Pivot: {x: 438, y: 134}
+    Amount: -43
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 41
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: Bois
+    Area:
+      x: 381
+      y: 173
+      width: 67
+      height: 89
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: Patte de la perle
+    Area:
+      x: 342
+      y: 23
+      width: 117
+      height: 102
+    Move: 1
+    Pivot: {x: 356.7017, y: 123.33711}
+    Amount: 7
+    Rate: 1
+    Phase: 0.8
+    Flex: 0.8
+    Lag: 0.6
+    Length: 100
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 356.7017, y: 123.33711}
+    Turn: 0.35
+  - Name: Moustache du haut
+    Area:
+      x: 471
+      y: 170
+      width: 83
+      height: 95
+    Move: 1
+    Pivot: {x: 540, y: 172}
+    Amount: 17
+    Rate: 1
+    Phase: 0.2
+    Flex: 0.7
+    Lag: 1.9
+    Length: 90
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  - Name: Moustache du bas
+    Area:
+      x: 535
+      y: 35
+      width: 26
+      height: 116
+    Move: 1
+    Pivot: {x: 538, y: 148}
+    Amount: 17
+    Rate: 1
+    Phase: 1.4
+    Flex: 0.7
+    Lag: 1.9
+    Length: 90
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+    Held: 1
+    Anchor: {x: 431.1051, y: 123.94716}
+    Turn: 0
+  _places:
+  - {x: 374, y: 272}
+  - {x: 0, y: 367}
+  - {x: 417, y: 367}
+  - {x: 200, y: 367}
+  - {x: 70, y: 367}
+  - {x: 150, y: 272}
+  - {x: 200, y: 272}
+  - {x: 0, y: 0}
+  - {x: 234, y: 272}
+  - {x: 315, y: 272}
+  - {x: 231, y: 367}
+  - {x: 0, y: 434}
+  - {x: 115, y: 367}
+  - {x: 249, y: 434}
+  - {x: 327, y: 367}
+  - {x: 92, y: 434}
+  - {x: 0, y: 146}
+  - {x: 351, y: 434}
+  - {x: 395, y: 434}
+  - {x: 374, y: 434}
+  - {x: 172, y: 434}
+  - {x: 195, y: 146}
+  - {x: 83, y: 272}
+  - {x: 315, y: 146}
+  - {x: 0, y: 272}
+  - {x: 169, y: 146}
+  _size: {x: 572, y: 276}
+  _frame:
+    x: 1
+    y: 0
+    width: 561
+    height: 266
+  _wave:
+    Center: 553
+    Tail: 0
+    Head: 0
+    Lag: 0
+    Squeeze: 0
+    Coil: 43
+    Period: 224
+    Axis: 126
+    Phase: 2.15
+    Girth: 100
+    Neck: 122
+    Pulse: 0
+    Mouth: 0
+  _ink: {r: 0.019607844, g: 0.03529412, b: 0.043137256, a: 1}
+  _inkForce: 0.62
+  _young: []

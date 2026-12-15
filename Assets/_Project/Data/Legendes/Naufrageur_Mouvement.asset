@@ -32,6 +32,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Queue
     Area:
       x: 12
@@ -50,6 +53,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Grand-voile
     Area:
       x: 111
@@ -68,6 +74,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Petite voile
     Area:
       x: 151
@@ -86,6 +95,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Palais
     Area:
       x: 282
@@ -104,6 +116,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Gueule
     Area:
       x: 282
@@ -122,6 +137,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Coque
     Area:
       x: 64
@@ -140,6 +158,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Feu follet 1
     Area:
       x: 155
@@ -158,6 +179,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Feu follet 2
     Area:
       x: 164
@@ -176,6 +200,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Oeil
     Area:
       x: 291
@@ -194,6 +221,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Pupille
     Area:
       x: 306
@@ -212,6 +242,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: "Paupi\xE8re"
     Area:
       x: 293
@@ -230,6 +263,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Arcade
     Area:
       x: 286
@@ -248,6 +284,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Ancre
     Area:
       x: 94
@@ -266,6 +305,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: "M\xE2choire"
     Area:
       x: 266
@@ -284,6 +326,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Voile
     Area:
       x: 199
@@ -302,6 +347,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Potence
     Area:
       x: 287
@@ -320,6 +368,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Lanterne
     Area:
       x: 373
@@ -338,6 +389,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   _places:
   - {x: 164, y: 216}
   - {x: 0, y: 0}
@@ -374,6 +428,7 @@ MonoBehaviour:
     Axis: 0
     Phase: 0
     Girth: 0
+    Neck: 0
     Pulse: 0
     Mouth: 0
   _ink: {r: 0.03137255, g: 0.03137255, b: 0.047058824, a: 1}

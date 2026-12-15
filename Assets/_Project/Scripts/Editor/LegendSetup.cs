@@ -145,15 +145,16 @@ namespace FishAndChill.Editor
                     "Un éclat du centre : les branches d'une étoile, et une lueur de jade qui ne s'éteint pas.",
                     "Le bas du fût, couvert de vagues gravées. Les pêcheurs disent qu'il résonne quand le dragon passe.",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/LongVuong.png", HaLongDragonArt.Draw(), ppu, pivot);
-            dragon.ConfigureLook("Roi-Dragon", art, BodyShape.Dragon);
+            Sprite art = PixelArt.Save($"{ArtFolder}/LongVuong.png", NurseryArt.Trim(PearlDragonArt.Draw()), ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(PearlDragonArt.Animated(), PearlDragonArt.Draw(), $"{ArtFolder}/LongVuong_Pieces.png", $"{Folder}/LongVuong_Mouvement.asset", new YoungShape[0]);
+            dragon.ConfigureLook("Roi-Dragon", art, BodyShape.Dragon, rig, true, SurgeEffect.Pitons);
             // Le combat : il ondule entre les pitons vers le large, plonge en spirale vers le fond, puis frappe la mer de sa
             // queue. Le plus dur de tous.
             dragon.ConfigureFight(new[]
             {
-                new LegendPhase(FightStyle.Rusher, new QteDifficulty(2.0f, 0.12f, 7, 2), "Il ondule entre les pitons et file vers le large !"),
-                new LegendPhase(FightStyle.Heavy, new QteDifficulty(2.4f, 0.11f, 7, 2), "Il plonge en spirale vers le fond de la baie !"),
-                new LegendPhase(FightStyle.Nervous, new QteDifficulty(2.6f, 0.10f, 8, 1), "Il frappe la mer de sa queue, les vagues se lèvent !"),
+                new LegendPhase(FightStyle.Rusher, new QteDifficulty(2.0f, 0.12f, 7, 2), "Il ondule et file entre les pitons !"),
+                new LegendPhase(FightStyle.Heavy, new QteDifficulty(2.4f, 0.11f, 7, 2), "Il plonge en spirale vers le fond !"),
+                new LegendPhase(FightStyle.Nervous, new QteDifficulty(2.6f, 0.10f, 8, 1), "Sa queue frappe la mer, la vague se lève !"),
             }, 3500);
             EditorUtility.SetDirty(dragon);
             return dragon;

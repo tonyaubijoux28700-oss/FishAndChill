@@ -32,6 +32,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Queue
     Area:
       x: 7
@@ -50,6 +53,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Palais
     Area:
       x: 107
@@ -68,6 +74,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Gueule
     Area:
       x: 350
@@ -86,6 +95,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Corps
     Area:
       x: 66
@@ -104,6 +116,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Battement
     Area:
       x: 258
@@ -122,6 +137,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Oeil
     Area:
       x: 372
@@ -140,6 +158,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Pupille
     Area:
       x: 382
@@ -158,6 +179,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: "Paupi\xE8re"
     Area:
       x: 372
@@ -176,6 +200,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Arcade
     Area:
       x: 361
@@ -194,6 +221,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: "M\xE2choire"
     Area:
       x: 333
@@ -212,6 +242,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Nageoire
     Area:
       x: 240
@@ -230,6 +263,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   _places:
   - {x: 0, y: 361}
   - {x: 324, y: 0}
@@ -260,6 +296,7 @@ MonoBehaviour:
     Axis: 0
     Phase: 0
     Girth: 0
+    Neck: 0
     Pulse: 0
     Mouth: 0
   _ink: {r: 0.023529412, g: 0.047058824, b: 0.10980392, a: 1}

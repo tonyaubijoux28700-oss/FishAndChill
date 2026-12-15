@@ -22,6 +22,11 @@ namespace FishAndChill.Collection
         private readonly Color32[] _straight;   // aussi pour une méduse : l'image avant de serrer la cloche
         private readonly int[] _dy;
         private readonly int[] _dx;
+        // Les pièces portées par l'échine : leur place le long du corps, la pente au repos, et où elle les emmène dans la pose.
+        private readonly Vector2[] _spot;
+        private readonly float[] _lean;
+        private readonly Vector2[] _moved;
+        private readonly float[] _turned;
         private int _high;
         private int _far;
         private readonly float[] _cos = new float[700];
@@ -51,6 +56,24 @@ namespace FishAndChill.Collection
             _rest = new SerpentCurve(wave);
             _bent = new SerpentCurve(wave);
             _straight = new Color32[_work.Length];
+            if (!Array.Exists(parts, part => part.Held)) return;
+            _spot = new Vector2[parts.Length];
+            _lean = new float[parts.Length];
+            _moved = new Vector2[parts.Length];
+            _turned = new float[parts.Length];
+            for (int i = 0; i < parts.Length; i++)
+            {
+                _rest.ToBody(parts[i].Anchor.x, parts[i].Anchor.y, out float along, out float off);
+                _spot[i] = new Vector2(along, off);
+                _lean[i] = Slope(_rest, along);
+            }
+        }
+
+        /// <summary>L'angle de l'échine à cette distance du museau (degrés).</summary>
+        private static float Slope(SerpentCurve curve, float along)
+        {
+            curve.Height(curve.ToImage(along, 0f).x, out float slope);
+            return Mathf.Atan(slope) * Mathf.Rad2Deg;
         }
 
         public void Paint(BeastPose pose)
@@ -70,22 +93,70 @@ namespace FishAndChill.Collection
                 _far = Mathf.Max(_far, _dx[x]);
             }
 
-            foreach (BeastPart part in _parts)
+            if (_spot != null)
             {
-                if (part.Move == BeastMove.Jaw)
-                {
-                    // Le fond de la gueule : la place balayée par la mâchoire, en sombre.
-                    float open = JawAngle(part, pose);
-                    if (part.Rest == 0f && Mathf.Abs(open) > 2f)
-                        for (int k = 0; k < 3; k++) Draw(part, pose, open * (0.2f + k * 0.28f), true);
-                    Draw(part, pose, open, false);
-                }
-                else Draw(part, pose, 0f, false);
+                PaintHeld(pose);
+                return;
             }
 
+            foreach (BeastPart part in _parts) Put(part, pose);
             if (_rest != null) Bend(pose);
             else if (_wave.Pulse > 0f) Pulse(pose);
             Outline();
+        }
+
+        /// <summary>Un serpent à pattes : les pièces portées par l'échine qui sont derrière le corps, le corps courbé, puis celles de devant.</summary>
+        private void PaintHeld(BeastPose pose)
+        {
+            _bent.Set(pose.Swim, pose.Effort);
+            int body = _parts.Length;
+            for (int i = 0; i < _parts.Length; i++)
+            {
+                if (!_parts[i].Held)
+                {
+                    body = Mathf.Min(body, i);
+                    continue;
+                }
+
+                _turned[i] = (Slope(_bent, _spot[i].x) - _lean[i]) * _parts[i].Turn;
+                _moved[i] = _bent.ToImage(_spot[i].x, _spot[i].y);
+            }
+
+            foreach (BeastPart part in _parts)
+                if (!part.Held) Put(part, pose);
+            Array.Copy(_work, _straight, _work.Length);
+            Array.Clear(_work, 0, _work.Length);
+            _left = _low = int.MaxValue;
+            _right = _top = 0;
+            for (int i = 0; i < body; i++) Put(_parts[i], pose, i);
+            int low = _low, top = _top;
+            BendOver(pose);
+            _low = Mathf.Min(_low, low);
+            _top = Mathf.Max(_top + 1, top);
+            for (int i = body; i < _parts.Length; i++)
+                if (_parts[i].Held) Put(_parts[i], pose, i);
+            Outline();
+        }
+
+        /// <summary>Le déplacement d'un point d'une pièce portée par l'échine.</summary>
+        private Vector2 Carried(int held, Vector2 point)
+        {
+            float a = _turned[held] * Mathf.Deg2Rad, c = Mathf.Cos(a), s = Mathf.Sin(a);
+            Vector2 arm = point - _parts[held].Anchor;
+            return _moved[held] + new Vector2(arm.x * c - arm.y * s, arm.x * s + arm.y * c);
+        }
+
+        private void Put(BeastPart part, BeastPose pose, int held = -1)
+        {
+            if (part.Move == BeastMove.Jaw)
+            {
+                // Le fond de la gueule : la place balayée par la mâchoire, en sombre.
+                float open = JawAngle(part, pose);
+                if (part.Rest == 0f && Mathf.Abs(open) > 2f)
+                    for (int k = 0; k < 3; k++) Draw(part, pose, open * (0.2f + k * 0.28f), true, held);
+                Draw(part, pose, open, false, held);
+            }
+            else Draw(part, pose, 0f, false, held);
         }
 
         /// <summary>Repose le corps dessiné sur la vague de cette pose : chaque point garde sa place le long du serpent.</summary>
@@ -94,11 +165,17 @@ namespace FishAndChill.Collection
             _bent.Set(pose.Swim, pose.Effort);
             Array.Copy(_work, _straight, _work.Length);
             Array.Clear(_work, 0, _work.Length);
+            BendOver(pose);
+        }
+
+        private void BendOver(BeastPose pose)
+        {
             _left = 1;
             _right = Width - 2;
             _low = Height;
             _top = 0;
-            int last = Mathf.Min(Width - 1, Mathf.CeilToInt(_wave.Center) + Margin + 16);
+            // Une tête qui ne se courbe pas n'a rien à faire ici.
+            int last = Mathf.Min(Width - 1, Mathf.CeilToInt(_wave.Center - Mathf.Max(0f, _wave.Neck - 36f)) + Margin + 16);
             for (int x = 1; x < last; x++)
             {
                 float girth = _wave.Center - (x - Margin) > SerpentCurve.Neck ? _wave.Girth * 0.45f : _wave.Girth, foot = x - Margin;
@@ -182,6 +259,7 @@ namespace FishAndChill.Collection
                     point = part.Pivot + new Vector2(arm.x * c - arm.y * s, arm.x * s + arm.y * c);
                 }
 
+                if (_spot != null && part.Held) return Carried(i, point);
                 break;
             }
 
@@ -220,13 +298,21 @@ namespace FishAndChill.Collection
             return Mathf.Sqrt(x * x + y * y);
         }
 
-        private void Draw(BeastPart part, BeastPose pose, float jaw, bool throat)
+        private void Draw(BeastPart part, BeastPose pose, float jaw, bool throat, int held)
         {
             if (part.Pixels == null || part.Pixels.Length == 0 || (part.Move == BeastMove.Lid && pose.Blink <= 0.02f)) return;
             if (part.Move == BeastMove.Spark && !Sparking(part, pose)) return;
             RectInt area = part.Area;
             float px = part.Pivot.x, py = part.Pivot.y, fold = 1f, slideX = 0f, slideY = 0f, moveX = 0f, moveY = 0f;
             int lidFloor = int.MinValue, reach = 1;
+            float lean = held < 0 ? 0f : _turned[held];
+            if (held >= 0)
+            {
+                Vector2 go = Carried(held, part.Pivot) - part.Pivot;
+                moveX = slideX = go.x;
+                moveY = slideY = go.y;
+            }
+
             switch (part.Move)
             {
                 case BeastMove.Swing:
@@ -242,7 +328,7 @@ namespace FishAndChill.Collection
                             continue;
                         }
 
-                        float angle = SwingAngle(part, pose, d);
+                        float angle = SwingAngle(part, pose, d) + lean * Mathf.Deg2Rad;
                         _cos[d] = Mathf.Cos(angle);
                         _sin[d] = Mathf.Sin(angle);
                         widest = Mathf.Max(widest, Mathf.Abs(angle));
@@ -256,18 +342,18 @@ namespace FishAndChill.Collection
                     // Portée par un membre, elle tourne avec lui et sa charnière se déplace.
                     float turn = part.Carry * pose.Effort * Mathf.Sin(pose.Swim * part.Rate + part.Phase), a = turn * Mathf.Deg2Rad;
                     Vector2 arm = part.Pivot - part.Carrier;
-                    moveX = arm.x * Mathf.Cos(a) - arm.y * Mathf.Sin(a) - arm.x;
-                    moveY = arm.x * Mathf.Sin(a) + arm.y * Mathf.Cos(a) - arm.y;
-                    jaw += turn;
-                    reach = 2 + Mathf.CeilToInt(2f * Mathf.Sin(Mathf.Abs(jaw) * Mathf.Deg2Rad * 0.5f) * Farthest(part) + Mathf.Abs(moveX) + Mathf.Abs(moveY));
+                    moveX += arm.x * Mathf.Cos(a) - arm.y * Mathf.Sin(a) - arm.x;
+                    moveY += arm.x * Mathf.Sin(a) + arm.y * Mathf.Cos(a) - arm.y;
+                    jaw += turn + lean;
+                    reach = 2 + Mathf.CeilToInt(2f * Mathf.Sin(Mathf.Abs(jaw) * Mathf.Deg2Rad * 0.5f) * Farthest(part) + (held < 0 ? Mathf.Abs(moveX) + Mathf.Abs(moveY) : 0f));
                     break;
                 }
                 case BeastMove.Fold:
                     fold = 1f - part.Amount * Mathf.Clamp01(pose.Effort) * (0.5f - 0.5f * Mathf.Cos(pose.Swim * 2f * part.Rate + part.Phase));
                     break;
                 case BeastMove.Gaze:
-                    slideX = Mathf.Round(pose.Gaze.x * part.Amount);
-                    slideY = Mathf.Round(pose.Gaze.y * part.Amount);
+                    slideX += Mathf.Round(pose.Gaze.x * part.Amount);
+                    slideY += Mathf.Round(pose.Gaze.y * part.Amount);
                     reach = Mathf.CeilToInt(part.Amount) + 1;
                     break;
                 case BeastMove.Lid:
@@ -275,9 +361,11 @@ namespace FishAndChill.Collection
                     break;
             }
 
+            int goX = held < 0 ? 0 : Round(moveX), goY = held < 0 ? 0 : Round(moveY);
+            if (held >= 0) reach++;
             // Une ligne de vide reste toujours autour, pour le contour.
-            int x0 = Mathf.Max(1, area.xMin - reach + Margin), x1 = Mathf.Min(Width - 1, area.xMax + reach + _far + Margin);
-            int y0 = Mathf.Max(1, area.yMin - reach - _high + Margin), y1 = Mathf.Min(Height - 1, area.yMax + reach + _high + Margin);
+            int x0 = Mathf.Max(1, area.xMin - reach + goX + Margin), x1 = Mathf.Min(Width - 1, area.xMax + reach + goX + _far + Margin);
+            int y0 = Mathf.Max(1, area.yMin - reach - _high + goY + Margin), y1 = Mathf.Min(Height - 1, area.yMax + reach + _high + goY + Margin);
             if (x0 >= x1 || y0 >= y1) return;
             _left = Mathf.Min(_left, x0);
             _right = Mathf.Max(_right, x1);

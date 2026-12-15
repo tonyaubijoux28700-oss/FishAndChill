@@ -734,51 +734,59 @@ namespace FishAndChill.Fishing
         }
 
         /// <summary>
-        /// Dragon vietnamien vu de dessus : corps de serpent mince qui ondule en deux vagues, quatre pattes écartées,
-        /// tête allongée aux deux petites cornes, longues moustaches qui flottent en arrière, deux yeux qui luisent.
+        /// Long Vuong vu de dessus : longue tête aux bois de cerf, crinière, moustaches, corps de serpent qui ondule, quatre pattes
+        /// griffues, pitons de roche sur l'échine, queue en gerbe ; sa perle luit dans la griffe de devant, comme ses yeux.
         /// </summary>
         private static int Dragon(float u, float v, int phase)
         {
-            float s = Mathf.Clamp01((1f - u) * 0.5f);
-            float wave = Mathf.Sin(u * 7.5f + phase * 1.2f) * 0.13f * Mathf.Pow(s, 0.7f);
-            float bv = v - wave;
-            float av = Mathf.Abs(bv);
-            if (InEllipse(u, av, 0.82f, 0.06f, 0.035f, 0.025f)) return EyeTone;
+            float Spine(float at) => Mathf.Sin(at * 7f + phase * 1.2f) * 0.15f * Mathf.SmoothStep(0f, 1f, (0.62f - at) / 0.6f);
+            float bv = v - Spine(u), av = Mathf.Abs(bv);
+            if (InEllipse(u, av, 0.78f, 0.075f, 0.035f, 0.026f)) return EyeTone;
 
-            // Moustaches : deux fils qui partent du museau et flottent vers l'arrière en s'écartant.
-            foreach (float side in new[] { -1f, 1f })
+            // La perle et ses griffes.
+            float pearl = Mathf.Sqrt((u - 0.72f) * (u - 0.72f) + (v + 0.3f) * (v + 0.3f));
+            if (pearl < 0.05f) return EyeTone;
+            if (pearl < 0.08f && u < 0.76f) return CoreTone;
+
+            // Les bois de cerf, rejetés vers l'arrière, et leurs andouillers.
+            if (OnTaper(u, av, 0.68f, 0.09f, 0.42f, 0.27f, 0.026f, 0.012f) || OnTaper(u, av, 0.56f, 0.17f, 0.6f, 0.28f, 0.02f, 0.008f)) return CoreTone;
+
+            // Les moustaches, deux fils qui s'écartent du museau.
+            float w = 0.05f + (0.98f - u) * 0.62f + Mathf.Sin(u * 14f + phase) * 0.03f;
+            if (u > 0.62f && u < 0.98f && Mathf.Abs(av - w) < 0.013f) return EdgeTone;
+
+            // La patte de la perle, puis trois pattes qui pagaient.
+            float shoulder = Spine(0.34f);
+            if (OnTaper(u, v, 0.34f, shoulder - 0.05f, 0.5f, -0.3f, 0.045f, 0.03f) || OnTaper(u, v, 0.5f, -0.3f, 0.68f, -0.31f, 0.03f, 0.024f)) return BodyTone;
+            foreach ((float hip, float side) in new[] { (0.34f, 1f), (-0.3f, 1f), (-0.3f, -1f) })
             {
-                float wu = Mathf.Clamp(u, 0.35f, 0.95f);
-                float wv = side * (0.06f + (0.95f - wu) * 0.5f) + Mathf.Sin(wu * 14f + phase) * 0.03f;
-                if (u > 0.35f && u < 0.95f && Mathf.Abs(bv - wv) < 0.012f) return EdgeTone;
-            }
-
-            // Petites cornes vers l'arrière.
-            if (OnTaper(u, av, 0.78f, 0.06f, 0.64f, 0.13f, 0.022f, 0.008f)) return EdgeTone;
-
-            // Quatre pattes écartées, griffes vers l'avant.
-            foreach (float hip in new[] { 0.45f, -0.25f })
-            {
-                float hv = Mathf.Sin(hip * 7.5f + phase * 1.2f) * 0.13f * Mathf.Pow(Mathf.Clamp01((1f - hip) * 0.5f), 0.7f);
-                float step = phase * 0.04f * (hip > 0f ? 1f : -1f);
-                foreach (float side in new[] { -1f, 1f })
-                {
-                    if (OnTaper(u, v, hip, hv, hip + 0.06f + step * side, hv + side * 0.2f, 0.035f, 0.02f)) return BodyTone;
-                }
+                float hv = Spine(hip), step = (phase % 2 == 0 ? 0.04f : -0.04f) * side, eu = hip - 0.05f + step, ev = hv + side * 0.16f, pu = hip + 0.05f + step, pv = hv + side * 0.25f;
+                if (OnTaper(u, v, hip, hv, eu, ev, 0.04f, 0.028f) || OnTaper(u, v, eu, ev, pu, pv, 0.028f, 0.022f)) return BodyTone;
+                foreach (float claw in new[] { -0.05f, 0f, 0.05f })
+                    if (OnTaper(u, v, pu, pv, pu + 0.075f, pv + claw + side * 0.02f, 0.018f, 0.008f)) return CoreTone;
             }
 
             float width;
-            if (u > 1f || u < -1f) width = 0f;
-            else if (u >= 0.7f) width = 0.085f * Mathf.Pow(Mathf.Max(0f, 1f - Mathf.Pow((u - 0.7f) / 0.3f, 2.4f)), 0.5f);
-            else width = 0.012f + 0.07f * Mathf.Pow(Mathf.InverseLerp(-1f, 0.7f, u), 0.6f);
-            if (width > 0f && av <= width)
+            if (u > 1f || u < -0.86f) width = 0f;
+            else if (u >= 0.56f) width = u > 0.84f ? 0.075f * Mathf.Sqrt(Mathf.Max(0f, 1f - Mathf.Pow((u - 0.84f) / 0.16f, 2f))) + 0.02f : Mathf.Lerp(0.13f, 0.095f, (u - 0.56f) / 0.28f);
+            else width = 0.02f + 0.085f * Mathf.Pow(Mathf.InverseLerp(-0.86f, 0.5f, u), 0.7f);
+
+            // Les pitons sur le dos : des rochers ronds, plus clairs que lui.
+            foreach ((float at, float size) in new[] { (0.2f, 0.062f), (0.06f, 0.08f), (-0.09f, 0.058f), (-0.2f, 0.044f) })
             {
-                if (av > width * 0.78f) return EdgeTone;
-                return av < width * 0.3f && u < 0.65f ? CoreTone : BodyTone;
+                float d = Mathf.Sqrt((u - at) * (u - at) + (v - Spine(at)) * (v - Spine(at)));
+                if (d < size * 0.55f) return EdgeTone;
+                if (d < size) return CoreTone;
             }
 
-            // La crête de flammes, le long du dos : une frange en dents de scie.
-            if (u > -0.9f && u < 0.65f && av < width + 0.03f * Mathf.Abs(Mathf.Sin(u * 40f))) return EdgeTone;
+            if (width > 0f && av <= width) return av < width * 0.36f && u < 0.6f ? CoreTone : BodyTone;
+
+            // La crinière en mèches derrière la tête, la crête en dents de scie, la gerbe de la queue.
+            if (u > 0.3f && u < 0.6f && av < 0.1f + 0.1f * (u - 0.3f) / 0.3f + 0.035f * Mathf.Sin(u * 70f + av * 40f)) return EdgeTone;
+            if (u > -0.84f && u <= 0.4f && av < width + 0.035f * Mathf.Abs(Mathf.Sin(u * 34f))) return EdgeTone;
+            float tail = Spine(-0.82f);
+            for (int k = -2; k <= 2; k++)
+                if (OnTaper(u, v, -0.82f, tail, -0.82f - 0.17f * Mathf.Cos(k * 0.55f), tail + 0.2f * Mathf.Sin(k * 0.55f), 0.03f, 0.008f)) return EdgeTone;
             return None;
         }
 

@@ -41,6 +41,7 @@ namespace FishAndChill.Collection
         Squid,
         /// <summary>Raie : disque plat aux ailes qui battent lentement, longue queue fine.</summary>
         Ray,
+        /// <summary>Roi-Dragon (Long Vuong) : serpent qui ondule, bois de cerf, quatre pattes, pitons sur le dos, perle qui luit dans la griffe.</summary>
         Dragon,
 
         /// <summary>Requin dormeur (Skalugsuak) : gros corps en cigare au museau rond, petites nageoires, coeur qui luit dans le dos.</summary>

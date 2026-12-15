@@ -96,6 +96,25 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void HeldPart_IsCarriedByTheSpine_WithoutBending()
+        {
+            var wave = new BodyWave { Center = 58f, Axis = 20f, Coil = 9f, Period = 50f, Girth = 60f, Neck = 10f };
+            BeastPart leg = Block(12, 18, 5, 4, Blue);
+            leg.Held = true;
+            leg.Anchor = new Vector2(14f, 20f);
+            BeastPainter painter = Painter(wave, Block(4, 10, 40, 20, Red), leg);
+            var before = new BeastPose { Swim = 0f, Effort = 1f };
+            painter.Paint(before);
+            Assert.That(painter.Follow(new Vector2(14.5f, 20.5f), before).y, Is.EqualTo(20.5f).Within(0.6f), "au repos, rien ne bouge");
+            var pose = new BeastPose { Swim = Mathf.PI, Effort = 1f };
+            painter.Paint(pose);
+            Vector2 at = painter.Follow(new Vector2(14.5f, 20.5f), pose);
+            Assert.That((at - new Vector2(14.5f, 20.5f)).magnitude, Is.GreaterThan(3f), "l'échine l'emporte");
+            Assert.That(At(painter, Mathf.FloorToInt(at.x), Mathf.FloorToInt(at.y)), Is.EqualTo(Blue));
+            Assert.That(painter.Result.Count(c => c.Equals(Blue)), Is.EqualTo(20), "ni pliée ni coupée");
+        }
+
+        [Test]
         public void Lid_OnlyShowsWhenBlinking()
         {
             var skin = new Color32(90, 90, 90, 255);

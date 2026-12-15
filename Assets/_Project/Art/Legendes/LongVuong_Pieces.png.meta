@@ -1,0 +1,678 @@
+fileFormatVersion: 2
+guid: 8d738612d0fee11419b08bf558ff7186
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2865041989439339472
+    second: LongVuong_Pieces_0
+  - first:
+      213: -7583196020116541579
+    second: LongVuong_Pieces_1
+  - first:
+      213: -1063556385390793140
+    second: LongVuong_Pieces_2
+  - first:
+      213: 7384008339847342293
+    second: LongVuong_Pieces_3
+  - first:
+      213: 7939921992530075630
+    second: LongVuong_Pieces_4
+  - first:
+      213: 6707273000672269011
+    second: LongVuong_Pieces_5
+  - first:
+      213: -6027445592439067001
+    second: LongVuong_Pieces_6
+  - first:
+      213: 2693728500250411331
+    second: LongVuong_Pieces_7
+  - first:
+      213: -4308268039775958639
+    second: LongVuong_Pieces_8
+  - first:
+      213: -5333595766319271697
+    second: LongVuong_Pieces_9
+  - first:
+      213: -4083931074132739696
+    second: LongVuong_Pieces_10
+  - first:
+      213: 7222842207538312653
+    second: LongVuong_Pieces_11
+  - first:
+      213: 79853472952604551
+    second: LongVuong_Pieces_12
+  - first:
+      213: 4335252698092076462
+    second: LongVuong_Pieces_13
+  - first:
+      213: 8511437184606097621
+    second: LongVuong_Pieces_14
+  - first:
+      213: -4689478810978167462
+    second: LongVuong_Pieces_15
+  - first:
+      213: 3336316645735502646
+    second: LongVuong_Pieces_16
+  - first:
+      213: 3982949936820552152
+    second: LongVuong_Pieces_17
+  - first:
+      213: -1094803500571461494
+    second: LongVuong_Pieces_18
+  - first:
+      213: 5964276616115778916
+    second: LongVuong_Pieces_19
+  - first:
+      213: 7891360006549955958
+    second: LongVuong_Pieces_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LongVuong_Pieces_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 433
+        width: 173
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 034c3e08d735d38d0800000000000000
+      internalID: -2865041989439339472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 366
+        width: 71
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f2ccea56313c690800000000000000
+      internalID: -7583196020116541579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_2
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 366
+        width: 47
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4eee2a3a1d7d31f0800000000000000
+      internalID: -1063556385390793140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_3
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 366
+        width: 87
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d86f138674497660800000000000000
+      internalID: 7384008339847342293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_4
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 433
+        width: 79
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef11151cf4403e60800000000000000
+      internalID: 7939921992530075630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_5
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 433
+        width: 104
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d293a8e145051d50800000000000000
+      internalID: 6707273000672269011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_6
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 433
+        width: 53
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78eecaf1b263a5ca0800000000000000
+      internalID: -6027445592439067001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 271
+        width: 84
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34185ca8ccb026520800000000000000
+      internalID: 2693728500250411331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_8
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 366
+        width: 33
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1994cf34b05f534c0800000000000000
+      internalID: -4308268039775958639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_9
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 366
+        width: 98
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe0330db8e24bf5b0800000000000000
+      internalID: -5333595766319271697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_10
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 366
+        width: 92
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099732f5356f257c0800000000000000
+      internalID: -4083931074132739696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_11
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 366
+        width: 37
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5f40138b0bc3460800000000000000
+      internalID: 7222842207538312653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 145
+        width: 170
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787db618f42bb1100800000000000000
+      internalID: 79853472952604551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_13
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 271
+        width: 49
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eadf4591c59e92c30800000000000000
+      internalID: 4335252698092076462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_14
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 271
+        width: 36
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d05f7c1603be1670800000000000000
+      internalID: 8511437184606097621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_15
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 271
+        width: 83
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55dce90edf9beeb0800000000000000
+      internalID: -4689478810978167462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_16
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 271
+        width: 136
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633994f005afc4e20800000000000000
+      internalID: 3336316645735502646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 433
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d18a5e6dd7464730800000000000000
+      internalID: 3982949936820552152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_18
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 145
+        width: 28
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a887599440a7ec0f0800000000000000
+      internalID: -1094803500571461494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_19
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 145
+        width: 122
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465ffb57bfd55c250800000000000000
+      internalID: 5964276616115778916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LongVuong_Pieces_20
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 145
+        width: 119
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6756221ad1eb38d60800000000000000
+      internalID: 7891360006549955958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LongVuong_Pieces_0: -2865041989439339472
+      LongVuong_Pieces_1: -7583196020116541579
+      LongVuong_Pieces_10: -4083931074132739696
+      LongVuong_Pieces_11: 7222842207538312653
+      LongVuong_Pieces_12: 79853472952604551
+      LongVuong_Pieces_13: 4335252698092076462
+      LongVuong_Pieces_14: 8511437184606097621
+      LongVuong_Pieces_15: -4689478810978167462
+      LongVuong_Pieces_16: 3336316645735502646
+      LongVuong_Pieces_17: 3982949936820552152
+      LongVuong_Pieces_18: -1094803500571461494
+      LongVuong_Pieces_19: 5964276616115778916
+      LongVuong_Pieces_2: -1063556385390793140
+      LongVuong_Pieces_20: 7891360006549955958
+      LongVuong_Pieces_3: 7384008339847342293
+      LongVuong_Pieces_4: 7939921992530075630
+      LongVuong_Pieces_5: 6707273000672269011
+      LongVuong_Pieces_6: -6027445592439067001
+      LongVuong_Pieces_7: 2693728500250411331
+      LongVuong_Pieces_8: -4308268039775958639
+      LongVuong_Pieces_9: -5333595766319271697
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

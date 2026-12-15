@@ -53,5 +53,10 @@ namespace FishAndChill.Collection
         /// degrés ; elle suit son battement (<see cref="Rate"/>, <see cref="Phase"/>). 0 degré : elle ne suit rien.</summary>
         public Vector2 Carrier;
         public float Carry;
+        /// <summary>Corps de serpent : cette pièce ne se courbe pas, elle est portée par l'échine au point <see cref="Anchor"/> (patte, tête)
+        /// et prend la part <see cref="Turn"/> de sa pente.</summary>
+        public bool Held;
+        public Vector2 Anchor;
+        public float Turn;
     }
 }

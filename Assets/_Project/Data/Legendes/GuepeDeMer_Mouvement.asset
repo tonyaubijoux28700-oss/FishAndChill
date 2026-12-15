@@ -32,6 +32,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Tentacules du bas 2
     Area:
       x: 0
@@ -50,6 +53,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Palette du bas
     Area:
       x: 261
@@ -68,6 +74,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Tentacules du milieu 1
     Area:
       x: 10
@@ -86,6 +95,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Tentacules du milieu 2
     Area:
       x: 12
@@ -104,6 +116,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Palette du milieu
     Area:
       x: 260
@@ -122,6 +137,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Tentacules du haut 1
     Area:
       x: 0
@@ -140,6 +158,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Tentacules du haut 2
     Area:
       x: 0
@@ -158,6 +179,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Palette du haut
     Area:
       x: 261
@@ -176,6 +200,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Voile
     Area:
       x: 284
@@ -194,6 +221,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Cloche
     Area:
       x: 290
@@ -212,6 +242,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Lueur
     Area:
       x: 336
@@ -230,6 +263,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Petit oeil
     Area:
       x: 309
@@ -248,6 +284,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Oeil
     Area:
       x: 307
@@ -266,6 +305,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: Pupille
     Area:
       x: 316
@@ -284,6 +326,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   - Name: "Paupi\xE8re"
     Area:
       x: 313
@@ -302,6 +347,9 @@ MonoBehaviour:
     Soft: 0
     Carrier: {x: 0, y: 0}
     Carry: 0
+    Held: 0
+    Anchor: {x: 0, y: 0}
+    Turn: 0
   _places:
   - {x: 0, y: 161}
   - {x: 0, y: 220}
@@ -336,6 +384,7 @@ MonoBehaviour:
     Axis: 150
     Phase: 0
     Girth: 0
+    Neck: 0
     Pulse: 0.17
     Mouth: 290
   _ink: {r: 0.015686275, g: 0.039215688, b: 0.07058824, a: 1}

@@ -16,9 +16,9 @@ MonoBehaviour:
   _title: Long Vuong
   _kindName: Roi-Dragon
   _art: {fileID: 21300000, guid: a9494258405610649b835619be8c3d63, type: 3}
-  _rig: {fileID: 0}
+  _rig: {fileID: 11400000, guid: 7c63c4e4e6fe2e14cad552d27ed96b40, type: 2}
   _comparesToSpecies: 1
-  _surgeEffect: 0
+  _surgeEffect: 10
   _shadowShape: 17
   _species: {fileID: 11400000, guid: 8827416695ce8fe4cb68db3637d22f79, type: 2}
   _zone: {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
@@ -30,21 +30,21 @@ MonoBehaviour:
       _zoneWidth: 0.12
       _requiredHits: 7
       _maxMisses: 2
-    _cry: Il ondule entre les pitons et file vers le large !
+    _cry: Il ondule et file entre les pitons !
   - _style: 4
     _difficulty:
       _cursorSpeed: 2.4
       _zoneWidth: 0.11
       _requiredHits: 7
       _maxMisses: 2
-    _cry: Il plonge en spirale vers le fond de la baie !
+    _cry: Il plonge en spirale vers le fond !
   - _style: 1
     _difficulty:
       _cursorSpeed: 2.6
       _zoneWidth: 0.1
       _requiredHits: 8
       _maxMisses: 1
-    _cry: "Il frappe la mer de sa queue, les vagues se l\xE8vent !"
+    _cry: "Sa queue frappe la mer, la vague se l\xE8ve !"
   _rewardCoins: 3500
   _artifactName: Tambour de bronze
   _fragmentCount: 4

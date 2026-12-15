@@ -2343,7 +2343,7 @@ MonoBehaviour:
     _zone: {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
     _rarity: 5
     _beast: {fileID: 0}
-    _smallArt: {fileID: 0}
+    _smallArt: {fileID: 21300000, guid: 5b4952f9854bf224587ae34b16dd8258, type: 3}
   - _id: legende-dunkleosteus-glaces
     _species: {fileID: 0}
     _legend: {fileID: 11400000, guid: 8ce018f183cfdf04294d6b81fde49911, type: 2}
