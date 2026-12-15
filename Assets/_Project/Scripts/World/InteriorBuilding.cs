@@ -129,6 +129,9 @@ namespace FishAndChill.World
         /// <summary>Porte fermée à clé (la maison, avant que le conservateur en donne la clé).</summary>
         protected virtual bool DoorLocked => false;
 
+        /// <summary>La petite carte du coin s'efface (une salle à regarder en grand).</summary>
+        public virtual bool HidesMinimap => false;
+
         /// <summary>Le joueur pousse une porte fermée (à chaque image tant qu'il pousse).</summary>
         protected virtual void OnDoorClosed()
         {

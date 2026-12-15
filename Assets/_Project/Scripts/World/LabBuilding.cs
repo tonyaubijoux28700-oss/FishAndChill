@@ -15,45 +15,33 @@ namespace FishAndChill.World
         public const float InteriorWidth = 13f;
         public const float InteriorHeight = 8f;
 
-        // ---------- Salle des spécimens (derrière la porte blindée, au fond à droite) ----------
+        // ---------- Le Gouffre (derrière la porte blindée, au fond à droite) : voir LegendChasm ----------
 
         /// <summary>Porte blindée dans le mur du fond (relatif à la pièce, en cases) : on y entre en poussant vers le haut.</summary>
-        public static readonly Rect SpecimenDoor = new Rect(11.2f, 4.2f, 1.3f, 0.6f);
+        public static readonly Rect ChasmDoor = new Rect(11.2f, 4.2f, 1.3f, 0.6f);
 
-        public const float SpecimenRoomWidth = 42f;
-        public const float SpecimenRoomHeight = 12f;
-        /// <summary>Haut du sol de la salle des spécimens (le pied du mur), en cases depuis le bas.</summary>
-        public const float SpecimenFloorTop = 6f;
-        /// <summary>Pied des tubes, en cases depuis le bas de la salle.</summary>
-        public const float TubeFootY = 5.55f;
+        public const float ChasmWidth = 30f;
+        public const float ChasmHeight = 14f;
+        /// <summary>Jusqu'où l'on marche : juste devant les socles, en cases depuis le bas de la salle.</summary>
+        public const float ChasmWalkTop = 2.95f;
+        public const int StandCount = 10;
 
-        // Mobilier de la salle des spécimens : pied de chaque meuble (relatif à la salle, en cases) et ce qu'il bloque.
-        public static readonly Vector2 TableFoot = new Vector2(10.5f, 2.0f);
-        public static readonly Vector2 ConsoleFoot = new Vector2(21.5f, 2.7f);
-        public static readonly Vector2 CartFoot = new Vector2(26.8f, 1.5f);
-        public static readonly Vector2 CratesFoot = new Vector2(2.4f, 1.4f);
-        public static readonly Vector2 PoolFoot = new Vector2(31.0f, 0.7f);
-        public static readonly Vector2[] VentSpots = { new Vector2(5.5f, 3.7f), new Vector2(24.5f, 0.9f) };
+        /// <summary>Pied d'un socle (relatif à la salle, en cases).</summary>
+        public static Vector2 StandFoot(int index) => new Vector2(ChasmWidth * 0.5f + (index - (StandCount - 1) * 0.5f) * 2.6875f, 3f);
 
-        private static readonly Rect[] SpecimenFurniture =
-        {
-            new Rect(7.7f, 1.9f, 5.6f, 1.0f),    // table de dissection
-            new Rect(19.6f, 2.6f, 3.8f, 0.9f),   // console d'analyse
-            new Rect(25.9f, 1.4f, 1.8f, 0.5f),   // chariot d'échantillons
-            new Rect(1.0f, 1.3f, 2.8f, 1.2f),    // caisses
-            new Rect(29.6f, 0.65f, 2.8f, 1.0f),  // bassin de quarantaine (dans le coin bas droit : le sas d'arrivée, au milieu du bas, reste libre)
-        };
+        /// <summary>Coin bas-gauche du Gouffre (à droite de la pièce, hors de l'île).</summary>
+        public Vector2 ChasmOrigin => InteriorOrigin + new Vector2(InteriorWidth + 7f, 0f);
 
-        /// <summary>Coin bas-gauche de la salle des spécimens (à droite de la pièce, hors de l'île).</summary>
-        public Vector2 SpecimenOrigin => InteriorOrigin + new Vector2(InteriorWidth + 7f, 0f);
+        /// <summary>La trappe du Gouffre, au milieu du bas : on en ressort en descendant.</summary>
+        public Vector2 ChasmExit => ChasmOrigin + new Vector2(ChasmWidth * 0.5f, 0.9f);
 
-        public Rect SpecimenRect => new Rect(SpecimenOrigin, new Vector2(SpecimenRoomWidth, SpecimenRoomHeight));
+        /// <summary>Le joueur est dans le Gouffre.</summary>
+        public bool InChasm { get; private set; }
 
-        /// <summary>Le sas de la salle des spécimens, au milieu du bas : on en ressort en descendant.</summary>
-        public Vector2 SpecimenExit => SpecimenOrigin + new Vector2(SpecimenRoomWidth * 0.5f, 0.9f);
+        public override bool HidesMinimap => InChasm;
 
-        /// <summary>Le joueur est dans la salle des spécimens.</summary>
-        public bool InSpecimenRoom { get; private set; }
+        /// <summary>Le joueur, pour ce qui vit dans les salles.</summary>
+        public Transform Visitor => Player != null ? Player.transform : null;
 
         // ---------- Nurserie préhistorique (porte dans le mur de gauche) ----------
 
@@ -73,7 +61,7 @@ namespace FishAndChill.World
         public static readonly Vector2 NurseryScopeFoot = new Vector2(1.63f, 0.5f);
         private const float NurseryExitX = 3.88f;
 
-        /// <summary>Coin bas-gauche de la nurserie (au-dessus de la salle des spécimens, hors de l'île).</summary>
+        /// <summary>Coin bas-gauche de la nurserie (au-dessus du Gouffre, hors de l'île).</summary>
         public Vector2 NurseryOrigin => InteriorOrigin + new Vector2(20f, 15f);
 
         public Rect NurseryRect => new Rect(NurseryOrigin, new Vector2(NurseryWidth, NurseryHeight));
@@ -86,9 +74,9 @@ namespace FishAndChill.World
 
         protected override float EntranceX => 5.5f;   // le paillasson reste sous le bureau, la pièce s'élargit à droite
 
-        protected override Rect CameraRect => InSpecimenRoom ? SpecimenRect : InNursery ? NurseryRect : InteriorRect;
+        protected override Rect CameraRect => InChasm ? new Rect(ChasmOrigin, new Vector2(ChasmWidth, ChasmHeight)) : InNursery ? NurseryRect : InteriorRect;
 
-        private SpecimenTube[] _tubes = new SpecimenTube[0];
+        private LegendChasm _chasm;
 
         /// <summary>Nom de la scientifique, affiché sur sa boîte de dialogue.</summary>
         public const string ScientistName = "Dr Hina Teva";
@@ -239,41 +227,27 @@ namespace FishAndChill.World
             Block(NurseryTableFoot, 3.4f, 0.7f);
             Block(NurseryScopeFoot, 2.1f, 0.7f);
 
-            // Salle des spécimens : son sol, et le socle de chaque tube.
-            map.AddWalkableArea(new Rect(SpecimenOrigin + new Vector2(0.3f, 0.15f), new Vector2(SpecimenRoomWidth - 0.6f, SpecimenFloorTop - 0.15f)));
-            foreach (Rect r in SpecimenFurniture)
-            {
-                map.AddObstacle(new Rect(SpecimenOrigin + r.position, r.size));
-            }
-            _tubes = GetComponentsInChildren<SpecimenTube>(true);
-            if (_tubes.Length == 0)
-            {
-                _tubes = FindObjectsByType<SpecimenTube>(FindObjectsInactive.Include);
-            }
-
-            foreach (SpecimenTube tube in _tubes)
-            {
-                Vector2 foot = tube.transform.position;
-                map.AddObstacle(new Rect(foot.x - 1.75f, foot.y - 0.1f, 3.5f, SpecimenOrigin.y + SpecimenFloorTop - foot.y + 0.2f));
-            }
+            // Le Gouffre : on marche devant les socles.
+            map.AddWalkableArea(new Rect(ChasmOrigin + new Vector2(1.2f, 0.15f), new Vector2(ChasmWidth - 2.4f, ChasmWalkTop - 0.15f)));
+            _chasm = FindAnyObjectByType<LegendChasm>(FindObjectsInactive.Include);
         }
 
-        /// <summary>Passe la porte blindée : du laboratoire à la salle des spécimens, ou retour devant la porte.</summary>
-        public void GoToSpecimenRoom(bool enter)
+        /// <summary>Passe la porte blindée : du laboratoire au Gouffre (la caméra recule, les bêtes y sont immenses), ou retour devant la porte.</summary>
+        public void GoToChasm(bool enter)
         {
-            InSpecimenRoom = enter;
+            InChasm = enter;
             if (enter)
             {
-                Player.Teleport(SpecimenExit + new Vector2(0f, 0.3f), Vector2.up);
+                Player.Teleport(ChasmExit + new Vector2(0f, 0.3f), Vector2.up);
             }
             else
             {
-                Player.Teleport(InteriorOrigin + new Vector2(SpecimenDoor.center.x, SpecimenDoor.yMin - 0.5f), Vector2.down);
+                Player.Teleport(InteriorOrigin + new Vector2(ChasmDoor.center.x, ChasmDoor.yMin - 0.5f), Vector2.down);
             }
 
             if (FollowCamera != null)
             {
-                FollowCamera.SetBoundsOverride(CameraRect);
+                FollowCamera.SetBoundsOverride(CameraRect, enter ? ChasmHeight * 0.5f : 0f);
                 FollowCamera.SnapToTarget();
             }
         }
@@ -321,33 +295,13 @@ namespace FishAndChill.World
             return NurseryDoor.Contains(feet);
         }
 
-        /// <summary>Le tube devant lequel se tient le joueur (null : aucun).</summary>
-        private SpecimenTube TubeInFront()
-        {
-            if (!InSpecimenRoom || Player == null) return null;
-            Vector2 feet = Player.transform.position;
-            foreach (SpecimenTube tube in _tubes)
-            {
-                if (tube != null && Mathf.Abs(feet.x - tube.Front.x) < 1.4f && feet.y > tube.Front.y - 1.2f) return tube;
-            }
+        /// <summary>Ce que dit la plaque d'un socle du Gouffre.</summary>
+        public static string PlaqueText(Collection.LegendFish legend, bool beaten) => beaten
+            ? $"{legend.Title}  —  {legend.KindName}, {legend.SizeCm:0} cm  —  {legend.Zone?.DisplayName}"
+            : $"???  —  Une légende à vaincre  —  {legend.Zone?.DisplayName}";
 
-            return null;
-        }
-
-        /// <summary>Ce que dit la plaque d'un tube.</summary>
-        public static string PlaqueText(SpecimenTube tube)
-        {
-            if (tube.HasSpecimen)
-            {
-                Collection.LegendFish legend = tube.Legend;
-                return $"{legend.Title}  —  {legend.KindName}, {legend.SizeCm:0} cm  —  {legend.Zone?.DisplayName}";
-            }
-
-            return tube.Legend != null ? "Spécimen n° " + (tube.Slot + 1) + " : ??? (en attente de capture)" : "Tube vide : aucune légende connue pour l'instant";
-        }
-
-        /// <summary>Portes de la salle des spécimens (vers le haut dans le labo, vers le bas au sas) et plaques des tubes.</summary>
-        private bool UpdateSpecimenDoors()
+        /// <summary>Portes du Gouffre : vers le haut dans le labo, vers le bas à la trappe. Vrai tant qu'on est dans le Gouffre.</summary>
+        private bool UpdateChasmDoors()
         {
             if (!IsPlayerInside || Player == null || Player.Locked)
             {
@@ -356,21 +310,21 @@ namespace FishAndChill.World
 
             Vector2 feet = Player.transform.position;
             Vector2 input = Player.LastInput;
-            if (!InSpecimenRoom)
+            if (!InChasm)
             {
-                Rect door = new Rect(InteriorOrigin + SpecimenDoor.position, SpecimenDoor.size);
+                Rect door = new Rect(InteriorOrigin + ChasmDoor.position, ChasmDoor.size);
                 if (door.Contains(feet) && input.y > 0.5f)
                 {
-                    GoToSpecimenRoom(true);
+                    GoToChasm(true);
                     return true;
                 }
 
                 return false;
             }
 
-            if (Mathf.Abs(feet.x - SpecimenExit.x) < 0.9f && feet.y < SpecimenOrigin.y + 0.6f && input.y < -0.5f)
+            if (Mathf.Abs(feet.x - ChasmExit.x) < 0.9f && feet.y < ChasmOrigin.y + 0.6f && input.y < -0.5f)
             {
-                GoToSpecimenRoom(false);
+                GoToChasm(false);
             }
 
             return true;
@@ -458,7 +412,7 @@ namespace FishAndChill.World
 
             if (!IsPlayerInside)
             {
-                InSpecimenRoom = false;
+                InChasm = false;
                 InNursery = false;
             }
 
@@ -473,16 +427,16 @@ namespace FishAndChill.World
                 return;
             }
 
-            if (UpdateSpecimenDoors())
+            if (UpdateChasmDoors())
             {
-                // Dans la salle des spécimens : seule la plaque du tube devant soi s'affiche.
-                SpecimenTube tube = TubeInFront();
+                // Dans le Gouffre : seule la plaque du socle devant soi s'affiche.
+                Collection.LegendFish near = _chasm != null && InChasm ? _chasm.Near : null;
                 PlayerAtDesk = false;
                 PlayerAtPedestal = false;
                 if (_prompt != null)
                 {
-                    _prompt.gameObject.SetActive(tube != null);
-                    if (tube != null) _prompt.text = PlaqueText(tube);
+                    _prompt.gameObject.SetActive(near != null);
+                    if (near != null) _prompt.text = PlaqueText(near, _chasm.Beaten(near));
                 }
 
                 return;
@@ -505,11 +459,11 @@ namespace FishAndChill.World
             PlayerAtPedestal = atPedestal;   // reste vrai pendant que l'atelier est ouvert : E ne doit pas ouvrir le sac
             if (_prompt != null)
             {
-                Vector2 doorFront = InteriorOrigin + new Vector2(SpecimenDoor.center.x, SpecimenDoor.yMin);
+                Vector2 doorFront = InteriorOrigin + new Vector2(ChasmDoor.center.x, ChasmDoor.yMin);
                 bool atDoor = free && Vector2.Distance(Player.transform.position, doorFront) <= 1.2f;
                 _prompt.gameObject.SetActive((atDesk || atPedestal || atDoor || atNursery) && !workshopOpen);
                 _prompt.text = atPedestal ? "E : atelier des artefacts" : atDesk ? $"E : parler au {ScientistName}" 
-                    : atNursery ? (NurseryOpen ? "Gauche : nurserie" : "Cette porte est fermée à clé") : "Haut : salle des spécimens";
+                    : atNursery ? (NurseryOpen ? "Gauche : nurserie" : "Cette porte est fermée à clé") : "Haut : le Gouffre";
             }
 
             // L'appui sur E qui vient de fermer l'atelier ne le rouvre pas.

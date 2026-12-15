@@ -1,0 +1,756 @@
+fileFormatVersion: 2
+guid: 591a7165491a3e04bafdf20a31bef7c5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7075573300540284963
+    second: Reflets_0
+  - first:
+      213: 4882512460216320011
+    second: Reflets_1
+  - first:
+      213: 2104900365982264390
+    second: Reflets_2
+  - first:
+      213: 5006858078963591727
+    second: Reflets_3
+  - first:
+      213: -698012154266169495
+    second: Reflets_4
+  - first:
+      213: -3793913614357590366
+    second: Reflets_5
+  - first:
+      213: -4213199760356965876
+    second: Reflets_6
+  - first:
+      213: -7905626092197362936
+    second: Reflets_7
+  - first:
+      213: 4442045343134297093
+    second: Reflets_8
+  - first:
+      213: 6514423140914964062
+    second: Reflets_9
+  - first:
+      213: 7210336155001193102
+    second: Reflets_10
+  - first:
+      213: 4072397516503533025
+    second: Reflets_11
+  - first:
+      213: -164168783719158852
+    second: Reflets_12
+  - first:
+      213: -160123399259999661
+    second: Reflets_13
+  - first:
+      213: -5129928286477345649
+    second: Reflets_14
+  - first:
+      213: 3019011434777492263
+    second: Reflets_15
+  - first:
+      213: -6091575558745538016
+    second: Reflets_16
+  - first:
+      213: 5501235194956368787
+    second: Reflets_17
+  - first:
+      213: -3916399681834467872
+    second: Reflets_18
+  - first:
+      213: -8089730379778045753
+    second: Reflets_19
+  - first:
+      213: 1450334657970324008
+    second: Reflets_20
+  - first:
+      213: 5492178929683454545
+    second: Reflets_21
+  - first:
+      213: 3110240741554657144
+    second: Reflets_22
+  - first:
+      213: -2543850107505344500
+    second: Reflets_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reflets_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 129
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32021f8cd6c713260800000000000000
+      internalID: 7075573300540284963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_1
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 122
+        width: 134
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00cc92c63b22c340800000000000000
+      internalID: 4882512460216320011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_2
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 124
+        width: 133
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c66f90bbb163d10800000000000000
+      internalID: 2104900365982264390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_3
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 124
+        width: 134
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a6b6535eeeb7540800000000000000
+      internalID: 5006858078963591727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_4
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 109
+        width: 75
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f4f08d4a92056f0800000000000000
+      internalID: -698012154266169495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_5
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 109
+        width: 71
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae82b33baf495bc0800000000000000
+      internalID: -3793913614357590366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 118
+        width: 31
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c028924f325b785c0800000000000000
+      internalID: -4213199760356965876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_7
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 111
+        width: 42
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803448774f2994290800000000000000
+      internalID: -7905626092197362936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_8
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 116
+        width: 62
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ca2b164b055ad30800000000000000
+      internalID: 4442045343134297093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_9
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 118
+        width: 30
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5622dee451e76a50800000000000000
+      internalID: 6514423140914964062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_10
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 99
+        width: 72
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82800ee782401460800000000000000
+      internalID: 7210336155001193102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_11
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 73
+        width: 151
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5406bf6ff048830800000000000000
+      internalID: 4072397516503533025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_12
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 99
+        width: 71
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb263b6c51c8bdf0800000000000000
+      internalID: -164168783719158852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_13
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 73
+        width: 151
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35231e2ed9027cdf0800000000000000
+      internalID: -160123399259999661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_14
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 100
+        width: 70
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c1a492765dec8b0800000000000000
+      internalID: -5129928286477345649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_15
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 74
+        width: 150
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b31ce87eea5e920800000000000000
+      internalID: 3019011434777492263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_16
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 72
+        width: 81
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022458acd40667ba0800000000000000
+      internalID: -6091575558745538016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_17
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 63
+        width: 73
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b40455340585c40800000000000000
+      internalID: 5501235194956368787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_18
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 64
+        width: 74
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0edbdc54d3726a9c0800000000000000
+      internalID: -3916399681834467872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_19
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 64
+        width: 74
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8c4a0b4118bbf80800000000000000
+      internalID: -8089730379778045753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_20
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 48
+        width: 51
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82242cdefaf902410800000000000000
+      internalID: 1450334657970324008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_21
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 47
+        width: 124
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15adaa243a3283c40800000000000000
+      internalID: 5492178929683454545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_22
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 47
+        width: 129
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8771056c97bc92b20800000000000000
+      internalID: 3110240741554657144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reflets_23
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 47
+        width: 133
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c000e4c1ecd62bcd0800000000000000
+      internalID: -2543850107505344500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Reflets_0: 7075573300540284963
+      Reflets_1: 4882512460216320011
+      Reflets_10: 7210336155001193102
+      Reflets_11: 4072397516503533025
+      Reflets_12: -164168783719158852
+      Reflets_13: -160123399259999661
+      Reflets_14: -5129928286477345649
+      Reflets_15: 3019011434777492263
+      Reflets_16: -6091575558745538016
+      Reflets_17: 5501235194956368787
+      Reflets_18: -3916399681834467872
+      Reflets_19: -8089730379778045753
+      Reflets_2: 2104900365982264390
+      Reflets_20: 1450334657970324008
+      Reflets_21: 5492178929683454545
+      Reflets_22: 3110240741554657144
+      Reflets_23: -2543850107505344500
+      Reflets_3: 5006858078963591727
+      Reflets_4: -698012154266169495
+      Reflets_5: -3793913614357590366
+      Reflets_6: -4213199760356965876
+      Reflets_7: -7905626092197362936
+      Reflets_8: 4442045343134297093
+      Reflets_9: 6514423140914964062
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

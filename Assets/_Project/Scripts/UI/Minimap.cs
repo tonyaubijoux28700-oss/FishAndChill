@@ -210,6 +210,12 @@ namespace FishAndChill.UI
                 _cloudX[i] = Mathf.Repeat(_cloudX[i] + Time.unscaledDeltaTime * (0.012f + i * 0.004f), 1f);
             }
 
+            if (_corner != null)
+            {
+                bool corner = !IsOpen && (InteriorBuilding.Occupied == null || !InteriorBuilding.Occupied.HidesMinimap);
+                if (_corner.Root.activeSelf != corner) _corner.Root.SetActive(corner);
+            }
+
             UpdateView(IsOpen ? _large : _corner);
         }
 

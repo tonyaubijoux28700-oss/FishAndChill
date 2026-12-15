@@ -15,7 +15,7 @@
   dialogue, E/Espace suite, Échap ferme ; `PlayerAtDesk` / `DialogOpen` empêchent le sac de s'ouvrir). Première étape
   des **poissons de légende** (boss) : fragments d'artefact pêchés → artefact complet donné à la scientifique → boss
   invoqué dans sa zone, combat en 3 phases.
-- **Labo redessiné et aile des spécimens** : façade de 352 px (`ExteriorWithNursery` : nurserie de 96 px à gauche, voir `batiments-et-progression.md` ; bâtiment principal de 160 px, porte à x = 176, et
+- **Labo redessiné et Gouffre** : façade de 352 px (`ExteriorWithNursery` : nurserie de 96 px à gauche, voir `batiments-et-progression.md` ; bâtiment principal de 160 px, porte à x = 176, et
   **aile des spécimens** à droite : serre de verre et de fer blanc en berceau où luisent les tubes, sur un muret de pierre,
   plantes en pot ; dessinée avec la façade dans `LabFacadeArt.Exterior`),
   emprise 7,8 cases décalée de 1,5 à droite (`InteriorBuilding._footprintShift`), place réservée plus large
@@ -23,21 +23,22 @@
   `EntranceX`) : enduit bleu des grands fonds, lambris sombre et main courante de laiton, tuyau de cuivre au plafond,
   **tableau noir** où les légendes sont esquissées à la craie (carte du monde punaisée dans le coin), lampe de banquier,
   parquet de bateau avec flaques de lumière, tapis de marin à rose des vents, câble au sol, papiers tombés. Au fond à
-  droite, la **porte blindée** (`LabBuilding.SpecimenDoor`, « Haut : salle des spécimens ») mène à la **salle des
-  spécimens** (42×12 cases, élargie à 10 tubes pour la 10e légende, `SpecimenOrigin` = 7 cases à droite de la pièce ; `SpecimenLabArt.Room` : panneaux d'acier
-  rivetés, tuyaux, câbles, tableaux de voyants, caillebotis, bandes jaunes et noires, sas au milieu du bas pour
-  ressortir). La caméra suit la salle où l'on est (`CameraRect`, `InSpecimenRoom`). **10 tubes** (`World/SpecimenTube`,
-  un par place, cuve + spécimen + verre dans un `SortingGroup`) : la légende n° i du `FishingController` dans le tube i
-  (`PrototypeSetup`), sa bête redressée tête en haut et réduite (`SpecimenLabArt.Specimen` →
-  `Art/Buildings/Laboratoire/Specimen_<id>.png`) n'apparaît qu'une fois la légende **vaincue** ; elle ondule, des bulles
-  montent, le liquide pulse ; sinon le tube reste vide et sombre. Devant un tube, la plaque s'affiche (nom, espèce,
-  taille, zone, ou « ??? »). Une lueur verte pulse au sol devant chaque tube occupé (`_floorGlow`). **Mobilier** (dessins
-  `SpecimenLabArt`, pieds et obstacles dans `LabBuilding` : `TableFoot`, `ConsoleFoot`, `CartFoot`, `CratesFoot`,
-  `PoolFoot`, `VentSpots`) : table de dissection au squelette géant, console d'analyse à deux écrans (courbe et sonar,
-  8 images chacun), chariot de bocaux qui luisent, caisses de transport, bassin de quarantaine où tourne un petit
-  poisson, bouches d'aération qui crachent de la vapeur, flaques de liquide, câbles au sol. Voyants qui clignotent,
-  écrans qui défilent, vapeur, écrans de console et poisson animés par `World/SpecimenRoomLife`. Animé seulement quand
-  on est dans la salle.
+  droite, la **porte blindée** (`LabBuilding.ChasmDoor`, « Haut : le Gouffre ») mène au **Gouffre**.
+- **Le Gouffre** (remplace la salle des spécimens et ses tubes, où les bêtes étaient réduites et figées) : grotte marine de
+  30×14 cases sous le labo (`ChasmOrigin` = 7 cases à droite de la pièce), fermée par une **baie vitrée géante** sur les ruines d'un
+  temple englouti. Les légendes **vaincues** y nagent **en taille réelle** (32 px par case, environ 14 cases de long), animées,
+  **une à la fois**. Dix socles (`LabBuilding.StandFoot`) portent leurs artefacts, dans l'ordre des légendes du
+  `FishingController` : s'arrêter devant un socle (0,25 s) allume l'artefact et appelle sa bête ; celle d'avant repart dans le noir.
+  En entrant, une légende vaincue au hasard est déjà là. Pas encore vaincue : artefact tout sombre, plaque « ??? », rien derrière la vitre.
+  - `World/LegendChasm` (socles, lueurs, bulles, reflets, quelle bête montrer ; ne vit que si l'on est dans la salle),
+    `World/ChasmSwim` (la nage, en C# pur, testée : sortie du noir, arrêt devant le joueur gueule ouverte, demi-tour hors
+    du cadre ; la bête s'arrête à 6 cases du milieu au plus, pour garder la tête dans la baie), `World/BeastSprite` (la bête
+    articulée dans le monde, redessinée 15 fois par seconde dans une tâche à part).
+  - Dessins `Editor/LegendChasmArt` → `Art/Buildings/Laboratoire/Gouffre/` : eau, puis la bête, puis la roche et le sol (la baie
+    est un trou dans cette image : c'est elle qui coupe ce qui dépasse), puis les socles. Posé par `Editor/LegendChasmSetup`
+    (menu **FishAndChill → Prototype → Installer le Gouffre** : refait la salle seule, sans régénérer la carte).
+  - La caméra recule (`CameraFollow.SetBoundsOverride(salle, demi-hauteur)` : 7 au lieu de 6) et la minimap s'efface
+    (`InteriorBuilding.HidesMinimap`). On ressort par la trappe au milieu du bas. Plus de 10 légendes : élargir la baie et la salle.
 - **Poissons de légende** (`Collection/LegendFish`, ScriptableObjects dans `Data/Legendes/`, générés par `LegendSetup` ;
   champ `_legends` du `FishingController`). Premier : **Tuna**, anguille électrique géante de 420 cm de l'île Mahana (espèce de base la
   murène javanaise ; nom de l'anguille géante d'une légende polynésienne), dessin `TunaArt` → `Art/Legendes/Tuna.png` et ses pièces animées (`LegendFish.Rig`, voir « Légendes animées »)
@@ -128,8 +129,7 @@
   l'eau `BodyShape.Rannamaari` (`FishShadowSprites.Rannamaari` : corps fin qui ondule, cornes, pectorales en faux, queue
   en croissant, yeux, perle et photophores lumineux). Artefact **Lanterne de corail** (`Editor/CoralLanternArt` : cage de corail violet à cornes, grand oeil d'or, quatre petits yeux autour). Combat : rush (« Ses mille yeux s'ouvrent dans la nuit ! »),
   nerveux (« Ses yeux clignent, il se tord comme un ruban ! »), lourd (« Il plonge vers les abysses de l'atoll ! »),
-  le plus dur jusqu'ici, 1500 pièces. Remous « Remous légendaire de l'atoll » dans la région 5. Tube n° 5 de la salle des
-  spécimens. La liste de l'atelier des artefacts tient en deux colonnes de 5 fiches (`RowsPerColumn`, Gauche / Droite change de colonne).
+  le plus dur jusqu'ici, 1500 pièces. Remous « Remous légendaire de l'atoll » dans la région 5. La liste de l'atelier des artefacts tient en deux colonnes de 5 fiches (`RowsPerColumn`, Gauche / Droite change de colonne).
 - **Sixième légende : la Guêpe de mer**, méduse-boîte (cuboméduse) géante de 600 cm de la **Grande Barrière**, d'après *Chironex fleckeri*,
   l'animal le plus venimeux de ces eaux (espèce de base le mérou géant, jamais comparée sur la carte de victoire). Elle a remplacé le
   Moha-moha, tortue au long cou, à la demande du propriétaire (une tortue redessinée a été refusée) ; elle garde son identifiant
@@ -141,7 +141,7 @@
   **Perle de verre** (`Editor/GlassPearlArt`, 48×64 : perle où dort un oeil de méduse, griffe d'argent, filaments de verre perlés ;
   4 fragments : la griffe, deux moitiés de la perle, les filaments). Combat : lourd (« Elle serre sa cloche et plonge au fond ! »), rush
   (« Elle file, ses filaments à la traîne ! »), nerveux (« Ses tentacules fouettent l'eau partout ! »), 1800 pièces. Remous
-  « Remous légendaire du récif » dans la région 4. Tube n° 6 de la salle des spécimens, debout, tentacules pendants. Première légende au
+  « Remous légendaire du récif » dans la région 4. Première légende au
   féminin : les messages s'accordent par `Collection/LegendGrammar` (titre en « La … »).
 - **Septième légende : Le Naufrageur**, requin scie de 750 cm de la **Côte des Squelettes** (espèce de base le grand requin
   blanc ; créature inventée, morte depuis longtemps, qui s'est rebâti un corps avec les navires coulés et les attire avec une
@@ -152,7 +152,7 @@
   (`FishShadowSprites.BoneSawShark` : corps fuselé, scie dentée, pectorales en faux, queue en croissant, orbites et
   côtes qui luisent). Artefact **Cloche de l'épave** (`Editor/ShipBellArt` : cloche de bronze verdie, oeil vert serti dans l'os, dents sur la lèvre, battant qui luit). Combat : nerveux (il fauche de sa scie), rush (toutes
   voiles dehors), lourd (il jette l'ancre), 2500 pièces. Remous « Remous légendaire de la Côte des Squelettes » dans la région
-  6. Tube n° 7 : les sept premiers tubes de la salle des spécimens sont pris.
+  6.
 - **Huitième légende : le Kraken**, calmar colossal de 1400 cm des **fjords de Norvège** (espèce de base le **calmar
   veiné**, ajouté pour l'occasion : dessin = calmar colossal réduit et éclairci, `CreatureArt` ; dans les récits des marins
   norvégiens, le Kraken était si grand qu'on prenait son dos pour une île). Choisi parmi trois esquisses (calmar
@@ -164,7 +164,7 @@
   (`FishShadowSprites.Kraken` : manteau, nageoires, yeux qui luisent, bras qui ondulent, tentacules à massues).
   Artefact **Corne des marins** (`Editor/SeaHornArt` : corne d'appel vue de face, oeil d'or au fond du pavillon, tentacules à ventouses). Combat : lourd (« Il enroule ses bras autour de la ligne ! »), rush (« Il file
   vers le fond du fjord ! »), nerveux (« Il se débat de ses dix bras à la fois ! »), le plus dur de tous, 3000 pièces.
-  Remous « Remous légendaire du fjord » dans la région 7. Tube n° 8 : la salle des spécimens passe à 34 cases et 8 tubes.
+  Remous « Remous légendaire du fjord » dans la région 7.
 - **Neuvième légende : Long Vuong**, le Roi-Dragon de 1600 cm de la **baie d'Ha Long** (« Long Vương » sans accents, la
   police ne les a pas ; espèce de base le **platycéphale**, le « poisson-crocodile » ; selon la légende, un dragon a semé
   les pitons de la baie en frappant la mer de sa queue). Redessiné par `Editor/PearlDragonArt` (572×276) →
@@ -173,7 +173,6 @@
   qui luisent). Artefact **Tambour de bronze**
   (`Editor/BronzeDrumArt` : tambour d'écailles de jade cerclé de bronze, oeil couleur de perle dans une étoile, bois de dragon, griffes). Combat : rush (« Il ondule et file entre les pitons ! »),
   lourd (« Il plonge en spirale vers le fond ! »), nerveux (« Sa queue frappe la mer, la vague se lève ! »), le plus dur de tous, 3500 pièces. Remous « Remous légendaire de la baie d'Ha Long » dans la région 8.
-  Tube n° 9 : la salle des spécimens passe à 38 cases et 9 tubes.
 - **Dixième légende : Skalugsuak**, requin dormeur de glace de 900 cm, de la **banquise** (10e zone, région 9) : nom inuit du requin du
   Groenland (dans la légende, le premier requin, né d'un linge emporté dans la mer). Espèce de base : le requin dormeur du Pacifique.
   Il a remplacé le Dunkleosteus des glaces, qui faisait doublon avec la bête préhistorique ; il garde son identifiant
@@ -181,8 +180,7 @@
   facettes où l'on voit l'échine, les côtes, deux poissons avalés et un cristal pour coeur, qui bat (`BeastMove.Spark`) ; givre et cristaux
   sur le dos, stalactites dessous, dents en glaçons. Silhouette sous l'eau `BodyShape.SleeperShark` (gros corps en cigare au
   museau rond, petites nageoires, coeur qui luit et bat dans le dos). Artefact : le **Cristal du dégel** (`Editor/IceCrystalArt` : dent de requin en glace, oeil turquoise, gencive de givre et stalactites). Combat : il fonce gueule ouverte, plonge
-  sous la banquise, puis se débat dans les éclats de glace. Remous « Remous légendaire de la banquise ». Tube n° 10 : la
-  salle des spécimens passe à 42 cases et 10 tubes.
+  sous la banquise, puis se débat dans les éclats de glace. Remous « Remous légendaire de la banquise ».
 - **Nouvelle légende** : une méthode dans `LegendSetup` (découpe des fragments avec `LegendArt.Cut` /
   `Center` / `Silhouette`), un `BuildLegendSpot` dans la région de sa zone (`PrototypeSetup.RegionOf` relie remous et
   légende). Le menu de test (**FishAndChill → Légendes (test)**) agit sur la légende de la zone où l'on est (sinon Tuna) et

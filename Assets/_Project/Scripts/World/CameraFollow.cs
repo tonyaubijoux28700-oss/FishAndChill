@@ -21,10 +21,26 @@ namespace FishAndChill.World
         private Vector3 _velocity;
         private Rect? _boundsOverride;
 
-        /// <summary>Limites temporaires (ex. l'intérieur d'un bâtiment) ; null pour revenir à la carte.</summary>
-        public void SetBoundsOverride(Rect? bounds)
+        private float _usualSize;
+
+        /// <summary>
+        /// Limites temporaires (ex. l'intérieur d'un bâtiment) ; null pour revenir à la carte. <paramref name="size"/> : demi-hauteur
+        /// vue dans cette salle, pour une salle plus grande que les autres (0 : la taille habituelle).
+        /// </summary>
+        public void SetBoundsOverride(Rect? bounds, float size = 0f)
         {
             _boundsOverride = bounds;
+            if (_camera == null) return;
+            if (size > 0f)
+            {
+                if (_usualSize <= 0f) _usualSize = _camera.orthographicSize;
+                _camera.orthographicSize = size;
+            }
+            else if (_usualSize > 0f)
+            {
+                _camera.orthographicSize = _usualSize;
+                _usualSize = 0f;
+            }
         }
 
         /// <summary>Décalage vers ce qu'il faut regarder (ex. le bouchon pendant la pêche) ; la caméra y glisse en douceur.</summary>

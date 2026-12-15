@@ -24,9 +24,23 @@ namespace FishAndChill.Editor
         private static readonly Color WoodDark = C(0.38f, 0.24f, 0.13f);
         private static readonly Color Leaf = C(0.30f, 0.62f, 0.32f);
 
+        /// <summary>Porte blindée du Gouffre, peinte dans le mur du fond du laboratoire (x en pixels de la pièce).</summary>
+        private static void ChasmDoor(VolumeCanvas cv, float x0, float x1, float wallBottom)
+        {
+            float cx = (x0 + x1) * 0.5f;
+            Color doorSteel = C(0.30f, 0.36f, 0.42f), pipe = C(0.52f, 0.56f, 0.58f), hazard = C(0.96f, 0.76f, 0.16f);
+            cv.Piece(Box(x0 - 4f, 8f, x1 + 4f, wallBottom), hazard, 2f, (x, y, c) => ((x + y) / 6) % 2 == 0 ? c : C(0.10f, 0.10f, 0.10f));
+            cv.Piece(Box(x0, 12f, x1, wallBottom), doorSteel, 3f, (x, y, c) => (x - (int)x0) % 12 == 0 ? Darker(c, 0.75f) : c);
+            cv.Piece(Ellipse(cx, 36f, 10f, 10f), pipe, 3f);
+            cv.Piece(Ellipse(cx, 36f, 7.5f, 7.5f), C(0.16f, 0.56f, 0.46f), 3f, (x, y, c) => x < cx - 2 && y < 34 ? C(0.50f, 1f, 0.78f) : c);
+            cv.Piece(Ring(cx, 66f, 8f, 8f, 2f), pipe, 2f);   // volant de la porte
+            cv.Piece(Union(Capsule(cx - 8f, 66f, cx + 8f, 66f, 1f), Capsule(cx, 58f, cx, 74f, 1f)), pipe, 1.5f);
+            cv.Piece(Ellipse(x1 + 9f, 30f, 2.4f, 2.4f), C(0.40f, 1f, 0.60f), 2f);   // voyant vert
+        }
+
         // ---------- Intérieur (352×256 = 11×8 cases) ----------
 
-        public const int InteriorWidth = 416;   // 13 cases : la pièce et, à droite, la porte de la salle des spécimens
+        public const int InteriorWidth = 416;   // 13 cases : la pièce et, à droite, la porte du Gouffre
         public const int InteriorHeight = 256;
         private const int WallBottom = 96;   // limite mur / carrelage (5 cases au-dessus du bas)
 
@@ -159,8 +173,8 @@ namespace FishAndChill.Editor
 
             cv.Piece(Box(10, 18, 102, 24), C(0.30f, 0.34f, 0.40f), 2f);   // couvercle et lampe
 
-            // ---------- Porte blindée de la salle des spécimens, au bout à droite ----------
-            SpecimenLabArt.SpecimenDoor(cv, 362f, 398f, WallBottom);
+            // ---------- Porte blindée du Gouffre, au bout à droite ----------
+            ChasmDoor(cv, 362f, 398f, WallBottom);
 
             // ---------- Étagères à bocaux, à droite ----------
             cv.Piece(Box(256, 14, 342, 126), WoodDark, 2.5f);
