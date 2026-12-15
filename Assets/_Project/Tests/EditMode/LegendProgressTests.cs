@@ -47,6 +47,23 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void LetSwim_OnlyBeatenLegends_OneAtATime()
+        {
+            var progress = new LegendProgress();
+            progress.Restore("tuna", 4, 4, LegendState.Beaten);
+            progress.Restore("ulua", 4, 4, LegendState.Beaten);
+            progress.Restore("kraken", 4, 4, LegendState.Summoned);
+            Assert.That(progress.LetSwim("kraken"), Is.False);
+            Assert.That(progress.Swimming, Is.Null);
+            Assert.That(progress.LetSwim("tuna"), Is.True);
+            Assert.That(progress.LetSwim("tuna"), Is.False, "déjà dans le bassin");
+            Assert.That(progress.LetSwim("ulua"), Is.True);
+            Assert.That(progress.Swimming, Is.EqualTo("ulua"));
+            progress.Reset("ulua");
+            Assert.That(progress.Swimming, Is.Null);
+        }
+
+        [Test]
         public void Placing_GoesInOrder_AndTheLastCompletesTheArtifact()
         {
             var progress = new LegendProgress();

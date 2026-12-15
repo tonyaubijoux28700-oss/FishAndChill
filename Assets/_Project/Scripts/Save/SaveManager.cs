@@ -352,6 +352,7 @@ namespace FishAndChill.Save
             }
 
             data.LastArtifact = _progress.Legends.LastAssembled;
+            data.SwimmingLegend = _progress.Legends.Swimming;
             data.Look = Look;
             try
             {
@@ -452,6 +453,7 @@ namespace FishAndChill.Save
             }
 
             _progress.Legends.RestoreLastAssembled(data.LastArtifact);
+            _progress.Legends.RestoreSwimming(data.SwimmingLegend);
 
             if (_cycle != null)
             {

@@ -28,11 +28,14 @@
   30×14 cases sous le labo (`ChasmOrigin` = 7 cases à droite de la pièce), fermée par une **baie vitrée géante** sur les ruines d'un
   temple englouti. Les légendes **vaincues** y nagent **en taille réelle** (32 px par case, environ 14 cases de long), animées,
   **une à la fois**. Dix socles (`LabBuilding.StandFoot`) portent leurs artefacts, dans l'ordre des légendes du
-  `FishingController` : s'arrêter devant un socle (0,25 s) allume l'artefact et appelle sa bête ; celle d'avant repart dans le noir.
-  En entrant, une légende vaincue au hasard est déjà là. Pas encore vaincue : artefact tout sombre, plaque « ??? », rien derrière la vitre.
+  `FishingController` : devant un socle, **E active l'artefact** (il s'illumine, la caméra tremble un peu) et sa bête sort du noir ;
+  celle d'avant y repart. Elle **reste dans le bassin jusqu'à ce qu'on en active une autre**, même après être sorti ou avoir quitté la
+  partie (`LegendProgress.Swimming`, `SaveData.SwimmingLegend`). Aucune activée : bassin vide. Pas encore vaincue : artefact tout
+  sombre, plaque « ??? », rien à activer.
   - `World/LegendChasm` (socles, lueurs, bulles, reflets, quelle bête montrer ; ne vit que si l'on est dans la salle),
-    `World/ChasmSwim` (la nage, en C# pur, testée : sortie du noir, arrêt devant le joueur gueule ouverte, demi-tour hors
-    du cadre ; la bête s'arrête à 6 cases du milieu au plus, pour garder la tête dans la baie), `World/BeastSprite` (la bête
+    `World/ChasmSwim` (la nage, en C# pur, testée : elle ne suit pas le joueur, elle
+    traverse toute la baie, tantôt contre la vitre, tantôt au loin, plus petite et plus sombre, et fait demi-tour perdue dans le noir ou hors
+    du cadre, jamais à vue (un profil qui se retourne s'aplatirait) ; elle bâille de temps en temps), `World/BeastSprite` (la bête
     articulée dans le monde, redessinée 15 fois par seconde dans une tâche à part).
   - Dessins `Editor/LegendChasmArt` → `Art/Buildings/Laboratoire/Gouffre/` : eau, puis la bête, puis la roche et le sol (la baie
     est un trou dans cette image : c'est elle qui coupe ce qui dépasse), puis les socles. Posé par `Editor/LegendChasmSetup`

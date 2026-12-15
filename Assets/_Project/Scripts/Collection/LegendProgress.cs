@@ -39,6 +39,21 @@ namespace FishAndChill.Collection
         /// <summary>Remet le dernier artefact assemblé d'une sauvegarde (sans déclencher Changed).</summary>
         public void RestoreLastAssembled(string id) => LastAssembled = string.IsNullOrEmpty(id) ? null : id;
 
+        /// <summary>La légende vaincue qui nage dans le Gouffre (son artefact a été activé), ou null.</summary>
+        public string Swimming { get; private set; }
+
+        /// <summary>Appelle une légende vaincue dans le Gouffre ; elle y reste jusqu'à l'appel d'une autre.</summary>
+        public bool LetSwim(string id)
+        {
+            if (State(id) != LegendState.Beaten || Swimming == id) return false;
+            Swimming = id;
+            Changed?.Invoke();
+            return true;
+        }
+
+        /// <summary>Remet la légende du Gouffre d'une sauvegarde (sans déclencher Changed).</summary>
+        public void RestoreSwimming(string id) => Swimming = string.IsNullOrEmpty(id) ? null : id;
+
         public LegendState State(string id) => id != null && _entries.TryGetValue(id, out Entry e) ? e.State : LegendState.Collecting;
 
         /// <summary>Reste-t-il des fragments à pêcher pour cet artefact ?</summary>
@@ -117,6 +132,7 @@ namespace FishAndChill.Collection
             if (!string.IsNullOrEmpty(id) && _entries.Remove(id))
             {
                 if (LastAssembled == id) LastAssembled = null;
+                if (Swimming == id) Swimming = null;
                 Changed?.Invoke();
             }
         }

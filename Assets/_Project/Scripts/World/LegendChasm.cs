@@ -1,13 +1,14 @@
-using System.Collections.Generic;
+using System;
 using FishAndChill.Collection;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace FishAndChill.World
 {
     /// <summary>
     /// Le Gouffre, sous le laboratoire : derrière la baie vitrée, les légendes vaincues nagent en grand, une à la fois. Chaque socle
-    /// porte l'artefact d'une légende ; s'en approcher l'allume et appelle sa bête (<see cref="ChasmSwim"/>), celle d'avant repart dans
-    /// le noir. Légende pas encore vaincue : une silhouette sur le socle, et rien derrière la vitre. Ne bouge que si l'on est dans la salle.
+    /// porte l'artefact d'une légende ; l'activer (E) l'allume et appelle sa bête, qui se promène dans tout le bassin
+    /// (<see cref="ChasmSwim"/>) jusqu'à ce qu'on en active une autre, même d'une visite à l'autre. Légende pas encore vaincue : une silhouette sur le socle, et rien derrière la vitre. Ne bouge que si l'on est dans la salle.
     /// </summary>
     public sealed class LegendChasm : MonoBehaviour
     {
@@ -22,9 +23,8 @@ namespace FishAndChill.World
         [SerializeField] private Sprite _bubble;
 
         private const int BubbleCount = 16;
-        private const float CallDelay = 0.25f;
         private const float ArtifactHeight = 1.9f;
-        private const float MaxSide = 6f;
+        private const float PulseTime = 0.7f;
         private static readonly Color Unlit = new Color(0.66f, 0.68f, 0.74f);
         private static readonly Color Missing = new Color(0.12f, 0.15f, 0.21f);
         private static readonly Color Deep = new Color(0.10f, 0.30f, 0.38f);
@@ -36,7 +36,7 @@ namespace FishAndChill.World
         private LegendFish _shown;
         private bool _watched;
         private int _near = -1;
-        private float _nearFor;
+        private float _pulse;
 
         /// <summary>La légende du socle devant lequel on se tient (null : aucun).</summary>
         public LegendFish Near => _near >= 0 && _near < _legends.Length ? _legends[_near] : null;
@@ -73,24 +73,28 @@ namespace FishAndChill.World
                 _shown = null;
                 _swim.Vanish();
                 _beast.Hide();
-                _called = watched ? Greeter() : null;
+                _pulse = 0f;
+                _called = watched ? Array.Find(_legends, l => Beaten(l) && l.Id == _progress.Legends.Swimming) : null;
             }
 
             if (!watched) return;
             Vector2 feet = (Vector2)_lab.Visitor.position - (Vector2)transform.position;
             FindStand(feet);
-            // Devant les socles des bouts, la bête s'arrête plus au milieu : sa tête reste dans la baie.
-            CallBeast(Mathf.Clamp(feet.x - _glass.x, -MaxSide, MaxSide));
+            CallBeast();
             LightStands();
             MoveWater();
         }
 
-        /// <summary>Une légende vaincue, au hasard, accueille le joueur quand il entre.</summary>
-        private LegendFish Greeter()
+        /// <summary>Cette légende peut être appelée : vaincue, et pas déjà dans le bassin.</summary>
+        public bool CanCall(LegendFish legend) => Beaten(legend) && legend != _called;
+
+        /// <summary>Active l'artefact d'une légende : sa bête vient dans le bassin et y reste jusqu'à l'appel d'une autre.</summary>
+        public void Call(LegendFish legend)
         {
-            var beaten = new List<LegendFish>();
-            foreach (LegendFish legend in _legends) if (Beaten(legend)) beaten.Add(legend);
-            return beaten.Count == 0 ? null : beaten[Random.Range(0, beaten.Count)];
+            if (!CanCall(legend)) return;
+            _called = legend;
+            _pulse = PulseTime;
+            _progress.Legends.LetSwim(legend.Id);
         }
 
         private void FindStand(Vector2 feet)
@@ -101,13 +105,10 @@ namespace FishAndChill.World
                 for (int i = 0; i < _legends.Length; i++) if (Mathf.Abs(feet.x - LabBuilding.StandFoot(i).x) < 1.2f) near = i;
             }
 
-            _nearFor = near == _near ? _nearFor + Time.deltaTime : 0f;
             _near = near;
-            // Passer en courant devant un socle ne suffit pas.
-            if (near >= 0 && _nearFor > CallDelay) _called = Beaten(_legends[near]) ? _legends[near] : null;
         }
 
-        private void CallBeast(float watcher)
+        private void CallBeast()
         {
             if (_called != _shown)
             {
@@ -120,41 +121,46 @@ namespace FishAndChill.World
                     if (_shown != null)
                     {
                         _beast.Show(_shown.Rig);
-                        _swim.Arrive(watcher);
+                        _swim.Arrive();
                     }
                 }
             }
             else if (_shown != null && _swim.Leaving)
             {
-                _swim.Stay();   // revenu devant son socle avant qu'elle ait disparu
+                _swim.Stay();   // rappelée avant d'avoir disparu
             }
 
             if (_shown == null) return;
-            _swim.Step(Time.deltaTime, watcher);
+            _swim.Step(Time.deltaTime);
             _beast.Step(Time.deltaTime, _swim.Effort, _swim.Gape);
-            float far = _swim.Far, t = Time.time, size = 1f - 0.35f * far;
+            float far = _swim.Far, t = Time.time, size = _swim.Size;
             _beast.transform.localPosition = new Vector3(_glass.x + _swim.X, _glass.y + _swim.Height + Mathf.Sin(t * 1.1f) * 0.18f, 0f);
             _beast.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(t * 0.6f) * 1.2f);
             // Retournée par l'échelle et non par flipX : son pivot n'est pas au milieu de l'image.
             _beast.transform.localScale = new Vector3(size * _swim.Direction, size, 1f);
-            Color tint = Color.Lerp(Color.white, Deep, far);
-            tint.a = 1f - far * far;
+            Color tint = Color.Lerp(Color.white, Deep, far * 0.95f);
+            tint.a = 1f - Mathf.InverseLerp(ChasmSwim.Farthest, 1f, far);
             _beast.Renderer.color = tint;
         }
 
         private void LightStands()
         {
+            _pulse = Mathf.Max(0f, _pulse - Time.deltaTime);
+            float burst = _pulse / PulseTime;
             for (int i = 0; i < _artifacts.Length; i++)
             {
                 LegendFish legend = i < _legends.Length ? _legends[i] : null;
                 bool beaten = Beaten(legend), lit = beaten && legend == _called;
-                _light[i] = Mathf.MoveTowards(_light[i], lit ? 1f : 0f, Time.deltaTime * 3f);
+                // Allumé : activé. À demi : on est devant, on peut l'activer.
+                _light[i] = Mathf.MoveTowards(_light[i], lit ? 1f : beaten && i == _near ? 0.3f : 0f, Time.deltaTime * 3f);
                 _artifacts[i].sprite = legend == null ? null : legend.Artifact;
                 _artifacts[i].color = beaten ? Color.Lerp(Unlit, Color.white, _light[i]) : Missing;
                 _artifacts[i].transform.localPosition = new Vector3(0f, ArtifactHeight + _light[i] * (0.08f + 0.05f * Mathf.Sin(Time.time * 2.6f)), 0f);
                 Color glow = _glows[i].color;
                 glow.a = _light[i] * (0.8f + 0.2f * Mathf.Sin(Time.time * 3f));
                 _glows[i].color = glow;
+                _glows[i].transform.localScale = Vector3.one * (lit ? 1f + 0.9f * burst : 1f);
+                _artifacts[i].transform.localScale = Vector3.one * (lit ? 1f + 0.25f * burst : 1f);
             }
         }
 

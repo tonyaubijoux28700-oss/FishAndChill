@@ -429,14 +429,20 @@ namespace FishAndChill.World
 
             if (UpdateChasmDoors())
             {
-                // Dans le Gouffre : seule la plaque du socle devant soi s'affiche.
+                // Dans le Gouffre : la plaque du socle devant soi, et E active son artefact.
                 Collection.LegendFish near = _chasm != null && InChasm ? _chasm.Near : null;
                 PlayerAtDesk = false;
-                PlayerAtPedestal = false;
+                PlayerAtPedestal = near != null && _chasm.Beaten(near);   // E ne doit pas ouvrir le sac
+                if (near != null && _chasm.CanCall(near) && InteractInput.PressedThisFrame())
+                {
+                    _chasm.Call(near);
+                    if (FollowCamera != null) FollowCamera.Shake(0.12f, 0.6f);
+                }
+
                 if (_prompt != null)
                 {
                     _prompt.gameObject.SetActive(near != null);
-                    if (near != null) _prompt.text = PlaqueText(near, _chasm.Beaten(near));
+                    if (near != null) _prompt.text = _chasm.CanCall(near) ? $"E : activer l'artefact   •   {near.Title}" : PlaqueText(near, _chasm.Beaten(near));
                 }
 
                 return;

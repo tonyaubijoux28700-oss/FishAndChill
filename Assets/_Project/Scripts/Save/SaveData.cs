@@ -159,6 +159,9 @@ namespace FishAndChill.Save
         /// <summary>Dernier artefact assemblé, celui qui trône sur le socle du laboratoire (vide : ancienne sauvegarde).</summary>
         public string LastArtifact;
 
+        /// <summary>La légende vaincue appelée dans le Gouffre, sous le laboratoire (vide : aucune).</summary>
+        public string SwimmingLegend;
+
         /// <summary>Prénom et apparence du pêcheur (ancienne sauvegarde : le pêcheur d'origine, sans prénom).</summary>
         public Player.CharacterLook Look = new Player.CharacterLook();
     }
