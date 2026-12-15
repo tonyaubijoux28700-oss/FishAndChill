@@ -30,6 +30,9 @@ namespace FishAndChill.UI
         private const float TraySpacing = 140f;
         private const float FlightSeconds = 0.75f;
 
+        /// <summary>Fiches par colonne dans la liste de gauche ; Gauche / Droite passent d'une colonne à l'autre.</summary>
+        private const int RowsPerColumn = 5;
+
         private UiSkin _skin;
         private PlayerProgress _progress;
         private IReadOnlyList<LegendFish> _legends;
@@ -324,6 +327,23 @@ namespace FishAndChill.UI
                 _completeAge = -1f;
                 Refresh();
             }
+
+            int side = HorizontalPressed() * RowsPerColumn;
+            if (side != 0 && _flyingIndex < 0 && _selected + side >= 0 && _selected + side < _legends.Count)
+            {
+                _selected += side;
+                _completeAge = -1f;
+                Refresh();
+            }
+        }
+
+        private static int HorizontalPressed()
+        {
+            Keyboard k = Keyboard.current;
+            Gamepad g = Gamepad.current;
+            bool left = (k != null && (k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame)) || (g != null && g.dpad.left.wasPressedThisFrame);
+            bool right = (k != null && (k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame)) || (g != null && g.dpad.right.wasPressedThisFrame);
+            return left ? -1 : right ? 1 : 0;
         }
 
         private static int VerticalPressed()
@@ -554,7 +574,7 @@ namespace FishAndChill.UI
                 }
             }
 
-            _help.text = (_legends.Count > 1 ? "Haut / Bas : artefact   •   " : string.Empty)
+            _help.text = (_legends.Count > RowsPerColumn ? "Haut / Bas / Gauche / Droite : artefact   •   " : _legends.Count > 1 ? "Haut / Bas : artefact   •   " : string.Empty)
                 + (inHand > 0 && !complete ? "Espace : poser   •   " : string.Empty)
                 + (state == LegendState.Complete ? "Espace : réveiller le gardien   •   " : string.Empty) + "E ou Échap : fermer";
         }
@@ -610,17 +630,17 @@ namespace FishAndChill.UI
                     ? UiFactory.Plain(_panel, $"Légende {i + 1}", Color.white)
                     : UiFactory.Sliced(_panel, $"Légende {i + 1}", _skin != null ? _skin.Slot : null, _skin != null ? Color.white : new Color(0.12f, 0.2f, 0.27f));
                 if (cards) frame.sprite = _look.Card;
-                // Jusqu'à 5 fiches à pleine taille ; au-delà, elles rapetissent pour tenir dans la colonne.
-                float step = Mathf.Min(128f, 640f / Mathf.Max(1, _legends.Count));
-                UiFactory.Center(frame.rectTransform, new Vector2(-560f, 270f - i * step - (128f - step) * 0.5f), new Vector2(332f, 116f));
-                frame.rectTransform.localScale = Vector3.one * (step / 128f);
+                // Deux colonnes de cinq fiches, entre le bord de l'établi et la dalle.
+                UiFactory.Center(frame.rectTransform, new Vector2(-601f + i / RowsPerColumn * 263f, 286f - i % RowsPerColumn * 104f), new Vector2(256f, 96f));
                 Image icon = UiFactory.Plain(frame.rectTransform, "Icône", Color.white);
                 icon.preserveAspect = true;
-                UiFactory.Center(icon.rectTransform, new Vector2(-112f, -4f), new Vector2(66f, 88f));
-                Text name = UiFactory.Label(frame.rectTransform, "Nom", 24, TextAnchor.MiddleLeft, cards ? CardInk : Color.white, shadow: !cards);
-                UiFactory.Center(name.rectTransform, new Vector2(40f, 18f), new Vector2(230f, 34f));
-                Text detail = UiFactory.Label(frame.rectTransform, "Détail", 19, TextAnchor.MiddleLeft, cards ? CardSoft : Muted, shadow: !cards);
-                UiFactory.Center(detail.rectTransform, new Vector2(40f, -18f), new Vector2(230f, 30f));
+                UiFactory.Center(icon.rectTransform, new Vector2(-88f, -2f), new Vector2(57f, 76f));
+                Text name = UiFactory.Label(frame.rectTransform, "Nom", 23, TextAnchor.MiddleLeft, cards ? CardInk : Color.white, shadow: !cards);
+                name.horizontalOverflow = HorizontalWrapMode.Wrap;   // un nom long passe sur deux lignes
+                name.lineSpacing = 0.8f;
+                UiFactory.Center(name.rectTransform, new Vector2(34f, 13f), new Vector2(172f, 54f));
+                Text detail = UiFactory.Label(frame.rectTransform, "Détail", 20, TextAnchor.MiddleLeft, cards ? CardSoft : Muted, shadow: !cards);
+                UiFactory.Center(detail.rectTransform, new Vector2(34f, -27f), new Vector2(172f, 26f));
                 _rows.Add(new RowView { Frame = frame, Icon = icon, Name = name, Detail = detail });
             }
 

@@ -417,7 +417,7 @@ namespace FishAndChill.UI
 
             for (int i = n; i < _slots.Count; i++) _slots[i].Root.gameObject.SetActive(false);
 
-            _header.text = $"Reliques des légendes   {beaten} / {n} vaincue{(beaten > 1 ? "s" : string.Empty)}";
+            _header.text = $"Légendes vaincues : {beaten} / {n}";
             if (n > 0) FillLabel(shown[_selected]);
         }
 

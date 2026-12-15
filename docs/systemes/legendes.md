@@ -129,7 +129,7 @@
   en croissant, yeux, perle et photophores lumineux). Artefact **Lanterne de corail** (`Editor/CoralLanternArt` : cage de corail violet à cornes, grand oeil d'or, quatre petits yeux autour). Combat : rush (« Ses mille yeux s'ouvrent dans la nuit ! »),
   nerveux (« Ses yeux clignent, il se tord comme un ruban ! »), lourd (« Il plonge vers les abysses de l'atoll ! »),
   le plus dur jusqu'ici, 1500 pièces. Remous « Remous légendaire de l'atoll » dans la région 5. Tube n° 5 de la salle des
-  spécimens. La liste de l'atelier des artefacts rapetisse ses fiches au-delà de 5 légendes.
+  spécimens. La liste de l'atelier des artefacts tient en deux colonnes de 5 fiches (`RowsPerColumn`, Gauche / Droite change de colonne).
 - **Sixième légende : la Guêpe de mer**, méduse-boîte (cuboméduse) géante de 600 cm de la **Grande Barrière**, d'après *Chironex fleckeri*,
   l'animal le plus venimeux de ces eaux (espèce de base le mérou géant, jamais comparée sur la carte de victoire). Elle a remplacé le
   Moha-moha, tortue au long cou, à la demande du propriétaire (une tortue redessinée a été refusée) ; elle garde son identifiant
