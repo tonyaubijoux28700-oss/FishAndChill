@@ -650,7 +650,7 @@ namespace FishAndChill.Fishing
             if (legend.Rig != null) LegendFight.Hold(LegendSurgeMath.Seconds);
             Challenge = LegendFight.Challenge;
             _shownPhase = 0;
-            StartPhase(FishingState.Reeling, 0f, $"{legend.Title} est ferré ! {phases[0].Cry}");
+            StartPhase(FishingState.Reeling, 0f, $"{legend.Title} est {legend.Agree("ferré")} ! {phases[0].Cry}");
             LegendPhaseStarted?.Invoke(0);
         }
 
@@ -695,7 +695,7 @@ namespace FishAndChill.Fishing
             }
 
             StartPhase(FishingState.Result, _catchResultSeconds * 1.5f,
-                $"{legend.Title} est sorti de l'eau ! {legend.SizeCm:0} cm — la légende de « {legend.Zone?.DisplayName} » est vaincue. +{coins} pièces");
+                $"{legend.Title} est {legend.Agree("sorti")} de l'eau ! {legend.SizeCm:0} cm — la légende de « {legend.Zone?.DisplayName} » est vaincue. +{coins} pièces");
             LegendBeaten?.Invoke(legend, coins);
         }
 
@@ -706,8 +706,8 @@ namespace FishAndChill.Fishing
             int phase = LegendFight.Phase;
             LegendFight = null;
             Finish(reason == QteFailReason.LineBroke
-                ? $"Crac ! {legend.Title} a cassé la ligne (phase {phase + 1}). Il retourne dans le remous… retente ta chance !"
-                : $"{legend.Title} s'est dégagé (phase {phase + 1}). Il tourne encore dans le remous : retente ta chance !");
+                ? $"Crac ! {legend.Title} a cassé la ligne (phase {phase + 1}). {legend.He()} retourne dans le remous… retente ta chance !"
+                : $"{legend.Title} s'est {legend.Agree("dégagé")} (phase {phase + 1}). {legend.He()} tourne encore dans le remous : retente ta chance !");
         }
 
         /// <summary>Pour les essais hors jeu : gagne la phase en cours du combat de légende d'un coup.</summary>

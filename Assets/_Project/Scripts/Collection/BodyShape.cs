@@ -27,8 +27,8 @@ namespace FishAndChill.Collection
         /// <summary>Démon aux mille yeux (Rannamaari) : long corps de barracuda, couronne de cornes, perle lumineuse devant la gueule, photophores le long des flancs.</summary>
         Rannamaari,
 
-        /// <summary>Tortue géante au long cou (Moha-moha) : carapace ovale couverte de corail, long cou, quatre nageoires qui pagaient, queue en nageoire, yeux qui luisent.</summary>
-        MohaMoha,
+        /// <summary>Cuboméduse géante (Guêpe de mer) : cloche carrée qui se contracte, quatre gerbes de tentacules qui traînent, gonades et yeux qui luisent.</summary>
+        SeaWasp,
 
         /// <summary>Requin scie (le Naufrageur) : corps de requin fuselé, longue scie dentée devant, côtes à nu, orbites qui luisent.</summary>
         BoneSawShark,
@@ -42,9 +42,6 @@ namespace FishAndChill.Collection
         /// <summary>Raie : disque plat aux ailes qui battent lentement, longue queue fine.</summary>
         Ray,
         Dragon,
-
-        /// <summary>Cuboméduse géante (Guêpe de mer) : cloche carrée qui se contracte, quatre gerbes de tentacules qui traînent, gonades et yeux qui luisent.</summary>
-        SeaWasp,
 
         /// <summary>Requin dormeur (Skalugsuak) : gros corps en cigare au museau rond, petites nageoires, coeur qui luit dans le dos.</summary>
         SleeperShark,

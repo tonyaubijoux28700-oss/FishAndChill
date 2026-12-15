@@ -447,7 +447,7 @@ namespace FishAndChill.Editor
             BuildLegendSpot(mapObject.transform, "Remous légendaire du fleuve", worldMap, 2, amazonDock.Area);   // Ipupiara
             BuildLegendSpot(mapObject.transform, "Remous légendaire de la baie", worldMap, 3, japanDock.Area);   // Isonade
             BuildLegendSpot(mapObject.transform, "Remous légendaire de l'atoll", worldMap, 5, atollDock.Area);   // Rannamaari
-            BuildLegendSpot(mapObject.transform, "Remous légendaire du récif", worldMap, 4, reefDock.Area);   // Moha-moha
+            BuildLegendSpot(mapObject.transform, "Remous légendaire du récif", worldMap, 4, reefDock.Area);   // la Guêpe de mer
             BuildLegendSpot(mapObject.transform, "Remous légendaire de la Côte des Squelettes", worldMap, 6, skeletonDock.Area);   // le Naufrageur
             BuildLegendSpot(mapObject.transform, "Remous légendaire du fjord", worldMap, 7, fjordDock.Area);   // Kraken
             BuildLegendSpot(mapObject.transform, "Remous légendaire de la baie d'Ha Long", worldMap, 8, haLongDock.Area);   // Long Vuong

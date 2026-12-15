@@ -134,22 +134,19 @@
   nerveux (« Ses yeux clignent, il se tord comme un ruban ! »), lourd (« Il plonge vers les abysses de l'atoll ! »),
   le plus dur jusqu'ici, 1500 pièces. Remous « Remous légendaire de l'atoll » dans la région 5. Tube n° 5 de la salle des
   spécimens. La liste de l'atelier des artefacts rapetisse ses fiches au-delà de 5 légendes.
-- **Sixième légende : le Moha-moha**, tortue géante au long cou de 600 cm de la **Grande Barrière** (espèce de base le
-  mérou géant ; monstre marin aperçu en 1890 près de l'île Fraser, dans le Queensland, décrit comme une immense tortue au
-  long cou et à queue de poisson). Choisi parmi trois esquisses (tortue de corail, ancêtre des profondeurs, épave
-  vivante), puis redessiné en **vraie tortue marine envahie par le récif** à la demande du propriétaire. Dessin
-  `Editor/MohaMohaArt` → `Art/Legendes/MohaMoha.png` (de profil : carapace en goutte et en dôme aux vraies plaques avec
-  anneaux de croissance, couverte de croûtes d'algues roses en relief, cerveaux de Neptune, coraux cornes de cerf aux
-  pointes mauves, deux gorgones rouges en éventail, éponges en tubes et anémones ; corail jusque sur la nageoire avant et
-  le crâne ; petits poissons du récif autour ; tête écailleuse, gros œil sous une paupière lourde, bec dentelé, cou ridé
-  allongé, grandes nageoires à écailles et griffe, queue charnue finie en nageoire). Silhouette sous l'eau
-  `BodyShape.MohaMoha` (`FishShadowSprites.MohaMoha` : carapace ovale bosselée, long cou qui ondule, tête aux yeux qui
-  luisent, nageoires avant qui pagaient, palettes arrière, queue). Artefact **Bouclier d'écaille**
-  (`Editor/ShellShieldArt`, 48×64 : bouclier ovale en écaille blonde et brune, gravé d'une tortue au long cou et de
-  vagues, cerclé d'une corde tressée, une branche de corail poussée sur le bord ; 4 quartiers dentelés). Combat : lourd
-  (« Il tire de tout son poids vers le fond ! »), rush (« Il fonce le long du récif ! »), nerveux (« Il secoue son long
-  cou dans tous les sens ! »), le plus dur jusqu'ici, 1800 pièces. Remous « Remous légendaire du récif » dans la région 4.
-  Tube n° 6 de la salle des spécimens.
+- **Sixième légende : la Guêpe de mer**, méduse-boîte (cuboméduse) géante de 600 cm de la **Grande Barrière**, d'après *Chironex fleckeri*,
+  l'animal le plus venimeux de ces eaux (espèce de base le mérou géant, jamais comparée sur la carte de victoire). Elle a remplacé le
+  Moha-moha, tortue au long cou, à la demande du propriétaire (une tortue redessinée a été refusée) ; elle garde son identifiant
+  `moha-moha` pour que les sauvegardes suivent. Dessin `Editor/SeaWaspArt` (470×290) → `Art/Legendes/GuepeDeMer.png` et ses pièces
+  animées : elle nage cloche en avant, cloche carrée de verre bleuté où luisent par transparence les gonades violettes (`BeastMove.Spark`)
+  et l'estomac rose, deux grappes d'yeux dorés dans leurs niches, une palette à chaque coin d'où traînent des tentacules annelés. Sa cloche se
+  serre vite et se rouvre lentement, et la poussée descend les tentacules (`BodyWave.Pulse`, `Mouth`, `Axis` dans `BeastPainter`).
+  Silhouette sous l'eau `BodyShape.SeaWasp` (cloche qui se contracte, gonades et yeux qui luisent, gerbes de tentacules). Artefact
+  **Perle de verre** (`Editor/GlassPearlArt`, 48×64 : perle où dort un oeil de méduse, griffe d'argent, filaments de verre perlés ;
+  4 fragments : la griffe, deux moitiés de la perle, les filaments). Combat : lourd (« Elle serre sa cloche et plonge au fond ! »), rush
+  (« Elle file, ses filaments à la traîne ! »), nerveux (« Ses tentacules fouettent l'eau partout ! »), 1800 pièces. Remous
+  « Remous légendaire du récif » dans la région 4. Tube n° 6 de la salle des spécimens, debout, tentacules pendants. Première légende au
+  féminin : les messages s'accordent par `Collection/LegendGrammar` (titre en « La … »).
 - **Septième légende : Le Naufrageur**, requin scie de 750 cm de la **Côte des Squelettes** (espèce de base le grand requin
   blanc ; créature inventée, morte depuis longtemps, qui s'est rebâti un corps avec les navires coulés et les attire avec une
   fausse lumière, comme les naufrageurs des légendes de marins). Il a remplacé le Spectre des épaves et garde son identifiant
@@ -211,7 +208,7 @@
 
 ## Légendes animées
 
-Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan, Ipupiara, Skalugsuak, Le Naufrageur et Rannamaari faits le 2026-12-14). Une légende redessinée est découpée en pièces
+Refonte des dessins en cours, une légende à la fois (Tuna, le Kraken, Bramafan, Ipupiara, Skalugsuak, Le Naufrageur, Rannamaari et la Guêpe de mer faits ; restent l'Isonade et Long Vuong). Une légende redessinée est découpée en pièces
 comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/Legendes/<Nom>_Pieces.png` et
 `Data/Legendes/<Nom>_Mouvement.asset`) et sa fiche a un `Rig`. Alors :
 
@@ -222,7 +219,8 @@ comme les bêtes préhistoriques (`BeastCutter`, `BeastRigSetup.Save` → `Art/L
   pour Ipupiara, coup de crocs : écran rouge et deux griffures qui saignent, `FangSlashes` ; pour Skalugsuak, givre qui
   gagne l'écran depuis les bords puis éclate en morceaux, `FrostScreen` ; pour Le Naufrageur, brouillard où
   approche la lueur de sa lanterne, déchiré d'un coup de scie, `FogBank` ; pour Rannamaari,
-  nuit où des dizaines d'yeux s'ouvrent deux par deux puis se ferment d'un coup, `WakingEyes` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
+  nuit où des dizaines d'yeux s'ouvrent deux par deux puis se ferment d'un coup, `WakingEyes` ; pour la Guêpe de mer, filaments
+  annelés qui s'abattent du haut de l'écran, s'arrachent et laissent des brûlures rouges, `StingingStrands` ; toutes ces images sont des `ISurgePicture`), son cri écrit à l'opposé de la jauge, puis
   replonge. La jauge attend (`LegendFight.Hold`). Sans `Rig`, le cri s'affiche au-dessus de la jauge comme avant.
 - Elle nage sur la **carte de victoire**, et sa carte à collectionner a un dessin réduit (`Art/UI/Cartes/Legendes/`).
 - `UI/BeastImage` la redessine dans une tâche à part (trop grande pour être repeinte entre deux images).

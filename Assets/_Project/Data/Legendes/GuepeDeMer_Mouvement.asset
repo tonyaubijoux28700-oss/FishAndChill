@@ -1,0 +1,343 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: GuepeDeMer_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 56190204125ad0f4aa6e6f587dfb5c8a, type: 3}
+  _parts:
+  - Name: Tentacules du bas 1
+    Area:
+      x: 9
+      y: 15
+      width: 261
+      height: 59
+    Move: 1
+    Pivot: {x: 296, y: 72}
+    Amount: 7
+    Rate: 1
+    Phase: 3.8
+    Flex: 0.8
+    Lag: 2.6
+    Length: 290
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Tentacules du bas 2
+    Area:
+      x: 0
+      y: 24
+      width: 269
+      height: 59
+    Move: 1
+    Pivot: {x: 296, y: 72}
+    Amount: 7
+    Rate: 1
+    Phase: 6.1
+    Flex: 0.8
+    Lag: 2.6
+    Length: 290
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Palette du bas
+    Area:
+      x: 261
+      y: 55
+      width: 37
+      height: 25
+    Move: 1
+    Pivot: {x: 296, y: 72}
+    Amount: 7
+    Rate: 1
+    Phase: 3.8
+    Flex: 0.8
+    Lag: 2.6
+    Length: 290
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Tentacules du milieu 1
+    Area:
+      x: 10
+      y: 126
+      width: 258
+      height: 61
+    Move: 1
+    Pivot: {x: 294, y: 158}
+    Amount: 7
+    Rate: 1
+    Phase: 1.9
+    Flex: 0.8
+    Lag: 2.6
+    Length: 290
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Tentacules du milieu 2
+    Area:
+      x: 12
+      y: 138
+      width: 255
+      height: 52
+    Move: 1
+    Pivot: {x: 294, y: 158}
+    Amount: 7
+    Rate: 1
+    Phase: 4.2
+    Flex: 0.8
+    Lag: 2.6
+    Length: 290
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Palette du milieu
+    Area:
+      x: 260
+      y: 150
+      width: 35
+      height: 16
+    Move: 1
+    Pivot: {x: 294, y: 158}
+    Amount: 7
+    Rate: 1
+    Phase: 1.9
+    Flex: 0.8
+    Lag: 2.6
+    Length: 290
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Tentacules du haut 1
+    Area:
+      x: 0
+      y: 223
+      width: 270
+      height: 51
+    Move: 1
+    Pivot: {x: 296, y: 228}
+    Amount: 7
+    Rate: 1
+    Phase: 0
+    Flex: 0.8
+    Lag: 2.6
+    Length: 290
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Tentacules du haut 2
+    Area:
+      x: 0
+      y: 229
+      width: 269
+      height: 59
+    Move: 1
+    Pivot: {x: 296, y: 228}
+    Amount: 7
+    Rate: 1
+    Phase: 2.3
+    Flex: 0.8
+    Lag: 2.6
+    Length: 290
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Palette du haut
+    Area:
+      x: 261
+      y: 221
+      width: 37
+      height: 26
+    Move: 1
+    Pivot: {x: 296, y: 228}
+    Amount: 7
+    Rate: 1
+    Phase: 0
+    Flex: 0.8
+    Lag: 2.6
+    Length: 290
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Voile
+    Area:
+      x: 284
+      y: 74
+      width: 9
+      height: 153
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Cloche
+    Area:
+      x: 290
+      y: 70
+      width: 163
+      height: 161
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Lueur
+    Area:
+      x: 336
+      y: 108
+      width: 81
+      height: 97
+    Move: 6
+    Pivot: {x: 380, y: 158}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0.55
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Petit oeil
+    Area:
+      x: 309
+      y: 103
+      width: 21
+      height: 19
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Oeil
+    Area:
+      x: 307
+      y: 186
+      width: 24
+      height: 21
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Pupille
+    Area:
+      x: 316
+      y: 192
+      width: 9
+      height: 9
+    Move: 4
+    Pivot: {x: 320, y: 196}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 313
+      y: 189
+      width: 15
+      height: 15
+    Move: 5
+    Pivot: {x: 320, y: 196}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  _places:
+  - {x: 0, y: 161}
+  - {x: 0, y: 220}
+  - {x: 307, y: 390}
+  - {x: 253, y: 0}
+  - {x: 0, y: 338}
+  - {x: 389, y: 390}
+  - {x: 0, y: 390}
+  - {x: 0, y: 279}
+  - {x: 270, y: 390}
+  - {x: 163, y: 0}
+  - {x: 0, y: 0}
+  - {x: 172, y: 0}
+  - {x: 368, y: 390}
+  - {x: 344, y: 390}
+  - {x: 439, y: 390}
+  - {x: 424, y: 390}
+  _size: {x: 470, y: 290}
+  _frame:
+    x: 0
+    y: 14
+    width: 454
+    height: 275
+  _wave:
+    Center: 390
+    Tail: 7
+    Head: 1
+    Lag: 2.4
+    Squeeze: 0
+    Coil: 0
+    Period: 0
+    Axis: 150
+    Phase: 0
+    Girth: 0
+    Pulse: 0.17
+    Mouth: 290
+  _ink: {r: 0.015686275, g: 0.039215688, b: 0.07058824, a: 1}
+  _inkForce: 0.5
+  _young: []

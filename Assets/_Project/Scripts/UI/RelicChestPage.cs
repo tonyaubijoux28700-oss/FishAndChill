@@ -516,14 +516,14 @@ namespace FishAndChill.UI
             switch (state)
             {
                 case LegendState.Beaten:
-                    _status.text = $"{legend.Title} vaincu, {legend.SizeCm:0} cm";
+                    _status.text = $"{legend.Title} {legend.Agree("vaincu")}, {legend.SizeCm:0} cm";
                     _status.color = Gold;
                     _hint.text = "Une légende de plus à ton palmarès !";
                     break;
                 case LegendState.Summoned:
-                    _status.text = $"{legend.Title} est réveillé !";
+                    _status.text = $"{legend.Title} est {legend.Agree("réveillé")} !";
                     _status.color = Title;
-                    _hint.text = "Il t'attend au remous légendaire : le point doré sur ta carte.";
+                    _hint.text = $"{legend.He()} t'attend au remous légendaire : le point doré sur ta carte.";
                     break;
                 case LegendState.Complete:
                     _status.text = "Artefact complet";

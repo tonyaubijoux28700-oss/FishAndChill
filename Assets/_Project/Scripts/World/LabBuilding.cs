@@ -738,7 +738,7 @@ namespace FishAndChill.World
                 {
                     return new[]
                     {
-                        $"{legend.Title} est réveillé ! Mes instruments s'affolent depuis ce matin.",
+                        $"{legend.Title} est {Collection.LegendGrammar.Agree(legend, "réveillé")} ! Mes instruments s'affolent depuis ce matin.",
                         $"Cherche un grand remous sombre du côté de « {ZoneName(legend)} » : il est marqué en or sur ta carte.",
                         "Lance en plein dedans. Et surtout… ne lâche rien.",
                     };

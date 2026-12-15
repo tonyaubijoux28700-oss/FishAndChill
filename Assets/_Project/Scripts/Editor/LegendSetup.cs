@@ -71,7 +71,7 @@ namespace FishAndChill.Editor
                 new LegendPhase(FightStyle.Nervous, new QteDifficulty(1.55f, 0.17f, 4, 2), "Il décharge toute son électricité !"),
             }, 600);
             EditorUtility.SetDirty(tuna);
-            return new[] { tuna, Bramafan(ppu, pivot), Ipupiara(ppu, pivot), Isonade(ppu, pivot), Rannamaari(ppu, pivot), MohaMoha(ppu, pivot), Wrecker(ppu, pivot), Kraken(ppu, pivot), LongVuong(ppu, pivot), Skalugsuak(ppu, pivot) };
+            return new[] { tuna, Bramafan(ppu, pivot), Ipupiara(ppu, pivot), Isonade(ppu, pivot), Rannamaari(ppu, pivot), SeaWasp(ppu, pivot), Wrecker(ppu, pivot), Kraken(ppu, pivot), LongVuong(ppu, pivot), Skalugsuak(ppu, pivot) };
         }
 
         /// <summary>
@@ -247,45 +247,45 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
-        /// Le Moha-moha, tortue géante de la Grande Barrière (espèce de base : le mérou géant). Aperçu en 1890 près de
-        /// l'île Fraser, dans le Queensland : une immense tortue au long cou et à queue de poisson. Ici, une vraie tortue
-        /// marine géante envahie par le récif. Artefact : le Bouclier d'écaille, en 4 fragments.
+        /// La Guêpe de mer, méduse-boîte géante de la Grande Barrière (espèce de base : le mérou géant), d'après Chironex fleckeri,
+        /// l'animal le plus venimeux de ces eaux. Elle a remplacé le Moha-moha, tortue au long cou, et garde son identifiant pour que les
+        /// sauvegardes suivent. Artefact : la Perle de verre, en 4 fragments.
         /// </summary>
-        private static LegendFish MohaMoha(int ppu, Vector2 pivot)
+        private static LegendFish SeaWasp(int ppu, Vector2 pivot)
         {
-            Sprite shield = PixelArt.Save($"{ArtFolder}/Bouclier_Ecaille.png", ShellShieldArt.Shield(), ppu, pivot);
-            Sprite silhouette = PixelArt.Save($"{ArtFolder}/Bouclier_Ecaille_Silhouette.png", ShellShieldArt.Silhouette(), ppu, pivot);
-            var fragments = new Sprite[ShellShieldArt.Fragments];
-            var centers = new Vector2[ShellShieldArt.Fragments];
+            Sprite pearl = PixelArt.Save($"{ArtFolder}/Perle_Verre.png", GlassPearlArt.Pearl(), ppu, pivot);
+            Sprite silhouette = PixelArt.Save($"{ArtFolder}/Perle_Verre_Silhouette.png", GlassPearlArt.Silhouette(), ppu, pivot);
+            var fragments = new Sprite[GlassPearlArt.Fragments];
+            var centers = new Vector2[GlassPearlArt.Fragments];
             for (int i = 0; i < fragments.Length; i++)
             {
-                fragments[i] = PixelArt.Save($"{ArtFolder}/Bouclier_Ecaille_Fragment_{i + 1}.png", ShellShieldArt.Piece(i), ppu, pivot);
-                centers[i] = ShellShieldArt.PieceCenter(i);
+                fragments[i] = PixelArt.Save($"{ArtFolder}/Perle_Verre_Fragment_{i + 1}.png", GlassPearlArt.Piece(i), ppu, pivot);
+                centers[i] = GlassPearlArt.PieceCenter(i);
             }
 
             var species = FindSpecies("epinephelus-lanceolatus", "Assets/_Project/Data/Species/EpinephelusLanceolatus.asset");
             var zone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/GrandeBarriere.asset");
-            LegendFish mohaMoha = LoadOrCreate(Folder + "/MohaMoha.asset");
-            mohaMoha.Configure("moha-moha", "Moha-moha", species, zone, 600f, "Bouclier d'écaille", ShellShieldArt.Fragments,
-                FragmentRules.DefaultChance, shield, fragments, centers, silhouette, new[]
+            LegendFish wasp = LoadOrCreate(Folder + "/GuepeDeMer.asset");
+            wasp.Configure("moha-moha", "La Guêpe de mer", species, zone, 600f, "Perle de verre", GlassPearlArt.Fragments,
+                FragmentRules.DefaultChance, pearl, fragments, centers, silhouette, new[]
                 {
-                    "Le haut d'un bouclier en écaille blonde, bordé d'une corde tressée. Il sent encore la mer.",
-                    "Un morceau gravé : une tortue au cou très long, bien plus long que celui d'une vraie tortue.",
-                    "Le bas du bouclier, avec des vagues gravées. Une branche de corail y a poussé toute seule.",
-                    "Un éclat du bord, poli par le sable. Gravé dessous : « Il dort sous le récif depuis 1890 ».",
+                    "Une griffe d'argent terni et son anneau. Le métal est piqué de petits trous, comme brûlé.",
+                    "Une moitié de perle, froide et lisse. La moitié d'un oeil doré y dort sous sa paupière.",
+                    "L'autre moitié de l'oeil. Tourne-la vers la mer : tu jurerais que la pupille a bougé.",
+                    "Des filaments de verre, fins comme des cheveux. Ils tintent, et tes doigts picotent longtemps après.",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/MohaMoha.png", MohaMohaArt.Draw(), ppu, pivot);
-            mohaMoha.ConfigureLook("Tortue géante au long cou", art, BodyShape.MohaMoha);
-            // Le combat : il tire de tout son poids vers le fond, longe le récif à toute allure, puis secoue son long cou
-            // dans tous les sens. Le plus dur jusqu'ici.
-            mohaMoha.ConfigureFight(new[]
+            Sprite art = PixelArt.Save($"{ArtFolder}/GuepeDeMer.png", NurseryArt.Trim(SeaWaspArt.Draw()), ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(SeaWaspArt.Animated(), SeaWaspArt.Draw(), $"{ArtFolder}/GuepeDeMer_Pieces.png", $"{Folder}/GuepeDeMer_Mouvement.asset", new YoungShape[0]);
+            wasp.ConfigureLook("Méduse-boîte géante", art, BodyShape.SeaWasp, rig, false, SurgeEffect.Sting);
+            // Le combat : elle pèse de toute sa cloche, file le long du récif par à-coups, puis fouette l'eau dans tous les sens.
+            wasp.ConfigureFight(new[]
             {
-                new LegendPhase(FightStyle.Heavy, new QteDifficulty(1.6f, 0.14f, 6, 2), "Il tire de tout son poids vers le fond !"),
-                new LegendPhase(FightStyle.Rusher, new QteDifficulty(1.85f, 0.13f, 6, 2), "Il fonce le long du récif !"),
-                new LegendPhase(FightStyle.Nervous, new QteDifficulty(2.1f, 0.12f, 6, 1), "Il secoue son long cou dans tous les sens !"),
+                new LegendPhase(FightStyle.Heavy, new QteDifficulty(1.6f, 0.14f, 6, 2), "Elle serre sa cloche et plonge au fond !"),
+                new LegendPhase(FightStyle.Rusher, new QteDifficulty(1.85f, 0.13f, 6, 2), "Elle file, ses filaments à la traîne !"),
+                new LegendPhase(FightStyle.Nervous, new QteDifficulty(2.1f, 0.12f, 6, 1), "Ses tentacules fouettent l'eau partout !"),
             }, 1800);
-            EditorUtility.SetDirty(mohaMoha);
-            return mohaMoha;
+            EditorUtility.SetDirty(wasp);
+            return wasp;
         }
 
         /// <summary>

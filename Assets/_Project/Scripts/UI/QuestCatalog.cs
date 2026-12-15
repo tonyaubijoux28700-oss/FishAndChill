@@ -40,13 +40,13 @@ namespace FishAndChill.UI
                     Picture = legend.Silhouette,
                     PictureTint = beaten ? new Color(1f, 0.84f, 0.4f) : new Color(0.78f, 0.82f, 0.88f),
                     Done = beaten,
-                    Note = beaten ? $"{legend.Title} : {legend.SizeCm:0} cm à ton palmarès." : awake ? "Il t'attend au remous légendaire : le point doré sur ta carte."
+                    Note = beaten ? $"{legend.Title} : {legend.SizeCm:0} cm à ton palmarès." : awake ? $"{legend.He()} t'attend au remous légendaire : le point doré sur ta carte."
                         : found == 0 ? $"Pêche du côté de « {(legend.Zone != null ? legend.Zone.DisplayName : "Mahana")} » : les morceaux remontent parfois au bout de la ligne." : null,
                 };
                 quest.Step($"Trouver les fragments   {found} / {total}", found >= total)
                     .Step($"Les poser sur le socle du laboratoire   {placed} / {total}", placed >= total)
                     .Step("Réveiller le gardien", awake, placed >= total)
-                    .Step($"Vaincre {legend.Title}", beaten, awake);
+                    .Step($"Vaincre {legend.Inside()}", beaten, awake);
                 list.Add(quest);
             }
 

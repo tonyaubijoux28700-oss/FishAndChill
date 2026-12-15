@@ -18,5 +18,7 @@ namespace FishAndChill.Collection
         Fog,
         /// <summary>L'écran plonge dans le noir et des dizaines d'yeux s'y ouvrent (Rannamaari).</summary>
         Eyes,
+        /// <summary>Des filaments brûlants s'abattent sur l'écran et y laissent leurs brûlures (la Guêpe de mer).</summary>
+        Sting,
     }
 }

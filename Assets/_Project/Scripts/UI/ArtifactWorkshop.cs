@@ -230,11 +230,11 @@ namespace FishAndChill.UI
                     if (legend != null && _progress.Legends.Summon(legend.Id))
                     {
                         string zone = legend.Zone != null ? legend.Zone.DisplayName : "sa zone";
-                        _banner.text = $"{legend.Title} s'est réveillé !";
+                        _banner.text = $"{legend.Title} s'est {legend.Agree("réveillé")} !";
                         _bannerAge = 0f;
                         Summoned?.Invoke(legend);
                         Refresh();
-                        _status.text = $"Il t'attend au remous de « {zone} ».";
+                        _status.text = $"{legend.He()} t'attend au remous de « {zone} ».";
                     }
                 }
 
@@ -530,8 +530,8 @@ namespace FishAndChill.UI
             string zoneName = selected.Zone != null ? selected.Zone.DisplayName : "sa zone";
             _status.color = complete ? Gold : Color.white;
             LegendState state = _progress.Legends.State(selected.Id);
-            _status.text = state == LegendState.Summoned ? $"{selected.Title} est réveillé ! Il t'attend au remous de « {zoneName} »."
-                : state == LegendState.Beaten ? $"{selected.Title} a été vaincu. L'artefact repose, apaisé."
+            _status.text = state == LegendState.Summoned ? $"{selected.Title} est {selected.Agree("réveillé")} ! {selected.He()} t'attend au remous de « {zoneName} »."
+                : state == LegendState.Beaten ? $"{selected.Title} a été {selected.Agree("vaincu")}. L'artefact repose, apaisé."
                 : complete ? "Artefact complet ! Espace : réveiller le gardien"
                 : !discovered ? $"Aucun fragment trouvé. Ils se pêchent du côté de « {zoneName} »."
                 : inHand > 0 ? $"{placed} / {selected.FragmentCount} posés — Espace : poser le fragment suivant"

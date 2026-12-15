@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4994546c4687664eb5edd8a7a9bb9e2, type: 3}
-  m_Name: MohaMoha
+  m_Name: GuepeDeMer
   m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.LegendFish
   _id: moha-moha
-  _title: Moha-moha
-  _kindName: "Tortue g\xE9ante au long cou"
+  _title: "La Gu\xEApe de mer"
+  _kindName: "M\xE9duse-bo\xEEte g\xE9ante"
   _art: {fileID: 21300000, guid: 0d01ff2a7791b6646a48796927cfe7b2, type: 3}
-  _rig: {fileID: 0}
-  _comparesToSpecies: 1
-  _surgeEffect: 0
+  _rig: {fileID: 11400000, guid: 51657c8b8bba219428bff3c66076eba6, type: 2}
+  _comparesToSpecies: 0
+  _surgeEffect: 8
   _shadowShape: 11
   _species: {fileID: 11400000, guid: 48b13a29e26720b43b34363048d6e37b, type: 2}
   _zone: {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}
@@ -30,23 +30,23 @@ MonoBehaviour:
       _zoneWidth: 0.14
       _requiredHits: 6
       _maxMisses: 2
-    _cry: Il tire de tout son poids vers le fond !
+    _cry: Elle serre sa cloche et plonge au fond !
   - _style: 3
     _difficulty:
       _cursorSpeed: 1.85
       _zoneWidth: 0.13
       _requiredHits: 6
       _maxMisses: 2
-    _cry: "Il fonce le long du r\xE9cif !"
+    _cry: "Elle file, ses filaments \xE0 la tra\xEEne !"
   - _style: 1
     _difficulty:
       _cursorSpeed: 2.1
       _zoneWidth: 0.12
       _requiredHits: 6
       _maxMisses: 1
-    _cry: Il secoue son long cou dans tous les sens !
+    _cry: Ses tentacules fouettent l'eau partout !
   _rewardCoins: 1800
-  _artifactName: "Bouclier d'\xE9caille"
+  _artifactName: Perle de verre
   _fragmentCount: 4
   _fragmentChance: 0.03
   _artifact: {fileID: 21300000, guid: b78a5e0bfb248ca4dabd3bd775a70666, type: 3}
@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2adf3d05712b1b44a86eaae6def1f413, type: 3}
   - {fileID: 21300000, guid: 684bd59856e13214eaa09e0b08a8290b, type: 3}
   _fragmentCenters:
-  - {x: 0.5104167, y: 0.71875}
-  - {x: 0.7395833, y: 0.484375}
-  - {x: 0.48958334, y: 0.28125}
-  - {x: 0.29166666, y: 0.515625}
+  - {x: 0.5, y: 0.8359375}
+  - {x: 0.34375, y: 0.515625}
+  - {x: 0.6666667, y: 0.515625}
+  - {x: 0.5, y: 0.1796875}
   _silhouette: {fileID: 21300000, guid: 45e016583d6619f42a1d2f6cfe2a4fde, type: 3}
   _fragmentLines:
-  - "Le haut d'un bouclier en \xE9caille blonde, bord\xE9 d'une corde tress\xE9e. Il sent encore la mer."
-  - "Un morceau grav\xE9 : une tortue au cou tr\xE8s long, bien plus long que celui d'une vraie tortue."
-  - "Le bas du bouclier, avec des vagues grav\xE9es. Une branche de corail y a pouss\xE9 toute seule."
-  - "Un \xE9clat du bord, poli par le sable. Grav\xE9 dessous : \xAB Il dort sous le r\xE9cif depuis 1890 \xBB."
+  - "Une griffe d'argent terni et son anneau. Le m\xE9tal est piqu\xE9 de petits trous, comme br\xFBl\xE9."
+  - "Une moiti\xE9 de perle, froide et lisse. La moiti\xE9 d'un oeil dor\xE9 y dort sous sa paupi\xE8re."
+  - "L'autre moiti\xE9 de l'oeil. Tourne-la vers la mer : tu jurerais que la pupille a boug\xE9."
+  - "Des filaments de verre, fins comme des cheveux. Ils tintent, et tes doigts picotent longtemps apr\xE8s."

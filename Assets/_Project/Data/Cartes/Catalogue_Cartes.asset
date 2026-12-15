@@ -2315,7 +2315,7 @@ MonoBehaviour:
     _zone: {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}
     _rarity: 5
     _beast: {fileID: 0}
-    _smallArt: {fileID: 0}
+    _smallArt: {fileID: 21300000, guid: d69fb3fa7cd365742bd31c1548de7d0e, type: 3}
   - _id: legende-rannamaari
     _species: {fileID: 0}
     _legend: {fileID: 11400000, guid: e6068468ab871694297448fc0948ab7e, type: 2}
