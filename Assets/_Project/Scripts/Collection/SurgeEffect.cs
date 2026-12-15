@@ -16,5 +16,7 @@ namespace FishAndChill.Collection
         Frost,
         /// <summary>Le brouillard noie l'écran, une lanterne y approche, puis un coup de scie le déchire (le Naufrageur).</summary>
         Fog,
+        /// <summary>L'écran plonge dans le noir et des dizaines d'yeux s'y ouvrent (Rannamaari).</summary>
+        Eyes,
     }
 }

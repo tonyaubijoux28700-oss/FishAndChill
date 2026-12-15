@@ -1,0 +1,322 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a660c5c170ce409d44b8f988e0c7f, type: 3}
+  m_Name: Rannamaari_Mouvement
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.BeastRig
+  _sheet: {fileID: 2800000, guid: 0d81e78b87f34164b8e5185c7a58ea04, type: 3}
+  _parts:
+  - Name: "Cr\xEAte du fond"
+    Area:
+      x: 133
+      y: 158
+      width: 99
+      height: 78
+    Move: 1
+    Pivot: {x: 196, y: 178.65715}
+    Amount: 7
+    Rate: 1
+    Phase: 1.4
+    Flex: 0.8
+    Lag: 0.8
+    Length: 70
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "Cr\xEAte"
+    Area:
+      x: 220
+      y: 184
+      width: 107
+      height: 73
+    Move: 1
+    Pivot: {x: 284, y: 199.40572}
+    Amount: 6
+    Rate: 1
+    Phase: 0.6
+    Flex: 0.7
+    Lag: 0.8
+    Length: 70
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Queue
+    Area:
+      x: 9
+      y: 54
+      width: 71
+      height: 141
+    Move: 1
+    Pivot: {x: 96, y: 126}
+    Amount: 14
+    Rate: 1
+    Phase: 1.8
+    Flex: 0.9
+    Lag: 0.9
+    Length: 100
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Palais
+    Area:
+      x: 326
+      y: 122
+      width: 127
+      height: 38
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Gueule
+    Area:
+      x: 327
+      y: 85
+      width: 100
+      height: 56
+    Move: 3
+    Pivot: {x: 326, y: 140}
+    Amount: -38
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 34
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Corps
+    Area:
+      x: 0
+      y: 109
+      width: 457
+      height: 179
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Yeux 1
+    Area:
+      x: 108
+      y: 125
+      width: 182
+      height: 49
+    Move: 6
+    Pivot: {x: 210, y: 150}
+    Amount: 0
+    Rate: 0.5
+    Phase: 0
+    Flex: 0.9
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Yeux 2
+    Area:
+      x: 121
+      y: 123
+      width: 180
+      height: 56
+    Move: 6
+    Pivot: {x: 210, y: 150}
+    Amount: 0
+    Rate: 0.5
+    Phase: 2.1
+    Flex: 0.9
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Yeux 3
+    Area:
+      x: 130
+      y: 127
+      width: 149
+      height: 50
+    Move: 6
+    Pivot: {x: 210, y: 150}
+    Amount: 0
+    Rate: 0.5
+    Phase: 4.2
+    Flex: 0.9
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Oeil
+    Area:
+      x: 378
+      y: 156
+      width: 33
+      height: 29
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Pupille
+    Area:
+      x: 389
+      y: 161
+      width: 8
+      height: 19
+    Move: 4
+    Pivot: {x: 394, y: 170}
+    Amount: 1
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "Paupi\xE8re"
+    Area:
+      x: 377
+      y: 158
+      width: 35
+      height: 25
+    Move: 5
+    Pivot: {x: 394, y: 170}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Arcade
+    Area:
+      x: 374
+      y: 172
+      width: 48
+      height: 19
+    Move: 0
+    Pivot: {x: 0, y: 0}
+    Amount: 0
+    Rate: 1
+    Phase: 0
+    Flex: 0
+    Lag: 0
+    Length: 1
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: Pectorale
+    Area:
+      x: 214
+      y: 58
+      width: 118
+      height: 77
+    Move: 1
+    Pivot: {x: 320, y: 122}
+    Amount: 12
+    Rate: 1
+    Phase: 0.4
+    Flex: 0.8
+    Lag: 0.8
+    Length: 110
+    Rest: 0
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  - Name: "M\xE2choire"
+    Area:
+      x: 311
+      y: 20
+      width: 135
+      height: 137
+    Move: 3
+    Pivot: {x: 326, y: 140}
+    Amount: -38
+    Rate: 1
+    Phase: 0
+    Flex: 1
+    Lag: 0
+    Length: 1
+    Rest: 34
+    Soft: 0
+    Carrier: {x: 0, y: 0}
+    Carry: 0
+  _places:
+  - {x: 206, y: 179}
+  - {x: 0, y: 320}
+  - {x: 0, y: 179}
+  - {x: 331, y: 393}
+  - {x: 107, y: 320}
+  - {x: 0, y: 0}
+  - {x: 149, y: 393}
+  - {x: 207, y: 320}
+  - {x: 0, y: 393}
+  - {x: 458, y: 393}
+  - {x: 35, y: 443}
+  - {x: 0, y: 443}
+  - {x: 43, y: 443}
+  - {x: 305, y: 179}
+  - {x: 71, y: 179}
+  _size: {x: 470, y: 290}
+  _frame:
+    x: 0
+    y: 19
+    width: 458
+    height: 270
+  _wave:
+    Center: 330
+    Tail: 16
+    Head: 3
+    Lag: 2.2
+    Squeeze: 2
+    Coil: 0
+    Period: 0
+    Axis: 0
+    Phase: 0
+    Girth: 0
+  _ink: {r: 0.023529412, g: 0.019607844, b: 0.039215688, a: 1}
+  _inkForce: 0.62
+  _young: []

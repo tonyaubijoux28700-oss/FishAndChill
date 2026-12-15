@@ -1,0 +1,834 @@
+fileFormatVersion: 2
+guid: 0d81e78b87f34164b8e5185c7a58ea04
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2419076982625826444
+    second: Rannamaari_Pieces_0
+  - first:
+      213: 149687175369413002
+    second: Rannamaari_Pieces_1
+  - first:
+      213: 6988065744102540763
+    second: Rannamaari_Pieces_2
+  - first:
+      213: 402408637954225477
+    second: Rannamaari_Pieces_3
+  - first:
+      213: -8167454488599780308
+    second: Rannamaari_Pieces_4
+  - first:
+      213: 4207973192321019542
+    second: Rannamaari_Pieces_5
+  - first:
+      213: -8298394076535563684
+    second: Rannamaari_Pieces_6
+  - first:
+      213: 605212389802947345
+    second: Rannamaari_Pieces_7
+  - first:
+      213: 7498989075546166445
+    second: Rannamaari_Pieces_8
+  - first:
+      213: -1551096701490064309
+    second: Rannamaari_Pieces_9
+  - first:
+      213: 266840804849648768
+    second: Rannamaari_Pieces_10
+  - first:
+      213: -527826111873312467
+    second: Rannamaari_Pieces_11
+  - first:
+      213: 9164519115314222451
+    second: Rannamaari_Pieces_12
+  - first:
+      213: 8962555770612142183
+    second: Rannamaari_Pieces_13
+  - first:
+      213: -4700918048770996682
+    second: Rannamaari_Pieces_14
+  - first:
+      213: 1260205629930251179
+    second: Rannamaari_Pieces_15
+  - first:
+      213: 7132544102289238641
+    second: Rannamaari_Pieces_16
+  - first:
+      213: 2487839594692217235
+    second: Rannamaari_Pieces_17
+  - first:
+      213: -8379962930553104398
+    second: Rannamaari_Pieces_18
+  - first:
+      213: 2562390589791573722
+    second: Rannamaari_Pieces_19
+  - first:
+      213: -6384617778348654450
+    second: Rannamaari_Pieces_20
+  - first:
+      213: 2795786260834387441
+    second: Rannamaari_Pieces_21
+  - first:
+      213: -7348432776920318717
+    second: Rannamaari_Pieces_22
+  - first:
+      213: -728573325991309184
+    second: Rannamaari_Pieces_23
+  - first:
+      213: -7200677100500116438
+    second: Rannamaari_Pieces_24
+  - first:
+      213: 8266672446152093518
+    second: Rannamaari_Pieces_25
+  - first:
+      213: -9217566135843377226
+    second: Rannamaari_Pieces_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 442
+        width: 38
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c867cb9e2b9429120800000000000000
+      internalID: 2419076982625826444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_1
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 442
+        width: 55
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a81535361bbc31200800000000000000
+      internalID: 149687175369413002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_2
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 428
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5ce4815c89af060800000000000000
+      internalID: 6988065744102540763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_3
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 428
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5457fcf2684a59500800000000000000
+      internalID: 402408637954225477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 420
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2427d76a6f57ae80800000000000000
+      internalID: -8167454488599780308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_5
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 416
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e29a8d259b56a30800000000000000
+      internalID: 4207973192321019542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_6
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 392
+        width: 129
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a54eddd8e26dc80800000000000000
+      internalID: -8298394076535563684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_7
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 392
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113bed34675266800800000000000000
+      internalID: 605212389802947345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 405
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4d67635d2c11860800000000000000
+      internalID: 7498989075546166445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_9
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 396
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44976f94c5697ae0800000000000000
+      internalID: -1551096701490064309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_10
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 402
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08484a85c4204b300800000000000000
+      internalID: 266840804849648768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_11
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 397
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d299d92a2f8cca8f0800000000000000
+      internalID: -527826111873312467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_12
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 399
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375d4956499ee2f70800000000000000
+      internalID: 9164519115314222451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 178
+        width: 110
+        height: 216
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 760d6fadcf4616c70800000000000000
+      internalID: 8962555770612142183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_14
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 392
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63648c0f0fbf2ceb0800000000000000
+      internalID: -4700918048770996682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_15
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 392
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3a0f3f7562d7110800000000000000
+      internalID: 1260205629930251179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_16
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 319
+        width: 100
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ae1c93213ebf260800000000000000
+      internalID: 7132544102289238641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_17
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 354
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39908c32ee4968220800000000000000
+      internalID: 2487839594692217235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_18
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 362
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f7d0751d1464bb80800000000000000
+      internalID: -8379962930553104398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_19
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 340
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad694505aa07f8320800000000000000
+      internalID: 2562390589791573722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_20
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 327
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8082ee25f74567a0800000000000000
+      internalID: -6384617778348654450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_21
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 319
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f583f0aac0acc620800000000000000
+      internalID: 2795786260834387441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_22
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 324
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30db3d3b25f150a90800000000000000
+      internalID: -7348432776920318717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 458
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080967f8b6693e5f0800000000000000
+      internalID: -728573325991309184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_24
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 178
+        width: 137
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c9662f35e021c90800000000000000
+      internalID: -7200677100500116438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_25
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 178
+        width: 101
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4fa7638ace19b270800000000000000
+      internalID: 8266672446152093518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rannamaari_Pieces_26
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 178
+        width: 120
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bfa26baf60a41080800000000000000
+      internalID: -9217566135843377226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Rannamaari_Pieces_0: 2419076982625826444
+      Rannamaari_Pieces_1: 149687175369413002
+      Rannamaari_Pieces_10: 266840804849648768
+      Rannamaari_Pieces_11: -527826111873312467
+      Rannamaari_Pieces_12: 9164519115314222451
+      Rannamaari_Pieces_13: 8962555770612142183
+      Rannamaari_Pieces_14: -4700918048770996682
+      Rannamaari_Pieces_15: 1260205629930251179
+      Rannamaari_Pieces_16: 7132544102289238641
+      Rannamaari_Pieces_17: 2487839594692217235
+      Rannamaari_Pieces_18: -8379962930553104398
+      Rannamaari_Pieces_19: 2562390589791573722
+      Rannamaari_Pieces_2: 6988065744102540763
+      Rannamaari_Pieces_20: -6384617778348654450
+      Rannamaari_Pieces_21: 2795786260834387441
+      Rannamaari_Pieces_22: -7348432776920318717
+      Rannamaari_Pieces_23: -728573325991309184
+      Rannamaari_Pieces_24: -7200677100500116438
+      Rannamaari_Pieces_25: 8266672446152093518
+      Rannamaari_Pieces_26: -9217566135843377226
+      Rannamaari_Pieces_3: 402408637954225477
+      Rannamaari_Pieces_4: -8167454488599780308
+      Rannamaari_Pieces_5: 4207973192321019542
+      Rannamaari_Pieces_6: -8298394076535563684
+      Rannamaari_Pieces_7: 605212389802947345
+      Rannamaari_Pieces_8: 7498989075546166445
+      Rannamaari_Pieces_9: -1551096701490064309
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

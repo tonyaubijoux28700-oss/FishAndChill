@@ -10,7 +10,7 @@ namespace FishAndChill.Editor
     /// Crée ou met à jour les poissons de légende (Data/Legendes) et dessine leurs artefacts (Art/Legendes).
     /// Tuna, l'anguille électrique géante de l'île Mahana (Idole de corail), Bramafan, l'écrevisse titan du Lac d'Annecy (Médaillon
     /// des palafittes), Ipupiara, le payara titan du Fleuve Amazone (Grenouille de jade), l'Isonade, la rascasse titan de
-    /// la Baie d'Izu (Miroir des marées), Rannamaari, le djinn des abysses de l'Atoll des Maldives (Lanterne de
+    /// la Baie d'Izu (Miroir des marées), Rannamaari, le démon aux mille yeux de l'Atoll des Maldives (Lanterne de
     /// corail), le Moha-moha, la tortue géante au long cou de la Grande Barrière (Bouclier d'écaille), le
     /// Naufrageur, requin scie fait d'épaves de la Côte des Squelettes (Cloche de l'épave), et le Kraken, calmar colossal des fjords
     /// de Norvège (Corne des marins), chacun avec un
@@ -291,7 +291,7 @@ namespace FishAndChill.Editor
         /// <summary>
         /// Rannamaari, le démon de la mer de l'Atoll des Maldives (espèce de base : la bécune à nageoires noires). Dans la
         /// légende maldivienne, il surgissait de l'horizon les nuits de pleine lune, « comme un navire couvert de
-        /// lumières ». Artefact : la Lanterne de corail, en 4 fragments.
+        /// lumières » : ici, ses lumières sont des yeux. Artefact : la Lanterne de corail, en 4 fragments.
         /// </summary>
         private static LegendFish Rannamaari(int ppu, Vector2 pivot)
         {
@@ -316,14 +316,15 @@ namespace FishAndChill.Editor
                     "Le pied de corail mort, couvert de cauris. On dit qu'on les jetait à la mer pour qu'il passe son chemin.",
                     "La perle, ronde comme la pleine lune. Au fond, une lueur bleue s'allume quand tu regardes l'horizon.",
                 });
-            Sprite art = PixelArt.Save($"{ArtFolder}/Rannamaari.png", RannamaariArt.Draw(), ppu, pivot);
-            rannamaari.ConfigureLook("Djinn des abysses", art, BodyShape.Rannamaari);
-            // Le combat : il file vers le large en faisant clignoter ses lumières, se tord comme un ruban, puis plonge
+            Sprite art = PixelArt.Save($"{ArtFolder}/Rannamaari.png", NurseryArt.Trim(RannamaariDemonArt.Draw()), ppu, pivot);
+            BeastRig rig = BeastRigSetup.Save(RannamaariDemonArt.Animated(), RannamaariDemonArt.Draw(), $"{ArtFolder}/Rannamaari_Pieces.png", $"{Folder}/Rannamaari_Mouvement.asset", new YoungShape[0]);
+            rannamaari.ConfigureLook("Démon aux mille yeux", art, BodyShape.Rannamaari, rig, true, SurgeEffect.Eyes);
+            // Le combat : il ouvre ses mille yeux dans la nuit, se tord comme un ruban, puis plonge
             // vers les abysses de l'atoll de tout son poids. Le plus dur jusqu'ici.
             rannamaari.ConfigureFight(new[]
             {
-                new LegendPhase(FightStyle.Rusher, new QteDifficulty(1.7f, 0.15f, 5, 2), "Il file vers l'horizon, toutes lumières allumées !"),
-                new LegendPhase(FightStyle.Nervous, new QteDifficulty(2f, 0.13f, 5, 2), "Ses lumières clignotent, il se tord comme un ruban !"),
+                new LegendPhase(FightStyle.Rusher, new QteDifficulty(1.7f, 0.15f, 5, 2), "Ses mille yeux s'ouvrent dans la nuit !"),
+                new LegendPhase(FightStyle.Nervous, new QteDifficulty(2f, 0.13f, 5, 2), "Ses yeux clignent, il se tord comme un ruban !"),
                 new LegendPhase(FightStyle.Heavy, new QteDifficulty(1.5f, 0.15f, 6, 1), "Il plonge vers les abysses de l'atoll !"),
             }, 1500);
             EditorUtility.SetDirty(rannamaari);

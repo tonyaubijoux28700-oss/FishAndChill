@@ -24,7 +24,7 @@ namespace FishAndChill.Collection
         /// <summary>Rascasse titan (Isonade) : tête énorme, grandes pectorales en éventail, épines du dos, queue en éventail hérissée de crochets.</summary>
         Isonade,
 
-        /// <summary>Djinn des abysses (Rannamaari) : long corps de barracuda, couronne de cornes, perle lumineuse devant la gueule, photophores le long des flancs.</summary>
+        /// <summary>Démon aux mille yeux (Rannamaari) : long corps de barracuda, couronne de cornes, perle lumineuse devant la gueule, photophores le long des flancs.</summary>
         Rannamaari,
 
         /// <summary>Tortue géante au long cou (Moha-moha) : carapace ovale couverte de corail, long cou, quatre nageoires qui pagaient, queue en nageoire, yeux qui luisent.</summary>

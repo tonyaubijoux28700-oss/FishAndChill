@@ -2322,7 +2322,7 @@ MonoBehaviour:
     _zone: {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}
     _rarity: 5
     _beast: {fileID: 0}
-    _smallArt: {fileID: 0}
+    _smallArt: {fileID: 21300000, guid: 1b8cb51484159304d930f20372fbc8d8, type: 3}
   - _id: legende-spectre-des-epaves
     _species: {fileID: 0}
     _legend: {fileID: 11400000, guid: 535ecd4b3c3211b45abe79d06889995e, type: 2}

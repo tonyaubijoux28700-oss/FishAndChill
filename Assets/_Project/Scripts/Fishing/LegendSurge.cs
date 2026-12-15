@@ -91,6 +91,7 @@ namespace FishAndChill.Fishing
                 SurgeEffect.Bite => new FangSlashes(new System.Random()),
                 SurgeEffect.Frost => new FrostScreen(new System.Random()),
                 SurgeEffect.Fog => new FogBank(new System.Random()),
+                SurgeEffect.Eyes => new WakingEyes(new System.Random()),
                 _ => null,
             };
             _snapped = false;

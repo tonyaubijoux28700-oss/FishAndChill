@@ -536,7 +536,7 @@ namespace FishAndChill.Fishing
         }
 
         /// <summary>
-        /// Rannamaari (djinn des abysses), vu de dessus : long corps de barracuda qui ondule comme un ruban, couronne de
+        /// Rannamaari (démon aux mille yeux), vu de dessus : long corps de barracuda qui ondule comme un ruban, couronne de
         /// cornes de chaque côté de la tête, longues pectorales en faux, queue en croissant, et ses lumières : deux yeux,
         /// la perle au bout du filament devant la gueule, et une rangée de photophores le long de chaque flanc.
         /// </summary>
