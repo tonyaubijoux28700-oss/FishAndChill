@@ -171,7 +171,7 @@ namespace FishAndChill.World
             "J'étudie les poissons de légende : chacun garde un artefact ancien, brisé et dispersé au fond de ses eaux. Celui de Tuna, c'est l'Idole de corail.",
             "Pêche autour de Mahana : les morceaux de l'idole remontent parfois au bout de la ligne, comme un poisson. Rapporte-les-moi, et pose-les sur le socle, là.",
             "Une fois l'idole complète, elle le fera remonter. Et ce jour-là... il faudra le capturer. Ce sera le combat de ta vie !",
-            "(Nouvelle quête principale : l'Idole de corail.)",
+            "(Nouvelle quête principale : Les légendes de la mer.)",
             "(Quête terminée : Introduction.)",
         };
 

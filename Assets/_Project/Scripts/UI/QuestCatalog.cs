@@ -9,8 +9,8 @@ using UnityEngine;
 namespace FishAndChill.UI
 {
     /// <summary>
-    /// Les quêtes du journal, rangées en trois sortes, seulement celles qu'on a récupérées : principales (remplir l'aquarium dès qu'on a rencontré le conservateur ; les légendes, dès
-    /// leur premier fragment), secondaires (Chiyo, dès qu'on l'a rencontrée ; le cartographe, dès qu'il a donné sa pelle), quotidiennes (les
+    /// Les quêtes du journal, rangées en trois sortes, seulement celles qu'on a récupérées : principales (remplir l'aquarium dès qu'on a rencontré le conservateur ; les légendes, réunies
+    /// en une grande quête, <see cref="LegendQuest"/>), secondaires (Chiyo, dès qu'on l'a rencontrée ; le cartographe, dès qu'il a donné sa pelle), quotidiennes (les
     /// commandes des habitants, dès qu'on les a écoutées ; elles changent chaque jour).
     /// </summary>
     public static class QuestCatalog
@@ -20,36 +20,8 @@ namespace FishAndChill.UI
             var list = new List<QuestEntry>();
             if (progress == null || fishing == null) return list;
             AddAquarium(list, progress);
-            foreach (LegendFish legend in fishing.Legends)
-            {
-                if (legend == null) continue;
-                LegendProgress legends = progress.Legends;
-                LegendState state = legends.State(legend.Id);
-                int total = legend.FragmentCount;
-                int found = state == LegendState.Collecting ? legends.Fragments(legend.Id) : total;
-                int placed = state == LegendState.Collecting ? legends.Placed(legend.Id) : total;
-                // Pas encore commencée (aucun fragment) ; sauf la première, confiée par la scientifique à la fin de l'intro.
-                bool given = legend.Id == IntroQuest.FirstLegend && IntroQuest.Done;
-                if (found == 0 && !given) continue;
-                bool awake = state == LegendState.Summoned || state == LegendState.Beaten;
-                bool beaten = state == LegendState.Beaten;
-                var quest = new QuestEntry
-                {
-                    Title = legend.ArtifactName,
-                    Where = legend.Zone != null ? legend.Zone.DisplayName : string.Empty,
-                    Picture = legend.Silhouette,
-                    PictureTint = beaten ? new Color(1f, 0.84f, 0.4f) : new Color(0.78f, 0.82f, 0.88f),
-                    Done = beaten,
-                    Note = beaten ? $"{legend.Title} : {legend.SizeCm:0} cm à ton palmarès." : awake ? $"{legend.He()} t'attend au remous légendaire : le point doré sur ta carte."
-                        : found == 0 ? $"Pêche du côté de « {(legend.Zone != null ? legend.Zone.DisplayName : "Mahana")} » : les morceaux remontent parfois au bout de la ligne." : null,
-                };
-                quest.Step($"Trouver les fragments   {found} / {total}", found >= total)
-                    .Step($"Les poser sur le socle du laboratoire   {placed} / {total}", placed >= total)
-                    .Step("Réveiller le gardien", awake, placed >= total)
-                    .Step($"Vaincre {legend.Inside()}", beaten, awake);
-                list.Add(quest);
-            }
-
+            QuestEntry legends = LegendQuest.Build(fishing.Legends, progress.Legends, IntroQuest.Done ? IntroQuest.FirstLegend : null);
+            if (legends != null) list.Add(legends);
             return list;
         }
 

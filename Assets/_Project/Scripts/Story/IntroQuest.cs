@@ -89,7 +89,7 @@ namespace FishAndChill.Story
 
         /// <summary>
         /// Étape 7, la dernière : le conservateur envoie au laboratoire ; la scientifique raconte ce qu'elle sait de Tuna et
-        /// donne la première quête de légende (« Idole de corail ») : l'Introduction est alors terminée (<see cref="Done"/>).
+        /// donne la grande quête des légendes (<see cref="UI.LegendQuest"/>), en commençant par l'Idole de corail : l'Introduction est alors terminée (<see cref="Done"/>).
         /// Ensuite le conservateur donne la clé de la maison et la première salle à remplir (<see cref="KeyGiven"/>).
         /// </summary>
         public const string FirstLegend = "tuna";
