@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ba2224faa14e4614ebaf1335125c7cbe, type: 3}
   - {fileID: 21300000, guid: 943922e996fbf2442aeb715ef94127a5, type: 3}
   _fragmentCenters:
-  - {x: 0.26041666, y: 0.6484375}
-  - {x: 0.7083333, y: 0.625}
-  - {x: 0.30208334, y: 0.28125}
-  - {x: 0.71875, y: 0.25}
+  - {x: 0.5, y: 0.7421875}
+  - {x: 0.30208334, y: 0.359375}
+  - {x: 0.7083333, y: 0.359375}
+  - {x: 0.5, y: 0.1171875}
   _silhouette: {fileID: 21300000, guid: b110deefe4ceb734287110c284d8643c, type: 3}
   _fragmentLines:
-  - "Un morceau de bronze vert-de-gris. On y voit des oiseaux grav\xE9s qui volent en cercle."
-  - "Une petite grenouille de bronze est soud\xE9e sur le bord. Autrefois, on frappait ce tambour pour appeler la pluie."
-  - "Un \xE9clat du centre : les branches d'une \xE9toile, et une lueur de jade qui ne s'\xE9teint pas."
-  - "Le bas du f\xFBt, couvert de vagues grav\xE9es. Les p\xEAcheurs disent qu'il r\xE9sonne quand le dragon passe."
+  - "Le haut d'un tambour cercl\xE9 de bronze, avec des bois pour anses. Aucun cerf de la baie n'en porte de pareils."
+  - "Un \xE9clat couvert d'\xE9cailles de jade, et une moiti\xE9 d'oeil couleur de perle. Autrefois, on frappait ce tambour pour appeler la pluie."
+  - "L'autre moiti\xE9 de l'oeil, au milieu d'une \xE9toile de bronze. Sa lueur ne s'\xE9teint pas."
+  - "Le bas du tambour, pos\xE9 sur trois griffes. Les p\xEAcheurs disent qu'il r\xE9sonne quand le dragon passe."

@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: dd3e6d4f738e4c54a99516c2fd048f5a, type: 3}
   - {fileID: 21300000, guid: 44c4b2d881b54d8478071ced2d423207, type: 3}
   _fragmentCenters:
-  - {x: 0.48958334, y: 0.4921875}
-  - {x: 0.27083334, y: 0.359375}
-  - {x: 0.7395833, y: 0.3671875}
-  - {x: 0.5625, y: 0.28125}
+  - {x: 0.5, y: 0.796875}
+  - {x: 0.30208334, y: 0.46875}
+  - {x: 0.6979167, y: 0.46875}
+  - {x: 0.5104167, y: 0.171875}
   _silhouette: {fileID: 21300000, guid: 0927b73738dc85c4c85c07afd68c019d, type: 3}
   _fragmentLines:
-  - Le grand cristal du milieu. Tout au fond, une dent sombre, longue comme la main.
-  - "Un \xE9clat de glace bleut\xE9e qui ne fond pas, m\xEAme serr\xE9 dans la main."
-  - "Un cristal taill\xE9 en pointe. Coll\xE9 contre l'oreille, on dirait que la glace craque."
-  - "Le plus petit des cristaux. Les p\xEAcheurs du camp disent qu'il a \xE9t\xE9 rejet\xE9 par une crevasse qui s'est ouverte sans bruit."
+  - "Une gencive de givre h\xE9riss\xE9e de pointes. Elle ne fond pas, m\xEAme serr\xE9e dans la main."
+  - "Une moiti\xE9 d'oeil prise dans la glace. Coll\xE9e contre l'oreille, on dirait que la glace craque."
+  - "L'autre moiti\xE9 de l'oeil, d'un bleu turquoise. Elle luit un peu plus fort quand la nuit tombe."
+  - "La pointe d'une dent de glace, longue comme la main. Les p\xEAcheurs du camp disent qu'une crevasse l'a rejet\xE9e sans bruit."

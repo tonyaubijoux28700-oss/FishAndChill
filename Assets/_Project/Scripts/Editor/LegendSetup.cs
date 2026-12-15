@@ -29,14 +29,14 @@ namespace FishAndChill.Editor
             var pivot = new Vector2(0.5f, 0.5f);
             int ppu = VolumeCanvas.PixelsPerUnit;
 
-            Sprite idol = PixelArt.Save($"{ArtFolder}/Idole_Corail.png", LegendArt.Idol(), ppu, pivot);
-            Sprite silhouette = PixelArt.Save($"{ArtFolder}/Idole_Corail_Silhouette.png", LegendArt.IdolSilhouette(), ppu, pivot);
-            var fragments = new Sprite[LegendArt.IdolFragments];
-            var centers = new Vector2[LegendArt.IdolFragments];
+            Sprite idol = PixelArt.Save($"{ArtFolder}/Idole_Corail.png", CoralIdolArt.Idol(), ppu, pivot);
+            Sprite silhouette = PixelArt.Save($"{ArtFolder}/Idole_Corail_Silhouette.png", CoralIdolArt.Silhouette(), ppu, pivot);
+            var fragments = new Sprite[CoralIdolArt.Fragments];
+            var centers = new Vector2[CoralIdolArt.Fragments];
             for (int i = 0; i < fragments.Length; i++)
             {
-                fragments[i] = PixelArt.Save($"{ArtFolder}/Idole_Corail_Fragment_{i + 1}.png", LegendArt.IdolPiece(i), ppu, pivot);
-                centers[i] = LegendArt.PieceCenter(i);
+                fragments[i] = PixelArt.Save($"{ArtFolder}/Idole_Corail_Fragment_{i + 1}.png", CoralIdolArt.Piece(i), ppu, pivot);
+                centers[i] = CoralIdolArt.PieceCenter(i);
             }
 
             // Tuna : une murène javanaise monstrueuse (la vraie vit aussi en Polynésie et dépasse rarement 3 m), qui porte
@@ -50,13 +50,13 @@ namespace FishAndChill.Editor
             }
 
             LegendFish tuna = LoadOrCreate(path);
-            tuna.Configure("tuna", "Tuna", species, zone, 420f, "Idole de corail", LegendArt.IdolFragments,
+            tuna.Configure("tuna", "Tuna", species, zone, 420f, "Idole de corail", CoralIdolArt.Fragments,
                 FragmentRules.DefaultChance, idol, fragments, centers, silhouette, new[]
                 {
-                    "Un morceau de corail rose, sculpté d'une couronne. Il est étrangement tiède dans ta main.",
-                    "Un des yeux de nacre de l'idole, serti d'or, te fixe depuis ce fragment. On jurerait qu'il bouge.",
-                    "Un bras sculpté, poli par la mer. Une longue dent recourbée y est restée plantée.",
-                    "Le socle de l'idole. Gravé dessous : « Tuna, gardien du lagon, dort sous la passe ».",
+                    "La couronne de l'idole, des branches de corail rouge. Elle est étrangement tiède dans ta main.",
+                    "Une moitié du grand oeil bleu. Un éclair est gravé à côté ; il te picote le bout des doigts.",
+                    "L'autre moitié de l'oeil. La pupille est en fente, et on jurerait qu'elle te suit.",
+                    "Le socle de l'idole et sa gueule pleine de crocs. Gravé dessous : « Tuna, gardien du lagon, dort sous la passe ».",
                 });
             Color[,] drawn = NurseryArt.Trim(TunaArt.Draw());
             Sprite art = PixelArt.Save($"{ArtFolder}/Tuna.png", drawn, ppu, pivot);
@@ -83,7 +83,7 @@ namespace FishAndChill.Editor
         /// Skalugsuak, requin dormeur géant fait de glace, de la banquise (nom inuit du requin du Groenland ; dans la légende, le
         /// premier requin, né d'un linge emporté par le vent dans la mer). Espèce de base : le requin dormeur du Pacifique. Il a
         /// remplacé le Dunkleosteus des glaces, dont il garde l'identifiant pour que les sauvegardes suivent.
-        /// Artefact : le Cristal du dégel, en 4 cristaux.
+        /// Artefact : le Cristal du dégel, en 4 fragments.
         /// </summary>
         private static LegendFish Skalugsuak(int ppu, Vector2 pivot)
         {
@@ -103,10 +103,10 @@ namespace FishAndChill.Editor
             beast.Configure("dunkleosteus-glaces", "Skalugsuak", species, zone, 900f, "Cristal du dégel", IceCrystalArt.Fragments,
                 FragmentRules.DefaultChance, crystal, fragments, centers, silhouette, new[]
                 {
-                    "Le grand cristal du milieu. Tout au fond, une dent sombre, longue comme la main.",
-                    "Un éclat de glace bleutée qui ne fond pas, même serré dans la main.",
-                    "Un cristal taillé en pointe. Collé contre l'oreille, on dirait que la glace craque.",
-                    "Le plus petit des cristaux. Les pêcheurs du camp disent qu'il a été rejeté par une crevasse qui s'est ouverte sans bruit.",
+                    "Une gencive de givre hérissée de pointes. Elle ne fond pas, même serrée dans la main.",
+                    "Une moitié d'oeil prise dans la glace. Collée contre l'oreille, on dirait que la glace craque.",
+                    "L'autre moitié de l'oeil, d'un bleu turquoise. Elle luit un peu plus fort quand la nuit tombe.",
+                    "La pointe d'une dent de glace, longue comme la main. Les pêcheurs du camp disent qu'une crevasse l'a rejetée sans bruit.",
                 });
             Sprite art = PixelArt.Save($"{ArtFolder}/Skalugsuak.png", NurseryArt.Trim(IceSharkArt.Draw()), ppu, pivot);
             BeastRig rig = BeastRigSetup.Save(IceSharkArt.Animated(), IceSharkArt.Draw(), $"{ArtFolder}/Skalugsuak_Pieces.png", $"{Folder}/Skalugsuak_Mouvement.asset", new YoungShape[0]);
@@ -140,10 +140,10 @@ namespace FishAndChill.Editor
             dragon.Configure("long-vuong", "Long Vuong", species, zone, 1600f, "Tambour de bronze", BronzeDrumArt.Fragments,
                 FragmentRules.DefaultChance, drum, fragments, centers, silhouette, new[]
                 {
-                    "Un morceau de bronze vert-de-gris. On y voit des oiseaux gravés qui volent en cercle.",
-                    "Une petite grenouille de bronze est soudée sur le bord. Autrefois, on frappait ce tambour pour appeler la pluie.",
-                    "Un éclat du centre : les branches d'une étoile, et une lueur de jade qui ne s'éteint pas.",
-                    "Le bas du fût, couvert de vagues gravées. Les pêcheurs disent qu'il résonne quand le dragon passe.",
+                    "Le haut d'un tambour cerclé de bronze, avec des bois pour anses. Aucun cerf de la baie n'en porte de pareils.",
+                    "Un éclat couvert d'écailles de jade, et une moitié d'oeil couleur de perle. Autrefois, on frappait ce tambour pour appeler la pluie.",
+                    "L'autre moitié de l'oeil, au milieu d'une étoile de bronze. Sa lueur ne s'éteint pas.",
+                    "Le bas du tambour, posé sur trois griffes. Les pêcheurs disent qu'il résonne quand le dragon passe.",
                 });
             Sprite art = PixelArt.Save($"{ArtFolder}/LongVuong.png", NurseryArt.Trim(PearlDragonArt.Draw()), ppu, pivot);
             BeastRig rig = BeastRigSetup.Save(PearlDragonArt.Animated(), PearlDragonArt.Draw(), $"{ArtFolder}/LongVuong_Pieces.png", $"{Folder}/LongVuong_Mouvement.asset", new YoungShape[0]);
@@ -163,7 +163,7 @@ namespace FishAndChill.Editor
         /// <summary>
         /// Le Kraken, calmar colossal des fjords de Norvège (espèce de base : le calmar veiné). Dans les récits des marins
         /// norvégiens, il était si grand qu'on prenait son dos pour une île, et il entraînait les navires par le fond.
-        /// Artefact : la Corne des marins, en 4 tronçons.
+        /// Artefact : la Corne des marins, en 4 fragments.
         /// </summary>
         private static LegendFish Kraken(int ppu, Vector2 pivot)
         {
@@ -183,10 +183,10 @@ namespace FishAndChill.Editor
             kraken.Configure("kraken", "Kraken", species, zone, 1400f, "Corne des marins", SeaHornArt.Fragments,
                 FragmentRules.DefaultChance, horn, fragments, centers, silhouette, new[]
                 {
-                    "Le pavillon d'une corne d'appel en os, noirci par la mer. Une lueur dorée dort tout au fond.",
-                    "Un tronçon cerclé d'argent. Les runes disent : « Qui souffle ici réveille ce qui dort sous l'île ».",
-                    "Un morceau de la corne, couvert de petites cicatrices rondes, comme des marques de ventouses.",
-                    "L'embouchure, cerclée d'argent. Les anciens marins ne la portaient jamais à leurs lèvres.",
+                    "Le bout d'une corne d'appel, cerclé d'argent. Les anciens marins ne la portaient jamais à leurs lèvres.",
+                    "Une moitié d'oeil doré, au fond du pavillon. Un bras à ventouses s'agrippe encore au bord.",
+                    "L'autre moitié de l'oeil. Gravé sur l'argent : « Qui souffle ici réveille ce qui dort sous l'île ».",
+                    "Quatre petits tentacules, froids et souples. On jurerait que l'un d'eux s'est enroulé autour de ton doigt.",
                 });
             Sprite art = PixelArt.Save($"{ArtFolder}/Kraken.png", NurseryArt.Trim(KrakenMonsterArt.Draw()), ppu, pivot);
             BeastRig rig = BeastRigSetup.Save(KrakenMonsterArt.Animated(), KrakenMonsterArt.Draw(), $"{ArtFolder}/Kraken_Pieces.png", $"{Folder}/Kraken_Mouvement.asset", new YoungShape[0]);
@@ -227,10 +227,10 @@ namespace FishAndChill.Editor
             wrecker.Configure("spectre-des-epaves", "Le Naufrageur", species, zone, 750f, "Cloche de l'épave", ShipBellArt.Fragments,
                 FragmentRules.DefaultChance, bell, fragments, centers, silhouette, new[]
                 {
-                    "Le haut d'une cloche de bronze, encore pris dans sa corde. Le vert-de-gris a mangé le nom du navire.",
-                    "Un morceau du flanc, couvert de bernacles. Quand la brume monte, il sonne tout seul.",
-                    "Le bas de la cloche, cabossé, comme mordu par quelque chose d'énorme.",
-                    "La lèvre de la cloche. Au fond, une lueur verte qui ne s'éteint jamais.",
+                    "Le haut d'une cloche de bronze, avec son anneau de corde. Le vert-de-gris a mangé le nom du navire.",
+                    "Une moitié d'oeil vert, sertie dans l'os. Quand la brume monte, ce morceau sonne tout seul.",
+                    "L'autre moitié de l'oeil. Sa lueur verte ne s'éteint jamais, même au fond du sac.",
+                    "La lèvre de la cloche, garnie de dents tout autour. Le battant luit comme une lanterne perdue en mer.",
                 });
             Sprite art = PixelArt.Save($"{ArtFolder}/Naufrageur.png", NurseryArt.Trim(WreckSharkArt.Draw()), ppu, pivot);
             BeastRig rig = BeastRigSetup.Save(WreckSharkArt.Animated(), WreckSharkArt.Draw(), $"{ArtFolder}/Naufrageur_Pieces.png", $"{Folder}/Naufrageur_Mouvement.asset", new YoungShape[0]);
@@ -312,10 +312,10 @@ namespace FishAndChill.Editor
             rannamaari.Configure("rannamaari", "Rannamaari", species, zone, 460f, "Lanterne de corail", CoralLanternArt.Fragments,
                 FragmentRules.DefaultChance, lantern, fragments, centers, silhouette, new[]
                 {
-                    "L'anneau du haut, en corail rouge. Il est encore tiède, comme s'il venait d'être tenu.",
-                    "Une branche de la cage, et un cauri qui pend au bout d'un fil. Il tinte tout seul quand la mer monte.",
-                    "Le pied de corail mort, couvert de cauris. On dit qu'on les jetait à la mer pour qu'il passe son chemin.",
-                    "La perle, ronde comme la pleine lune. Au fond, une lueur bleue s'allume quand tu regardes l'horizon.",
+                    "Le chapeau d'une lanterne de corail violet, avec deux cornes. Un petit oeil doré s'y ouvre de temps en temps.",
+                    "Une moitié du grand oeil. Il éclaire comme une flamme, mais il ne chauffe pas.",
+                    "L'autre moitié de l'oeil. Il s'allume quand tu regardes l'horizon.",
+                    "Le pied de la lanterne, où trois yeux dorés sont alignés. Ils ne clignent jamais tous en même temps.",
                 });
             Sprite art = PixelArt.Save($"{ArtFolder}/Rannamaari.png", NurseryArt.Trim(RannamaariDemonArt.Draw()), ppu, pivot);
             BeastRig rig = BeastRigSetup.Save(RannamaariDemonArt.Animated(), RannamaariDemonArt.Draw(), $"{ArtFolder}/Rannamaari_Pieces.png", $"{Folder}/Rannamaari_Mouvement.asset", new YoungShape[0]);
@@ -356,10 +356,10 @@ namespace FishAndChill.Editor
             isonade.Configure("isonade", "Isonade", species, zone, 400f, "Miroir des marées", TideMirrorArt.Fragments,
                 FragmentRules.DefaultChance, mirror, fragments, centers, silhouette, new[]
                 {
-                    "Le haut d'un miroir de bronze, verdi par la mer. Des vagues en écailles sont gravées sur le bord.",
-                    "Un morceau du disque où s'enroule une queue de poisson couverte de petits crochets.",
-                    "Un éclat du bord, poli d'un côté comme un miroir. On y voit passer une ombre qui n'est pas la tienne.",
-                    "Le manche, encore entouré de soie rouge. Gravé dessous : « Quand la mer se tait, l'Isonade est là ».",
+                    "Deux cornes sombres, plantées sur le bord d'un miroir. Elles sont encore pointues.",
+                    "Une moitié de miroir noir, au cadre rayé de rouge. On y voit passer une ombre qui n'est pas la tienne.",
+                    "L'autre moitié du miroir. L'oeil doré au milieu n'est pas un reflet.",
+                    "Le manche, noué de soie rouge, finit en hameçon. Gravé dessus : « Quand la mer se tait, l'Isonade est là ».",
                 });
             Sprite art = PixelArt.Save($"{ArtFolder}/Isonade.png", NurseryArt.Trim(IsonadeDemonArt.Draw()), ppu, pivot);
             BeastRig rig = BeastRigSetup.Save(IsonadeDemonArt.Animated(), IsonadeDemonArt.Draw(), $"{ArtFolder}/Isonade_Pieces.png", $"{Folder}/Isonade_Mouvement.asset", new YoungShape[0]);
@@ -399,9 +399,9 @@ namespace FishAndChill.Editor
             ipupiara.Configure("ipupiara", "Ipupiara", species, zone, 340f, "Grenouille de jade", JadeFrogArt.Fragments,
                 FragmentRules.DefaultChance, frog, fragments, centers, silhouette, new[]
                 {
-                    "La tête d'une grenouille en pierre verte, aux yeux d'or. Un bout de cordon tressé passe encore dans le trou.",
-                    "Une patte de jade repliée. Deux trous ronds la traversent, comme percés par des crocs.",
-                    "Un morceau du dos, gravé de chevrons. La pierre est froide comme l'eau du fond.",
+                    "La tête d'une grenouille en pierre verte, les yeux fermés. Ses deux crocs sont bien trop longs pour une grenouille.",
+                    "Une moitié d'oeil rouge sertie d'or. Une patte de jade la serre, comme pour la garder fermée.",
+                    "L'autre moitié de l'oeil. La pierre autour est froide comme l'eau du fond.",
                     "Les pattes arrière. Gravé dessous : « Ipupiara chasse là où le fleuve est noir ».",
                 });
             Sprite art = PixelArt.Save($"{ArtFolder}/Ipupiara.png", NurseryArt.Trim(IpupiaraArt.Draw()), ppu, pivot);
@@ -442,10 +442,10 @@ namespace FishAndChill.Editor
             bramafan.Configure("bramafan", "Bramafan", species, zone, 380f, "Médaillon des palafittes", MedallionArt.Fragments,
                 FragmentRules.DefaultChance, medallion, fragments, centers, silhouette, new[]
                 {
-                    "Un quartier de disque en bronze verdi, avec un anneau. Une pince gravée s'enroule sur le métal.",
-                    "Un morceau du bord perlé. Des traces de griffes énormes ont rayé le bronze.",
-                    "Une moitié d'ambre sertie brille dans ce fragment, comme une braise sous l'eau froide.",
-                    "Le dernier quartier. On y lit, gravé : « Bramafan a faim. Bramafan attend sous les pilotis ».",
+                    "Deux pinces qui se referment, pendues à un anneau de bronze. Leurs dents sont usées d'avoir trop serré.",
+                    "Une moitié d'ambre, fendue d'une pupille noire. Elle brille comme une braise sous l'eau froide.",
+                    "L'autre moitié de l'oeil d'ambre. Des griffes énormes ont rayé le bronze autour.",
+                    "Le bas du médaillon. On y lit, gravé : « Bramafan a faim. Bramafan attend sous les pilotis ».",
                 });
             Sprite art = PixelArt.Save($"{ArtFolder}/Bramafan.png", NurseryArt.Trim(BramafanArt.Draw()), ppu, pivot);
             BeastRig rig = BeastRigSetup.Save(BramafanArt.Animated(), BramafanArt.Draw(), $"{ArtFolder}/Bramafan_Pieces.png", $"{Folder}/Bramafan_Mouvement.asset", new YoungShape[0]);

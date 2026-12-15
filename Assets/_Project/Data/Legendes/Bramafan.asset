@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 8c58d57539a73eb4b92b92180e9d7ceb, type: 3}
   - {fileID: 21300000, guid: a887f8ef48c4ef94ead4e1bac98a7caa, type: 3}
   _fragmentCenters:
-  - {x: 0.48958334, y: 0.703125}
-  - {x: 0.7291667, y: 0.4453125}
-  - {x: 0.5104167, y: 0.265625}
-  - {x: 0.27083334, y: 0.4296875}
+  - {x: 0.5, y: 0.7734375}
+  - {x: 0.27083334, y: 0.390625}
+  - {x: 0.7395833, y: 0.390625}
+  - {x: 0.5, y: 0.125}
   _silhouette: {fileID: 21300000, guid: 7573406e8d9c9724580d4d2a3e76af3f, type: 3}
   _fragmentLines:
-  - "Un quartier de disque en bronze verdi, avec un anneau. Une pince grav\xE9e s'enroule sur le m\xE9tal."
-  - "Un morceau du bord perl\xE9. Des traces de griffes \xE9normes ont ray\xE9 le bronze."
-  - "Une moiti\xE9 d'ambre sertie brille dans ce fragment, comme une braise sous l'eau froide."
-  - "Le dernier quartier. On y lit, grav\xE9 : \xAB Bramafan a faim. Bramafan attend sous les pilotis \xBB."
+  - "Deux pinces qui se referment, pendues \xE0 un anneau de bronze. Leurs dents sont us\xE9es d'avoir trop serr\xE9."
+  - "Une moiti\xE9 d'ambre, fendue d'une pupille noire. Elle brille comme une braise sous l'eau froide."
+  - "L'autre moiti\xE9 de l'oeil d'ambre. Des griffes \xE9normes ont ray\xE9 le bronze autour."
+  - "Le bas du m\xE9daillon. On y lit, grav\xE9 : \xAB Bramafan a faim. Bramafan attend sous les pilotis \xBB."

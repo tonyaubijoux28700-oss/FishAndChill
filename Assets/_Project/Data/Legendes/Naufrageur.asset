@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 14aebcbaaa325724b8de8d3151f4e210, type: 3}
   - {fileID: 21300000, guid: 2ffeac4e4e82d224f8b7c94dd2912333, type: 3}
   _fragmentCenters:
-  - {x: 0.38541666, y: 0.734375}
-  - {x: 0.6354167, y: 0.71875}
-  - {x: 0.6875, y: 0.2734375}
-  - {x: 0.3125, y: 0.28125}
+  - {x: 0.5, y: 0.8359375}
+  - {x: 0.32291666, y: 0.515625}
+  - {x: 0.6875, y: 0.515625}
+  - {x: 0.5, y: 0.1796875}
   _silhouette: {fileID: 21300000, guid: 9eb9cc0247cd4c14094f6d99c623d9e3, type: 3}
   _fragmentLines:
-  - "Le haut d'une cloche de bronze, encore pris dans sa corde. Le vert-de-gris a mang\xE9 le nom du navire."
-  - Un morceau du flanc, couvert de bernacles. Quand la brume monte, il sonne tout seul.
-  - "Le bas de la cloche, caboss\xE9, comme mordu par quelque chose d'\xE9norme."
-  - "La l\xE8vre de la cloche. Au fond, une lueur verte qui ne s'\xE9teint jamais."
+  - "Le haut d'une cloche de bronze, avec son anneau de corde. Le vert-de-gris a mang\xE9 le nom du navire."
+  - "Une moiti\xE9 d'oeil vert, sertie dans l'os. Quand la brume monte, ce morceau sonne tout seul."
+  - "L'autre moiti\xE9 de l'oeil. Sa lueur verte ne s'\xE9teint jamais, m\xEAme au fond du sac."
+  - "La l\xE8vre de la cloche, garnie de dents tout autour. Le battant luit comme une lanterne perdue en mer."

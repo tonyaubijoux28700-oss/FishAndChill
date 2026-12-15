@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 819af13d151882b4ea7897c6782b3c18, type: 3}
   - {fileID: 21300000, guid: 888a5460ed948714182a2ca51a5f10c7, type: 3}
   _fragmentCenters:
-  - {x: 0.5, y: 0.6796875}
-  - {x: 0.6979167, y: 0.359375}
-  - {x: 0.5, y: 0.2265625}
-  - {x: 0.30208334, y: 0.390625}
+  - {x: 0.5, y: 0.75}
+  - {x: 0.28125, y: 0.40625}
+  - {x: 0.7291667, y: 0.40625}
+  - {x: 0.5, y: 0.1328125}
   _silhouette: {fileID: 21300000, guid: c527ac2a51a4668488bfb8c568765de5, type: 3}
   _fragmentLines:
-  - "La t\xEAte d'une grenouille en pierre verte, aux yeux d'or. Un bout de cordon tress\xE9 passe encore dans le trou."
-  - "Une patte de jade repli\xE9e. Deux trous ronds la traversent, comme perc\xE9s par des crocs."
-  - "Un morceau du dos, grav\xE9 de chevrons. La pierre est froide comme l'eau du fond."
+  - "La t\xEAte d'une grenouille en pierre verte, les yeux ferm\xE9s. Ses deux crocs sont bien trop longs pour une grenouille."
+  - "Une moiti\xE9 d'oeil rouge sertie d'or. Une patte de jade la serre, comme pour la garder ferm\xE9e."
+  - "L'autre moiti\xE9 de l'oeil. La pierre autour est froide comme l'eau du fond."
   - "Les pattes arri\xE8re. Grav\xE9 dessous : \xAB Ipupiara chasse l\xE0 o\xF9 le fleuve est noir \xBB."

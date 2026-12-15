@@ -42,8 +42,10 @@
   champ `_legends` du `FishingController`). Premier : **Tuna**, anguille électrique géante de 420 cm de l'île Mahana (espèce de base la
   murène javanaise ; nom de l'anguille géante d'une légende polynésienne), dessin `TunaArt` → `Art/Legendes/Tuna.png` et ses pièces animées (`LegendFish.Rig`, voir « Légendes animées »)
   (`LegendFish.Art`, `KindName`), artefact
-  **Idole de corail** en 4 fragments (`LegendArt` : idole en volume, fragments aux cassures dentelées dans le même cadre,
-  silhouette ; `Art/Legendes/`). **Fragments** (`FragmentRules`, testé) : dans la zone de la légende, une prise réussie (tirée dès le lancer, combat et silhouette d'un poisson commun)
+  **Idole de corail** en 4 fragments (`Editor/CoralIdolArt` ; `Art/Legendes/`). **Les artefacts ont tous la même recette** (`Editor/RelicShapes`, 48×64) :
+  un objet simple, le gros oeil du boss au milieu, un ou deux traits de lui autour ; coupés pareil (`PieceAround`) : le haut, les deux
+  moitiés de l'oeil, le bas, cassures dentelées, chaque fragment dans le cadre entier (`LegendArt.Cut`, `Silhouette`). L'idole : bloc de
+  corail couronné de branches, oeil bleu, gueule à crocs, éclairs. **Fragments** (`FragmentRules`, testé) : dans la zone de la légende, une prise réussie (tirée dès le lancer, combat et silhouette d'un poisson commun)
   sur ≈ 33 (3 %, ≈ 130 prises pour l'artefact) est un fragment, jamais en double, plus aucun
   une fois tous trouvés. Un fragment pêché va **en poche** ; l'artefact n'est complet qu'une fois tous ses fragments
   **posés** au labo, dans l'ordre. Avancée dans `PlayerProgress.Legends` (`LegendProgress`, testé : `Fragments`,
@@ -91,8 +93,7 @@
   verdie par les algues, moules sur le dos, oeil bleu glacé à facettes sous une arcade, deux pinces énormes à dents rondes marquées de
   la tache claire de l'écrevisse signal, queue repliée en éventail.
   Silhouette sous l'eau `BodyShape.Crayfish` (`FishShadowSprites.Crayfish` : pinces qui claquent, pattes qui marchent).
-  Artefact **Médaillon des palafittes** (`Editor/MedallionArt`, même cadre 48×64 que l'idole : pendentif de bronze
-  verdi, bord perlé, pinces gravées en spirale autour d'une ambre ; 4 quartiers dentelés, haut puis sens horaire).
+  Artefact **Médaillon des palafittes** (`Editor/MedallionArt` : oeil d'ambre dans un disque de bronze, serré entre deux pinces).
   Combat : rush (« Il file à reculons d'un grand coup de queue ! »), lourd (« Il plante ses pinces dans les galets du
   fond ! »), nerveux (« Il claque des pinces dans tous les sens ! »), un peu plus dur que Tuna, 800 pièces. Remous dans la
   région 1.
@@ -102,8 +103,7 @@
   d'acier, côtes saillantes et veines rouges, nageoires en ailes de chauve-souris griffues et déchirées, oeil rouge sang, deux crocs géants
   plantés dans la mâchoire du bas qui passent devant le museau gueule fermée (lignes cassées et cuillère rouillée retirées). Silhouette sous l'eau `BodyShape.Payara` (`FishShadowSprites.Payara` :
   corps fuselé, crocs devant le museau, pectorales qui battent, queue fourchue déchirée). Artefact **Grenouille de jade**
-  (`Editor/JadeFrogArt`, même cadre 48×64 : amulette-grenouille de pierre verte veinée, pattes repliées gravées, yeux d'or
-  qui luisent, cordon tressé dans deux trous ; 4 quartiers dentelés comme le médaillon). Combat : rush (« Il fonce dans le
+  (`Editor/JadeFrogArt` : amulette-grenouille aux yeux fermés, oeil rouge dans le ventre entre deux longs crocs). Combat : rush (« Il fonce dans le
   courant du fleuve ! »), nerveux (« Il bondit hors de l'eau en secouant la tête ! »), lourd (« Il plonge au fond et tire
   de tout son poids ! »), plus dur que Bramafan, 1000 pièces. Remous « Remous légendaire du fleuve » dans la région 2.
   Esquisses écartées (non branchées) : `MatamataArt` (matamata titan) et `PlecoArt` (pléco titan).
@@ -115,8 +115,7 @@
   queue dont chaque rayon finit en gros hameçon de fer rouillé, une rame brisée prise dedans ; corde sacrée shimenawa au cou, avec ses
   papiers pliés qui flottent. L'ancien dessin (`IsonadeArt`) est supprimé. Silhouette sous l'eau `BodyShape.Isonade`
   (`FishShadowSprites.Isonade` : deux cornes devant la tête, pectorales en éventail, cinq rayons finis en hameçons). Artefact **Miroir
-  des marées** (`Editor/TideMirrorArt`, même cadre 48×64 : miroir de bronze à manche vu de dos, vert-de-gris, vagues en écailles
-  gravées, queue à crochets enroulée autour d'une perle qui luit, manche entouré de soie rouge et gland ; 4 quartiers dentelés). Combat :
+  des marées** (`Editor/TideMirrorArt` : miroir noir cornu, cadre rayé de rouge, oeil d'or, manche de soie fini en hameçon). Combat :
   rush (« Sa queue à crochets fouette l'eau ! »), nerveux (« Il hérisse ses épines et se secoue ! »), lourd (« Il se plaque au fond
   comme un rocher ! »), plus dur qu'Ipupiara, 1200 pièces. Remous « Remous légendaire de la baie » dans la région 3.
 - **Cinquième légende : Rannamaari**, démon aux mille yeux de 460 cm de l'**Atoll des Maldives** (espèce de base la bécune à
@@ -127,9 +126,7 @@
   noires annelées, crête de rayons aux pointes lumineuses, pectorale et queue en éventails déchirés, barbillon à appât doré.
   L'ancien dessin (`RannamaariArt`, barracuda noir-vert) est supprimé. Silhouette sous
   l'eau `BodyShape.Rannamaari` (`FishShadowSprites.Rannamaari` : corps fin qui ondule, cornes, pectorales en faux, queue
-  en croissant, yeux, perle et photophores lumineux). Artefact **Lanterne de corail** (`Editor/CoralLanternArt`, 48×64 :
-  cage de branches de corail rouge autour d'une perle qui luit comme la lune, pied de corail mort couvert de cauris,
-  deux cauris qui pendent ; 4 quartiers dentelés). Combat : rush (« Ses mille yeux s'ouvrent dans la nuit ! »),
+  en croissant, yeux, perle et photophores lumineux). Artefact **Lanterne de corail** (`Editor/CoralLanternArt` : cage de corail violet à cornes, grand oeil d'or, quatre petits yeux autour). Combat : rush (« Ses mille yeux s'ouvrent dans la nuit ! »),
   nerveux (« Ses yeux clignent, il se tord comme un ruban ! »), lourd (« Il plonge vers les abysses de l'atoll ! »),
   le plus dur jusqu'ici, 1500 pièces. Remous « Remous légendaire de l'atoll » dans la région 5. Tube n° 5 de la salle des
   spécimens. La liste de l'atelier des artefacts rapetisse ses fiches au-delà de 5 légendes.
@@ -153,9 +150,7 @@
   d'os, coque de planches éventrée d'où sort un feu follet vert (`BeastMove.Spark`), côtes refermées sur la coque, voiles déchirées sur
   des bouts de mât pour nageoires, ancre qui traîne, lanterne pendue devant la gueule. Silhouette sous l'eau `BodyShape.BoneSawShark`
   (`FishShadowSprites.BoneSawShark` : corps fuselé, scie dentée, pectorales en faux, queue en croissant, orbites et
-  côtes qui luisent). Artefact **Cloche de l'épave** (`Editor/ShipBellArt`, 48×64 : cloche de navire en bronze, corde
-  effilochée dans l'anneau, bandes gravées, vert-de-gris, bernacles et étoile de mer, battant, lueur verte au fond ;
-  la cloche étant étroite, elle se casse en 4 morceaux égaux haut / bas et gauche / droite). Combat : nerveux (il fauche de sa scie), rush (toutes
+  côtes qui luisent). Artefact **Cloche de l'épave** (`Editor/ShipBellArt` : cloche de bronze verdie, oeil vert serti dans l'os, dents sur la lèvre, battant qui luit). Combat : nerveux (il fauche de sa scie), rush (toutes
   voiles dehors), lourd (il jette l'ancre), 2500 pièces. Remous « Remous légendaire de la Côte des Squelettes » dans la région
   6. Tube n° 7 : les sept premiers tubes de la salle des spécimens sont pris.
 - **Huitième légende : le Kraken**, calmar colossal de 1400 cm des **fjords de Norvège** (espèce de base le **calmar
@@ -167,9 +162,7 @@
   planté dans le dos avec sa corde, oeil doré à pupille ondulée sous une arcade, grand bec noir qui claque, huit bras à ventouses
   et deux tentacules à massues griffues (refusés : proue de drakkar dans un bras, corolle de chair à dents autour du bec). Silhouette sous l'eau `BodyShape.Kraken`
   (`FishShadowSprites.Kraken` : manteau, nageoires, yeux qui luisent, bras qui ondulent, tentacules à massues).
-  Artefact **Corne des marins** (`Editor/SeaHornArt`, 48×64 : corne d'appel viking en os jauni, trois bagues d'argent
-  gravées de runes, lanière de cuir tressé, lueur dorée au fond du pavillon ; cassée en **4 tronçons le long de sa
-  longueur**, du pavillon à l'embouchure). Combat : lourd (« Il enroule ses bras autour de la ligne ! »), rush (« Il file
+  Artefact **Corne des marins** (`Editor/SeaHornArt` : corne d'appel vue de face, oeil d'or au fond du pavillon, tentacules à ventouses). Combat : lourd (« Il enroule ses bras autour de la ligne ! »), rush (« Il file
   vers le fond du fjord ! »), nerveux (« Il se débat de ses dix bras à la fois ! »), le plus dur de tous, 3000 pièces.
   Remous « Remous légendaire du fjord » dans la région 7. Tube n° 8 : la salle des spécimens passe à 34 cases et 8 tubes.
 - **Neuvième légende : Long Vuong**, le Roi-Dragon de 1600 cm de la **baie d'Ha Long** (« Long Vương » sans accents, la
@@ -178,9 +171,7 @@
   `Art/Legendes/LongVuong.png` et ses pièces animées (voir plus bas). Silhouette sous l'eau `BodyShape.Dragon`
   (`FishShadowSprites.Dragon` : bois de cerf, crinière, moustaches, quatre pattes, pitons ronds sur l'échine, perle et yeux
   qui luisent). Artefact **Tambour de bronze**
-  (`Editor/BronzeDrumArt`, 48×64 : tambour ancien couvert de vert-de-gris, étoile et anneaux d'oiseaux gravés sur la
-  face, quatre grenouilles sur le bord, vagues gravées sur le fût, deux anses, lueur de jade ; cassé en **4 quarts** :
-  haut gauche, haut droit, bas gauche, bas droit). Combat : rush (« Il ondule et file entre les pitons ! »),
+  (`Editor/BronzeDrumArt` : tambour d'écailles de jade cerclé de bronze, oeil couleur de perle dans une étoile, bois de dragon, griffes). Combat : rush (« Il ondule et file entre les pitons ! »),
   lourd (« Il plonge en spirale vers le fond ! »), nerveux (« Sa queue frappe la mer, la vague se lève ! »), le plus dur de tous, 3500 pièces. Remous « Remous légendaire de la baie d'Ha Long » dans la région 8.
   Tube n° 9 : la salle des spécimens passe à 38 cases et 9 tubes.
 - **Dixième légende : Skalugsuak**, requin dormeur de glace de 900 cm, de la **banquise** (10e zone, région 9) : nom inuit du requin du
@@ -189,8 +180,7 @@
   `dunkleosteus-glaces` pour que les sauvegardes suivent. Dessin `IceSharkArt` (470×290) et pièces animées : bloc de glace bleu nuit à
   facettes où l'on voit l'échine, les côtes, deux poissons avalés et un cristal pour coeur, qui bat (`BeastMove.Spark`) ; givre et cristaux
   sur le dos, stalactites dessous, dents en glaçons. Silhouette sous l'eau `BodyShape.SleeperShark` (gros corps en cigare au
-  museau rond, petites nageoires, coeur qui luit et bat dans le dos). Artefact : le **Cristal du dégel** (`IceCrystalArt` : gerbe de cristaux où dort une
-  dent de requin, coeur qui luit), 4 fragments (un par cristal). Combat : il fonce gueule ouverte, plonge
+  museau rond, petites nageoires, coeur qui luit et bat dans le dos). Artefact : le **Cristal du dégel** (`Editor/IceCrystalArt` : dent de requin en glace, oeil turquoise, gencive de givre et stalactites). Combat : il fonce gueule ouverte, plonge
   sous la banquise, puis se débat dans les éclats de glace. Remous « Remous légendaire de la banquise ». Tube n° 10 : la
   salle des spécimens passe à 42 cases et 10 tubes.
 - **Nouvelle légende** : une méthode dans `LegendSetup` (découpe des fragments avec `LegendArt.Cut` /

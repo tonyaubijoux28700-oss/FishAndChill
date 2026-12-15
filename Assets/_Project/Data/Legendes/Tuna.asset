@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9dcaba8ddc9dc5b4caab57151b65c6b7, type: 3}
   - {fileID: 21300000, guid: 7aa8a990628947c40a4d66e9cf0fb625, type: 3}
   _fragmentCenters:
-  - {x: 0.32291666, y: 0.734375}
-  - {x: 0.6875, y: 0.734375}
-  - {x: 0.33333334, y: 0.2578125}
-  - {x: 0.6770833, y: 0.2578125}
+  - {x: 0.5, y: 0.84375}
+  - {x: 0.32291666, y: 0.5234375}
+  - {x: 0.6875, y: 0.5234375}
+  - {x: 0.5, y: 0.1875}
   _silhouette: {fileID: 21300000, guid: a51d36240bf5cce47bc8c143bf13f66a, type: 3}
   _fragmentLines:
-  - "Un morceau de corail rose, sculpt\xE9 d'une couronne. Il est \xE9trangement ti\xE8de dans ta main."
-  - Un des yeux de nacre de l'idole, serti d'or, te fixe depuis ce fragment. On jurerait qu'il bouge.
-  - "Un bras sculpt\xE9, poli par la mer. Une longue dent recourb\xE9e y est rest\xE9e plant\xE9e."
-  - "Le socle de l'idole. Grav\xE9 dessous : \xAB Tuna, gardien du lagon, dort sous la passe \xBB."
+  - "La couronne de l'idole, des branches de corail rouge. Elle est \xE9trangement ti\xE8de dans ta main."
+  - "Une moiti\xE9 du grand oeil bleu. Un \xE9clair est grav\xE9 \xE0 c\xF4t\xE9 ; il te picote le bout des doigts."
+  - "L'autre moiti\xE9 de l'oeil. La pupille est en fente, et on jurerait qu'elle te suit."
+  - "Le socle de l'idole et sa gueule pleine de crocs. Grav\xE9 dessous : \xAB Tuna, gardien du lagon, dort sous la passe \xBB."

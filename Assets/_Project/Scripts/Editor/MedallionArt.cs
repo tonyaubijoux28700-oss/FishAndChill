@@ -1,101 +1,46 @@
 using UnityEngine;
 using static FishAndChill.Editor.VolumeCanvas;
 using static FishAndChill.Editor.CreatureShapes;
+using static FishAndChill.Editor.RelicShapes;
 
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Artefact de Bramafan (Lac d'Annecy) : le Médaillon des palafittes, pendentif de bronze de l'âge du bronze (comme ceux
-    /// retrouvés près des villages sur pilotis du lac), patiné de vert-de-gris, bord perlé, pinces d'écrevisse gravées en
-    /// spirale autour d'une ambre qui luit, anneau de suspension. Même cadre que l'Idole de corail (48×64), coupé en
-    /// 4 fragments en quartiers aux bords dentelés. Tableaux [x, y] avec y depuis le bas.
+    /// Artefact « Médaillon des palafittes ». Bramafan : un anneau de bronze fait de deux pinces qui se referment sur une ambre.
+    /// Coupé en 4 fragments. Tableaux [x, y] avec y depuis le bas.
     /// </summary>
     public static class MedallionArt
     {
-        public const int Width = LegendArt.IdolWidth;
-        public const int Height = LegendArt.IdolHeight;
         public const int Fragments = 4;
-
-        private const float Cx = 24f, Cy = 36f, Radius = 21f;   // y depuis le haut
-
-        private static Color C(float r, float g, float b, float a = 1f) => new Color(r, g, b, a);
-
-        private static readonly Color Bronze = C(0.72f, 0.50f, 0.22f);
-        private static readonly Color BronzeDark = C(0.40f, 0.24f, 0.10f);
-        private static readonly Color Verdigris = C(0.34f, 0.66f, 0.56f);
-        private static readonly Color Amber = C(1f, 0.62f, 0.16f);
-
-        /// <summary>Bronze patiné : vert-de-gris dans les creux, métal clair ailleurs.</summary>
-        private static Color Patina(int x, int y, Color c)
-        {
-            float n = Noise(x / 3.5f, y / 3.5f);
-            if (n < 0.3f) return Color.Lerp(c, Verdigris, 0.75f);
-            if (n < 0.38f) return Color.Lerp(c, Verdigris, 0.35f);
-            return Hash(x, y) < 0.06f ? Darker(c, 0.8f) : c;
-        }
 
         public static Color[,] Medallion()
         {
-            var cv = new VolumeCanvas(Width, Height);
-
-            // Anneau de suspension et sa bélière.
-            cv.Piece(Ring(Cx, 8f, 5.5f, 5f, 2.2f), Bronze, 2f, Patina);
-            cv.Piece(Box(Cx - 3f, 11f, Cx + 3f, 17f), BronzeDark, 2f, Patina);
-
-            // Le disque, son bord perlé.
-            cv.Piece(Ellipse(Cx, Cy, Radius, Radius), Bronze, 6f, Patina);
-            cv.Piece(Ring(Cx, Cy, Radius - 1f, Radius - 1f, 2.4f), BronzeDark, 1.6f, Patina);
-            for (int k = 0; k < 16; k++)
+            var cv = new VolumeCanvas(W, H);
+            Color shell = C(0.62f, 0.24f, 0.14f), moss = C(0.34f, 0.36f, 0.16f);
+            Loop(cv, 24f, 5.5f, Bronze);
+            foreach (float s in new[] { -1f, 1f })
             {
-                float a = k * Mathf.PI / 8f;
-                cv.Piece(Ellipse(Cx + Mathf.Cos(a) * (Radius - 2f), Cy + Mathf.Sin(a) * (Radius - 2f), 1.3f, 1.3f), Bronze, 1.2f, Patina);
+                float X(float x) => 24f + s * x;
+                // Le bras remonte du bas ; la pince, ouverte, se referme au-dessus de l'ambre.
+                cv.Piece(Tube(Curve(V(X(3f), 59f), V(X(21f), 57f), V(X(17.5f), 34f), 14), 2.6f, 4.6f), shell, 3f, Speckled(moss, 0.62f));
+                cv.Piece(Tube(Curve(V(X(12f), 29f), V(X(13f), 22f), V(X(5f), 21f), 12), 3.2f, 0.8f), shell, 2.2f, null, 0.9f, 0.5f);
+                cv.Piece(Tube(Curve(V(X(17f), 32f), V(X(23f), 11f), V(X(3f), 12.5f), 16), 6f, 1f), shell, 3.6f, Speckled(moss, 0.66f), 0.9f, 0.5f);
+                foreach ((float x, float y) in new[] { (12f, 19.2f), (9f, 17.2f), (6f, 16f) }) cv.Piece(Ellipse(X(x), y, 1.2f, 1.2f), Ivory, 1f, null, 1f, 0.8f);
             }
 
-            // Deux pinces d'écrevisse gravées qui tournent en spirale autour du centre.
-            foreach (float start in new[] { 0f, Mathf.PI })
+            cv.Piece(Ellipse(24f, 11.5f, 4f, 2.6f), Bronze, 2f);
+            cv.Piece(Ellipse(24f, 42f, 14f, 14f), Bronze, 3f, (x, y, c) =>
             {
-                var arm = new System.Collections.Generic.List<Vector2>();
-                for (int i = 0; i <= 14; i++)
-                {
-                    float t = i / 14f;
-                    float a = start + t * Mathf.PI * 1.1f;
-                    float r = Mathf.Lerp(6.5f, 15f, t);
-                    arm.Add(new Vector2(Cx + Mathf.Cos(a) * r, Cy + Mathf.Sin(a) * r));
-                }
-
-                cv.Piece(Tube(arm, 1.2f, 2f), BronzeDark, 1f, null, 0.9f, 0.6f);
-                Vector2 end = arm[arm.Count - 1];
-                Vector2 dir = (end - arm[arm.Count - 2]).normalized;
-                Vector2 side = new Vector2(-dir.y, dir.x);
-                cv.Piece(Poly(end + side * 2.5f, end + dir * 5f + side * 3f, end + dir * 2f), BronzeDark, 1f, null, 0.9f, 0.6f);   // doigt mobile
-                cv.Piece(Poly(end - side * 2.5f, end + dir * 5f - side * 2f, end + dir * 2f), BronzeDark, 1f, null, 0.9f, 0.6f);  // doigt fixe
-            }
-
-            // L'ambre au centre, sertie.
-            cv.Piece(Ellipse(Cx, Cy, 5.5f, 5.5f), BronzeDark, 2f);
-            cv.Piece(Ellipse(Cx, Cy, 4f, 4f), Amber, 3f, (x, y, c) => x < Cx && y < Cy ? C(1f, 0.88f, 0.56f) : c);
-
-            Color[,] p = cv.Finish(C(0.20f, 0.12f, 0.06f), 0.6f);
-            Halo(p, Mathf.RoundToInt(Cx), Height - 1 - Mathf.RoundToInt(Cy), 9, Amber, 4f);
+                float a = Mathf.Atan2(y + 0.5f - 42f, x + 0.5f - 24f) / Mathf.PI * 8f, d = Vector2.Distance(V(x + 0.5f, y + 0.5f), V(24f, 42f));
+                return d > 10.5f && Mathf.Repeat(a, 1f) < 0.3f ? Darker(c, 0.6f) : Speckled(Verdigris, 0.55f)(x, y, c);
+            });
+            Eye(cv, 24f, 42f, 7.5f, 7.5f, Gold, Ember, C(0.34f, 0.18f, 0.10f), 1.6f);
+            Color[,] p = cv.Finish(C(0.12f, 0.05f, 0.04f), 0.65f);
+            Glow(p, 24f, 42f, 15, Gold, 9f);
             return p;
         }
 
-        /// <summary>Numéro du fragment d'un pixel (y depuis le bas) : quatre quartiers aux cassures dentelées.</summary>
-        public static int PieceOf(int x, int y)
-        {
-            float dx = x + 0.5f - Cx, dy = y + 0.5f - (Height - Cy);
-            float d = Mathf.Sqrt(dx * dx + dy * dy);
-            float a = Mathf.Atan2(dy, dx) + Mathf.PI * 0.25f + (Mathf.PingPong(d * 0.8f, 2f) - 1f) * 0.18f;
-            int quarter = Mathf.FloorToInt(Mathf.Repeat(a, Mathf.PI * 2f) / (Mathf.PI * 0.5f));
-            // 0 en haut (avec l'anneau), puis dans le sens des aiguilles d'une montre.
-            switch (quarter)
-            {
-                case 1: return 0;
-                case 0: return 1;
-                case 3: return 2;
-                default: return 3;
-            }
-        }
+        public static int PieceOf(int x, int y) => PieceAround(x, y, 27f, 50f);
 
         public static Color[,] Piece(int piece) => LegendArt.Cut(Medallion(), PieceOf, piece);
 

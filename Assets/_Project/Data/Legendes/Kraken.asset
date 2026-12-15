@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: fc2590c107bb458458df893de9ed5530, type: 3}
   - {fileID: 21300000, guid: ee5d3d35f1b7cf8418c58020e14d8d44, type: 3}
   _fragmentCenters:
-  - {x: 0.32291666, y: 0.25}
-  - {x: 0.40625, y: 0.546875}
-  - {x: 0.46875, y: 0.6640625}
-  - {x: 0.6979167, y: 0.7578125}
+  - {x: 0.5208333, y: 0.8125}
+  - {x: 0.28125, y: 0.4453125}
+  - {x: 0.7291667, y: 0.4453125}
+  - {x: 0.5, y: 0.1328125}
   _silhouette: {fileID: 21300000, guid: c3fc24d8e10ad7a4e8dddf252face966, type: 3}
   _fragmentLines:
-  - "Le pavillon d'une corne d'appel en os, noirci par la mer. Une lueur dor\xE9e dort tout au fond."
-  - "Un tron\xE7on cercl\xE9 d'argent. Les runes disent : \xAB Qui souffle ici r\xE9veille ce qui dort sous l'\xEEle \xBB."
-  - Un morceau de la corne, couvert de petites cicatrices rondes, comme des marques de ventouses.
-  - "L'embouchure, cercl\xE9e d'argent. Les anciens marins ne la portaient jamais \xE0 leurs l\xE8vres."
+  - "Le bout d'une corne d'appel, cercl\xE9 d'argent. Les anciens marins ne la portaient jamais \xE0 leurs l\xE8vres."
+  - "Une moiti\xE9 d'oeil dor\xE9, au fond du pavillon. Un bras \xE0 ventouses s'agrippe encore au bord."
+  - "L'autre moiti\xE9 de l'oeil. Grav\xE9 sur l'argent : \xAB Qui souffle ici r\xE9veille ce qui dort sous l'\xEEle \xBB."
+  - "Quatre petits tentacules, froids et souples. On jurerait que l'un d'eux s'est enroul\xE9 autour de ton doigt."

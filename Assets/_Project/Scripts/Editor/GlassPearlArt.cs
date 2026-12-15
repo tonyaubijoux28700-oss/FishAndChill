@@ -77,13 +77,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Numéro du fragment d'un pixel (y depuis le bas) : la griffe, deux moitiés de la perle, les filaments ; cassures dentelées.</summary>
-        public static int PieceOf(int x, int y)
-        {
-            float down = Height - 1 - y + (Mathf.PingPong(x * 0.9f, 3f) - 1.5f);
-            if (down < 19f) return 0;
-            if (down > 42f) return 3;
-            return x + (Mathf.PingPong(y * 0.9f, 3f) - 1.5f) < Cx ? 1 : 2;
-        }
+        public static int PieceOf(int x, int y) => RelicShapes.PieceAround(x, y, 19f, 42f);
 
         public static Color[,] Piece(int piece) => LegendArt.Cut(Pearl(), PieceOf, piece);
 

@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f1b96dbb3c3b36b4b8cbddf180dbc72e, type: 3}
   - {fileID: 21300000, guid: 796159f765f83dd4c819e7b61fa8ba38, type: 3}
   _fragmentCenters:
-  - {x: 0.5104167, y: 0.7421875}
-  - {x: 0.75, y: 0.4375}
-  - {x: 0.5, y: 0.265625}
-  - {x: 0.25, y: 0.46875}
+  - {x: 0.5, y: 0.828125}
+  - {x: 0.28125, y: 0.4609375}
+  - {x: 0.7291667, y: 0.4609375}
+  - {x: 0.5, y: 0.1484375}
   _silhouette: {fileID: 21300000, guid: 9446368f425f59747be236d447561646, type: 3}
   _fragmentLines:
-  - "L'anneau du haut, en corail rouge. Il est encore ti\xE8de, comme s'il venait d'\xEAtre tenu."
-  - Une branche de la cage, et un cauri qui pend au bout d'un fil. Il tinte tout seul quand la mer monte.
-  - "Le pied de corail mort, couvert de cauris. On dit qu'on les jetait \xE0 la mer pour qu'il passe son chemin."
-  - La perle, ronde comme la pleine lune. Au fond, une lueur bleue s'allume quand tu regardes l'horizon.
+  - "Le chapeau d'une lanterne de corail violet, avec deux cornes. Un petit oeil dor\xE9 s'y ouvre de temps en temps."
+  - "Une moiti\xE9 du grand oeil. Il \xE9claire comme une flamme, mais il ne chauffe pas."
+  - "L'autre moiti\xE9 de l'oeil. Il s'allume quand tu regardes l'horizon."
+  - "Le pied de la lanterne, o\xF9 trois yeux dor\xE9s sont align\xE9s. Ils ne clignent jamais tous en m\xEAme temps."

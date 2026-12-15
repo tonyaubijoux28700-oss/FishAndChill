@@ -56,13 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b7dfda2e80dc7254c887d4a262261843, type: 3}
   - {fileID: 21300000, guid: dbfc1a16900b25a4982ee768675bad01, type: 3}
   _fragmentCenters:
-  - {x: 0.5, y: 0.78125}
-  - {x: 0.7083333, y: 0.625}
-  - {x: 0.5, y: 0.3125}
-  - {x: 0.29166666, y: 0.625}
+  - {x: 0.5, y: 0.84375}
+  - {x: 0.33333334, y: 0.5078125}
+  - {x: 0.6770833, y: 0.5078125}
+  - {x: 0.5104167, y: 0.1640625}
   _silhouette: {fileID: 21300000, guid: 9ee169c9a363716409e4a45f65b19eb3, type: 3}
   _fragmentLines:
-  - "Le haut d'un miroir de bronze, verdi par la mer. Des vagues en \xE9cailles sont grav\xE9es sur le bord."
-  - "Un morceau du disque o\xF9 s'enroule une queue de poisson couverte de petits crochets."
-  - "Un \xE9clat du bord, poli d'un c\xF4t\xE9 comme un miroir. On y voit passer une ombre qui n'est pas la tienne."
-  - "Le manche, encore entour\xE9 de soie rouge. Grav\xE9 dessous : \xAB Quand la mer se tait, l'Isonade est l\xE0 \xBB."
+  - "Deux cornes sombres, plant\xE9es sur le bord d'un miroir. Elles sont encore pointues."
+  - "Une moiti\xE9 de miroir noir, au cadre ray\xE9 de rouge. On y voit passer une ombre qui n'est pas la tienne."
+  - "L'autre moiti\xE9 du miroir. L'oeil dor\xE9 au milieu n'est pas un reflet."
+  - "Le manche, nou\xE9 de soie rouge, finit en hame\xE7on. Grav\xE9 dessus : \xAB Quand la mer se tait, l'Isonade est l\xE0 \xBB."
