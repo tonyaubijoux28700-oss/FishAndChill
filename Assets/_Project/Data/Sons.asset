@@ -188,7 +188,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 2d29cad3d9886074493b2611031ad663, type: 3}
   - {fileID: 8300000, guid: 5b83c9cf8f354874ebef4457451cbd0e, type: 3}
   - {fileID: 8300000, guid: 71241c1ff8509a34bb4896aa3c4cc4dc, type: 3}
-  _wavesVolume: 0.8
+  _wavesVolume: 0.5
   _rain: {fileID: 8300000, guid: cd3ca85c88e1b9940be02a83b4e9c1cd, type: 3}
   _rainVolume: 0.22
   _crickets: {fileID: 8300000, guid: 7ecfe4f1063e7ff4a8a8f0f0159f6fbb, type: 3}

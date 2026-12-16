@@ -119,7 +119,7 @@ namespace FishAndChill.Editor
             so.FindProperty("_reel").objectReferenceValue = Clip("Peche/Moulinet");
             so.FindProperty("_reelVolume").floatValue = 0.9f;
             SetClips(so.FindProperty("_waves"), Clips("Ambiance/Vague", 4));
-            so.FindProperty("_wavesVolume").floatValue = 0.8f;
+            so.FindProperty("_wavesVolume").floatValue = 0.5f;
             so.FindProperty("_rain").objectReferenceValue = Clip("Ambiance/Pluie");
             so.FindProperty("_rainVolume").floatValue = 0.22f;
             so.FindProperty("_crickets").objectReferenceValue = Clip("Ambiance/Grillons");
