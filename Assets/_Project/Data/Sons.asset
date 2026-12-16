@@ -94,51 +94,48 @@ MonoBehaviour:
     _pitch: {x: 1, y: 1}
   - _id: 15
     _clips:
-    - {fileID: 8300000, guid: efe6e76d3931ea04c9ace66dfcd5e69b, type: 3}
-    - {fileID: 8300000, guid: 207ccb1540a9e9e40b31f890c2ae6580, type: 3}
-    - {fileID: 8300000, guid: 15ba577cb0aee4541a1425a52b285bf5, type: 3}
-    - {fileID: 8300000, guid: 461f4084378dedf42909898798857df5, type: 3}
-    - {fileID: 8300000, guid: a28e8ce6bde0aa142829056887ea0cc6, type: 3}
-    - {fileID: 8300000, guid: 8c96a59445effdb48861f7e77c7a03a1, type: 3}
-    _volume: 0.3
+    - {fileID: 8300000, guid: 48ebdb438e675274db3ff9208185aaaa, type: 3}
+    - {fileID: 8300000, guid: f67a182714b5dcb42b2809c58ce79d09, type: 3}
+    - {fileID: 8300000, guid: 557877beefebc0c4ea73955267094925, type: 3}
+    - {fileID: 8300000, guid: 270bbe8766aa4d14daf2e8c184166f8d, type: 3}
+    _volume: 0.16
     _pitch: {x: 0.92, y: 1.08}
   - _id: 16
     _clips:
-    - {fileID: 8300000, guid: efe6e76d3931ea04c9ace66dfcd5e69b, type: 3}
-    - {fileID: 8300000, guid: 207ccb1540a9e9e40b31f890c2ae6580, type: 3}
-    - {fileID: 8300000, guid: 15ba577cb0aee4541a1425a52b285bf5, type: 3}
-    - {fileID: 8300000, guid: 461f4084378dedf42909898798857df5, type: 3}
-    - {fileID: 8300000, guid: a28e8ce6bde0aa142829056887ea0cc6, type: 3}
-    - {fileID: 8300000, guid: 8c96a59445effdb48861f7e77c7a03a1, type: 3}
-    _volume: 0.25
+    - {fileID: 8300000, guid: 48ebdb438e675274db3ff9208185aaaa, type: 3}
+    - {fileID: 8300000, guid: f67a182714b5dcb42b2809c58ce79d09, type: 3}
+    - {fileID: 8300000, guid: 557877beefebc0c4ea73955267094925, type: 3}
+    - {fileID: 8300000, guid: 270bbe8766aa4d14daf2e8c184166f8d, type: 3}
+    _volume: 0.16
     _pitch: {x: 1.05, y: 1.2}
   - _id: 17
     _clips:
-    - {fileID: 8300000, guid: efe6e76d3931ea04c9ace66dfcd5e69b, type: 3}
-    - {fileID: 8300000, guid: 207ccb1540a9e9e40b31f890c2ae6580, type: 3}
-    - {fileID: 8300000, guid: 15ba577cb0aee4541a1425a52b285bf5, type: 3}
-    - {fileID: 8300000, guid: 461f4084378dedf42909898798857df5, type: 3}
-    - {fileID: 8300000, guid: a28e8ce6bde0aa142829056887ea0cc6, type: 3}
-    - {fileID: 8300000, guid: 8c96a59445effdb48861f7e77c7a03a1, type: 3}
-    _volume: 0.35
-    _pitch: {x: 0.72, y: 0.82}
+    - {fileID: 8300000, guid: 48ebdb438e675274db3ff9208185aaaa, type: 3}
+    - {fileID: 8300000, guid: f67a182714b5dcb42b2809c58ce79d09, type: 3}
+    - {fileID: 8300000, guid: 557877beefebc0c4ea73955267094925, type: 3}
+    - {fileID: 8300000, guid: 270bbe8766aa4d14daf2e8c184166f8d, type: 3}
+    _volume: 0.2
+    _pitch: {x: 0.75, y: 0.85}
   - _id: 18
     _clips:
-    - {fileID: 8300000, guid: 017e6302e0482d94195689b0311b0b4e, type: 3}
-    - {fileID: 8300000, guid: a3730ff798ee8ce4aa5c8aaa4c864d2d, type: 3}
-    - {fileID: 8300000, guid: 7e291ee0660baec40a70ff225eed52eb, type: 3}
-    - {fileID: 8300000, guid: e4e5e73b962641448a5b9e2c53a7588c, type: 3}
-    - {fileID: 8300000, guid: cf1c95d773c770c4d9caa5dc14cbf317, type: 3}
-    - {fileID: 8300000, guid: 9fe6121762067394fbe36580a0457b7c, type: 3}
-    _volume: 0.17
+    - {fileID: 8300000, guid: 71d5ea47ca480bc48a4d0bda2c79c30c, type: 3}
+    - {fileID: 8300000, guid: 4758da06a587aa7439350da44c5a4fc8, type: 3}
+    - {fileID: 8300000, guid: 7cde3e87b840974418c62f7254b75375, type: 3}
+    - {fileID: 8300000, guid: 32355d9e592e4804782343648b1de194, type: 3}
+    - {fileID: 8300000, guid: 6ed86f86f6f685a41a98c18511c20a7a, type: 3}
+    - {fileID: 8300000, guid: 476451a5fa426ab4a8626342fcede095, type: 3}
+    _volume: 0.11
     _pitch: {x: 0.92, y: 1.08}
   - _id: 19
     _clips:
-    - {fileID: 8300000, guid: d71fcacc14b835344a0549c79d1a3982, type: 3}
-    - {fileID: 8300000, guid: 57f33f6e061590e43853d4363499d7e1, type: 3}
-    - {fileID: 8300000, guid: f05a9ba03db2a1540b58a582554f9f4a, type: 3}
-    _volume: 1
-    _pitch: {x: 0.92, y: 1.08}
+    - {fileID: 8300000, guid: 71d5ea47ca480bc48a4d0bda2c79c30c, type: 3}
+    - {fileID: 8300000, guid: 4758da06a587aa7439350da44c5a4fc8, type: 3}
+    - {fileID: 8300000, guid: 7cde3e87b840974418c62f7254b75375, type: 3}
+    - {fileID: 8300000, guid: 32355d9e592e4804782343648b1de194, type: 3}
+    - {fileID: 8300000, guid: 6ed86f86f6f685a41a98c18511c20a7a, type: 3}
+    - {fileID: 8300000, guid: 476451a5fa426ab4a8626342fcede095, type: 3}
+    _volume: 0.13
+    _pitch: {x: 0.75, y: 0.85}
   _zones:
   - _zoneId: IleMahana
     _waves: 1
@@ -193,7 +190,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 71241c1ff8509a34bb4896aa3c4cc4dc, type: 3}
   _wavesVolume: 0.8
   _rain: {fileID: 8300000, guid: cd3ca85c88e1b9940be02a83b4e9c1cd, type: 3}
-  _rainVolume: 0.7
+  _rainVolume: 0.22
   _crickets: {fileID: 8300000, guid: 7ecfe4f1063e7ff4a8a8f0f0159f6fbb, type: 3}
   _cricketsVolume: 0.9
   _music: {fileID: 8300000, guid: 5b5b86f3dfbb5e942bd74dc7f6b2a5ce, type: 3}

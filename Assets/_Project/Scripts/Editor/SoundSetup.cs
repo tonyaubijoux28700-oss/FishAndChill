@@ -90,11 +90,11 @@ namespace FishAndChill.Editor
                 new SoundCue(SoundId.MenuClose, 0.2f, flat, Clip("Interface/Fermer")),
                 new SoundCue(SoundId.MenuMove, 0.3f, flat, Clip("Interface/Choisir")),
                 new SoundCue(SoundId.MenuConfirm, 0.35f, flat, Clip("Interface/Valider")),
-                new SoundCue(SoundId.StepSand, 0.3f, step, Clips("Pas/Sable", 6)),
-                new SoundCue(SoundId.StepGrass, 0.25f, new Vector2(1.05f, 1.2f), Clips("Pas/Sable", 6)),
-                new SoundCue(SoundId.StepSnow, 0.35f, new Vector2(0.72f, 0.82f), Clips("Pas/Sable", 6)),
-                new SoundCue(SoundId.StepStone, 0.17f, step, Clips("Pas/Pierre", 6)),
-                new SoundCue(SoundId.StepWood, 1f, step, Clips("Pas/Bois", 3)),
+                new SoundCue(SoundId.StepSand, 0.16f, step, Clips("Pas/Doux", 4)),
+                new SoundCue(SoundId.StepGrass, 0.16f, new Vector2(1.05f, 1.2f), Clips("Pas/Doux", 4)),
+                new SoundCue(SoundId.StepSnow, 0.2f, new Vector2(0.75f, 0.85f), Clips("Pas/Doux", 4)),
+                new SoundCue(SoundId.StepStone, 0.11f, step, Clips("Pas/Net", 6)),
+                new SoundCue(SoundId.StepWood, 0.13f, new Vector2(0.75f, 0.85f), Clips("Pas/Net", 6)),
             };
 
             // Zone, vagues, grillons, musique (la seule pour l'instant est une musique de plage : zones chaudes seulement).
@@ -121,7 +121,7 @@ namespace FishAndChill.Editor
             SetClips(so.FindProperty("_waves"), Clips("Ambiance/Vague", 4));
             so.FindProperty("_wavesVolume").floatValue = 0.8f;
             so.FindProperty("_rain").objectReferenceValue = Clip("Ambiance/Pluie");
-            so.FindProperty("_rainVolume").floatValue = 0.7f;
+            so.FindProperty("_rainVolume").floatValue = 0.22f;
             so.FindProperty("_crickets").objectReferenceValue = Clip("Ambiance/Grillons");
             so.FindProperty("_cricketsVolume").floatValue = 0.9f;
             so.FindProperty("_music").objectReferenceValue = Clip("Musique/Plage");
