@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Mai
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: mai
+  _displayName: Mai
+  _look:
+    Name: 
+    Skin: 2
+    HairStyle: 5
+    HairColor: 1
+    Hat: 0
+    Top: 1
+    TopColor: 5
+    Bottom: 7
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.18, g: 0.17, b: 0.22, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0.93, g: 0.84, b: 0.58, a: 1}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6.5
+  _homeHour: 18.5
+  _wanderRadius: 5.6
+  _speed: 0.7
+  _minPause: 4
+  _maxPause: 10
+  _zones:
+  - {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
+  _lines:
+    Intro:
+    - Mangues, fruits du dragon, citrons verts ! Ah, un nouveau visage. Moi, c'est Mai.
+    - "Ma boutique flotte, alors c'est elle qui vient \xE0 toi. Pratique, non ? Sauf quand il y a du courant."
+    - Mes clients me paient souvent en poisson. Si tu en as un beau, on fera affaire !
+    Daily:
+    - "Une barque ronde, \xE7a tourne sur elle-m\xEAme. Il faut vingt ans pour aller tout droit. Moi, j'en ai mis dix-neuf."
+    - "Le fruit du dragon, c'est beau dehors, c'est beau dedans, et \xE7a ne go\xFBte presque rien. Mais qu'est-ce que c'est beau !"
+    - "Nam m'a pris deux mangues ce matin. Il dit que c'\xE9tait le cerf-volant."
+    - Les jonques, c'est joli, mais essaie donc de leur vendre un citron pendant qu'elles passent.
+    - "Tu vois ces pitons ? On dit qu'il y en a pr\xE8s de deux mille. J'ai arr\xEAt\xE9 de compter quand j'ai perdu une rame."
+    Rain:
+    - Mon chapeau est fait pour le soleil et pour la pluie. C'est le seul ici qui ne se plaint jamais.
+    - "Il pleut dans ma barque ! Bah, les fruits seront lav\xE9s."
+    Night:
+    - "Le soir, je rentre avec la mar\xE9e. Ce qui n'est pas vendu, on le mange."
+    Aquarium:
+    - "{0} esp\xE8ces dans ton aquarium ? Et pas une qui mange des mangues, je parie."
+    Ask:
+    - "Une cliente me r\xE9clame ceci : {0}. Tu me le p\xEAches, et je te paie mieux qu'en mangues."
+    - 'Ce soir, je fais une soupe aigre. Il me manque juste le poisson : {0} !'
+    Waiting:
+    - Et mon poisson ({0}) ? Ma cliente rame vite, tu sais.
+    - "Toujours rien ({0}) ? La soupe est d\xE9j\xE0 aigre, ne la fais pas attendre."
+    Thanks:
+    - "Oh, le beau morceau ! Tiens, pour toi. Et je garde la t\xEAte pour le bouillon."
+    - Affaire conclue ! Avec toi, c'est plus simple qu'avec les jonques.
+    KeepIt:
+    - "C'est ton seul ({0}) ? Alors non. On ne vend jamais le dernier de l'\xE9tal."
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

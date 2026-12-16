@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Bao
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: bao
+  _displayName: Bao
+  _look:
+    Name: 
+    Skin: 2
+    HairStyle: 6
+    HairColor: 5
+    Hat: 0
+    Top: 1
+    TopColor: 8
+    Bottom: 7
+  _extras:
+    Beard: {r: 0.92, g: 0.92, b: 0.9, a: 1}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0.56, g: 0.36, b: 0.22, a: 1}
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6
+  _homeHour: 19
+  _wanderRadius: 1.6
+  _speed: 0.6
+  _minPause: 6
+  _maxPause: 14
+  _zones:
+  - {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
+  _lines:
+    Intro:
+    - "Entre, entre. Enfin, reste dehors, mais entre quand m\xEAme. Je suis Bao, je garde ce temple."
+    - "Trois b\xE2tons d'encens chaque matin : un pour la mer, un pour les anciens, un pour les p\xEAcheurs."
+    - "Le troisi\xE8me, c'est donc un peu pour toi. Tu me diras s'il fonctionne."
+    Daily:
+    - "J'ai balay\xE9 les marches. Le banian a attendu que je finisse, puis il a perdu ses feuilles."
+    - "On me demande souvent le secret de la patience. Je r\xE9ponds toujours le lendemain."
+    - Les buffles viennent regarder le temple. Ils ne disent rien. Ce sont mes meilleurs visiteurs.
+    - "La montagne du bout a une bouche et des dents de pierre. Elle ne mord pas, elle b\xE2ille."
+    - "La fum\xE9e monte droit ? Bonne p\xEAche. Elle part de travers ? Bonne p\xEAche aussi, mais avec du vent."
+    Rain:
+    - "La pluie \xE9teint mes b\xE2tons d'encens. Alors je les rallume. Nous jouons \xE0 cela depuis quarante ans."
+    - "\xC9coute les tuiles. C'est la seule musique que je n'ai jamais eu besoin de r\xE9p\xE9ter."
+    Night:
+    - "Le soir vient. Je ferme la porte, mais doucement : les anciens dorment d\xE9j\xE0."
+    Aquarium:
+    - "{0} esp\xE8ces, et toutes diff\xE9rentes ? La mer a plus d'imagination que moi."
+    Ask:
+    - 'Pour le repas du temple, les anciens aimaient ceci : {0}. M''en apporterais-tu ?'
+    - "J'ai r\xEAv\xE9 d'un poisson : {0}. \xC0 mon \xE2ge, on \xE9coute ses r\xEAves, surtout ceux qui se mangent."
+    Waiting:
+    - Le poisson ({0}) viendra quand il viendra. Mais s'il venait avant midi...
+    - "J'attends ({0}). Je fais cela tr\xE8s bien."
+    Thanks:
+    - "Merci. Je garderai une place pour toi \xE0 la table du temple."
+    - "Qu'il est beau. Tu vois : le troisi\xE8me b\xE2ton fonctionne."
+    KeepIt:
+    - Le seul que tu aies ({0}) ? Garde-le. Offrir n'est pas se priver.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

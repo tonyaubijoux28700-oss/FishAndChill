@@ -170,7 +170,7 @@ namespace FishAndChill.Editor
 
         private static Sprite Save(string file, Color[,] pixels, Vector2 pivot) => PixelArt.Save($"{Folder}/{file}.png", pixels, VolumeCanvas.PixelsPerUnit, pivot);
 
-        private static GameObject Put(Transform root, string name, Vector2 at, Sprite sprite)
+        internal static GameObject Put(Transform root, string name, Vector2 at, Sprite sprite)
         {
             var go = new GameObject(name);
             go.transform.SetParent(root, false);
@@ -182,7 +182,7 @@ namespace FishAndChill.Editor
             return go;
         }
 
-        private static void Solid(GameObject go, Rect foot)
+        internal static void Solid(GameObject go, Rect foot)
         {
             var so = new SerializedObject(go.AddComponent<SolidProp>());
             so.FindProperty("_map").objectReferenceValue = Map;
@@ -190,7 +190,7 @@ namespace FishAndChill.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void Fill(SerializedProperty list, IReadOnlyList<Sprite> sprites)
+        internal static void Fill(SerializedProperty list, IReadOnlyList<Sprite> sprites)
         {
             list.arraySize = sprites.Count;
             for (int i = 0; i < sprites.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = sprites[i];

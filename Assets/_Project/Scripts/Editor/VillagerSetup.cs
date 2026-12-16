@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Les habitants de l'île et d'Izu, plus ceux du lac (<see cref="LakeVillageSetup"/>) (<see cref="VillagerProfile"/>, dans <c>Data/Habitants/</c>) : apparence, emploi du temps,
+    /// Les habitants de l'île et d'Izu, plus ceux du lac (<see cref="LakeVillageSetup"/>) et d'Ha Long (<see cref="HaLongVillageSetup"/>) (<see cref="VillagerProfile"/>, dans <c>Data/Habitants/</c>) : apparence, emploi du temps,
     /// balade et répliques ; puis leur pose dans la scène (<see cref="Place"/>) : un <see cref="Villager"/> par habitant,
     /// relié à sa maison, à son portrait d'intérieur et à son coin préféré.
     /// </summary>
@@ -278,7 +278,7 @@ namespace FishAndChill.Editor
                 new[] { "Ma commande ({0}), quand tu auras un moment. Rien ne presse." },
                 new[] { "Tout frais ! Tu es un amour. Prends ça, et reviens goûter la soupe." },
                 new[] { "Ton seul exemplaire ({0}) ? Montre-le d'abord à tout le monde dans l'aquarium, voyons." });
-            return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(profiles, LakeVillageSetup.Profiles()));
+            return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(System.Linq.Enumerable.Concat(profiles, LakeVillageSetup.Profiles()), HaLongVillageSetup.Profiles()));
         }
 
         internal static void Requests(VillagerProfile profile, string[] zones, string[] ask, string[] waiting, string[] thanks, string[] keep)
@@ -382,6 +382,7 @@ namespace FishAndChill.Editor
                 so.FindProperty("_indoor").objectReferenceValue = indoor;
                 so.FindProperty("_anchor").vector2Value = anchor;
                 if (LakeVillageSetup.Lives(profile.Id)) LakeVillageSetup.Settle(so, profile.Id);
+                if (Story.LanternFestival.Lives(profile.Id)) HaLongVillageSetup.Settle(so, profile.Id);
                 so.FindProperty("_map").objectReferenceValue = map;
                 so.FindProperty("_player").objectReferenceValue = player;
                 so.FindProperty("_clock").objectReferenceValue = clock;
@@ -396,17 +397,14 @@ namespace FishAndChill.Editor
                 placed[i] = villager;
             }
 
-            // Manu suit sa maman.
-            for (int i = 0; i < profiles.Length; i++)
+            // Manu suit sa maman, Linh court après Nam et son cerf-volant.
+            foreach ((string follower, string leader) in new[] { ("manu", "hinano"), ("linh", "nam") })
             {
-                if (profiles[i].Id != "manu") continue;
-                for (int j = 0; j < profiles.Length; j++)
-                {
-                    if (profiles[j].Id != "hinano") continue;
-                    var so = new SerializedObject(placed[i]);
-                    so.FindProperty("_leader").objectReferenceValue = placed[j];
-                    so.ApplyModifiedPropertiesWithoutUndo();
-                }
+                int f = System.Array.FindIndex(profiles, p => p.Id == follower), l = System.Array.FindIndex(profiles, p => p.Id == leader);
+                if (f < 0 || l < 0) continue;
+                var so = new SerializedObject(placed[f]);
+                so.FindProperty("_leader").objectReferenceValue = placed[l];
+                so.ApplyModifiedPropertiesWithoutUndo();
             }
         }
 

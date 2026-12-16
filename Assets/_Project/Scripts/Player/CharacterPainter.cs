@@ -407,6 +407,25 @@ namespace FishAndChill.Player
                 for (int x = x0; x <= x1; x++) c.Darken(x, 22, 0.12f);
             }
 
+            if (e.HasRobe)
+            {
+                // Longue robe croisée à manches longues, ceinture plus sombre.
+                c.Cylinder(x0, 18, x1, 22, e.Robe, Part.Shorts);
+                Color fold = Color.Lerp(e.Robe, Color.black, 0.35f);
+                for (int x = 0; x < Width; x++)
+                {
+                    for (int y = 12; y <= 18; y++) c.Paint(x, y, e.Robe, Part.Shirt);
+                    for (int y = 16; y <= 17; y++) c.Paint(x, y, e.Robe, Part.Skin);
+                    if (x >= x0 && x <= x1) c.Paint(x, 18, fold);
+                }
+
+                if (!side && !back)
+                {
+                    for (int i = 0; i < 4; i++) c.Paint(9 - i, 14 + i, fold, Part.Shirt);
+                    for (int y = 19; y <= 22; y++) c.Paint(7, y, fold, Part.Shorts);
+                }
+            }
+
             if (e.HasApron)
             {
                 // Tablier : bavette et tissu devant, noeud dans le dos.
@@ -477,6 +496,17 @@ namespace FishAndChill.Player
                     c.Ellipse(8f, 7.4f, 4.3f, 3f, e.Beanie, Part.Hat, 9);
                     for (int x = 4; x <= 11; x++) c.Set(x, 8, band, Part.Hat, 0.9f);
                     c.Ellipse(8f, 4.2f, 1.4f, 1.2f, pompom, Part.Hat);
+                }
+            }
+
+            if (e.HasConicalHat)
+            {
+                // Chapeau conique de feuilles de latanier : large bord, cercles tressés, pointe.
+                Color ring = Color.Lerp(e.ConicalHat, new Color(0.50f, 0.34f, 0.16f), 0.3f);
+                for (int y = 2; y <= 8; y++)
+                {
+                    int half = y - 1;
+                    for (int x = 8 - half; x < 8 + half; x++) c.Set(x, y, y % 2 == 0 ? e.ConicalHat : ring, Part.Hat, x < 8 - half / 3 ? 1.12f : x < 8 + half / 3 ? 0.96f : 0.78f);
                 }
             }
 

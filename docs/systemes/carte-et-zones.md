@@ -150,7 +150,9 @@
   `AquariumFjordArt`, `FjordTank`, mobilier `AquariumRoomLayout.Fjord`) : cabane de pêcheur en rondins jointés de
   mousse, plancher de pin, bassin d'eau froide aux laminaires, rochers aux algues roses, oursins et étoiles de mer ;
   poêle à bois, tonneau au filet, lampes-tempête. Gardien : le Kraken (voir `legendes.md`). Pas encore d'aurores boréales.
-- **Baie d'Ha Long** (9e zone, région 8, Viêt Nam) : plan dessiné `World/HaLongPlan` (90×64 cases, testé : la baie
+- **Baie d'Ha Long** (9e zone, région 8, Viêt Nam ; **habitants** : `Editor/HaLongVillageSetup`, dessins `HaLongVillageArt` →
+  `Art/Characters/HaLong/`, menu « Installer les habitants d'Ha Long », deux buffles `World/Herd` près des maisons, brûle-encens
+  du temple ; voir `batiments-et-progression.md`) : plan dessiné `World/HaLongPlan` (90×64 cases, testé : la baie
   d'eau émeraude au sud-est, la terre au nord (`CoastAt`) et une presqu'île de forêt à l'ouest (`WestAt`) ; **10 pitons
   calcaires** dans l'eau (3 formes : aiguille, double sommet, dôme ; encoche d'érosion au ras de l'eau, jungle sur les
   corniches), posés loin de la rive et des passages ; **jonques** aux voiles rouges lattées et **bateaux-paniers** ;

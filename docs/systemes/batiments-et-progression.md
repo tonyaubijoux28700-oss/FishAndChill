@@ -223,6 +223,13 @@
   matin et soir), `_focus` = ce qu'ils regardent à l'arrêt, `_whereabouts` = lieu écrit dans le journal. Commandes : poissons
   du lac. **Tableau de Camille** (`Story/LakePainting`, testé, gardé dans `VillagerMemory`) : chaque commande servie le fait
   avancer sur le chevalet (`PaintingEasel`) ; à la 4e, elle l'offre et il apparaît au mur de la maison du joueur.
+  **En baie d'Ha Long** (`Editor/HaLongVillageSetup`, répliques dans `HaLongVillageSetup.Profiles.cs`) : Mai la marchande
+  (`Villager._aboard` : sur l'eau, va et vient de gauche à droite le long de la plate-forme, on lui parle du bord ; sa barque
+  `VillagerBoat` la suit et reste amarrée la nuit), Bao le gardien du temple, Nam et Linh les enfants du village flottant (Linh
+  suit Nam ; cerf-volant `VillagerKite`, rangé la nuit et sous la pluie ; Nam ne passe pas de commande). Pas encore de pièce à
+  visiter (`_doorstep`). **Fête des lanternes** (`Story/LanternFestival`, testé, gardé dans `VillagerMemory`) : chaque commande
+  servie à Ha Long accroche une paire de lanternes sur la passerelle (`World/LanternWalk`) ; aux 5 paires, elles s'allument
+  chaque soir et des lanternes-lotus flottent sur la baie.
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et
   celui qui n'est pas encore rentré rentre d'un coup chez lui (sauf en pleine conversation). Ils glissent le long des
   obstacles et sautent au but s'ils restent bloqués 1,5 s. Ils s'arrêtent et se tournent vers
@@ -244,7 +251,7 @@
   quand il ressort de chez lui (`DoneToday`).
   **Journal de quêtes** (`UI/QuestJournal`, à part du sac : icône parchemin `UiArt.JournalIcon` à droite du carnet,
   touche J ou clic, stick gauche enfoncé à la manette ; Gauche / Droite : onglet, Haut / Bas ou clic : quête, J ou Échap :
-  fermer ; `QuestJournal.Open(onglet)` pour les tests ; le sac ne s'ouvre pas par-dessus, `QuestJournal.Busy`). Trois
+  fermer ; `QuestJournal.Open(onglet)` pour les tests ; au-delà de 8 quêtes la liste défile, molette ou Haut / Bas, `ListWindow` testé ; le sac ne s'ouvre pas par-dessus, `QuestJournal.Busy`). Trois
   onglets, chacun listant à gauche **seulement les quêtes récupérées** (en cours d'abord, terminées ensuite) et à droite
   la fiche de celle choisie (image, étapes cochées en or, « ??? » pour celles pas encore atteintes, note) ; modèle commun
   `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = « Introduction » dès qu'on a rencontré le conservateur (`Story/IntroQuest` : rapporter 3 espèces différentes, acheter le deuxième appât de la vitrine, « Asticots », avec l'argent des doublons, retourner voir le conservateur, puis

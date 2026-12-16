@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Nam
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: nam
+  _displayName: Nam
+  _look:
+    Name: 
+    Skin: 2
+    HairStyle: 0
+    HairColor: 1
+    Hat: 0
+    Top: 2
+    TopColor: 1
+    Bottom: 5
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0.93, g: 0.84, b: 0.58, a: 1}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 1
+  _leaveHour: 8
+  _homeHour: 18
+  _wanderRadius: 1.3
+  _speed: 1.5
+  _minPause: 3
+  _maxPause: 8
+  _zones: []
+  _lines:
+    Intro:
+    - "Attention \xE0 la ficelle ! C'est mon dragon. Je l'ai peint moi-m\xEAme, sauf les yeux, c'est Linh."
+    - "Moi c'est Nam. J'habite l\xE0, sur l'eau. Ma chambre bouge quand un bateau passe !"
+    Daily:
+    - "Si je l\xE2che la ficelle, il va jusqu'\xE0 la lune. Alors je ne l\xE2che pas."
+    - "Un jour, il s'est accroch\xE9 \xE0 une jonque. Il a voyag\xE9 plus loin que moi !"
+    - Mon record, c'est une heure sans toucher l'eau. Le cerf-volant, pas moi.
+    - Mai dit que je lui vole des mangues. C'est le dragon. Il a faim, c'est normal.
+    Rain:
+    - Le dragon n'aime pas la pluie, ses couleurs coulent. Il dort sous mon lit.
+    Night:
+    - "Encore cinq minutes... Les dragons, \xE7a vole tr\xE8s bien le soir !"
+    Aquarium:
+    - "{0} esp\xE8ces ? Et tu as un dragon ? Non ? Alors j'en ai un de plus que toi."
+    Ask: []
+    Waiting: []
+    Thanks: []
+    KeepIt: []
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

@@ -22,6 +22,7 @@ namespace FishAndChill.Villagers
 
         private const float BodyRadius = 0.2f;
         private const float TalkDistance = 1.3f;
+        private const float BoatTalkDistance = 1.9f;   // du bord de l'eau
         private const float FramesPerSecond = 6f;
 
         [SerializeField] private VillagerProfile _profile;
@@ -30,6 +31,7 @@ namespace FishAndChill.Villagers
         [SerializeField, Tooltip("Centre de son coin préféré, sur l'île.")] private Vector2 _anchor;
         [SerializeField, Tooltip("Optionnel : un parent qu'il suit au lieu de se balader seul.")] private Villager _leader;
         [SerializeField] private Vector2 _leaderOffset = new Vector2(1.1f, -0.5f);
+        [SerializeField, Tooltip("Sur l'eau, dans sa barque : il va et vient de gauche à droite, sans marcher.")] private bool _aboard;
         [SerializeField, Tooltip("Optionnel, sans pièce à visiter : la porte où il disparaît le soir.")] private Vector2 _doorstep;
         [SerializeField, Tooltip("Optionnel : le chemin de sa porte à son coin (il fait le tour du lac), repris à l'envers le soir.")]
         private Vector2[] _route = new Vector2[0];
@@ -278,8 +280,9 @@ namespace FishAndChill.Villagers
             if (_talking) return true;
             if (_player == null || InteriorBuilding.Occupied != null) return false;
             Vector2 toPlayer = (Vector2)_player.transform.position - (Vector2)transform.position;
-            if (toPlayer.sqrMagnitude > 0.9f * 0.9f) return false;
-            _facing = toPlayer;
+            float near = _aboard ? BoatTalkDistance : 0.9f;
+            if (toPlayer.sqrMagnitude > near * near) return false;
+            _facing = _aboard ? Vector2.down : toPlayer;   // dans sa barque, jamais de dos
             return true;
         }
 
@@ -289,16 +292,20 @@ namespace FishAndChill.Villagers
             for (int attempt = 0; attempt < 12; attempt++)
             {
                 Vector2 candidate = VillagerSchedule.WanderTarget(_random, _anchor, _profile != null ? _profile.WanderRadius : 4f);
-                if (_map == null || _map.CanStandAt(candidate, BodyRadius)) return candidate;
+                if (_aboard) candidate.y = _anchor.y;
+                if (Fits(candidate)) return candidate;
             }
 
             return _anchor;
         }
 
+        /// <summary>Peut-il se tenir là ? Dans sa barque, partout.</summary>
+        private bool Fits(Vector2 at) => _aboard || _map == null || _map.CanStandAt(at, BodyRadius);
+
         private Vector3 SpawnPoint()
         {
             Vector2 spot = _leader != null ? _anchor + _leaderOffset : _anchor;
-            return _map == null || _map.CanStandAt(spot, BodyRadius) ? (Vector3)spot : (Vector3)Standable(DoorStep);
+            return Fits(spot) ? (Vector3)spot : (Vector3)Standable(DoorStep);
         }
 
         /// <summary>Sans maison (le cartographe) : toujours dehors, il ne rentre jamais.</summary>
@@ -307,7 +314,7 @@ namespace FishAndChill.Villagers
         /// <summary>Le point praticable (terre ou ponton) le plus proche, en cercles de plus en plus larges ; le point lui-même s'il l'est.</summary>
         private Vector2 Standable(Vector2 point)
         {
-            if (_map == null || _map.CanStandAt(point, BodyRadius)) return point;
+            if (Fits(point)) return point;
             for (float r = 0.5f; r <= 8f; r += 0.5f)
             {
                 int steps = Mathf.CeilToInt(r * 8f);
@@ -334,7 +341,7 @@ namespace FishAndChill.Villagers
             float step = (_scripted ? ScriptSpeed : _profile != null ? _profile.Speed : 1.6f) * dt;
             if (toTarget.magnitude <= Mathf.Max(step, 0.05f))
             {
-                if (_map == null || _map.CanStandAt(target, BodyRadius)) transform.position = target;   // jamais un dernier pas sur l'eau
+                if (Fits(target)) transform.position = target;   // jamais un dernier pas sur l'eau
                 _stuck = 0f;
                 return true;
             }
@@ -344,7 +351,7 @@ namespace FishAndChill.Villagers
             {
                 if (attempt.sqrMagnitude < 1e-6f) continue;
                 Vector2 next = position + attempt;
-                if (_map == null || _map.CanStandAt(next, BodyRadius))
+                if (Fits(next))
                 {
                     transform.position = next;
                     _facing = attempt;
@@ -385,7 +392,7 @@ namespace FishAndChill.Villagers
                 default: frames = _sprites.Down; break;
             }
 
-            _renderer.sprite = _moving ? frames[PlayerAnimator.WalkFrameIndex(_walkTime, FramesPerSecond, frames.Length)] : frames[0];
+            _renderer.sprite = _moving && !_aboard ? frames[PlayerAnimator.WalkFrameIndex(_walkTime, FramesPerSecond, frames.Length)] : frames[0];
         }
 
         /// <summary>Le joueur peut-il lui parler : dehors tout près de lui, ou chez lui quand le joueur est dans sa maison.</summary>
@@ -403,7 +410,7 @@ namespace FishAndChill.Villagers
                 distance = Vector2.Distance(playerFeet, transform.position);
             }
 
-            return distance <= TalkDistance;
+            return distance <= (_aboard ? BoatTalkDistance : TalkDistance);
         }
 
         /// <summary>Commence une conversation : se tourne vers le joueur et choisit ses répliques.</summary>
@@ -412,7 +419,7 @@ namespace FishAndChill.Villagers
             _talking = true;
             if (_state != State.Home)
             {
-                _facing = playerFeet - (Vector2)transform.position;
+                _facing = _aboard ? Vector2.down : playerFeet - (Vector2)transform.position;
                 ApplySprite();
             }
 
@@ -438,6 +445,9 @@ namespace FishAndChill.Villagers
 
             // Camille vient de recevoir son modèle : son tableau avance.
             if (id == LakePainting.Painter && waiting && _request.DoneToday) pages.AddRange(LakePainting.Advance());
+
+            // Une commande servie à Ha Long : deux lanternes de plus sur la passerelle.
+            if (LanternFestival.Lives(id) && waiting && _request.DoneToday) pages.AddRange(LanternFestival.Advance());
 
             // Chiyo donne son épuisette à qui n'en a pas encore.
             string[] gift = _profile != null ? _profile.Lines.NetGift : null;

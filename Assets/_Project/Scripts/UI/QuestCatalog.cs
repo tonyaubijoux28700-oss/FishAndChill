@@ -339,6 +339,7 @@ namespace FishAndChill.UI
                 }
 
                 if (villager.Id == LakePainting.Painter && !LakePainting.Given) quest.Note += $"   •   Son tableau : {LakePainting.Done} / {LakePainting.Steps}";
+                if (LanternFestival.Lives(villager.Id) && !LanternFestival.Ready) quest.Note += $"   •   Fête des lanternes : {LanternFestival.Hung} / {LanternFestival.Steps}";
                 list.Add(quest);
             }
 

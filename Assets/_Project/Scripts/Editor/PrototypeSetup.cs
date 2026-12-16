@@ -839,6 +839,7 @@ namespace FishAndChill.Editor
             VillagerSetup.Place(VillagerSetup.CreateOrUpdate(), aquarium, buildings.IslandDock != null ? buildings.IslandDock.Arrival : Vector2.zero,
                 Object.FindAnyObjectByType<WorldMap>(), movement, cycle, weather, progress);
             LakeVillageSetup.Install(movement);
+            HaLongVillageSetup.Install(movement);
             var dialogueBox = partie.GetComponent<UI.DialogueBox>();
             if (dialogueBox == null)
             {

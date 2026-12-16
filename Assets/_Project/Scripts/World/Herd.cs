@@ -43,7 +43,7 @@ namespace FishAndChill.World
 
             for (int i = 0; i < _spots.Count; i++)
             {
-                var go = new GameObject($"Vache {i + 1}");
+                var go = new GameObject($"Bête {i + 1}");
                 go.transform.SetParent(transform, false);
                 var renderer = go.AddComponent<SpriteRenderer>();
                 renderer.sortingOrder = 10;

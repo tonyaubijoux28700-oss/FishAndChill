@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Linh
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: linh
+  _displayName: Linh
+  _look:
+    Name: 
+    Skin: 2
+    HairStyle: 4
+    HairColor: 1
+    Hat: 0
+    Top: 1
+    TopColor: 2
+    Bottom: 1
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.2, g: 0.36, b: 0.5, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 1
+  _leaveHour: 8
+  _homeHour: 18
+  _wanderRadius: 1.5
+  _speed: 1.8
+  _minPause: 1
+  _maxPause: 3
+  _zones:
+  - {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
+  _lines:
+    Intro:
+    - Bonjour ! Moi c'est Linh. Nam dit que c'est son cerf-volant, mais c'est moi qui ai peint les yeux.
+    - "Tu p\xEAches ? Nous, on a des cages pleines de poissons \xE0 c\xF4t\xE9 de la maison. Je leur ai donn\xE9 des noms, alors on ne peut plus les manger."
+    Daily:
+    - "Le gros, dans la cage, c'est Monsieur Nouille. Il me reconna\xEEt."
+    - Je sais nager depuis toujours. Chez nous, si tu rates la porte, tu nages.
+    - "Quand je serai grande, je ferai le tour de tous les pitons. J'en ai d\xE9j\xE0 fait trois !"
+    - "Bao m'a appris \xE0 rester immobile comme lui. J'ai tenu jusqu'\xE0 ce que je rigole."
+    Rain:
+    - "Regarde, la mer fait des bulles ! C'est la pluie qui frappe \xE0 la porte."
+    Night:
+    - Le soir, on entend les poissons sous le plancher. Ils se disent bonne nuit.
+    Aquarium:
+    - "{0} esp\xE8ces ! Tu leur as toutes donn\xE9 un nom ? Tu veux que je t'aide ?"
+    Ask:
+    - "J'ai promis \xE0 Nam de lui montrer ce poisson : {0}. Mais je ne sais pas le p\xEAcher... Tu m'aides ?"
+    - "Pour le d\xEEner, j'ai le droit de choisir ! Je choisis : {0}. S'il te pla\xEEt !"
+    Waiting:
+    - "Tu l'as trouv\xE9 ({0}) ? Non ? J'attends, j'attends !"
+    - Nam dit que tu ne l'attraperas jamais ({0}). Moi, je dis que si.
+    Thanks:
+    - "Ouah, il est \xE9norme ! Tiens, c'est l'argent de ma cagnotte."
+    - "Merci, merci ! Nam va \xEAtre vert !"
+    KeepIt:
+    - C'est ton seul ({0}) ? Alors il faut le garder, sinon ton aquarium sera triste.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

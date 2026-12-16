@@ -94,6 +94,8 @@ namespace FishAndChill.UI
         private List<QuestEntry> _quests = new List<QuestEntry>();
         private int _tab;
         private int _selected;
+        private int _top;   // première quête montrée : la liste défile au-delà de MaxRows
+        private Text _rowsHint;
         private int _openedFrame = -1;
 
         public bool IsOpen => _window != null && _window.activeSelf;
@@ -159,9 +161,17 @@ namespace FishAndChill.UI
             if (tab != 0) ShowTab((_tab + tab + 3) % 3);
             else if (row != 0 && _quests.Count > 0) Select((_selected + row + _quests.Count) % _quests.Count);
 
+            // La molette sur la liste : les quêtes ; ailleurs : les étapes de la fiche.
+            float wheel = mouse != null ? mouse.scroll.ReadValue().y : 0f;
+            if (wheel != 0f && _quests.Count > MaxRows && RectTransformUtility.ScreenPointToLocalPointInRectangle(_windowRect, p, null, out Vector2 local) && local.x < -280f)
+            {
+                _top = Mathf.Clamp(_top - (int)Mathf.Sign(wheel), 0, _quests.Count - MaxRows);
+                DrawRows();
+                wheel = 0f;
+            }
+
             if (_detail.activeSelf && _stepScrollMax > 0f)
             {
-                float wheel = mouse != null ? mouse.scroll.ReadValue().y : 0f;
                 if (wheel != 0f) ScrollSteps(-Mathf.Sign(wheel));
                 float stick = g != null ? g.rightStick.ReadValue().y : 0f;
                 _stickRepeat -= Time.unscaledDeltaTime;
@@ -179,9 +189,13 @@ namespace FishAndChill.UI
                 if (over && click) ShowTab(i);
             }
 
-            for (int i = 0; i < _rows.Count && i < _quests.Count; i++)
+            for (int i = 0; i < _rows.Count && _top + i < _quests.Count; i++)
             {
-                if (click && Over(_rows[i].Back.rectTransform, p)) Select(i);
+                if (click && Over(_rows[i].Back.rectTransform, p))
+                {
+                    Select(_top + i);
+                    break;
+                }
             }
         }
 
@@ -209,7 +223,7 @@ namespace FishAndChill.UI
 
         private void ShowTab(int tab)
         {
-            if (tab != _tab) _selected = 0;
+            if (tab != _tab) _selected = _top = 0;
             _tab = tab;
             for (int i = 0; i < 3; i++) _tabs[i].color = i == tab ? Color.white : new Color(0.55f, 0.55f, 0.6f);
             _quests = tab == 0 ? QuestCatalog.Main(_progress, _fishing) : tab == 1 ? QuestCatalog.Side(_progress, _fishing) : QuestCatalog.Daily();
@@ -227,23 +241,35 @@ namespace FishAndChill.UI
             _stepScroll = Mathf.Clamp(_stepScroll + rows * StepHeight, 0f, _stepScrollMax);
             _stepsContent.anchoredPosition = new Vector2(0f, _stepScroll);
         }
-        private void Select(int index)
+
+        /// <summary>Les lignes de la liste, à partir de la première montrée.</summary>
+        private void DrawRows()
         {
-            _selected = index;
             for (int i = 0; i < _rows.Count; i++)
             {
                 Row row = _rows[i];
-                bool shown = i < _quests.Count;
+                int index = _top + i;
+                bool shown = index < _quests.Count;
                 row.Back.gameObject.SetActive(shown);
                 if (!shown) continue;
-                QuestEntry quest = _quests[i];
+                QuestEntry quest = _quests[index];
+                bool chosen = index == _selected;
                 row.Title.text = quest.Title;
-                row.Title.color = i == index ? Gold : quest.Done ? Muted : Text;
+                row.Title.color = chosen ? Gold : quest.Done ? Muted : Text;
                 row.Gem.color = quest.Done ? Gold : Blue;
-                row.Back.color = i == index ? Color.white : new Color(0.75f, 0.78f, 0.82f);
-                row.Back.rectTransform.localScale = Vector3.one * (i == index ? 1.03f : 1f);
+                row.Back.color = chosen ? Color.white : new Color(0.75f, 0.78f, 0.82f);
+                row.Back.rectTransform.localScale = Vector3.one * (chosen ? 1.03f : 1f);
             }
 
+            _rowsHint.gameObject.SetActive(_quests.Count > MaxRows);
+            _rowsHint.text = $"Molette : autres quêtes   •   {_top + 1} à {Mathf.Min(_top + MaxRows, _quests.Count)} sur {_quests.Count}";
+        }
+
+        private void Select(int index)
+        {
+            _selected = index;
+            _top = ListWindow.Top(_top, index, MaxRows, _quests.Count);
+            DrawRows();
             _detail.SetActive(_quests.Count > 0);
             if (_quests.Count == 0) return;
             QuestEntry q = _quests[Mathf.Clamp(index, 0, _quests.Count - 1)];
@@ -346,6 +372,9 @@ namespace FishAndChill.UI
                 UiFactory.Center(row.Title.rectTransform, new Vector2(26f, 0f), new Vector2(420f, 40f));
                 _rows.Add(row);
             }
+
+            _rowsHint = UiFactory.Label(_windowRect, "Défilement des quêtes", 20, TextAnchor.MiddleCenter, Muted);
+            UiFactory.Center(_rowsHint.rectTransform, new Vector2(-560f, 260f - MaxRows * 72f + 18f), new Vector2(500f, 26f));
 
             _empty = UiFactory.Label(_windowRect, "Aucune quête", 26, TextAnchor.MiddleCenter, Muted);
             _empty.horizontalOverflow = HorizontalWrapMode.Wrap;
