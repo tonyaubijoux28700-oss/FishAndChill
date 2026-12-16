@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Les habitants de l'île (<see cref="VillagerProfile"/>, dans <c>Data/Habitants/</c>) : apparence, emploi du temps,
+    /// Les habitants de l'île et d'Izu, plus ceux du lac (<see cref="LakeVillageSetup"/>) (<see cref="VillagerProfile"/>, dans <c>Data/Habitants/</c>) : apparence, emploi du temps,
     /// balade et répliques ; puis leur pose dans la scène (<see cref="Place"/>) : un <see cref="Villager"/> par habitant,
     /// relié à sa maison, à son portrait d'intérieur et à son coin préféré.
     /// </summary>
@@ -275,10 +275,10 @@ namespace FishAndChill.Editor
                 new[] { "Ma commande ({0}), quand tu auras un moment. Rien ne presse." },
                 new[] { "Tout frais ! Tu es un amour. Prends ça, et reviens goûter la soupe." },
                 new[] { "Ton seul exemplaire ({0}) ? Montre-le d'abord à tout le monde dans l'aquarium, voyons." });
-            return profiles;
+            return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(profiles, LakeVillageSetup.Profiles()));
         }
 
-        private static void Requests(VillagerProfile profile, string[] zones, string[] ask, string[] waiting, string[] thanks, string[] keep)
+        internal static void Requests(VillagerProfile profile, string[] zones, string[] ask, string[] waiting, string[] thanks, string[] keep)
         {
             var so = new SerializedObject(profile);
             SerializedProperty list = so.FindProperty("_zones");
@@ -296,7 +296,7 @@ namespace FishAndChill.Editor
             EditorUtility.SetDirty(profile);
         }
 
-        private static VillagerProfile Save(string id, string displayName, CharacterLook look, NpcExtras extras, float leave, float home,
+        internal static VillagerProfile Save(string id, string displayName, CharacterLook look, NpcExtras extras, float leave, float home,
             float radius, float speed, float minPause, float maxPause, VillagerLines lines)
         {
             string path = $"{Folder}/{displayName.Replace(' ', '_')}.asset";
@@ -378,6 +378,7 @@ namespace FishAndChill.Editor
                 so.FindProperty("_home").objectReferenceValue = home;
                 so.FindProperty("_indoor").objectReferenceValue = indoor;
                 so.FindProperty("_anchor").vector2Value = anchor;
+                if (LakeVillageSetup.Lives(profile.Id)) LakeVillageSetup.Settle(so, profile.Id);
                 so.FindProperty("_map").objectReferenceValue = map;
                 so.FindProperty("_player").objectReferenceValue = player;
                 so.FindProperty("_clock").objectReferenceValue = clock;
@@ -387,6 +388,7 @@ namespace FishAndChill.Editor
                 so.FindProperty("_exclamation").objectReferenceValue = exclamation;
                 so.FindProperty("_fishBubble").objectReferenceValue = fishBubble;
                 so.FindProperty("_aquarium").objectReferenceValue = profile.Id == "conservateur" ? aquarium : null;
+                go.transform.position = so.FindProperty("_anchor").vector2Value;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 placed[i] = villager;
             }

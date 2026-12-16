@@ -216,6 +216,11 @@
   `CharacterSprites.Build(look, extras)`). **Leur journée** (`Villager`) : la nuit debout chez eux (« Habitant id » dans
   la maison) ; à l'heure de sortie ils apparaissent devant leur porte, marchent jusqu'à leur coin, s'y baladent (un point
   au hasard dans `_wanderRadius`, une pause, un autre point ; `VillagerSchedule`, testé), puis rentrent à pied le soir.
+  **Au lac d'Annecy** : Josette, Camille et Émile (`LakeVillageSetup.Profiles`) vivent au chalet, où l'on n'entre pas encore :
+  `_doorstep` = la porte où ils disparaissent le soir, `_route` = chemin imposé de la porte au coin (Émile fait le tour du lac
+  matin et soir), `_focus` = ce qu'ils regardent à l'arrêt, `_whereabouts` = lieu écrit dans le journal. Commandes : poissons
+  du lac. **Tableau de Camille** (`Story/LakePainting`, testé, gardé dans `VillagerMemory`) : chaque commande servie le fait
+  avancer sur le chevalet (`PaintingEasel`) ; à la 4e, elle l'offre et il apparaît au mur de la maison du joueur.
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et
   celui qui n'est pas encore rentré rentre d'un coup chez lui (sauf en pleine conversation). Ils glissent le long des
   obstacles et sautent au but s'ils restent bloqués 1,5 s. Ils s'arrêtent et se tournent vers

@@ -30,6 +30,11 @@ namespace FishAndChill.Villagers
         [SerializeField, Tooltip("Centre de son coin préféré, sur l'île.")] private Vector2 _anchor;
         [SerializeField, Tooltip("Optionnel : un parent qu'il suit au lieu de se balader seul.")] private Villager _leader;
         [SerializeField] private Vector2 _leaderOffset = new Vector2(1.1f, -0.5f);
+        [SerializeField, Tooltip("Optionnel, sans pièce à visiter : la porte où il disparaît le soir.")] private Vector2 _doorstep;
+        [SerializeField, Tooltip("Optionnel : le chemin de sa porte à son coin (il fait le tour du lac), repris à l'envers le soir.")]
+        private Vector2[] _route = new Vector2[0];
+        [SerializeField, Tooltip("Optionnel : ce qu'il regarde quand il s'arrête (son chevalet, son étal), dans le monde.")] private Vector2 _focus;
+        [SerializeField, Tooltip("Où il se promène, pour le journal de quêtes.")] private string _whereabouts = "sur l'île";
         [SerializeField] private WorldMap _map;
         [SerializeField] private PlayerMovement _player;
         [SerializeField] private DayNightCycle _clock;
@@ -62,6 +67,7 @@ namespace FishAndChill.Villagers
         private float _stuck;
         private bool _moving;
         private bool _talking;
+        private int _leg;   // prochaine étape du chemin vers son coin
 
         /// <summary>Tous les habitants présents (pour trouver celui à qui parler).</summary>
         public static IReadOnlyList<Villager> Everyone => All;
@@ -73,7 +79,10 @@ namespace FishAndChill.Villagers
         /// <summary>Passe-t-il des commandes de poissons (a-t-il des zones préférées) ?</summary>
         public bool TakesOrders => _profile != null && _profile.Zones.Count > 0;
 
-        private Vector2 DoorStep => _home != null ? (Vector2)_home.transform.position + Vector2.down * 0.7f : _anchor;
+        private Vector2 DoorStep => _home != null ? (Vector2)_home.transform.position + Vector2.down * 0.7f : _doorstep != Vector2.zero ? _doorstep : _anchor;
+
+        /// <summary>« sur l'île », « au bord du lac »… : pour le journal de quêtes.</summary>
+        public string Whereabouts => _whereabouts;
 
         private float Hour => _clock != null ? _clock.Hour : 12f;
 
@@ -101,6 +110,7 @@ namespace FishAndChill.Villagers
             if (IsOutsideTime())
             {
                 _state = State.Out;
+                _leg = _route.Length;
                 transform.position = SpawnPoint();
                 _pause = VillagerSchedule.PauseSeconds(_random, 0.5f, 3f);
                 _target = NextWanderTarget();
@@ -159,6 +169,7 @@ namespace FishAndChill.Villagers
 
                         _state = State.Leaving;
                         transform.position = DoorStep;
+                        _leg = 0;
                         _target = _leader != null ? (Vector2)_leader.transform.position + _leaderOffset : _anchor;
                         _facing = Vector2.down;
                     }
@@ -167,7 +178,12 @@ namespace FishAndChill.Villagers
 
                 case State.Leaving:
                     if (!outsideTime) BeginReturn();
-                    else if (!Frozen() && Walk(_target, dt, forceArrive: true)) { _state = State.Out; _pause = VillagerSchedule.PauseSeconds(_random, _profile.MinPause, _profile.MaxPause); }
+                    else if (Frozen()) break;
+                    else if (_leg < _route.Length)
+                    {
+                        if (Walk(_route[_leg], dt, forceArrive: true)) _leg++;
+                    }
+                    else if (Walk(_target, dt, forceArrive: true)) { _state = State.Out; _pause = VillagerSchedule.PauseSeconds(_random, _profile.MinPause, _profile.MaxPause); }
                     break;
 
                 case State.Out:
@@ -182,6 +198,7 @@ namespace FishAndChill.Villagers
                     if (_pause > 0f)
                     {
                         _pause -= dt;
+                        if (_focus != Vector2.zero) _facing = _focus - (Vector2)transform.position;
                         break;
                     }
 
@@ -195,7 +212,12 @@ namespace FishAndChill.Villagers
 
                 case State.Returning:
                     if (outsideTime) { _state = State.Out; _target = NextWanderTarget(); }
-                    else if (!Frozen() && Walk(DoorStep, dt, forceArrive: true)) _state = State.Home;
+                    else if (Frozen()) break;
+                    else if (_leg > 0)
+                    {
+                        if (Walk(_route[_leg - 1], dt, forceArrive: true)) _leg--;
+                    }
+                    else if (Walk(DoorStep, dt, forceArrive: true)) _state = State.Home;
                     break;
             }
 
@@ -280,7 +302,7 @@ namespace FishAndChill.Villagers
         }
 
         /// <summary>Sans maison (le cartographe) : toujours dehors, il ne rentre jamais.</summary>
-        private bool Homeless => _home == null && _indoor == null;
+        private bool Homeless => _home == null && _indoor == null && _doorstep == Vector2.zero;
 
         /// <summary>Le point praticable (terre ou ponton) le plus proche, en cercles de plus en plus larges ; le point lui-même s'il l'est.</summary>
         private Vector2 Standable(Vector2 point)
@@ -406,12 +428,16 @@ namespace FishAndChill.Villagers
             var pages = new List<string>(VillagerDialogue.Pick(_profile != null ? _profile.Lines : null, context, _random.Next()));
             // Mamie Rose pendant la quête « Introduction » : le perroquet commun remplace sa commande du jour.
             bool granny = id == IntroQuest.Granny && GrannyLines(pages, context.FirstMeeting);
+            bool waiting = _request != null && !_request.DoneToday;
             string requestLine = granny ? null : RequestLine(context.FirstMeeting);
             if (requestLine != null)
             {
                 if (!context.FirstMeeting) pages.Clear();   // la commande remplace la réplique du jour
                 pages.Add(requestLine);
             }
+
+            // Camille vient de recevoir son modèle : son tableau avance.
+            if (id == LakePainting.Painter && waiting && _request.DoneToday) pages.AddRange(LakePainting.Advance());
 
             // Chiyo donne son épuisette à qui n'en a pas encore.
             string[] gift = _profile != null ? _profile.Lines.NetGift : null;
@@ -740,7 +766,7 @@ namespace FishAndChill.Villagers
 
         /// <summary>L'espèce demandée par la commande en cours (null s'il n'y en a pas).</summary>
         /// <summary>Où le trouver sur la carte : dehors, là où il est ; chez lui, devant sa porte.</summary>
-        public Vector2 MapPosition => _state == State.Home && _home != null ? DoorStep : (Vector2)transform.position;
+        public Vector2 MapPosition => _state == State.Home ? DoorStep : (Vector2)transform.position;
 
         public string Id => _profile != null ? _profile.Id : name;
 

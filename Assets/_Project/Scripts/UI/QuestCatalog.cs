@@ -321,7 +321,7 @@ namespace FishAndChill.UI
                 var quest = new QuestEntry
                 {
                     Title = $"La commande de {villager.DisplayName}",
-                    Where = villager.IsHome ? "En ce moment : à la maison" : "En ce moment : en balade sur l'île",
+                    Where = villager.IsHome ? "En ce moment : à la maison" : $"En ce moment : en balade {villager.Whereabouts}",
                     Picture = species != null && species.MiniSprite != null ? species.MiniSprite : villager.Portrait,
                     Done = served,
                     Note = served ? "Servie aujourd'hui : une nouvelle commande demain matin."
@@ -338,6 +338,7 @@ namespace FishAndChill.UI
                     quest.Step("Commande servie", true);
                 }
 
+                if (villager.Id == LakePainting.Painter && !LakePainting.Given) quest.Note += $"   •   Son tableau : {LakePainting.Done} / {LakePainting.Steps}";
                 list.Add(quest);
             }
 

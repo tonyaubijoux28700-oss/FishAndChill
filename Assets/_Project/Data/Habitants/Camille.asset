@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Camille
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: camille
+  _displayName: Camille
+  _look:
+    Name: 
+    Skin: 0
+    HairStyle: 2
+    HairColor: 3
+    Hat: 0
+    Top: 3
+    TopColor: 8
+    Bottom: 5
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.28, g: 0.38, b: 0.58, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0.8, g: 0.2, b: 0.22, a: 1}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 0
+  _leaveHour: 9
+  _homeHour: 19
+  _wanderRadius: 0.6
+  _speed: 0.8
+  _minPause: 5
+  _maxPause: 12
+  _zones:
+  - {fileID: 11400000, guid: e71143147af136242879c044a37974a4, type: 2}
+  _lines:
+    Intro:
+    - "Chut... La lumi\xE8re change. Voil\xE0. C'est fichu. Bonjour quand m\xEAme, moi c'est Camille."
+    - "Je peins ce lac depuis deux ans. Enfin, je le commence. Il n'a jamais deux fois la m\xEAme couleur, c'est d'un p\xE9nible !"
+    - "Il me faudrait un mod\xE8le. Des \xE9cailles, des vrais reflets... Dis, tu n'aurais pas un poisson sous la main, un de ces jours ?"
+    Daily:
+    - Ce bleu est trop vert. Et ce vert est trop bleu. Ne me parle pas du gris.
+    - "Tu as vu le cygne, l\xE0-bas ? D\xE8s que je prends mon pinceau, il se retourne. Il le fait expr\xE8s."
+    - "Josette dit que c'est tr\xE8s joli. Josette dit \xE7a de tout, sauf du fromage des autres."
+    - "Reculer de trois pas, plisser les yeux, soupirer. C'est \xE7a, la peinture."
+    - "Le sapin de l'\xEElot est tout seul depuis toujours. C'est le seul ici qui tienne la pose."
+    Rain:
+    - La pluie ! Enfin un lac qui ne me demande pas de reflets.
+    - Si mon tableau coule, je dirai que c'est de l'aquarelle.
+    Night:
+    - Le soir, tout devient bleu. C'est magnifique, et je n'y vois plus rien.
+    Aquarium:
+    - "{0} esp\xE8ces, et elles bougent toutes ? Je n'arriverais jamais \xE0 les peindre."
+    Ask:
+    - "J'ai trouv\xE9 ce qu'il manque \xE0 mon tableau ! Un mod\xE8le : {0}. Tu peux m'en apporter un ?"
+    - "Pour la suite du tableau, il me faut ces couleurs-l\xE0 : {0}."
+    Waiting:
+    - "J'attends mon mod\xE8le ({0}) pour continuer. Sans lui, je vais encore tout effacer."
+    - "Toujours pas de mod\xE8le ({0}) ? Je taille mes crayons, alors."
+    Thanks:
+    - "Oh, quelle merveille ! Pose-le l\xE0, dans la lumi\xE8re."
+    KeepIt:
+    - Ton unique exemplaire ({0}) ? Non, non, il doit d'abord poser pour ton aquarium. J'attendrai le suivant.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

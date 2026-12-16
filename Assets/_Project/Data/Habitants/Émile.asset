@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: "\xC9mile"
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: emile
+  _displayName: "\xC9mile"
+  _look:
+    Name: 
+    Skin: 1
+    HairStyle: 0
+    HairColor: 5
+    Hat: 0
+    Top: 1
+    TopColor: 3
+    Bottom: 2
+  _extras:
+    Beard: {r: 0.88, g: 0.87, b: 0.84, a: 1}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.42, g: 0.31, b: 0.22, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0.2, g: 0.19, b: 0.24, a: 1}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6.5
+  _homeHour: 17.5
+  _wanderRadius: 3
+  _speed: 1.6
+  _minPause: 5
+  _maxPause: 12
+  _zones:
+  - {fileID: 11400000, guid: e71143147af136242879c044a37974a4, type: 2}
+  _lines:
+    Intro:
+    - "Doucement, Marquise, c'est juste un p\xEAcheur... Oh. Bonjour. Je parlais \xE0 la vache."
+    - "\xC9mile. Le berger. Il y a Marquise, Noisette, Duchesse et P\xE2querette. Et Flocon, le patou. C'est lui le chef."
+    - "Voil\xE0. D'habitude, je ne parle pas autant."
+    Daily:
+    - Hm. Beau temps. Noisette est d'accord.
+    - "Duchesse boude. Elle a vu un papillon, il ne s'est pas pos\xE9 sur elle."
+    - "Flocon t'aime bien. Moi aussi, s\xFBrement."
+    - "Le tour du lac, je le fais matin et soir. Quarante ans. Il n'a pas r\xE9tr\xE9ci."
+    - "Les cloches ? C'est pour savoir o\xF9 elles sont. Enfin, c'est pour qu'elles sachent o\xF9 je suis."
+    Rain:
+    - Il pleut. Les vaches le savaient. Moi, on ne me dit rien.
+    - "Flocon mouill\xE9, c'est trois jours d'odeur. Garde tes distances."
+    Night:
+    - "La nuit, on rentre. Josette n'aime pas r\xE9chauffer la soupe."
+    Aquarium:
+    - "{0} esp\xE8ces... Et tu leur as donn\xE9 un nom, \xE0 chacune ? Il faut."
+    Ask:
+    - "C'est bient\xF4t la f\xEAte de Josette. Elle aime \xE7a : {0}. Moi, je n'ai jamais su p\xEAcher."
+    - 'Dis. Il me faudrait ceci : {0}. Ne le dis pas aux vaches.'
+    Waiting:
+    - "Le poisson ({0}) ? Non, rien ne presse. P\xE2querette demandait."
+    - Toujours rien ({0}) ? Hm. Flocon non plus n'a rien pris.
+    Thanks:
+    - Ah. Merci. Tu vois, Marquise ? Je t'avais dit.
+    - Beau poisson. Josette va m'embrasser. Tiens.
+    KeepIt:
+    - "Le seul que tu as ({0}) ? Garde-le. On ne s\xE9pare pas le premier du troupeau."
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

@@ -407,6 +407,28 @@ namespace FishAndChill.Player
                 for (int x = x0; x <= x1; x++) c.Darken(x, 22, 0.12f);
             }
 
+            if (e.HasApron)
+            {
+                // Tablier : bavette et tissu devant, noeud dans le dos.
+                if (side)
+                {
+                    for (int y = 14; y <= 21; y++) c.Paint(y < 18 ? 10 : x1, y, e.Apron);
+                    for (int y = 18; y <= 21; y++) c.Paint(x1 - 1, y, e.Apron);
+                    c.Paint(x0, 17, e.Apron);
+                }
+                else if (back)
+                {
+                    for (int x = 4; x <= 11; x++) c.Paint(x, 17, e.Apron);
+                    c.Paint(7, 18, e.Apron);
+                    c.Paint(8, 19, e.Apron);
+                }
+                else
+                {
+                    for (int x = 6; x <= 9; x++) for (int y = 14; y <= 16; y++) c.Paint(x, y, e.Apron);
+                    for (int x = 5; x <= 10; x++) for (int y = 17; y <= 21; y++) c.Paint(x, y, e.Apron);
+                }
+            }
+
             if (e.HasJacket)
             {
                 // Veste de costume à manches longues ; devant, chemise blanche, cravate et badge doré.
@@ -456,6 +478,15 @@ namespace FishAndChill.Player
                     for (int x = 4; x <= 11; x++) c.Set(x, 8, band, Part.Hat, 0.9f);
                     c.Ellipse(8f, 4.2f, 1.4f, 1.2f, pompom, Part.Hat);
                 }
+            }
+
+            if (e.HasBeret)
+            {
+                // Béret : galette plate qui penche d'un côté, petite queue au milieu.
+                float bx = side ? 7.4f : back ? 7.4f : 8.6f;
+                c.Ellipse(bx, 6.6f, side ? 4.6f : 5.1f, 2.1f, e.Beret, Part.Hat);
+                for (int x = side ? 5 : 4; x <= 11; x++) c.Set(x, 8, Color.Lerp(e.Beret, Color.black, 0.3f), Part.Hat, 0.85f);
+                c.Set(Mathf.FloorToInt(bx), 4, e.Beret, Part.Hat, 1f);
             }
 
             if (e.HasHeadscarf)

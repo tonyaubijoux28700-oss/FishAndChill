@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Josette
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: josette
+  _displayName: Josette
+  _look:
+    Name: 
+    Skin: 1
+    HairStyle: 5
+    HairColor: 5
+    Hat: 0
+    Top: 1
+    TopColor: 4
+    Bottom: 1
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0.24, g: 0.36, b: 0.62, a: 1}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0.97, g: 0.96, b: 0.92, a: 1}
+    Glasses: 0
+    Child: 0
+  _leaveHour: 8
+  _homeHour: 18.5
+  _wanderRadius: 0.5
+  _speed: 1.2
+  _minPause: 4
+  _maxPause: 10
+  _zones:
+  - {fileID: 11400000, guid: e71143147af136242879c044a37974a4, type: 2}
+  _lines:
+    Intro:
+    - "Approche, approche ! Moi, c'est Josette. Le chalet, l'\xE9tal, les fromages : tout \xE7a, c'est la maison."
+    - "Go\xFBte-moi ce reblochon. Le lait est de ce matin : mon \xC9mile garde les vaches dans la prairie, de l'autre c\xF4t\xE9 du lac."
+    - "Et toi, tu p\xEAches ? Parfait. Moi, j'ai le fromage, et un poisson du lac au reblochon... Tu vois o\xF9 je veux en venir."
+    Daily:
+    - "Une bonne tomme, c'est comme un bon p\xEAcheur : il faut lui laisser le temps."
+    - "Si \xC9mile te dit que ce sont ses vaches qui font le fromage, dis-lui que c'est moi qui me l\xE8ve pour le retourner."
+    - Camille me loue la chambre du haut. Elle paie son loyer en tableaux. Je n'ai plus un mur de libre !
+    - "La cro\xFBte du reblochon, \xE7a se mange. Celui qui la laisse, je ne le ressers pas."
+    - "Au printemps, je mets des g\xE9raniums au balcon. Les vaches en r\xEAvent toute l'ann\xE9e."
+    Rain:
+    - Il pleut ? Le fromage s'en moque, il est sous la cloche. C'est toi qui vas prendre froid.
+    - De la pluie sur le lac, et de la soupe sur le feu. Il n'y a pas de mauvais temps.
+    Night:
+    - "La nuit tombe. Je remballe, et \xC9mile va encore rentrer avec de la paille plein le b\xE9ret."
+    Aquarium:
+    - "{0} esp\xE8ces \xE0 ton aquarium ? Et aucune servie avec du fromage ? Quel g\xE2chis."
+    Ask:
+    - "J'ai une envie de gratin, et il me manque l'essentiel : {0}. Tu m'en p\xEAcherais ?"
+    - "Pour midi, je verrais bien ceci : {0}. Avec un peu de cr\xE8me, \xE9videmment."
+    Waiting:
+    - Le four est chaud, et toujours pas de poisson ({0}) !
+    - Je patiente, je patiente. Mais le fromage, lui, il coule. ({0})
+    Thanks:
+    - "Oh, qu'il est beau ! Il va \xEAtre encore plus beau sous le reblochon. Tiens, pour toi."
+    - "Parfait ! Reviens ce soir, \xE7a sentira bon jusqu'au ponton."
+    KeepIt:
+    - C'est ton seul ({0}) ? Garde-le pour ton aquarium, va. Je ferai une omelette.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

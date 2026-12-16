@@ -838,6 +838,7 @@ namespace FishAndChill.Editor
             // Habitants de l'île : ils se baladent le jour, rentrent chez eux le soir, et on leur parle avec E.
             VillagerSetup.Place(VillagerSetup.CreateOrUpdate(), aquarium, buildings.IslandDock != null ? buildings.IslandDock.Arrival : Vector2.zero,
                 Object.FindAnyObjectByType<WorldMap>(), movement, cycle, weather, progress);
+            LakeVillageSetup.Install(movement);
             var dialogueBox = partie.GetComponent<UI.DialogueBox>();
             if (dialogueBox == null)
             {
