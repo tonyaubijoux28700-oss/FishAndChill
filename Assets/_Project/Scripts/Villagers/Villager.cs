@@ -36,6 +36,9 @@ namespace FishAndChill.Villagers
         [SerializeField, Tooltip("Optionnel : le chemin de sa porte à son coin (il fait le tour du lac), repris à l'envers le soir.")]
         private Vector2[] _route = new Vector2[0];
         [SerializeField, Tooltip("Optionnel : ce qu'il regarde quand il s'arrête (son chevalet, son étal), dans le monde.")] private Vector2 _focus;
+        [SerializeField, Tooltip("Optionnel : le traîneau à chiens qui le porte dans la journée.")] private DogSled _sled;
+        [SerializeField, Tooltip("Optionnel : sa place devant l'igloo, les soirs de veillée (IglooBuild).")] private Vector2 _vigil;
+        [SerializeField, Tooltip("L'entrée de l'igloo : il y dort après la veillée, et en sort le matin.")] private Vector2 _vigilDoor;
         [SerializeField, Tooltip("Où il se promène, pour le journal de quêtes.")] private string _whereabouts = "sur l'île";
         [SerializeField] private WorldMap _map;
         [SerializeField] private PlayerMovement _player;
@@ -70,6 +73,7 @@ namespace FishAndChill.Villagers
         private bool _moving;
         private bool _talking;
         private int _leg;   // prochaine étape du chemin vers son coin
+        private bool _keptVigil;   // il a veillé : il dort dans l'igloo
 
         /// <summary>Tous les habitants présents (pour trouver celui à qui parler).</summary>
         public static IReadOnlyList<Villager> Everyone => All;
@@ -81,12 +85,25 @@ namespace FishAndChill.Villagers
         /// <summary>Passe-t-il des commandes de poissons (a-t-il des zones préférées) ?</summary>
         public bool TakesOrders => _profile != null && _profile.Zones.Count > 0;
 
-        private Vector2 DoorStep => _aboard ? _doorstep : _home != null ? (Vector2)_home.transform.position + Vector2.down * 0.7f : _doorstep != Vector2.zero ? _doorstep : _anchor;
+        private Vector2 DoorStep => _keptVigil ? _vigilDoor : _aboard ? _doorstep : _home != null ? (Vector2)_home.transform.position + Vector2.down * 0.7f : _doorstep != Vector2.zero ? _doorstep : _anchor;
 
         /// <summary>« sur l'île », « au bord du lac »… : pour le journal de quêtes.</summary>
         public string Whereabouts => _whereabouts;
 
         private float Hour => _clock != null ? _clock.Hour : 12f;
+
+        public bool IsTalking => _talking;
+
+        /// <summary>La veillée devant l'igloo a lieu en ce moment, et il y est attendu.</summary>
+        private bool Vigil => _vigil != Vector2.zero && _profile != null && IglooBuild.IsVigil(Hour, _profile.HomeHour);
+
+        /// <summary>Son traîneau le porte : il est là, tourné dans le sens de la marche.</summary>
+        public void Ride(Vector2 at, Vector2 facing)
+        {
+            if (_scripted) return;
+            transform.position = at;
+            if (!_talking) _facing = facing;
+        }
 
         private void OnEnable() => All.Add(this);
 
@@ -150,7 +167,7 @@ namespace FishAndChill.Villagers
 
             // La nuit tombée, celui qui n'est pas encore rentré (trajet long, coincé) rentre d'un coup chez lui
             // (sauf en pleine conversation : il rentrera juste après).
-            if (_state != State.Home && !_talking && !Homeless && VillagerSchedule.IsDark(Hour))
+            if (_state != State.Home && !_talking && !Homeless && !_keptVigil && !Vigil && VillagerSchedule.IsDark(Hour))
             {
                 transform.position = DoorStep;
                 _state = State.Home;
@@ -162,18 +179,13 @@ namespace FishAndChill.Villagers
                 case State.Home:
                     if (outsideTime)
                     {
-                        // Un nouveau jour : une nouvelle commande s'il a été servi la veille.
-                        if (_request != null)
-                        {
-                            _request.DoneToday = false;
-                            EnsureRequest();
-                        }
-
+                        if (!Vigil) NewDay();
                         _state = State.Leaving;
                         transform.position = DoorStep;
-                        _leg = 0;
+                        _leg = _keptVigil ? _route.Length : 0;   // de l'igloo, il va tout droit à son coin
                         _target = _leader != null ? (Vector2)_leader.transform.position + _leaderOffset : _anchor;
                         _facing = Vector2.down;
+                        _keptVigil = false;
                     }
 
                     break;
@@ -189,6 +201,21 @@ namespace FishAndChill.Villagers
                     break;
 
                 case State.Out:
+                    if (_sled != null && _sled.Carries(outsideTime && !Vigil)) break;
+                    if (Vigil)
+                    {
+                        KeepVigil(dt);
+                        break;
+                    }
+
+                    if (_keptVigil && outsideTime)
+                    {
+                        // Le jour s'est levé pendant la veillée (le pêcheur a dormi).
+                        _keptVigil = false;
+                        NewDay();
+                        _target = NextWanderTarget();
+                    }
+
                     if (!outsideTime)
                     {
                         BeginReturn();
@@ -230,6 +257,23 @@ namespace FishAndChill.Villagers
             UpdateBubble();
         }
 
+        /// <summary>Un nouveau jour : une nouvelle commande s'il a été servi la veille.</summary>
+        private void NewDay()
+        {
+            if (_request == null) return;
+            _request.DoneToday = false;
+            EnsureRequest();
+        }
+
+        /// <summary>Il rejoint sa place devant l'igloo et y reste, tourné vers la lumière.</summary>
+        private void KeepVigil(float dt)
+        {
+            _keptVigil = true;
+            _leg = 0;   // il ira dormir droit dans l'igloo
+            if (Frozen()) return;
+            if (Walk(_vigil, dt, forceArrive: true)) _facing = _vigilDoor - _vigil;
+        }
+
         private bool _scripted;
         private const float ScriptSpeed = 3.8f;
         private bool _scriptHidden;
@@ -266,7 +310,7 @@ namespace FishAndChill.Villagers
         }
 
         /// <summary>Dehors seulement aux heures de sortie, et jamais une fois la nuit tombée ; sans maison (le cartographe), toujours dehors.</summary>
-        private bool IsOutsideTime() => Homeless || !VillagerSchedule.IsDark(Hour) && (_profile == null || VillagerSchedule.IsOutside(Hour, _profile.LeaveHour, _profile.HomeHour));
+        private bool IsOutsideTime() => Homeless || Vigil || !VillagerSchedule.IsDark(Hour) && (_profile == null || VillagerSchedule.IsOutside(Hour, _profile.LeaveHour, _profile.HomeHour));
 
         private void BeginReturn()
         {
@@ -448,6 +492,9 @@ namespace FishAndChill.Villagers
 
             // Une commande servie à Ha Long : deux lanternes de plus sur la passerelle.
             if (LanternFestival.Lives(id) && waiting && _request.DoneToday) pages.AddRange(LanternFestival.Advance());
+
+            // Une commande servie sur la banquise : l'igloo de Nuka monte d'un rang.
+            if (IglooBuild.Lives(id) && waiting && _request.DoneToday) pages.AddRange(IglooBuild.Advance());
 
             // Chiyo donne son épuisette à qui n'en a pas encore.
             string[] gift = _profile != null ? _profile.Lines.NetGift : null;

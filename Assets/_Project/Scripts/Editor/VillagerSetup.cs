@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Les habitants de l'île et d'Izu, plus ceux du lac (<see cref="LakeVillageSetup"/>) et d'Ha Long (<see cref="HaLongVillageSetup"/>) (<see cref="VillagerProfile"/>, dans <c>Data/Habitants/</c>) : apparence, emploi du temps,
+    /// Les habitants de l'île et d'Izu, plus ceux du lac (<see cref="LakeVillageSetup"/>) d'Ha Long (<see cref="HaLongVillageSetup"/>) et de la banquise (<see cref="IceVillageSetup"/>) (<see cref="VillagerProfile"/>, dans <c>Data/Habitants/</c>) : apparence, emploi du temps,
     /// balade et répliques ; puis leur pose dans la scène (<see cref="Place"/>) : un <see cref="Villager"/> par habitant,
     /// relié à sa maison, à son portrait d'intérieur et à son coin préféré.
     /// </summary>
@@ -281,7 +281,11 @@ namespace FishAndChill.Editor
                 new[] { "Ma commande ({0}), quand tu auras un moment. Rien ne presse." },
                 new[] { "Tout frais ! Tu es un amour. Prends ça, et reviens goûter la soupe." },
                 new[] { "Ton seul exemplaire ({0}) ? Montre-le d'abord à tout le monde dans l'aquarium, voyons." });
-            return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(System.Linq.Enumerable.Concat(profiles, LakeVillageSetup.Profiles()), HaLongVillageSetup.Profiles()));
+            var all = new System.Collections.Generic.List<VillagerProfile>(profiles);
+            all.AddRange(LakeVillageSetup.Profiles());
+            all.AddRange(HaLongVillageSetup.Profiles());
+            all.AddRange(IceVillageSetup.Profiles());
+            return all.ToArray();
         }
 
         internal static void Requests(VillagerProfile profile, string[] zones, string[] ask, string[] waiting, string[] thanks, string[] keep)
@@ -386,6 +390,7 @@ namespace FishAndChill.Editor
                 so.FindProperty("_anchor").vector2Value = anchor;
                 if (LakeVillageSetup.Lives(profile.Id)) LakeVillageSetup.Settle(so, profile.Id);
                 if (Story.LanternFestival.Lives(profile.Id)) HaLongVillageSetup.Settle(so, profile.Id);
+                if (Story.IglooBuild.Lives(profile.Id)) IceVillageSetup.Settle(so, profile.Id);
                 so.FindProperty("_map").objectReferenceValue = map;
                 so.FindProperty("_player").objectReferenceValue = player;
                 so.FindProperty("_clock").objectReferenceValue = clock;

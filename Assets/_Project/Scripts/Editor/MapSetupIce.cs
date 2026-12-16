@@ -134,8 +134,7 @@ namespace FishAndChill.Editor
             Solid(plan.Rack.x + 0.5f, plan.Rack.y - 0.1f, 2.8f, 0.5f);
             Landmark("Feu de camp", $"{TilesFolder}/Banquise_Feu.png", IceCampArt.Fire(), IceCampArt.FirePivot, plan.Fire.x + 0.5f, plan.Fire.y);
             Solid(plan.Fire.x + 0.5f, plan.Fire.y - 0.1f, 1.2f, 0.5f);
-            Landmark("Traîneau et chiens", $"{TilesFolder}/Banquise_Chiens.png", IceCampArt.DogSled(), IceCampArt.DogSledPivot, plan.Sled.x + 0.5f, plan.Sled.y);
-            Solid(plan.Sled.x + 0.5f, plan.Sled.y - 0.1f, 3.8f, 0.6f);
+            // Le traîneau et ses chiens sont posés avec les habitants (IceVillageSetup.Install).
             Landmark("Épave prise dans la glace", $"{TilesFolder}/Banquise_Epave.png", IceCampArt.Wreck(), IceCampArt.WreckPivot, plan.Wreck.x + 0.5f, plan.Wreck.y);
             Solid(plan.Wreck.x + 0.5f, plan.Wreck.y - 0.2f, 5.4f, 1.8f);
 

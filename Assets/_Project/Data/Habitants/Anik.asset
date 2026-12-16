@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Anik
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: anik
+  _displayName: Anik
+  _look:
+    Name: 
+    Skin: 2
+    HairStyle: 5
+    HairColor: 5
+    Hat: 0
+    Top: 1
+    TopColor: 8
+    Bottom: 7
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.3, g: 0.24, b: 0.24, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0.62, g: 0.2, b: 0.24, a: 1}
+    Braids: {r: 0.8, g: 0.8, b: 0.82, a: 1}
+    Glasses: 0
+    Child: 0
+  _leaveHour: 7
+  _homeHour: 18.5
+  _wanderRadius: 0.15
+  _speed: 1.1
+  _minPause: 8
+  _maxPause: 20
+  _zones:
+  - {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
+  _lines:
+    Intro:
+    - "Chut. Il y en a un dessous, je l'entends r\xE9fl\xE9chir."
+    - "Moi, c'est Anik. Je p\xEAche dans ce trou depuis ce matin. Dans celui d'\xE0 c\xF4t\xE9, depuis soixante ans."
+    - 'Ici, pas besoin de lancer loin : tu perces la glace devant toi, et tu attends que le poisson s''ennuie.'
+    Daily:
+    - La glace parle, la nuit. Elle craque, elle chante. C'est quand elle se tait qu'il faut marcher doucement.
+    - "Ma thermos a trente ans. Le th\xE9 aussi, dit Siku. Je ne lui en donne plus."
+    - "Le renard m'a encore pris un poisson sur le s\xE9choir. Je les compte le soir, et lui le matin."
+    - "Un bon trou, \xE7a se referme tout seul. Un bon souvenir, jamais."
+    - Tu as froid aux mains ? Alors bouge-les. Tu as froid aux pieds ? Alors rentre.
+    Rain:
+    - "De la pluie, ici ! Ma m\xE8re n'en avait jamais vu. La glace n'aime pas \xE7a, et moi non plus."
+    Night:
+    - "Regarde bien le ciel, la nuit. Les anciens disent que l'aurore, ce sont des gens qui jouent au ballon l\xE0-haut."
+    Aquarium:
+    - "{0} esp\xE8ces dans ton aquarium ? Et combien de trous as-tu perc\xE9s pour \xE7a ?"
+    Ask:
+    - "Soixante ans que je p\xEAche, et celui-l\xE0 se moque encore de moi : {0}. Va me le chercher, tu as les genoux pour."
+    - 'Pour la soupe de ce soir, il me faudrait ceci : {0}. Moi, je garde le trou.'
+    Waiting:
+    - "Pas encore de poisson ({0}) ? Prends ton temps. La glace ne fond pas avant l'\xE9t\xE9."
+    - La marmite attend ({0}). Elle est patiente, elle est en fonte.
+    Thanks:
+    - "Ah, te voil\xE0, toi ! Je parle au poisson. Merci, tu as la main du froid."
+    - "Beau travail. Tiens, et prends un peu de th\xE9. Non ? Tu as parl\xE9 \xE0 Siku, toi."
+    KeepIt:
+    - C'est ton seul ({0}) ? Remets-le dans ton sac. Le premier, on ne le mange pas, on le montre.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

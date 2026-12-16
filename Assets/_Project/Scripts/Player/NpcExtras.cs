@@ -6,7 +6,7 @@ namespace FishAndChill.Player
     /// <summary>
     /// Ce qu'un habitant porte en plus d'une apparence de pêcheur (<see cref="CharacterLook"/>), dessiné par
     /// <see cref="CharacterPainter"/> dans les 4 directions avec le même pas : barbe, bonnet à pompon, jupe ou robe,
-    /// pantalon long et bottes, lunettes, fleur dans les cheveux, foulard d'ama noué (avec ses deux signes porte-bonheur), taille d'enfant. Une couleur à alpha 0 = absent.
+    /// pantalon long et bottes, lunettes, fleur dans les cheveux, foulard d'ama noué (avec ses deux signes porte-bonheur), parka à capuche de fourrure, tresses, taille d'enfant. Une couleur à alpha 0 = absent.
     /// </summary>
     [Serializable]
     public sealed class NpcExtras
@@ -22,6 +22,8 @@ namespace FishAndChill.Player
         public Color Apron;
         public Color ConicalHat;
         public Color Robe;
+        public Color Parka;
+        public Color Braids;
         public bool Glasses;
         public bool Child;
 
@@ -36,5 +38,7 @@ namespace FishAndChill.Player
         public bool HasApron => Apron.a > 0f;
         public bool HasConicalHat => ConicalHat.a > 0f;
         public bool HasRobe => Robe.a > 0f;
+        public bool HasParka => Parka.a > 0f;
+        public bool HasBraids => Braids.a > 0f;
     }
 }

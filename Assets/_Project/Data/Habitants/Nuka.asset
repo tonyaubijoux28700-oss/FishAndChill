@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Nuka
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: nuka
+  _displayName: Nuka
+  _look:
+    Name: 
+    Skin: 2
+    HairStyle: 0
+    HairColor: 1
+    Hat: 0
+    Top: 1
+    TopColor: 2
+    Bottom: 1
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.28, g: 0.26, b: 0.36, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0.92, g: 0.62, b: 0.2, a: 1}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 1
+  _leaveHour: 8
+  _homeHour: 18.5
+  _wanderRadius: 0.9
+  _speed: 1.5
+  _minPause: 3
+  _maxPause: 8
+  _zones:
+  - {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
+  _lines:
+    Intro:
+    - Attention, tu marches sur mon toit ! Enfin, sur la neige qui sera mon toit.
+    - "Moi, c'est Nuka. Je construis un igloo, un vrai. Grand-m\xE8re Anik dit qu'on commence toujours par le bas."
+    - Si tu apportes du poisson au camp, j'aurai la force de porter les blocs. C'est de la science.
+    Daily:
+    - Il faut couper la neige qui couine sous la botte. Celle qui ne couine pas, elle triche.
+    - Une porte, une lampe, et une place pour le vieux chien. Les grands devront se baisser.
+    - "Le renard m'a regard\xE9 travailler toute la matin\xE9e. Il n'a pas aid\xE9."
+    - "Siku dit qu'un igloo, \xE7a se fait en une heure. Moi, je fais un igloo qui dure."
+    Rain:
+    - Non, pas la pluie ! Mon mur va devenir une flaque !
+    Night:
+    - Dans un igloo, une seule lampe suffit pour avoir chaud. Et pour faire des ombres de phoque sur le mur.
+    Aquarium:
+    - "{0} esp\xE8ces ? Moi j'ai {0} blocs. Non, j'ai mal compt\xE9."
+    Ask:
+    - "Sur un chantier, on a toujours faim ! Il me faudrait ceci : {0}. S'il te pla\xEEt !"
+    - "Grand-m\xE8re n'arrive pas \xE0 attraper ce poisson : {0}. Si je lui en apporte un, elle va tomber de son tabouret !"
+    Waiting:
+    - "Tu l'as ({0}) ? Parce que mon bloc, l\xE0, il est lourd."
+    - Toujours pas ({0}) ? Je taille la neige en attendant.
+    Thanks:
+    - "Ouais ! Tiens, c'est toutes mes pi\xE8ces. Enfin, presque toutes."
+    - "Trop fort ! Je vais le dire \xE0 tout le camp. \xC7a fait trois personnes, mais quand m\xEAme."
+    KeepIt:
+    - C'est ton seul ({0}) ? Garde-le, va. Je mangerai de la neige. Je plaisante !
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

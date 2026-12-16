@@ -177,7 +177,7 @@
   = 20 cases à l'est d'Ha Long, construit par `MapSetup.BuildIce` (`Editor/MapSetupIce.cs`, partie de `MapSetup`). Terrain :
   glace = `Sand`, neige = `Grass` (tuiles de l'île recolorées par `IceArt`). Au sud la côte enneigée (cabane du pêcheur en
   rondins, inukshuk, rochers, arbustes) ; au centre le camp de pêche (trois cabanes rouge, bleue, jaune, séchoir à poissons,
-  feu de camp, caisses, tonneaux, traîneau et chiens couchés ; `IceCampArt`) et une polynie ; une crevasse d'eau libre
+  feu de camp, caisses, tonneaux ; `IceCampArt` ; habitants, traîneau à chiens, igloo et renard : `IceVillageSetup`) et une polynie ; une crevasse d'eau libre
   traverse la glace d'ouest en est, franchie par une passerelle de planches (`IceBridgeArea`, praticable) ; au nord, une
   épave prise dans la glace et le ponton (vers le nord, au bord de la glace) ; au-delà, l'eau libre et ses icebergs ; des
   traces dans la neige (couche des pavés) relient les lieux. Crêtes de pression solides. **Pêche sur la glace**

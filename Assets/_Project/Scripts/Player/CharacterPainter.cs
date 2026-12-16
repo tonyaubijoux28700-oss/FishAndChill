@@ -568,6 +568,53 @@ namespace FishAndChill.Player
                 }
             }
 
+            if (e.HasParka)
+            {
+                // Parka : manteau long à ourlet brodé, moufles, capuche relevée bordée de fourrure autour du visage.
+                Color fur = new Color(0.94f, 0.90f, 0.82f), mitt = Color.Lerp(e.Parka, Color.black, 0.5f), trim = Color.Lerp(e.Parka, Color.white, 0.62f);
+                c.Cylinder(x0, 18, x1, 20, e.Parka, Part.Shorts);
+                for (int x = 0; x < Width; x++)
+                {
+                    for (int y = 12; y <= 18; y++) c.Paint(x, y, e.Parka, Part.Shirt);
+                    for (int y = 15; y <= 18; y++) c.Paint(x, y, mitt, Part.Skin);
+                    if (x < x0 || x > x1) continue;
+                    c.Paint(x, 19, trim);
+                    if (x % 2 == 0) c.Paint(x, 18, trim);
+                    c.Paint(x, 20, fur);
+                }
+
+                float hx = side ? 7.4f : 7.5f, half = side ? 4.6f : 5f;
+                for (int x = 0; x < Width; x++)
+                {
+                    for (int y = 2; y <= 13; y++)
+                    {
+                        float ox = (x - hx) / half, oy = (y - 8f) / 5.4f;
+                        if (ox * ox + oy * oy > 1f) continue;
+                        float light = 1.12f - (x - hx + half) / (half * 2f) * 0.36f;
+                        if (back)
+                        {
+                            c.Set(x, y, y >= 12 ? fur : e.Parka, Part.Hat, light);
+                            continue;
+                        }
+
+                        float fx = (x - (side ? 10.4f : 7.5f)) / (side ? 2.5f : 3.1f), fy = (y - 9.8f) / 2.6f, face = fx * fx + fy * fy;
+                        if (face <= 1f) continue;
+                        c.Set(x, y, face < 2.3f ? fur : e.Parka, Part.Hat, light);
+                    }
+                }
+            }
+
+            if (e.HasBraids && !back)
+            {
+                // Deux tresses qui sortent de la capuche et tombent sur la poitrine, nouées d'un lien doré.
+                Color tie = new Color(0.94f, 0.72f, 0.26f);
+                foreach (int x in side ? new[] { 9 } : new[] { 5, 10 })
+                {
+                    for (int y = 12; y <= 16; y++) c.Set(x, y, e.Braids, Part.Hair, y % 2 == 0 ? 1.08f : 0.84f);
+                    c.Set(x, 17, tie, Part.Hair, 1f);
+                }
+            }
+
             if (e.Glasses && !back)
             {
                 Color frame = new Color(0.62f, 0.46f, 0.30f);

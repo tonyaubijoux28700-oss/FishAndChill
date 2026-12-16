@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Siku
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: siku
+  _displayName: Siku
+  _look:
+    Name: 
+    Skin: 2
+    HairStyle: 5
+    HairColor: 1
+    Hat: 0
+    Top: 1
+    TopColor: 5
+    Bottom: 7
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.22, g: 0.2, b: 0.28, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0.16, g: 0.46, b: 0.6, a: 1}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 0
+  _leaveHour: 7.5
+  _homeHour: 18.5
+  _wanderRadius: 0.3
+  _speed: 1.4
+  _minPause: 4
+  _maxPause: 10
+  _zones:
+  - {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
+  _lines:
+    Intro:
+    - "Hol\xE0, les chiens ! Pardon, ils veulent toujours dire bonjour les premiers. Moi, c'est Siku."
+    - "Je porte le courrier, le bois, le poisson... Tout ce qui tient sur un tra\xEEneau. Et parfois ce qui n'y tient pas."
+    - "Ne reste pas devant l'attelage. Ils s'arr\xEAteraient, mais ils te l\xE9cheraient jusqu'au d\xE9gel."
+    Daily:
+    - "Le gris devant, c'est le chef. Du moins, c'est ce qu'il croit. C'est la noire, derri\xE8re, qui d\xE9cide."
+    - "Un chien de tra\xEEneau, \xE7a ne s'arr\xEAte pas parce que c'est fatigu\xE9. \xC7a s'arr\xEAte parce que \xE7a a senti un renard."
+    - "La crevasse bouge un peu chaque semaine. Je refais ma piste, et les chiens font semblant de la conna\xEEtre."
+    - "Le vieux, pr\xE8s du feu, a tir\xE9 ce tra\xEEneau pendant dix ans. Maintenant, il surveille les braises."
+    Rain:
+    - "La glace est mouill\xE9e, on va glisser jusqu'\xE0 l'\xE9pave. Les chiens adorent, pas moi."
+    Night:
+    - Les chiens dorment dehors, en boule, la queue sur le nez. Ils trouvent ma cabane trop chaude !
+    Aquarium:
+    - "{0} esp\xE8ces ? Le jour o\xF9 il faudra les d\xE9placer en tra\xEEneau, ne m'appelle pas."
+    Ask:
+    - "Quatre chiens, \xE7a mange comme dix. Tu me trouverais ceci : {0} ?"
+    - "On m'a command\xE9 ceci, de l'autre c\xF4t\xE9 de la baie : {0}. Je le livre, si tu le p\xEAches."
+    Waiting:
+    - Alors, ce poisson ({0}) ? La noire me regarde de travers.
+    - "Le tra\xEEneau est pr\xEAt, il ne manque que la cargaison ({0})."
+    Thanks:
+    - "Parfait ! Je pars avec, et les chiens ont d\xE9j\xE0 compris qui leur a donn\xE9 \xE0 manger."
+    - "Superbe ! Accroche-toi, ils vont tous vouloir te remercier en m\xEAme temps."
+    KeepIt:
+    - "Le seul que tu aies ({0}) ? Garde-le, les chiens feront comme si de rien n'\xE9tait."
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

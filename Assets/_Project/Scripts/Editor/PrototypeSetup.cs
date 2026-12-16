@@ -840,6 +840,7 @@ namespace FishAndChill.Editor
                 Object.FindAnyObjectByType<WorldMap>(), movement, cycle, weather, progress);
             LakeVillageSetup.Install(movement);
             HaLongVillageSetup.Install(movement);
+            IceVillageSetup.Install(movement);
             var dialogueBox = partie.GetComponent<UI.DialogueBox>();
             if (dialogueBox == null)
             {

@@ -83,35 +83,6 @@ namespace FishAndChill.Editor
             return cv.Finish(C(0.12f, 0.14f, 0.14f), 0.45f);
         }
 
-        public static readonly Vector2 DogSledPivot = new Vector2(0.5f, 6f / 64f);
-
-        /// <summary>Traîneau chargé et trois chiens de traîneau couchés dans la neige devant lui (128×64).</summary>
-        public static Color[,] DogSled()
-        {
-            var cv = new VolumeCanvas(128, 64);
-            cv.Piece(Ellipse(64, 58, 60, 6), Shadow, 0f, null, 0f);
-            // Traîneau à droite.
-            cv.Piece(Box(78, 50, 124, 54), C(0.36f, 0.24f, 0.14f), 1.5f);
-            cv.Piece(Capsule(120, 48, 126, 38, 1.8f), C(0.36f, 0.24f, 0.14f), 1.5f);
-            cv.Piece(Box(80, 40, 120, 50), C(0.66f, 0.46f, 0.28f), 2f, (x, y, c) => x % 8 == 0 ? Darker(c, 0.75f) : c);
-            cv.Piece(Box(84, 26, 110, 40), C(0.70f, 0.20f, 0.18f), 3f, (x, y, c) => x == 97 ? Darker(c, 0.7f) : c);   // bâche rouge
-            // Trait qui relie les chiens.
-            cv.Piece(Box(14, 47, 80, 48), C(0.30f, 0.22f, 0.16f), 0.5f);
-            // Chiens couchés, roulés en boule : pelage gris et blanc, oreilles pointues, masque sombre.
-            foreach ((float x, bool dark) in new[] { (22f, true), (44f, false), (64f, true) })
-            {
-                Color fur = dark ? C(0.46f, 0.46f, 0.50f) : C(0.84f, 0.80f, 0.74f);
-                cv.Piece(Ellipse(x, 46, 11, 7), fur, 5f, (px, py, c) => py > 47 ? Color.Lerp(c, Snow, 0.6f) : c);
-                cv.Piece(Ellipse(x - 9, 42, 5.5f, 5f), fur, 4f);
-                cv.Piece(Union(Ellipse(x - 12, 36, 1.6f, 3f), Ellipse(x - 7, 36, 1.6f, 3f)), Darker(fur, 0.7f), 1f);   // oreilles
-                cv.Piece(Ellipse(x - 13, 44, 2.4f, 1.6f), C(0.20f, 0.18f, 0.18f), 1f);   // museau
-                cv.Dot((int)(x - 10), 41, C(0.10f, 0.10f, 0.12f));
-                cv.Piece(Capsule(x + 9, 44, x + 4, 38, 2.4f), Color.Lerp(fur, Snow, 0.4f), 2f);   // queue en panache
-            }
-
-            return cv.Finish(C(0.16f, 0.14f, 0.14f), 0.45f);
-        }
-
         public static readonly Vector2 WreckPivot = new Vector2(0.5f, 14f / 128f);
 
         /// <summary>

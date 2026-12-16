@@ -38,12 +38,18 @@ namespace FishAndChill.World
         public Vector2Int Inukshuk;    // cairn de pierres, sur la côte
         public Vector2Int Rack;        // séchoir à poissons du camp
         public Vector2Int Fire;        // feu de camp
-        public Vector2Int Sled;        // traîneau à chiens
         public Vector2Int Wreck;       // épave prise dans la glace
         public Vector2Int DockFoot;    // case du bord de la glace d'où part le ponton, vers le nord
 
         /// <summary>Passerelle : de la première à la dernière rangée d'eau de la crevasse, colonnes <see cref="BridgeX"/> et +1.</summary>
         public int BridgeBottom, BridgeTop;
+
+        /// <summary>Le circuit du traîneau à chiens, entre la crevasse et la polynie, et où il se range (en x).</summary>
+        public static readonly Rect SledTrack = new Rect(33.4f, 21.3f, 21.2f, 2.6f);
+        public const float SledPark = 39.5f;
+
+        /// <summary>Pied de l'igloo de Nuka, à l'ouest du camp.</summary>
+        public static readonly Vector2 Igloo = new Vector2(18f, 19.2f);
 
         public static readonly Vector2 Polynya = new Vector2(49f, 18f);
         public const float PolynyaRadius = 3f;
@@ -118,7 +124,6 @@ namespace FishAndChill.World
             Shacks.Add((new Vector2Int(37, 16), 2));
             Rack = new Vector2Int(26, 12);
             Fire = new Vector2Int(31, 14);
-            Sled = new Vector2Int(41, 20);
             Props.Add((new Vector2Int(34, 12), Prop.Crate, 0));
             Props.Add((new Vector2Int(35, 12), Prop.Barrel, 0));
             Props.Add((new Vector2Int(21, 13), Prop.Barrel, 1));

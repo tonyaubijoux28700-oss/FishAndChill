@@ -223,6 +223,14 @@
   matin et soir), `_focus` = ce qu'ils regardent à l'arrêt, `_whereabouts` = lieu écrit dans le journal. Commandes : poissons
   du lac. **Tableau de Camille** (`Story/LakePainting`, testé, gardé dans `VillagerMemory`) : chaque commande servie le fait
   avancer sur le chevalet (`PaintingEasel`) ; à la 4e, elle l'offre et il apparaît au mur de la maison du joueur.
+  **Sur la banquise** (`Editor/IceVillageSetup`, répliques dans `IceVillageSetup.Profiles.cs`, dessins `Editor/IceVillageArt`) : Anik
+  pêche au trou ; Siku et son traîneau (`Villagers/DogSled`, circuit `World/SledCourse` tracé par `IcePlan.SledTrack` : tour de
+  glace, repos, arrêt net près du pêcheur ; le villageois se laisse porter, `Villager._sled` / `Ride`) ; Nuka bâtit un igloo. Vieux
+  husky près du feu (`Villagers/CampDog`), renard polaire qui vole un poisson au séchoir et file quand on approche (`World/SnowFox`,
+  logique `World/FoxRaid`). Chaque commande servie monte l'igloo d'un rang (`Story/IglooBuild`, 4 rangs, gardé dans `VillagerMemory` ;
+  `World/IglooSite`) ; fini, la nuit il s'éclaire, le camp y veille jusqu'à 1 h puis y dort (`Villager._vigil`, `_vigilDoor`), et le
+  reflet de l'aurore ondule sur la glace par temps clair (`World/AuroraSky`, maillage en colonnes). Tenue : `NpcExtras.Parka` et
+  `Braids`. Pas encore de pièce à visiter (`_doorstep` : cabane en rondins pour Anik et Nuka, cabane bleue pour Siku).
   **En baie d'Ha Long** (`Editor/HaLongVillageSetup`, répliques dans `HaLongVillageSetup.Profiles.cs`) : Mai la marchande
   (`Villager._aboard` : sur l'eau, va et vient de gauche à droite le long de la plate-forme, on lui parle du bord ; sa barque
   `VillagerBoat` la suit et reste amarrée la nuit), Bao le gardien du temple, Nam et Linh les enfants du village flottant (Linh
