@@ -152,6 +152,12 @@
   lèvres), requin pèlerin (gueule ouverte, ouïes en collier). Amazonie : poisson-couteau fantôme noir (sans dorsale,
   anneaux blancs), quatre-yeux (oeil coupé en deux), piraiba (barbillons immenses). Annecy : bouvière (bande bleu-vert,
   oeil rouge), perche-soleil (tache de l'ouïe, joues rayées de bleu), sandre (bandes, crocs, dorsale tachetée).
+  **Poissons vedettes** (`Editor/VividFishArt` pour les mers chaudes, `VividFishArt.Cold` pour le reste, juste après
+  `WonderFishArt`) : 20 espèces faciles à reconnaître, deux par zone (décembre 2026). Mahana : baliste clown,
+  poisson-trompette. Grande Barrière : poisson-mandarin (labyrinthe bleu et orange), gaterin arlequin. Maldives :
+  chirurgien voilier, gobie de feu. Japon : balaou du Pacifique, béryx long. Ha Long : scatophage tacheté, mérou bossu
+  (épique). Banquise : saumon rouge, lompénie tachetée. Côte des Squelettes : sar zèbre, abadèche du Cap. Fjords :
+  coquette, orphie. Amazonie : scalaire (voiles dessinées par `Sail`), corydoras panda. Annecy : goujon, black-bass.
   **Plus aucun poisson ne passe par `FishArchetypes`** : chacun a sa fiche (la plupart dans `NewDetailedFishArt`, avec des
   modèles partagés : `Gadoid` pour la famille de la morue, `Clupeid` pour hareng, pilchard et anchois, `Moray`, `Croaker`,
   `Anglerfish`). Beaucoup sont refaits d'après les photos du propriétaire.
@@ -163,7 +169,7 @@
   le corps à la queue par un pédoncule qui s'affine (premiers points du profil petits), sinon la jonction paraît coupée.
   Recolorés dans `CreatureArt.TryGet` : seiche pharaon (seiche à larges bras), crabe nageur bleu (crabe de palétuvier),
   squille (crevette d'Amazonie, forme langouste dans la table).
-- **Nouvelle espèce = une ligne dans la table**, puis le menu **Générer seulement les poissons** (`PrototypeSetup.GenerateFishOnly`, ~20 s : zones et espèces, sans la scène). Exemples faits uniquement par la
+- **Nouvelle espèce = une ligne dans la table**, puis le menu **Générer seulement les poissons** (`PrototypeSetup.GenerateFishOnly`, ~20 s : zones, espèces et catalogue des cartes, sans la scène ; garder la scène de pêche ouverte pour les cartes). Exemples faits uniquement par la
   table, avant d'avoir leur fiche : poisson-ballon à taches blanches, vairon, aimara, murène japonaise.
 
 

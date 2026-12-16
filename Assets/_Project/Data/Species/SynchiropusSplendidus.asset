@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: SynchiropusSplendidus
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: synchiropus-splendidus
+  _commonName: Poisson-mandarin
+  _scientificName: Synchiropus splendidus
+  _rarity: 2
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 1.5
+    _zoneWidth: 0.17
+    _requiredHits: 4
+    _maxMisses: 2
+  _fightStyle: 1
+  _sizeRangeCm: {x: 3, y: 7}
+  _basePrice: 45
+  _placeholderColor: {r: 0.16470589, g: 0.3764706, b: 0.84705883, a: 1}
+  _description: "Pas d'\xE9cailles, mais un mucus amer qui d\xE9go\xFBte les pr\xE9dateurs. Son bleu est un vrai pigment, une raret\xE9 chez les animaux."
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: fb308065274e96541b8211dd4e9f7b76, type: 3}
+  _miniSprite: {fileID: 21300000, guid: b11416ca635d3f74eb178ec1d3c3e1b5, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: b11416ca635d3f74eb178ec1d3c3e1b5, type: 3}
+  - {fileID: 21300000, guid: 11ece3c90ef3c1746b6e7a5b61c53bcf, type: 3}
+  - {fileID: 21300000, guid: f37206a72fc80f648927ec714e8240c2, type: 3}
+  - {fileID: 21300000, guid: 684d135e8095fa44492c5e0f4906b3c5, type: 3}
+  _lures: 00000000i
+  _hooks: 00000000i

@@ -1380,10 +1380,10 @@ namespace FishAndChill.UI
             Text name = UiFactory.Label(ribbon.rectTransform, "Nom", 22, TextAnchor.MiddleCenter, Color.white);
             UiFactory.Bold(name);
             name.text = _zones[i] != null ? _zones[i].DisplayName : "?";
-            name.horizontalOverflow = HorizontalWrapMode.Wrap;
-            name.resizeTextForBestFit = true;   // un nom long rapetisse au lieu de déborder
-            name.resizeTextMaxSize = name.fontSize;
-            name.resizeTextMinSize = Mathf.Max(10, name.fontSize * 2 / 3);
+            // Toujours sur une ligne : un nom long rapetisse au lieu de passer à la ligne sur le compteur.
+            name.horizontalOverflow = HorizontalWrapMode.Overflow;
+            int smallest = Mathf.Max(10, name.fontSize * 2 / 3);
+            while (name.fontSize > smallest && name.preferredWidth > 200f) name.fontSize--;
             UiFactory.Place(name.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -6f), new Vector2(-16f, 34f));
 
             Text count = UiFactory.Label(ribbon.rectTransform, "Découvertes", 18, TextAnchor.MiddleCenter, Color.white);

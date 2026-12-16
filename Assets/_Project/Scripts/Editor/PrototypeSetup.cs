@@ -68,6 +68,12 @@ namespace FishAndChill.Editor
             }
 
             GenerateData(out int speciesCount);
+
+            // Une carte par espèce : le catalogue suit la table (le carnet de la scène ouverte donne l'ordre des zones).
+            var index = Object.FindAnyObjectByType<UI.FishIndex>(FindObjectsInactive.Include);
+            if (index != null) CardSetup.Refresh(index.gameObject);
+            else Debug.LogWarning("[FishAndChill] Scène de pêche pas ouverte : catalogue des cartes non mis à jour.");
+
             AssetDatabase.SaveAssets();
             Debug.Log($"[FishAndChill] Poissons prêts : {speciesCount} espèces lues dans {SpeciesTablePath}.");
         }

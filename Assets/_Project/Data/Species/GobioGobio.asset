@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: GobioGobio
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: gobio-gobio
+  _commonName: Goujon
+  _scientificName: Gobio gobio
+  _rarity: 0
+  _kind: 0
+  _method: 0
+  _feminine: 0
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 0.85
+    _zoneWidth: 0.28
+    _requiredHits: 2
+    _maxMisses: 2
+  _fightStyle: 1
+  _sizeRangeCm: {x: 8, y: 20}
+  _basePrice: 6
+  _placeholderColor: {r: 0.6901961, g: 0.627451, b: 0.4392157, a: 1}
+  _description: "La star des fritures au bord de l'eau. Il vit en bande sur les graviers et go\xFBte le fond avec ses deux petits barbillons."
+  _activeTime: 1
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 5f4d15e23c3010c43b83bce6e4edb5d4, type: 3}
+  _miniSprite: {fileID: 21300000, guid: d1475181e6b139c41861b925ba24f3cc, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: d1475181e6b139c41861b925ba24f3cc, type: 3}
+  - {fileID: 21300000, guid: f9136e4bc314ac94da038944a2a76011, type: 3}
+  - {fileID: 21300000, guid: fdbb89e51d3a11e49af2b49c0093f1ce, type: 3}
+  - {fileID: 21300000, guid: 451c8c2af9245064f856f844de4a9840, type: 3}
+  _lures: 00000000i
+  _hooks: 00000000i

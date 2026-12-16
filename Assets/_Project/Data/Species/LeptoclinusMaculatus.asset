@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: LeptoclinusMaculatus
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: leptoclinus-maculatus
+  _commonName: "Lomp\xE9nie tachet\xE9e"
+  _scientificName: Leptoclinus maculatus
+  _rarity: 0
+  _kind: 0
+  _method: 0
+  _feminine: 1
+  _bodyShape: 0
+  _difficulty:
+    _cursorSpeed: 0.85
+    _zoneWidth: 0.28
+    _requiredHits: 2
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 8, y: 20}
+  _basePrice: 6
+  _placeholderColor: {r: 0.78431374, g: 0.65882355, b: 0.4392157, a: 1}
+  _description: "Les jeunes portent sous le ventre un petit sac de graisse, leur r\xE9serve pour tenir pendant la longue nuit polaire."
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: d7fa33f2cadb01f40bf1f22396b9a88e, type: 3}
+  _miniSprite: {fileID: 21300000, guid: b836ae01a3fb3694d8de1ef6f5f987a2, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: b836ae01a3fb3694d8de1ef6f5f987a2, type: 3}
+  - {fileID: 21300000, guid: 4f36bc7a4ca91504b94aafc516294826, type: 3}
+  - {fileID: 21300000, guid: 9f7a3f10842764d49a7290b0999a10fe, type: 3}
+  - {fileID: 21300000, guid: 9293543659141aa42bfa97c5a0022e65, type: 3}
+  _lures: 00000000i
+  _hooks: 00000000i
