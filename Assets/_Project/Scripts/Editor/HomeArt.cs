@@ -11,7 +11,7 @@ namespace FishAndChill.Editor
     /// 3 chaumière (murs de pierre, cheminée, fauteuil à bascule, lit à courtepointe, chat sur le tapis).
     /// Disposition calée sur les obstacles posés par <c>MapSetup</c> (<see cref="Obstacles"/>). y compté depuis le haut.
     /// </summary>
-    public static class HomeArt
+    public static partial class HomeArt
     {
         public const int Width = 288;
         public const int Height = 224;
@@ -64,6 +64,7 @@ namespace FishAndChill.Editor
                 case 0: FisherCabin(cv); break;
                 case 1: PastelHouse(cv); break;
                 case AmaHut: AmaCabin(cv); break;
+                case Chalet: SavoyChalet(cv); break;
                 default: StoneCottage(cv); break;
             }
 
