@@ -20,7 +20,6 @@ namespace FishAndChill.Editor
         private const string Folder = "Assets/_Project/Art/Characters/Lac";
         private const string RootName = "Vie du lac - Habitants";
 
-        private static readonly Vector2 ChaletDoor = new Vector2(62.5f, 25.2f);
         private static readonly Vector2 Stall = new Vector2(58.4f, 25.5f);
         private static readonly Vector2 Easel = new Vector2(52.5f, 27f);
 
@@ -151,13 +150,22 @@ namespace FishAndChill.Editor
         {
             Vector2 anchor = id == "josette" ? Stall + new Vector2(-0.3f, 0.75f) : id == "emile" ? new Vector2(16.5f, 10.8f) : Easel + new Vector2(1.3f, 0f);
             Vector2[] route = id == "emile" ? ShepherdRoute : new[] { new Vector2(60.2f, 25.2f), new Vector2(60.2f, 26.5f) };
-            villager.FindProperty("_doorstep").vector2Value = At(ChaletDoor);
             villager.FindProperty("_anchor").vector2Value = At(anchor);
             villager.FindProperty("_focus").vector2Value = id == "josette" ? At(anchor) + Vector2.down * 5f : id == "emile" ? Vector2.zero : At(Easel);
             villager.FindProperty("_whereabouts").stringValue = "au lac d'Annecy";
             SerializedProperty list = villager.FindProperty("_route");
             list.arraySize = route.Length;
             for (int i = 0; i < route.Length; i++) list.GetArrayElementAtIndex(i).vector2Value = At(route[i]);
+        }
+
+        /// <summary>Le chalet : façade au bout de la presqu'île, pièce au-dessus des autres intérieurs (70 cases plus haut que la cabane de Chiyo).</summary>
+        public static void BuildChalet(WorldMap map, PlayerMovement player, CameraFollow follow)
+        {
+            GameObject facade = GameObject.Find("Chalet du lac");   // l'ancienne façade, sans porte
+            if (facade != null) Object.DestroyImmediate(facade);
+            Vector2 interior = GameObject.Find("Maison d'habitant 9").GetComponent<VillagerHouseBuilding>().InteriorOrigin + Vector2.up * 70f;
+            Sprite chalet = PixelArt.Save("Assets/_Project/Art/Buildings/Lac_Chalet.png", LakeLandmarkArt.Chalet(), VolumeCanvas.PixelsPerUnit, LakeLandmarkArt.ChaletPivot);
+            MapSetup.BuildVillagerHouse(9, map.RegionBounds(Region).min + new Vector2(62.5f, 26f), interior, map, player, follow, HomeArt.Chalet, chalet, new Vector2(3.6f, 2.3f));
         }
 
         private static Sprite Save(string file, Color[,] pixels, Vector2 pivot) => PixelArt.Save($"{Folder}/{file}.png", pixels, VolumeCanvas.PixelsPerUnit, pivot);
@@ -217,12 +225,13 @@ namespace FishAndChill.Editor
             for (int i = 0; i < Cows.Length; i++) spots.GetArrayElementAtIndex(i).vector2Value = At(Cows[i]);
             herdSo.ApplyModifiedPropertiesWithoutUndo();
 
-            Sprite[] dogFrames = Enumerable.Range(0, 4).Select(i => Save($"Patou_{i}", LakeVillageArt.SheepDog(i), LakeVillageArt.DogPivot)).ToArray();
+            Sprite[] dogFrames = Enumerable.Range(0, 6).Select(i => Save($"Patou_{i}", LakeVillageArt.SheepDog(i), LakeVillageArt.DogPivot)).ToArray();
             var dogSo = new SerializedObject(Put(root, "Flocon, le patou", At(new Vector2(18f, 10.6f)), dogFrames[0]).AddComponent<VillagerDog>());
             dogSo.FindProperty("_master").objectReferenceValue = GameObject.Find("Habitants").transform.Find("Émile").GetComponent<Villager>();
             dogSo.FindProperty("_map").objectReferenceValue = Map;
             dogSo.FindProperty("_player").objectReferenceValue = player;
             Fill(dogSo.FindProperty("_frames"), dogFrames);
+            dogSo.FindProperty("_basket").vector2Value = GameObject.Find("Maison d'habitant 10").GetComponent<VillagerHouseBuilding>().InteriorOrigin + HomeArt.DogBasket;
             dogSo.ApplyModifiedPropertiesWithoutUndo();
 
             // Le tableau offert, au mur de la maison du pêcheur, à droite du poisson empaillé.
@@ -237,6 +246,7 @@ namespace FishAndChill.Editor
         public static void InstallInOpenScene()
         {
             var player = Object.FindAnyObjectByType<PlayerMovement>();
+            BuildChalet(Map, player, Object.FindAnyObjectByType<CameraFollow>());
             VillagerSetup.Place(Profiles(), null, Vector2.zero, Map, player, Object.FindAnyObjectByType<DayNightCycle>(),
                 Object.FindAnyObjectByType<WeatherSystem>(), Object.FindAnyObjectByType<PlayerProgress>());
             Install(player);

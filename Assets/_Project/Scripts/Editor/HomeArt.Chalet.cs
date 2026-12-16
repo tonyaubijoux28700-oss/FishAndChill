@@ -13,6 +13,26 @@ namespace FishAndChill.Editor
         /// <summary>Chalet de Josette et Émile, où Camille loue la chambre du haut.</summary>
         public const int Chalet = 5;
 
+        /// <summary>Le panier de Flocon (là où il se couche), en cases depuis le coin bas-gauche de la pièce.</summary>
+        public static readonly Vector2 DogBasket = new Vector2(1.25f, 2.1f);
+
+        /// <summary>Le feu du poêle de faïence, la vapeur de la bouilloire et la fondue qui mijote (animés).</summary>
+        private static void ChaletFire(VolumeCanvas cv, int frame)
+        {
+            cv.Piece(Box(23, 73, 45, 95), C(0.16f, 0.08f, 0.06f), 1f, (x, y, c) =>
+            {
+                float top = 87f - 5f * Mathf.Sin(x * 0.6f + frame * 1.57f) - 3f * Mathf.Sin(x * 1.4f - frame * 3.14f);
+                return y < top ? c : y > top + 8f ? C(1f, 0.90f, 0.46f) : y > top + 3f ? C(1f, 0.64f, 0.22f) : C(0.92f, 0.38f, 0.14f);
+            }, 0.5f);
+            for (int k = 0; k < 3; k++)
+            {
+                float t = (k + frame / (float)FastFrames) / 3f, r = 1.4f + t * 1.4f;
+                if (t < 0.9f) cv.Piece(Ellipse(31f + Mathf.Sin(t * 5f) * 1.5f, 20f - t * 13f, r, r * 0.8f), Color.Lerp(C(0.96f, 0.95f, 0.92f), C(0.84f, 0.74f, 0.64f), t), 2f);
+            }
+
+            for (int k = 0; k < 3; k++) cv.Piece(Ellipse(215f + (k * 5 + frame * 3) % 13, 144.5f, 1f + (k + frame) % 2 * 0.5f, 0.9f), C(1f, 0.95f, 0.70f), 0.8f);
+        }
+
         private static void SavoyChalet(VolumeCanvas cv)
         {
             Color log = C(0.70f, 0.47f, 0.28f), copper = C(0.86f, 0.50f, 0.28f), metal = C(0.28f, 0.28f, 0.30f);
@@ -57,11 +77,7 @@ namespace FishAndChill.Editor
             cv.Piece(Box(8, 32, 60, 40), Darker(tile, 1.12f), 2.5f);
             cv.Piece(Box(8, 108, 60, 116), C(0.50f, 0.47f, 0.44f), 2.5f);
             cv.Piece(Box(20, 70, 48, 98), metal, 2f);
-            cv.Piece(Box(23, 73, 45, 95), C(0.16f, 0.08f, 0.06f), 1f, (x, y, c) =>
-            {
-                float top = 88f - 6f * Mathf.Sin(x * 0.6f) - 3f * Mathf.Sin(x * 1.4f);
-                return y < top ? c : y > top + 8f ? C(1f, 0.90f, 0.46f) : y > top + 3f ? C(1f, 0.64f, 0.22f) : C(0.92f, 0.38f, 0.14f);
-            });
+            ChaletFire(cv, 0);
             cv.Piece(Ellipse(46f, 84f, 1.6f, 1.6f), Brass, 1.5f);
             cv.Piece(Union(Ellipse(20f, 27f, 7f, 6f), Capsule(26f, 26f, 30f, 22f, 1.3f)), C(0.80f, 0.26f, 0.22f), 3.5f);
             foreach ((float lx, float ly) in new[] { (66f, 110f), (74f, 110f), (70f, 103f) })

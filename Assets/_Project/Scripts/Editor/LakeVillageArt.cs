@@ -59,9 +59,25 @@ namespace FishAndChill.Editor
             return VolumeLakeArt.Glaze(cv.Finish(C(0.20f, 0.11f, 0.07f), 0.5f), Ellipse(31f, 43.5f, 23f, 2.6f), GroundShadow);
         }
 
-        /// <summary>Patou 64×46, le grand chien blanc des troupeaux, poil épais : 0 = debout, 1 = queue levée, 2 et 3 = pas de marche.</summary>
+        /// <summary>Le patou roulé en boule dans son panier, 64×46 : 0 et 1 = il respire.</summary>
+        private static Color[,] SleepingDog(int breath)
+        {
+            var cv = new VolumeCanvas(64, 46);
+            Color fur = C(0.97f, 0.95f, 0.90f), cream = C(0.86f, 0.72f, 0.54f), ink = C(0.10f, 0.08f, 0.08f);
+            Color Locks(int x, int y, Color c) => (x * 3 + y * 5) % 13 == 0 || (x * 3 + y * 5) % 13 == 5 ? Darker(c, 0.9f) : c;
+            cv.Piece(Ellipse(31f, 32f - breath * 0.5f, 18f, 9.5f + breath * 0.5f), fur, 6f, Locks);
+            cv.Piece(Union(Capsule(15f, 35f, 24f, 41f, 3f), Capsule(24f, 41f, 33f, 41f, 2.6f)), fur, 2.6f, Locks);                  // la queue ramenée devant
+            cv.Piece(Union(Ellipse(43f, 33f, 6.6f, 5.6f), Capsule(44f, 36f, 50f, 38f, 3f)), fur, 4.5f);
+            cv.Piece(Ellipse(39f, 34f, 2.5f, 4.6f), cream, 1.8f);
+            cv.Piece(Ellipse(52f, 36.6f, 1.6f, 1.4f), ink, 1f);
+            for (int x = 44; x <= 46; x++) cv.Dot(x, 33, C(0.34f, 0.26f, 0.24f));                                                  // oeil fermé
+            return cv.Finish(C(0.30f, 0.27f, 0.28f), 0.5f);
+        }
+
+        /// <summary>Patou 64×46, le grand chien blanc des troupeaux, poil épais : 0 = debout, 1 = queue levée, 2 et 3 = pas de marche, 4 et 5 = couché.</summary>
         public static Color[,] SheepDog(int pose)
         {
+            if (pose >= 4) return SleepingDog(pose - 4);
             var cv = new VolumeCanvas(64, 46);
             Color fur = C(0.97f, 0.95f, 0.90f), cream = C(0.86f, 0.72f, 0.54f), ink = C(0.10f, 0.08f, 0.08f);
             float step = pose == 2 ? 2.5f : pose == 3 ? -2.5f : 0f;

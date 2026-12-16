@@ -216,8 +216,10 @@
   `CharacterSprites.Build(look, extras)`). **Leur journée** (`Villager`) : la nuit debout chez eux (« Habitant id » dans
   la maison) ; à l'heure de sortie ils apparaissent devant leur porte, marchent jusqu'à leur coin, s'y baladent (un point
   au hasard dans `_wanderRadius`, une pause, un autre point ; `VillagerSchedule`, testé), puis rentrent à pied le soir.
-  **Au lac d'Annecy** : Josette, Camille et Émile (`LakeVillageSetup.Profiles`) vivent au chalet, où l'on n'entre pas encore :
-  `_doorstep` = la porte où ils disparaissent le soir, `_route` = chemin imposé de la porte au coin (Émile fait le tour du lac
+  **Au lac d'Annecy** : Josette, Camille et Émile (`LakeVillageSetup.Profiles`) vivent au chalet (10e maison d'habitant,
+  `LakeVillageSetup.BuildChalet`, pièce `HomeArt.Chalet` : poêle de faïence animé, étagères de fromages, chaudron, échelle vers la
+  chambre de Camille, table de la fondue) ; Flocon y dort la nuit dans son panier (`VillagerDog._basket`). Réglages de `Villager` :
+  `_doorstep` = porte où disparaître le soir pour un habitant sans pièce à visiter, `_route` = chemin imposé de la porte au coin (Émile fait le tour du lac
   matin et soir), `_focus` = ce qu'ils regardent à l'arrêt, `_whereabouts` = lieu écrit dans le journal. Commandes : poissons
   du lac. **Tableau de Camille** (`Story/LakePainting`, testé, gardé dans `VillagerMemory`) : chaque commande servie le fait
   avancer sur le chevalet (`PaintingEasel`) ; à la 4e, elle l'offre et il apparaît au mur de la maison du joueur.

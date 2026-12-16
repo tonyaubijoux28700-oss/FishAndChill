@@ -45,7 +45,7 @@
   habitants du lac » pour les reposer sans régénérer la carte) : **Josette** la fromagère derrière son étal, **Camille** la
   peintre devant son chevalet au bout de la presqu'île, **Émile** le berger dans la prairie avec quatre vaches tarines
   (`World/Herd`, une `GrazingAnimal` par bête, testée : broute, regarde, marche ; arrêtée, elle barre le passage) et **Flocon**
-  le patou (`Villagers/VillagerDog`, suit son maître, remue la queue près du joueur). Commandes et tableau : voir
+  le patou (`Villagers/VillagerDog`, suit son maître, remue la queue près du joueur). On entre dans le chalet. Commandes et tableau : voir
   `batiments-et-progression.md`.
   **Vie de l'île** (même `AmbientLife`, objet « Vie de l'île », `MapSetup.BuildIslandLife`, dessins en volume à 32 px
   `VolumeIslandLifeArt` → `Art/Ambient/Mahana_*` ; l'Atoll et Ha Long les reprennent) :

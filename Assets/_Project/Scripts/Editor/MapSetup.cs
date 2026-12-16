@@ -532,6 +532,9 @@ namespace FishAndChill.Editor
                     new Vector2(0.5f + ChiyoDoorShift * VolumeCanvas.PixelsPerUnit / JapanLandmarkArt.HouseWidth, JapanLandmarkArt.HousePivot.y)),
                 new Vector2(3.5f, 1.9f), -ChiyoDoorShift);
 
+            // Le chalet du lac d'Annecy : 10e maison d'habitant.
+            LakeVillageSetup.BuildChalet(worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 
@@ -968,13 +971,8 @@ namespace FishAndChill.Editor
                 }
             }
 
-            // Chalet savoyard au bout de la presqu'île.
-            Sprite chalet = PixelArt.Save("Assets/_Project/Art/Buildings/Lac_Chalet.png", LakeLandmarkArt.Chalet(), VolumeCanvas.PixelsPerUnit, LakeLandmarkArt.ChaletPivot);
-            GameObject chaletObject = EnsureObject("Chalet du lac", mapRoot);
-            chaletObject.transform.position = World(plan.Chalet.x + 0.5f, plan.Chalet.y);
-            SetSprite(chaletObject, chalet, 10);
+            // Chalet savoyard au bout de la presqu'île : on y entre, posé avec les maisons d'habitants (LakeVillageSetup.BuildChalet).
             MinimapBlocks.Add((new Rect(bounds.xMin + plan.Chalet.x + 0.5f - 2f, bounds.yMin + plan.Chalet.y, 4f, 3f), new Color(0.56f, 0.36f, 0.20f), false));
-            obstacles.Add(new Rect(bounds.xMin + plan.Chalet.x + 0.5f - 1.8f, bounds.yMin + plan.Chalet.y - 0.1f, 3.6f, 2.4f));
             for (int x = plan.Chalet.x - 2; x <= plan.Chalet.x + 2; x++)
             {
                 for (int y = plan.Chalet.y; y <= plan.Chalet.y + 3; y++) taken[x, y] = true;
@@ -3551,7 +3549,7 @@ namespace FishAndChill.Editor
         /// Une maison d'habitant : façade sur l'île (<see cref="VillageFacadeArt"/>), pièce hors de l'île (<see cref="HomeArt"/>)
         /// avec ses habitants debout ; meubles et habitants infranchissables.
         /// </summary>
-        private static void BuildVillagerHouse(int index, Vector3 position, Vector2 interiorOrigin, WorldMap map, PlayerMovement player, CameraFollow follow,
+        internal static void BuildVillagerHouse(int index, Vector3 position, Vector2 interiorOrigin, WorldMap map, PlayerMovement player, CameraFollow follow,
             int lookOverride = -1, Sprite facadeOverride = null, Vector2? footprint = null, float footprintShift = 0f)
         {
             const string folder = "Assets/_Project/Art/Buildings/Hameau";

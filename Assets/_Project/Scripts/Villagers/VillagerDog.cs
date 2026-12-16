@@ -5,7 +5,7 @@ using UnityEngine;
 namespace FishAndChill.Villagers
 {
     /// <summary>
-    /// Le chien d'un habitant : il marche sur ses talons, s'arrête quand il s'arrête et rentre avec lui. Quand le pêcheur
+    /// Le chien d'un habitant : il marche sur ses talons, s'arrête quand il s'arrête et rentre avec lui dormir dans son panier. Quand le pêcheur
     /// s'approche, il se tourne vers lui et remue la queue.
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
@@ -18,7 +18,8 @@ namespace FishAndChill.Villagers
         [SerializeField] private Villager _master;
         [SerializeField] private WorldMap _map;
         [SerializeField] private PlayerMovement _player;
-        [SerializeField, Tooltip("Tête vers la droite : debout, queue levée, pas, pas.")] private Sprite[] _frames = new Sprite[0];
+        [SerializeField, Tooltip("Tête vers la droite : debout, queue levée, pas, pas, couché, couché qui respire.")] private Sprite[] _frames = new Sprite[0];
+        [SerializeField, Tooltip("Son panier, dans la maison : il y dort quand son maître est rentré.")] private Vector2 _basket;
         [SerializeField, Min(0.2f)] private float _speed = 2.3f;
 
         private SpriteRenderer _renderer;
@@ -28,14 +29,17 @@ namespace FishAndChill.Villagers
         private void Start()
         {
             _renderer = GetComponent<SpriteRenderer>();
-            if (_master == null || _frames.Length < 4) enabled = false;
+            if (_master == null || _frames.Length < 6) enabled = false;
         }
 
         private void LateUpdate()
         {
             if (_master.IsHome)
             {
-                _renderer.enabled = false;
+                transform.position = _basket;
+                _renderer.enabled = true;
+                _renderer.flipX = false;
+                _renderer.sprite = _frames[4 + (int)(Time.time / 0.9f) % 2];
                 _hidden = true;
                 return;
             }
