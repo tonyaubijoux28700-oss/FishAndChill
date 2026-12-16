@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 73f5dd4979da4e444a23246c1bcac7c3
+guid: 8e791099dc15440429e85dea02626cc7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1230783491013409674
-    second: Banquise_Cabane_0
+      213: 6767179790502626132
+    second: Maison_7_Feux_1_0
+  - first:
+      213: 5397226901547339223
+    second: Maison_7_Feux_1_1
+  - first:
+      213: 7963887082729383885
+    second: Maison_7_Feux_1_2
+  - first:
+      213: -2567852509530146135
+    second: Maison_7_Feux_1_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,7 +59,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 9
-  spritePivot: {x: 0.5, y: 0.05}
+  spritePivot: {x: 0, y: 0}
   spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -115,13 +124,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Banquise_Cabane_0
+      name: Maison_7_Feux_1_0
       rect:
         serializedVersion: 2
         x: 4
-        y: 0
-        width: 152
-        height: 114
+        y: 171
+        width: 10
+        height: 15
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +139,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a8bf449601f941110800000000000000
-      internalID: 1230783491013409674
+      spriteID: 4538c185a2ad9ed50800000000000000
+      internalID: 6767179790502626132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Maison_7_Feux_1_1
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 164
+        width: 56
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd49ee654dc6ea40800000000000000
+      internalID: 5397226901547339223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Maison_7_Feux_1_2
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 121
+        width: 30
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc728657b19658e60800000000000000
+      internalID: 7963887082729383885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Maison_7_Feux_1_3
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 68
+        width: 27
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aa3cd56fb72d5cd0800000000000000
+      internalID: -2567852509530146135
       vertices: []
       indices: 
       edges: []
@@ -150,7 +225,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Banquise_Cabane_0: 1230783491013409674
+      Maison_7_Feux_1_0: 6767179790502626132
+      Maison_7_Feux_1_1: 5397226901547339223
+      Maison_7_Feux_1_2: 7963887082729383885
+      Maison_7_Feux_1_3: -2567852509530146135
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -40,8 +40,8 @@ namespace FishAndChill.Editor
             bool anik = id == "anik", siku = id == "siku";
             Vector2 anchor = anik ? new Vector2(37.75f, 9.25f) : siku ? new Vector2(IcePlan.SledPark - 1.9f, IcePlan.SledTrack.yMin + 0.06f) : new Vector2(21.6f, 18.7f);
             villager.FindProperty("_anchor").vector2Value = At(anchor);
-            // Anik et Nuka vivent dans la cabane en rondins, Siku dans la cabane bleue.
-            villager.FindProperty("_doorstep").vector2Value = At(siku ? new Vector2(30.6f, 19.6f) : new Vector2(12.6f, 2.6f));
+            // Anik et Nuka vivent dans la cabane en rondins (BuildLogCabin), Siku dans la cabane bleue, où l'on n'entre pas.
+            villager.FindProperty("_doorstep").vector2Value = siku ? At(new Vector2(30.6f, 19.6f)) : Vector2.zero;
             villager.FindProperty("_focus").vector2Value = anik ? At(FishingSpot) : siku ? Vector2.zero : At(IcePlan.Igloo);
             villager.FindProperty("_whereabouts").stringValue = "sur la banquise";
             Vector2[] route = anik ? new[] { new Vector2(16.2f, 2.5f), new Vector2(17f, 6.6f), new Vector2(30f, 10f) }
@@ -50,6 +50,17 @@ namespace FishAndChill.Editor
             Spots(villager.FindProperty("_route"), route);
             villager.FindProperty("_vigil").vector2Value = At(anik ? new Vector2(14.7f, 18.5f) : siku ? new Vector2(15.8f, 17.6f) : new Vector2(21.3f, 18.6f));
             villager.FindProperty("_vigilDoor").vector2Value = At(IglooDoor);
+        }
+
+        /// <summary>La cabane en rondins d'Anik et Nuka : 12e maison d'habitant, pièce au-dessus de celle de la maison flottante.</summary>
+        public static void BuildLogCabin(WorldMap map, PlayerMovement player, CameraFollow follow)
+        {
+            GameObject facade = GameObject.Find("Cabane du pêcheur");   // l'ancienne façade, sans porte
+            if (facade != null) Object.DestroyImmediate(facade);
+            Vector2 interior = GameObject.Find("Maison d'habitant 11").GetComponent<VillagerHouseBuilding>().InteriorOrigin + Vector2.up * 14f;
+            PixelArt.EnsureFolder(Folder);
+            MapSetup.BuildVillagerHouse(11, map.RegionBounds(Region).min + IcePlan.Build().Cabin + Vector2.right * 0.5f, interior, map, player, follow,
+                HomeArt.LogCabin, Save("CabaneEnRondins", IceArt.Cabin(), IceArt.CabinPivot), new Vector2(4.1f, 1.6f));
         }
 
         private static Sprite Save(string file, Color[,] pixels, Vector2 pivot, int ppu = VolumeCanvas.PixelsPerUnit) =>
@@ -158,6 +169,7 @@ namespace FishAndChill.Editor
         public static void InstallInOpenScene()
         {
             var player = Object.FindAnyObjectByType<PlayerMovement>();
+            BuildLogCabin(Map, player, Object.FindAnyObjectByType<CameraFollow>());
             VillagerSetup.Place(Profiles(), null, Vector2.zero, Map, player, Object.FindAnyObjectByType<DayNightCycle>(),
                 Object.FindAnyObjectByType<WeatherSystem>(), Object.FindAnyObjectByType<PlayerProgress>());
             Install(player);

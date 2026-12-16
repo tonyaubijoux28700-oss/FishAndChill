@@ -422,7 +422,7 @@ namespace FishAndChill.Villagers
         {
             bool home = _state == State.Home;
             _renderer.enabled = !home;
-            if (_indoor != null) _indoor.enabled = home;
+            if (_indoor != null) _indoor.enabled = home && !_keptVigil;   // après la veillée, il dort dans l'igloo
         }
 
         private void ApplySprite()
@@ -445,7 +445,7 @@ namespace FishAndChill.Villagers
             distance = float.MaxValue;
             if (_state == State.Home)
             {
-                if (_indoor == null || _home == null || !_home.IsPlayerInside) return false;
+                if (_keptVigil || _indoor == null || _home == null || !_home.IsPlayerInside) return false;
                 distance = Vector2.Distance(playerFeet, _indoor.transform.position);
             }
             else
@@ -959,7 +959,7 @@ namespace FishAndChill.Villagers
             FishSpecies species = RequestedSpecies;
             bool ask = species != null && !_request.Asked;
             bool ready = species != null && _request.Asked && DeliverySlot(species) >= 0;
-            bool visible = (ask || ready) && !_talking && (_state != State.Home || (_indoor != null && _home != null && _home.IsPlayerInside));
+            bool visible = (ask || ready) && !_talking && (_state != State.Home || (!_keptVigil && _indoor != null && _home != null && _home.IsPlayerInside));
             _bubble.gameObject.SetActive(visible);
             if (!visible) return;
 

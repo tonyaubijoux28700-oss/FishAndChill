@@ -538,6 +538,9 @@ namespace FishAndChill.Editor
             // La maison flottante verte d'Ha Long : 11e.
             HaLongVillageSetup.BuildFloatingHouse(worldMap, player.GetComponent<PlayerMovement>(), follow);
 
+            // La cabane en rondins de la banquise : 12e.
+            IceVillageSetup.BuildLogCabin(worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 

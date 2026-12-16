@@ -121,8 +121,7 @@ namespace FishAndChill.Editor
                 return go;
             }
 
-            Landmark("Cabane du pêcheur", $"{TilesFolder}/Banquise_Cabane.png", IceArt.Cabin(), IceArt.CabinPivot, plan.Cabin.x + 0.5f, plan.Cabin.y);
-            Solid(plan.Cabin.x + 0.5f, plan.Cabin.y - 0.1f, 4.4f, 1.6f);
+            // La cabane en rondins est posée avec les maisons d'habitants : on y entre (IceVillageSetup.BuildLogCabin).
             for (int i = 0; i < plan.Shacks.Count; i++)
             {
                 (Vector2Int foot, int color) = plan.Shacks[i];

@@ -230,7 +230,9 @@
   logique `World/FoxRaid`). Chaque commande servie monte l'igloo d'un rang (`Story/IglooBuild`, 4 rangs, gardé dans `VillagerMemory` ;
   `World/IglooSite`) ; fini, la nuit il s'éclaire, le camp y veille jusqu'à 1 h puis y dort (`Villager._vigil`, `_vigilDoor`), et le
   reflet de l'aurore ondule sur la glace par temps clair (`World/AuroraSky`, maillage en colonnes). Tenue : `NpcExtras.Parka` et
-  `Braids`. Pas encore de pièce à visiter (`_doorstep` : cabane en rondins pour Anik et Nuka, cabane bleue pour Siku).
+  `Braids`. Anik et Nuka vivent dans la cabane en rondins (12e maison d'habitant, `IceVillageSetup.BuildLogCabin`, pièce
+  `HomeArt.LogCabin` : poêle, établi aux sculptures, lit de fourrures, lampe à huile, animés par `LogCabinLife`), vide les nuits de
+  veillée ; Siku disparaît à la cabane bleue (`_doorstep`).
   **En baie d'Ha Long** (`Editor/HaLongVillageSetup`, répliques dans `HaLongVillageSetup.Profiles.cs`) : Mai la marchande
   (`Villager._aboard` : sur l'eau, va et vient de gauche à droite le long de la plate-forme, on lui parle du bord ; sa barque
   `VillagerBoat` la suit et reste amarrée la nuit), Bao le gardien du temple, Nam et Linh les enfants du village flottant (Linh
