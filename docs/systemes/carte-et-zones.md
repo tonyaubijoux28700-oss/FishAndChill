@@ -157,7 +157,7 @@
   calcaires** dans l'eau (3 formes : aiguille, double sommet, dôme ; encoche d'érosion au ras de l'eau, jungle sur les
   corniches), posés loin de la rive et des passages ; **jonques** aux voiles rouges lattées et **bateaux-paniers** ;
   **village flottant** : plate-forme de planches (`Platform`) et longue **passerelle** depuis la plage (`Walkway`), toutes
-  deux praticables et on y pêche (`MapSetup.HaLongWalkways`), deux maisons sur radeaux de bidons bleus, deux cages à
+  deux praticables et on y pêche (`MapSetup.HaLongWalkways`), deux maisons sur radeaux de bidons bleus (on entre dans la verte), deux cages à
   poissons ; au nord, rangée de **montagnes de calcaire** en dômes couverts de jungle (pans de 8 cases, solides,
   `CliffFoot` = 56) dont l'une s'ouvre sur une **grotte** (`CaveIndex`, stalactites, lanternes rouges) ; **village de la
   rive** : **temple** (đình) au double toit à coins relevés, dragons et perle sur le faîte, deux maisons crépies (jaune,

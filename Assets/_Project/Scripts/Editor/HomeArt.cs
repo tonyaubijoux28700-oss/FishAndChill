@@ -39,6 +39,7 @@ namespace FishAndChill.Editor
             {
                 case 0: return new[] { new Rect(0.3f, 3.4f, 1.6f, 1.2f), new Rect(7.1f, 3.3f, 1.6f, 1.3f), new Rect(6.0f, 1.1f, 2.6f, 1.0f) };
                 case 1: return new[] { new Rect(0.8f, 3.6f, 3.0f, 1.0f), new Rect(6.8f, 3.6f, 1.9f, 1.0f), new Rect(4.6f, 1.8f, 1.4f, 0.6f) };
+                case Floating: return new[] { new Rect(0.2f, 3.4f, 2.3f, 1.2f), new Rect(1.05f, 1.6f, 1.9f, 1.45f), new Rect(0.35f, 1.25f, 0.7f, 1.0f), new Rect(6.5f, 3.4f, 2.3f, 1.2f), new Rect(5.15f, 3.4f, 1.2f, 0.6f), new Rect(5.85f, 1.5f, 2.45f, 0.85f), new Rect(6.1f, 1.0f, 0.5f, 0.35f) };
                 case Chalet: return new[] { new Rect(0.2f, 3.4f, 2.3f, 1.2f), new Rect(2.5f, 3.5f, 0.95f, 0.9f), new Rect(3.6f, 3.5f, 2.1f, 1.1f), new Rect(6.8f, 3.5f, 2.0f, 1.1f), new Rect(0.5f, 1.95f, 1.5f, 0.7f), new Rect(5.6f, 1.2f, 2.6f, 1.3f) };
                 case AmaHut: return new[] { new Rect(6.7f, 3.3f, 2.0f, 1.3f), new Rect(6.2f, 1.5f, 1.8f, 0.85f), new Rect(0.7f, 1.2f, 1.4f, 0.95f), new Rect(0.3f, 3.3f, 0.9f, 1.1f) };
                 default: return new[] { new Rect(3.4f, 3.6f, 2.2f, 1.0f), new Rect(6.8f, 3.0f, 1.9f, 1.6f), new Rect(0.9f, 2.6f, 1.4f, 0.9f) };
@@ -52,6 +53,7 @@ namespace FishAndChill.Editor
             {
                 case 0: return new[] { ("Vieux pêcheur", new Vector2(3.2f, 3.0f)) };
                 case AmaHut: return new[] { ("Ama", new Vector2(3.4f, 3.0f)) };
+                case Floating: return new[] { ("Marchande", new Vector2(3.1f, 3.1f)), ("Cerf-volant", new Vector2(4.75f, 2.75f)), ("Fillette", new Vector2(3.4f, 1.5f)) };
                 case Chalet: return new[] { ("Fromagère", new Vector2(4.2f, 2.95f)), ("Peintre", new Vector2(7.0f, 2.95f)), ("Berger", new Vector2(2.75f, 1.35f)) };
                 case 1: return new[] { ("Maman", new Vector2(2.6f, 2.8f)), ("Enfant", new Vector2(6.4f, 1.6f)) };
                 default: return new[] { ("Grand-mère", new Vector2(2.6f, 2.0f)) };
@@ -67,6 +69,7 @@ namespace FishAndChill.Editor
                 case 1: PastelHouse(cv); break;
                 case AmaHut: AmaCabin(cv); break;
                 case Chalet: SavoyChalet(cv); break;
+                case Floating: FloatingHome(cv); break;
                 default: StoneCottage(cv); break;
             }
 
@@ -635,6 +638,9 @@ namespace FishAndChill.Editor
                     float flick = 0.5f + 0.5f * Mathf.Sin(frame * 2.3f);
                     LampGlass(cv, 92f, 10f, flick);
                     cv.Piece(Ellipse(268f, 142f + (frame % 2) * 0.4f, 3.4f + flick * 0.4f, 5f), Color.Lerp(C(1f, 0.82f, 0.48f), C(1f, 0.95f, 0.72f), 1f - flick), 3f, null, 0.95f);
+                    break;
+                case Floating when !slow:
+                    FloatingLife(cv, frame);
                     break;
                 case Chalet when !slow:
                     ChaletFire(cv, frame);

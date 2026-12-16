@@ -112,8 +112,8 @@ namespace FishAndChill.World
             int stemX = 62, landY = Platform.yMax;
             while (landY < Height - 1 && (Terrain[stemX, landY] == TerrainType.Water || Terrain[stemX + 1, landY] == TerrainType.Water)) landY++;
             Walkway = new RectInt(stemX, Platform.yMax, 2, landY - Platform.yMax);
-            FloatingHouses.Add(new Vector2Int(58, 23));
-            FloatingHouses.Add(new Vector2Int(68, 23));
+            FloatingHouses.Add(new Vector2Int(58, 24));   // une vraie terrasse devant les portes
+            FloatingHouses.Add(new Vector2Int(68, 24));
             Cages.Add(new Vector2Int(Platform.xMin - 3, Platform.yMin + 1));
             Cages.Add(new Vector2Int(Platform.xMax + 2, Platform.yMin + 1));
 

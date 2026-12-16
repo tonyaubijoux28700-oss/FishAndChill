@@ -23,10 +23,9 @@ namespace FishAndChill.Editor
 
         private static readonly Vector2 Burner = new Vector2(29.2f, 47.8f);
 
-        /// <summary>La barque longe le bord sud de la plate-forme ; elle s'amarre à l'ouest.</summary>
+        /// <summary>La barque longe le bord sud de la plate-forme ; elle s'amarre devant la maison verte.</summary>
         private static readonly Vector2 Boat = new Vector2(63.5f, 20.95f);
-        private static readonly Vector2 Mooring = new Vector2(57.6f, 20.95f);
-        private static readonly Vector2 FloatingDoor = new Vector2(68.5f, 22.5f);
+        private static readonly Vector2 Mooring = new Vector2(69.2f, 20.95f);
         private static readonly Vector2[] Buffaloes = { new Vector2(60.5f, 50.2f), new Vector2(65.4f, 51.2f) };
 
         /// <summary>Les lanternes-lotus, en eau libre autour du village flottant et de la passerelle.</summary>
@@ -46,13 +45,27 @@ namespace FishAndChill.Editor
         {
             bool aboard = id == "mai";
             Vector2 anchor = aboard ? Boat : id == "bao" ? new Vector2(31.6f, 47.4f) : new Vector2(64.6f, 23.3f);
-            Vector2 door = aboard ? Mooring : id == "bao" ? new Vector2(30.5f, 48.4f) : FloatingDoor;
             villager.FindProperty("_anchor").vector2Value = At(anchor);
-            villager.FindProperty("_doorstep").vector2Value = At(door);
+            villager.FindProperty("_doorstep").vector2Value = aboard ? At(Mooring) : id == "bao" ? At(new Vector2(30.5f, 48.4f)) : Vector2.zero;
             villager.FindProperty("_aboard").boolValue = aboard;
             villager.FindProperty("_focus").vector2Value = aboard || id == "bao" ? At(anchor) + Vector2.down * 20f : Vector2.zero;
             villager.FindProperty("_whereabouts").stringValue = "en baie d'Ha Long";
             if (id == "linh") villager.FindProperty("_leaderOffset").vector2Value = new Vector2(-1.5f, 0.2f);
+        }
+
+        /// <summary>La maison flottante où l'on entre (indice dans <see cref="HaLongPlan.FloatingHouses"/>) : la verte.</summary>
+        public const int OpenHouse = 1;
+
+        /// <summary>La maison verte de Mai, Nam et Linh : 11e maison d'habitant, pièce au-dessus de celle du chalet.</summary>
+        public static void BuildFloatingHouse(WorldMap map, PlayerMovement player, CameraFollow follow)
+        {
+            GameObject facade = GameObject.Find($"Maison flottante {OpenHouse + 1}");   // l'ancienne façade, sans porte
+            if (facade != null) Object.DestroyImmediate(facade);
+            Vector2 interior = GameObject.Find("Maison d'habitant 10").GetComponent<VillagerHouseBuilding>().InteriorOrigin + Vector2.up * 14f;
+            Vector2Int cell = HaLongPlan.Build().FloatingHouses[OpenHouse];
+            PixelArt.EnsureFolder(Folder);
+            Sprite sprite = Save("MaisonFlottante", HaLongLandmarkArt.FloatingHouse(OpenHouse), HaLongLandmarkArt.FloatingPivot);
+            MapSetup.BuildVillagerHouse(10, map.RegionBounds(Region).min + cell + Vector2.right * 0.5f, interior, map, player, follow, HomeArt.Floating, sprite, new Vector2(3.4f, 1.3f));
         }
 
         private static Sprite Save(string file, Color[,] pixels, Vector2 pivot) => PixelArt.Save($"{Folder}/{file}.png", pixels, VolumeCanvas.PixelsPerUnit, pivot);
@@ -140,6 +153,7 @@ namespace FishAndChill.Editor
         public static void InstallInOpenScene()
         {
             var player = Object.FindAnyObjectByType<PlayerMovement>();
+            BuildFloatingHouse(Map, player, Object.FindAnyObjectByType<CameraFollow>());
             VillagerSetup.Place(Profiles(), null, Vector2.zero, Map, player, Object.FindAnyObjectByType<DayNightCycle>(),
                 Object.FindAnyObjectByType<WeatherSystem>(), Object.FindAnyObjectByType<PlayerProgress>());
             Install(player);

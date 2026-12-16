@@ -226,8 +226,9 @@
   **En baie d'Ha Long** (`Editor/HaLongVillageSetup`, répliques dans `HaLongVillageSetup.Profiles.cs`) : Mai la marchande
   (`Villager._aboard` : sur l'eau, va et vient de gauche à droite le long de la plate-forme, on lui parle du bord ; sa barque
   `VillagerBoat` la suit et reste amarrée la nuit), Bao le gardien du temple, Nam et Linh les enfants du village flottant (Linh
-  suit Nam ; cerf-volant `VillagerKite`, rangé la nuit et sous la pluie ; Nam ne passe pas de commande). Pas encore de pièce à
-  visiter (`_doorstep`). **Fête des lanternes** (`Story/LanternFestival`, testé, gardé dans `VillagerMemory`) : chaque commande
+  suit Nam ; cerf-volant `VillagerKite`, rangé la nuit et sous la pluie ; Nam ne passe pas de commande). Mai, Nam et Linh
+  dorment dans la maison flottante verte (11e maison d'habitant, `HaLongVillageSetup.BuildFloatingHouse`, pièce
+  `HomeArt.Floating` : fourneau, trappe sur la mer, hamacs, animés par `FloatingLife`) ; Bao disparaît au temple (`_doorstep`). **Fête des lanternes** (`Story/LanternFestival`, testé, gardé dans `VillagerMemory`) : chaque commande
   servie à Ha Long accroche une paire de lanternes sur la passerelle (`World/LanternWalk`) ; aux 5 paires, elles s'allument
   chaque soir et des lanternes-lotus flottent sur la baie.
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et

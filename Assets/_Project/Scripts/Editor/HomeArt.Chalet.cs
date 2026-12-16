@@ -17,13 +17,14 @@ namespace FishAndChill.Editor
         public static readonly Vector2 DogBasket = new Vector2(1.25f, 2.1f);
 
         /// <summary>Le feu du poêle de faïence, la vapeur de la bouilloire et la fondue qui mijote (animés).</summary>
-        private static void ChaletFire(VolumeCanvas cv, int frame)
+        private static void ChaletFire(VolumeCanvas cv, int frame, bool steam = true)
         {
             cv.Piece(Box(23, 73, 45, 95), C(0.16f, 0.08f, 0.06f), 1f, (x, y, c) =>
             {
                 float top = 87f - 5f * Mathf.Sin(x * 0.6f + frame * 1.57f) - 3f * Mathf.Sin(x * 1.4f - frame * 3.14f);
                 return y < top ? c : y > top + 8f ? C(1f, 0.90f, 0.46f) : y > top + 3f ? C(1f, 0.64f, 0.22f) : C(0.92f, 0.38f, 0.14f);
             }, 0.5f);
+            if (!steam) return;
             for (int k = 0; k < 3; k++)
             {
                 float t = (k + frame / (float)FastFrames) / 3f, r = 1.4f + t * 1.4f;
@@ -77,7 +78,7 @@ namespace FishAndChill.Editor
             cv.Piece(Box(8, 32, 60, 40), Darker(tile, 1.12f), 2.5f);
             cv.Piece(Box(8, 108, 60, 116), C(0.50f, 0.47f, 0.44f), 2.5f);
             cv.Piece(Box(20, 70, 48, 98), metal, 2f);
-            ChaletFire(cv, 0);
+            ChaletFire(cv, 0, false);
             cv.Piece(Ellipse(46f, 84f, 1.6f, 1.6f), Brass, 1.5f);
             cv.Piece(Union(Ellipse(20f, 27f, 7f, 6f), Capsule(26f, 26f, 30f, 22f, 1.3f)), C(0.80f, 0.26f, 0.22f), 3.5f);
             foreach ((float lx, float ly) in new[] { (66f, 110f), (74f, 110f), (70f, 103f) })

@@ -535,6 +535,9 @@ namespace FishAndChill.Editor
             // Le chalet du lac d'Annecy : 10e maison d'habitant.
             LakeVillageSetup.BuildChalet(worldMap, player.GetComponent<PlayerMovement>(), follow);
 
+            // La maison flottante verte d'Ha Long : 11e.
+            HaLongVillageSetup.BuildFloatingHouse(worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 
@@ -2899,8 +2902,12 @@ namespace FishAndChill.Editor
             {
                 Vector2Int h = plan.FloatingHouses[i];
                 Sprite sprite = PixelArt.Save($"{TilesFolder}/HaLong_MaisonFlottante_{i % 2}.png", HaLongLandmarkArt.FloatingHouse(i % 2), ppu, HaLongLandmarkArt.FloatingPivot);
-                Landmark($"Maison flottante {i + 1}", sprite, h.x + 0.5f, h.y);
-                Solid(h.x + 0.5f, h.y - 0.1f, 3.4f, 1.2f);
+                if (i != HaLongVillageSetup.OpenHouse)   // celle où l'on entre est posée avec les maisons d'habitants
+                {
+                    Landmark($"Maison flottante {i + 1}", sprite, h.x + 0.5f, h.y);
+                    Solid(h.x + 0.5f, h.y - 0.1f, 3.4f, 1.2f);
+                }
+
                 MinimapBlocks.Add((new Rect(bounds.xMin + h.x + 0.5f - 1.7f, bounds.yMin + h.y, 3.4f, 2f), new Color(0.36f, 0.56f, 0.66f), false));
             }
 

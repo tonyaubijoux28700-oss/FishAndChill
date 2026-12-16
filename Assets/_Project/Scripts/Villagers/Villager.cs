@@ -81,7 +81,7 @@ namespace FishAndChill.Villagers
         /// <summary>Passe-t-il des commandes de poissons (a-t-il des zones préférées) ?</summary>
         public bool TakesOrders => _profile != null && _profile.Zones.Count > 0;
 
-        private Vector2 DoorStep => _home != null ? (Vector2)_home.transform.position + Vector2.down * 0.7f : _doorstep != Vector2.zero ? _doorstep : _anchor;
+        private Vector2 DoorStep => _aboard ? _doorstep : _home != null ? (Vector2)_home.transform.position + Vector2.down * 0.7f : _doorstep != Vector2.zero ? _doorstep : _anchor;
 
         /// <summary>« sur l'île », « au bord du lac »… : pour le journal de quêtes.</summary>
         public string Whereabouts => _whereabouts;

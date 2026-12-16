@@ -33,6 +33,8 @@ MonoBehaviour:
     Jacket: {r: 0, g: 0, b: 0, a: 0}
     Beret: {r: 0, g: 0, b: 0, a: 0}
     Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
     Glasses: 0
     Child: 0
   _leaveHour: 0
