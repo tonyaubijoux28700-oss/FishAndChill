@@ -1,0 +1,201 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95b8ccee135e88644b443b8daa4bb7ee, type: 3}
+  m_Name: Sons
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Sound.SoundBank
+  _cues:
+  - _id: 0
+    _clips:
+    - {fileID: 8300000, guid: 23f0eb2de1c6f6645b81edf9746ce00a, type: 3}
+    _volume: 0.7
+    _pitch: {x: 0.95, y: 1.1}
+  - _id: 1
+    _clips:
+    - {fileID: 8300000, guid: 11a90217107a1ef4892c054fdc141a7b, type: 3}
+    _volume: 0.35
+    _pitch: {x: 1.25, y: 1.45}
+  - _id: 2
+    _clips:
+    - {fileID: 8300000, guid: 11a90217107a1ef4892c054fdc141a7b, type: 3}
+    _volume: 0.8
+    _pitch: {x: 0.95, y: 1}
+  - _id: 3
+    _clips:
+    - {fileID: 8300000, guid: ab3fd21e05575df4baa1f6422b613e1c, type: 3}
+    - {fileID: 8300000, guid: 44e2d83f0d82bd04d9a6c1c22e23fefe, type: 3}
+    _volume: 0.5
+    _pitch: {x: 0.98, y: 1.04}
+  - _id: 4
+    _clips:
+    - {fileID: 8300000, guid: 2480c345657f7964e95164882fbf56ea, type: 3}
+    _volume: 0.3
+    _pitch: {x: 1, y: 1}
+  - _id: 5
+    _clips:
+    - {fileID: 8300000, guid: fe6460f8aec8e1946ab9d244345b4b4e, type: 3}
+    _volume: 0.8
+    _pitch: {x: 1, y: 1}
+  - _id: 6
+    _clips:
+    - {fileID: 8300000, guid: 5f59c1a29a0074d43ae362545b72d64d, type: 3}
+    _volume: 0.65
+    _pitch: {x: 1, y: 1}
+  - _id: 7
+    _clips:
+    - {fileID: 8300000, guid: 962e8bc8f54ce6e449c7b02aa1eb4dad, type: 3}
+    _volume: 0.5
+    _pitch: {x: 1, y: 1}
+  - _id: 8
+    _clips:
+    - {fileID: 8300000, guid: 0d97db1571d828f4e9cf630667b8ab8f, type: 3}
+    - {fileID: 8300000, guid: ecc262aeef73ee64cb78b8385d601cbe, type: 3}
+    _volume: 0.7
+    _pitch: {x: 0.92, y: 1.08}
+  - _id: 9
+    _clips:
+    - {fileID: 8300000, guid: 08da9c95e0c2a7749bae6b70807fd008, type: 3}
+    - {fileID: 8300000, guid: 91a937264fb3aee43af2d3dfb4ee894e, type: 3}
+    _volume: 0.28
+    _pitch: {x: 0.92, y: 1.08}
+  - _id: 10
+    _clips:
+    - {fileID: 8300000, guid: 02eb042cf885de943b6ceb303f721377, type: 3}
+    - {fileID: 8300000, guid: 38dfb73966ae2ae4196632cb7a2eb769, type: 3}
+    _volume: 0.22
+    _pitch: {x: 0.92, y: 1.08}
+  - _id: 11
+    _clips:
+    - {fileID: 8300000, guid: fb9e780b2c95c524aa9851341d35d019, type: 3}
+    _volume: 0.35
+    _pitch: {x: 1, y: 1}
+  - _id: 12
+    _clips:
+    - {fileID: 8300000, guid: b23496d83b2aeac4494e79c5b18552d1, type: 3}
+    _volume: 0.2
+    _pitch: {x: 1, y: 1}
+  - _id: 13
+    _clips:
+    - {fileID: 8300000, guid: b960fe36c89c69741aa22043518595e6, type: 3}
+    _volume: 0.3
+    _pitch: {x: 1, y: 1}
+  - _id: 14
+    _clips:
+    - {fileID: 8300000, guid: 84a1132a79126b9448dee0913136f381, type: 3}
+    _volume: 0.35
+    _pitch: {x: 1, y: 1}
+  - _id: 15
+    _clips:
+    - {fileID: 8300000, guid: efe6e76d3931ea04c9ace66dfcd5e69b, type: 3}
+    - {fileID: 8300000, guid: 207ccb1540a9e9e40b31f890c2ae6580, type: 3}
+    - {fileID: 8300000, guid: 15ba577cb0aee4541a1425a52b285bf5, type: 3}
+    - {fileID: 8300000, guid: 461f4084378dedf42909898798857df5, type: 3}
+    - {fileID: 8300000, guid: a28e8ce6bde0aa142829056887ea0cc6, type: 3}
+    - {fileID: 8300000, guid: 8c96a59445effdb48861f7e77c7a03a1, type: 3}
+    _volume: 0.3
+    _pitch: {x: 0.92, y: 1.08}
+  - _id: 16
+    _clips:
+    - {fileID: 8300000, guid: efe6e76d3931ea04c9ace66dfcd5e69b, type: 3}
+    - {fileID: 8300000, guid: 207ccb1540a9e9e40b31f890c2ae6580, type: 3}
+    - {fileID: 8300000, guid: 15ba577cb0aee4541a1425a52b285bf5, type: 3}
+    - {fileID: 8300000, guid: 461f4084378dedf42909898798857df5, type: 3}
+    - {fileID: 8300000, guid: a28e8ce6bde0aa142829056887ea0cc6, type: 3}
+    - {fileID: 8300000, guid: 8c96a59445effdb48861f7e77c7a03a1, type: 3}
+    _volume: 0.25
+    _pitch: {x: 1.05, y: 1.2}
+  - _id: 17
+    _clips:
+    - {fileID: 8300000, guid: efe6e76d3931ea04c9ace66dfcd5e69b, type: 3}
+    - {fileID: 8300000, guid: 207ccb1540a9e9e40b31f890c2ae6580, type: 3}
+    - {fileID: 8300000, guid: 15ba577cb0aee4541a1425a52b285bf5, type: 3}
+    - {fileID: 8300000, guid: 461f4084378dedf42909898798857df5, type: 3}
+    - {fileID: 8300000, guid: a28e8ce6bde0aa142829056887ea0cc6, type: 3}
+    - {fileID: 8300000, guid: 8c96a59445effdb48861f7e77c7a03a1, type: 3}
+    _volume: 0.35
+    _pitch: {x: 0.72, y: 0.82}
+  - _id: 18
+    _clips:
+    - {fileID: 8300000, guid: 017e6302e0482d94195689b0311b0b4e, type: 3}
+    - {fileID: 8300000, guid: a3730ff798ee8ce4aa5c8aaa4c864d2d, type: 3}
+    - {fileID: 8300000, guid: 7e291ee0660baec40a70ff225eed52eb, type: 3}
+    - {fileID: 8300000, guid: e4e5e73b962641448a5b9e2c53a7588c, type: 3}
+    - {fileID: 8300000, guid: cf1c95d773c770c4d9caa5dc14cbf317, type: 3}
+    - {fileID: 8300000, guid: 9fe6121762067394fbe36580a0457b7c, type: 3}
+    _volume: 0.17
+    _pitch: {x: 0.92, y: 1.08}
+  - _id: 19
+    _clips:
+    - {fileID: 8300000, guid: d71fcacc14b835344a0549c79d1a3982, type: 3}
+    - {fileID: 8300000, guid: 57f33f6e061590e43853d4363499d7e1, type: 3}
+    - {fileID: 8300000, guid: f05a9ba03db2a1540b58a582554f9f4a, type: 3}
+    _volume: 1
+    _pitch: {x: 0.92, y: 1.08}
+  _zones:
+  - _zoneId: IleMahana
+    _waves: 1
+    _crickets: 0.8
+    _music: 1
+  - _zoneId: LacAnnecy
+    _waves: 0.35
+    _crickets: 0.8
+    _music: 0
+  - _zoneId: FleuveAmazone
+    _waves: 0.25
+    _crickets: 1
+    _music: 0
+  - _zoneId: BaieJaponaise
+    _waves: 0.9
+    _crickets: 0.6
+    _music: 0
+  - _zoneId: GrandeBarriere
+    _waves: 1
+    _crickets: 0.5
+    _music: 1
+  - _zoneId: Maldives
+    _waves: 1
+    _crickets: 0.6
+    _music: 1
+  - _zoneId: CoteDesSquelettes
+    _waves: 1
+    _crickets: 0.3
+    _music: 0
+  - _zoneId: FjordsNorvege
+    _waves: 0.6
+    _crickets: 0.2
+    _music: 0
+  - _zoneId: BaieHaLong
+    _waves: 0.5
+    _crickets: 0.9
+    _music: 0
+  - _zoneId: Banquise
+    _waves: 0.5
+    _crickets: 0
+    _music: 0
+  - _zoneId: GrotteHaLong
+    _waves: 0.3
+    _crickets: 0
+    _music: 0
+  _reel: {fileID: 8300000, guid: 8e90a80611105704d9c59237c45bc83a, type: 3}
+  _reelVolume: 0.9
+  _waves:
+  - {fileID: 8300000, guid: cf54a21ee4d352c449dd1fec3f523caf, type: 3}
+  - {fileID: 8300000, guid: 2d29cad3d9886074493b2611031ad663, type: 3}
+  - {fileID: 8300000, guid: 5b83c9cf8f354874ebef4457451cbd0e, type: 3}
+  - {fileID: 8300000, guid: 71241c1ff8509a34bb4896aa3c4cc4dc, type: 3}
+  _wavesVolume: 0.8
+  _rain: {fileID: 8300000, guid: cd3ca85c88e1b9940be02a83b4e9c1cd, type: 3}
+  _rainVolume: 0.7
+  _crickets: {fileID: 8300000, guid: 7ecfe4f1063e7ff4a8a8f0f0159f6fbb, type: 3}
+  _cricketsVolume: 0.9
+  _music: {fileID: 8300000, guid: 5b5b86f3dfbb5e942bd74dc7f6b2a5ce, type: 3}
+  _musicVolume: 0.6
+  _musicPause: 40

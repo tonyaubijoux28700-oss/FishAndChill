@@ -16,6 +16,7 @@ Conception : [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md).
 - [docs/systemes/legendes.md](docs/systemes/legendes.md) : laboratoire, fragments, atelier des artefacts, réveil,
   remous, combat de légende (Tuna), style des dessins de boss.
 - [docs/systemes/jour-nuit-et-minimap.md](docs/systemes/jour-nuit-et-minimap.md) : cycle jour/nuit, lumières, météo, minimap.
+- [docs/systemes/son.md](docs/systemes/son.md) : bruitages, ambiances, musique et réglage des volumes.
 - [docs/systemes/art-et-especes.md](docs/systemes/art-et-especes.md) : art généré par code, style en volume, table
   des espèces (`Data/Especes.csv`).
 
@@ -64,7 +65,8 @@ générale).
   `MapSetup`, une destination dans `PrototypeSetup`, et la zone dans les `_zones` de l'index et du `SaveManager`.
 - Style de dessin du jeu : « en volume » (`Editor/VolumeCanvas`, 32 px par case). Les boss sont de vrais monstres
   marins, très détaillés et sombres (`Editor/TunaArt`, `PearlDragonArt`). Dessins toujours originaux.
-- Sons et ordre de déblocage des zones : reportés à plus tard, ne pas les proposer.
+- Ordre de déblocage des zones : reporté à plus tard, ne pas le proposer.
+- Sons : de vrais sons libres (CC0), jamais fabriqués par code ; noter leur provenance dans `Audio/LICENCES.md`.
 
 ## Conventions de code
 

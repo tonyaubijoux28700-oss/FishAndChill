@@ -80,6 +80,17 @@ namespace FishAndChill.World
         private readonly System.Collections.Generic.List<Rect> _obstacles = new System.Collections.Generic.List<Rect>();
         private readonly System.Collections.Generic.List<Rect> _walkableAreas = new System.Collections.Generic.List<Rect>();
 
+        /// <summary>Sur un ponton (sol praticable au-dessus de l'eau) ?</summary>
+        public bool IsDock(Vector2 worldPosition)
+        {
+            foreach (Rect area in _staticWalkable)
+            {
+                if (area.Contains(worldPosition)) return true;
+            }
+
+            return false;
+        }
+
         /// <summary>Ajoute un sol praticable hors de l'île (intérieur d'un bâtiment), en coordonnées du monde.</summary>
         public void AddWalkableArea(Rect area) => _walkableAreas.Add(area);
 

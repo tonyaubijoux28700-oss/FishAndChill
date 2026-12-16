@@ -29129,6 +29129,7 @@ GameObject:
   - component: {fileID: 1235020156}
   - component: {fileID: 1235020155}
   - component: {fileID: 1235020158}
+  - component: {fileID: 1235020159}
   m_Layer: 0
   m_Name: "P\xEAche (prototype)"
   m_TagString: Untagged
@@ -29229,6 +29230,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: FishAndChill::FishAndChill.Fishing.RareBiteEffect
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
   _bannerSeconds: 1.8
+--- !u!114 &1235020159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1235020154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f85fbb633a54e046ae669780a38efdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Sound.SoundDirector
+  _bank: {fileID: 11400000, guid: bc42a2c0976749942b26683e471e9527, type: 2}
+  _fishing: {fileID: 1235020156}
+  _player: {fileID: 1141459283}
+  _progress: {fileID: 332295271}
+  _map: {fileID: 1254510490}
+  _weather: {fileID: 982003546}
+  _cycle: {fileID: 332295281}
+  _title: {fileID: 332295280}
+  _paving: {fileID: 109374339}
 --- !u!1 &1235126127
 GameObject:
   m_ObjectHideFlags: 0

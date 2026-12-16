@@ -924,6 +924,7 @@ namespace FishAndChill.Editor
                 Debug.LogError("[FishAndChill] Zone de test introuvable : la scène n'a pas de zone assignée.");
             }
 
+            SoundSetup.Install(partie);
             TilemapExport.StoreMapTiles();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);

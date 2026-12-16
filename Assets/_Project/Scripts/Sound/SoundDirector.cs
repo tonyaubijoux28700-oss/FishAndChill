@@ -1,0 +1,396 @@
+using System;
+using FishAndChill.Collection;
+using FishAndChill.Fishing;
+using FishAndChill.Player;
+using FishAndChill.UI;
+using FishAndChill.World;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+namespace FishAndChill.Sound
+{
+    /// <summary>
+    /// Le son du jeu : il écoute la pêche, les pièces, les portes, les menus, la météo, l'heure et l'endroit, et joue
+    /// les sons de la <see cref="SoundBank"/>. Aucun autre système n'a besoin de le connaître.
+    /// </summary>
+    public sealed class SoundDirector : MonoBehaviour
+    {
+        private const int Voices = 8;
+        private const int WaveVoices = 3;
+        private const float StepLength = 1.45f;
+        private const float IndoorSea = 0.18f;
+
+        [SerializeField] private SoundBank _bank;
+        [SerializeField] private FishingController _fishing;
+        [SerializeField] private PlayerMovement _player;
+        [SerializeField] private PlayerProgress _progress;
+        [SerializeField] private WorldMap _map;
+        [SerializeField] private WeatherSystem _weather;
+        [SerializeField] private DayNightCycle _cycle;
+        [SerializeField] private TitleScreen _title;
+        [SerializeField, Tooltip("Dalles et pavés : les pas y sonnent sur la pierre.")] private Tilemap _paving;
+
+        private readonly AudioSource[] _voices = new AudioSource[Voices];
+        private readonly AudioSource[] _waves = new AudioSource[WaveVoices];
+        private readonly int[] _lastVariant = new int[Enum.GetValues(typeof(SoundId)).Length];
+        private AudioSource _reel;
+        private AudioSource _rain;
+        private AudioSource _crickets;
+        private AudioSource _music;
+        private PlayerAnimator _animator;
+
+        private int _voice;
+        private int _wave;
+        private int _lastWave = -1;
+        private float _nextWave;
+        private float _sea;
+        private float _seaTarget;
+        private float _seaCheck;
+        private float _musicFade;
+        private float _musicWait;
+        private bool _musicStarted;
+        private FishingState _state;
+        private bool _endedEmpty;
+        private bool _ended;
+        private bool _rewarded;
+        private bool _rareReward;
+        private int _coins;
+        private InteriorBuilding _building;
+        private bool _locked;
+        private Vector2 _lastFeet;
+        private float _walked;
+        private float _quietUntil;
+
+        /// <summary>Dernier bruitage joué (pour les essais).</summary>
+        public SoundId? LastPlayed { get; private set; }
+
+        /// <summary>Nombre de bruitages joués depuis le lancement (pour les essais).</summary>
+        public int PlayedCount { get; private set; }
+
+        private void Awake()
+        {
+            for (int i = 0; i < Voices; i++) _voices[i] = NewSource(null, false);
+            for (int i = 0; i < WaveVoices; i++) _waves[i] = NewSource(null, false);
+            _reel = NewSource(_bank != null ? _bank.Reel : null, true);
+            _rain = NewSource(_bank != null ? _bank.Rain : null, true);
+            _crickets = NewSource(_bank != null ? _bank.Crickets : null, true);
+            _music = NewSource(_bank != null ? _bank.Music : null, false);
+            for (int i = 0; i < _lastVariant.Length; i++) _lastVariant[i] = -1;
+            if (_player != null)
+            {
+                _animator = _player.GetComponentInChildren<PlayerAnimator>();
+                _lastFeet = _player.transform.position;
+            }
+        }
+
+        private AudioSource NewSource(AudioClip clip, bool loop)
+        {
+            var source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            source.clip = clip;
+            source.loop = loop;
+            source.volume = 0f;
+            return source;
+        }
+
+        private void OnEnable()
+        {
+            if (_fishing == null) return;
+            _fishing.StateChanged += OnFishingState;
+            _fishing.QtePressed += OnQte;
+            _fishing.Nibbled += OnNibble;
+            _fishing.FishCaught += OnFish;
+            _fishing.BottleFound += OnBottle;
+            _fishing.FragmentFound += OnFragment;
+            _fishing.LegendBeaten += OnLegend;
+            _fishing.CritterOffered += OnCritter;
+            _fishing.EggFound += OnEgg;
+            _fishing.TreasureMapFound += OnBottle;
+            _fishing.TreasureDugUp += OnTreasure;
+        }
+
+        private void OnDisable()
+        {
+            if (_fishing == null) return;
+            _fishing.StateChanged -= OnFishingState;
+            _fishing.QtePressed -= OnQte;
+            _fishing.Nibbled -= OnNibble;
+            _fishing.FishCaught -= OnFish;
+            _fishing.BottleFound -= OnBottle;
+            _fishing.FragmentFound -= OnFragment;
+            _fishing.LegendBeaten -= OnLegend;
+            _fishing.CritterOffered -= OnCritter;
+            _fishing.EggFound -= OnEgg;
+            _fishing.TreasureMapFound -= OnBottle;
+            _fishing.TreasureDugUp -= OnTreasure;
+        }
+
+        /// <summary>Joue un bruitage de la banque.</summary>
+        public void Play(SoundId id, float gain = 1f)
+        {
+            SoundCue cue = _bank != null ? _bank.Cue(id) : null;
+            if (cue == null || cue.Clips.Length == 0) return;
+            int variant = SoundMath.NextVariant(_lastVariant[(int)id], cue.Clips.Length, UnityEngine.Random.value);
+            _lastVariant[(int)id] = variant;
+            AudioSource source = _voices[_voice];
+            _voice = (_voice + 1) % Voices;
+            source.clip = cue.Clips[variant];
+            source.volume = cue.Volume * gain;
+            source.pitch = UnityEngine.Random.Range(cue.Pitch.x, cue.Pitch.y);
+            source.Play();
+            LastPlayed = id;
+            PlayedCount++;
+        }
+
+        // ---------- Pêche ----------
+
+        private void OnFishingState()
+        {
+            FishingState state = _fishing.State;
+            if (state == _state) return;
+            if (_state == FishingState.Casting && state == FishingState.Waiting) Play(SoundId.Splash);
+            if (state == FishingState.Bite) Play(SoundId.Bite);
+            if (state == FishingState.Result || state == FishingState.BagFull)
+            {
+                // L'événement de la prise arrive juste après : on attend la fin de l'image pour savoir si c'est raté.
+                _ended = true;
+                _endedEmpty = _state == FishingState.Bite || _state == FishingState.Reeling;
+            }
+
+            _state = state;
+        }
+
+        private void OnQte(QtePressResult result)
+        {
+            if (result == QtePressResult.Hit) Play(SoundId.QteHit);
+            else if (result == QtePressResult.Miss) Play(SoundId.QteMiss);
+        }
+
+        private void OnNibble(int count) => Play(SoundId.Nibble);
+        private void OnFish(CaughtFish fish, bool isNew, bool bagFull) => Reward(isNew || _fishing.LastBeatenRecord > 0f);
+        private void OnBottle(string text, int coins) => Reward(true);
+        private void OnFragment(LegendFish legend, int count) => Reward(true);
+        private void OnLegend(LegendFish legend, int coins) => Reward(true);
+        private void OnCritter(CritterCatch caught) => Reward(false);
+        private void OnEgg(CaughtFish egg, bool kept) => Reward(true);
+        private void OnTreasure(int index) => Reward(true);
+
+        private void Reward(bool rare)
+        {
+            _rewarded = true;
+            _rareReward |= rare;
+        }
+
+        private void FinishCatch()
+        {
+            if (_rewarded) Play(_rareReward ? SoundId.RareCatch : SoundId.Catch);
+            else if (_ended && _endedEmpty) Play(SoundId.Fail);
+            _rewarded = _rareReward = _ended = _endedEmpty = false;
+        }
+
+        // ---------- À chaque image ----------
+
+        private void LateUpdate()
+        {
+            if (_bank == null || _player == null) return;
+            float dt = Time.unscaledDeltaTime;
+            bool title = _title != null && _title.IsOpen;
+            if (title) _quietUntil = Time.unscaledTime + 1f;
+            bool ready = Time.unscaledTime >= _quietUntil;
+
+            FinishCatch();
+            UpdateCoins(ready);
+            UpdateDoors(ready);
+            UpdateMenus(title, ready);
+            UpdateSteps(title);
+            UpdateReel(dt);
+            UpdateAmbience(dt);
+            UpdateMusic(dt, title);
+        }
+
+        private void UpdateCoins(bool ready)
+        {
+            if (_progress == null || _progress.Wallet == null) return;
+            int coins = _progress.Wallet.Coins;
+            if (ready && coins != _coins) Play(SoundId.Coins);
+            _coins = coins;
+        }
+
+        private void UpdateDoors(bool ready)
+        {
+            InteriorBuilding building = InteriorBuilding.Occupied;
+            if (building == _building) return;
+            // La grotte n'a pas de porte.
+            if (ready && !(building is CaveBuilding) && !(_building is CaveBuilding))
+            {
+                Play(building != null ? SoundId.DoorOpen : SoundId.DoorClose);
+            }
+
+            _building = building;
+            _lastFeet = _player.transform.position;
+        }
+
+        private void UpdateMenus(bool title, bool ready)
+        {
+            bool locked = _player.Locked;
+            bool digging = _animator != null && _animator.ActionPose != FishingPose.None;
+            if (locked != _locked)
+            {
+                _locked = locked;
+                if (ready && !digging) Play(locked ? SoundId.MenuOpen : SoundId.MenuClose);
+                return;
+            }
+
+            if ((!locked && !title) || digging) return;
+            (int dx, int dy) = IndexInput.NavigationThisFrame();
+            if (dx != 0 || dy != 0) Play(SoundId.MenuMove);
+            else if (IndexInput.ConfirmPressedThisFrame()) Play(SoundId.MenuConfirm);
+        }
+
+        private void UpdateSteps(bool title)
+        {
+            Vector2 feet = _player.transform.position;
+            float moved = Vector2.Distance(feet, _lastFeet);
+            _lastFeet = feet;
+            if (title || !_player.IsMoving || moved > 1f)
+            {
+                // Le premier pas sonne presque tout de suite.
+                _walked = StepLength * 0.7f;
+                return;
+            }
+
+            _walked += moved;
+            if (_walked < StepLength) return;
+            _walked -= StepLength;
+            Play(Ground(feet));
+        }
+
+        /// <summary>Le sol sous les pieds : bois (pontons, maisons), pierre (pavés, grotte, labo), herbe, neige ou sable.</summary>
+        public SoundId Ground(Vector2 feet)
+        {
+            InteriorBuilding building = InteriorBuilding.Occupied;
+            if (building != null)
+            {
+                return building is CaveBuilding || building is LabBuilding || building is AquariumBuilding || building is LighthouseTop
+                    ? SoundId.StepStone
+                    : SoundId.StepWood;
+            }
+
+            if (_map == null) return SoundId.StepSand;
+            if (_map.IsDock(feet)) return SoundId.StepWood;
+            if (_paving != null && _paving.HasTile(_paving.WorldToCell(feet))) return SoundId.StepStone;
+            if (ZoneId == "Banquise") return SoundId.StepSnow;
+            TileBase tile = _map.Land != null ? _map.Land.GetTile(_map.Land.WorldToCell(feet)) : null;
+            return tile != null && tile.name.IndexOf("Herbe", StringComparison.OrdinalIgnoreCase) >= 0 ? SoundId.StepGrass : SoundId.StepSand;
+        }
+
+        private string ZoneId => _fishing != null && _fishing.Zone != null ? _fishing.Zone.Id : null;
+
+        private void UpdateReel(float dt)
+        {
+            FishingState state = _fishing != null ? _fishing.State : FishingState.Idle;
+            // Le fil file vite pendant le lancer, puis le moulinet tourne pendant le combat.
+            bool casting = state == FishingState.Casting;
+            bool on = (casting || state == FishingState.Reeling) && Time.timeScale > 0f;
+            if (on && !_reel.isPlaying)
+            {
+                _reel.Play();
+            }
+
+            if (on) _reel.pitch = casting ? 1.35f : 1f;
+            float target = on ? _bank.ReelVolume * (casting ? 0.6f : 1f) : 0f;
+            _reel.volume = SoundMath.Fade(_reel.volume, target, dt, 0.25f);
+            if (!on && _reel.volume <= 0f && _reel.isPlaying) _reel.Stop();
+        }
+
+        private void UpdateAmbience(float dt)
+        {
+            ZoneAmbience zone = _bank.Ambience(ZoneId);
+            bool inside = InteriorBuilding.Sheltered;
+            _seaCheck -= dt;
+            if (_seaCheck <= 0f)
+            {
+                _seaCheck = 0.3f;
+                // À l'intérieur, la pièce est hors de la carte : on garde la mer de la porte.
+                if (InteriorBuilding.Occupied == null) _seaTarget = SoundMath.SeaGain(DistanceToWater(_player.transform.position));
+            }
+
+            _sea = SoundMath.Fade(_sea, _seaTarget * zone.Waves * (inside ? IndoorSea : 1f), dt, 2f);
+            foreach (AudioSource wave in _waves) wave.volume = _sea * _bank.WavesVolume;
+            _nextWave -= dt;
+            if (_nextWave <= 0f && _bank.Waves.Count > 0)
+            {
+                _lastWave = SoundMath.NextVariant(_lastWave, _bank.Waves.Count, UnityEngine.Random.value);
+                AudioSource source = _waves[_wave];
+                _wave = (_wave + 1) % WaveVoices;
+                source.clip = _bank.Waves[_lastWave];
+                source.pitch = UnityEngine.Random.Range(0.85f, 1.05f);
+                source.Play();
+                // La suivante commence avant la fin de celle-ci : la mer ne s'arrête jamais.
+                _nextWave = source.clip.length / source.pitch * UnityEngine.Random.Range(0.55f, 0.85f);
+            }
+
+            float rain = _weather != null ? Mathf.Clamp01(_weather.Rain) : 0f;
+            Loop(_rain, rain * _bank.RainVolume * (inside ? 0.35f : 1f), dt);
+            float night = _cycle != null ? SoundMath.Night(_cycle.Hour) : 0f;
+            Loop(_crickets, night * (1f - rain) * zone.Crickets * _bank.CricketsVolume * (inside ? 0.25f : 1f), dt);
+        }
+
+        private static void Loop(AudioSource source, float target, float dt)
+        {
+            if (target > 0f && !source.isPlaying) source.Play();
+            source.volume = SoundMath.Fade(source.volume, target, dt, 2f);
+            if (target <= 0f && source.volume <= 0f && source.isPlaying) source.Stop();
+        }
+
+        /// <summary>Distance à l'eau la plus proche, en cases (<see cref="SoundMath.FarSea"/> au plus).</summary>
+        private float DistanceToWater(Vector2 from)
+        {
+            if (_map == null) return SoundMath.FarSea;
+            for (float radius = 1f; radius < SoundMath.FarSea; radius += radius < 4f ? 1f : 2f)
+            {
+                for (int i = 0; i < 12; i++)
+                {
+                    float angle = i * Mathf.PI / 6f;
+                    if (_map.IsWater(from + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius)) return radius;
+                }
+            }
+
+            return SoundMath.FarSea;
+        }
+
+        private void UpdateMusic(float dt, bool title)
+        {
+            // La musique se tait pendant un combat de légende et sa tempête.
+            bool epic = (_weather != null && _weather.Epic > 0.3f) || (_fishing != null && _fishing.HookedLegend != null && _fishing.State == FishingState.Reeling);
+            bool wanted = !epic && (title || _bank.Ambience(ZoneId).Music);
+            _musicFade = SoundMath.Fade(_musicFade, wanted ? 1f : 0f, dt, 3f);
+            _music.volume = _musicFade * _bank.MusicVolume * SoundOptions.Music;
+            if (_musicStarted && !_music.isPlaying)
+            {
+                _musicStarted = false;
+                _musicWait = _bank.MusicPause;
+            }
+
+            if (!wanted)
+            {
+                if (_musicFade <= 0f && _music.isPlaying)
+                {
+                    _music.Stop();
+                    _musicStarted = false;
+                    _musicWait = 2f;
+                }
+
+                return;
+            }
+
+            _musicWait -= dt;
+            if (!_music.isPlaying && _musicWait <= 0f && _music.clip != null)
+            {
+                _music.Play();
+                _musicStarted = true;
+            }
+        }
+    }
+}

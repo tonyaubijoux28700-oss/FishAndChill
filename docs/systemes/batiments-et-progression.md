@@ -654,7 +654,7 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
 - **Menu pause** (`UI/PauseMenu`, objet « Partie », canvas ordre 20) : **Échap** ou Start, seulement si aucun autre
   menu n'était ouvert à l'image précédente (Échap ferme d'abord sac, livre, marchand, grande carte). Fige le jeu
   (`Time.timeScale = 0`, `FishingController` et `Minimap` désactivés, joueur `Locked`), reprise une image plus tard.
-  Lignes : Reprendre, Volume (←/→, `AudioListener.volume`), Plein écran, Retour au titre (sauvegarde puis
+  Lignes : Reprendre, Volume et Musique (←/→, `AudioListener.volume` et `SoundOptions`), Plein écran, Retour au titre (sauvegarde puis
   `SaveManager.ReturnToTitle`), Quitter. La police n'a ni ↑ ↓ ni ▼ : écrire « Haut / Bas ». Options dans `PlayerPrefs`. Calculs dans
   `PauseMenuLogic` (testés), touches dans `PauseInput`.
 

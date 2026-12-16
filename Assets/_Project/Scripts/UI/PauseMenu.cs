@@ -2,6 +2,7 @@
 using FishAndChill.Fishing;
 using FishAndChill.Player;
 using FishAndChill.Save;
+using FishAndChill.Sound;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +10,7 @@ namespace FishAndChill.UI
 {
     /// <summary>
     /// Menu pause : Échap (ou Start) quand aucun autre menu n'est ouvert. Le jeu se fige (<c>Time.timeScale = 0</c>).
-    /// Lignes : Reprendre, Volume (←/→), Plein écran, Retour au titre (sauvegarde puis écran titre), Quitter le jeu.
+    /// Lignes : Reprendre, Volume et Musique (←/→), Plein écran, Retour au titre (sauvegarde puis écran titre), Quitter le jeu.
     /// ↑/↓ (ou ZQSD) pour choisir, Espace / Entrée / A pour valider, Échap / B pour reprendre.
     /// Volume et plein écran sont retenus d'une partie à l'autre (<see cref="PlayerPrefs"/>).
     /// </summary>
@@ -25,6 +26,7 @@ namespace FishAndChill.UI
         {
             Resume,
             Volume,
+            Music,
             Fullscreen,
             Title,
             Quit,
@@ -108,6 +110,10 @@ namespace FishAndChill.UI
             {
                 SetVolume(PauseMenuLogic.StepVolume(_volume, dx));
             }
+            else if (dx != 0 && (Row)_selected == Row.Music)
+            {
+                SoundOptions.Music = PauseMenuLogic.StepVolume(SoundOptions.Music, dx);
+            }
             else if (dx != 0 && (Row)_selected == Row.Fullscreen)
             {
                 ToggleFullscreen();
@@ -176,6 +182,9 @@ namespace FishAndChill.UI
                 case Row.Volume:
                     SetVolume(_volume >= 1f ? 0f : PauseMenuLogic.StepVolume(_volume, 1));
                     break;
+                case Row.Music:
+                    SoundOptions.Music = SoundOptions.Music >= 1f ? 0f : PauseMenuLogic.StepVolume(SoundOptions.Music, 1);
+                    break;
                 case Row.Fullscreen:
                     ToggleFullscreen();
                     break;
@@ -230,6 +239,7 @@ namespace FishAndChill.UI
             {
                 case Row.Resume: return "Reprendre";
                 case Row.Volume: return $"Volume :  <  {PauseMenuLogic.VolumeText(_volume)}  >";
+                case Row.Music: return $"Musique :  <  {PauseMenuLogic.VolumeText(SoundOptions.Music)}  >";
                 case Row.Fullscreen: return $"Plein écran :  {((_fullscreenShown ?? Screen.fullScreen) ? "Oui" : "Non")}";
                 case Row.Title: return "Retour au titre";
                 default: return "Quitter le jeu";
@@ -248,7 +258,7 @@ namespace FishAndChill.UI
                 _rowFrames[i].rectTransform.localScale = selected ? new Vector3(1.04f, 1.04f, 1f) : Vector3.one;
             }
 
-            _hint.text = (Row)_selected == Row.Volume
+            _hint.text = (Row)_selected == Row.Volume || (Row)_selected == Row.Music
                 ? "Gauche / Droite : régler le volume   •   Échap : reprendre"
                 : "Haut / Bas : choisir   •   Espace : valider   •   Échap : reprendre";
         }
@@ -275,13 +285,13 @@ namespace FishAndChill.UI
             Image window = UiFactory.Sliced(veil.rectTransform, "Pause", _skin != null ? _skin.Panel : null,
                 _skin != null ? Color.white : new Color(0.08f, 0.12f, 0.19f));
             RectTransform panel = window.rectTransform;
-            UiFactory.Center(panel, new Vector2(0f, 0f), new Vector2(620f, 620f));
-            UiFactory.TitlePlaque(panel, _skin, "Pause", 40, new Vector2(0f, 300f), new Vector2(300f, 80f), out _);
+            UiFactory.Center(panel, new Vector2(0f, 0f), new Vector2(620f, 706f));
+            UiFactory.TitlePlaque(panel, _skin, "Pause", 40, new Vector2(0f, 343f), new Vector2(300f, 80f), out _);
 
             for (int i = 0; i < RowCount; i++)
             {
                 Image frame = UiFactory.Sliced(panel, $"Ligne {i + 1}", _skin != null ? _skin.Slot : null, Color.white);
-                UiFactory.Center(frame.rectTransform, new Vector2(0f, 175f - i * 86f), new Vector2(500f, 70f));
+                UiFactory.Center(frame.rectTransform, new Vector2(0f, 218f - i * 86f), new Vector2(500f, 70f));
                 Text label = UiFactory.Label(frame.rectTransform, "Texte", 30, TextAnchor.MiddleCenter, Normal);
                 UiFactory.Stretch(label.rectTransform);
                 _rowFrames.Add(frame);
@@ -289,7 +299,7 @@ namespace FishAndChill.UI
             }
 
             _hint = UiFactory.Label(panel, "Aide", 20, TextAnchor.MiddleCenter, new Color(0.66f, 0.72f, 0.78f));
-            UiFactory.Center(_hint.rectTransform, new Vector2(0f, -268f), new Vector2(580f, 32f));
+            UiFactory.Center(_hint.rectTransform, new Vector2(0f, -311f), new Vector2(580f, 32f));
         }
     }
 }
