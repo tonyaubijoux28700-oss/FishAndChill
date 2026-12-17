@@ -385,9 +385,6 @@ namespace FishAndChill.Editor
             }
         }
 
-        private static void DeadLeaf(VolumeCanvas cv, float lx, float ly, float angle, Color col) =>
-            cv.Piece(Rotated(lx, ly, 8f, 3.4f, angle), col, 1.5f, (x, y, c) => Mathf.Abs(y - ly) < 0.6f ? Darker(c, 0.75f) : c, 0.3f);
-
         // ======================================================================
         // Les salles
         // ======================================================================
@@ -444,65 +441,6 @@ namespace FishAndChill.Editor
             {
                 cv.Piece(Rotated(mx, Floor + 1f, 6f, 3f, -0.4f), C(0.16f, 0.18f, 0.26f), 2.5f, (x, y, c) => (int)(x - mx) % 3 == 0 ? C(0.26f, 0.32f, 0.44f) : c);   // moules
             }
-        });
-
-        /// <summary>Amazonie : eau noire couleur thé, racines et branches qui plongent, tronc couché, plantes épées, feuilles mortes.</summary>
-        public static Color[,] Amazon(Color[,] room16) => Compose(room16, cv =>
-        {
-            Color bark = C(0.32f, 0.22f, 0.14f), barkLight = C(0.46f, 0.32f, 0.20f);
-            DrawWater(cv, new Water
-            {
-                Shallow = C(0.70f, 0.52f, 0.24f), Deep = C(0.16f, 0.08f, 0.04f), Far = C(0.30f, 0.17f, 0.08f), Near = C(0.20f, 0.11f, 0.05f), Rays = 0.18f,
-                Air = C(0.16f, 0.14f, 0.10f),
-                Backdrop = (x, y, c) =>
-                {
-                    // Racines lointaines qui pendent de la berge.
-                    float rx = Mathf.Repeat(x + Mathf.Sin(y * 0.04f + x / 61) * 10f, 61f);
-                    float rootEnd = 70f + Hash(x / 61, 0, 81) * 60f;
-                    return rx < 6f - (y - WaterLine) * 0.04f && y < rootEnd && y > WaterLine + 2 ? Color.Lerp(c, C(0.18f, 0.11f, 0.06f), 0.4f) : c;
-                },
-            });
-
-            // Feuilles flottantes vues d'en dessous.
-            foreach ((float fx, float fw) in new[] { (150f, 12f), (300f, 18f), (318f, 10f), (610f, 14f), (740f, 16f) })
-            {
-                cv.Piece((x, y) => Ellipse(fx, WaterLine + 2f, fw, 2.6f)(x, y) && y >= WaterLine + 1f, C(0.24f, 0.34f, 0.14f), 1f, null, 0.3f);
-            }
-
-            DrawSand(cv, C(0.80f, 0.70f, 0.50f));
-            for (int i = 0; i < 40; i++)
-            {
-                float lx = Mathf.Lerp(Left + 10, Right - 10, Hash(i, 1, 82)), ly = SandTop(lx) + 3f + Hash(i, 2, 83) * 9f;
-                Color col = Hash(i, 3, 84) > 0.5f ? C(0.62f, 0.34f, 0.14f) : Hash(i, 4, 85) > 0.5f ? C(0.48f, 0.26f, 0.12f) : C(0.74f, 0.52f, 0.22f);
-                DeadLeaf(cv, lx, ly, (Hash(i, 5, 86) - 0.5f) * 2.4f, col);
-            }
-
-            // Grandes racines qui plongent depuis la surface jusqu'au fond.
-            Branch(cv, bark, 9f, 4f, new Vector2(150f, WaterLine), new Vector2(170f, 70f), new Vector2(196f, 120f), new Vector2(214f, 160f), new Vector2(240f, Floor + 4f));
-            Branch(cv, bark, 6f, 3f, new Vector2(184f, 96f), new Vector2(160f, 140f), new Vector2(146f, Floor + 4f));
-            Branch(cv, bark, 4f, 2f, new Vector2(204f, 140f), new Vector2(228f, 152f), new Vector2(262f, Floor + 2f));
-            Branch(cv, barkLight, 7f, 3f, new Vector2(700f, WaterLine), new Vector2(684f, 80f), new Vector2(690f, 130f), new Vector2(660f, Floor + 4f));
-            Branch(cv, bark, 5f, 2.5f, new Vector2(690f, 110f), new Vector2(724f, 150f), new Vector2(744f, Floor + 4f));
-            Branch(cv, bark, 3f, 1.5f, new Vector2(760f, WaterLine), new Vector2(752f, 90f), new Vector2(770f, 140f));
-
-            // Tronc couché en travers, moussu.
-            cv.Piece((x, y) => InWater(x, y) && Capsule(330f, Floor - 6f, 560f, Floor - 14f, 11f)(x, y), bark, 8f,
-                (x, y, c) => (x / 3 + y) % 6 == 0 ? Darker(c, 0.75f) : y < Floor - 20f + (x - 330f) * -0.035f && Hash(x / 2, y, 87) > 0.4f ? C(0.36f, 0.48f, 0.20f) : c, 0.7f);
-            cv.Piece(Ellipse(560f, Floor - 14f, 5f, 10f), C(0.62f, 0.46f, 0.28f), 2f, (x, y, c) => Mathf.Repeat(Mathf.Abs(y - Floor + 14f) + Mathf.Abs(x - 560f) * 2f, 4f) < 1f ? Darker(c, 0.8f) : c);
-
-            // Plantes épées en rosette.
-            foreach ((float sx, float h) in new[] { (270f, 46f), (430f, 34f), (600f, 52f), (300f, 28f) })
-            {
-                for (int b = -3; b <= 3; b++)
-                {
-                    float a = b * 0.28f;
-                    float ex = sx + Mathf.Sin(a) * h, ey = Floor - Mathf.Cos(a) * h * (1f - Mathf.Abs(b) * 0.08f);
-                    cv.Piece(Rotated((sx + ex) / 2f, (Floor + ey) / 2f, h * 0.5f, 3.6f, Mathf.Atan2(ey - Floor, ex - sx)), b % 2 == 0 ? C(0.32f, 0.58f, 0.22f) : C(0.24f, 0.46f, 0.18f), 2f,
-                        (x, y, c) => Hash(x, y, 88) > 0.92f ? Color.Lerp(c, Color.white, 0.2f) : c, 0.4f);
-                }
-            }
-
-            Pebbles(cv, 460f, 560f, 5, 3, C(0.56f, 0.48f, 0.38f), C(0.40f, 0.34f, 0.28f));
         });
 
         /// <summary>Japon : mer bleu profond, sable gris semé de noir, rochers volcaniques poreux, sargasses brunes, lanterne de pierre engloutie.</summary>

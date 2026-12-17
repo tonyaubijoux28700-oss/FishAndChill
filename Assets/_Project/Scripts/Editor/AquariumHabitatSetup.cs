@@ -31,10 +31,24 @@ namespace FishAndChill.Editor
             };
             var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
             for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaArt.GroundHeight(i);
-            return Build("Maldives", habitats, ground);
+            return Build("Maldives", habitats, ground, 0f);
         }
 
-        private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground)
+        /// <summary>Les milieux de l'Amazonie : ruisseau, forêt inondée, grand fleuve ; la surface se voit.</summary>
+        public static AquariumHabitats Amazon()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "ruisseau", Span = new Vector2(3.3f, 19.6f), Water = AquariumPanoramaAmazonArt.WaterTint(300f) },
+                new AquariumHabitats.Habitat { Id = "foret", Span = new Vector2(19.6f, 38f), Water = AquariumPanoramaAmazonArt.WaterTint(1000f) },
+                new AquariumHabitats.Habitat { Id = "fleuve", Span = new Vector2(39.4f, 59.7f), Water = AquariumPanoramaAmazonArt.WaterTint(1600f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaAmazonArt.GroundHeight(i);
+            return Build("FleuveAmazone", habitats, ground, AquariumPanoramaAmazonArt.SurfaceHeight);
+        }
+
+        private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground, float surface)
         {
             var errors = new List<string>();
             var fishingZone = AssetDatabase.LoadAssetAtPath<FishingZone>($"{ZonesFolder}/{zone}.asset");
@@ -64,6 +78,12 @@ namespace FishAndChill.Editor
                     else errors.Add($"{row.Species} : position du trou illisible");
                 }
 
+                if (row.Behaviour == TankBehaviour.Perch || (row.Behaviour != TankBehaviour.Escort && row.Behaviour != TankBehaviour.Hole && row.Detail.Length > 0))
+                {
+                    if (AquariumHabitatTable.Pair(row.Detail, out float x, out float y)) place.Spot = new Vector2(x, y);
+                    else errors.Add($"{row.Species} : position illisible");
+                }
+
                 places.Add(place);
             }
 
@@ -78,7 +98,7 @@ namespace FishAndChill.Editor
                 AssetDatabase.CreateAsset(asset, path);
             }
 
-            asset.Set(habitats, places, ground);
+            asset.Set(habitats, places, ground, surface);
             EditorUtility.SetDirty(asset);
             return asset;
         }

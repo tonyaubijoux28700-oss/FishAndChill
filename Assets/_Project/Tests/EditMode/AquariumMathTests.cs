@@ -104,6 +104,49 @@ namespace FishAndChill.Tests
             Assert.That(errors, Is.Empty);
             Assert.That(rows.ConvertAll(r => r.Zone + "/" + r.Species), Is.Unique);
             Assert.That(rows.FindAll(r => r.Zone == "Maldives").Count, Is.GreaterThanOrEqualTo(27));
+            Assert.That(rows.FindAll(r => r.Zone == "FleuveAmazone").Count, Is.GreaterThanOrEqualTo(25));
+        }
+
+        [Test]
+        public void HabitatTable_ReadsSurfaceAndPerch()
+        {
+            var errors = new System.Collections.Generic.List<string>();
+            var rows = AquariumHabitatTable.Parse("entete\nA;quatre-yeux;ruisseau;surface;3;;1;1;2;\nA;pleco;ruisseau;pose;1;;0;0;2;10.6,2.16", errors);
+            Assert.That(errors, Is.Empty);
+            Assert.That(rows[0].Behaviour, Is.EqualTo(TankBehaviour.Surface));
+            Assert.That(rows[1].Behaviour, Is.EqualTo(TankBehaviour.Perch));
+        }
+
+        [Test]
+        public void SurfaceSchool_StaysOnOneLine_WithoutOverlap()
+        {
+            var xs = new System.Collections.Generic.List<float> { 0f };
+            for (int i = 1; i < 5; i++)
+            {
+                Vector2 slot = AquariumMath.LineSlot(i, 1.7f);
+                Assert.That(slot.y, Is.EqualTo(0f));
+                xs.Add(slot.x);
+            }
+
+            xs.Sort();
+            for (int i = 1; i < xs.Count; i++) Assert.That(xs[i] - xs[i - 1], Is.GreaterThan(1.7f));
+        }
+
+        [Test]
+        public void WindowFloors_AreTheAmazonAndTheMaldives()
+        {
+            Assert.That(AquariumBuilding.IsWindowFloor(0), Is.False);
+            Assert.That(AquariumBuilding.IsWindowFloor(2), Is.True, "Amazonie");
+            Assert.That(AquariumBuilding.IsWindowFloor(5), Is.True, "Maldives");
+            Assert.That(AquariumBuilding.IsWindowFloor(-1), Is.False);
+            Assert.That(AquariumBuilding.FloorTopOf(2), Is.EqualTo(AquariumBuilding.WindowFloorTop));
+        }
+
+        [Test]
+        public void Territory_LeavesAGiantRoomToSwim()
+        {
+            Vector2 t = AquariumMath.Territory(new Vector2(0f, 20f), 2, 0f, 8f);
+            Assert.That(t.y - t.x, Is.EqualTo(12f).Within(1e-3f));
         }
 
         [Test]

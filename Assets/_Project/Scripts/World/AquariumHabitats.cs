@@ -19,6 +19,12 @@ namespace FishAndChill.World
 
         /// <summary>Se colle sous une autre espèce dès qu'elle est là (rémora), nage seule sinon.</summary>
         Escort,
+
+        /// <summary>À fleur d'eau, la tête à moitié dehors (quatre-yeux).</summary>
+        Surface,
+
+        /// <summary>Posé sur un tronc ou une pierre, il y avance un peu de temps en temps (pléco).</summary>
+        Perch,
     }
 
     /// <summary>
@@ -48,15 +54,19 @@ namespace FishAndChill.World
             [Range(0, 2), Tooltip("0 loin, 1 milieu, 2 près de la vitre.")] public int Plane = 1;
             [Tooltip("Images propres à ce bassin (géants, murène) ; vide : la miniature de l'espèce.")] public Sprite[] Frames = new Sprite[0];
             [Tooltip("Escorte : sous quelle espèce.")] public FishSpecies Host;
-            [Tooltip("Trou : où, en cases depuis le coin bas gauche de l'eau.")] public Vector2 Spot;
+            [Tooltip("Trou ou perchoir : où, en cases depuis le coin bas gauche de l'eau. Nage et fond : début et fin de son coin (0 : choisi tout seul).")] public Vector2 Spot;
         }
 
         [SerializeField] private List<Habitat> _habitats = new List<Habitat>();
         [SerializeField] private List<Place> _places = new List<Place>();
         [SerializeField, Tooltip("Hauteur du fond tous les une case, en cases au-dessus du bas de l'eau.")] private float[] _ground = new float[0];
+        [SerializeField, Min(0f), Tooltip("Hauteur de la surface, en cases au-dessus du bas de l'eau (0 : l'eau va jusqu'en haut de la vitre).")] private float _surface;
 
         public IReadOnlyList<Habitat> Habitats => _habitats;
         public IReadOnlyList<Place> Places => _places;
+
+        /// <summary>Hauteur de la surface quand on la voit (0 : l'eau remplit toute la vitre).</summary>
+        public float Surface => _surface;
 
         /// <summary>Hauteur du fond à cette distance du bord gauche du bassin.</summary>
         public float Ground(float x) => AquariumMath.GroundAt(_ground, x);
@@ -92,11 +102,12 @@ namespace FishAndChill.World
         }
 
         /// <summary>Remplit les milieux (génération).</summary>
-        public void Set(List<Habitat> habitats, List<Place> places, float[] ground)
+        public void Set(List<Habitat> habitats, List<Place> places, float[] ground, float surface = 0f)
         {
             _habitats = habitats;
             _places = places;
             _ground = ground;
+            _surface = surface;
         }
     }
 }

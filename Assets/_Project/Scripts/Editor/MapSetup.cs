@@ -3747,12 +3747,10 @@ namespace FishAndChill.Editor
             lakeGlassObject.transform.localPosition = new Vector3(AquariumBuilding.HallWidth, 0f, 0f);
             SetSprite(lakeGlassObject, lakeGlass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
-            // Salle Amazonie, au bout de la salle du lac par un second passage.
-            float amazonX = AquariumBuilding.AmazonRoomX - AquariumBuilding.PassageWidth;
-            Color[,] amazonRoomPixels = AquariumAmazonArt.AmazonRoom();
-            AquariumAmazonArt.CloseLeftPassage(amazonRoomPixels);
-            Sprite amazonRoom = PixelArt.Save($"{folder}/Aquarium_SalleAmazonie.png", VolumeAquariumTankArt.Amazon(amazonRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite amazonGlass = PixelArt.Save($"{folder}/Aquarium_SalleAmazonie_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumAmazonArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            // Étage Amazonie : une grande vitre vue de face, du ruisseau au grand fleuve.
+            float amazonX = AquariumBuilding.AmazonRoomX;
+            Sprite amazonRoom = PixelArt.Save($"{folder}/Aquarium_SalleAmazonie.png", AquariumPanoramaAmazonArt.Amazon(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite amazonGlass = PixelArt.Save($"{folder}/Aquarium_SalleAmazonie_Vitre.png", AquariumPanoramaArt.Glass(AquariumPanoramaAmazonArt.Light), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject amazonObject = EnsureObject("Salle Amazonie", room.transform);
             amazonObject.transform.localPosition = new Vector3(amazonX, 0f, 0f);
             SetSprite(amazonObject, amazonRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3912,18 +3910,17 @@ namespace FishAndChill.Editor
             }
 
             Furnish("Lac", AquariumRoomLayout.Lake, AquariumBuilding.LakeRoomX);
-            Furnish("Amazonie", AquariumRoomLayout.Amazon, AquariumBuilding.AmazonRoomX);
             Furnish("Japon", AquariumRoomLayout.Japan, AquariumBuilding.JapanRoomX);
             Furnish("Recif", AquariumRoomLayout.Reef, AquariumBuilding.ReefRoomX);
             Furnish("Squelettes", AquariumRoomLayout.Skeleton, AquariumBuilding.SkeletonRoomX);
             Furnish("Fjords", AquariumRoomLayout.Fjord, AquariumBuilding.FjordRoomX);
             Furnish("HaLong", AquariumRoomLayout.HaLong, AquariumBuilding.HaLongRoomX);
             Furnish("Banquise", AquariumRoomLayout.Ice, AquariumBuilding.IceRoomX);
-            // L'ancien mobilier de la salle Maldives, remplacée par la grande vitre.
+            // L'ancien mobilier des salles remplacées par une grande vitre.
             for (int i = roomTransform.childCount - 1; i >= 0; i--)
             {
                 Transform old = roomTransform.GetChild(i);
-                if (old.name.Contains("(Maldives ")) Object.DestroyImmediate(old.gameObject);
+                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ")) Object.DestroyImmediate(old.gameObject);
             }
 
             var furnitureSo = new SerializedObject(aquarium);
@@ -3948,7 +3945,7 @@ namespace FishAndChill.Editor
             BuildTank(room.transform, "Poissons du bassin", aquarium, mahana, AquariumBuilding.HallTank);
             BuildTank(room.transform, "Poissons du bassin du lac", aquarium, annecy, AquariumBuilding.LakeTank);
             var amazon = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/FleuveAmazone.asset");
-            BuildTank(room.transform, "Poissons du bassin Amazonie", aquarium, amazon, AquariumBuilding.AmazonTank);
+            BuildTank(room.transform, "Poissons du bassin Amazonie", aquarium, amazon, AquariumBuilding.AmazonTank, AquariumHabitatSetup.Amazon());
             var japan = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/BaieJaponaise.asset");
             BuildTank(room.transform, "Poissons du bassin Japon", aquarium, japan, AquariumBuilding.JapanTank);
             var reefZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/GrandeBarriere.asset");
@@ -4039,13 +4036,16 @@ namespace FishAndChill.Editor
             BuildLife(room, "Vie du bassin du lac", aquarium, AquariumBuilding.LakeTank, 23, new[] { (pondweed, 6, false), (elodea, 5, true) },
                 bubble, 3, ray, 3, minnow, 2, 9, lakeCaustics, new Sprite[0][], new Transform[0]);
 
-            // Amazonie : plantes épées, cabombas devant, bancs de néons cardinaux (rouge et bleu), reflets dorés.
-            Sprite[] sword = Frames("PlanteEpee", 3, f => AquariumLifeArt.Plant(f, 18, 34, 4, new Color(0.30f, 0.54f, 0.22f), new Color(0.18f, 0.36f, 0.14f), new Color(0.46f, 0.68f, 0.30f), true, 17), bottom);
+            // Amazonie, la grande vitre : cabombas qui ondulent dans le ruisseau ; rayons et bulles tout du long, sous la surface.
             Sprite[] cabomba = Frames("Cabomba", 3, f => AquariumLifeArt.Plant(f, 16, 26, 4, new Color(0.40f, 0.60f, 0.20f), new Color(0.26f, 0.42f, 0.12f), new Color(0.60f, 0.76f, 0.30f), false, 19), bottom);
-            Sprite[] tetra = Frames("NeonCardinal", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.20f, 0.70f, 0.96f), new Color(0.92f, 0.20f, 0.16f), new Color(0.80f, 0.86f, 0.90f)), center);
-            Sprite[] amazonCaustics = Frames("Reflets_Amazonie", 3, f => AquariumLifeArt.Caustics(f, new Color(1f, 0.86f, 0.56f)), center);
-            BuildLife(room, "Vie du bassin Amazonie", aquarium, AquariumBuilding.AmazonTank, 37, new[] { (sword, 6, false), (cabomba, 5, true) },
-                bubble, 3, ray, 3, tetra, 3, 10, amazonCaustics, new Sprite[0][], new Transform[0]);
+            Sprite shortRay = PixelArt.Save($"{folder}/Aquarium/Rayon_Amazonie.png", AquariumPanoramaArt.Ray(192), VolumeCanvas.PixelsPerUnit, center);
+            Rect amazonWater = AquariumBuilding.AmazonTank;
+            amazonWater.height = AquariumPanoramaAmazonArt.SurfaceHeight;
+            var stream = new Rect(amazonWater.x + 3.4f, amazonWater.y + 0.6f, 16f, amazonWater.height - 0.6f);
+            BuildLife(room, "Vie du bassin Amazonie", aquarium, stream, 37, new[] { (cabomba, 3, false), (cabomba, 2, true) },
+                null, 0, null, 0, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
+            BuildLife(room, "Lumière du bassin Amazonie", aquarium, amazonWater, 39, new (Sprite[], int, bool)[0],
+                bubble, 7, shortRay, 8, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
             // Japon : laminaires brunes, ulves vertes devant, bancs de petits chinchards argentés, reflets bleus.
             Sprite[] kombu = Frames("Kombu", 3, f => AquariumLifeArt.Plant(f, 16, 46, 2, new Color(0.50f, 0.40f, 0.16f), new Color(0.34f, 0.26f, 0.10f), new Color(0.64f, 0.54f, 0.24f), true, 23), bottom);

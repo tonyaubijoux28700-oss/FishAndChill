@@ -7,7 +7,7 @@ namespace FishAndChill.World
     /// Lecture de la table des milieux de l'aquarium (<c>Data/Milieux_Aquarium.csv</c>, logique pure, testée) : une ligne
     /// par espèce, <c>zone;espece;milieu;comportement;banc;grandeur;bas;haut;plan;detail</c>. « grandeur » vide : la
     /// miniature ; sinon l'échelle du grand dessin (1 = taille de la fiche, 2 = le double). « detail » : l'espèce suivie
-    /// par une escorte, ou la position « x,y » d'un trou.
+    /// par une escorte, la position « x,y » d'un trou ou d'un perchoir, ou le coin « début,fin » où l'espèce reste (nage, fond).
     /// </summary>
     public static class AquariumHabitatTable
     {
@@ -50,7 +50,7 @@ namespace FishAndChill.World
             return rows;
         }
 
-        /// <summary>Deux nombres séparés par une virgule (position d'un trou).</summary>
+        /// <summary>Deux nombres séparés par une virgule (position d'un trou, coin d'une espèce).</summary>
         public static bool Pair(string text, out float x, out float y)
         {
             x = y = 0f;
@@ -69,6 +69,8 @@ namespace FishAndChill.World
                 case "fond": behaviour = TankBehaviour.Bottom; return true;
                 case "trou": behaviour = TankBehaviour.Hole; return true;
                 case "escorte": behaviour = TankBehaviour.Escort; return true;
+                case "surface": behaviour = TankBehaviour.Surface; return true;
+                case "pose": behaviour = TankBehaviour.Perch; return true;
                 default: return false;
             }
         }

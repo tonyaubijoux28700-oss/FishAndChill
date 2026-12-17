@@ -84,15 +84,19 @@ namespace FishAndChill.World
             return At(cell) - At(center);
         }
 
+        /// <summary>Place de la copie <paramref name="index"/> à fleur d'eau ou sur le sable : tous sur la même ligne, espacés, de part et d'autre du premier.</summary>
+        public static Vector2 LineSlot(int index, float fish) => new Vector2((index % 2 == 1 ? 1f : -1f) * ((index + 1) / 2) * fish * 1.7f, 0f);
+
         /// <summary>
         /// Le coin d'une espèce dans son milieu (<paramref name="span"/>, en cases) : un peu moins de la moitié, réparti sur
         /// toute la longueur selon son <paramref name="rank"/>, pour que les espèces ne s'attroupent pas au même endroit.
-        /// <paramref name="schoolHalf"/> : demi-longueur de son banc, qui lui garde la place de nager.
+        /// <paramref name="schoolHalf"/> : demi-longueur de son banc et <paramref name="fish"/> : longueur du poisson, qui lui
+        /// gardent la place de nager.
         /// </summary>
-        public static Vector2 Territory(Vector2 span, int rank, float schoolHalf)
+        public static Vector2 Territory(Vector2 span, int rank, float schoolHalf, float fish = 0f)
         {
             float length = Mathf.Max(0f, span.y - span.x);
-            float width = Mathf.Min(length, Mathf.Max(length * 0.42f, schoolHalf * 2f + 4f));
+            float width = Mathf.Min(length, Mathf.Max(length * 0.42f, schoolHalf * 2f + fish + 4f));
             float at = Mathf.Repeat(0.1f + rank * 0.618f, 1f);   // nombre d'or : deux voisins de rang tombent loin l'un de l'autre
             float start = Mathf.Lerp(span.x, span.y - width, at);
             return new Vector2(start, start + width);

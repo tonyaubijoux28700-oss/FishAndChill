@@ -83,7 +83,7 @@ namespace FishAndChill.World
         public FishingZone Zone => _zone;
 
         /// <summary>Eau du bassin, en coordonnées du monde.</summary>
-        public Rect WorldArea => SwimArea;
+        public Rect WorldArea => _building.WorldRect(_area);
 
         /// <summary>Grande vitre à plusieurs milieux, presque aussi haute que l'écran.</summary>
         public bool IsWindow => _habitats != null;
@@ -157,7 +157,10 @@ namespace FishAndChill.World
                     Vector2 offset;
                     if (leader.Place != null)
                     {
-                        offset = AquariumMath.SchoolSlot(i, school, size) + new Vector2(Range(-0.12f, 0.12f), Range(-0.08f, 0.08f));
+                        // À fleur d'eau ou sur le sable : tous sur une ligne ; en pleine eau : en banc.
+                        bool afloat = leader.Place.Behaviour == TankBehaviour.Surface, line = afloat || leader.OnBottom;
+                        offset = (line ? AquariumMath.LineSlot(i, size.x) : AquariumMath.SchoolSlot(i, school, size))
+                                 + new Vector2(Range(-0.12f, 0.12f), afloat ? 0f : Range(-0.08f, 0.08f));
                         leader.SchoolHalf = Vector2.Max(leader.SchoolHalf, new Vector2(Mathf.Abs(offset.x), Mathf.Abs(offset.y)));
                     }
                     else
@@ -192,15 +195,29 @@ namespace FishAndChill.World
         private Rect HomeOf(Swimmer swimmer, Rect area)
         {
             if (swimmer.Place == null || _habitats.Habitats.Count == 0) return area;
+            Vector2 spot = swimmer.Place.Spot;
+            if (swimmer.Place.Behaviour == TankBehaviour.Perch) return new Rect(area.xMin + spot.x - PerchHalf, area.yMin, PerchHalf * 2f, area.height);
             Vector2 span = _habitats.Habitats[Mathf.Clamp(swimmer.Place.Habitat, 0, _habitats.Habitats.Count - 1)].Span;
-            span = AquariumMath.Territory(span, swimmer.Rank, swimmer.SchoolHalf.x);
+            span = spot.y > spot.x && swimmer.Place.Behaviour != TankBehaviour.Hole ? spot : AquariumMath.Territory(span, swimmer.Rank, swimmer.SchoolHalf.x, swimmer.Frames[0] != null ? swimmer.Frames[0].bounds.size.x : 0f);
             return new Rect(area.xMin + span.x + swimmer.SchoolHalf.x, area.yMin, Mathf.Max(0.5f, span.y - span.x - swimmer.SchoolHalf.x * 2f), area.height);
         }
 
         /// <summary>Hauteur du relief sous ce point (le bas du bassin sans milieux).</summary>
         private float GroundAt(float worldX, Rect area) => area.yMin + (_habitats != null ? Mathf.Max(0f, _habitats.Ground(worldX - area.xMin)) : 0f);
 
-        private Rect SwimArea => _building.WorldRect(_area);
+        /// <summary>Demi-longueur du perchoir d'une bête posée.</summary>
+        private const float PerchHalf = 1.9f;
+
+        /// <summary>L'eau où l'on nage : sous la surface quand la vitre la montre.</summary>
+        private Rect SwimArea
+        {
+            get
+            {
+                Rect area = WorldArea;
+                if (_habitats != null && _habitats.Surface > 0f) area.height = Mathf.Min(area.height, _habitats.Surface);
+                return area;
+            }
+        }
 
         private float Range(float min, float max) => min + (float)_random.NextDouble() * (max - min);
 
@@ -238,7 +255,7 @@ namespace FishAndChill.World
                 place = leader != null ? leader.Place : _habitats.PlaceOf(species, frames[0] != null ? frames[0].bounds.size.x : 1f, onBottom);
                 if (place.Frames != null && place.Frames.Length > 0) frames = place.Frames;
                 if (place.Habitat < _habitats.Habitats.Count) water = _habitats.Habitats[place.Habitat].Water;
-                onBottom = place.Behaviour == TankBehaviour.Bottom;
+                onBottom = place.Behaviour == TankBehaviour.Bottom || place.Behaviour == TankBehaviour.Perch;
             }
 
             renderer.sprite = frames[0];
@@ -376,7 +393,9 @@ namespace FishAndChill.World
                 // Au-dessus du relief ; ceux du fond glissent sur le sable, entre la vitre et le relief.
                 float ground = GroundAt(position.x, tank);
                 yMin = swimmer.OnBottom ? Mathf.Lerp(tank.yMin, ground, 0.45f) : ground + halfHeight + swimmer.SchoolHalf.y;
+                if (swimmer.Place.Behaviour == TankBehaviour.Perch) yMin = tank.yMin + swimmer.Place.Spot.y;
                 yMax = Mathf.Max(yMin, yMax - swimmer.SchoolHalf.y);
+                if (swimmer.Place.Behaviour == TankBehaviour.Surface) yMin = yMax = tank.yMax - 0.14f;   // la ligne d'eau à hauteur des yeux
             }
 
             float wobble = swimmer.OnBottom ? 0f : Mathf.Sin(swimmer.Phase) * 0.06f;
@@ -395,7 +414,8 @@ namespace FishAndChill.World
             var slot = new Vector2(swimmer.Offset.x * side, swimmer.Offset.y + Mathf.Sin(swimmer.Phase) * 0.08f);
             Vector2 target = leader.Position + slot;
             target.x = Mathf.Clamp(target.x, area.xMin + 0.3f, area.xMax - 0.3f);
-            target.y = Mathf.Clamp(target.y, area.yMin + 0.2f, area.yMax - 0.2f);
+            bool afloat = swimmer.Place != null && swimmer.Place.Behaviour == TankBehaviour.Surface;
+            target.y = Mathf.Clamp(target.y, area.yMin + 0.2f, afloat ? area.yMax + 0.1f : area.yMax - 0.2f);
             Vector2 before = swimmer.Position;
             swimmer.Position = Vector2.Lerp(swimmer.Position, target, 1f - Mathf.Exp(-dt * 3f));
             float dx = swimmer.Position.x - before.x;

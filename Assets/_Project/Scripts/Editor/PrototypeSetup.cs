@@ -71,6 +71,7 @@ namespace FishAndChill.Editor
 
             // Les géants et la murène des grandes vitres de l'aquarium se redessinent avec les poissons.
             AquariumHabitatSetup.Atoll();
+            AquariumHabitatSetup.Amazon();
 
             // Une carte par espèce : le catalogue suit la table (le carnet de la scène ouverte donne l'ordre des zones).
             var index = Object.FindAnyObjectByType<UI.FishIndex>(FindObjectsInactive.Include);

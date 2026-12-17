@@ -63,7 +63,7 @@
   `AmazonLandmarkArt`). Arbres, palmiers, maisons, fromager et troncs sont solides. `RiverGenerator` n'est plus utilisé. Vie (`BuildAmazonLife`, dessins en volume `VolumeAmazonLifeArt` → `Art/Ambient/Fleuve_*`) : dauphins roses, caïmans, morphos, aras
   avec leur ombre. 14 espèces (table des espèces) : 12 poissons (`AmazonFishArt` : piranha, oscar, pléco,
   discus, tucunaré, tambaqui, arowana, surubim, payara, pirarara, gymnote électrique, arapaïma légendaire), matamata et
-  crevette d'Amazonie (`AmazonCreatureArt`). Salle Amazonie à l'aquarium (voir Aquarium).
+  crevette d'Amazonie (`AmazonCreatureArt`). **Étage Amazonie** à l'aquarium (`AmazonTank`) : une grande vitre de 60 cases, du ruisseau au grand fleuve (voir Aquarium).
 - **Baie d'Izu** (4e zone, région 3, Japon) : plan dessiné `World/BayPlan` (90×64 cases, testé : mer au sud qui s'enfonce
   en arrondi entre deux caps rocheux, plage de sable volcanique, forêt de pins au nord, ruisseau sorti de la forêt et
   franchi par un **pont rouge** praticable (`JapanBridgeArea`), **sanctuaire** shinto dans l'axe d'une allée de dalles avec

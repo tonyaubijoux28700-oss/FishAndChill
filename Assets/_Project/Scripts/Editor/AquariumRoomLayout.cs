@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Disposition des salles du lac, de l'Amazonie et du Japon : quel meuble, où (pied, en cases, depuis le bord gauche
+    /// Disposition des salles de l'aquarium : quel meuble, où (pied, en cases, depuis le bord gauche
     /// de la salle) et quel encombrement au sol. Sert à poser le mobilier (MapSetup) et à dessiner les sols qui en
     /// tiennent compte (tapis sous la barque, gravier ratissé autour des rochers).
     /// </summary>
@@ -38,16 +38,6 @@ namespace FishAndChill.Editor
             new Prop("Sapin en pot", AquariumPropArt.PottedFir, 22.6f, 1f, 1f, 0.5f),
             new Prop("Sapin en pot", AquariumPropArt.PottedFir, 1.4f, 8.2f, 1f, 0.5f),
             new Prop("Sapin en pot", AquariumPropArt.PottedFir, 22.6f, 8.2f, 1f, 0.5f),
-        };
-
-        public static readonly Prop[] Amazon =
-        {
-            new Prop("Pirogue", AquariumPropArt.Pirogue, 12f, 3.4f, 5.4f, 0.8f),
-            new Prop("Tronc moussu", AquariumPropArt.MossyTrunk, 12f, 6.8f, 3.8f, 0.7f),
-            new Prop("Monstera", AquariumPropArt.Monstera, 1.6f, 1f, 1.4f, 0.5f),
-            new Prop("Monstera", AquariumPropArt.Monstera, 22.4f, 1f, 1.4f, 0.5f),
-            new Prop("Palmier en pot", AquariumPropArt.PalmPot, 1.6f, 8.2f, 1.2f, 0.5f),
-            new Prop("Palmier en pot", AquariumPropArt.PalmPot, 22.4f, 8.2f, 1.2f, 0.5f),
         };
 
         public static readonly Prop[] Reef =

@@ -13,12 +13,12 @@ namespace FishAndChill.Editor
     {
         public const int Width = 1920;
         public const int Height = 360;
-        private const int WaterTop = 12, WaterBottom = 288;
+        internal const int WaterTop = 12, WaterBottom = 288;
 
-        private static Color C(float r, float g, float b) => new Color(r, g, b, 1f);
-        private static Color Opaque(Color c) => new Color(Mathf.Clamp01(c.r), Mathf.Clamp01(c.g), Mathf.Clamp01(c.b), 1f);
+        internal static Color C(float r, float g, float b) => new Color(r, g, b, 1f);
+        internal static Color Opaque(Color c) => new Color(Mathf.Clamp01(c.r), Mathf.Clamp01(c.g), Mathf.Clamp01(c.b), 1f);
 
-        private static float Hash(int x, int y, int seed)
+        internal static float Hash(int x, int y, int seed)
         {
             unchecked
             {
@@ -29,15 +29,15 @@ namespace FishAndChill.Editor
         }
 
         private static readonly int[] Bayer = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
-        private static float Dither(int x, int y) => (Bayer[(x & 3) + (y & 3) * 4] + 0.5f) / 16f;
+        internal static float Dither(int x, int y) => (Bayer[(x & 3) + (y & 3) * 4] + 0.5f) / 16f;
 
-        private static float Step(float t, int steps, int x, int y)
+        internal static float Step(float t, int steps, int x, int y)
         {
             float level = Mathf.Clamp01(t) * steps;
             return (Mathf.Floor(level) + (level - Mathf.Floor(level) > Dither(x, y) ? 1f : 0f)) / steps;
         }
 
-        private static float Smooth(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
+        internal static float Smooth(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
 
         // ---------- Relief ----------
 
@@ -156,10 +156,12 @@ namespace FishAndChill.Editor
 
         // ---------- Salle ----------
 
-        private static Color Room(int x, int y)
+        private static Color Room(int x, int y) => Room(x, y, Color.Lerp(C(0.36f, 0.86f, 0.90f), C(0.12f, 0.46f, 0.80f), Smooth(560f, 1240f, x)));
+
+        /// <summary>Le cadre et le parquet, éclairés par la couleur du bassin à cet endroit.</summary>
+        internal static Color Room(int x, int y, Color light)
         {
             if (y < WaterTop) return y >= WaterTop - 3 ? C(0.78f, 0.60f, 0.28f) : y >= WaterTop - 5 ? C(0.34f, 0.24f, 0.10f) : C(0.09f, 0.11f, 0.17f);
-            Color light = Color.Lerp(C(0.36f, 0.86f, 0.90f), C(0.12f, 0.46f, 0.80f), Smooth(560f, 1240f, x));
             if (y < WaterBottom + 3) return C(0.96f, 0.80f, 0.44f);
             if (y < WaterBottom + 5) return C(0.36f, 0.25f, 0.10f);
             if (y < WaterBottom + 18)
@@ -286,7 +288,7 @@ namespace FishAndChill.Editor
         /// Ce qui passe devant les poissons, sur fond transparent : reflets obliques très légers, montants de laiton, cadre du
         /// haut et rebord du bas.
         /// </summary>
-        public static Color[,] Glass()
+        public static Color[,] Glass(Func<float, Color> light = null)
         {
             var p = new Color[Width, Height];
             for (int x = 0; x < Width; x++)
@@ -294,7 +296,7 @@ namespace FishAndChill.Editor
                 for (int y = 0; y < WaterBottom + 18; y++)
                 {
                     Color c = Color.clear;
-                    if (y < WaterTop || y >= WaterBottom) c = Opaque(Room(x, y));
+                    if (y < WaterTop || y >= WaterBottom) c = Opaque(light != null ? Room(x, y, light(x)) : Room(x, y));
                     else
                     {
                         float r = Mathf.Repeat(x + y * 0.8f + 60f, 480f);
@@ -311,9 +313,9 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Rayon de lumière oblique, de la surface au fond, qui s'éteint en descendant (glisse lentement en jeu).</summary>
-        public static Color[,] Ray()
+        public static Color[,] Ray(int h = 264)
         {
-            const int w = 168, h = 264;
+            const int w = 168;
             var p = new Color[w, h];
             for (int x = 0; x < w; x++)
             {
