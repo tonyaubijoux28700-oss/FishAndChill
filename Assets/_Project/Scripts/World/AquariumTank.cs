@@ -12,6 +12,8 @@ namespace FishAndChill.World
     /// des trois plans du bassin (<see cref="AquariumMath.PlaneTint"/> : celui du fond est plus sombre et plus bleu).
     /// Les crustacés, reptiles et amphibiens coulent jusqu'au sable, y marchent en bougeant les pattes et s'arrêtent
     /// de temps en temps. Un nouveau venu arrive par la surface.
+    /// Dans une grande vitre (<see cref="AquariumHabitats"/>), chaque espèce reste dans son milieu, à sa hauteur au-dessus
+    /// du relief ; certains dessins sont agrandis, la murène garde son trou, le rémora suit son requin.
     /// </summary>
     public sealed class AquariumTank : MonoBehaviour
     {
@@ -32,6 +34,9 @@ namespace FishAndChill.World
 
         [SerializeField, Tooltip("Couleur de l'eau, vers laquelle tirent les poissons du fond du bassin.")]
         private Color _water = new Color(0.10f, 0.30f, 0.44f);
+
+        [SerializeField, Tooltip("Grande vitre : les milieux et la place de chaque espèce (vide : tout le bassin pour tous).")]
+        private AquariumHabitats _habitats;
 
         private const float TurnSeconds = 0.35f;
         private const float FramesPerSecond = 6f;
@@ -58,6 +63,9 @@ namespace FishAndChill.World
             public Vector2 Position;   // position exacte (le sprite, lui, est calé au pixel)
             public Swimmer Leader;     // banc : la copie suit ce poisson
             public Vector2 Offset;     // place dans le banc, par rapport au premier
+            public AquariumHabitats.Place Place;   // grande vitre : sa place (null dans un bassin ordinaire)
+            public int Rank;           // rang parmi les espèces de son milieu
+            public Vector2 SchoolHalf; // demi-taille du banc, pour que les copies ne s'entassent pas au bord
         }
 
         private readonly Dictionary<string, Swimmer> _swimmers = new Dictionary<string, Swimmer>();
@@ -76,6 +84,9 @@ namespace FishAndChill.World
 
         /// <summary>Eau du bassin, en coordonnées du monde.</summary>
         public Rect WorldArea => SwimArea;
+
+        /// <summary>Grande vitre à plusieurs milieux, presque aussi haute que l'écran.</summary>
+        public bool IsWindow => _habitats != null;
 
         /// <summary>Hauteur du sable sous la zone de nage (ceux du fond y posent les pattes).</summary>
         private const float SandBelowSwimArea = 0.3f;
@@ -139,14 +150,55 @@ namespace FishAndChill.World
                 Swimmer leader = CreateSwimmer(specimen, null, Vector2.zero);
                 _swimmers.Add(specimen.SpeciesId, leader);
                 _residents.Add(specimen);
-                int school = AquariumMath.SchoolSize(leader.Renderer.sprite != null ? leader.Renderer.sprite.bounds.size.x : 1f, leader.OnBottom);
+                Vector2 size = leader.Renderer.sprite != null ? (Vector2)leader.Renderer.sprite.bounds.size : Vector2.one;
+                int school = leader.Place != null ? leader.Place.School : AquariumMath.SchoolSize(size.x, leader.OnBottom);
                 for (int i = 1; i < school; i++)
                 {
-                    var offset = new Vector2(-0.35f * i - Range(0f, 0.25f), Range(-0.35f, 0.35f));
+                    Vector2 offset;
+                    if (leader.Place != null)
+                    {
+                        offset = AquariumMath.SchoolSlot(i, school, size) + new Vector2(Range(-0.12f, 0.12f), Range(-0.08f, 0.08f));
+                        leader.SchoolHalf = Vector2.Max(leader.SchoolHalf, new Vector2(Mathf.Abs(offset.x), Mathf.Abs(offset.y)));
+                    }
+                    else
+                    {
+                        offset = new Vector2(-0.35f * i - Range(0f, 0.25f), Range(-0.35f, 0.35f));
+                    }
+
                     CreateSwimmer(specimen, leader, offset);
                 }
             }
+
+            LinkEscorts();
         }
+
+        /// <summary>Le rémora se colle sous son requin dès que les deux sont là.</summary>
+        private void LinkEscorts()
+        {
+            foreach (Swimmer swimmer in _swimmers.Values)
+            {
+                if (swimmer.Leader != null || swimmer.Place == null || swimmer.Place.Behaviour != TankBehaviour.Escort || swimmer.Place.Host == null
+                    || !_swimmers.TryGetValue(swimmer.Place.Host.Id, out Swimmer host) || host.Renderer.sprite == null || swimmer.Renderer.sprite == null)
+                {
+                    continue;
+                }
+
+                swimmer.Leader = host;
+                swimmer.Offset = new Vector2(0f, -host.Renderer.sprite.bounds.extents.y * 0.62f - swimmer.Renderer.sprite.bounds.extents.y * 0.5f);
+            }
+        }
+
+        /// <summary>Où cette espèce nage : son coin de son milieu dans une grande vitre, tout le bassin sinon.</summary>
+        private Rect HomeOf(Swimmer swimmer, Rect area)
+        {
+            if (swimmer.Place == null || _habitats.Habitats.Count == 0) return area;
+            Vector2 span = _habitats.Habitats[Mathf.Clamp(swimmer.Place.Habitat, 0, _habitats.Habitats.Count - 1)].Span;
+            span = AquariumMath.Territory(span, swimmer.Rank, swimmer.SchoolHalf.x);
+            return new Rect(area.xMin + span.x + swimmer.SchoolHalf.x, area.yMin, Mathf.Max(0.5f, span.y - span.x - swimmer.SchoolHalf.x * 2f), area.height);
+        }
+
+        /// <summary>Hauteur du relief sous ce point (le bas du bassin sans milieux).</summary>
+        private float GroundAt(float worldX, Rect area) => area.yMin + (_habitats != null ? Mathf.Max(0f, _habitats.Ground(worldX - area.xMin)) : 0f);
 
         private Rect SwimArea => _building.WorldRect(_area);
 
@@ -179,11 +231,21 @@ namespace FishAndChill.World
             go.transform.SetParent(transform, false);
             var renderer = go.AddComponent<SpriteRenderer>();
             Sprite[] frames = species.MiniFrames != null && species.MiniFrames.Length > 0 ? species.MiniFrames : new[] { species.MiniSprite };
-            renderer.sprite = frames[0];
-            renderer.sortingOrder = _sortingOrder;
+            AquariumHabitats.Place place = null;
+            Color water = _water;
+            if (_habitats != null)
+            {
+                place = leader != null ? leader.Place : _habitats.PlaceOf(species, frames[0] != null ? frames[0].bounds.size.x : 1f, onBottom);
+                if (place.Frames != null && place.Frames.Length > 0) frames = place.Frames;
+                if (place.Habitat < _habitats.Habitats.Count) water = _habitats.Habitats[place.Habitat].Water;
+                onBottom = place.Behaviour == TankBehaviour.Bottom;
+            }
 
-            int plane = leader != null ? leader.Plane : onBottom ? 2 : _random.Next(3);
-            renderer.color = AquariumMath.PlaneTint(plane, _water);
+            renderer.sprite = frames[0];
+            int plane = leader != null ? leader.Plane : place != null ? place.Plane : onBottom ? 2 : _random.Next(3);
+            // Grande vitre : les plus proches passent devant les plus lointains.
+            renderer.sortingOrder = _sortingOrder + (place != null ? plane - 1 : 0);
+            renderer.color = AquariumMath.PlaneTint(plane, water);
 
             float direction = leader != null ? leader.Direction : _random.NextDouble() < 0.5 ? -1f : 1f;
             var swimmer = new Swimmer
@@ -204,10 +266,15 @@ namespace FishAndChill.World
                 NextBurst = Range(4f, 12f),
                 Leader = leader,
                 Offset = offset,
+                Place = place,
+                Rank = place != null ? _habitats.RankOf(place) : 0,
             };
 
-            float x = leader != null ? leader.Position.x + offset.x : Mathf.Lerp(area.xMin + 1f, area.xMax - 1f, (float)_random.NextDouble());
+            if (place != null) swimmer.TargetDepth = NextDepth(swimmer);
+            Rect home = HomeOf(swimmer, area);
+            float x = leader != null ? leader.Position.x + offset.x : Mathf.Lerp(home.xMin + 1f, home.xMax - 1f, (float)_random.NextDouble());
             swimmer.Position = new Vector2(x, area.yMax);
+            if (place != null && place.Behaviour == TankBehaviour.Hole) swimmer.Position = area.position + place.Spot;
             go.transform.position = swimmer.Position;
             _all.Add(swimmer);
             return swimmer;
@@ -220,12 +287,31 @@ namespace FishAndChill.World
             foreach (Swimmer swimmer in _all)
             {
                 if (swimmer.Leader != null) Follow(swimmer, area, dt);
-                else Swim(swimmer, area, dt);
+                else if (swimmer.Place != null && swimmer.Place.Behaviour == TankBehaviour.Hole) Peek(swimmer, area, dt);
+                else Swim(swimmer, HomeOf(swimmer, area), area, dt);
                 Draw(swimmer, dt);
             }
         }
 
-        private void Swim(Swimmer swimmer, Rect area, float dt)
+        /// <summary>Hauteur de nage suivante : entre celles de l'espèce, ou selon son plan dans un bassin ordinaire.</summary>
+        private float NextDepth(Swimmer swimmer)
+        {
+            float roll = (float)_random.NextDouble();
+            if (swimmer.Place == null) return AquariumMath.DepthInPlane(swimmer.Plane, roll);
+            return swimmer.OnBottom ? 0f : Mathf.Lerp(swimmer.Place.Depth.x, swimmer.Place.Depth.y, roll);
+        }
+
+        /// <summary>La murène respire dans son trou : elle sort un peu la tête, puis la rentre.</summary>
+        private static void Peek(Swimmer swimmer, Rect area, float dt)
+        {
+            swimmer.Phase += dt * 0.8f;
+            swimmer.Clock += dt * 0.35f;
+            swimmer.Direction = swimmer.Facing = 1f;
+            swimmer.TurnTimer = 0f;
+            swimmer.Position = area.position + swimmer.Place.Spot + new Vector2(Mathf.Sin(swimmer.Phase) * 0.09f, 0f);
+        }
+
+        private void Swim(Swimmer swimmer, Rect area, Rect tank, float dt)
         {
             float halfWidth = swimmer.Renderer.sprite != null ? swimmer.Renderer.sprite.bounds.extents.x : 0.5f;
             float halfHeight = swimmer.Renderer.sprite != null ? swimmer.Renderer.sprite.bounds.extents.y : 0.3f;
@@ -273,7 +359,7 @@ namespace FishAndChill.World
                     }
                     else
                     {
-                        swimmer.TargetDepth = AquariumMath.DepthInPlane(swimmer.Plane, (float)_random.NextDouble());
+                        swimmer.TargetDepth = NextDepth(swimmer);
                     }
 
                     position.x = Mathf.Clamp(position.x, area.xMin + halfWidth, area.xMax - halfWidth);
@@ -285,6 +371,14 @@ namespace FishAndChill.World
             swimmer.Phase += dt * (1.5f + swimmer.Speed);
             float yMin = area.yMin + halfHeight - (swimmer.OnBottom ? SandBelowSwimArea : 0f);
             float yMax = area.yMax - halfHeight;
+            if (swimmer.Place != null)
+            {
+                // Au-dessus du relief ; ceux du fond glissent sur le sable, entre la vitre et le relief.
+                float ground = GroundAt(position.x, tank);
+                yMin = swimmer.OnBottom ? Mathf.Lerp(tank.yMin, ground, 0.45f) : ground + halfHeight + swimmer.SchoolHalf.y;
+                yMax = Mathf.Max(yMin, yMax - swimmer.SchoolHalf.y);
+            }
+
             float wobble = swimmer.OnBottom ? 0f : Mathf.Sin(swimmer.Phase) * 0.06f;
             position.y = Mathf.Lerp(yMin, yMax, swimmer.Depth) + wobble;
             swimmer.Position = position;
@@ -296,16 +390,21 @@ namespace FishAndChill.World
         {
             Swimmer leader = swimmer.Leader;
             swimmer.Phase += dt * 2f;
-            var slot = new Vector2(swimmer.Offset.x * leader.Direction, swimmer.Offset.y + Mathf.Sin(swimmer.Phase) * 0.08f);
+            // Grande vitre : le banc garde sa forme, chacun fait demi-tour sur place.
+            float side = swimmer.Place != null ? 1f : leader.Direction;
+            var slot = new Vector2(swimmer.Offset.x * side, swimmer.Offset.y + Mathf.Sin(swimmer.Phase) * 0.08f);
             Vector2 target = leader.Position + slot;
             target.x = Mathf.Clamp(target.x, area.xMin + 0.3f, area.xMax - 0.3f);
             target.y = Mathf.Clamp(target.y, area.yMin + 0.2f, area.yMax - 0.2f);
             Vector2 before = swimmer.Position;
             swimmer.Position = Vector2.Lerp(swimmer.Position, target, 1f - Mathf.Exp(-dt * 3f));
             float dx = swimmer.Position.x - before.x;
-            if (Mathf.Abs(dx) > 0.0005f && Mathf.Sign(dx) != swimmer.Direction)
+            // L'escorte regarde comme son hôte ; les copies d'un banc, là où elles vont.
+            bool escort = swimmer.Place != null && swimmer.Place.Behaviour == TankBehaviour.Escort;
+            float heading = escort ? leader.Direction : Mathf.Abs(dx) > 0.0005f ? Mathf.Sign(dx) : swimmer.Direction;
+            if (heading != swimmer.Direction)
             {
-                swimmer.Direction = Mathf.Sign(dx);
+                swimmer.Direction = heading;
                 swimmer.TurnTimer = TurnSeconds;
             }
 

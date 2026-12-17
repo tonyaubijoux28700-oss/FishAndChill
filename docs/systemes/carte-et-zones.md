@@ -109,10 +109,8 @@
   Ponton des voyages au bout du chemin, vers le sud, dans le lagon. `AtollGenerator` n'est plus utilisé. Vie (`BuildAtollLife`, dessins en volume repris de l'île `Mahana_*` et du récif `Recif_TortueDeMer`) : raies et tortues sous l'eau, bernard-l'ermite, papillons,
   poissons volants, frégate. 14 espèces faites par la table (`Zone` = `Maldives` : chirurgien à poitrine blanche,
   poisson-ange empereur, idole des Maures, baliste titan, thon jaune, murène javanaise, requin-tigre légendaire…).
-  **Salle Maldives** à l'aquarium (6e salle, `AquariumAtollArt`, `AtollTank`, mobilier `AquariumRoomLayout.Atoll`) :
-  plancher de teck avec deux panneaux de verre sur le lagon, murs en rotin, bassin d'océan profond (pâté de corail,
-  raie manta au loin, gorgones, anthias), modèle de dhoni, lanternes en rotin. L'intérieur de l'aquarium fait
-  maintenant 160 cases : `LakeGap` passe à 220, et l'intérieur de la maison est au-dessus de celui de la boutique.
+  **Étage Maldives** à l'aquarium (`AtollTank`) : une grande vitre de 60 cases, du récif au grand bleu (voir
+  `batiments-et-progression.md`). `LakeGap` passe à 220, et l'intérieur de la maison est au-dessus de celui de la boutique.
 - **Côte des Squelettes** (7e zone, région 6, Namibie, **zone qui fait peur**) : plan dessiné `World/SkeletonPlan` (90×64
   cases, testé : Atlantique froid au sud et à l'ouest, longue plage pâle, plaine de graviers du désert, grandes **dunes**
   rouges au nord (solides), **cap rocheux** aux rochers noirs tachés de guano, **lagune salée** derrière la plage, **lit de

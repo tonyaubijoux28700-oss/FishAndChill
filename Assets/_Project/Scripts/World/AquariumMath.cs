@@ -52,5 +52,53 @@ namespace FishAndChill.World
             float byWidth = (tank.width * 0.5f + margin) / Mathf.Max(0.1f, aspect);
             return Mathf.Max(byHeight, byWidth);
         }
+
+        /// <summary>Le milieu d'une espèce absente de la table : le fond et les petits au premier, les géants au dernier.</summary>
+        public static int DefaultHabitat(float lengthUnits, bool onBottom, int habitats)
+        {
+            if (onBottom || habitats <= 1 || lengthUnits < 1.6f) return 0;
+            return lengthUnits > 2.5f ? habitats - 1 : Mathf.Min(1, habitats - 1);
+        }
+
+        /// <summary>Hauteur du fond à <paramref name="x"/> cases, entre deux relevés pris toutes les cases.</summary>
+        public static float GroundAt(float[] heights, float x)
+        {
+            if (heights == null || heights.Length == 0) return 0f;
+            float at = Mathf.Clamp(x, 0f, heights.Length - 1);
+            int i = Mathf.Min((int)at, heights.Length - 1), next = Mathf.Min(i + 1, heights.Length - 1);
+            return Mathf.Lerp(heights[i], heights[next], at - i);
+        }
+
+        /// <summary>
+        /// Place de la copie <paramref name="index"/> dans un banc centré sur le premier poisson (index 0, au milieu) : des
+        /// rangées en quinconce, espacées selon la taille du dessin, pour qu'aucun n'en cache un autre.
+        /// </summary>
+        public static Vector2 SchoolSlot(int index, int count, Vector2 fish)
+        {
+            if (index <= 0 || count <= 1) return Vector2.zero;
+            int rows = count <= 2 ? 1 : count <= 6 ? 2 : 3;
+            int columns = Mathf.CeilToInt(count / (float)rows);
+            int center = (rows / 2) * columns + columns / 2;
+            int cell = index <= center ? index - 1 : index;   // la case du milieu est celle du premier
+            Vector2 At(int c) => new Vector2((c % columns + (c / columns % 2) * 0.45f) * fish.x * 1.1f, c / columns * fish.y * 1.15f);
+            return At(cell) - At(center);
+        }
+
+        /// <summary>
+        /// Le coin d'une espèce dans son milieu (<paramref name="span"/>, en cases) : un peu moins de la moitié, réparti sur
+        /// toute la longueur selon son <paramref name="rank"/>, pour que les espèces ne s'attroupent pas au même endroit.
+        /// <paramref name="schoolHalf"/> : demi-longueur de son banc, qui lui garde la place de nager.
+        /// </summary>
+        public static Vector2 Territory(Vector2 span, int rank, float schoolHalf)
+        {
+            float length = Mathf.Max(0f, span.y - span.x);
+            float width = Mathf.Min(length, Mathf.Max(length * 0.42f, schoolHalf * 2f + 4f));
+            float at = Mathf.Repeat(0.1f + rank * 0.618f, 1f);   // nombre d'or : deux voisins de rang tombent loin l'un de l'autre
+            float start = Mathf.Lerp(span.x, span.y - width, at);
+            return new Vector2(start, start + width);
+        }
+
+        /// <summary>Vue de près d'une grande vitre : on n'en voit qu'un morceau, jamais plus de <paramref name="half"/> cases de demi-hauteur.</summary>
+        public static float WindowCloseUpSize(float fitted, float half = 2.9f) => Mathf.Min(fitted, half);
     }
 }

@@ -38,6 +38,7 @@ namespace FishAndChill.UI
 
         private readonly List<Row> _rows = new List<Row>();
         private GameObject _window;
+        private static readonly Vector2 PromptSpot = new Vector2(0f, 170f);
         private Text _prompt;
         private Text _help;
         private Image _fade;
@@ -72,6 +73,7 @@ namespace FishAndChill.UI
             Busy = IsOpen || Traveling;
             bool canCall = _aquarium != null && _aquarium.PlayerAtElevator >= 0 && !IsOpen && !Traveling && _player != null && !_player.Locked;
             _prompt.gameObject.SetActive(canCall);
+            if (canCall) _prompt.rectTransform.anchoredPosition = _aquarium.AtWindow ? AquariumBuilding.WindowPromptSpot : PromptSpot;
             if (!IsOpen)
             {
                 // Comme le paillasson : marcher vers le bas sur le tapis (le mur de l'ascenseur) l'appelle.
@@ -259,7 +261,7 @@ namespace FishAndChill.UI
             var root = canvasObject.GetComponent<RectTransform>();
 
             _prompt = UiFactory.Label(root, "Invitation", 30, TextAnchor.MiddleCenter, Gold);
-            UiFactory.Place(_prompt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 170f), new Vector2(700f, 44f));
+            UiFactory.Place(_prompt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), PromptSpot, new Vector2(700f, 44f));
             _prompt.text = "Bas ou E : prendre l'ascenseur";
 
             Image window = UiFactory.Sliced(root, "Ascenseur", _skin != null ? _skin.Panel : null, _skin != null ? Color.white : new Color(0.08f, 0.12f, 0.19f));

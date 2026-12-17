@@ -144,6 +144,48 @@ namespace FishAndChill.Editor
             return frames;
         }
 
+        /// <summary>
+        /// Images d'un poisson dans une grande vitre de l'aquarium, à cette échelle du dessin de la fiche (2 = le double,
+        /// contours gardés nets) : le même battement de queue que les miniatures.
+        /// </summary>
+        public static Sprite[] GenerateGiantFrames(string speciesId, float scale)
+        {
+            Color[,] full = PixelArt.Load($"{Folder}/{speciesId}.png");
+            Trim(ref full);
+            int length = Mathf.RoundToInt(full.GetLength(0) * scale);
+            Color[,] giant = scale > 1f ? AquariumPanoramaArt.Double(full) : full;
+            if (giant.GetLength(0) != length) giant = PixelArt.Resize(giant, length);
+            PixelArt.EnsureFolder($"{Folder}/Geants");
+            var frames = new Sprite[MiniFrames];
+            for (int k = 0; k < MiniFrames; k++)
+            {
+                frames[k] = PixelArt.Save($"{Folder}/Geants/{speciesId}_{k}.png", TailBeat(giant, k), MiniPixelsPerUnit, new Vector2(0.5f, 0.5f));
+            }
+
+            return frames;
+        }
+
+        /// <summary>L'avant de la miniature seulement, pour une bête qui sort de son trou ; pivot au bord coupé.</summary>
+        public static Sprite[] GenerateHoleFrames(string speciesId)
+        {
+            PixelArt.EnsureFolder($"{Folder}/Geants");
+            var frames = new Sprite[MiniFrames];
+            for (int k = 0; k < MiniFrames; k++)
+            {
+                Color[,] mini = PixelArt.Load(k == 0 ? $"{Folder}/Mini/{speciesId}.png" : $"{Folder}/Mini/{speciesId}_{k}.png");
+                int w = mini.GetLength(0), h = mini.GetLength(1), half = w / 2;
+                var head = new Color[half, h];
+                for (int x = 0; x < half; x++)
+                {
+                    for (int y = 0; y < h; y++) head[x, y] = mini[w - half + x, y];
+                }
+
+                frames[k] = PixelArt.Save($"{Folder}/Geants/{speciesId}_trou_{k}.png", head, MiniPixelsPerUnit, new Vector2(4f / half, 0.5f));
+            }
+
+            return frames;
+        }
+
         /// <summary>Coupe les bords vides du dessin (la taille visée est celle de la bête, pas de la toile).</summary>
         private static void Trim(ref Color[,] p)
         {

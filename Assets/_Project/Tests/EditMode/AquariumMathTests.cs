@@ -43,5 +43,97 @@ namespace FishAndChill.Tests
             Assert.That(size, Is.EqualTo(2.7f).Within(1e-4f), "demi-hauteur du bassin + marge");
             Assert.That(AquariumMath.CloseUpSize(tank, 1f, 0.5f), Is.GreaterThan(12f), "écran carré : la largeur l'emporte");
         }
+
+        [Test]
+        public void SchoolSlots_NeverOverlap_AndSurroundTheLeader()
+        {
+            var fish = new Vector2(1f, 0.5f);
+            foreach (int count in new[] { 2, 3, 5, 7, 14 })
+            {
+                var slots = new System.Collections.Generic.List<Vector2>();
+                for (int i = 0; i < count; i++) slots.Add(AquariumMath.SchoolSlot(i, count, fish));
+                Assert.That(slots[0], Is.EqualTo(Vector2.zero));
+                for (int a = 0; a < count; a++)
+                {
+                    for (int b = a + 1; b < count; b++)
+                    {
+                        Vector2 d = slots[a] - slots[b];
+                        Assert.That(Mathf.Abs(d.x) >= fish.x || Mathf.Abs(d.y) >= fish.y, $"banc de {count} : {a} et {b} se cachent");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void UnknownSpecies_GetAHabitatFromTheirSize()
+        {
+            Assert.That(AquariumMath.DefaultHabitat(0.8f, false, 3), Is.EqualTo(0), "petit : le récif");
+            Assert.That(AquariumMath.DefaultHabitat(2f, false, 3), Is.EqualTo(1));
+            Assert.That(AquariumMath.DefaultHabitat(3.2f, false, 3), Is.EqualTo(2), "géant : le large");
+            Assert.That(AquariumMath.DefaultHabitat(3.2f, true, 3), Is.EqualTo(0), "bête du fond : sur le sable");
+        }
+
+        [Test]
+        public void Ground_IsReadBetweenTwoPoints()
+        {
+            float[] heights = { 1f, 3f, 0f };
+            Assert.That(AquariumMath.GroundAt(heights, 0.5f), Is.EqualTo(2f).Within(1e-4f));
+            Assert.That(AquariumMath.GroundAt(heights, 9f), Is.EqualTo(0f), "au-delà : le dernier relevé");
+            Assert.That(AquariumMath.GroundAt(new float[0], 4f), Is.EqualTo(0f));
+        }
+
+        [Test]
+        public void HabitatTable_ReadsRows_AndReportsMistakes()
+        {
+            var errors = new System.Collections.Generic.List<string>();
+            var rows = AquariumHabitatTable.Parse("entete\nMaldives;requin;bleu;nage;1;1.5;0.1;0.5;2;\nMaldives;murene;recif;trou;1;;0;0;2;23.06,1.16\nMaldives;x;bleu;vole;1;;0;1;1;", errors);
+            Assert.That(rows.Count, Is.EqualTo(2));
+            Assert.That(rows[0].Size, Is.EqualTo(1.5f));
+            Assert.That(rows[1].Behaviour, Is.EqualTo(TankBehaviour.Hole));
+            Assert.That(AquariumHabitatTable.Pair(rows[1].Detail, out float x, out float y), Is.True);
+            Assert.That(x, Is.EqualTo(23.06f).Within(1e-4f));
+            Assert.That(y, Is.EqualTo(1.16f).Within(1e-4f));
+            Assert.That(errors.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ProjectTable_PlacesEachSpeciesOnce()
+        {
+            var errors = new System.Collections.Generic.List<string>();
+            var rows = AquariumHabitatTable.Parse(System.IO.File.ReadAllText("Assets/_Project/Data/Milieux_Aquarium.csv"), errors);
+            Assert.That(errors, Is.Empty);
+            Assert.That(rows.ConvertAll(r => r.Zone + "/" + r.Species), Is.Unique);
+            Assert.That(rows.FindAll(r => r.Zone == "Maldives").Count, Is.GreaterThanOrEqualTo(27));
+        }
+
+        [Test]
+        public void EachElevatorSpot_IsOnItsOwnFloor()
+        {
+            for (int i = 0; i < AquariumBuilding.Floors.Length; i++)
+            {
+                Rect floor = AquariumBuilding.Floors[i];
+                Assert.That(AquariumBuilding.ElevatorSpots[i].x, Is.InRange(floor.xMin + 1.3f, floor.xMax - 1.3f), $"étage {i}");
+                Assert.That(AquariumBuilding.FloorTopOf(i), Is.LessThan(floor.yMax));
+                if (i > 0) Assert.That(floor.xMin, Is.GreaterThan(AquariumBuilding.Floors[i - 1].xMax), $"étage {i}");
+            }
+        }
+
+        [Test]
+        public void Territories_StayInTheHabitat_AndSpreadOut()
+        {
+            var span = new Vector2(33f, 60f);
+            var centers = new System.Collections.Generic.List<float>();
+            for (int rank = 0; rank < 8; rank++)
+            {
+                Vector2 t = AquariumMath.Territory(span, rank, 2f);
+                Assert.That(t.x, Is.GreaterThanOrEqualTo(span.x - 1e-3f));
+                Assert.That(t.y, Is.LessThanOrEqualTo(span.y + 1e-3f));
+                centers.Add((t.x + t.y) * 0.5f);
+            }
+
+            centers.Sort();
+            for (int i = 1; i < centers.Count; i++) Assert.That(centers[i] - centers[i - 1], Is.InRange(0.5f, 5f), "pas deux espèces au même endroit, pas de grand vide");
+            Assert.That(AquariumMath.Territory(new Vector2(0f, 5f), 3, 9f), Is.EqualTo(new Vector2(0f, 5f)), "banc plus long que le milieu");
+        }
     }
 }

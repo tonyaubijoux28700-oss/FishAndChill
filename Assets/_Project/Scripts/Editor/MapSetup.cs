@@ -3786,12 +3786,10 @@ namespace FishAndChill.Editor
             reefGlassObject.transform.localPosition = new Vector3(reefX, 0f, 0f);
             SetSprite(reefGlassObject, reefGlass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
-            // Salle Maldives, au bout de la salle Grande Barrière.
-            float atollX = AquariumBuilding.AtollRoomX - AquariumBuilding.PassageWidth;
-            Color[,] atollRoomPixels = AquariumAtollArt.AtollRoom();
-            AquariumAmazonArt.CloseLeftPassage(atollRoomPixels);
-            Sprite atollRoom = PixelArt.Save($"{folder}/Aquarium_SalleMaldives.png", VolumeAquariumTankArt.Atoll(atollRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite atollGlass = PixelArt.Save($"{folder}/Aquarium_SalleMaldives_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumAtollArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            // Étage Maldives : une seule grande vitre vue de face, qu'on longe.
+            float atollX = AquariumBuilding.AtollRoomX;
+            Sprite atollRoom = PixelArt.Save($"{folder}/Aquarium_SalleMaldives.png", AquariumPanoramaArt.Atoll(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite atollGlass = PixelArt.Save($"{folder}/Aquarium_SalleMaldives_Vitre.png", AquariumPanoramaArt.Glass(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject atollObject = EnsureObject("Salle Maldives", room.transform);
             atollObject.transform.localPosition = new Vector3(atollX, 0f, 0f);
             SetSprite(atollObject, atollRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3917,11 +3915,17 @@ namespace FishAndChill.Editor
             Furnish("Amazonie", AquariumRoomLayout.Amazon, AquariumBuilding.AmazonRoomX);
             Furnish("Japon", AquariumRoomLayout.Japan, AquariumBuilding.JapanRoomX);
             Furnish("Recif", AquariumRoomLayout.Reef, AquariumBuilding.ReefRoomX);
-            Furnish("Maldives", AquariumRoomLayout.Atoll, AquariumBuilding.AtollRoomX);
             Furnish("Squelettes", AquariumRoomLayout.Skeleton, AquariumBuilding.SkeletonRoomX);
             Furnish("Fjords", AquariumRoomLayout.Fjord, AquariumBuilding.FjordRoomX);
             Furnish("HaLong", AquariumRoomLayout.HaLong, AquariumBuilding.HaLongRoomX);
             Furnish("Banquise", AquariumRoomLayout.Ice, AquariumBuilding.IceRoomX);
+            // L'ancien mobilier de la salle Maldives, remplacée par la grande vitre.
+            for (int i = roomTransform.childCount - 1; i >= 0; i--)
+            {
+                Transform old = roomTransform.GetChild(i);
+                if (old.name.Contains("(Maldives ")) Object.DestroyImmediate(old.gameObject);
+            }
+
             var furnitureSo = new SerializedObject(aquarium);
             SerializedProperty furnitureList = furnitureSo.FindProperty("_furniture");
             furnitureList.arraySize = furniture.Count;
@@ -3950,7 +3954,7 @@ namespace FishAndChill.Editor
             var reefZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/GrandeBarriere.asset");
             BuildTank(room.transform, "Poissons du bassin Grande Barrière", aquarium, reefZone, AquariumBuilding.ReefTank);
             var atollZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/Maldives.asset");
-            BuildTank(room.transform, "Poissons du bassin Maldives", aquarium, atollZone, AquariumBuilding.AtollTank);
+            BuildTank(room.transform, "Poissons du bassin Maldives", aquarium, atollZone, AquariumBuilding.AtollTank, AquariumHabitatSetup.Atoll());
             var skeletonZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/CoteDesSquelettes.asset");
             BuildTank(room.transform, "Poissons du bassin Côte des Squelettes", aquarium, skeletonZone, AquariumBuilding.SkeletonTank);
             var fjordZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/FjordsNorvege.asset");
@@ -3970,7 +3974,7 @@ namespace FishAndChill.Editor
             return aquarium;
         }
 
-        private static void BuildTank(Transform room, string name, AquariumBuilding aquarium, FishingZone zone, Rect area)
+        private static void BuildTank(Transform room, string name, AquariumBuilding aquarium, FishingZone zone, Rect area, AquariumHabitats habitats = null)
         {
             GameObject fishObject = EnsureObject(name, room);
             fishObject.transform.localPosition = Vector3.zero;
@@ -3984,6 +3988,7 @@ namespace FishAndChill.Editor
             tankSo.FindProperty("_building").objectReferenceValue = aquarium;
             tankSo.FindProperty("_zone").objectReferenceValue = zone;
             tankSo.FindProperty("_area").rectValue = area;
+            tankSo.FindProperty("_habitats").objectReferenceValue = habitats;
             tankSo.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -4058,13 +4063,16 @@ namespace FishAndChill.Editor
             BuildLife(room, "Vie du bassin Grande Barrière", aquarium, AquariumBuilding.ReefTank, 47, new[] { (softCoral, 6, false), (reefGrass, 5, true) },
                 bubble, 4, ray, 5, chromis, 3, 12, reefCaustics, new Sprite[0][], new Transform[0]);
 
-            // Maldives : gorgones orange en éventail, herbiers devant, bancs d'anthias orange, reflets bleu vif.
-            Sprite[] seaFan = Frames("Gorgone", 3, f => AquariumLifeArt.Plant(f, 18, 34, 4, new Color(0.96f, 0.52f, 0.24f), new Color(0.74f, 0.32f, 0.14f), new Color(1f, 0.76f, 0.46f), false, 43), bottom);
+            // Maldives, la grande vitre : herbiers et petits anthias sur le récif ; rayons et bulles tout du long.
             Sprite[] atollGrass = Frames("HerbierAtoll", 3, f => AquariumLifeArt.Plant(f, 18, 16, 5, new Color(0.36f, 0.72f, 0.50f), new Color(0.22f, 0.52f, 0.36f), new Color(0.58f, 0.88f, 0.66f), false, 53), bottom);
             Sprite[] orangeAnthias = Frames("Anthias_Maldives", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.98f, 0.52f, 0.30f), new Color(1f, 0.80f, 0.60f), new Color(0.86f, 0.36f, 0.50f)), center);
-            Sprite[] atollCaustics = Frames("Reflets_Maldives", 3, f => AquariumLifeArt.Caustics(f, new Color(0.62f, 0.90f, 1f)), center);
-            BuildLife(room, "Vie du bassin Maldives", aquarium, AquariumBuilding.AtollTank, 59, new[] { (seaFan, 6, false), (atollGrass, 5, true) },
-                bubble, 4, ray, 5, orangeAnthias, 3, 12, atollCaustics, new Sprite[0][], new Transform[0]);
+            Sprite tallRay = PixelArt.Save($"{folder}/Aquarium/Rayon_GrandeVitre.png", AquariumPanoramaArt.Ray(), VolumeCanvas.PixelsPerUnit, center);
+            Rect atollWater = AquariumBuilding.AtollTank;
+            var atollReef = new Rect(atollWater.x, atollWater.y + 0.6f, 19f, atollWater.height - 0.6f);
+            BuildLife(room, "Vie du bassin Maldives", aquarium, atollReef, 59, new[] { (atollGrass, 5, false), (atollGrass, 4, true) },
+                null, 0, null, 0, orangeAnthias, 2, 10, new Sprite[0], new Sprite[0][], new Transform[0]);
+            BuildLife(room, "Lumière du bassin Maldives", aquarium, atollWater, 61, new (Sprite[], int, bool)[0],
+                bubble, 7, tallRay, 8, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
             // Côte des Squelettes : kelp brun qui ondule, algues rouges devant, bancs de pilchards argentés, reflets pâles.
             Sprite[] kelpBrown = Frames("KelpSquelettes", 3, f => AquariumLifeArt.Plant(f, 18, 40, 4, new Color(0.40f, 0.34f, 0.16f), new Color(0.26f, 0.22f, 0.10f), new Color(0.56f, 0.48f, 0.24f), false, 61), bottom);

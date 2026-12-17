@@ -1,0 +1,97 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using FishAndChill.Collection;
+using FishAndChill.Fishing;
+using FishAndChill.World;
+using UnityEditor;
+using UnityEngine;
+
+namespace FishAndChill.Editor
+{
+    /// <summary>
+    /// Crée les milieux des étages de l'aquarium en grande vitre (<see cref="AquariumHabitats"/>) : leurs limites vont avec
+    /// le décor (<see cref="AquariumPanoramaArt"/>), la place de chaque espèce vient de <c>Data/Milieux_Aquarium.csv</c>.
+    /// Dessine aussi les images propres à ces bassins : géants agrandis, murène coupée au bord de son trou.
+    /// </summary>
+    public static class AquariumHabitatSetup
+    {
+        private const string TablePath = "Assets/_Project/Data/Milieux_Aquarium.csv";
+        private const string Folder = "Assets/_Project/Data/Aquarium";
+        private const string ZonesFolder = "Assets/_Project/Data/Zones";
+
+        /// <summary>Les milieux des Maldives : récif, tombant, grand bleu.</summary>
+        public static AquariumHabitats Atoll()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "recif", Span = new Vector2(0.3f, 19.5f), Water = new Color(0.20f, 0.62f, 0.76f) },
+                new AquariumHabitats.Habitat { Id = "tombant", Span = new Vector2(18.5f, 35f), Water = new Color(0.12f, 0.46f, 0.70f) },
+                new AquariumHabitats.Habitat { Id = "bleu", Span = new Vector2(33.5f, 59.7f), Water = new Color(0.05f, 0.28f, 0.54f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaArt.GroundHeight(i);
+            return Build("Maldives", habitats, ground);
+        }
+
+        private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground)
+        {
+            var errors = new List<string>();
+            var fishingZone = AssetDatabase.LoadAssetAtPath<FishingZone>($"{ZonesFolder}/{zone}.asset");
+            var places = new List<AquariumHabitats.Place>();
+            foreach (AquariumHabitatTable.Row row in AquariumHabitatTable.Parse(File.ReadAllText(TablePath, Encoding.UTF8), errors))
+            {
+                if (row.Zone != zone) continue;
+                FishSpecies species = Find(fishingZone, row.Species);
+                int habitat = habitats.FindIndex(h => h.Id == row.Habitat);
+                if (species == null || habitat < 0)
+                {
+                    errors.Add($"{row.Species} : {(species == null ? "espèce" : "milieu")} inconnu");
+                    continue;
+                }
+
+                var place = new AquariumHabitats.Place
+                {
+                    Species = species, Habitat = habitat, Behaviour = row.Behaviour, School = row.School,
+                    Depth = new Vector2(row.Low, row.High), Plane = row.Plane,
+                };
+                if (row.Size > 0f) place.Frames = FishArt.GenerateGiantFrames(row.Species, row.Size);
+                if (row.Behaviour == TankBehaviour.Escort) place.Host = Find(fishingZone, row.Detail);
+                if (row.Behaviour == TankBehaviour.Hole)
+                {
+                    place.Frames = FishArt.GenerateHoleFrames(row.Species);
+                    if (AquariumHabitatTable.Pair(row.Detail, out float x, out float y)) place.Spot = new Vector2(x, y);
+                    else errors.Add($"{row.Species} : position du trou illisible");
+                }
+
+                places.Add(place);
+            }
+
+            foreach (string error in errors) Debug.LogError($"[FishAndChill] Table des milieux de l'aquarium, {error}");
+
+            PixelArt.EnsureFolder(Folder);
+            string path = $"{Folder}/Milieux_{zone}.asset";
+            var asset = AssetDatabase.LoadAssetAtPath<AquariumHabitats>(path);
+            if (asset == null)
+            {
+                asset = ScriptableObject.CreateInstance<AquariumHabitats>();
+                AssetDatabase.CreateAsset(asset, path);
+            }
+
+            asset.Set(habitats, places, ground);
+            EditorUtility.SetDirty(asset);
+            return asset;
+        }
+
+        /// <summary>Une espèce de la zone, par son identifiant.</summary>
+        private static FishSpecies Find(FishingZone zone, string id)
+        {
+            foreach (FishingZone.SpeciesEntry entry in zone.Species)
+            {
+                if (entry.Species != null && entry.Species.Id == id) return entry.Species;
+            }
+
+            return null;
+        }
+    }
+}

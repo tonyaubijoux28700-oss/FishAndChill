@@ -226,7 +226,7 @@ namespace FishAndChill.Editor
             };
         }
 
-        private static void Branching(VolumeCanvas cv, float bx, float by, float h, Color col)
+        internal static void Branching(VolumeCanvas cv, float bx, float by, float h, Color col)
         {
             for (int b = -2; b <= 2; b++)
             {
@@ -239,14 +239,14 @@ namespace FishAndChill.Editor
             }
         }
 
-        private static void Table(VolumeCanvas cv, float tx, float ty, float w, Color col)
+        internal static void Table(VolumeCanvas cv, float tx, float ty, float w, Color col)
         {
             cv.Piece(Capsule(tx, ty, tx, ty - 10f, 3f), Darker(col, 0.8f), 2f);
             cv.Piece((x, y) => Ellipse(tx, ty - 13f, w, 5f)(x, y) && y < ty - 9f, col, 3f,
                 (x, y, c) => ((int)Mathf.Abs(x - tx) % 5 == 0) ? Darker(c, 0.82f) : y < ty - 15f ? Color.Lerp(c, Color.white, 0.2f) : c);
         }
 
-        private static void Sponges(VolumeCanvas cv, float sx, float sy, Color col, float scale = 1f)
+        internal static void Sponges(VolumeCanvas cv, float sx, float sy, Color col, float scale = 1f)
         {
             foreach ((float ox, float h, float r) in new[] { (-7f, 22f, 4.5f), (0f, 32f, 5.5f), (7f, 18f, 4f) })
             {
@@ -255,7 +255,7 @@ namespace FishAndChill.Editor
             }
         }
 
-        private static void Anemone(VolumeCanvas cv, float ax, float ay, Color col, Color? tip = null)
+        internal static void Anemone(VolumeCanvas cv, float ax, float ay, Color col, Color? tip = null)
         {
             cv.Piece(Ellipse(ax, ay - 4f, 9f, 6f), Darker(col, 0.7f), 3f);
             for (int k = 0; k < 11; k++)
@@ -268,7 +268,7 @@ namespace FishAndChill.Editor
             }
         }
 
-        private static void SeaFan(VolumeCanvas cv, float gx, float gy, float r, Color col)
+        internal static void SeaFan(VolumeCanvas cv, float gx, float gy, float r, Color col)
         {
             cv.Piece((x, y) => y < gy - 4f && Ellipse(gx, gy - r, r, r)(x, y) && Mathf.Abs(x - gx) < (gy - y) * 0.9f, col, 1.5f,
                 (x, y, c) =>
@@ -282,11 +282,11 @@ namespace FishAndChill.Editor
             cv.Piece(Capsule(gx, gy, gx, gy - 6f, 2f), Darker(col, 0.7f), 1.5f);
         }
 
-        private static void Brain(VolumeCanvas cv, float bx, float by, float r, Color col) =>
+        internal static void Brain(VolumeCanvas cv, float bx, float by, float r, Color col) =>
             cv.Piece((x, y) => Ellipse(bx, by, r, r * 0.75f)(x, y) && y < by + 2f, col, 6f,
                 (x, y, c) => Mathf.Sin((x - bx) * 0.8f + Mathf.Sin((y - by) * 0.6f) * 2.2f) > 0.45f ? Darker(c, 0.76f) : c);
 
-        private static void Star(VolumeCanvas cv, float sx, float sy, float r, Color col) =>
+        internal static void Star(VolumeCanvas cv, float sx, float sy, float r, Color col) =>
             cv.Piece((x, y) =>
             {
                 float dx = x - sx, dy = (y - sy) * 1.6f;
@@ -594,70 +594,6 @@ namespace FishAndChill.Editor
             Star(cv, 330f, Floor + 4f, 10f, C(0.30f, 0.52f, 0.96f));
             Shell(cv, 560f, C(0.98f, 0.86f, 0.80f));
             Shell(cv, 400f, C(0.96f, 0.76f, 0.70f));
-        });
-
-        /// <summary>Maldives : grand bleu (turquoise en haut, nuit en bas), requin et banc de poissons au loin, sable blanc, pâté de corail, anguilles jardinières.</summary>
-        public static Color[,] Atoll(Color[,] room16) => Compose(room16, cv =>
-        {
-            Color rock = C(0.60f, 0.58f, 0.60f), pinkCrust = C(0.88f, 0.56f, 0.64f), greenCrust = C(0.48f, 0.70f, 0.52f);
-            DrawWater(cv, new Water
-            {
-                Shallow = C(0.42f, 0.86f, 0.92f), Deep = C(0.04f, 0.12f, 0.32f), Far = C(0.06f, 0.18f, 0.38f), Near = C(0.06f, 0.16f, 0.34f), Rays = 0.22f,
-                FarBase = 150f, NearBase = 170f,
-                Backdrop = (x, y, c) =>
-                {
-                    // Au loin, un requin de récif vu de profil (nage vers la gauche) et un banc de petits poissons.
-                    Color shadow = C(0.08f, 0.22f, 0.40f);
-                    float dx = x - 330f, dy = y - 84f;
-                    if (dx > -46f && dx < 40f)
-                    {
-                        float u = (dx + 46f) / 86f;                                    // 0 au museau, 1 à la queue
-                        float half = 8.5f * Mathf.Pow(Mathf.Sin(Mathf.Min(1f, u * 1.15f) * Mathf.PI * 0.92f), 0.8f) + 0.8f;
-                        if (Mathf.Abs(dy - u * 2f) < half) return Color.Lerp(c, shadow, 0.5f);
-                    }
-
-                    if (dx >= 36f && dx < 54f && Mathf.Abs(dy - 2f) < 1.5f + (dx - 36f) * 0.9f && Mathf.Abs(dy - 2f) > (dx - 36f) * 0.35f - 1f) return Color.Lerp(c, shadow, 0.5f);   // queue fourchue
-                    if (dx > -12f && dx < 6f && dy < -6f && dy > -20f + (dx + 12f) * 0.75f && dy > -6f - (6f - dx) * 1.1f) return Color.Lerp(c, shadow, 0.5f);                      // dorsale
-                    if (dx > -16f && dx < -2f && dy > 6f && dy < 6f + (dx + 16f) * 0.7f && dy < 18f) return Color.Lerp(c, shadow, 0.45f);                                          // pectorale
-                    for (int i = 0; i < 14; i++)
-                    {
-                        float fx = 520f + Hash(i, 0, 121) * 120f + Mathf.Sin(i) * 6f, fy = 60f + Hash(i, 1, 122) * 34f;
-                        float fdx = x - fx, fdy = y - fy;
-                        if ((fdx * fdx) / 16f + fdy * fdy / 2.2f < 1f || (fdx > 3f && fdx < 6.5f && Mathf.Abs(fdy) < (fdx - 3f) * 0.7f)) return Color.Lerp(c, shadow, 0.4f);
-                    }
-
-                    return c;
-                },
-            });
-            DrawSand(cv, C(0.96f, 0.94f, 0.86f));
-
-            float Bommie(float x) => Mathf.Min(Peak(x, 560f, 110f, 112f), Peak(x, 650f, 50f, 140f));
-            Massif(cv, Bommie, rock, pinkCrust, greenCrust, 18f);
-            Boulder(cv, 190f, 34f, 22f, rock, pinkCrust, greenCrust);
-
-            Color pink = C(0.98f, 0.52f, 0.64f), orange = C(1f, 0.62f, 0.28f), purple = C(0.66f, 0.44f, 0.88f), yellow = C(1f, 0.84f, 0.36f);
-            Table(cv, 500f, Bommie(500f) + 4f, 28f, C(0.58f, 0.80f, 0.70f));
-            Branching(cv, 548f, Bommie(548f) + 3f, 30f, pink);
-            SeaFan(cv, 598f, Bommie(598f) + 3f, 24f, purple);
-            Anemone(cv, 648f, Bommie(648f) + 3f, C(1f, 0.70f, 0.40f));
-            Sponges(cv, 470f, Floor + 3f, yellow, 0.9f);
-            Brain(cv, 700f, Floor - 1f, 12f, orange);
-            Branching(cv, 190f, 170f, 22f, orange);
-            Brain(cv, 230f, Floor - 1f, 9f, purple);
-
-            // Anguilles jardinières qui sortent du sable.
-            foreach ((float ex, float h, float lean) in new[] { (290f, 34f, 0.2f), (306f, 26f, 0.1f), (322f, 40f, 0.3f), (346f, 22f, 0.05f), (370f, 32f, 0.25f), (392f, 28f, 0.15f) })
-            {
-                float tx = ex + lean * h, ty = Floor - h;
-                cv.Piece(Union(Capsule(ex, Floor + 2f, ex + lean * h * 0.4f, Floor - h * 0.6f, 2f), Capsule(ex + lean * h * 0.4f, Floor - h * 0.6f, tx, ty, 2f)),
-                    C(0.90f, 0.88f, 0.76f), 1.5f, (x, y, c) => Hash(x, y, 94) > 0.8f ? C(0.30f, 0.30f, 0.30f) : c, 0.3f);
-                cv.Piece(Ellipse(tx + 2f, ty, 3f, 2.2f), C(0.92f, 0.90f, 0.80f), 1.5f, (x, y, c) => x == (int)(tx + 3f) && y == (int)ty ? C(0.05f, 0.05f, 0.05f) : c, 0f);
-                cv.Piece(Ellipse(ex, Floor + 3f, 3.5f, 1.4f), C(0.70f, 0.66f, 0.56f), 1f, null, 0f);   // trou
-            }
-
-            Star(cv, 430f, Floor + 4f, 9f, C(0.96f, 0.40f, 0.30f));
-            Shell(cv, 250f, C(0.98f, 0.86f, 0.82f));
-            Shell(cv, 740f, C(0.94f, 0.80f, 0.90f));
         });
 
         /// <summary>Côte des Squelettes : Atlantique froid vert-de-gris, forêt de kelp et proue d'épave au loin, sable gris, ossements de baleine.</summary>

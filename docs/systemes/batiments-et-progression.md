@@ -481,9 +481,9 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   Amazonie (`AquariumAmazonArt` : tomettes, tapis à zigzags, mur de feuilles, bassin d'eau noire couleur thé, racines ;
   `AmazonTank`, plantes épées, cabombas, néons cardinaux), étage 3 = salle Japon (`AquariumJapanArt` : tatamis, shōji,
   branches de cerisier, bassin d'eau de mer aux rochers sombres ; `JapanTank`), étage 4 = Grande Barrière
-  (`AquariumReefArt` : cabane de plage, fresque marine, sable blanc et caillebotis ; `ReefTank`), étage 5 = atoll, … étage 9 = baie d'Ha Long, étage 10 = banquise (`AquariumIceArt` : plancher de bouleau, rondins
+  (`AquariumReefArt` : cabane de plage, fresque marine, sable blanc et caillebotis ; `ReefTank`), étage 5 = Maldives en **grande vitre** (voir plus bas), … étage 9 = baie d'Ha Long, étage 10 = banquise (`AquariumIceArt` : plancher de bouleau, rondins
   blanchis givrés, bassin d'eau glacée sous un plafond de glace ; `IceTank`).
-  Dans la scène, les salles restent côte à côte (intérieur 134×18 cases) mais les passages sont murés
+  Dans la scène, les salles restent côte à côte (intérieur 310 cases de large) mais les passages sont murés
   (`AquariumAmazonArt.CloseLeftPassage`, sols marchables salle par salle) et la caméra est bornée à l'étage courant
   (`InteriorBuilding.CameraRect`). **Ascenseur** à chaque étage, dans le mur du bas qu'on ne voit
   pas : seul un **tapis** contre ce mur l'indique, comme un paillasson (`ElevatorSpots` = milieu du tapis : hall à
@@ -502,8 +502,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   par-dessus un bassin en volume, aux mêmes limites (eau tramée, rayons, lointains propres à la zone, roches en blocs
   arrondis) ; la vitre est l'ancienne, agrandie. Lac : nénuphars vus d'en dessous, souche, élodées, gravier.
   Amazonie : eau thé, racines qui plongent, tronc couché, plantes épées, feuilles mortes. Japon : roches volcaniques,
-  sargasses, lanterne de pierre engloutie. Récif : jardin de coraux, bénitier. Maldives : grand bleu, requin et banc au
-  loin, pâté de corail, anguilles jardinières. Squelettes : forêt de kelp et proue d'épave au loin, cage thoracique de
+  sargasses, lanterne de pierre engloutie. Récif : jardin de coraux, bénitier. Squelettes : forêt de kelp et proue d'épave au loin, cage thoracique de
   baleine, crâne. Fjords : rochers aux algues roses, laminaires en ruban, oursins. Ha Long : pitons de karst verdoyants,
   herbiers, bambous d'eau. Banquise : plafond de glace à stalactites, blocs de glace, galets sombres, laminaires.
   **Chaque salle a son caractère** (`AquariumFloorArt` pour les sols, `AquariumPropArt` pour le mobilier, disposition dans
@@ -512,6 +511,22 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   mousse, feuilles, pirogue, tronc moussu, monsteras et palmiers), Japon en jardin zen (gravier ratissé en cercles autour
   des rochers, pas japonais, engawa devant le bassin, bonsaï, lanternes et bancs de pierre). Les bancs en fer ne
   restent que dans le grand hall (`AquariumBuilding.Benches`).
+  **Étages en grande vitre** (Maldives d'abord, les autres étages suivront un par un, chacun avec son voyage) : une seule vitre
+  vue de face, 60 cases de long et presque toute la hauteur de l'écran, qui défile quand on la longe ; en bas, une
+  bande de parquet (`AquariumBuilding.WindowRoomHeight` 11,25, `WindowFloorTop` 1,5 ; tapis de l'ascenseur au début, pas de
+  mobilier, petite carte cachée par `HidesMinimap`). Maldives : **récif** peu profond, **tombant**, **grand bleu**. Décor, vitre
+  (montants de laiton, reflets, cadre) et rayons : `Editor/AquariumPanoramaArt` (1920×360 px). Chaque espèce reste dans
+  **son milieu** : `World/AquariumHabitats` (asset `Data/Aquarium/Milieux_Maldives`, branché sur `AquariumTank._habitats`),
+  créé par `Editor/AquariumHabitatSetup` depuis **`Data/Milieux_Aquarium.csv`** (une ligne par espèce : milieu, `nage` /
+  `fond` / `trou` / `escorte`, nombre du banc, grandeur, hauteurs basse et haute, plan). « grandeur » vide = la miniature ;
+  sinon échelle du grand dessin (requin-tigre et manta × 2, images dans `Art/Fish/Geants`, contours doublés au Scale2x).
+  On nage au-dessus du relief (hauteurs relevées sur le décor) ; chaque espèce a son coin dans son milieu
+  (`AquariumMath.Territory`) pour ne pas s'attrouper ; les bancs gardent leur forme (`AquariumMath.SchoolSlot`),
+  la murène respire dans son trou, le rémora suit le requin-tigre, la pastenague glisse sur le sable. Une espèce absente de
+  la table va au récif, au tombant ou au large selon sa taille (`AquariumMath.DefaultHabitat`). Ordres : poissons -5 (loin),
+  -4, -3 (près). Vue de près : on voit un morceau de vitre (5,8 cases de haut), les flèches montent et descendent aussi,
+  Échap ou E reviennent. La caméra y cadre juste la salle (`CameraSize`), les aides se mettent à droite du pêcheur
+  (`WindowPromptSpot`).
   **9e étage, baie d'Ha Long** (`AquariumHaLongArt`, `HaLongTank`, mobilier `AquariumRoomLayout.HaLong`) : tomettes de
   terre cuite, mur de panneaux laqués rouges à liserés dorés, bassin d'eau émeraude aux petits pitons calcaires
   verdoyants, sable clair, herbiers et bambous d'eau ; jonque miniature sur son socle, bambous en pot, lanternes de soie.

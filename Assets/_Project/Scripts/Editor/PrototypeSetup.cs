@@ -69,6 +69,9 @@ namespace FishAndChill.Editor
 
             GenerateData(out int speciesCount);
 
+            // Les géants et la murène des grandes vitres de l'aquarium se redessinent avec les poissons.
+            AquariumHabitatSetup.Atoll();
+
             // Une carte par espèce : le catalogue suit la table (le carnet de la scène ouverte donne l'ordre des zones).
             var index = Object.FindAnyObjectByType<UI.FishIndex>(FindObjectsInactive.Include);
             if (index != null) CardSetup.Refresh(index.gameObject);

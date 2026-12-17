@@ -13,6 +13,8 @@ namespace FishAndChill.UI
     /// l'écran en hauteur), Gauche / Droite longent la vitre, la souris ou Espace (poisson suivant) choisissent un
     /// pensionnaire : il est encadré et sa fiche s'affiche en bas (nom, nom savant, rareté, taille, description).
     /// Échap, Bas ou E reviennent. Le pêcheur ne bouge pas pendant ce temps.
+    /// Devant une grande vitre (<see cref="AquariumTank.IsWindow"/>), on n'en voit qu'un morceau : Haut / Bas montent et
+    /// descendent le long du verre, et c'est Échap ou E qui reviennent.
     /// </summary>
     public sealed class AquariumCloseUp : MonoBehaviour
     {
@@ -103,7 +105,8 @@ namespace FishAndChill.UI
             _root.SetActive(_zoom >= 1f);
             if (_zoom < 1f) return;
 
-            if (Pressed(Key.Escape) || Pressed(Key.DownArrow, "s") || InteractInput.PressedThisFrame()
+            bool window = _tank.IsWindow;
+            if (Pressed(Key.Escape) || (!window && Pressed(Key.DownArrow, "s")) || InteractInput.PressedThisFrame()
                 || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame))
             {
                 Leave();
@@ -116,19 +119,29 @@ namespace FishAndChill.UI
             Rect area = _tank.WorldArea;
             float halfView = _view != null ? _view.orthographicSize * _view.aspect : 4f;
             float minX = area.xMin + halfView - 0.4f, maxX = area.xMax - halfView + 0.4f;
+            float climb = 0f;
+            if (window)
+            {
+                climb = (Held(Key.UpArrow, "z", "w") ? 1f : 0f) - (Held(Key.DownArrow, "s") ? 1f : 0f);
+                if (Gamepad.current != null) climb += Gamepad.current.leftStick.y.ReadValue() + (Gamepad.current.dpad.up.isPressed ? 1f : 0f) - (Gamepad.current.dpad.down.isPressed ? 1f : 0f);
+            }
+
             Vector3 p = _pivot.position;
-            if (Mathf.Abs(pan) > 0.1f)
+            if (Mathf.Abs(pan) > 0.1f || Mathf.Abs(climb) > 0.1f)
             {
                 p.x += Mathf.Clamp(pan, -1f, 1f) * PanSpeed * dt;
+                p.y += Mathf.Clamp(climb, -1f, 1f) * PanSpeed * dt;
                 _cycle = -1;
             }
             else if (_cycle >= 0 && _selected != null && _tank.BoundsOf(_selected, out Bounds followed))
             {
                 // Poisson choisi au clavier : la vue le suit en douceur.
                 p.x = Mathf.Lerp(p.x, followed.center.x, 1f - Mathf.Exp(-dt * 3f));
+                if (window) p.y = Mathf.Lerp(p.y, followed.center.y, 1f - Mathf.Exp(-dt * 3f));
             }
 
             p.x = minX <= maxX ? Mathf.Clamp(p.x, minX, maxX) : area.center.x;
+            if (window) p.y = ClampToWindow(p.y, area);
             _pivot.position = p;
 
             // Poisson suivant (Espace), ou celui sous la souris.
@@ -159,6 +172,13 @@ namespace FishAndChill.UI
             ShowSelection();
         }
 
+        /// <summary>Grande vitre : la vue reste sur l'eau, qui peut passer sous les voiles du haut et du bas.</summary>
+        private float ClampToWindow(float y, Rect area)
+        {
+            float low = area.yMin + _closeSize - 0.6f, high = area.yMax - _closeSize + 0.375f;
+            return low <= high ? Mathf.Clamp(y, low, high) : area.center.y;
+        }
+
         private int IndexOf(CaughtFish specimen)
         {
             IReadOnlyList<CaughtFish> residents = _tank.Residents;
@@ -187,11 +207,15 @@ namespace FishAndChill.UI
             Rect area = tank.WorldArea;
             _savedSize = _view.orthographicSize;
             _closeSize = AquariumMath.CloseUpSize(new Rect(area.x, area.y - 0.6f, area.width, area.height + 1.2f), 100f, 0.5f);
+            if (tank.IsWindow) _closeSize = AquariumMath.WindowCloseUpSize(_closeSize);
             if (_pivot == null) _pivot = new GameObject("Vue de près du bassin").transform;
-            _pivot.position = new Vector3(Mathf.Clamp(_player.transform.position.x, area.xMin, area.xMax), area.center.y, 0f);
+            _pivot.position = new Vector3(Mathf.Clamp(_player.transform.position.x, area.xMin, area.xMax),
+                tank.IsWindow ? ClampToWindow(area.yMin, area) : area.center.y, 0f);
             _savedTarget = _camera.Target;
             _camera.Target = _pivot;
-            _camera.SetBoundsOverride(new Rect(area.xMin - 0.6f, area.yMin - 1.4f, area.width + 1.2f, area.height + 2.8f));
+            _camera.SetBoundsOverride(tank.IsWindow
+                ? _building.WorldRect(AquariumBuilding.Floors[_building.CurrentFloor])
+                : new Rect(area.xMin - 0.6f, area.yMin - 1.4f, area.width + 1.2f, area.height + 2.8f), _building.CameraSize);
 
             // Le reste de l'interface (heure, pièces, sac, minimap) se retire : rien ne cache le bassin.
             _hidden.Clear();
@@ -220,7 +244,7 @@ namespace FishAndChill.UI
         {
             if (_view != null) _view.orthographicSize = _savedSize;
             _camera.Target = _savedTarget != null ? _savedTarget : _player.transform;
-            _camera.SetBoundsOverride(_building.WorldRect(AquariumBuilding.Floors[Mathf.Clamp(_building.CurrentFloor, 0, AquariumBuilding.Floors.Length - 1)]));
+            _camera.SetBoundsOverride(_building.WorldRect(AquariumBuilding.Floors[Mathf.Clamp(_building.CurrentFloor, 0, AquariumBuilding.Floors.Length - 1)]), _building.CameraSize);
             _camera.SnapToTarget();
             _player.Locked = false;
             _tank = null;
@@ -242,7 +266,7 @@ namespace FishAndChill.UI
             if (!shown)
             {
                 foreach (Image corner in _corners) corner.gameObject.SetActive(false);
-                _hint.text = "Gauche / Droite : longer la vitre   •   Souris ou Espace : choisir un poisson   •   Échap : revenir";
+                _hint.text = (_tank.IsWindow ? "Flèches : longer la vitre" : "Gauche / Droite : longer la vitre") + "   •   Souris ou Espace : choisir un poisson   •   Échap : revenir";
                 return;
             }
 
@@ -252,7 +276,7 @@ namespace FishAndChill.UI
             _latin.text = $"{species.ScientificName}  •  {species.Kind.DisplayName()}";
             _details.text = $"{species.Rarity.DisplayName()}   •   {_selected.SizeCm:0} cm (de {species.SizeRangeCm.x:0} à {species.SizeRangeCm.y:0} cm)";
             _description.text = species.Description;
-            _hint.text = "Gauche / Droite : longer la vitre   •   Espace : poisson suivant   •   Échap : revenir";
+            _hint.text = (_tank.IsWindow ? "Flèches : longer la vitre" : "Gauche / Droite : longer la vitre") + "   •   Espace : poisson suivant   •   Échap : revenir";
 
             // Les coins dorés autour du poisson choisi.
             _tank.BoundsOf(_selected, out Bounds b);

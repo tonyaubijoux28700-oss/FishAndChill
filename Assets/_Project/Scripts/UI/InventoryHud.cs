@@ -128,6 +128,7 @@ namespace FishAndChill.UI
         private Text _windowTitle;
         private Text _windowHelp;
         private Text _coins;
+        private static readonly Vector2 PromptSpot = new Vector2(0f, 150f);
         private Text _prompt;
         private GameObject _toast;
         private Text _toastText;
@@ -543,8 +544,13 @@ namespace FishAndChill.UI
             {
                 _prompt.gameObject.SetActive(true);
                 _prompt.text = "Haut : regarder de près";
+                // Devant une grande vitre, le pêcheur est tout en bas de l'écran : l'aide se met à côté de lui.
+                _prompt.rectTransform.anchoredPosition = _aquarium != null && _aquarium.AtWindow ? AquariumBuilding.WindowPromptSpot : PromptSpot;
+                return;
             }
-            else if (TreasureDig.Instance != null && TreasureDig.Instance.PlayerCanDig && !IsOpen && _toastTimer <= 0f && CanOpenNow())
+
+            _prompt.rectTransform.anchoredPosition = PromptSpot;
+            if (TreasureDig.Instance != null && TreasureDig.Instance.PlayerCanDig && !IsOpen && _toastTimer <= 0f && CanOpenNow())
             {
                 _prompt.gameObject.SetActive(true);
                 _prompt.text = $"{KeyNames.Of(Key.E, "E")} : creuser";
@@ -761,7 +767,7 @@ namespace FishAndChill.UI
             // Invite de dépôt (futur aquarium).
             _prompt = UiFactory.Label(root, "Invite", 32, TextAnchor.MiddleCenter, Color.white);
             UiFactory.Bold(_prompt);
-            UiFactory.Place(_prompt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0f, 150f), new Vector2(900f, 50f));
+            UiFactory.Place(_prompt.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), PromptSpot, new Vector2(900f, 50f));
             _prompt.gameObject.SetActive(false);
 
             Image toast = UiFactory.Sliced(root, "Résumé", SkinSprite(s => s.Panel), _skin != null ? Color.white : new Color(0.08f, 0.12f, 0.19f));
