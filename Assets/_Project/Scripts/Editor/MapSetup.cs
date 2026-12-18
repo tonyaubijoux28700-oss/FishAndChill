@@ -3795,12 +3795,10 @@ namespace FishAndChill.Editor
             atollGlassObject.transform.localPosition = new Vector3(atollX, 0f, 0f);
             SetSprite(atollGlassObject, atollGlass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
-            // Salle Côte des Squelettes, au bout de la salle Maldives.
-            float skeletonX = AquariumBuilding.SkeletonRoomX - AquariumBuilding.PassageWidth;
-            Color[,] skeletonRoomPixels = AquariumSkeletonArt.SkeletonRoom();
-            AquariumAmazonArt.CloseLeftPassage(skeletonRoomPixels);
-            Sprite skeletonRoom = PixelArt.Save($"{folder}/Aquarium_SalleSquelettes.png", VolumeAquariumTankArt.Skeleton(skeletonRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite skeletonGlass = PixelArt.Save($"{folder}/Aquarium_SalleSquelettes_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumSkeletonArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            // Étage Côte des Squelettes : une grande vitre vue de face, du kelp à l'épave et au large.
+            float skeletonX = AquariumBuilding.SkeletonRoomX;
+            Sprite skeletonRoom = PixelArt.Save($"{folder}/Aquarium_SalleSquelettes.png", AquariumPanoramaSkeletonArt.Skeleton(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite skeletonGlass = PixelArt.Save($"{folder}/Aquarium_SalleSquelettes_Vitre.png", AquariumPanoramaArt.Glass(AquariumPanoramaSkeletonArt.Light), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject skeletonObject = EnsureObject("Salle Côte des Squelettes", room.transform);
             skeletonObject.transform.localPosition = new Vector3(skeletonX, 0f, 0f);
             SetSprite(skeletonObject, skeletonRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3912,7 +3910,6 @@ namespace FishAndChill.Editor
             Furnish("Lac", AquariumRoomLayout.Lake, AquariumBuilding.LakeRoomX);
             Furnish("Japon", AquariumRoomLayout.Japan, AquariumBuilding.JapanRoomX);
             Furnish("Recif", AquariumRoomLayout.Reef, AquariumBuilding.ReefRoomX);
-            Furnish("Squelettes", AquariumRoomLayout.Skeleton, AquariumBuilding.SkeletonRoomX);
             Furnish("Fjords", AquariumRoomLayout.Fjord, AquariumBuilding.FjordRoomX);
             Furnish("HaLong", AquariumRoomLayout.HaLong, AquariumBuilding.HaLongRoomX);
             Furnish("Banquise", AquariumRoomLayout.Ice, AquariumBuilding.IceRoomX);
@@ -3920,7 +3917,7 @@ namespace FishAndChill.Editor
             for (int i = roomTransform.childCount - 1; i >= 0; i--)
             {
                 Transform old = roomTransform.GetChild(i);
-                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ")) Object.DestroyImmediate(old.gameObject);
+                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ")) Object.DestroyImmediate(old.gameObject);
             }
 
             var furnitureSo = new SerializedObject(aquarium);
@@ -3953,7 +3950,7 @@ namespace FishAndChill.Editor
             var atollZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/Maldives.asset");
             BuildTank(room.transform, "Poissons du bassin Maldives", aquarium, atollZone, AquariumBuilding.AtollTank, AquariumHabitatSetup.Atoll());
             var skeletonZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/CoteDesSquelettes.asset");
-            BuildTank(room.transform, "Poissons du bassin Côte des Squelettes", aquarium, skeletonZone, AquariumBuilding.SkeletonTank);
+            BuildTank(room.transform, "Poissons du bassin Côte des Squelettes", aquarium, skeletonZone, AquariumBuilding.SkeletonTank, AquariumHabitatSetup.Skeleton());
             var fjordZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/FjordsNorvege.asset");
             BuildTank(room.transform, "Poissons du bassin des fjords", aquarium, fjordZone, AquariumBuilding.FjordTank);
             var haLongZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/BaieHaLong.asset");
@@ -4038,7 +4035,7 @@ namespace FishAndChill.Editor
 
             // Amazonie, la grande vitre : cabombas qui ondulent dans le ruisseau ; rayons et bulles tout du long, sous la surface.
             Sprite[] cabomba = Frames("Cabomba", 3, f => AquariumLifeArt.Plant(f, 16, 26, 4, new Color(0.40f, 0.60f, 0.20f), new Color(0.26f, 0.42f, 0.12f), new Color(0.60f, 0.76f, 0.30f), false, 19), bottom);
-            Sprite shortRay = PixelArt.Save($"{folder}/Aquarium/Rayon_Amazonie.png", AquariumPanoramaArt.Ray(192), VolumeCanvas.PixelsPerUnit, center);
+            Sprite shortRay = PixelArt.Save($"{folder}/Aquarium/Rayon_SousSurface.png", AquariumPanoramaArt.Ray(192), VolumeCanvas.PixelsPerUnit, center);
             Rect amazonWater = AquariumBuilding.AmazonTank;
             amazonWater.height = AquariumPanoramaAmazonArt.SurfaceHeight;
             var stream = new Rect(amazonWater.x + 3.4f, amazonWater.y + 0.6f, 16f, amazonWater.height - 0.6f);
@@ -4077,10 +4074,13 @@ namespace FishAndChill.Editor
             // Côte des Squelettes : kelp brun qui ondule, algues rouges devant, bancs de pilchards argentés, reflets pâles.
             Sprite[] kelpBrown = Frames("KelpSquelettes", 3, f => AquariumLifeArt.Plant(f, 18, 40, 4, new Color(0.40f, 0.34f, 0.16f), new Color(0.26f, 0.22f, 0.10f), new Color(0.56f, 0.48f, 0.24f), false, 61), bottom);
             Sprite[] redWeed = Frames("AlgueRougeSquelettes", 3, f => AquariumLifeArt.Plant(f, 18, 14, 5, new Color(0.52f, 0.20f, 0.18f), new Color(0.34f, 0.12f, 0.12f), new Color(0.70f, 0.32f, 0.28f), false, 67), bottom);
-            Sprite[] pilchards = Frames("Pilchards_Squelettes", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.62f, 0.70f, 0.76f), new Color(0.88f, 0.92f, 0.94f), new Color(0.30f, 0.40f, 0.48f)), center);
-            Sprite[] paleCaustics = Frames("Reflets_Squelettes", 3, f => AquariumLifeArt.Caustics(f, new Color(0.62f, 0.70f, 0.68f)), center);
-            BuildLife(room, "Vie du bassin Côte des Squelettes", aquarium, AquariumBuilding.SkeletonTank, 71, new[] { (kelpBrown, 6, false), (redWeed, 5, true) },
-                bubble, 3, ray, 2, pilchards, 4, 14, paleCaustics, new Sprite[0][], new Transform[0]);
+            Rect skeletonWater = AquariumBuilding.SkeletonTank;
+            skeletonWater.height = AquariumPanoramaSkeletonArt.SurfaceHeight;
+            var kelpForest = new Rect(skeletonWater.x + 5f, skeletonWater.y + 0.4f, 14.5f, skeletonWater.height - 0.4f);
+            BuildLife(room, "Vie du bassin Côte des Squelettes", aquarium, kelpForest, 71, new[] { (redWeed, 4, false), (redWeed, 3, true) },
+                null, 0, null, 0, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
+            BuildLife(room, "Lumière du bassin Côte des Squelettes", aquarium, skeletonWater, 73, new (Sprite[], int, bool)[0],
+                bubble, 5, shortRay, 6, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
             Sprite[] herring = Frames("Harengs_Fjords", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.56f, 0.66f, 0.76f), new Color(0.90f, 0.94f, 0.96f), new Color(0.24f, 0.36f, 0.48f)), center);
             Sprite[] coldCaustics = Frames("Reflets_Fjords", 3, f => AquariumLifeArt.Caustics(f, new Color(0.56f, 0.70f, 0.76f)), center);
             BuildLife(room, "Vie du bassin des fjords", aquarium, AquariumBuilding.FjordTank, 83, new[] { (kelpBrown, 7, false), (redWeed, 4, true) },

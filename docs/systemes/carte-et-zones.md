@@ -123,9 +123,8 @@
   brumeux (brouillard 45 %, orages). Vie (`BuildSkeletonLife`, dessins en volume `VolumeSkeletonLifeArt` → `Art/Ambient/Squelettes_*`) : otaries sur la plage et sous l'eau,
   vautours, pas de papillons. 14 espèces faites par la table (`Zone` = `CoteDesSquelettes` : chinchard et pilchard du
   Cap, galjoen, tassergal, thyrsite, courbine du Benguela, merlu du Cap, poisson-sabre, baudroie, requin plat-nez, requin
-  cuivre, grand requin blanc légendaire…). **Salle Côte des Squelettes** à l'aquarium (7e étage, `AquariumSkeletonArt`,
-  `SkeletonTank`, mobilier `AquariumRoomLayout.Skeleton`) : cale de cargo, tôles rivetées, bassin froid au kelp et à
-  l'épave, barre à roue, scaphandre, lanternes de navire. **L'intérieur de l'aquarium est 40 cases sous l'île**
+  cuivre, grand requin blanc légendaire…). **Étage Côte des Squelettes** à l'aquarium (7e étage, `SkeletonTank`) : une grande
+  vitre de 60 cases, de la forêt de kelp à l'épave et au large (voir Aquarium). **L'intérieur de l'aquarium est 40 cases sous l'île**
   (`bounds.yMin - 40`) : sa rangée de salles s'allonge à chaque zone sans déborder sur le lac (ne pas décaler `LakeGap` :
   des positions dans le monde peuvent être sauvegardées).
 - **Fjords de Norvège** (8e zone, région 7) : plan dessiné `World/FjordPlan` (90×64 cases, testé : un long **fjord**

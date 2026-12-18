@@ -50,16 +50,6 @@ namespace FishAndChill.Editor
             new Prop("Bouée", AquariumPropArt.Lifebuoy, 22.6f, 8.2f, 0.6f, 0.4f),
         };
 
-        /// <summary>Salle Côte des Squelettes : barre à roue devant le bassin, scaphandre, lanternes de navire, bouée.</summary>
-        public static readonly Prop[] Skeleton =
-        {
-            new Prop("Barre à roue", AquariumSkeletonArt.ShipWheel, 6f, 8.2f, 1.6f, 0.5f),
-            new Prop("Scaphandre", AquariumSkeletonArt.DivingHelmet, 18f, 8.2f, 1.6f, 0.5f),
-            new Prop("Lanterne de navire", AquariumSkeletonArt.ShipLantern, 1.3f, 8.4f, 0.5f, 0.3f),
-            new Prop("Lanterne de navire", AquariumSkeletonArt.ShipLantern, 22.7f, 8.4f, 0.5f, 0.3f),
-            new Prop("Bouée", AquariumPropArt.Lifebuoy, 2.2f, 1.2f, 0.6f, 0.4f),
-        };
-
         /// <summary>Salle de la baie d'Ha Long : jonque miniature et bambous en pot devant le bassin, lanternes de soie.</summary>
         public static readonly Prop[] HaLong =
         {

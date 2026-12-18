@@ -501,7 +501,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   par-dessus un bassin en volume, aux mêmes limites (eau tramée, rayons, lointains propres à la zone, roches en blocs
   arrondis) ; la vitre est l'ancienne, agrandie. Lac : nénuphars vus d'en dessous, souche, élodées, gravier.
   Japon : roches volcaniques,
-  sargasses, lanterne de pierre engloutie. Récif : jardin de coraux, bénitier. Squelettes : forêt de kelp et proue d'épave au loin, cage thoracique de
+  sargasses, lanterne de pierre engloutie. Récif : jardin de coraux, bénitier. Squelettes (ancien bassin, avant la grande vitre) : forêt de kelp et proue d'épave au loin, cage thoracique de
   baleine, crâne. Fjords : rochers aux algues roses, laminaires en ruban, oursins. Ha Long : pitons de karst verdoyants,
   herbiers, bambous d'eau. Banquise : plafond de glace à stalactites, blocs de glace, galets sombres, laminaires.
   **Chaque salle a son caractère** (`AquariumFloorArt` pour les sols, `AquariumPropArt` pour le mobilier, disposition dans
@@ -509,7 +509,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   vannerie, tapis rond tressé, barque exposée, bancs en rondins, sapins en pot), Japon en jardin zen (gravier ratissé en cercles autour
   des rochers, pas japonais, engawa devant le bassin, bonsaï, lanternes et bancs de pierre). Les bancs en fer ne
   restent que dans le grand hall (`AquariumBuilding.Benches`).
-  **Étages en grande vitre** (Maldives et Amazonie, les autres étages suivront un par un, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
+  **Étages en grande vitre** (Maldives, Amazonie et Côte des Squelettes, les autres étages suivront un par un, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
   vue de face, 60 cases de long et presque toute la hauteur de l'écran, qui défile quand on la longe ; en bas, une
   bande de parquet (`AquariumBuilding.WindowRoomHeight` 11,25, `WindowFloorTop` 1,5 ; tapis de l'ascenseur au début, pas de
   mobilier, petite carte cachée par `HidesMinimap`). Maldives : **récif** peu profond, **tombant**, **grand bleu**. Décor, vitre
@@ -532,6 +532,11 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   les quatre-yeux, tous sur la même ligne, `AquariumMath.LineSlot`) et `pose` (le pléco sur son tronc, « x,y » dans
   `detail`) ; `nage` et `fond` acceptent un coin « début,fin » dans `detail` (en cases depuis le bord gauche) : la raie motoro
   sur son banc, les géants et la forêt répartis pour ne pas s'entasser ; vide, le coin vient de `Territory`.
+  **Côte des Squelettes** (`Editor/AquariumPanoramaSkeletonArt`, `AquariumHabitatSetup.Skeleton`, asset
+  `Milieux_CoteDesSquelettes`) : plage qui descend dans l'eau, **forêt de kelp** du Cap sur des rochers aux moules et
+  oursins, **épave** d'un cargo rouillé posé sur le sable, cassé à l'arrière (passerelle, cheminée, hublots, mât qui sort
+  dans la brume ; la lingue dans le trou de la coque, `HoleSpot`), **large** bleu sombre avec un squelette de baleine sur
+  le fond ; au-dessus de l'eau, brume, dunes roses et mouettes. Rayon commun aux vitres à surface : `Rayon_SousSurface`.
   **9e étage, baie d'Ha Long** (`AquariumHaLongArt`, `HaLongTank`, mobilier `AquariumRoomLayout.HaLong`) : tomettes de
   terre cuite, mur de panneaux laqués rouges à liserés dorés, bassin d'eau émeraude aux petits pitons calcaires
   verdoyants, sable clair, herbiers et bambous d'eau ; jonque miniature sur son socle, bambous en pot, lanternes de soie.

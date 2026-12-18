@@ -17,7 +17,7 @@ namespace FishAndChill.World
     /// - la salle Japon (24×18 cases) : jardin zen, shōji, bassin d'eau de mer aux rochers et algues ;
     /// - la salle Grande Barrière (24×18 cases) : cabane de plage, fresque marine, bassin de coraux ;
     /// - l'étage Maldives (60×11,25 cases) : une seule grande vitre vue de face, du récif au grand bleu, qu'on longe ;
-    /// - la salle Côte des Squelettes (24×18 cases), ensuite : cale de cargo, hublots sur la brume, bassin froid et kelp.
+    /// - l'étage Côte des Squelettes (60×11,25 cases) : une grande vitre vue de face, du kelp à l'épave et au large, qu'on longe ;
     /// - la salle des fjords de Norvège (24×18 cases), au bout : cabane de pêcheur en rondins, bassin d'eau froide aux laminaires.
     /// - la salle de la banquise (24×18 cases), tout au bout : plancher de bouleau, bassin d'eau glacée sous un plafond de glace.
     /// Chaque bassin montre les espèces de sa zone. Devant l'un ou l'autre, E dépose le sac : chaque nouvelle espèce entre,
@@ -37,7 +37,7 @@ namespace FishAndChill.World
         public const float ReefRoomX = JapanRoomX + JapanRoomWidth + PassageWidth;
         public const float AtollRoomWidth = 60f;
         public const float AtollRoomX = ReefRoomX + ReefRoomWidth + PassageWidth;
-        public const float SkeletonRoomWidth = 24f;
+        public const float SkeletonRoomWidth = 60f;
         public const float SkeletonRoomX = AtollRoomX + AtollRoomWidth + PassageWidth;
         public const float FjordRoomWidth = 24f;
         public const float FjordRoomX = SkeletonRoomX + SkeletonRoomWidth + PassageWidth;
@@ -48,7 +48,7 @@ namespace FishAndChill.World
         public const float InteriorWidth = IceRoomX + IceRoomWidth;
         public const float InteriorHeight = 18f;
 
-        /// <summary>Les étages en grande vitre (Amazonie, Maldives) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
+        /// <summary>Les étages en grande vitre (Amazonie, Maldives, Côte des Squelettes) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
         public const float WindowRoomHeight = 11.25f;
         public const float WindowFloorTop = 1.5f;
 
@@ -66,7 +66,7 @@ namespace FishAndChill.World
         public static readonly Rect JapanTank = new Rect(JapanRoomX + 2.4f, 12.4f, JapanRoomWidth - 4.8f, 4.4f);
         public static readonly Rect ReefTank = new Rect(ReefRoomX + 2.4f, 12.4f, ReefRoomWidth - 4.8f, 4.4f);
         public static readonly Rect AtollTank = new Rect(AtollRoomX, 2.25f, AtollRoomWidth, 8.625f);
-        public static readonly Rect SkeletonTank = new Rect(SkeletonRoomX + 2.4f, 12.4f, SkeletonRoomWidth - 4.8f, 4.4f);
+        public static readonly Rect SkeletonTank = new Rect(SkeletonRoomX, 2.25f, SkeletonRoomWidth, 8.625f);
         public static readonly Rect FjordTank = new Rect(FjordRoomX + 2.4f, 12.4f, FjordRoomWidth - 4.8f, 4.4f);
         public static readonly Rect HaLongTank = new Rect(HaLongRoomX + 2.4f, 12.4f, HaLongRoomWidth - 4.8f, 4.4f);
         public static readonly Rect IceTank = new Rect(IceRoomX + 2.4f, 12.4f, IceRoomWidth - 4.8f, 4.4f);
@@ -83,7 +83,7 @@ namespace FishAndChill.World
             new Rect(JapanRoomX, 0f, JapanRoomWidth, InteriorHeight),
             new Rect(ReefRoomX, 0f, ReefRoomWidth, InteriorHeight),
             new Rect(AtollRoomX, 0f, AtollRoomWidth, WindowRoomHeight),
-            new Rect(SkeletonRoomX, 0f, SkeletonRoomWidth, InteriorHeight),
+            new Rect(SkeletonRoomX, 0f, SkeletonRoomWidth, WindowRoomHeight),
             new Rect(FjordRoomX, 0f, FjordRoomWidth, InteriorHeight),
             new Rect(HaLongRoomX, 0f, HaLongRoomWidth, InteriorHeight),
             new Rect(IceRoomX, 0f, IceRoomWidth, InteriorHeight),
@@ -101,7 +101,7 @@ namespace FishAndChill.World
             new Vector2(JapanRoomX + JapanRoomWidth * 0.5f, 0f),
             new Vector2(ReefRoomX + ReefRoomWidth * 0.5f, 0f),
             new Vector2(AtollRoomX + 6.5f, 0f),      // au début du voyage, côté récif (et pas sous les icônes du sac)
-            new Vector2(SkeletonRoomX + SkeletonRoomWidth * 0.5f, 0f),
+            new Vector2(SkeletonRoomX + 6.5f, 0f),   // côté plage
             new Vector2(FjordRoomX + FjordRoomWidth * 0.5f, 0f),
             new Vector2(HaLongRoomX + HaLongRoomWidth * 0.5f, 0f),
             new Vector2(IceRoomX + IceRoomWidth * 0.5f, 0f),

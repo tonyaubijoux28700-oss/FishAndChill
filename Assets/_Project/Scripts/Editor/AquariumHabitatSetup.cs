@@ -48,6 +48,20 @@ namespace FishAndChill.Editor
             return Build("FleuveAmazone", habitats, ground, AquariumPanoramaAmazonArt.SurfaceHeight);
         }
 
+        /// <summary>Les milieux de la Côte des Squelettes : forêt de kelp, épave, large ; la surface se voit.</summary>
+        public static AquariumHabitats Skeleton()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "kelp", Span = new Vector2(4.7f, 19.8f), Water = AquariumPanoramaSkeletonArt.WaterTint(300f) },
+                new AquariumHabitats.Habitat { Id = "epave", Span = new Vector2(19.8f, 40f), Water = AquariumPanoramaSkeletonArt.WaterTint(950f) },
+                new AquariumHabitats.Habitat { Id = "large", Span = new Vector2(40f, 59.7f), Water = AquariumPanoramaSkeletonArt.WaterTint(1600f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaSkeletonArt.GroundHeight(i);
+            return Build("CoteDesSquelettes", habitats, ground, AquariumPanoramaSkeletonArt.SurfaceHeight);
+        }
+
         private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground, float surface)
         {
             var errors = new List<string>();
