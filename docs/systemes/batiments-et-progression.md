@@ -478,8 +478,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   amphore ; colonnes à appliques, sol de marbre aux joints dorés et reflets du bassin, allée noire à vague dorée,
   médaillon au poisson d'or, une colonne à méduses, bancs en fer forgé), étage 1 = salle du lac
   (`AquariumLifeArt.LakeRoom` : lambris, parquet, tapis, bassin d'eau douce aux galets avec souche), étage 2 =
-  Amazonie en **grande vitre** (voir plus bas ; `AmazonTank`), étage 3 = salle Japon (`AquariumJapanArt` : tatamis, shōji,
-  branches de cerisier, bassin d'eau de mer aux rochers sombres ; `JapanTank`), étage 4 = Grande Barrière
+  Amazonie en **grande vitre** (voir plus bas ; `AmazonTank`), étage 3 = Japon en **grande vitre** (`JapanTank`), étage 4 = Grande Barrière
   (`AquariumReefArt` : cabane de plage, fresque marine, sable blanc et caillebotis ; `ReefTank`), étage 5 = Maldives en **grande vitre** (voir plus bas), … étage 9 = baie d'Ha Long, étage 10 = Banquise en grande vitre.
   Dans la scène, les salles restent côte à côte (intérieur 346 cases de large) mais les passages sont murés
   (`AquariumAmazonArt.CloseLeftPassage`, sols marchables salle par salle) et la caméra est bornée à l'étage courant
@@ -505,10 +504,9 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   herbiers, bambous d'eau. Banquise : plafond de glace à stalactites, blocs de glace, galets sombres, laminaires.
   **Chaque salle a son caractère** (`AquariumFloorArt` pour les sols, `AquariumPropArt` pour le mobilier, disposition dans
   `AquariumRoomLayout`, posé par `MapSetup` et rendu solide par `AquariumBuilding._furniture`) : lac en chalet (parquet en
-  vannerie, tapis rond tressé, barque exposée, bancs en rondins, sapins en pot), Japon en jardin zen (gravier ratissé en cercles autour
-  des rochers, pas japonais, engawa devant le bassin, bonsaï, lanternes et bancs de pierre). Les bancs en fer ne
+  vannerie, tapis rond tressé, barque exposée, bancs en rondins, sapins en pot). Les bancs en fer ne
   restent que dans le grand hall (`AquariumBuilding.Benches`).
-  **Étages en grande vitre** (Maldives, Amazonie, Côte des Squelettes et Banquise, les autres étages suivront un par un, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
+  **Étages en grande vitre** (Maldives, Amazonie, Japon, Côte des Squelettes et Banquise, les autres étages suivront un par un, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
   vue de face, 60 cases de long, qui défile quand on la longe. **On n'y voit que l'eau, jamais le ciel** : chaque décor se
   dessine en entier puis `AquariumPanoramaArt.Frame` coupe ses 60 px du haut (`Lift`) ; la vitre fait 6,75 cases d'eau
   (`WindowWater`) au-dessus d'un sol de 4,125 cases (`WindowBase` : rebord puis parquet où l'on se déplace librement,
@@ -544,6 +542,12 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   d'où tombe la lumière, laminaires, étoiles de mer, concombres de mer et ophiures ; **grand fond** sous la quille
   turquoise d'un iceberg. **Pas trop chargé** : bancs de 5 au plus (sauf les néons, 7, et les fusiliers, 6), un banc par
   espèce ; c'est la règle pour les étages suivants aussi.
+  **Japon** (`Editor/AquariumPanoramaJapanArt`, `AquariumHabitatSetup.Japan`, asset `Milieux_BaieJaponaise`) : le
+  **bassin d'un jardin** (galets, lanterne de pierre allumée, dessous des nénuphars ; koïs, poissons rouges, ranchu,
+  anguille) fermé par un mur de pierres sèches, la **côte rocheuse** (kombu, oursins, torii vermillon planté dans l'eau,
+  la murène dans le trou du gros rocher, `HoleSpot`), le **large** (thon rouge, bonites, sérioles, balaous) et les
+  **abysses** au bout (falaise noire, calmars lucioles qui brillent ; poisson-ruban, requin-lutin, béryx, poissons-pommes
+  de pin), pour que le bout de la vitre ne soit pas vide.
   **9e étage, baie d'Ha Long** (`AquariumHaLongArt`, `HaLongTank`, mobilier `AquariumRoomLayout.HaLong`) : tomettes de
   terre cuite, mur de panneaux laqués rouges à liserés dorés, bassin d'eau émeraude aux petits pitons calcaires
   verdoyants, sable clair, herbiers et bambous d'eau ; jonque miniature sur son socle, bambous en pot, lanternes de soie.

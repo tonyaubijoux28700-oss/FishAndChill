@@ -443,51 +443,6 @@ namespace FishAndChill.Editor
             }
         });
 
-        /// <summary>Japon : mer bleu profond, sable gris semé de noir, rochers volcaniques poreux, sargasses brunes, lanterne de pierre engloutie.</summary>
-        public static Color[,] Japan(Color[,] room16) => Compose(room16, cv =>
-        {
-            Color basalt = C(0.30f, 0.30f, 0.34f), coralline = C(0.70f, 0.42f, 0.58f), algae = C(0.40f, 0.52f, 0.30f);
-            DrawWater(cv, new Water
-            {
-                Shallow = C(0.40f, 0.66f, 0.82f), Deep = C(0.06f, 0.18f, 0.36f), Far = C(0.10f, 0.24f, 0.42f), Near = C(0.08f, 0.18f, 0.32f),
-            });
-            DrawSand(cv, C(0.62f, 0.62f, 0.62f), false, C(0.18f, 0.18f, 0.20f));
-
-            Massif(cv, x => Mathf.Min(Peak(x, 180f, 72f, 100f), Peak(x, 250f, 40f, 146f)), basalt, coralline, algae, 18f, C(0.42f, 0.38f, 0.40f), C(0.22f, 0.24f, 0.30f), true);
-            Massif(cv, x => Peak(x, 690f, 96f, 110f), basalt, coralline, algae, 18f, C(0.42f, 0.38f, 0.40f), C(0.22f, 0.24f, 0.30f), true,
-                Ellipse(700f, Floor + 2f, 22f, 26f));
-            Boulder(cv, 420f, 22f, 16f, basalt, coralline, algae, 12f, true);
-
-            // Sargasses : tiges brunes, petits flotteurs ronds, feuilles.
-            Color sarg = C(0.60f, 0.46f, 0.18f);
-            foreach ((float sx, float h) in new[] { (140f, 80f), (300f, 70f), (560f, 90f), (610f, 64f), (760f, 76f) })
-            {
-                Kelp(cv, sx, h, sarg, 7f, 1.4f);
-                for (int k = 1; k < 6; k++)
-                {
-                    float by = Floor - h * k / 6f, bx = sx + Mathf.Sin(k * 1.7f + sx) * 9f;
-                    cv.Piece(Ellipse(bx, by, 2.4f, 2.4f), C(0.76f, 0.62f, 0.26f), 1.5f, null, 0.2f);
-                }
-            }
-
-            // Lanterne de pierre engloutie, un peu penchée dans le sable.
-            Color stone = C(0.64f, 0.64f, 0.60f);
-            Func<int, int, Color, Color> lichen = (x, y, c) => Hash(x / 2, y / 2, 91) > 0.86f ? C(0.48f, 0.56f, 0.40f) : Hash(x, y, 92) > 0.95f ? Darker(c, 0.75f) : c;
-            cv.Piece(Box(470, Floor - 8f, 510, Floor + 4f), stone, 3f, lichen);
-            cv.Piece(Box(482, Floor - 34f, 498, Floor - 8f), stone, 3f, lichen);
-            cv.Piece(Box(468, Floor - 40f, 512, Floor - 33f), stone, 3f, lichen);
-            cv.Piece(Box(474, Floor - 58f, 506, Floor - 40f), stone, 3f, (x, y, c) => x > 484 && x < 496 && y > Floor - 54f && y < Floor - 44f ? C(0.10f, 0.14f, 0.22f) : lichen(x, y, c));
-            cv.Piece((x, y) => y > Floor - 72f && y < Floor - 57f && Mathf.Abs(x - 490f) < 30f - (Floor - 57f - y) * 1.6f, stone, 3f, lichen);
-            cv.Piece(Ellipse(490f, Floor - 74f, 4f, 4f), stone, 2f, lichen);
-
-            Urchin(cv, 380f, Floor + 3f, C(0.20f, 0.12f, 0.24f));
-            Urchin(cv, 586f, Floor + 3f, C(0.20f, 0.12f, 0.24f), 0.8f);
-            Star(cv, 540f, Floor + 4f, 10f, C(0.92f, 0.46f, 0.22f));
-            Anemone(cv, 690f, 114f, C(0.92f, 0.70f, 0.40f));
-            Shell(cv, 446f, C(0.92f, 0.86f, 0.80f));
-            Shell(cv, 620f, C(0.86f, 0.72f, 0.66f));
-        });
-
         /// <summary>Grande Barrière : turquoise lumineux, sable blanc, jardin de coraux serré, bénitier géant, anémone.</summary>
         public static Color[,] Reef(Color[,] room16) => Compose(room16, cv =>
         {

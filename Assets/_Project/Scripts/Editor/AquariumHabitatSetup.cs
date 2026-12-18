@@ -76,6 +76,21 @@ namespace FishAndChill.Editor
             return Build("Banquise", habitats, ground, AquariumPanoramaIceArt.SurfaceHeight);
         }
 
+        /// <summary>Les milieux du Japon : bassin du jardin, côte rocheuse au torii, large, abysses.</summary>
+        public static AquariumHabitats Japan()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "jardin", Span = new Vector2(0.4f, 11.8f), Water = AquariumPanoramaJapanArt.WaterTint(200f) },
+                new AquariumHabitats.Habitat { Id = "cote", Span = new Vector2(13.4f, 36f), Water = AquariumPanoramaJapanArt.WaterTint(800f) },
+                new AquariumHabitats.Habitat { Id = "large", Span = new Vector2(36f, 45.5f), Water = AquariumPanoramaJapanArt.WaterTint(1300f) },
+                new AquariumHabitats.Habitat { Id = "abysses", Span = new Vector2(45.5f, 56.5f), Water = AquariumPanoramaJapanArt.WaterTint(1700f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaJapanArt.GroundHeight(i);
+            return Build("BaieJaponaise", habitats, ground, AquariumPanoramaJapanArt.SurfaceHeight);
+        }
+
         private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground, float surface)
         {
             var errors = new List<string>();

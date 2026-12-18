@@ -69,20 +69,5 @@ namespace FishAndChill.Editor
             new Prop("Lampe-tempête", AquariumFjordArt.StormLantern, 22.7f, 8.4f, 0.5f, 0.3f),
             new Prop("Bouée", AquariumPropArt.Lifebuoy, 2.2f, 1.2f, 0.6f, 0.4f),
         };
-
-        /// <summary>Rochers du jardin zen : le sol dessine des cercles ratissés autour.</summary>
-        public static readonly Vector2[] JapanRocks = { new Vector2(8f, 3.6f), new Vector2(10.2f, 3.0f), new Vector2(17.5f, 4.8f) };
-
-        public static readonly Prop[] Japan =
-        {
-            new Prop("Rocher", () => AquariumPropArt.ZenRock(0), JapanRocks[0].x, JapanRocks[0].y, 2f, 0.6f),
-            new Prop("Rocher", () => AquariumPropArt.ZenRock(1), JapanRocks[1].x, JapanRocks[1].y, 1.2f, 0.4f),
-            new Prop("Rocher", () => AquariumPropArt.ZenRock(2), JapanRocks[2].x, JapanRocks[2].y, 1.7f, 0.5f),
-            new Prop("Bonsaï", AquariumPropArt.Bonsai, 21f, 1.2f, 2.2f, 0.6f),
-            new Prop("Lanterne de pierre", JapanArt.StoneLantern, 3f, 1f, 0.7f, 0.4f),
-            new Prop("Lanterne de pierre", JapanArt.StoneLantern, 14f, 1f, 0.7f, 0.4f),
-            new Prop("Banc de pierre", AquariumPropArt.StoneBench, 5.5f, 7.4f, 2.6f, 0.5f),
-            new Prop("Banc de pierre", AquariumPropArt.StoneBench, 19f, 7.4f, 2.6f, 0.5f),
-        };
     }
 }

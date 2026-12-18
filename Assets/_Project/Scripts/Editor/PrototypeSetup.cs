@@ -72,6 +72,7 @@ namespace FishAndChill.Editor
             // Les géants et la murène des grandes vitres de l'aquarium se redessinent avec les poissons.
             AquariumHabitatSetup.Atoll();
             AquariumHabitatSetup.Amazon();
+            AquariumHabitatSetup.Japan();
             AquariumHabitatSetup.Skeleton();
             AquariumHabitatSetup.Ice();
 

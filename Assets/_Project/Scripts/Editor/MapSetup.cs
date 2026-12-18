@@ -3758,12 +3758,10 @@ namespace FishAndChill.Editor
             amazonGlassObject.transform.localPosition = new Vector3(amazonX, 0f, 0f);
             SetSprite(amazonGlassObject, amazonGlass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
-            // Salle Japon, au bout de la salle Amazonie par un troisième passage.
-            float japanX = AquariumBuilding.JapanRoomX - AquariumBuilding.PassageWidth;
-            Color[,] japanRoomPixels = AquariumJapanArt.JapanRoom();
-            AquariumAmazonArt.CloseLeftPassage(japanRoomPixels);
-            Sprite japanRoom = PixelArt.Save($"{folder}/Aquarium_SalleJapon.png", VolumeAquariumTankArt.Japan(japanRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite japanGlass = PixelArt.Save($"{folder}/Aquarium_SalleJapon_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumJapanArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            // Étage Japon : une grande vitre vue de face, du bassin du jardin aux abysses.
+            float japanX = AquariumBuilding.JapanRoomX;
+            Sprite japanRoom = PixelArt.Save($"{folder}/Aquarium_SalleJapon.png", AquariumPanoramaJapanArt.Japan(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite japanGlass = PixelArt.Save($"{folder}/Aquarium_SalleJapon_Vitre.png", AquariumPanoramaArt.Glass(AquariumPanoramaJapanArt.Light), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject japanObject = EnsureObject("Salle Japon", room.transform);
             japanObject.transform.localPosition = new Vector3(japanX, 0f, 0f);
             SetSprite(japanObject, japanRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3906,7 +3904,6 @@ namespace FishAndChill.Editor
             }
 
             Furnish("Lac", AquariumRoomLayout.Lake, AquariumBuilding.LakeRoomX);
-            Furnish("Japon", AquariumRoomLayout.Japan, AquariumBuilding.JapanRoomX);
             Furnish("Recif", AquariumRoomLayout.Reef, AquariumBuilding.ReefRoomX);
             Furnish("Fjords", AquariumRoomLayout.Fjord, AquariumBuilding.FjordRoomX);
             Furnish("HaLong", AquariumRoomLayout.HaLong, AquariumBuilding.HaLongRoomX);
@@ -3914,7 +3911,7 @@ namespace FishAndChill.Editor
             for (int i = roomTransform.childCount - 1; i >= 0; i--)
             {
                 Transform old = roomTransform.GetChild(i);
-                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ")) Object.DestroyImmediate(old.gameObject);
+                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ") || old.name.Contains("(Japon ")) Object.DestroyImmediate(old.gameObject);
             }
 
             var furnitureSo = new SerializedObject(aquarium);
@@ -3941,7 +3938,7 @@ namespace FishAndChill.Editor
             var amazon = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/FleuveAmazone.asset");
             BuildTank(room.transform, "Poissons du bassin Amazonie", aquarium, amazon, AquariumBuilding.AmazonTank, AquariumHabitatSetup.Amazon());
             var japan = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/BaieJaponaise.asset");
-            BuildTank(room.transform, "Poissons du bassin Japon", aquarium, japan, AquariumBuilding.JapanTank);
+            BuildTank(room.transform, "Poissons du bassin Japon", aquarium, japan, AquariumBuilding.JapanTank, AquariumHabitatSetup.Japan());
             var reefZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/GrandeBarriere.asset");
             BuildTank(room.transform, "Poissons du bassin Grande Barrière", aquarium, reefZone, AquariumBuilding.ReefTank);
             var atollZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/Maldives.asset");
@@ -4041,13 +4038,12 @@ namespace FishAndChill.Editor
             BuildLife(room, "Lumière du bassin Amazonie", aquarium, amazonWater, 39, new (Sprite[], int, bool)[0],
                 bubble, 7, shortRay, 8, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
-            // Japon : laminaires brunes, ulves vertes devant, bancs de petits chinchards argentés, reflets bleus.
-            Sprite[] kombu = Frames("Kombu", 3, f => AquariumLifeArt.Plant(f, 16, 46, 2, new Color(0.50f, 0.40f, 0.16f), new Color(0.34f, 0.26f, 0.10f), new Color(0.64f, 0.54f, 0.24f), true, 23), bottom);
-            Sprite[] ulva = Frames("Ulve", 3, f => AquariumLifeArt.Plant(f, 18, 20, 4, new Color(0.40f, 0.70f, 0.30f), new Color(0.26f, 0.50f, 0.20f), new Color(0.60f, 0.84f, 0.44f), true, 29), bottom);
-            Sprite[] sardine = Frames("Sardine", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.40f, 0.56f, 0.70f), new Color(0.90f, 0.92f, 0.94f), new Color(0.60f, 0.70f, 0.76f)), center);
-            Sprite[] japanCaustics = Frames("Reflets_Japon", 3, f => AquariumLifeArt.Caustics(f, new Color(0.70f, 0.88f, 1f)), center);
-            BuildLife(room, "Vie du bassin Japon", aquarium, AquariumBuilding.JapanTank, 41, new[] { (kombu, 6, false), (ulva, 5, true) },
-                bubble, 4, ray, 4, sardine, 3, 12, japanCaustics, new Sprite[0][], new Transform[0]);
+            // Japon : bulles et rayons sous la surface, sauf aux abysses ; pas de bancs ajoutés.
+            Rect japanWater = AquariumBuilding.JapanTank;
+            japanWater.height = AquariumPanoramaJapanArt.SurfaceHeight;
+            var japanLit = new Rect(japanWater.x + 13f, japanWater.y, 32f, japanWater.height);
+            BuildLife(room, "Lumière du bassin Japon", aquarium, japanLit, 41, new (Sprite[], int, bool)[0],
+                bubble, 4, shortRay, 4, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
             // Grande Barrière : coraux mous roses, herbiers devant, bancs de demoiselles bleues, reflets turquoise.
             Sprite[] softCoral = Frames("CorailMou", 3, f => AquariumLifeArt.Plant(f, 16, 30, 5, new Color(0.94f, 0.56f, 0.70f), new Color(0.74f, 0.36f, 0.52f), new Color(1f, 0.80f, 0.88f), false, 31), bottom);

@@ -14,7 +14,7 @@ namespace FishAndChill.World
     /// - le grand hall du lagon (30×18 cases) : bassin géant tropical sur tout le mur du fond, colonnes à méduses, bancs ;
     /// - la salle du lac (24×18 cases), à droite, par un passage voûté : bassin d'eau douce aux galets et roseaux ;
     /// - l'étage Amazonie (60×11,25 cases) : une grande vitre vue de face, du ruisseau de forêt au grand fleuve, qu'on longe ;
-    /// - la salle Japon (24×18 cases) : jardin zen, shōji, bassin d'eau de mer aux rochers et algues ;
+    /// - l'étage Japon (60×11,25 cases) : une grande vitre vue de face, du bassin du jardin à la côte au torii puis aux abysses ;
     /// - la salle Grande Barrière (24×18 cases) : cabane de plage, fresque marine, bassin de coraux ;
     /// - l'étage Maldives (60×11,25 cases) : une seule grande vitre vue de face, du récif au grand bleu, qu'on longe ;
     /// - l'étage Côte des Squelettes (60×11,25 cases) : une grande vitre vue de face, du kelp à l'épave et au large, qu'on longe ;
@@ -31,7 +31,7 @@ namespace FishAndChill.World
         public const float LakeRoomX = HallWidth + PassageWidth;
         public const float AmazonRoomWidth = 60f;
         public const float AmazonRoomX = LakeRoomX + LakeRoomWidth + PassageWidth;
-        public const float JapanRoomWidth = 24f;
+        public const float JapanRoomWidth = 60f;
         public const float JapanRoomX = AmazonRoomX + AmazonRoomWidth + PassageWidth;
         public const float ReefRoomWidth = 24f;
         public const float ReefRoomX = JapanRoomX + JapanRoomWidth + PassageWidth;
@@ -48,7 +48,7 @@ namespace FishAndChill.World
         public const float InteriorWidth = IceRoomX + IceRoomWidth;
         public const float InteriorHeight = 18f;
 
-        /// <summary>Les étages en grande vitre (Amazonie, Maldives, Côte des Squelettes, Banquise) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
+        /// <summary>Les étages en grande vitre (Amazonie, Japon, Maldives, Côte des Squelettes, Banquise) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
         public const float WindowRoomHeight = 11.25f;
         /// <summary>Grandes vitres : parquet et rebord sous la vitre, puis l'eau seule (pas de ciel), en cases.</summary>
         public const float WindowBase = 4.125f, WindowWater = 6.75f;
@@ -66,7 +66,7 @@ namespace FishAndChill.World
         public static readonly Rect HallTank = new Rect(2.4f, 12.4f, HallWidth - 4.8f, 4.4f);
         public static readonly Rect LakeTank = new Rect(LakeRoomX + 2.4f, 12.4f, LakeRoomWidth - 4.8f, 4.4f);
         public static readonly Rect AmazonTank = new Rect(AmazonRoomX, WindowBase, AmazonRoomWidth, WindowWater);
-        public static readonly Rect JapanTank = new Rect(JapanRoomX + 2.4f, 12.4f, JapanRoomWidth - 4.8f, 4.4f);
+        public static readonly Rect JapanTank = new Rect(JapanRoomX, WindowBase, JapanRoomWidth, WindowWater);
         public static readonly Rect ReefTank = new Rect(ReefRoomX + 2.4f, 12.4f, ReefRoomWidth - 4.8f, 4.4f);
         public static readonly Rect AtollTank = new Rect(AtollRoomX, WindowBase, AtollRoomWidth, WindowWater);
         public static readonly Rect SkeletonTank = new Rect(SkeletonRoomX, WindowBase, SkeletonRoomWidth, WindowWater);
@@ -83,7 +83,7 @@ namespace FishAndChill.World
             new Rect(0f, 0f, HallWidth, InteriorHeight),
             new Rect(LakeRoomX, 0f, LakeRoomWidth, InteriorHeight),
             new Rect(AmazonRoomX, 0f, AmazonRoomWidth, WindowRoomHeight),
-            new Rect(JapanRoomX, 0f, JapanRoomWidth, InteriorHeight),
+            new Rect(JapanRoomX, 0f, JapanRoomWidth, WindowRoomHeight),
             new Rect(ReefRoomX, 0f, ReefRoomWidth, InteriorHeight),
             new Rect(AtollRoomX, 0f, AtollRoomWidth, WindowRoomHeight),
             new Rect(SkeletonRoomX, 0f, SkeletonRoomWidth, WindowRoomHeight),
@@ -101,7 +101,7 @@ namespace FishAndChill.World
             new Vector2(24f, 0f),                      // hall : à droite du paillasson de sortie
             new Vector2(LakeRoomX + LakeRoomWidth * 0.5f, 0f),
             new Vector2(AmazonRoomX + 6.5f, 0f),     // au début du voyage, côté ruisseau
-            new Vector2(JapanRoomX + JapanRoomWidth * 0.5f, 0f),
+            new Vector2(JapanRoomX + 6.5f, 0f),   // devant le bassin du jardin
             new Vector2(ReefRoomX + ReefRoomWidth * 0.5f, 0f),
             new Vector2(AtollRoomX + 6.5f, 0f),      // au début du voyage, côté récif (et pas sous les icônes du sac)
             new Vector2(SkeletonRoomX + 6.5f, 0f),   // côté plage
