@@ -32,63 +32,6 @@ namespace FishAndChill.Editor
             return Color.Lerp(c, tint, Mathf.Round(glow * 4f) / 4f * strength);
         }
 
-        // ---------- Lac : parquet en vannerie et tapis tressé ----------
-
-        public static void Lake(Color[,] p)
-        {
-            int w = p.GetLength(0);
-            Color oak = C(0.72f, 0.53f, 0.33f);
-            Color walnut = C(0.42f, 0.27f, 0.15f);
-            for (int x = 0; x < w; x++)
-            {
-                for (int y = 0; y < StandBottom; y++)
-                {
-                    Color c;
-                    bool border = x < Room + 18 || x > w - 19 || y < 8;
-                    if (border)
-                    {
-                        // Bordure en noyer, lames dans la longueur.
-                        c = y % 6 == 0 || (y < 8 && x % 48 == 0) ? S(walnut, 0.7f) : S(walnut, 0.95f + Noise(x / 16, y / 6, 2) * 0.12f);
-                    }
-                    else
-                    {
-                        // Vannerie : carrés de 8 px, deux lames chacun, une fois en long, une fois en travers.
-                        int bx = x / 8;
-                        int by = y / 8;
-                        bool upright = (bx + by) % 2 == 0;
-                        int lx = x % 8;
-                        int ly = y % 8;
-                        int plank = upright ? lx / 4 : ly / 4;
-                        bool seam = upright ? lx % 4 == 0 : ly % 4 == 0;
-                        c = S(oak, (upright ? 0.94f : 1.04f) + (Noise(bx, by * 3 + plank, 5) - 0.5f) * 0.14f);
-                        if (seam) c = S(oak, 0.66f);
-                        else if (Noise(x, y, 6) > 0.95f) c = S(c, 0.9f);
-                    }
-
-                    p[x, y] = Glow(c, y, C(0.50f, 0.78f, 0.66f), 0.28f);
-                }
-            }
-
-            // Tapis rond tressé sous la barque : anneaux de couleur, trame en biais.
-            Vector2 center = AquariumRoomLayout.ToPixels(AquariumRoomLayout.Lake[0].Foot) + new Vector2(0f, 4f);
-            Color[] rings = { C(0.86f, 0.80f, 0.64f), C(0.66f, 0.22f, 0.18f), C(0.86f, 0.80f, 0.64f), C(0.26f, 0.44f, 0.32f), C(0.24f, 0.34f, 0.52f) };
-            for (int x = 0; x < w; x++)
-            {
-                for (int y = 0; y < StandBottom; y++)
-                {
-                    float dx = (x + 0.5f - center.x) / 104f;
-                    float dy = (y + 0.5f - center.y) / 42f;
-                    float d = Mathf.Sqrt(dx * dx + dy * dy);
-                    if (d > 1f) continue;
-                    int ring = Mathf.FloorToInt((1f - d) * 11f) % rings.Length;
-                    Color c = rings[ring];
-                    if ((x + y * 2) % 4 == 0) c = S(c, 0.82f);
-                    if (d > 0.96f) c = S(rings[1], 0.7f);
-                    p[x, y] = c;
-                }
-            }
-        }
-
         // ---------- Amazonie : ponton de planches ----------
 
         public static void Amazon(Color[,] p)

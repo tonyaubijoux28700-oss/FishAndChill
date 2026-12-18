@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: dfa9370cb261b7e45a011443475b0e8d
+guid: b4e8282477f5d7b48994180ac2f23803
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4249243686219597050
-    second: Reflets_Lac_1_0
-  - first:
-      213: -7144433409785047119
-    second: Reflets_Lac_1_1
-  - first:
-      213: -5948839044528121028
-    second: Reflets_Lac_1_2
-  - first:
-      213: 1977616254022867696
-    second: Reflets_Lac_1_3
+      213: -8496966766870471322
+    second: silurus-glanis_2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -60,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 9
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -124,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Reflets_Lac_1_0
+      name: silurus-glanis_2_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 14
-        width: 9
-        height: 7
+        y: 5
+        width: 162
+        height: 42
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,74 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: af4c0318e9858fa30800000000000000
-      internalID: 4249243686219597050
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Reflets_Lac_1_1
-      rect:
-        serializedVersion: 2
-        x: 12
-        y: 19
-        width: 9
-        height: 5
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1b75458aaafd9dc90800000000000000
-      internalID: -7144433409785047119
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Reflets_Lac_1_2
-      rect:
-        serializedVersion: 2
-        x: 13
-        y: 0
-        width: 51
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c3b5de4486a717da0800000000000000
-      internalID: -5948839044528121028
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Reflets_Lac_1_3
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 2
-        width: 8
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0fa52135187e17b10800000000000000
-      internalID: 1977616254022867696
+      spriteID: 66dd2609eb5b41a80800000000000000
+      internalID: -8496966766870471322
       vertices: []
       indices: 
       edges: []
@@ -225,10 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Reflets_Lac_1_0: 4249243686219597050
-      Reflets_Lac_1_1: -7144433409785047119
-      Reflets_Lac_1_2: -5948839044528121028
-      Reflets_Lac_1_3: 1977616254022867696
+      silurus-glanis_2_0: -8496966766870471322
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

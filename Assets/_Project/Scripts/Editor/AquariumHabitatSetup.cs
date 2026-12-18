@@ -106,6 +106,21 @@ namespace FishAndChill.Editor
             return Build("GrandeBarriere", habitats, ground, AquariumPanoramaReefArt.SurfaceHeight);
         }
 
+        /// <summary>Les milieux du lac d'Annecy : torrent, roselière, tombant, gouffre du Boubioz.</summary>
+        public static AquariumHabitats Lake()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "torrent", Span = new Vector2(0.4f, 12.5f), Water = AquariumPanoramaLakeArt.WaterTint(200f) },
+                new AquariumHabitats.Habitat { Id = "roseliere", Span = new Vector2(12.5f, 31.2f), Water = AquariumPanoramaLakeArt.WaterTint(700f) },
+                new AquariumHabitats.Habitat { Id = "tombant", Span = new Vector2(31.2f, 45f), Water = AquariumPanoramaLakeArt.WaterTint(1220f) },
+                new AquariumHabitats.Habitat { Id = "gouffre", Span = new Vector2(45f, 59.7f), Water = AquariumPanoramaLakeArt.WaterTint(1700f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaLakeArt.GroundHeight(i);
+            return Build("LacAnnecy", habitats, ground, AquariumPanoramaLakeArt.SurfaceHeight);
+        }
+
         private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground, float surface)
         {
             var errors = new List<string>();

@@ -3735,16 +3735,14 @@ namespace FishAndChill.Editor
             glassObject.transform.localPosition = Vector3.zero;
             SetSprite(glassObject, glass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
-            // Salle du lac, à droite du grand hall par un passage voûté.
-            Color[,] lakeRoomPixels = AquariumLifeArt.LakeRoom();
-            AquariumAmazonArt.CloseLeftPassage(lakeRoomPixels); // plus de passage : on change d'étage par l'ascenseur
-            Sprite lakeRoom = PixelArt.Save($"{folder}/Aquarium_SalleDuLac.png", VolumeAquariumTankArt.Lake(lakeRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite lakeGlass = PixelArt.Save($"{folder}/Aquarium_SalleDuLac_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumLifeArt.LakeTankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            // Étage du lac : une grande vitre, du torrent au gouffre du Boubioz.
+            Sprite lakeRoom = PixelArt.Save($"{folder}/Aquarium_SalleDuLac.png", AquariumPanoramaLakeArt.Lake(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite lakeGlass = PixelArt.Save($"{folder}/Aquarium_SalleDuLac_Vitre.png", AquariumPanoramaArt.Glass(AquariumPanoramaLakeArt.Light), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject lakeObject = EnsureObject("Salle du lac", room.transform);
-            lakeObject.transform.localPosition = new Vector3(AquariumBuilding.HallWidth, 0f, 0f);
+            lakeObject.transform.localPosition = new Vector3(AquariumBuilding.LakeRoomX, 0f, 0f);
             SetSprite(lakeObject, lakeRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
             GameObject lakeGlassObject = EnsureObject("Vitre du bassin du lac", room.transform);
-            lakeGlassObject.transform.localPosition = new Vector3(AquariumBuilding.HallWidth, 0f, 0f);
+            lakeGlassObject.transform.localPosition = new Vector3(AquariumBuilding.LakeRoomX, 0f, 0f);
             SetSprite(lakeGlassObject, lakeGlass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
             // Étage Amazonie : une grande vitre vue de face, du ruisseau au grand fleuve.
@@ -3901,14 +3899,13 @@ namespace FishAndChill.Editor
                 }
             }
 
-            Furnish("Lac", AquariumRoomLayout.Lake, AquariumBuilding.LakeRoomX);
             Furnish("Fjords", AquariumRoomLayout.Fjord, AquariumBuilding.FjordRoomX);
             Furnish("HaLong", AquariumRoomLayout.HaLong, AquariumBuilding.HaLongRoomX);
             // L'ancien mobilier des salles remplacées par une grande vitre.
             for (int i = roomTransform.childCount - 1; i >= 0; i--)
             {
                 Transform old = roomTransform.GetChild(i);
-                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ") || old.name.Contains("(Japon ") || old.name.Contains("(Recif ")) Object.DestroyImmediate(old.gameObject);
+                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ") || old.name.Contains("(Japon ") || old.name.Contains("(Recif ") || old.name.Contains("(Lac ")) Object.DestroyImmediate(old.gameObject);
             }
 
             var furnitureSo = new SerializedObject(aquarium);
@@ -3931,7 +3928,7 @@ namespace FishAndChill.Editor
             var mahana = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/IleMahana.asset");
             var annecy = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/LacAnnecy.asset");
             BuildTank(room.transform, "Poissons du bassin", aquarium, mahana, AquariumBuilding.HallTank);
-            BuildTank(room.transform, "Poissons du bassin du lac", aquarium, annecy, AquariumBuilding.LakeTank);
+            BuildTank(room.transform, "Poissons du bassin du lac", aquarium, annecy, AquariumBuilding.LakeTank, AquariumHabitatSetup.Lake());
             var amazon = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/FleuveAmazone.asset");
             BuildTank(room.transform, "Poissons du bassin Amazonie", aquarium, amazon, AquariumBuilding.AmazonTank, AquariumHabitatSetup.Amazon());
             var japan = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/BaieJaponaise.asset");
@@ -4016,17 +4013,18 @@ namespace FishAndChill.Editor
             BuildLife(room, "Vie du bassin", aquarium, AquariumBuilding.HallTank, 11, new[] { (kelp, 7, false), (seagrass, 6, true) },
                 bubble, 4, ray, 4, anthias, 2, 8, lagoonCaustics, jelly, columns);
 
-            // Lac : potamots, élodées devant, vairons argentés, reflets verts.
-            Sprite[] pondweed = Frames("Potamot", 3, f => AquariumLifeArt.Plant(f, 16, 44, 2, new Color(0.36f, 0.54f, 0.24f), new Color(0.24f, 0.38f, 0.16f), new Color(0.52f, 0.68f, 0.32f), true, 11), bottom);
+            Sprite shortRay = PixelArt.Save($"{folder}/Aquarium/Rayon_SousSurface.png", AquariumPanoramaArt.Ray(192), VolumeCanvas.PixelsPerUnit, center);
+            // Lac : élodées qui ondulent dans la roselière ; bulles et rayons sur le tombant.
             Sprite[] elodea = Frames("Elodee", 3, f => AquariumLifeArt.Plant(f, 18, 24, 4, new Color(0.20f, 0.46f, 0.24f), new Color(0.12f, 0.32f, 0.16f), new Color(0.36f, 0.62f, 0.34f), false, 13), bottom);
-            Sprite[] minnow = Frames("Vairon", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.56f, 0.58f, 0.46f), new Color(0.86f, 0.86f, 0.80f), new Color(0.80f, 0.40f, 0.30f)), center);
-            Sprite[] lakeCaustics = Frames("Reflets_Lac", 3, f => AquariumLifeArt.Caustics(f, new Color(0.75f, 1f, 0.82f)), center);
-            BuildLife(room, "Vie du bassin du lac", aquarium, AquariumBuilding.LakeTank, 23, new[] { (pondweed, 6, false), (elodea, 5, true) },
-                bubble, 3, ray, 3, minnow, 2, 9, lakeCaustics, new Sprite[0][], new Transform[0]);
+            Rect lakeWater = AquariumBuilding.LakeTank;
+            lakeWater.height = AquariumPanoramaLakeArt.SurfaceHeight;
+            BuildLife(room, "Vie du bassin du lac", aquarium, new Rect(lakeWater.x + 14f, lakeWater.y + 0.2f, 13f, 1.2f), 23, new[] { (elodea, 3, false), (elodea, 2, true) },
+                null, 0, null, 0, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
+            BuildLife(room, "Lumière du bassin du lac", aquarium, new Rect(lakeWater.x + 2f, lakeWater.y, 42f, lakeWater.height), 29, new (Sprite[], int, bool)[0],
+                bubble, 4, shortRay, 6, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
             // Amazonie, la grande vitre : cabombas qui ondulent dans le ruisseau ; rayons et bulles tout du long, sous la surface.
             Sprite[] cabomba = Frames("Cabomba", 3, f => AquariumLifeArt.Plant(f, 16, 26, 4, new Color(0.40f, 0.60f, 0.20f), new Color(0.26f, 0.42f, 0.12f), new Color(0.60f, 0.76f, 0.30f), false, 19), bottom);
-            Sprite shortRay = PixelArt.Save($"{folder}/Aquarium/Rayon_SousSurface.png", AquariumPanoramaArt.Ray(192), VolumeCanvas.PixelsPerUnit, center);
             Rect amazonWater = AquariumBuilding.AmazonTank;
             amazonWater.height = AquariumPanoramaAmazonArt.SurfaceHeight;
             var stream = new Rect(amazonWater.x + 3.4f, amazonWater.y + 0.6f, 16f, amazonWater.height - 0.6f);
@@ -4186,9 +4184,9 @@ namespace FishAndChill.Editor
             SerializedProperty rooms = so.FindProperty("_rooms");
             rooms.arraySize = 2;
             rooms.GetArrayElementAtIndex(0).FindPropertyRelative("Span").vector2Value = new Vector2(3.5f, AquariumBuilding.HallWidth - 3.5f);
-            rooms.GetArrayElementAtIndex(1).FindPropertyRelative("Span").vector2Value = new Vector2(AquariumBuilding.LakeRoomX + 3f, AquariumBuilding.InteriorWidth - 3f);
+            rooms.GetArrayElementAtIndex(1).FindPropertyRelative("Span").vector2Value = new Vector2(AquariumBuilding.LakeRoomX + 3f, AquariumBuilding.LakeRoomX + AquariumBuilding.LakeRoomWidth - 3f);
             rooms.GetArrayElementAtIndex(0).FindPropertyRelative("Lane").floatValue = 8.9f;
-            rooms.GetArrayElementAtIndex(1).FindPropertyRelative("Lane").floatValue = 8.9f;
+            rooms.GetArrayElementAtIndex(1).FindPropertyRelative("Lane").floatValue = 1.4f;   // devant la grande vitre du lac
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

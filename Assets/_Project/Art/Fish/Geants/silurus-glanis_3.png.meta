@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b2c03d1c69cd1bf44b9e799d246ae1d1
+guid: 04147de1834192c47acfb88c84afdfe8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7862542756997546793
-    second: Vairon_1_0
+      213: -3023327131542138689
+    second: silurus-glanis_3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 9
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Vairon_1_0
+      name: silurus-glanis_3_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 8
-        height: 5
+        y: 5
+        width: 162
+        height: 42
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7dc37d12503a2e290800000000000000
-      internalID: -7862542756997546793
+      spriteID: fb051acfdfbfa06d0800000000000000
+      internalID: -3023327131542138689
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Vairon_1_0: -7862542756997546793
+      silurus-glanis_3_0: -3023327131542138689
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

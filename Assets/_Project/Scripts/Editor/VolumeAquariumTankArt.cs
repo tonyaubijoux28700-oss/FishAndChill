@@ -389,60 +389,6 @@ namespace FishAndChill.Editor
         // Les salles
         // ======================================================================
 
-        /// <summary>Lac : eau verte et claire, nénuphars vus d'en dessous, gravier, galets, souche aux racines, rochers moussus, herbiers, moules.</summary>
-        public static Color[,] Lake(Color[,] room16) => Compose(room16, cv =>
-        {
-            Color rock = C(0.50f, 0.50f, 0.46f), moss = C(0.38f, 0.58f, 0.28f), mossDark = C(0.28f, 0.44f, 0.22f);
-            DrawWater(cv, new Water
-            {
-                Shallow = C(0.54f, 0.80f, 0.66f), Deep = C(0.14f, 0.34f, 0.28f), Far = C(0.18f, 0.40f, 0.32f), Near = C(0.14f, 0.32f, 0.26f),
-                Backdrop = (x, y, c) =>
-                {
-                    // Herbes hautes au loin, qui ondulent.
-                    float kx = Mathf.Repeat(x + Mathf.Sin(y * 0.06f + x / 23) * 5f, 23f);
-                    return kx < 2f && y > 96f + Hash(x / 23, 0, 71) * 30f && Hash(x / 23, 1, 72) > 0.35f ? Color.Lerp(c, C(0.18f, 0.40f, 0.28f), 0.3f) : c;
-                },
-            });
-
-            // Nénuphars vus d'en dessous : feuilles sombres contre la surface, longues tiges.
-            foreach ((float px, float pw) in new[] { (170f, 24f), (226f, 16f), (520f, 26f), (690f, 20f) })
-            {
-                float sway = Mathf.Sin(px) * 12f;
-                for (int k = 0; k < 5; k++)
-                {
-                    float y0 = WaterLine + 5f + (Floor - WaterLine - 5f) * k / 5f, y1 = WaterLine + 5f + (Floor - WaterLine - 5f) * (k + 1) / 5f;
-                    cv.Piece(Capsule(px + Mathf.Sin(k * 0.7f) * sway, y0, px + Mathf.Sin((k + 1) * 0.7f) * sway, y1, 1.1f), C(0.40f, 0.58f, 0.30f), 1f, null, 0f);
-                }
-                cv.Piece((x, y) => Ellipse(px, WaterLine + 3f, pw, 3.6f)(x, y) && y >= WaterLine + 1f && !(Mathf.Abs(x - px - pw * 0.5f) < 3f && y < WaterLine + 5f),
-                    C(0.22f, 0.40f, 0.20f), 1.5f, (x, y, c) => (int)(x - px) % 6 == 0 ? Darker(c, 0.85f) : c, 0.4f);
-            }
-
-            DrawSand(cv, C(0.62f, 0.56f, 0.44f), true);
-
-            // Rochers moussus, souche aux racines.
-            Massif(cv, x => Peak(x, 170f, 70f, 132f), rock, moss, mossDark, 20f);
-            Boulder(cv, 262f, 26f, 20f, rock, moss, mossDark);
-            Massif(cv, x => Mathf.Min(Peak(x, 720f, 64f, 124f), Peak(x, 650f, 34f, 160f)), rock, moss, mossDark, 20f);
-
-            Color bark = C(0.42f, 0.30f, 0.20f);
-            cv.Piece((x, y) => InWater(x, y) && y > Floor - 64f && y < Floor + 4f && Mathf.Abs(x - 470f) < 20f + Mathf.Max(0f, y - (Floor - 18f)) * 0.9f, bark, 5f,
-                (x, y, c) => (x * 2 + y / 5) % 7 == 0 ? Darker(c, 0.72f) : Hash(x / 2, y / 3, 73) > 0.85f ? Color.Lerp(c, C(0.56f, 0.44f, 0.30f), 0.5f) : c, 0.7f);
-            cv.Piece(Ellipse(470f, Floor - 64f, 20f, 5f), C(0.66f, 0.52f, 0.34f), 2f, (x, y, c) => Mathf.Repeat(Mathf.Sqrt((x - 470f) * (x - 470f) + (y - Floor + 64f) * (y - Floor + 64f) * 16f), 5f) < 1.2f ? Darker(c, 0.8f) : c);   // cernes
-            Branch(cv, bark, 4.5f, 2f, new Vector2(452f, Floor - 6f), new Vector2(430f, Floor + 1f), new Vector2(404f, Floor + 3f));
-            Branch(cv, bark, 4.5f, 2f, new Vector2(488f, Floor - 6f), new Vector2(512f, Floor), new Vector2(540f, Floor + 4f));
-            Branch(cv, bark, 3f, 1.6f, new Vector2(486f, Floor - 40f), new Vector2(504f, Floor - 56f), new Vector2(512f, Floor - 72f));
-            cv.Piece(Ellipse(476f, Floor - 30f, 7f, 4f), moss, 1.5f);
-
-            foreach ((float ex, float h) in new[] { (300f, 70f), (350f, 52f), (602f, 80f), (770f, 60f) }) Kelp(cv, ex, h, C(0.36f, 0.62f, 0.30f), 6f, 1.3f);   // élodées
-            foreach (float tx in new[] { 128f, 330f, 360f, 590f, 610f, 760f }) Tuft(cv, tx, 22f, C(0.34f, 0.62f, 0.32f), C(0.24f, 0.48f, 0.26f));
-            Pebbles(cv, 300f, 420f, 9, 1, C(0.60f, 0.56f, 0.50f), C(0.72f, 0.62f, 0.46f), C(0.46f, 0.48f, 0.50f), C(0.70f, 0.48f, 0.36f));
-            Pebbles(cv, 540f, 640f, 7, 2, C(0.60f, 0.56f, 0.50f), C(0.72f, 0.62f, 0.46f), C(0.46f, 0.48f, 0.50f));
-            foreach (float mx in new[] { 236f, 566f, 584f })
-            {
-                cv.Piece(Rotated(mx, Floor + 1f, 6f, 3f, -0.4f), C(0.16f, 0.18f, 0.26f), 2.5f, (x, y, c) => (int)(x - mx) % 3 == 0 ? C(0.26f, 0.32f, 0.44f) : c);   // moules
-            }
-        });
-
         /// <summary>Fjords : eau froide bleu-vert sombre, rochers aux algues roses, laminaires, oursins, étoiles de mer, moules.</summary>
         public static Color[,] Fjord(Color[,] room16) => Compose(room16, cv =>
         {

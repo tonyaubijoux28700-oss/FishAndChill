@@ -29,17 +29,6 @@ namespace FishAndChill.Editor
         /// <summary>Taille des pixels de la salle : 16 par case ; la salle commence après le passage (2 cases = 32 px).</summary>
         public static Vector2 ToPixels(Vector2 cell) => new Vector2(32f + cell.x * 16f, cell.y * 16f);
 
-        public static readonly Prop[] Lake =
-        {
-            new Prop("Barque exposée", AquariumPropArt.RowboatDisplay, 12f, 3.2f, 4.4f, 0.9f),
-            new Prop("Banc en rondin", AquariumPropArt.LogBench, 5f, 7f, 3.2f, 0.6f),
-            new Prop("Banc en rondin", AquariumPropArt.LogBench, 19f, 7f, 3.2f, 0.6f),
-            new Prop("Sapin en pot", AquariumPropArt.PottedFir, 1.4f, 1f, 1f, 0.5f),
-            new Prop("Sapin en pot", AquariumPropArt.PottedFir, 22.6f, 1f, 1f, 0.5f),
-            new Prop("Sapin en pot", AquariumPropArt.PottedFir, 1.4f, 8.2f, 1f, 0.5f),
-            new Prop("Sapin en pot", AquariumPropArt.PottedFir, 22.6f, 8.2f, 1f, 0.5f),
-        };
-
         /// <summary>Salle de la baie d'Ha Long : jonque miniature et bambous en pot devant le bassin, lanternes de soie.</summary>
         public static readonly Prop[] HaLong =
         {

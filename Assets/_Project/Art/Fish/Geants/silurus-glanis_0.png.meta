@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e3f45b4400bf68d41914e448faec618f
+guid: 93d6986d3a763774aac683f73837b7ef
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6223481275977427366
-    second: Meuble_Lac_5_0
+      213: 2229188811640251481
+    second: silurus-glanis_0_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,8 +50,8 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 9
-  spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 16
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Meuble_Lac_5_0
+      name: silurus-glanis_0_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 26
-        height: 44
+        y: 5
+        width: 162
+        height: 42
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6a9ede04f3f3e5650800000000000000
-      internalID: 6223481275977427366
+      spriteID: 954a717d96bafee10800000000000000
+      internalID: 2229188811640251481
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Meuble_Lac_5_0: 6223481275977427366
+      silurus-glanis_0_0: 2229188811640251481
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

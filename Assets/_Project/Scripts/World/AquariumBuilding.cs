@@ -12,7 +12,7 @@ namespace FishAndChill.World
     /// <see cref="InteriorBuilding"/> pour
     /// l'entrée et la sortie) :
     /// - le grand hall du lagon (30×18 cases) : bassin géant tropical sur tout le mur du fond, colonnes à méduses, bancs ;
-    /// - la salle du lac (24×18 cases), à droite, par un passage voûté : bassin d'eau douce aux galets et roseaux ;
+    /// - l'étage du lac (60×11,25 cases) : une grande vitre, du torrent à la roselière et ses pilotis, au tombant puis au gouffre du Boubioz ;
     /// - l'étage Amazonie (60×11,25 cases) : une grande vitre vue de face, du ruisseau de forêt au grand fleuve, qu'on longe ;
     /// - l'étage Japon (60×11,25 cases) : une grande vitre vue de face, du bassin du jardin à la côte au torii puis aux abysses ;
     /// - l'étage Grande Barrière (60×11,25 cases) : une grande vitre, de la mangrove au jardin de corail, à la passe et à l'hydravion coulé ;
@@ -27,7 +27,7 @@ namespace FishAndChill.World
     {
         public const float HallWidth = 30f;
         public const float PassageWidth = 2f;
-        public const float LakeRoomWidth = 24f;
+        public const float LakeRoomWidth = 60f;
         public const float LakeRoomX = HallWidth + PassageWidth;
         public const float AmazonRoomWidth = 60f;
         public const float AmazonRoomX = LakeRoomX + LakeRoomWidth + PassageWidth;
@@ -48,7 +48,7 @@ namespace FishAndChill.World
         public const float InteriorWidth = IceRoomX + IceRoomWidth;
         public const float InteriorHeight = 18f;
 
-        /// <summary>Les étages en grande vitre (Amazonie, Japon, Grande Barrière, Maldives, Côte des Squelettes, Banquise) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
+        /// <summary>Les étages en grande vitre (lac, Amazonie, Japon, Grande Barrière, Maldives, Côte des Squelettes, Banquise) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
         public const float WindowRoomHeight = 11.25f;
         /// <summary>Grandes vitres : parquet et rebord sous la vitre, puis l'eau seule (pas de ciel), en cases.</summary>
         public const float WindowBase = 4.125f, WindowWater = 6.75f;
@@ -64,7 +64,7 @@ namespace FishAndChill.World
 
         /// <summary>Eau du bassin du hall et de celui de la salle du lac (relatives au coin de la salle).</summary>
         public static readonly Rect HallTank = new Rect(2.4f, 12.4f, HallWidth - 4.8f, 4.4f);
-        public static readonly Rect LakeTank = new Rect(LakeRoomX + 2.4f, 12.4f, LakeRoomWidth - 4.8f, 4.4f);
+        public static readonly Rect LakeTank = new Rect(LakeRoomX, WindowBase, LakeRoomWidth, WindowWater);
         public static readonly Rect AmazonTank = new Rect(AmazonRoomX, WindowBase, AmazonRoomWidth, WindowWater);
         public static readonly Rect JapanTank = new Rect(JapanRoomX, WindowBase, JapanRoomWidth, WindowWater);
         public static readonly Rect ReefTank = new Rect(ReefRoomX, WindowBase, ReefRoomWidth, WindowWater);
@@ -81,7 +81,7 @@ namespace FishAndChill.World
         public static readonly Rect[] Floors =
         {
             new Rect(0f, 0f, HallWidth, InteriorHeight),
-            new Rect(LakeRoomX, 0f, LakeRoomWidth, InteriorHeight),
+            new Rect(LakeRoomX, 0f, LakeRoomWidth, WindowRoomHeight),
             new Rect(AmazonRoomX, 0f, AmazonRoomWidth, WindowRoomHeight),
             new Rect(JapanRoomX, 0f, JapanRoomWidth, WindowRoomHeight),
             new Rect(ReefRoomX, 0f, ReefRoomWidth, WindowRoomHeight),
@@ -99,7 +99,7 @@ namespace FishAndChill.World
         public static readonly Vector2[] ElevatorSpots =
         {
             new Vector2(24f, 0f),                      // hall : à droite du paillasson de sortie
-            new Vector2(LakeRoomX + LakeRoomWidth * 0.5f, 0f),
+            new Vector2(LakeRoomX + 6.5f, 0f),   // devant le torrent
             new Vector2(AmazonRoomX + 6.5f, 0f),     // au début du voyage, côté ruisseau
             new Vector2(JapanRoomX + 6.5f, 0f),   // devant le bassin du jardin
             new Vector2(ReefRoomX + 6.5f, 0f),   // devant la mangrove
