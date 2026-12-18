@@ -1,0 +1,311 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fe6982983cb3ec40897165313e25dc3, type: 3}
+  m_Name: Milieux_Banquise
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.World.AquariumHabitats
+  _habitats:
+  - Id: estuaire
+    Span: {x: 4.2, y: 19.4}
+    Water: {r: 0.22, g: 0.36, b: 0.36, a: 1}
+  - Id: banquise
+    Span: {x: 19.4, y: 41}
+    Water: {r: 0.16, g: 0.3, b: 0.4, a: 1}
+  - Id: grandfond
+    Span: {x: 41, y: 59.7}
+    Water: {r: 0.08, g: 0.16, b: 0.28, a: 1}
+  _places:
+  - Species: {fileID: 11400000, guid: 057a33914656a284dac3ee6349f9efc0, type: 2}
+    Habitat: 0
+    Behaviour: 0
+    School: 3
+    Depth: {x: 0.5, y: 0.75}
+    Plane: 1
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 4.5, y: 12}
+  - Species: {fileID: 11400000, guid: 8ec815e1b9bf0ed4b9882d13e9e826e9, type: 2}
+    Habitat: 0
+    Behaviour: 0
+    School: 1
+    Depth: {x: 0.25, y: 0.5}
+    Plane: 1
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 4.5, y: 11}
+  - Species: {fileID: 11400000, guid: ebad31a5991b4ce4598f711a989ac5e8, type: 2}
+    Habitat: 0
+    Behaviour: 1
+    School: 1
+    Depth: {x: 0, y: 0}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 5, y: 11}
+  - Species: {fileID: 11400000, guid: a3a4abc8c41fa264ca47f07e5aa1f560, type: 2}
+    Habitat: 0
+    Behaviour: 0
+    School: 1
+    Depth: {x: 0.3, y: 0.55}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 7, y: 14}
+  - Species: {fileID: 11400000, guid: 66d5a9762c0eb544a9b68f83159212e5, type: 2}
+    Habitat: 0
+    Behaviour: 0
+    School: 1
+    Depth: {x: 0.05, y: 0.25}
+    Plane: 1
+    Frames:
+    - {fileID: 21300000, guid: 41981e53515656348baa7a3f22d2bce1, type: 3}
+    - {fileID: 21300000, guid: 3a001dae1ee46d240921294859240780, type: 3}
+    - {fileID: 21300000, guid: 31fdd3f078f205543887660e74740176, type: 3}
+    - {fileID: 21300000, guid: c1a024a5d3539d743b11ec1ad355dd6a, type: 3}
+    Host: {fileID: 0}
+    Spot: {x: 10, y: 19.4}
+  - Species: {fileID: 11400000, guid: b59639b8ea0800b45ba63da9d989d051, type: 2}
+    Habitat: 0
+    Behaviour: 0
+    School: 1
+    Depth: {x: 0.55, y: 0.8}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 11, y: 18}
+  - Species: {fileID: 11400000, guid: ea59a5250655c2e4a9ec36d1b8621e16, type: 2}
+    Habitat: 0
+    Behaviour: 0
+    School: 1
+    Depth: {x: 0.3, y: 0.5}
+    Plane: 1
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 13, y: 19.4}
+  - Species: {fileID: 11400000, guid: 2d2e35d50f20f2e46b9f9909b9ee5800, type: 2}
+    Habitat: 0
+    Behaviour: 0
+    School: 2
+    Depth: {x: 0.8, y: 0.95}
+    Plane: 1
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 14, y: 22}
+  - Species: {fileID: 11400000, guid: 640b630fcc25ff9408321d40a09988dc, type: 2}
+    Habitat: 1
+    Behaviour: 1
+    School: 1
+    Depth: {x: 0, y: 0}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 20.5, y: 23}
+  - Species: {fileID: 11400000, guid: 1396a92a20457964aafb9c3cf410a222, type: 2}
+    Habitat: 1
+    Behaviour: 1
+    School: 1
+    Depth: {x: 0, y: 0}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 23.5, y: 27}
+  - Species: {fileID: 11400000, guid: d89d5f1cbcc734a459d6c6705bb71387, type: 2}
+    Habitat: 1
+    Behaviour: 0
+    School: 2
+    Depth: {x: 0.35, y: 0.55}
+    Plane: 1
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 23, y: 31}
+  - Species: {fileID: 11400000, guid: 0f495578aac0ad24fa3680ac7d4e390c, type: 2}
+    Habitat: 1
+    Behaviour: 0
+    School: 5
+    Depth: {x: 0.84, y: 0.96}
+    Plane: 1
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 22, y: 32}
+  - Species: {fileID: 11400000, guid: ddbece1280745ff4ca93eea8fc29170f, type: 2}
+    Habitat: 1
+    Behaviour: 1
+    School: 1
+    Depth: {x: 0, y: 0}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 27, y: 30.5}
+  - Species: {fileID: 11400000, guid: ef283add110ef1d40b61d69349fc8e51, type: 2}
+    Habitat: 1
+    Behaviour: 1
+    School: 1
+    Depth: {x: 0, y: 0}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 30.5, y: 33.5}
+  - Species: {fileID: 11400000, guid: 39782ce01988a234dabb633aa8ec512d, type: 2}
+    Habitat: 1
+    Behaviour: 0
+    School: 4
+    Depth: {x: 0.6, y: 0.75}
+    Plane: 1
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 30, y: 40}
+  - Species: {fileID: 11400000, guid: 73bb38e5767aea049bbc4004171e9f74, type: 2}
+    Habitat: 1
+    Behaviour: 1
+    School: 1
+    Depth: {x: 0, y: 0}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 33.5, y: 35.5}
+  - Species: {fileID: 11400000, guid: 35c60992e5767ca49adf729acf23522e, type: 2}
+    Habitat: 1
+    Behaviour: 0
+    School: 1
+    Depth: {x: 0.86, y: 0.97}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 33, y: 38}
+  - Species: {fileID: 11400000, guid: 0c9434b30bf4d5c48b6e2a34e929cf56, type: 2}
+    Habitat: 1
+    Behaviour: 1
+    School: 1
+    Depth: {x: 0, y: 0}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 35.5, y: 40}
+  - Species: {fileID: 11400000, guid: d613e03468212cb4789e7308d5cd96c1, type: 2}
+    Habitat: 1
+    Behaviour: 0
+    School: 1
+    Depth: {x: 0.12, y: 0.25}
+    Plane: 2
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 36, y: 41}
+  - Species: {fileID: 11400000, guid: 31e63306cb9527b43a1123abf4cf0a3b, type: 2}
+    Habitat: 2
+    Behaviour: 1
+    School: 1
+    Depth: {x: 0, y: 0}
+    Plane: 1
+    Frames:
+    - {fileID: 21300000, guid: 21890c8b29e59ae4c80f9da7b18b3273, type: 3}
+    - {fileID: 21300000, guid: e34b70756df89284197261f6b2819ae3, type: 3}
+    - {fileID: 21300000, guid: eefb6ca4970b23b4ca5d877ddbf03111, type: 3}
+    - {fileID: 21300000, guid: ba5035e2ccd7ad34a915ea8c23104592, type: 3}
+    Host: {fileID: 0}
+    Spot: {x: 41, y: 49}
+  - Species: {fileID: 11400000, guid: 4cd1e16a1c7a44f4185ed2d8ec6b18e2, type: 2}
+    Habitat: 2
+    Behaviour: 0
+    School: 2
+    Depth: {x: 0.3, y: 0.55}
+    Plane: 1
+    Frames: []
+    Host: {fileID: 0}
+    Spot: {x: 41, y: 52}
+  - Species: {fileID: 11400000, guid: dcab80929f2689048a9d59e46a0ee7dc, type: 2}
+    Habitat: 2
+    Behaviour: 0
+    School: 1
+    Depth: {x: 0.1, y: 0.35}
+    Plane: 1
+    Frames:
+    - {fileID: 21300000, guid: 3366494d12e77f2469d062aea54966ef, type: 3}
+    - {fileID: 21300000, guid: 036feed4e0ea37c49a292a801d8e1393, type: 3}
+    - {fileID: 21300000, guid: bcda6ef5f5baba74088957099a19b7a9, type: 3}
+    - {fileID: 21300000, guid: 94c2d4f64f0d4744299d6ae5c6495b3a, type: 3}
+    Host: {fileID: 0}
+    Spot: {x: 44, y: 58}
+  - Species: {fileID: 11400000, guid: bbaab8bcc37d5874082f997e60dbca74, type: 2}
+    Habitat: 2
+    Behaviour: 1
+    School: 1
+    Depth: {x: 0, y: 0}
+    Plane: 1
+    Frames:
+    - {fileID: 21300000, guid: ba0e93f5963650441995abbafa8a8bb8, type: 3}
+    - {fileID: 21300000, guid: 89fffbbe6c17b6e4b84a366f70c483f2, type: 3}
+    - {fileID: 21300000, guid: 4eb0d08f309e12f4280411cfe662bef3, type: 3}
+    - {fileID: 21300000, guid: d1cd78ba2cd96f148913f23b3893d163, type: 3}
+    Host: {fileID: 0}
+    Spot: {x: 51, y: 59.7}
+  _ground:
+  - 7.5625
+  - 7.2095957
+  - 5.0795507
+  - 2.3556828
+  - 0.8771229
+  - 0.82900333
+  - 0.8256302
+  - 0.9293146
+  - 1.0802417
+  - 1.1603432
+  - 1.1451445
+  - 1.1233606
+  - 1.1589065
+  - 1.1941137
+  - 1.1331878
+  - 0.98663807
+  - 0.86931705
+  - 0.8526468
+  - 0.87467194
+  - 0.82088184
+  - 0.70806694
+  - 0.64463997
+  - 0.6768513
+  - 0.7222624
+  - 0.68245506
+  - 0.57668686
+  - 0.50865364
+  - 0.5164299
+  - 0.5216932
+  - 0.43698692
+  - 0.28836823
+  - 0.19449043
+  - 0.19273186
+  - 0.2020607
+  - 0.1875
+  - 0.1875
+  - 0.1875
+  - 0.26885796
+  - 0.39363194
+  - 0.4261856
+  - 0.41276264
+  - 0.44537544
+  - 0.51811314
+  - 0.52864456
+  - 0.42395973
+  - 0.28246784
+  - 0.21424389
+  - 0.21965027
+  - 0.20536041
+  - 0.1875
+  - 0.1875
+  - 0.1875
+  - 0.28119087
+  - 0.3829403
+  - 0.397583
+  - 0.39810085
+  - 0.45933342
+  - 0.5383177
+  - 0.52801037
+  - 0.409029
+  - 0.28311825
+  _surface: 6.3125

@@ -233,7 +233,7 @@ namespace FishAndChill.Editor
             }
 
             Plants(p);
-            return p;
+            return Frame(p, Light);
         }
 
         private static void Stamp(Color[,] p, float w, float h, float cx, float foot, float haze, Action<VolumeCanvas> draw)

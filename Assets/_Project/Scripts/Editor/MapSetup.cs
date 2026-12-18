@@ -3832,12 +3832,10 @@ namespace FishAndChill.Editor
             haLongGlassObject.transform.localPosition = new Vector3(haLongX, 0f, 0f);
             SetSprite(haLongGlassObject, haLongGlass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
-            // Salle de la banquise, au bout de celle de la baie d'Ha Long.
-            float iceX = AquariumBuilding.IceRoomX - AquariumBuilding.PassageWidth;
-            Color[,] iceRoomPixels = AquariumIceArt.IceRoom();
-            AquariumAmazonArt.CloseLeftPassage(iceRoomPixels);
-            Sprite iceRoom = PixelArt.Save($"{folder}/Aquarium_SalleBanquise.png", VolumeAquariumTankArt.Ice(iceRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite iceGlass = PixelArt.Save($"{folder}/Aquarium_SalleBanquise_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumIceArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            // Étage de la banquise, tout au bout : une grande vitre vue sous la glace.
+            float iceX = AquariumBuilding.IceRoomX;
+            Sprite iceRoom = PixelArt.Save($"{folder}/Aquarium_SalleBanquise.png", AquariumPanoramaIceArt.Ice(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite iceGlass = PixelArt.Save($"{folder}/Aquarium_SalleBanquise_Vitre.png", AquariumPanoramaArt.Glass(AquariumPanoramaIceArt.Light), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject iceObject = EnsureObject("Salle de la banquise", room.transform);
             iceObject.transform.localPosition = new Vector3(iceX, 0f, 0f);
             SetSprite(iceObject, iceRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3912,12 +3910,11 @@ namespace FishAndChill.Editor
             Furnish("Recif", AquariumRoomLayout.Reef, AquariumBuilding.ReefRoomX);
             Furnish("Fjords", AquariumRoomLayout.Fjord, AquariumBuilding.FjordRoomX);
             Furnish("HaLong", AquariumRoomLayout.HaLong, AquariumBuilding.HaLongRoomX);
-            Furnish("Banquise", AquariumRoomLayout.Ice, AquariumBuilding.IceRoomX);
             // L'ancien mobilier des salles remplacées par une grande vitre.
             for (int i = roomTransform.childCount - 1; i >= 0; i--)
             {
                 Transform old = roomTransform.GetChild(i);
-                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ")) Object.DestroyImmediate(old.gameObject);
+                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ")) Object.DestroyImmediate(old.gameObject);
             }
 
             var furnitureSo = new SerializedObject(aquarium);
@@ -3956,7 +3953,7 @@ namespace FishAndChill.Editor
             var haLongZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/BaieHaLong.asset");
             BuildTank(room.transform, "Poissons du bassin de la baie d'Ha Long", aquarium, haLongZone, AquariumBuilding.HaLongTank);
             var iceZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/Banquise.asset");
-            BuildTank(room.transform, "Poissons du bassin de la banquise", aquarium, iceZone, AquariumBuilding.IceTank);
+            BuildTank(room.transform, "Poissons du bassin de la banquise", aquarium, iceZone, AquariumBuilding.IceTank, AquariumHabitatSetup.Ice());
 
             BuildTankLife(room.transform, aquarium, folder);
             // Visiteurs mis de côté pour l'instant (AquariumVisitors et BuildVisitors restent prêts à resservir).
@@ -4067,7 +4064,7 @@ namespace FishAndChill.Editor
             Rect atollWater = AquariumBuilding.AtollTank;
             var atollReef = new Rect(atollWater.x, atollWater.y + 0.6f, 19f, atollWater.height - 0.6f);
             BuildLife(room, "Vie du bassin Maldives", aquarium, atollReef, 59, new[] { (atollGrass, 5, false), (atollGrass, 4, true) },
-                null, 0, null, 0, orangeAnthias, 2, 10, new Sprite[0], new Sprite[0][], new Transform[0]);
+                null, 0, null, 0, orangeAnthias, 1, 6, new Sprite[0], new Sprite[0][], new Transform[0]);
             BuildLife(room, "Lumière du bassin Maldives", aquarium, atollWater, 61, new (Sprite[], int, bool)[0],
                 bubble, 7, tallRay, 8, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
@@ -4093,11 +4090,11 @@ namespace FishAndChill.Editor
             BuildLife(room, "Vie du bassin de la baie d'Ha Long", aquarium, AquariumBuilding.HaLongTank, 97, new[] { (bayGrass, 6, false), (redWeed, 3, true) },
                 bubble, 3, ray, 3, anchovies, 4, 14, emeraldCaustics, new Sprite[0][], new Transform[0]);
 
-            // Banquise : laminaires brunes, petits capelans argentés, reflets froids sous la glace.
-            Sprite[] capelins = Frames("Capelans_Banquise", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.40f, 0.56f, 0.50f), new Color(0.88f, 0.92f, 0.94f), new Color(0.22f, 0.34f, 0.32f)), center);
-            Sprite[] iceCaustics = Frames("Reflets_Banquise", 3, f => AquariumLifeArt.Caustics(f, new Color(0.70f, 0.84f, 0.96f)), center);
-            BuildLife(room, "Vie du bassin de la banquise", aquarium, AquariumBuilding.IceTank, 101, new[] { (kelpBrown, 6, false), (redWeed, 2, true) },
-                bubble, 3, ray, 1, capelins, 4, 14, iceCaustics, new Sprite[0][], new Transform[0]);
+            // Banquise : bulles et rais de lumière sous la glace, sans bancs ajoutés (les poissons suffisent).
+            Rect iceWater = AquariumBuilding.IceTank;
+            iceWater.height = AquariumPanoramaIceArt.SurfaceHeight;
+            BuildLife(room, "Lumière du bassin de la banquise", aquarium, iceWater, 101, new (Sprite[], int, bool)[0],
+                bubble, 4, shortRay, 3, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
         }
 
         private static void BuildLife(Transform room, string name, AquariumBuilding aquarium, Rect area, int seed,

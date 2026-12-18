@@ -15,6 +15,36 @@ namespace FishAndChill.Editor
         public const int Height = 360;
         internal const int WaterTop = 12, WaterBottom = 288;
 
+        /// <summary>
+        /// Les décors se dessinent de WaterTop à WaterBottom, puis la vitre n'en montre que le bas : l'eau, jamais le ciel.
+        /// Le haut du dessin (Lift pixels) est coupé, et le sol devant la vitre gagne d'autant.
+        /// </summary>
+        internal const int Lift = 60;
+
+        /// <summary>Bas de la vitre dans le tableau final : en dessous, le rebord et le parquet.</summary>
+        internal const int GlassBottom = WaterBottom - Lift;
+
+        /// <summary>Hauteur d'eau visible derrière la vitre, en cases.</summary>
+        public const float WindowWater = (GlassBottom - WaterTop) / (float)PixelsPerUnit;
+
+        /// <summary>Hauteur du parquet et du rebord sous la vitre, en cases.</summary>
+        public const float WindowBase = (Height - GlassBottom) / (float)PixelsPerUnit;
+
+        /// <summary>Coupe le haut d'un décor dessiné de WaterTop à WaterBottom et l'encadre : cadre en haut, rebord et parquet en bas.</summary>
+        internal static Color[,] Frame(Color[,] drawn, Func<float, Color> light)
+        {
+            var p = new Color[Width, Height];
+            for (int x = 0; x < Width; x++)
+            {
+                for (int y = 0; y < Height; y++)
+                {
+                    p[x, Height - 1 - y] = y < WaterTop || y >= GlassBottom ? Opaque(Room(x, y, light(x))) : drawn[x, Height - 1 - (y + Lift)];
+                }
+            }
+
+            return p;
+        }
+
         internal static Color C(float r, float g, float b) => new Color(r, g, b, 1f);
         internal static Color Opaque(Color c) => new Color(Mathf.Clamp01(c.r), Mathf.Clamp01(c.g), Mathf.Clamp01(c.b), 1f);
 
@@ -156,24 +186,26 @@ namespace FishAndChill.Editor
 
         // ---------- Salle ----------
 
-        private static Color Room(int x, int y) => Room(x, y, Color.Lerp(C(0.36f, 0.86f, 0.90f), C(0.12f, 0.46f, 0.80f), Smooth(560f, 1240f, x)));
+        private static Color AtollLight(float x) => Color.Lerp(C(0.36f, 0.86f, 0.90f), C(0.12f, 0.46f, 0.80f), Smooth(560f, 1240f, x));
+
+        private static Color Room(int x, int y) => Room(x, y, AtollLight(x));
 
         /// <summary>Le cadre et le parquet, éclairés par la couleur du bassin à cet endroit.</summary>
         internal static Color Room(int x, int y, Color light)
         {
             if (y < WaterTop) return y >= WaterTop - 3 ? C(0.78f, 0.60f, 0.28f) : y >= WaterTop - 5 ? C(0.34f, 0.24f, 0.10f) : C(0.09f, 0.11f, 0.17f);
-            if (y < WaterBottom + 3) return C(0.96f, 0.80f, 0.44f);
-            if (y < WaterBottom + 5) return C(0.36f, 0.25f, 0.10f);
-            if (y < WaterBottom + 18)
+            if (y < GlassBottom + 3) return C(0.96f, 0.80f, 0.44f);
+            if (y < GlassBottom + 5) return C(0.36f, 0.25f, 0.10f);
+            if (y < GlassBottom + 18)
             {
                 // Rebord de bois sombre où courent des vagues de laiton.
                 Color wood = Color.Lerp(C(0.24f, 0.17f, 0.15f), light, 0.10f);
-                float wave = Mathf.Abs(y - (WaterBottom + 11f) - Mathf.Sin(x * 0.13f) * 2.4f);
-                return wave < 0.9f ? C(0.82f, 0.64f, 0.32f) : y == WaterBottom + 5 ? Color.Lerp(wood, Color.white, 0.25f) : wood;
+                float wave = Mathf.Abs(y - (GlassBottom + 11f) - Mathf.Sin(x * 0.13f) * 2.4f);
+                return wave < 0.9f ? C(0.82f, 0.64f, 0.32f) : y == GlassBottom + 5 ? Color.Lerp(wood, Color.white, 0.25f) : wood;
             }
 
             // Parquet de teck ciré qui reflète la lumière du bassin.
-            int v = y - WaterBottom - 18;
+            int v = y - GlassBottom - 18;
             if (v < 2) return C(0.07f, 0.06f, 0.08f);
             int row = v / 11, along = x + row * 47;
             Color c = Color.Lerp(C(0.25f, 0.17f, 0.14f), C(0.32f, 0.22f, 0.17f), Hash(along / 96, row, 5));
@@ -202,7 +234,7 @@ namespace FishAndChill.Editor
             }
 
             Corals(p);
-            return p;
+            return Frame(p, AtollLight);
         }
 
         // ---------- Coraux ----------
@@ -293,10 +325,10 @@ namespace FishAndChill.Editor
             var p = new Color[Width, Height];
             for (int x = 0; x < Width; x++)
             {
-                for (int y = 0; y < WaterBottom + 18; y++)
+                for (int y = 0; y < GlassBottom + 18; y++)
                 {
                     Color c = Color.clear;
-                    if (y < WaterTop || y >= WaterBottom) c = Opaque(light != null ? Room(x, y, light(x)) : Room(x, y));
+                    if (y < WaterTop || y >= GlassBottom) c = Opaque(light != null ? Room(x, y, light(x)) : Room(x, y));
                     else
                     {
                         float r = Mathf.Repeat(x + y * 0.8f + 60f, 480f);
@@ -313,7 +345,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>Rayon de lumière oblique, de la surface au fond, qui s'éteint en descendant (glisse lentement en jeu).</summary>
-        public static Color[,] Ray(int h = 264)
+        public static Color[,] Ray(int h = 204)
         {
             const int w = 168;
             var p = new Color[w, h];

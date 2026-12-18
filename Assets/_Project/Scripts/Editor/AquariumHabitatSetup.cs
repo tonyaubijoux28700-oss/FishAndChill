@@ -62,6 +62,20 @@ namespace FishAndChill.Editor
             return Build("CoteDesSquelettes", habitats, ground, AquariumPanoramaSkeletonArt.SurfaceHeight);
         }
 
+        /// <summary>Les milieux de la Banquise, vus sous la glace : estuaire gelé, dessous de la banquise, grand fond sous l'iceberg.</summary>
+        public static AquariumHabitats Ice()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "estuaire", Span = new Vector2(4.2f, 19.4f), Water = AquariumPanoramaIceArt.WaterTint(300f) },
+                new AquariumHabitats.Habitat { Id = "banquise", Span = new Vector2(19.4f, 41f), Water = AquariumPanoramaIceArt.WaterTint(950f) },
+                new AquariumHabitats.Habitat { Id = "grandfond", Span = new Vector2(41f, 59.7f), Water = AquariumPanoramaIceArt.WaterTint(1600f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaIceArt.GroundHeight(i);
+            return Build("Banquise", habitats, ground, AquariumPanoramaIceArt.SurfaceHeight);
+        }
+
         private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground, float surface)
         {
             var errors = new List<string>();

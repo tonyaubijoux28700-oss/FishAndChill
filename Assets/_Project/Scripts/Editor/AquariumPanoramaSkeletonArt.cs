@@ -324,7 +324,7 @@ namespace FishAndChill.Editor
             }
 
             Plants(p);
-            return p;
+            return Frame(p, Light);
         }
 
         private static void Set(Color[,] p, float x, float y, Color c)

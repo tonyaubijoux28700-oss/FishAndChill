@@ -73,6 +73,7 @@ namespace FishAndChill.Editor
             AquariumHabitatSetup.Atoll();
             AquariumHabitatSetup.Amazon();
             AquariumHabitatSetup.Skeleton();
+            AquariumHabitatSetup.Ice();
 
             // Une carte par espèce : le catalogue suit la table (le carnet de la scène ouverte donne l'ordre des zones).
             var index = Object.FindAnyObjectByType<UI.FishIndex>(FindObjectsInactive.Include);

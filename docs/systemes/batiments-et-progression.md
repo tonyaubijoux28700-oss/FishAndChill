@@ -480,8 +480,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   (`AquariumLifeArt.LakeRoom` : lambris, parquet, tapis, bassin d'eau douce aux galets avec souche), étage 2 =
   Amazonie en **grande vitre** (voir plus bas ; `AmazonTank`), étage 3 = salle Japon (`AquariumJapanArt` : tatamis, shōji,
   branches de cerisier, bassin d'eau de mer aux rochers sombres ; `JapanTank`), étage 4 = Grande Barrière
-  (`AquariumReefArt` : cabane de plage, fresque marine, sable blanc et caillebotis ; `ReefTank`), étage 5 = Maldives en **grande vitre** (voir plus bas), … étage 9 = baie d'Ha Long, étage 10 = banquise (`AquariumIceArt` : plancher de bouleau, rondins
-  blanchis givrés, bassin d'eau glacée sous un plafond de glace ; `IceTank`).
+  (`AquariumReefArt` : cabane de plage, fresque marine, sable blanc et caillebotis ; `ReefTank`), étage 5 = Maldives en **grande vitre** (voir plus bas), … étage 9 = baie d'Ha Long, étage 10 = Banquise en grande vitre.
   Dans la scène, les salles restent côte à côte (intérieur 346 cases de large) mais les passages sont murés
   (`AquariumAmazonArt.CloseLeftPassage`, sols marchables salle par salle) et la caméra est bornée à l'étage courant
   (`InteriorBuilding.CameraRect`). **Ascenseur** à chaque étage, dans le mur du bas qu'on ne voit
@@ -509,9 +508,11 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   vannerie, tapis rond tressé, barque exposée, bancs en rondins, sapins en pot), Japon en jardin zen (gravier ratissé en cercles autour
   des rochers, pas japonais, engawa devant le bassin, bonsaï, lanternes et bancs de pierre). Les bancs en fer ne
   restent que dans le grand hall (`AquariumBuilding.Benches`).
-  **Étages en grande vitre** (Maldives, Amazonie et Côte des Squelettes, les autres étages suivront un par un, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
-  vue de face, 60 cases de long et presque toute la hauteur de l'écran, qui défile quand on la longe ; en bas, une
-  bande de parquet (`AquariumBuilding.WindowRoomHeight` 11,25, `WindowFloorTop` 1,5 ; tapis de l'ascenseur au début, pas de
+  **Étages en grande vitre** (Maldives, Amazonie, Côte des Squelettes et Banquise, les autres étages suivront un par un, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
+  vue de face, 60 cases de long, qui défile quand on la longe. **On n'y voit que l'eau, jamais le ciel** : chaque décor se
+  dessine en entier puis `AquariumPanoramaArt.Frame` coupe ses 60 px du haut (`Lift`) ; la vitre fait 6,75 cases d'eau
+  (`WindowWater`) au-dessus d'un sol de 4,125 cases (`WindowBase` : rebord puis parquet où l'on se déplace librement,
+  `AquariumBuilding.WindowRoomHeight` 11,25, `WindowFloorTop` 3,2 ; tapis de l'ascenseur au début, pas de
   mobilier, petite carte cachée par `HidesMinimap`). Maldives : **récif** peu profond, **tombant**, **grand bleu**. Décor, vitre
   (montants de laiton, reflets, cadre) et rayons : `Editor/AquariumPanoramaArt` (1920×360 px). Chaque espèce reste dans
   **son milieu** : `World/AquariumHabitats` (asset `Data/Aquarium/Milieux_Maldives`, branché sur `AquariumTank._habitats`),
@@ -527,8 +528,8 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   (`WindowPromptSpot`).
   **Amazonie** (`Editor/AquariumPanoramaAmazonArt`, `AquariumHabitatSetup.Amazon`, asset `Milieux_FleuveAmazone`) :
   **ruisseau** de forêt clair, **forêt inondée** à l'eau couleur thé, rencontre des deux eaux, **grand fleuve** ocre aux
-  nénuphars géants et son banc de sable. La surface se voit, jungle et ciel au-dessus : `AquariumHabitats.Surface` (6,75
-  cases) borne la nage, la vitre reste entière pour la vue de près. Deux comportements de plus dans la table : `surface` (à fleur d'eau,
+  nénuphars géants et son banc de sable. La surface est le haut de la vitre : `AquariumHabitats.Surface` (6,75
+  cases) borne la nage. Deux comportements de plus dans la table : `surface` (à fleur d'eau,
   les quatre-yeux, tous sur la même ligne, `AquariumMath.LineSlot`) et `pose` (le pléco sur son tronc, « x,y » dans
   `detail`) ; `nage` et `fond` acceptent un coin « début,fin » dans `detail` (en cases depuis le bord gauche) : la raie motoro
   sur son banc, les géants et la forêt répartis pour ne pas s'entasser ; vide, le coin vient de `Territory`.
@@ -536,7 +537,13 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   `Milieux_CoteDesSquelettes`) : plage qui descend dans l'eau, **forêt de kelp** du Cap sur des rochers aux moules et
   oursins, **épave** d'un cargo rouillé posé sur le sable, cassé à l'arrière (passerelle, cheminée, hublots, mât qui sort
   dans la brume ; la lingue dans le trou de la coque, `HoleSpot`), **large** bleu sombre avec un squelette de baleine sur
-  le fond ; au-dessus de l'eau, brume, dunes roses et mouettes. Rayon commun aux vitres à surface : `Rayon_SousSurface`.
+  le fond. Rayon commun aux vitres à surface : `Rayon_SousSurface`.
+  **Banquise** (`Editor/AquariumPanoramaIceArt`, `AquariumHabitatSetup.Ice`, asset `Milieux_Banquise`) : vue sous la
+  glace, dont on voit le dessous en haut de la vitre (glaçons, algues de glace) ; **estuaire** gelé aux galets de rivière
+  et sa berge, la ligne d'un trou de pêche qui descend ; **dessous de la banquise** avec sa crête de pression, une fissure
+  d'où tombe la lumière, laminaires, étoiles de mer, concombres de mer et ophiures ; **grand fond** sous la quille
+  turquoise d'un iceberg. **Pas trop chargé** : bancs de 5 au plus (sauf les néons, 7, et les fusiliers, 6), un banc par
+  espèce ; c'est la règle pour les étages suivants aussi.
   **9e étage, baie d'Ha Long** (`AquariumHaLongArt`, `HaLongTank`, mobilier `AquariumRoomLayout.HaLong`) : tomettes de
   terre cuite, mur de panneaux laqués rouges à liserés dorés, bassin d'eau émeraude aux petits pitons calcaires
   verdoyants, sable clair, herbiers et bambous d'eau ; jonque miniature sur son socle, bambous en pot, lanternes de soie.

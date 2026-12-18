@@ -19,7 +19,7 @@ namespace FishAndChill.World
     /// - l'étage Maldives (60×11,25 cases) : une seule grande vitre vue de face, du récif au grand bleu, qu'on longe ;
     /// - l'étage Côte des Squelettes (60×11,25 cases) : une grande vitre vue de face, du kelp à l'épave et au large, qu'on longe ;
     /// - la salle des fjords de Norvège (24×18 cases), au bout : cabane de pêcheur en rondins, bassin d'eau froide aux laminaires.
-    /// - la salle de la banquise (24×18 cases), tout au bout : plancher de bouleau, bassin d'eau glacée sous un plafond de glace.
+    /// - l'étage de la banquise (60×11,25 cases), tout au bout : une grande vitre vue sous la glace, de la rivière gelée au grand fond.
     /// Chaque bassin montre les espèces de sa zone. Devant l'un ou l'autre, E dépose le sac : chaque nouvelle espèce entre,
     /// une espèce déjà exposée ne change plus (la taille ne compte pas) ; les doublons restent dans le sac.
     /// </summary>
@@ -43,14 +43,17 @@ namespace FishAndChill.World
         public const float FjordRoomX = SkeletonRoomX + SkeletonRoomWidth + PassageWidth;
         public const float HaLongRoomWidth = 24f;
         public const float HaLongRoomX = FjordRoomX + FjordRoomWidth + PassageWidth;
-        public const float IceRoomWidth = 24f;
+        public const float IceRoomWidth = 60f;
         public const float IceRoomX = HaLongRoomX + HaLongRoomWidth + PassageWidth;
         public const float InteriorWidth = IceRoomX + IceRoomWidth;
         public const float InteriorHeight = 18f;
 
-        /// <summary>Les étages en grande vitre (Amazonie, Maldives, Côte des Squelettes) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
+        /// <summary>Les étages en grande vitre (Amazonie, Maldives, Côte des Squelettes, Banquise) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
         public const float WindowRoomHeight = 11.25f;
-        public const float WindowFloorTop = 1.5f;
+        /// <summary>Grandes vitres : parquet et rebord sous la vitre, puis l'eau seule (pas de ciel), en cases.</summary>
+        public const float WindowBase = 4.125f, WindowWater = 6.75f;
+
+        public const float WindowFloorTop = 3.2f;
 
         /// <summary>Haut du sol : au-delà commencent les bassins.</summary>
         public const float FloorTop = 10.75f;
@@ -62,14 +65,14 @@ namespace FishAndChill.World
         /// <summary>Eau du bassin du hall et de celui de la salle du lac (relatives au coin de la salle).</summary>
         public static readonly Rect HallTank = new Rect(2.4f, 12.4f, HallWidth - 4.8f, 4.4f);
         public static readonly Rect LakeTank = new Rect(LakeRoomX + 2.4f, 12.4f, LakeRoomWidth - 4.8f, 4.4f);
-        public static readonly Rect AmazonTank = new Rect(AmazonRoomX, 2.25f, AmazonRoomWidth, 8.625f);
+        public static readonly Rect AmazonTank = new Rect(AmazonRoomX, WindowBase, AmazonRoomWidth, WindowWater);
         public static readonly Rect JapanTank = new Rect(JapanRoomX + 2.4f, 12.4f, JapanRoomWidth - 4.8f, 4.4f);
         public static readonly Rect ReefTank = new Rect(ReefRoomX + 2.4f, 12.4f, ReefRoomWidth - 4.8f, 4.4f);
-        public static readonly Rect AtollTank = new Rect(AtollRoomX, 2.25f, AtollRoomWidth, 8.625f);
-        public static readonly Rect SkeletonTank = new Rect(SkeletonRoomX, 2.25f, SkeletonRoomWidth, 8.625f);
+        public static readonly Rect AtollTank = new Rect(AtollRoomX, WindowBase, AtollRoomWidth, WindowWater);
+        public static readonly Rect SkeletonTank = new Rect(SkeletonRoomX, WindowBase, SkeletonRoomWidth, WindowWater);
         public static readonly Rect FjordTank = new Rect(FjordRoomX + 2.4f, 12.4f, FjordRoomWidth - 4.8f, 4.4f);
         public static readonly Rect HaLongTank = new Rect(HaLongRoomX + 2.4f, 12.4f, HaLongRoomWidth - 4.8f, 4.4f);
-        public static readonly Rect IceTank = new Rect(IceRoomX + 2.4f, 12.4f, IceRoomWidth - 4.8f, 4.4f);
+        public static readonly Rect IceTank = new Rect(IceRoomX, WindowBase, IceRoomWidth, WindowWater);
 
         /// <summary>
         /// Les étages : le hall au rez-de-chaussée, puis une salle par zone. Les salles restent côte à côte dans le monde,
@@ -86,7 +89,7 @@ namespace FishAndChill.World
             new Rect(SkeletonRoomX, 0f, SkeletonRoomWidth, WindowRoomHeight),
             new Rect(FjordRoomX, 0f, FjordRoomWidth, InteriorHeight),
             new Rect(HaLongRoomX, 0f, HaLongRoomWidth, InteriorHeight),
-            new Rect(IceRoomX, 0f, IceRoomWidth, InteriorHeight),
+            new Rect(IceRoomX, 0f, IceRoomWidth, WindowRoomHeight),
         };
 
         /// <summary>
@@ -104,7 +107,7 @@ namespace FishAndChill.World
             new Vector2(SkeletonRoomX + 6.5f, 0f),   // côté plage
             new Vector2(FjordRoomX + FjordRoomWidth * 0.5f, 0f),
             new Vector2(HaLongRoomX + HaLongRoomWidth * 0.5f, 0f),
-            new Vector2(IceRoomX + IceRoomWidth * 0.5f, 0f),
+            new Vector2(IceRoomX + 6.5f, 0f),   // côté rivière
         };
 
         /// <summary>Colonnes à méduses (pied, relatif au coin de la salle).</summary>

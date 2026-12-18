@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a1afbcd65e16c704cbf90b981ef32e1e
+guid: 89fffbbe6c17b6e4b84a366f70c483f2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9100044944809451384
-    second: Meuble_Banquise_4_0
+      213: 5329283231883990839
+    second: amblyraja-hyperborea_1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,8 +50,8 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 9
-  spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 16
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Meuble_Banquise_4_0
+      name: amblyraja-hyperborea_1_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 0
-        width: 20
-        height: 44
+        x: 0
+        y: 10
+        width: 104
+        height: 79
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 87fd477c9aad94e70800000000000000
-      internalID: 9100044944809451384
+      spriteID: 73714e71dda65f940800000000000000
+      internalID: 5329283231883990839
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Meuble_Banquise_4_0: 9100044944809451384
+      amblyraja-hyperborea_1_0: 5329283231883990839
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

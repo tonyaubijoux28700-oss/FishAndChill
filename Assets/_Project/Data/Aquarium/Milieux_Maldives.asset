@@ -26,7 +26,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 926ac7f1c05c8b047b7d07f4d826210a, type: 2}
     Habitat: 0
     Behaviour: 0
-    School: 5
+    School: 3
     Depth: {x: 0.3, y: 0.65}
     Plane: 1
     Frames: []
@@ -35,7 +35,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: c5ec249653d7a6b49a118142881449e0, type: 2}
     Habitat: 0
     Behaviour: 0
-    School: 3
+    School: 2
     Depth: {x: 0.4, y: 0.85}
     Plane: 2
     Frames: []
@@ -44,7 +44,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 1786ed29852ec9c4f9291e46f08118d9, type: 2}
     Habitat: 0
     Behaviour: 0
-    School: 3
+    School: 2
     Depth: {x: 0.12, y: 0.4}
     Plane: 2
     Frames: []
@@ -89,7 +89,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 80d6058fc938e7e4cbc73dbd22a6fef3, type: 2}
     Habitat: 0
     Behaviour: 0
-    School: 3
+    School: 2
     Depth: {x: 0, y: 0.1}
     Plane: 2
     Frames: []
@@ -107,7 +107,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 91a6568aa5fc69741ba47edbaf6e97f2, type: 2}
     Habitat: 0
     Behaviour: 0
-    School: 3
+    School: 2
     Depth: {x: 0.1, y: 0.4}
     Plane: 2
     Frames: []
@@ -125,7 +125,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 06c31cd0c6179e24483bf7c93084cc6a, type: 2}
     Habitat: 1
     Behaviour: 0
-    School: 14
+    School: 6
     Depth: {x: 0.65, y: 0.9}
     Plane: 1
     Frames: []
@@ -134,7 +134,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: c3dc5823be6458b469e1ac91f363c852, type: 2}
     Habitat: 1
     Behaviour: 0
-    School: 5
+    School: 3
     Depth: {x: 0.3, y: 0.6}
     Plane: 1
     Frames: []
@@ -209,7 +209,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: f3503a384ff62ed4586ee968acf924fe, type: 2}
     Habitat: 2
     Behaviour: 0
-    School: 7
+    School: 4
     Depth: {x: 0.7, y: 0.95}
     Plane: 0
     Frames: []
@@ -231,7 +231,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: e86fbee0015f27d428cb9442e8149d85, type: 2}
     Habitat: 2
     Behaviour: 0
-    School: 4
+    School: 3
     Depth: {x: 0.25, y: 0.7}
     Plane: 1
     Frames:

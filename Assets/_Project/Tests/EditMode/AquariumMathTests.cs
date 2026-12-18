@@ -106,6 +106,7 @@ namespace FishAndChill.Tests
             Assert.That(rows.FindAll(r => r.Zone == "Maldives").Count, Is.GreaterThanOrEqualTo(27));
             Assert.That(rows.FindAll(r => r.Zone == "FleuveAmazone").Count, Is.GreaterThanOrEqualTo(25));
             Assert.That(rows.FindAll(r => r.Zone == "CoteDesSquelettes").Count, Is.GreaterThanOrEqualTo(23));
+            Assert.That(rows.FindAll(r => r.Zone == "Banquise").Count, Is.GreaterThanOrEqualTo(23));
         }
 
         [Test]
@@ -140,6 +141,7 @@ namespace FishAndChill.Tests
             Assert.That(AquariumBuilding.IsWindowFloor(2), Is.True, "Amazonie");
             Assert.That(AquariumBuilding.IsWindowFloor(5), Is.True, "Maldives");
             Assert.That(AquariumBuilding.IsWindowFloor(6), Is.True, "Côte des Squelettes");
+            Assert.That(AquariumBuilding.IsWindowFloor(9), Is.True, "Banquise");
             Assert.That(AquariumBuilding.IsWindowFloor(-1), Is.False);
             Assert.That(AquariumBuilding.FloorTopOf(2), Is.EqualTo(AquariumBuilding.WindowFloorTop));
         }

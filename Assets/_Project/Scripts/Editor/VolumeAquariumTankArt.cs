@@ -650,49 +650,5 @@ namespace FishAndChill.Editor
             Pebbles(cv, 280f, 340f, 4, 5, C(0.80f, 0.78f, 0.72f), C(0.66f, 0.64f, 0.58f));
         });
 
-        /// <summary>Banquise : eau glacée, plafond de glace et stalactites, blocs de glace, galets sombres, laminaires brunes, anémones blanches.</summary>
-        public static Color[,] Ice(Color[,] room16) => Compose(room16, cv =>
-        {
-            Color ice = C(0.82f, 0.94f, 1f), iceShade = C(0.56f, 0.78f, 0.92f);
-            DrawWater(cv, new Water
-            {
-                Shallow = C(0.58f, 0.82f, 0.90f), Deep = C(0.08f, 0.20f, 0.34f), Far = C(0.12f, 0.26f, 0.40f), Near = C(0.10f, 0.22f, 0.34f), Rays = 0.14f,
-                Air = C(0.72f, 0.86f, 0.94f),
-            });
-            DrawSand(cv, C(0.40f, 0.42f, 0.46f), true);
-
-            // Plafond de banquise : épaisseur qui varie, stalactites de glace.
-            float IceBottom(float x) => WaterLine + 9f + Mathf.Sin(x * 0.05f) * 4f + Mathf.Sin(x * 0.13f + 1f) * 2f;
-            Func<int, int, Color, Color> iceTexture = (x, y, c) =>
-                Mathf.Abs(Mathf.Repeat(x * 0.8f - y * 1.4f, 40f) - 20f) < 1.2f ? Color.Lerp(c, Color.white, 0.6f) : Hash(x / 3, y / 2, 111) > 0.85f ? Color.Lerp(c, iceShade, 0.5f) : c;
-            cv.Piece((x, y) => InWater(x, y) && y >= WaterLine && y < IceBottom(x), ice, 3f, iceTexture, 0.4f, 0.6f);
-            for (int i = 0; i < 22; i++)
-            {
-                float cx = Mathf.Lerp(Left + 12, Right - 12, Hash(i, 1, 112));
-                float len = 8f + Hash(i, 2, 113) * 26f, w = 3f + Hash(i, 3, 114) * 4f;
-                float baseY = IceBottom(cx) - 1f;
-                cv.Piece((x, y) => InWater(x, y) && y >= baseY && y < baseY + len * (1f - Mathf.Abs(x - cx) / w), ice, 2f, iceTexture, 0.3f, 0.6f);
-            }
-
-            // Blocs de glace tombés au fond, galets sombres.
-            foreach ((float bx, float bw, float bh, float tilt) in new[] { (190f, 34f, 30f, 0.15f), (236f, 18f, 16f, -0.2f), (660f, 40f, 34f, -0.12f), (720f, 20f, 18f, 0.2f) })
-            {
-                cv.Piece((x, y) =>
-                {
-                    float dx = x - bx, dy = y - (Floor - bh * 0.5f + 4f);
-                    float u = dx * Mathf.Cos(tilt) + dy * Mathf.Sin(tilt), v = -dx * Mathf.Sin(tilt) + dy * Mathf.Cos(tilt);
-                    return InWater(x, y) && Mathf.Abs(u) < bw && Mathf.Abs(v) < bh * 0.5f && y < Floor + 5f;
-                }, ice, 4f, iceTexture, 0.6f, 0.55f);
-            }
-
-            Pebbles(cv, 280f, 620f, 16, 7, C(0.26f, 0.28f, 0.32f), C(0.36f, 0.38f, 0.42f), C(0.20f, 0.22f, 0.26f), C(0.46f, 0.44f, 0.42f));
-            Laminaria(cv, 310f, 110f, C(0.50f, 0.38f, 0.16f));
-            Laminaria(cv, 452f, 96f, C(0.44f, 0.34f, 0.14f));
-            Laminaria(cv, 560f, 124f, C(0.50f, 0.38f, 0.16f));
-            Anemone(cv, 400f, Floor + 2f, C(0.94f, 0.94f, 0.96f), C(1f, 0.72f, 0.60f));
-            Anemone(cv, 610f, Floor + 2f, C(0.96f, 0.70f, 0.56f));
-            Star(cv, 506f, Floor + 4f, 10f, C(0.86f, 0.30f, 0.30f));
-            Urchin(cv, 360f, Floor + 3f, C(0.40f, 0.62f, 0.30f), 0.8f);
-        });
     }
 }
