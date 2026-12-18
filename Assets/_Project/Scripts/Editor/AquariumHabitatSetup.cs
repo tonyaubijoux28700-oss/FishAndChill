@@ -91,6 +91,21 @@ namespace FishAndChill.Editor
             return Build("BaieJaponaise", habitats, ground, AquariumPanoramaJapanArt.SurfaceHeight);
         }
 
+        /// <summary>Les milieux de la Grande Barrière : mangrove, jardin de corail, passe, épave de l'hydravion.</summary>
+        public static AquariumHabitats Reef()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "mangrove", Span = new Vector2(0.4f, 14.7f), Water = AquariumPanoramaReefArt.WaterTint(240f) },
+                new AquariumHabitats.Habitat { Id = "corail", Span = new Vector2(14.7f, 37.2f), Water = AquariumPanoramaReefArt.WaterTint(820f) },
+                new AquariumHabitats.Habitat { Id = "passe", Span = new Vector2(37.2f, 46.2f), Water = AquariumPanoramaReefArt.WaterTint(1330f) },
+                new AquariumHabitats.Habitat { Id = "epave", Span = new Vector2(46.2f, 59.7f), Water = AquariumPanoramaReefArt.WaterTint(1700f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaReefArt.GroundHeight(i);
+            return Build("GrandeBarriere", habitats, ground, AquariumPanoramaReefArt.SurfaceHeight);
+        }
+
         private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground, float surface)
         {
             var errors = new List<string>();

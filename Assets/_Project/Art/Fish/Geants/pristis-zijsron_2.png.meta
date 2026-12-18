@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b07ccf3efaa1dd64db859ccc869421ea
+guid: 0ac5db3b1cb7f044986ab9c709b9898c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3489282915449100543
-    second: Meuble_Recif_3_0
+      213: -2535342198097088743
+    second: pristis-zijsron_2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,8 +50,8 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 9
-  spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 16
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Meuble_Recif_3_0
+      name: pristis-zijsron_2_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 0
-        width: 38
-        height: 26
+        x: 0
+        y: 5
+        width: 153
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 10721d7eca3939fc0800000000000000
-      internalID: -3489282915449100543
+      spriteID: 91f6d5224b7a0dcd0800000000000000
+      internalID: -2535342198097088743
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Meuble_Recif_3_0: -3489282915449100543
+      pristis-zijsron_2_0: -2535342198097088743
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

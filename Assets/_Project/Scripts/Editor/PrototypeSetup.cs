@@ -73,6 +73,7 @@ namespace FishAndChill.Editor
             AquariumHabitatSetup.Atoll();
             AquariumHabitatSetup.Amazon();
             AquariumHabitatSetup.Japan();
+            AquariumHabitatSetup.Reef();
             AquariumHabitatSetup.Skeleton();
             AquariumHabitatSetup.Ice();
 

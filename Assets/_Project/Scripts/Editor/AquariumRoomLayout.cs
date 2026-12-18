@@ -40,16 +40,6 @@ namespace FishAndChill.Editor
             new Prop("Sapin en pot", AquariumPropArt.PottedFir, 22.6f, 8.2f, 1f, 0.5f),
         };
 
-        public static readonly Prop[] Reef =
-        {
-            new Prop("Bénitier géant", AquariumPropArt.GiantClam, 16f, 3.6f, 2.6f, 0.7f),
-            new Prop("Transat", AquariumPropArt.DeckChair, 4.5f, 6.4f, 2.2f, 0.6f),
-            new Prop("Transat", AquariumPropArt.DeckChair, 19.5f, 6.4f, 2.2f, 0.6f),
-            new Prop("Ancre", AquariumPropArt.Anchor, 21.6f, 1.2f, 1.2f, 0.5f),
-            new Prop("Bouée", AquariumPropArt.Lifebuoy, 1.4f, 8.2f, 0.6f, 0.4f),
-            new Prop("Bouée", AquariumPropArt.Lifebuoy, 22.6f, 8.2f, 0.6f, 0.4f),
-        };
-
         /// <summary>Salle de la baie d'Ha Long : jonque miniature et bambous en pot devant le bassin, lanternes de soie.</summary>
         public static readonly Prop[] HaLong =
         {

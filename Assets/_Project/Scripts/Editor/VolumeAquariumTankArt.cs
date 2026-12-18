@@ -443,52 +443,6 @@ namespace FishAndChill.Editor
             }
         });
 
-        /// <summary>Grande Barrière : turquoise lumineux, sable blanc, jardin de coraux serré, bénitier géant, anémone.</summary>
-        public static Color[,] Reef(Color[,] room16) => Compose(room16, cv =>
-        {
-            Color rock = C(0.62f, 0.58f, 0.56f), pinkCrust = C(0.90f, 0.56f, 0.62f), greenCrust = C(0.52f, 0.72f, 0.46f);
-            DrawWater(cv, new Water
-            {
-                Shallow = C(0.52f, 0.90f, 0.90f), Deep = C(0.12f, 0.52f, 0.66f), Far = C(0.18f, 0.56f, 0.68f), Near = C(0.14f, 0.46f, 0.60f), Rays = 0.2f,
-            });
-            DrawSand(cv, C(0.96f, 0.92f, 0.80f));
-
-            float LeftTop(float x) => Mathf.Min(Peak(x, 180f, 70f, 118f), Peak(x, 260f, 34f, 150f));
-            float RightTop(float x) => Mathf.Min(Peak(x, 700f, 82f, 112f), Peak(x, 600f, 36f, 156f));
-            Massif(cv, LeftTop, rock, pinkCrust, greenCrust, 18f);
-            Massif(cv, RightTop, rock, pinkCrust, greenCrust, 18f);
-            Boulder(cv, 430f, 30f, 22f, rock, pinkCrust, greenCrust);
-
-            Color pink = C(0.98f, 0.50f, 0.62f), orange = C(1f, 0.62f, 0.26f), purple = C(0.66f, 0.42f, 0.88f);
-            Color yellow = C(1f, 0.84f, 0.34f), mint = C(0.40f, 0.82f, 0.68f), blue = C(0.40f, 0.62f, 0.96f), red = C(0.90f, 0.30f, 0.36f);
-            Branching(cv, 136f, LeftTop(136f) + 3f, 28f, blue);
-            Table(cv, 178f, LeftTop(178f) + 4f, 22f, mint);
-            Branching(cv, 216f, LeftTop(216f) + 3f, 22f, pink);
-            Sponges(cv, 254f, LeftTop(254f) + 4f, purple, 0.8f);
-            Brain(cv, 150f, Floor - 1f, 12f, yellow);
-            SeaFan(cv, 296f, Floor - 2f, 22f, red);
-            Anemone(cv, 430f, 168f, C(0.96f, 0.56f, 0.40f));
-            Branching(cv, 370f, Floor + 2f, 26f, orange);
-            Brain(cv, 488f, Floor - 1f, 10f, C(0.70f, 0.86f, 0.52f));
-            Branching(cv, 528f, Floor + 2f, 20f, purple);
-            SeaFan(cv, 600f, RightTop(600f) + 3f, 18f, C(0.96f, 0.66f, 0.30f));
-            Branching(cv, 652f, RightTop(652f) + 3f, 28f, yellow);
-            Table(cv, 704f, RightTop(704f) + 4f, 26f, C(0.66f, 0.56f, 0.86f));
-            Branching(cv, 752f, RightTop(752f) + 3f, 22f, pink);
-            Sponges(cv, 680f, Floor + 3f, orange);
-            Brain(cv, 744f, Floor - 1f, 12f, blue);
-
-            // Bénitier géant : coquille ondulée, manteau bleu tacheté.
-            cv.Piece((x, y) => Ellipse(456f, Floor - 2f, 20f, 9f)(x, y) && y < Floor + 4f, C(0.86f, 0.84f, 0.76f), 4f,
-                (x, y, c) => Mathf.Sin((x - 456f) * 0.7f) > 0.5f ? Darker(c, 0.82f) : c);
-            cv.Piece((x, y) => Ellipse(456f, Floor - 8f, 15f, 3f)(x, y), C(0.26f, 0.48f, 0.86f), 1.5f,
-                (x, y, c) => Hash(x, y, 93) > 0.75f ? C(0.50f, 0.92f, 0.90f) : c);
-
-            Star(cv, 330f, Floor + 4f, 10f, C(0.30f, 0.52f, 0.96f));
-            Shell(cv, 560f, C(0.98f, 0.86f, 0.80f));
-            Shell(cv, 400f, C(0.96f, 0.76f, 0.70f));
-        });
-
         /// <summary>Fjords : eau froide bleu-vert sombre, rochers aux algues roses, laminaires, oursins, étoiles de mer, moules.</summary>
         public static Color[,] Fjord(Color[,] room16) => Compose(room16, cv =>
         {

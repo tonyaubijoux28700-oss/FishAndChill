@@ -3769,12 +3769,10 @@ namespace FishAndChill.Editor
             japanGlassObject.transform.localPosition = new Vector3(japanX, 0f, 0f);
             SetSprite(japanGlassObject, japanGlass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
-            // Salle Grande Barrière, au bout de la salle Japon.
-            float reefX = AquariumBuilding.ReefRoomX - AquariumBuilding.PassageWidth;
-            Color[,] reefRoomPixels = AquariumReefArt.ReefRoom();
-            AquariumAmazonArt.CloseLeftPassage(reefRoomPixels);
-            Sprite reefRoom = PixelArt.Save($"{folder}/Aquarium_SalleRecif.png", VolumeAquariumTankArt.Reef(reefRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite reefGlass = PixelArt.Save($"{folder}/Aquarium_SalleRecif_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumReefArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            // Étage Grande Barrière : une grande vitre, de la mangrove à l'hydravion coulé.
+            float reefX = AquariumBuilding.ReefRoomX;
+            Sprite reefRoom = PixelArt.Save($"{folder}/Aquarium_SalleRecif.png", AquariumPanoramaReefArt.Reef(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite reefGlass = PixelArt.Save($"{folder}/Aquarium_SalleRecif_Vitre.png", AquariumPanoramaArt.Glass(AquariumPanoramaReefArt.Light), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject reefObject = EnsureObject("Salle Grande Barrière", room.transform);
             reefObject.transform.localPosition = new Vector3(reefX, 0f, 0f);
             SetSprite(reefObject, reefRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3904,14 +3902,13 @@ namespace FishAndChill.Editor
             }
 
             Furnish("Lac", AquariumRoomLayout.Lake, AquariumBuilding.LakeRoomX);
-            Furnish("Recif", AquariumRoomLayout.Reef, AquariumBuilding.ReefRoomX);
             Furnish("Fjords", AquariumRoomLayout.Fjord, AquariumBuilding.FjordRoomX);
             Furnish("HaLong", AquariumRoomLayout.HaLong, AquariumBuilding.HaLongRoomX);
             // L'ancien mobilier des salles remplacées par une grande vitre.
             for (int i = roomTransform.childCount - 1; i >= 0; i--)
             {
                 Transform old = roomTransform.GetChild(i);
-                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ") || old.name.Contains("(Japon ")) Object.DestroyImmediate(old.gameObject);
+                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ") || old.name.Contains("(Japon ") || old.name.Contains("(Recif ")) Object.DestroyImmediate(old.gameObject);
             }
 
             var furnitureSo = new SerializedObject(aquarium);
@@ -3940,7 +3937,7 @@ namespace FishAndChill.Editor
             var japan = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/BaieJaponaise.asset");
             BuildTank(room.transform, "Poissons du bassin Japon", aquarium, japan, AquariumBuilding.JapanTank, AquariumHabitatSetup.Japan());
             var reefZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/GrandeBarriere.asset");
-            BuildTank(room.transform, "Poissons du bassin Grande Barrière", aquarium, reefZone, AquariumBuilding.ReefTank);
+            BuildTank(room.transform, "Poissons du bassin Grande Barrière", aquarium, reefZone, AquariumBuilding.ReefTank, AquariumHabitatSetup.Reef());
             var atollZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/Maldives.asset");
             BuildTank(room.transform, "Poissons du bassin Maldives", aquarium, atollZone, AquariumBuilding.AtollTank, AquariumHabitatSetup.Atoll());
             var skeletonZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/CoteDesSquelettes.asset");
@@ -4045,13 +4042,14 @@ namespace FishAndChill.Editor
             BuildLife(room, "Lumière du bassin Japon", aquarium, japanLit, 41, new (Sprite[], int, bool)[0],
                 bubble, 4, shortRay, 4, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
-            // Grande Barrière : coraux mous roses, herbiers devant, bancs de demoiselles bleues, reflets turquoise.
-            Sprite[] softCoral = Frames("CorailMou", 3, f => AquariumLifeArt.Plant(f, 16, 30, 5, new Color(0.94f, 0.56f, 0.70f), new Color(0.74f, 0.36f, 0.52f), new Color(1f, 0.80f, 0.88f), false, 31), bottom);
+            // Grande Barrière : herbier qui ondule dans la mangrove ; bulles et rayons sur le corail et la passe.
             Sprite[] reefGrass = Frames("HerbierRecif", 3, f => AquariumLifeArt.Plant(f, 18, 18, 5, new Color(0.40f, 0.76f, 0.46f), new Color(0.24f, 0.56f, 0.32f), new Color(0.62f, 0.90f, 0.62f), false, 37), bottom);
-            Sprite[] chromis = Frames("Demoiselle", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.24f, 0.52f, 0.96f), new Color(0.56f, 0.80f, 1f), new Color(0.18f, 0.36f, 0.80f)), center);
-            Sprite[] reefCaustics = Frames("Reflets_Recif", 3, f => AquariumLifeArt.Caustics(f, new Color(0.70f, 1f, 1f)), center);
-            BuildLife(room, "Vie du bassin Grande Barrière", aquarium, AquariumBuilding.ReefTank, 47, new[] { (softCoral, 6, false), (reefGrass, 5, true) },
-                bubble, 4, ray, 5, chromis, 3, 12, reefCaustics, new Sprite[0][], new Transform[0]);
+            Rect reefWater = AquariumBuilding.ReefTank;
+            reefWater.height = AquariumPanoramaReefArt.SurfaceHeight;
+            BuildLife(room, "Vie du bassin Grande Barrière", aquarium, new Rect(reefWater.x + 5f, reefWater.y + 0.3f, 9f, 1.2f), 47, new[] { (reefGrass, 3, false), (reefGrass, 2, true) },
+                null, 0, null, 0, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
+            BuildLife(room, "Lumière du bassin Grande Barrière", aquarium, new Rect(reefWater.x + 15f, reefWater.y, 31f, reefWater.height), 49, new (Sprite[], int, bool)[0],
+                bubble, 5, shortRay, 6, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
             // Maldives, la grande vitre : herbiers et petits anthias sur le récif ; rayons et bulles tout du long.
             Sprite[] atollGrass = Frames("HerbierAtoll", 3, f => AquariumLifeArt.Plant(f, 18, 16, 5, new Color(0.36f, 0.72f, 0.50f), new Color(0.22f, 0.52f, 0.36f), new Color(0.58f, 0.88f, 0.66f), false, 53), bottom);

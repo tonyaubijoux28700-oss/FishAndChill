@@ -478,8 +478,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   amphore ; colonnes à appliques, sol de marbre aux joints dorés et reflets du bassin, allée noire à vague dorée,
   médaillon au poisson d'or, une colonne à méduses, bancs en fer forgé), étage 1 = salle du lac
   (`AquariumLifeArt.LakeRoom` : lambris, parquet, tapis, bassin d'eau douce aux galets avec souche), étage 2 =
-  Amazonie en **grande vitre** (voir plus bas ; `AmazonTank`), étage 3 = Japon en **grande vitre** (`JapanTank`), étage 4 = Grande Barrière
-  (`AquariumReefArt` : cabane de plage, fresque marine, sable blanc et caillebotis ; `ReefTank`), étage 5 = Maldives en **grande vitre** (voir plus bas), … étage 9 = baie d'Ha Long, étage 10 = Banquise en grande vitre.
+  Amazonie en **grande vitre** (voir plus bas ; `AmazonTank`), étage 3 = Japon en **grande vitre** (`JapanTank`), étage 4 = Grande Barrière en **grande vitre** (`ReefTank`), étage 5 = Maldives en **grande vitre** (voir plus bas), … étage 9 = baie d'Ha Long, étage 10 = Banquise en grande vitre.
   Dans la scène, les salles restent côte à côte (intérieur 346 cases de large) mais les passages sont murés
   (`AquariumAmazonArt.CloseLeftPassage`, sols marchables salle par salle) et la caméra est bornée à l'étage courant
   (`InteriorBuilding.CameraRect`). **Ascenseur** à chaque étage, dans le mur du bas qu'on ne voit
@@ -506,7 +505,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   `AquariumRoomLayout`, posé par `MapSetup` et rendu solide par `AquariumBuilding._furniture`) : lac en chalet (parquet en
   vannerie, tapis rond tressé, barque exposée, bancs en rondins, sapins en pot). Les bancs en fer ne
   restent que dans le grand hall (`AquariumBuilding.Benches`).
-  **Étages en grande vitre** (Maldives, Amazonie, Japon, Côte des Squelettes et Banquise, les autres étages suivront un par un, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
+  **Étages en grande vitre** (Maldives, Amazonie, Japon, Grande Barrière, Côte des Squelettes et Banquise, les autres étages suivront un par un, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
   vue de face, 60 cases de long, qui défile quand on la longe. **On n'y voit que l'eau, jamais le ciel** : chaque décor se
   dessine en entier puis `AquariumPanoramaArt.Frame` coupe ses 60 px du haut (`Lift`) ; la vitre fait 6,75 cases d'eau
   (`WindowWater`) au-dessus d'un sol de 4,125 cases (`WindowBase` : rebord puis parquet où l'on se déplace librement,
@@ -548,6 +547,11 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   la murène dans le trou du gros rocher, `HoleSpot`), le **large** (thon rouge, bonites, sérioles, balaous) et les
   **abysses** au bout (falaise noire, calmars lucioles qui brillent ; poisson-ruban, requin-lutin, béryx, poissons-pommes
   de pin), pour que le bout de la vitre ne soit pas vide.
+  **Grande Barrière** (`Editor/AquariumPanoramaReefArt`, `AquariumHabitatSetup.Reef`, asset `Milieux_GrandeBarriere`) :
+  la **mangrove** (racines-échasses couvertes d'huîtres, vase, herbier ; barramundi, poisson-scie, hippocampes), le
+  **jardin de corail** serré sur ses pâtés roses (coraux de `VolumeAquariumTankArt`, l'anémone des poissons-clowns, posés
+  dessus avec `pose` sur `AnemoneSpot`), la **passe** de sable blanc (carangues, raie-guitare, poisson-crocodile) et, au
+  bout, l'**épave d'un hydravion** couverte de gorgones sur un fond sombre (thons à dents de chien, blobfish).
   **9e étage, baie d'Ha Long** (`AquariumHaLongArt`, `HaLongTank`, mobilier `AquariumRoomLayout.HaLong`) : tomettes de
   terre cuite, mur de panneaux laqués rouges à liserés dorés, bassin d'eau émeraude aux petits pitons calcaires
   verdoyants, sable clair, herbiers et bambous d'eau ; jonque miniature sur son socle, bambous en pot, lanternes de soie.
