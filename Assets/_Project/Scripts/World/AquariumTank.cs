@@ -43,6 +43,20 @@ namespace FishAndChill.World
         /// <summary>Lenteur du flottement des poissons d'un banc autour de leur place.</summary>
         private const float SchoolDriftSpeed = 0.18f;
 
+        /// <summary>Temps immobile devant la vitre avant qu'un curieux ne vienne voir (secondes).</summary>
+        private const float CuriousWait = 1.5f;
+
+        /// <summary>Distance jusqu'où un poisson remarque le joueur (cases).</summary>
+        private const float CuriousReach = 9f;
+
+        /// <summary>Hauteur où se met un curieux (0 au fond, 1 en surface) : à hauteur du regard du joueur.</summary>
+        private const float CuriousDepth = 0.3f;
+
+        private float _stillTime;
+        private float _curiousCooldown;
+        private Vector2 _lastVisitor;
+        private float _visitorX;
+
         /// <summary>Distance au bord où un poisson commence à freiner avant son demi-tour (cases).</summary>
         private const float BrakeDistance = 1.6f;
         private const float FramesPerSecond = 6f;
@@ -73,6 +87,13 @@ namespace FishAndChill.World
             public Vector2 Offset;     // place dans le banc, par rapport au premier
             public float Seed;         // banc : son flottement autour de sa place, propre à chacun
             public float WaveTimer = -1f;   // banc : attente avant de tourner à son tour (-1 : rien en cours)
+            public bool Curious;       // vient voir le joueur arrêté devant la vitre
+            public float CuriousTimer; // temps qu'il reste à le regarder
+            public float CuriousSide;  // où il se met par rapport au joueur (cases)
+            public float CuriousRest;  // après une visite, il retourne à ses affaires un moment avant de revenir
+            public float Closeness;    // 0 à sa place, 1 tout contre la vitre (plus grand, plus net, devant les autres)
+            public int BaseOrder;
+            public Color BaseColor, FrontColor;
             public AquariumHabitats.Place Place;   // grande vitre : sa place (null dans un bassin ordinaire)
             public int Rank;           // rang parmi les espèces de son milieu
             public Vector2 SchoolHalf; // demi-taille du banc, pour que les copies ne s'entassent pas au bord
@@ -311,6 +332,9 @@ namespace FishAndChill.World
                 Offset = offset,
                 Place = place,
                 Rank = place != null ? _habitats.RankOf(place) : 0,
+                BaseOrder = renderer.sortingOrder,
+                BaseColor = renderer.color,
+                FrontColor = AquariumMath.PlaneTint(2, water),
             };
 
             if (place != null) swimmer.TargetDepth = NextDepth(swimmer);
@@ -327,6 +351,7 @@ namespace FishAndChill.World
         {
             Rect area = SwimArea;
             float dt = Time.deltaTime;
+            UpdateCuriosity(area, dt);
             foreach (Swimmer swimmer in _all)
             {
                 if (swimmer.Leader != null) Follow(swimmer, area, dt);
@@ -370,7 +395,11 @@ namespace FishAndChill.World
             AquariumGait gait = AquariumGait.For(swimmer.Place != null ? swimmer.Place.Gait : SwimGait.Normal);
             bool walking = settled && (!swimmer.OnBottom || swimmer.PauseTimer <= 0f);
             swimmer.Renderer.enabled = true;
-            if (walking)
+            if (swimmer.Curious)
+            {
+                ApproachVisitor(swimmer, tank, halfWidth, ref position, dt);
+            }
+            else if (walking)
             {
                 // Allure : ceux qui picorent ou guettent s'arrêtent, puis repartent.
                 float target = swimmer.OnBottom ? swimmer.Speed : swimmer.Speed * gait.Speed;
@@ -406,17 +435,27 @@ namespace FishAndChill.World
 
                 // Virage en douceur : il ralentit en approchant du bord, puis se retourne.
                 float ahead = swimmer.Facing > 0f ? area.xMax - halfWidth - position.x : position.x - area.xMin - halfWidth;
-                if (!swimmer.OnBottom) target *= AquariumGait.EdgeBrake(ahead, BrakeDistance);
+                if (!swimmer.OnBottom && ahead >= 0f) target *= AquariumGait.EdgeBrake(ahead, BrakeDistance);
                 if (swimmer.TurnTimer > 0f) target *= 0.3f;
                 // Pendant un demi-tour, il finit d'abord sa lancée du côté où il regarde encore : jamais à reculons.
                 float accel = swimmer.OnBottom ? 99f : Mathf.Max(0.4f, swimmer.Speed * 1.5f);
                 swimmer.Velocity = Mathf.MoveTowards(swimmer.Velocity, target, accel * dt);
                 position.x += swimmer.Facing * swimmer.Velocity * dt;
 
-                // Demi-tour au bord, et parfois sans raison.
+                // Hors de son coin (il revient de la vitre) : il y retourne en nageant, sans sauter.
+                bool outside = position.x > area.xMax - halfWidth + 0.05f || position.x < area.xMin + halfWidth - 0.05f;
                 swimmer.NextTurn -= dt;
                 bool atEdge = position.x >= area.xMax - halfWidth - 0.02f || position.x <= area.xMin + halfWidth + 0.02f;
-                if (atEdge || swimmer.NextTurn <= 0f)
+                if (outside)
+                {
+                    float back = position.x > area.center.x ? -1f : 1f;
+                    if (back != swimmer.Direction && swimmer.TurnTimer <= 0f)
+                    {
+                        swimmer.Direction = back;
+                        swimmer.TurnTimer = TurnSeconds;
+                    }
+                }
+                else if (atEdge || swimmer.NextTurn <= 0f)
                 {
                     float before = swimmer.Direction;
                     swimmer.Direction = position.x > area.center.x ? -1f : 1f;
@@ -439,7 +478,7 @@ namespace FishAndChill.World
             }
 
             // Profondeur : les poissons ondulent ; ceux du fond coulent jusqu'au sable puis y restent posés.
-            float climb = swimmer.OnBottom ? 0.6f : swimmer.Place != null && swimmer.Depth > swimmer.Place.Depth.y ? 0.3f : gait.Climb;
+            float climb = swimmer.OnBottom ? 0.6f : swimmer.Curious || (swimmer.Place != null && swimmer.Depth > swimmer.Place.Depth.y) ? 0.3f : gait.Climb;
             swimmer.Depth = Mathf.MoveTowards(swimmer.Depth, swimmer.TargetDepth, dt * climb);
             swimmer.Phase += dt * (1.5f + swimmer.Speed);
             float yMin = area.yMin + halfHeight - (swimmer.OnBottom ? SandBelowSwimArea : 0f);
@@ -458,6 +497,92 @@ namespace FishAndChill.World
             position.y = Mathf.Lerp(yMin, yMax, swimmer.Depth) + wobble;
             swimmer.Position = position;
             swimmer.Clock += dt * (swimmer.OnBottom ? (walking ? 1f : 0f) : 1f + swimmer.Burst * 1.5f);
+        }
+
+        /// <summary>
+        /// Le joueur arrêté devant la vitre attire un ou deux curieux du voisinage (le banc suit le sien) ; ils repartent
+        /// au bout de quelques secondes, ou dès qu'il bouge.
+        /// </summary>
+        private void UpdateCuriosity(Rect area, float dt)
+        {
+            foreach (Swimmer swimmer in _all) swimmer.CuriousRest -= dt;
+            Vector2 feet = _building.IsPlayerInside && _building.Visitor != null ? (Vector2)_building.Visitor.transform.position : new Vector2(float.MinValue, 0f);
+            bool here = _habitats != null && feet.x > area.xMin && feet.x < area.xMax && feet.y < area.yMin && feet.y > area.yMin - 5f;
+            bool still = (feet - _lastVisitor).sqrMagnitude < 0.0004f;
+            _lastVisitor = feet;
+            _visitorX = feet.x;
+            if (!here || !still)
+            {
+                _stillTime = 0f;
+                foreach (Swimmer swimmer in _all) swimmer.Curious = false;
+                return;
+            }
+
+            _stillTime += dt;
+            _curiousCooldown -= dt;
+            int count = 0;
+            float side = 0f;
+            foreach (Swimmer swimmer in _all)
+            {
+                if (!swimmer.Curious) continue;
+                count++;
+                side = swimmer.CuriousSide;
+            }
+
+            if (_stillTime < CuriousWait || count >= 2 || _curiousCooldown > 0f) return;
+            _curiousCooldown = Range(1.5f, 3.5f);
+            Swimmer pick = null;
+            float best = float.MaxValue;
+            foreach (Swimmer swimmer in _all)
+            {
+                if (!CanBeCurious(swimmer)) continue;
+                float distance = Mathf.Abs(swimmer.Position.x - feet.x) + Range(0f, 3f);   // pas toujours le plus proche
+                if (distance < CuriousReach && distance < best)
+                {
+                    best = distance;
+                    pick = swimmer;
+                }
+            }
+
+            if (pick == null) return;
+            pick.Curious = true;
+            pick.CuriousTimer = Range(5f, 10f);
+            pick.CuriousSide = count == 0 ? Range(-0.5f, 0.5f) : side + (side > 0f ? -1.6f : 1.6f);
+        }
+
+        /// <summary>Peut venir à la vitre : un nageur seul ou en tête de banc, ni géant, ni grand voyageur, ni du fond.</summary>
+        private static bool CanBeCurious(Swimmer swimmer)
+        {
+            AquariumHabitats.Place place = swimmer.Place;
+            return swimmer.Leader == null && !swimmer.Curious && swimmer.CuriousRest <= 0f && !swimmer.OnBottom && place != null && place.Behaviour == TankBehaviour.Swim
+                && place.Gait != SwimGait.Cruise && (place.Frames == null || place.Frames.Length == 0)
+                && swimmer.Renderer.sprite != null && swimmer.Renderer.sprite.bounds.size.x < 2.2f;
+        }
+
+        /// <summary>Le curieux nage jusqu'en face du joueur, ralentit, puis reste là à le regarder.</summary>
+        private void ApproachVisitor(Swimmer swimmer, Rect tank, float halfWidth, ref Vector2 position, float dt)
+        {
+            float targetX = Mathf.Clamp(_visitorX + swimmer.CuriousSide, tank.xMin + halfWidth, tank.xMax - halfWidth);
+            float distance = targetX - position.x;
+            if (Mathf.Abs(distance) > 0.3f && Mathf.Sign(distance) != swimmer.Direction && swimmer.TurnTimer <= 0f)
+            {
+                swimmer.Direction = Mathf.Sign(distance);
+                swimmer.TurnTimer = TurnSeconds;
+            }
+
+            float want = Mathf.Sign(distance) == swimmer.Facing ? Mathf.Min(swimmer.Speed * 1.3f, Mathf.Abs(distance) * 0.9f) : 0f;
+            if (swimmer.TurnTimer > 0f) want *= 0.3f;
+            swimmer.Velocity = Mathf.MoveTowards(swimmer.Velocity, want, Mathf.Max(0.4f, swimmer.Speed * 1.5f) * dt);
+            position.x += swimmer.Facing * swimmer.Velocity * dt;
+            swimmer.TargetDepth = CuriousDepth;
+            swimmer.Burst = 0f;
+            swimmer.CuriousTimer -= dt;
+            if (swimmer.CuriousTimer <= 0f)
+            {
+                swimmer.Curious = false;
+                swimmer.CuriousRest = Range(15f, 30f);
+                swimmer.TargetDepth = NextDepth(swimmer);
+            }
         }
 
         /// <summary>Une copie du banc : elle tient sa place derrière le premier, avec un léger flottement.</summary>
@@ -537,8 +662,18 @@ namespace FishAndChill.World
             swimmer.Renderer.sprite = swimmer.Frames[frame];
             // Le dessin regarde vers la droite : on le retourne quand il va vers la gauche.
             swimmer.Renderer.flipX = swimmer.Facing < 0f;
+            // Le curieux vient tout contre la vitre : un peu plus grand, aux couleurs nettes, devant les autres.
+            bool close = swimmer.Leader != null ? swimmer.Leader.Curious : swimmer.Curious;
+            swimmer.Closeness = Mathf.MoveTowards(swimmer.Closeness, close ? 1f : 0f, dt * 0.8f);
+            float grow = 1f + swimmer.Closeness * 0.15f;
+            if (swimmer.Place != null)
+            {
+                swimmer.Renderer.color = Color.Lerp(swimmer.BaseColor, swimmer.FrontColor, swimmer.Closeness);
+                swimmer.Renderer.sortingOrder = swimmer.Closeness > 0.3f ? _sortingOrder + 2 : swimmer.BaseOrder;
+            }
+
             Transform t = swimmer.Renderer.transform;
-            t.localScale = new Vector3(squash, 1f, 1f);
+            t.localScale = new Vector3(squash * grow, grow, 1f);
 
             // Pixels nets : le sprite est calé au pixel (32 par case), la position exacte est gardée à part.
             t.position = new Vector3(Mathf.Round(swimmer.Position.x * 32f) / 32f, Mathf.Round(swimmer.Position.y * 32f) / 32f, 0f);

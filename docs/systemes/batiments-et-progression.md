@@ -508,7 +508,10 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   (`AquariumMath.Territory`) pour ne pas s'attrouper, jamais plus étroit que sa longueur plus 4 cases (sinon elle buterait
   aux deux bords et ferait demi-tour en boucle) ; un demi-tour finit sa lancée, jamais à reculons, ; dans un banc, chacun flotte un peu autour de sa
   place (bruit de Perlin) et le demi-tour passe en vague, du premier à ses voisins (`AquariumMath.SchoolTurnDelay`) ; une
-  copie qui n'a pas encore tourné attend au lieu de reculer ; chacun ralentit à l'approche du bord (`AquariumGait.EdgeBrake`) et
+  copie qui n'a pas encore tourné attend au lieu de reculer ; **curieux** : arrêté 1,5 s devant une grande vitre, le joueur attire
+  un ou deux nageurs du voisinage (seuls ou en tête de banc ; ni géants, ni allure `croisiere`, ni bêtes du fond) qui viennent
+  en face de lui à hauteur du regard, un peu plus grands et nets, devant les autres ; ils repartent au bout de 5 à 10 s (puis
+  se reposent 15 à 30 s) ou dès qu'il bouge, et regagnent leur coin à la nage ; chacun ralentit à l'approche du bord (`AquariumGait.EdgeBrake`) et
   change un peu de hauteur en repartant. **Allure** (11e colonne facultative `allure` de la table, `SwimGait`, réglages dans
   `AquariumGait`) : vide = normale (va-et-vient, coups de queue) ; `croisiere` (thons, carangues, requins : réguliers, rares
   demi-tours) ; `picore` (papillons, chirurgiens, balistes : petites étapes et arrêts devant le décor) ; `affut` (mérous,
