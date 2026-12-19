@@ -18,7 +18,8 @@ namespace FishAndChill.World
     /// - l'étage Grande Barrière (60×11,25 cases) : une grande vitre, de la mangrove au jardin de corail, à la passe et à l'hydravion coulé ;
     /// - l'étage Maldives (60×11,25 cases) : une seule grande vitre vue de face, du récif au grand bleu, qu'on longe ;
     /// - l'étage Côte des Squelettes (60×11,25 cases) : une grande vitre vue de face, du kelp à l'épave et au large, qu'on longe ;
-    /// - la salle des fjords de Norvège (24×18 cases), au bout : cabane de pêcheur en rondins, bassin d'eau froide aux laminaires.
+    /// - la salle des fjords de Norvège (24×18 cases) : cabane de pêcheur en rondins, bassin d'eau froide aux laminaires ;
+    /// - l'étage de la baie d'Ha Long (60×11,25 cases) : une grande vitre, de la vasière au village flottant, au piton calcaire et au large ;
     /// - l'étage de la banquise (60×11,25 cases), tout au bout : une grande vitre vue sous la glace, de la rivière gelée au grand fond.
     /// Chaque bassin montre les espèces de sa zone. Devant l'un ou l'autre, E dépose le sac : chaque nouvelle espèce entre,
     /// une espèce déjà exposée ne change plus (la taille ne compte pas) ; les doublons restent dans le sac.
@@ -41,14 +42,14 @@ namespace FishAndChill.World
         public const float SkeletonRoomX = AtollRoomX + AtollRoomWidth + PassageWidth;
         public const float FjordRoomWidth = 24f;
         public const float FjordRoomX = SkeletonRoomX + SkeletonRoomWidth + PassageWidth;
-        public const float HaLongRoomWidth = 24f;
+        public const float HaLongRoomWidth = 60f;
         public const float HaLongRoomX = FjordRoomX + FjordRoomWidth + PassageWidth;
         public const float IceRoomWidth = 60f;
         public const float IceRoomX = HaLongRoomX + HaLongRoomWidth + PassageWidth;
         public const float InteriorWidth = IceRoomX + IceRoomWidth;
         public const float InteriorHeight = 18f;
 
-        /// <summary>Les étages en grande vitre (lac, Amazonie, Japon, Grande Barrière, Maldives, Côte des Squelettes, Banquise) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
+        /// <summary>Les étages en grande vitre (lac, Amazonie, Japon, Grande Barrière, Ha Long, Maldives, Côte des Squelettes, Banquise) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
         public const float WindowRoomHeight = 11.25f;
         /// <summary>Grandes vitres : parquet et rebord sous la vitre, puis l'eau seule (pas de ciel), en cases.</summary>
         public const float WindowBase = 4.125f, WindowWater = 6.75f;
@@ -71,7 +72,7 @@ namespace FishAndChill.World
         public static readonly Rect AtollTank = new Rect(AtollRoomX, WindowBase, AtollRoomWidth, WindowWater);
         public static readonly Rect SkeletonTank = new Rect(SkeletonRoomX, WindowBase, SkeletonRoomWidth, WindowWater);
         public static readonly Rect FjordTank = new Rect(FjordRoomX + 2.4f, 12.4f, FjordRoomWidth - 4.8f, 4.4f);
-        public static readonly Rect HaLongTank = new Rect(HaLongRoomX + 2.4f, 12.4f, HaLongRoomWidth - 4.8f, 4.4f);
+        public static readonly Rect HaLongTank = new Rect(HaLongRoomX, WindowBase, HaLongRoomWidth, WindowWater);
         public static readonly Rect IceTank = new Rect(IceRoomX, WindowBase, IceRoomWidth, WindowWater);
 
         /// <summary>
@@ -88,7 +89,7 @@ namespace FishAndChill.World
             new Rect(AtollRoomX, 0f, AtollRoomWidth, WindowRoomHeight),
             new Rect(SkeletonRoomX, 0f, SkeletonRoomWidth, WindowRoomHeight),
             new Rect(FjordRoomX, 0f, FjordRoomWidth, InteriorHeight),
-            new Rect(HaLongRoomX, 0f, HaLongRoomWidth, InteriorHeight),
+            new Rect(HaLongRoomX, 0f, HaLongRoomWidth, WindowRoomHeight),
             new Rect(IceRoomX, 0f, IceRoomWidth, WindowRoomHeight),
         };
 
@@ -106,7 +107,7 @@ namespace FishAndChill.World
             new Vector2(AtollRoomX + 6.5f, 0f),      // au début du voyage, côté récif (et pas sous les icônes du sac)
             new Vector2(SkeletonRoomX + 6.5f, 0f),   // côté plage
             new Vector2(FjordRoomX + FjordRoomWidth * 0.5f, 0f),
-            new Vector2(HaLongRoomX + HaLongRoomWidth * 0.5f, 0f),
+            new Vector2(HaLongRoomX + 6.5f, 0f),   // devant la vasière
             new Vector2(IceRoomX + 6.5f, 0f),   // côté rivière
         };
 

@@ -75,6 +75,7 @@ namespace FishAndChill.Editor
             AquariumHabitatSetup.Japan();
             AquariumHabitatSetup.Reef();
             AquariumHabitatSetup.Lake();
+            AquariumHabitatSetup.HaLong();
             AquariumHabitatSetup.Skeleton();
             AquariumHabitatSetup.Ice();
 

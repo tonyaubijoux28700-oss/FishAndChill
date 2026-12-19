@@ -3813,12 +3813,10 @@ namespace FishAndChill.Editor
             fjordGlassObject.transform.localPosition = new Vector3(fjordX, 0f, 0f);
             SetSprite(fjordGlassObject, fjordGlass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
-            // Salle de la baie d'Ha Long, au bout de la salle des fjords.
-            float haLongX = AquariumBuilding.HaLongRoomX - AquariumBuilding.PassageWidth;
-            Color[,] haLongRoomPixels = AquariumHaLongArt.HaLongRoom();
-            AquariumAmazonArt.CloseLeftPassage(haLongRoomPixels);
-            Sprite haLongRoom = PixelArt.Save($"{folder}/Aquarium_SalleHaLong.png", VolumeAquariumTankArt.HaLong(haLongRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite haLongGlass = PixelArt.Save($"{folder}/Aquarium_SalleHaLong_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumHaLongArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            // Étage de la baie d'Ha Long : une grande vitre, de la vasière au large.
+            float haLongX = AquariumBuilding.HaLongRoomX;
+            Sprite haLongRoom = PixelArt.Save($"{folder}/Aquarium_SalleHaLong.png", AquariumPanoramaHaLongArt.HaLong(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite haLongGlass = PixelArt.Save($"{folder}/Aquarium_SalleHaLong_Vitre.png", AquariumPanoramaArt.Glass(AquariumPanoramaHaLongArt.Light), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject haLongObject = EnsureObject("Salle de la baie d'Ha Long", room.transform);
             haLongObject.transform.localPosition = new Vector3(haLongX, 0f, 0f);
             SetSprite(haLongObject, haLongRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3900,12 +3898,11 @@ namespace FishAndChill.Editor
             }
 
             Furnish("Fjords", AquariumRoomLayout.Fjord, AquariumBuilding.FjordRoomX);
-            Furnish("HaLong", AquariumRoomLayout.HaLong, AquariumBuilding.HaLongRoomX);
             // L'ancien mobilier des salles remplacées par une grande vitre.
             for (int i = roomTransform.childCount - 1; i >= 0; i--)
             {
                 Transform old = roomTransform.GetChild(i);
-                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ") || old.name.Contains("(Japon ") || old.name.Contains("(Recif ") || old.name.Contains("(Lac ")) Object.DestroyImmediate(old.gameObject);
+                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ") || old.name.Contains("(Japon ") || old.name.Contains("(Recif ") || old.name.Contains("(Lac ") || old.name.Contains("(HaLong ")) Object.DestroyImmediate(old.gameObject);
             }
 
             var furnitureSo = new SerializedObject(aquarium);
@@ -3942,7 +3939,7 @@ namespace FishAndChill.Editor
             var fjordZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/FjordsNorvege.asset");
             BuildTank(room.transform, "Poissons du bassin des fjords", aquarium, fjordZone, AquariumBuilding.FjordTank);
             var haLongZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/BaieHaLong.asset");
-            BuildTank(room.transform, "Poissons du bassin de la baie d'Ha Long", aquarium, haLongZone, AquariumBuilding.HaLongTank);
+            BuildTank(room.transform, "Poissons du bassin de la baie d'Ha Long", aquarium, haLongZone, AquariumBuilding.HaLongTank, AquariumHabitatSetup.HaLong());
             var iceZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/Banquise.asset");
             BuildTank(room.transform, "Poissons du bassin de la banquise", aquarium, iceZone, AquariumBuilding.IceTank, AquariumHabitatSetup.Ice());
 
@@ -4075,12 +4072,14 @@ namespace FishAndChill.Editor
             BuildLife(room, "Vie du bassin des fjords", aquarium, AquariumBuilding.FjordTank, 83, new[] { (kelpBrown, 7, false), (redWeed, 4, true) },
                 bubble, 3, ray, 2, herring, 4, 16, coldCaustics, new Sprite[0][], new Transform[0]);
 
-            // Baie d'Ha Long : herbiers verts, bancs d'anchois argentés, reflets émeraude.
+            // Baie d'Ha Long : herbier qui ondule au large ; bulles et rayons sous le village et autour du piton.
             Sprite[] bayGrass = Frames("HerbierHaLong", 3, f => AquariumLifeArt.Plant(f, 18, 22, 5, new Color(0.34f, 0.60f, 0.30f), new Color(0.20f, 0.42f, 0.20f), new Color(0.56f, 0.80f, 0.46f), false, 89), bottom);
-            Sprite[] anchovies = Frames("Anchois_HaLong", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.70f, 0.78f, 0.76f), new Color(0.92f, 0.96f, 0.94f), new Color(0.30f, 0.46f, 0.44f)), center);
-            Sprite[] emeraldCaustics = Frames("Reflets_HaLong", 3, f => AquariumLifeArt.Caustics(f, new Color(0.56f, 0.92f, 0.78f)), center);
-            BuildLife(room, "Vie du bassin de la baie d'Ha Long", aquarium, AquariumBuilding.HaLongTank, 97, new[] { (bayGrass, 6, false), (redWeed, 3, true) },
-                bubble, 3, ray, 3, anchovies, 4, 14, emeraldCaustics, new Sprite[0][], new Transform[0]);
+            Rect haLongWater = AquariumBuilding.HaLongTank;
+            haLongWater.height = AquariumPanoramaHaLongArt.SurfaceHeight;
+            BuildLife(room, "Vie du bassin de la baie d'Ha Long", aquarium, new Rect(haLongWater.x + 46f, haLongWater.y + 0.4f, 12f, 1.2f), 97, new[] { (bayGrass, 3, false), (bayGrass, 2, true) },
+                null, 0, null, 0, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
+            BuildLife(room, "Lumière du bassin de la baie d'Ha Long", aquarium, new Rect(haLongWater.x + 14f, haLongWater.y, 42f, haLongWater.height), 99, new (Sprite[], int, bool)[0],
+                bubble, 5, shortRay, 6, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
             // Banquise : bulles et rais de lumière sous la glace, sans bancs ajoutés (les poissons suffisent).
             Rect iceWater = AquariumBuilding.IceTank;

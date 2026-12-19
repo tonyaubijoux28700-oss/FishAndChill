@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 27ad6528e0011e64baa085101f2f643a
+guid: 8470e78309a86554ab255101901e471e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4365068213230253395
-    second: Meuble_HaLong_4_0
+      213: 7819441788411002335
+    second: rhincodon-typus_2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,8 +50,8 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 9
-  spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 16
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Meuble_HaLong_4_0
+      name: rhincodon-typus_2_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 24
-        height: 44
+        y: 9
+        width: 178
+        height: 73
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: daacf0256992c63c0800000000000000
-      internalID: -4365068213230253395
+      spriteID: fdd351c90ec348c60800000000000000
+      internalID: 7819441788411002335
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Meuble_HaLong_4_0: -4365068213230253395
+      rhincodon-typus_2_0: 7819441788411002335
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

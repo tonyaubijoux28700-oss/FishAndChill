@@ -121,6 +121,21 @@ namespace FishAndChill.Editor
             return Build("LacAnnecy", habitats, ground, AquariumPanoramaLakeArt.SurfaceHeight);
         }
 
+        /// <summary>Les milieux de la baie d'Ha Long : vasière, village flottant, piton calcaire, large.</summary>
+        public static AquariumHabitats HaLong()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "vasiere", Span = new Vector2(0.4f, 13.1f), Water = AquariumPanoramaHaLongArt.WaterTint(200f) },
+                new AquariumHabitats.Habitat { Id = "village", Span = new Vector2(13.1f, 31.2f), Water = AquariumPanoramaHaLongArt.WaterTint(700f) },
+                new AquariumHabitats.Habitat { Id = "piton", Span = new Vector2(31.2f, 45f), Water = AquariumPanoramaHaLongArt.WaterTint(1220f) },
+                new AquariumHabitats.Habitat { Id = "large", Span = new Vector2(45f, 59.7f), Water = AquariumPanoramaHaLongArt.WaterTint(1700f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaHaLongArt.GroundHeight(i);
+            return Build("BaieHaLong", habitats, ground, AquariumPanoramaHaLongArt.SurfaceHeight);
+        }
+
         private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground, float surface)
         {
             var errors = new List<string>();
