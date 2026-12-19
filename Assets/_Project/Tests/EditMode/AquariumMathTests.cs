@@ -137,6 +137,15 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void SchoolTurn_SpreadsAsAWave()
+        {
+            float near = AquariumMath.SchoolTurnDelay(1.1f, 1f), far = AquariumMath.SchoolTurnDelay(-3.3f, 1f);
+            Assert.That(AquariumMath.SchoolTurnDelay(0f, 1f), Is.LessThan(near));
+            Assert.That(far, Is.GreaterThan(near), "plus loin du premier : plus tard");
+            Assert.That(AquariumMath.SchoolTurnDelay(40f, 1f), Is.EqualTo(0.6f).Within(1e-4f));
+        }
+
+        [Test]
         public void EdgeBrake_SlowsSmoothlyNearTheGlass()
         {
             Assert.That(AquariumGait.EdgeBrake(5f, 1.6f), Is.EqualTo(1f));

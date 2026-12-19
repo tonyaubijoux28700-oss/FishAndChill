@@ -40,8 +40,8 @@ namespace FishAndChill.World
 
         private const float TurnSeconds = 0.35f;
 
-        /// <summary>Vitesse en dessous de laquelle une copie de banc ne se retourne pas (cases par seconde).</summary>
-        private const float FollowTurnSpeed = 0.25f;
+        /// <summary>Lenteur du flottement des poissons d'un banc autour de leur place.</summary>
+        private const float SchoolDriftSpeed = 0.18f;
 
         /// <summary>Distance au bord où un poisson commence à freiner avant son demi-tour (cases).</summary>
         private const float BrakeDistance = 1.6f;
@@ -71,6 +71,8 @@ namespace FishAndChill.World
             public Vector2 Position;   // position exacte (le sprite, lui, est calé au pixel)
             public Swimmer Leader;     // banc : la copie suit ce poisson
             public Vector2 Offset;     // place dans le banc, par rapport au premier
+            public float Seed;         // banc : son flottement autour de sa place, propre à chacun
+            public float WaveTimer = -1f;   // banc : attente avant de tourner à son tour (-1 : rien en cours)
             public AquariumHabitats.Place Place;   // grande vitre : sa place (null dans un bassin ordinaire)
             public int Rank;           // rang parmi les espèces de son milieu
             public Vector2 SchoolHalf; // demi-taille du banc, pour que les copies ne s'entassent pas au bord
@@ -303,6 +305,7 @@ namespace FishAndChill.World
                 Clock = Range(0f, 1f),
                 NextTurn = Range(3f, 9f),
                 MoveTimer = Range(0.5f, 2f),
+                Seed = Range(0f, 100f),
                 NextBurst = Range(4f, 12f),
                 Leader = leader,
                 Offset = offset,
@@ -465,21 +468,49 @@ namespace FishAndChill.World
             // Grande vitre : le banc garde sa forme, chacun fait demi-tour sur place.
             float side = swimmer.Place != null ? 1f : leader.Direction;
             var slot = new Vector2(swimmer.Offset.x * side, swimmer.Offset.y + Mathf.Sin(swimmer.Phase) * 0.08f);
+            bool escort = swimmer.Place != null && swimmer.Place.Behaviour == TankBehaviour.Escort;
+            if (!escort && swimmer.Renderer.sprite != null)
+            {
+                // Chacun flotte un peu autour de sa place : le banc respire et ses membres se doublent un peu.
+                Vector2 size = swimmer.Renderer.sprite.bounds.size;
+                float time = Time.time * SchoolDriftSpeed;
+                slot += new Vector2((Mathf.PerlinNoise(swimmer.Seed, time) - 0.5f) * size.x * 0.4f,
+                    (Mathf.PerlinNoise(time, swimmer.Seed) - 0.5f) * size.y * 0.5f);
+            }
+
             Vector2 target = leader.Position + slot;
             target.x = Mathf.Clamp(target.x, area.xMin + 0.3f, area.xMax - 0.3f);
             bool afloat = swimmer.Place != null && swimmer.Place.Behaviour == TankBehaviour.Surface;
             target.y = Mathf.Clamp(target.y, area.yMin + 0.2f, afloat ? area.yMax + 0.1f : area.yMax - 0.2f);
             Vector2 before = swimmer.Position;
             swimmer.Position = Vector2.Lerp(swimmer.Position, target, 1f - Mathf.Exp(-dt * 3f));
-            float dx = swimmer.Position.x - before.x;
-            // L'escorte regarde comme son hôte ; les copies d'un banc, là où elles vont.
-            bool escort = swimmer.Place != null && swimmer.Place.Behaviour == TankBehaviour.Escort;
-            // Pas de demi-tour pour un frémissement : il faut vraiment repartir dans l'autre sens, et pas en plein demi-tour.
-            float heading = escort ? leader.Direction : Mathf.Abs(dx) > FollowTurnSpeed * dt ? Mathf.Sign(dx) : swimmer.Direction;
-            if (heading != swimmer.Direction && (escort || swimmer.TurnTimer <= 0f))
+            // Jamais à reculons : celui qui n'a pas encore tourné attend sur place que son tour vienne.
+            if ((swimmer.Position.x - before.x) * swimmer.Facing < 0f) swimmer.Position.x = before.x;
+
+            if (escort)
             {
-                swimmer.Direction = heading;
-                swimmer.TurnTimer = TurnSeconds;
+                // L'escorte regarde comme son hôte.
+                if (leader.Direction != swimmer.Direction)
+                {
+                    swimmer.Direction = leader.Direction;
+                    swimmer.TurnTimer = TurnSeconds;
+                }
+            }
+            else if (leader.Direction != swimmer.Direction)
+            {
+                // Demi-tour en vague : le premier tourne, puis ses voisins, de proche en proche.
+                if (swimmer.WaveTimer < 0f) swimmer.WaveTimer = AquariumMath.SchoolTurnDelay(swimmer.Offset.x, swimmer.Renderer.sprite != null ? swimmer.Renderer.sprite.bounds.size.x : 1f) + Range(0f, 0.05f);
+                swimmer.WaveTimer -= dt;
+                if (swimmer.WaveTimer <= 0f && swimmer.TurnTimer <= 0f)
+                {
+                    swimmer.Direction = leader.Direction;
+                    swimmer.TurnTimer = TurnSeconds;
+                    swimmer.WaveTimer = -1f;
+                }
+            }
+            else
+            {
+                swimmer.WaveTimer = -1f;
             }
 
             swimmer.Depth = leader.Depth;

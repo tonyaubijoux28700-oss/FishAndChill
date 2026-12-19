@@ -73,6 +73,16 @@ namespace FishAndChill.World
         /// Place de la copie <paramref name="index"/> dans un banc centré sur le premier poisson (index 0, au milieu) : des
         /// rangées en quinconce, espacées selon la taille du dessin, pour qu'aucun n'en cache un autre.
         /// </summary>
+        /// <summary>
+        /// Attente avant qu'un poisson de banc ne suive le demi-tour du premier : plus il est loin de lui, plus il tourne
+        /// tard (la vague passe d'un voisin à l'autre), sans dépasser 0,6 seconde.
+        /// </summary>
+        public static float SchoolTurnDelay(float offsetX, float fishLength)
+        {
+            float neighbours = Mathf.Abs(offsetX) / Mathf.Max(0.1f, fishLength);
+            return Mathf.Min(0.6f, 0.06f + neighbours * 0.12f);
+        }
+
         public static Vector2 SchoolSlot(int index, int count, Vector2 fish)
         {
             if (index <= 0 || count <= 1) return Vector2.zero;

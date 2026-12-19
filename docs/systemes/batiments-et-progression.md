@@ -506,8 +506,9 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   sinon échelle du grand dessin (requin-tigre et manta × 2, images dans `Art/Fish/Geants`, contours doublés au Scale2x).
   On nage au-dessus du relief (hauteurs relevées sur le décor) ; chaque espèce a son coin dans son milieu
   (`AquariumMath.Territory`) pour ne pas s'attrouper, jamais plus étroit que sa longueur plus 4 cases (sinon elle buterait
-  aux deux bords et ferait demi-tour en boucle) ; un demi-tour finit sa lancée, jamais à reculons, et une copie de banc
-  ne se retourne que si elle repart vraiment dans l'autre sens ; chacun ralentit à l'approche du bord (`AquariumGait.EdgeBrake`) et
+  aux deux bords et ferait demi-tour en boucle) ; un demi-tour finit sa lancée, jamais à reculons, ; dans un banc, chacun flotte un peu autour de sa
+  place (bruit de Perlin) et le demi-tour passe en vague, du premier à ses voisins (`AquariumMath.SchoolTurnDelay`) ; une
+  copie qui n'a pas encore tourné attend au lieu de reculer ; chacun ralentit à l'approche du bord (`AquariumGait.EdgeBrake`) et
   change un peu de hauteur en repartant. **Allure** (11e colonne facultative `allure` de la table, `SwimGait`, réglages dans
   `AquariumGait`) : vide = normale (va-et-vient, coups de queue) ; `croisiere` (thons, carangues, requins : réguliers, rares
   demi-tours) ; `picore` (papillons, chirurgiens, balistes : petites étapes et arrêts devant le décor) ; `affut` (mérous,
