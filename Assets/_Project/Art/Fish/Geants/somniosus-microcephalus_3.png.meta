@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 7080bc21439c357459f839b704f1b0d7
+guid: 88a624c10cbb68e43a17779a2e9d3881
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3155309918734201710
-    second: Reflets_Fjords_1_0
-  - first:
-      213: 3312531530632081467
-    second: Reflets_Fjords_1_1
-  - first:
-      213: -473903446720000902
-    second: Reflets_Fjords_1_2
-  - first:
-      213: 3138838670083826454
-    second: Reflets_Fjords_1_3
+      213: -1188992923957759098
+    second: somniosus-microcephalus_3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -60,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 9
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -124,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Reflets_Fjords_1_0
+      name: somniosus-microcephalus_3_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 14
-        width: 9
-        height: 7
+        y: 4
+        width: 143
+        height: 37
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,74 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 29cc491b8561634d0800000000000000
-      internalID: -3155309918734201710
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Reflets_Fjords_1_1
-      rect:
-        serializedVersion: 2
-        x: 12
-        y: 19
-        width: 9
-        height: 5
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b303b9660e978fd20800000000000000
-      internalID: 3312531530632081467
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Reflets_Fjords_1_2
-      rect:
-        serializedVersion: 2
-        x: 13
-        y: 0
-        width: 51
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a7ccb68735b5c69f0800000000000000
-      internalID: -473903446720000902
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Reflets_Fjords_1_3
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 2
-        width: 8
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6132b91e3256f8b20800000000000000
-      internalID: 3138838670083826454
+      spriteID: 6837b073c39df7fe0800000000000000
+      internalID: -1188992923957759098
       vertices: []
       indices: 
       edges: []
@@ -225,10 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Reflets_Fjords_1_0: -3155309918734201710
-      Reflets_Fjords_1_1: 3312531530632081467
-      Reflets_Fjords_1_2: -473903446720000902
-      Reflets_Fjords_1_3: 3138838670083826454
+      somniosus-microcephalus_3_0: -1188992923957759098
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

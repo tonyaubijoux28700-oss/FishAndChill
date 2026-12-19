@@ -3800,12 +3800,10 @@ namespace FishAndChill.Editor
             skeletonGlassObject.transform.localPosition = new Vector3(skeletonX, 0f, 0f);
             SetSprite(skeletonGlassObject, skeletonGlass, -2).spriteSortPoint = SpriteSortPoint.Center;
 
-            // Salle des fjords de Norvège, au bout de la salle Côte des Squelettes.
-            float fjordX = AquariumBuilding.FjordRoomX - AquariumBuilding.PassageWidth;
-            Color[,] fjordRoomPixels = AquariumFjordArt.FjordRoom();
-            AquariumAmazonArt.CloseLeftPassage(fjordRoomPixels);
-            Sprite fjordRoom = PixelArt.Save($"{folder}/Aquarium_SalleFjords.png", VolumeAquariumTankArt.Fjord(fjordRoomPixels), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite fjordGlass = PixelArt.Save($"{folder}/Aquarium_SalleFjords_Vitre.png", VolumeAquariumTankArt.Upscale(AquariumFjordArt.TankGlass()), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            // Étage des fjords de Norvège : une grande vitre, du quai sur pilotis au grand fond.
+            float fjordX = AquariumBuilding.FjordRoomX;
+            Sprite fjordRoom = PixelArt.Save($"{folder}/Aquarium_SalleFjords.png", AquariumPanoramaFjordArt.Fjord(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite fjordGlass = PixelArt.Save($"{folder}/Aquarium_SalleFjords_Vitre.png", AquariumPanoramaArt.Glass(AquariumPanoramaFjordArt.Light), VolumeCanvas.PixelsPerUnit, Vector2.zero);
             GameObject fjordObject = EnsureObject("Salle des fjords", room.transform);
             fjordObject.transform.localPosition = new Vector3(fjordX, 0f, 0f);
             SetSprite(fjordObject, fjordRoom, -6).spriteSortPoint = SpriteSortPoint.Center;
@@ -3880,29 +3878,14 @@ namespace FishAndChill.Editor
                 SetSprite(item, bench, 10);
             }
 
-            // Mobilier propre à chaque salle (barque et rondins au lac, pirogue et plantes en Amazonie, jardin zen au Japon).
+            // Plus de mobilier : tous les étages sont des grandes vitres (seuls les bancs du hall restent).
             var furniture = new List<Rect>();
             Transform roomTransform = room.transform;
-            void Furnish(string roomName, AquariumRoomLayout.Prop[] props, float roomX)
-            {
-                for (int i = 0; i < props.Length; i++)
-                {
-                    AquariumRoomLayout.Prop prop = props[i];
-                    string file = $"{folder}/Aquarium/Meuble_{roomName}_{i + 1}.png";
-                    Sprite sprite = PixelArt.Save(file, prop.Draw(), TileArt.Size, new Vector2(0.5f, 0f));
-                    GameObject item = EnsureObject($"{prop.Name} ({roomName} {i + 1})", roomTransform);
-                    item.transform.position = interiorOrigin + new Vector2(roomX, 0f) + prop.Foot;
-                    SetSprite(item, sprite, 10);
-                    furniture.Add(new Rect(roomX + prop.Foot.x - prop.Size.x * 0.5f, prop.Foot.y - 0.1f, prop.Size.x, prop.Size.y));
-                }
-            }
-
-            Furnish("Fjords", AquariumRoomLayout.Fjord, AquariumBuilding.FjordRoomX);
             // L'ancien mobilier des salles remplacées par une grande vitre.
             for (int i = roomTransform.childCount - 1; i >= 0; i--)
             {
                 Transform old = roomTransform.GetChild(i);
-                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ") || old.name.Contains("(Japon ") || old.name.Contains("(Recif ") || old.name.Contains("(Lac ") || old.name.Contains("(HaLong ")) Object.DestroyImmediate(old.gameObject);
+                if (old.name.Contains("(Maldives ") || old.name.Contains("(Amazonie ") || old.name.Contains("(Squelettes ") || old.name.Contains("(Banquise ") || old.name.Contains("(Japon ") || old.name.Contains("(Recif ") || old.name.Contains("(Lac ") || old.name.Contains("(HaLong ") || old.name.Contains("(Fjords ") || old.name == "Vie du bassin Japon" || old.name == "Vie du bassin de la banquise") Object.DestroyImmediate(old.gameObject);
             }
 
             var furnitureSo = new SerializedObject(aquarium);
@@ -3937,7 +3920,7 @@ namespace FishAndChill.Editor
             var skeletonZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/CoteDesSquelettes.asset");
             BuildTank(room.transform, "Poissons du bassin Côte des Squelettes", aquarium, skeletonZone, AquariumBuilding.SkeletonTank, AquariumHabitatSetup.Skeleton());
             var fjordZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/FjordsNorvege.asset");
-            BuildTank(room.transform, "Poissons du bassin des fjords", aquarium, fjordZone, AquariumBuilding.FjordTank);
+            BuildTank(room.transform, "Poissons du bassin des fjords", aquarium, fjordZone, AquariumBuilding.FjordTank, AquariumHabitatSetup.Fjord());
             var haLongZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/BaieHaLong.asset");
             BuildTank(room.transform, "Poissons du bassin de la baie d'Ha Long", aquarium, haLongZone, AquariumBuilding.HaLongTank, AquariumHabitatSetup.HaLong());
             var iceZone = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/Banquise.asset");
@@ -4067,10 +4050,13 @@ namespace FishAndChill.Editor
                 null, 0, null, 0, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
             BuildLife(room, "Lumière du bassin Côte des Squelettes", aquarium, skeletonWater, 73, new (Sprite[], int, bool)[0],
                 bubble, 5, shortRay, 6, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
-            Sprite[] herring = Frames("Harengs_Fjords", 2, f => AquariumLifeArt.TinyFish(f, new Color(0.56f, 0.66f, 0.76f), new Color(0.90f, 0.94f, 0.96f), new Color(0.24f, 0.36f, 0.48f)), center);
-            Sprite[] coldCaustics = Frames("Reflets_Fjords", 3, f => AquariumLifeArt.Caustics(f, new Color(0.56f, 0.70f, 0.76f)), center);
-            BuildLife(room, "Vie du bassin des fjords", aquarium, AquariumBuilding.FjordTank, 83, new[] { (kelpBrown, 7, false), (redWeed, 4, true) },
-                bubble, 3, ray, 2, herring, 4, 16, coldCaustics, new Sprite[0][], new Transform[0]);
+            // Fjords : laminaires qui ondulent dans la forêt ; bulles et rayons du quai à la paroi.
+            Rect fjordWater = AquariumBuilding.FjordTank;
+            fjordWater.height = AquariumPanoramaFjordArt.SurfaceHeight;
+            BuildLife(room, "Vie du bassin des fjords", aquarium, new Rect(fjordWater.x + 15f, fjordWater.y + 1f, 17f, 1.2f), 83, new[] { (kelpBrown, 3, false), (kelpBrown, 2, true) },
+                null, 0, null, 0, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
+            BuildLife(room, "Lumière du bassin des fjords", aquarium, new Rect(fjordWater.x + 2f, fjordWater.y, 42f, fjordWater.height), 85, new (Sprite[], int, bool)[0],
+                bubble, 4, shortRay, 5, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
 
             // Baie d'Ha Long : herbier qui ondule au large ; bulles et rayons sous le village et autour du piton.
             Sprite[] bayGrass = Frames("HerbierHaLong", 3, f => AquariumLifeArt.Plant(f, 18, 22, 5, new Color(0.34f, 0.60f, 0.30f), new Color(0.20f, 0.42f, 0.20f), new Color(0.56f, 0.80f, 0.46f), false, 89), bottom);

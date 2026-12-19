@@ -136,6 +136,21 @@ namespace FishAndChill.Editor
             return Build("BaieHaLong", habitats, ground, AquariumPanoramaHaLongArt.SurfaceHeight);
         }
 
+        /// <summary>Les milieux des fjords : quai, laminaires, paroi, grand fond.</summary>
+        public static AquariumHabitats Fjord()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "quai", Span = new Vector2(0.4f, 14.4f), Water = AquariumPanoramaFjordArt.WaterTint(220f) },
+                new AquariumHabitats.Habitat { Id = "laminaires", Span = new Vector2(14.4f, 33.8f), Water = AquariumPanoramaFjordArt.WaterTint(760f) },
+                new AquariumHabitats.Habitat { Id = "paroi", Span = new Vector2(33.8f, 46.2f), Water = AquariumPanoramaFjordArt.WaterTint(1280f) },
+                new AquariumHabitats.Habitat { Id = "fond", Span = new Vector2(46.2f, 59.7f), Water = AquariumPanoramaFjordArt.WaterTint(1700f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaFjordArt.GroundHeight(i);
+            return Build("FjordsNorvege", habitats, ground, AquariumPanoramaFjordArt.SurfaceHeight);
+        }
+
         private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground, float surface)
         {
             var errors = new List<string>();

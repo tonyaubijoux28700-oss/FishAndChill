@@ -493,14 +493,10 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   plantes qui ondulent (laminaires, herbiers / potamots, élodées ; derrière et devant les poissons), bulles, rayons de
   lumière, bancs d'anthias / de vairons, reflets d'eau au sol, méduses qui pulsent dans les colonnes. Ordres : fond -6,
   plantes du fond et reflets -5, poissons -4, plantes de devant, bulles, rayons -3, vitre -2, mobilier 10, méduses 11.
-  **Bassins des étages à 32 px** (`Editor/VolumeAquariumTankArt`) : chaque salle à 16 px est agrandie deux fois et reçoit
-  par-dessus un bassin en volume, aux mêmes limites (eau tramée, rayons, lointains propres à la zone, roches en blocs
-  arrondis) ; la vitre est l'ancienne, agrandie. Il ne sert plus qu'à la salle des fjords (rochers aux algues roses,
-  laminaires en ruban, oursins) ; ses coraux (`Branching`, `Table`, `SeaFan`…) servent aux grandes vitres.
-  **Mobilier** (`AquariumPropArt`, disposition dans `AquariumRoomLayout`, posé par `MapSetup` et rendu solide par
-  `AquariumBuilding._furniture`) : il ne reste que celui de la salle des fjords. Les bancs en fer ne restent que dans le
-  grand hall (`AquariumBuilding.Benches`).
-  **Étages en grande vitre** (Maldives, lac, Amazonie, Japon, Grande Barrière, Ha Long, Côte des Squelettes et Banquise, les autres étages suivront un par un, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
+  **Coraux en volume** (`Editor/VolumeAquariumTankArt`) : coraux branchus, tables, éponges, anémones, gorgones, cerveaux
+  et étoiles de mer dessinés sur un `VolumeCanvas`, posés dans les grandes vitres. **Plus de mobilier** dans les étages :
+  les bancs en fer ne restent que dans le grand hall (`AquariumBuilding.Benches`).
+  **Étages en grande vitre** (Maldives, lac, Amazonie, Japon, Grande Barrière, Ha Long, Côte des Squelettes, fjords et Banquise : tous les étages, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
   vue de face, 60 cases de long, qui défile quand on la longe. **On n'y voit que l'eau, jamais le ciel** : chaque décor se
   dessine en entier puis `AquariumPanoramaArt.Frame` coupe ses 60 px du haut (`Lift`) ; la vitre fait 6,75 cases d'eau
   (`WindowWater`) au-dessus d'un sol de 4,125 cases (`WindowBase` : rebord puis parquet où l'on se déplace librement,
@@ -558,6 +554,13 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   mérou), le **pied d'un piton calcaire** percé d'une arche (mérou de Grace Kelly dans l'arche, poisson-pierre, boule de
   poissons-chats rayés) et le **large** sur son herbier, avec l'ancre de bois et de pierre d'une jonque (requin-baleine,
   anchois). Les bêtes de la grotte de Chiyo n'y sont pas : elles ne sont pas de la zone.
+  **Fjords de Norvège**, 8e étage (`Editor/AquariumPanoramaFjordArt`, `AquariumHabitatSetup.Fjord`, asset
+  `Milieux_FjordsNorvege`) : le **quai** du village (pilotis couverts de moules et d'anémones blanches, casier à homards ;
+  harengs, maquereaux, orphie, vieilles, lompe, lieu noir), la **forêt de laminaires** sur ses blocs aux algues roses
+  (saumon, morue, églefin ; plie, raie bouclée, grondin et roussette au fond), la **paroi** du fjord et ses coraux d'eau
+  froide (sébaste, lingue, baudroie, loup de mer qui sort la tête de sa crevasse, `HoleSpot`) et le **grand fond** dans la
+  neige marine, sur un champ de plumes de mer (requin pèlerin, requin du Groenland, chimère, flétan). Crabes, coquillages,
+  calmars et méduses restent hors du bassin.
   **Visiteurs mis de côté** pour l'instant : `World/AquariumVisitors` et `MapSetup.BuildVisitors` (pêcheur recoloré,
   promenade devant les bassins, +1 toutes les 6 espèces) existent mais ne sont plus appelés. La faune de la zone
   (`AmbientLife`) se cache à l'intérieur des bâtiments. Obstacles : `AquariumBuilding.JellyfishColumns` / `Benches`. **Le conservateur** (habitant en costume, `NpcExtras.Jacket`, dans le grand hall, `Villager._aquarium`) prend le sac quand on lui parle (`Villager.CuratorLines` → `AquariumBuilding.Deposit`, nouvelles espèces annoncées, total `AquariumBuilding.TotalProgress` ; **la quête d'abord** : tant que l'Introduction est en cours ou que la clé n'est pas donnée, il parle de la quête, puis du sac, sauf pour les 3 premières espèces, qui sont la quête) ; devant les bassins, plus de dépôt, seulement Haut : regarder de près (`AquariumCollection.Deposit`, testé) : le plus

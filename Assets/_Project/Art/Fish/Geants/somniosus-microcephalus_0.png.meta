@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: feea6e5bda6957644a1aee087ca3da8f
+guid: 3664b1c146c3a684bba3c56c5957af71
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8668542926329035615
-    second: Meuble_Fjords_5_0
+      213: -7399269086590266653
+    second: somniosus-microcephalus_0_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -50,8 +50,8 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 9
-  spritePivot: {x: 0.5, y: 0}
-  spritePixelsToUnits: 16
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,12 +115,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Meuble_Fjords_5_0
+      name: somniosus-microcephalus_0_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 0
-        width: 20
+        x: 0
+        y: 4
+        width: 143
         height: 37
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f5b31141dd9dc4870800000000000000
-      internalID: 8668542926329035615
+      spriteID: 3e2124008f3805990800000000000000
+      internalID: -7399269086590266653
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Meuble_Fjords_5_0: 8668542926329035615
+      somniosus-microcephalus_0_0: -7399269086590266653
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
