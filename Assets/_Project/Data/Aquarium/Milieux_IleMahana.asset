@@ -29,6 +29,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 63e5b0a759afdf84a959767155eda352, type: 2}
     Habitat: 0
     Behaviour: 0
+    Gait: 2
     School: 3
     Depth: {x: 0.45, y: 0.8}
     Plane: 1
@@ -38,6 +39,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: f1f238c3333708a479730776b3aaa52a, type: 2}
     Habitat: 0
     Behaviour: 0
+    Gait: 2
     School: 2
     Depth: {x: 0.3, y: 0.65}
     Plane: 1
@@ -47,6 +49,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 58a58c6d976b84f45b8d360b6c74a009, type: 2}
     Habitat: 0
     Behaviour: 1
+    Gait: 0
     School: 2
     Depth: {x: 0, y: 0}
     Plane: 2
@@ -56,6 +59,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: f71c5c2b540b65143b49b49c2a26332b, type: 2}
     Habitat: 0
     Behaviour: 0
+    Gait: 0
     School: 1
     Depth: {x: 0.05, y: 0.3}
     Plane: 1
@@ -65,6 +69,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 5705a431952abd24e8168853a5bf84f8, type: 2}
     Habitat: 0
     Behaviour: 0
+    Gait: 4
     School: 1
     Depth: {x: 0.15, y: 0.4}
     Plane: 2
@@ -74,6 +79,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 40aa44a77d91cd045ab22ec957ee6633, type: 2}
     Habitat: 1
     Behaviour: 0
+    Gait: 0
     School: 3
     Depth: {x: 0.35, y: 0.7}
     Plane: 1
@@ -83,6 +89,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: b725075712d6d6e40ab236a00ad98e1f, type: 2}
     Habitat: 1
     Behaviour: 0
+    Gait: 3
     School: 1
     Depth: {x: 0.7, y: 0.9}
     Plane: 1
@@ -92,6 +99,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 358c870ffaaeff246bd79c8e7dd1e94e, type: 2}
     Habitat: 1
     Behaviour: 0
+    Gait: 3
     School: 1
     Depth: {x: 0.3, y: 0.6}
     Plane: 2
@@ -101,6 +109,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 0e029bc22d4ad1342951b76179de42f3, type: 2}
     Habitat: 1
     Behaviour: 0
+    Gait: 3
     School: 1
     Depth: {x: 0.05, y: 0.3}
     Plane: 2
@@ -110,6 +119,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: a9d9fe4726aaef44e8d67fb2bc09f809, type: 2}
     Habitat: 1
     Behaviour: 1
+    Gait: 0
     School: 1
     Depth: {x: 0, y: 0}
     Plane: 2
@@ -119,6 +129,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 98f8b8aee9d5d6a4887735cea39773a4, type: 2}
     Habitat: 2
     Behaviour: 0
+    Gait: 2
     School: 2
     Depth: {x: 0.35, y: 0.6}
     Plane: 1
@@ -128,6 +139,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 71fdcf9dbc1aa634b89c43f4c7a0e744, type: 2}
     Habitat: 2
     Behaviour: 0
+    Gait: 2
     School: 1
     Depth: {x: 0.5, y: 0.8}
     Plane: 1
@@ -137,6 +149,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 5ad28d577473aff4dafb55c185565272, type: 2}
     Habitat: 2
     Behaviour: 0
+    Gait: 2
     School: 2
     Depth: {x: 0.6, y: 0.9}
     Plane: 1
@@ -146,6 +159,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 3f474c86b44a9654ca24597fde92b815, type: 2}
     Habitat: 2
     Behaviour: 0
+    Gait: 2
     School: 1
     Depth: {x: 0.3, y: 0.55}
     Plane: 2
@@ -155,6 +169,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: dec8c7240b44db64798ef0e390c20d54, type: 2}
     Habitat: 2
     Behaviour: 0
+    Gait: 2
     School: 1
     Depth: {x: 0.45, y: 0.7}
     Plane: 2
@@ -164,6 +179,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: e20d9612efca99446bf0bb7223f91ccb, type: 2}
     Habitat: 2
     Behaviour: 0
+    Gait: 3
     School: 1
     Depth: {x: 0.2, y: 0.4}
     Plane: 2
@@ -173,6 +189,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: cc36fcfd4fbcc724c9decd3ea38ce52b, type: 2}
     Habitat: 2
     Behaviour: 1
+    Gait: 0
     School: 1
     Depth: {x: 0, y: 0}
     Plane: 2
@@ -182,6 +199,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 4bd1bc3d346f3614985bd5bcce87b3f4, type: 2}
     Habitat: 3
     Behaviour: 0
+    Gait: 1
     School: 1
     Depth: {x: 0.75, y: 0.92}
     Plane: 1
@@ -191,6 +209,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 56f5afe31233358458f997d50cc62ef5, type: 2}
     Habitat: 3
     Behaviour: 0
+    Gait: 1
     School: 1
     Depth: {x: 0.4, y: 0.65}
     Plane: 1
@@ -200,6 +219,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 676a5bc54dbe68f43a02ed6a2610b39e, type: 2}
     Habitat: 3
     Behaviour: 0
+    Gait: 1
     School: 1
     Depth: {x: 0.5, y: 0.75}
     Plane: 1
@@ -209,6 +229,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: f9e130c52fab5304da835ea89eda9b98, type: 2}
     Habitat: 3
     Behaviour: 0
+    Gait: 1
     School: 1
     Depth: {x: 0.3, y: 0.6}
     Plane: 1
@@ -222,6 +243,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 420c9ce6c8c07994584dc4e764144308, type: 2}
     Habitat: 3
     Behaviour: 0
+    Gait: 1
     School: 1
     Depth: {x: 0.05, y: 0.25}
     Plane: 1
@@ -231,6 +253,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 21a0764c137a82b499685fe19b737317, type: 2}
     Habitat: 3
     Behaviour: 0
+    Gait: 1
     School: 1
     Depth: {x: 0.1, y: 0.35}
     Plane: 1
@@ -244,6 +267,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 2d16c3d960931ca438044099e2f5dd09, type: 2}
     Habitat: 3
     Behaviour: 0
+    Gait: 1
     School: 1
     Depth: {x: 0.7, y: 0.9}
     Plane: 1
@@ -257,6 +281,7 @@ MonoBehaviour:
   - Species: {fileID: 11400000, guid: 260baa1b501c455438e2577956a03516, type: 2}
     Habitat: 3
     Behaviour: 0
+    Gait: 1
     School: 1
     Depth: {x: 0.7, y: 0.9}
     Plane: 1

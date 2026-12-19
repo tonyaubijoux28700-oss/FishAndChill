@@ -507,7 +507,11 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   On nage au-dessus du relief (hauteurs relevées sur le décor) ; chaque espèce a son coin dans son milieu
   (`AquariumMath.Territory`) pour ne pas s'attrouper, jamais plus étroit que sa longueur plus 4 cases (sinon elle buterait
   aux deux bords et ferait demi-tour en boucle) ; un demi-tour finit sa lancée, jamais à reculons, et une copie de banc
-  ne se retourne que si elle repart vraiment dans l'autre sens ; les bancs gardent leur forme (`AquariumMath.SchoolSlot`),
+  ne se retourne que si elle repart vraiment dans l'autre sens ; chacun ralentit à l'approche du bord (`AquariumGait.EdgeBrake`) et
+  change un peu de hauteur en repartant. **Allure** (11e colonne facultative `allure` de la table, `SwimGait`, réglages dans
+  `AquariumGait`) : vide = normale (va-et-vient, coups de queue) ; `croisiere` (thons, carangues, requins : réguliers, rares
+  demi-tours) ; `picore` (papillons, chirurgiens, balistes : petites étapes et arrêts devant le décor) ; `affut` (mérous,
+  rascasses, brochet : lents, longues pauses) ; `flane` (poissons-ballons, môle, lompe : lents et dandinants) ; les bancs gardent leur forme (`AquariumMath.SchoolSlot`),
   la murène respire dans son trou, le rémora suit le requin-tigre, la pastenague glisse sur le sable. Une espèce absente de
   la table va au récif, au tombant ou au large selon sa taille (`AquariumMath.DefaultHabitat`). Ordres : poissons -5 (loin),
   -4, -3 (près). Vue de près : on voit un morceau de vitre (5,8 cases de haut), les flèches montent et descendent aussi,

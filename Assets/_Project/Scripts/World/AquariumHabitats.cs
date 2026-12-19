@@ -49,6 +49,7 @@ namespace FishAndChill.World
             public FishSpecies Species;
             [Min(0)] public int Habitat;
             public TankBehaviour Behaviour;
+            [Tooltip("Manière de nager (croisière, picore, affût, flâne).")] public SwimGait Gait;
             [Min(1)] public int School = 1;
             [Tooltip("Hauteur de nage la plus basse et la plus haute (0 au fond, 1 en surface).")] public Vector2 Depth = new Vector2(0.2f, 0.8f);
             [Range(0, 2), Tooltip("0 loin, 1 milieu, 2 près de la vitre.")] public int Plane = 1;

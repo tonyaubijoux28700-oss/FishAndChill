@@ -116,6 +116,38 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void HabitatTable_ReadsGait_OptionalAndChecked()
+        {
+            var errors = new System.Collections.Generic.List<string>();
+            var rows = AquariumHabitatTable.Parse("entete\nA;thon;bleu;nage;1;;0.2;0.8;1;;croisiere\nA;merou;recif;nage;1;;0;0.3;2;\nA;x;recif;nage;1;;0;0.3;2;;vole", errors);
+            Assert.That(rows.Count, Is.EqualTo(2));
+            Assert.That(rows[0].Gait, Is.EqualTo(SwimGait.Cruise));
+            Assert.That(rows[1].Gait, Is.EqualTo(SwimGait.Normal), "colonne absente : nage normale");
+            Assert.That(errors.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Gaits_DifferAsExpected()
+        {
+            Assert.That(AquariumGait.For(SwimGait.Cruise).Pauses, Is.False);
+            Assert.That(AquariumGait.For(SwimGait.Pick).Pauses, Is.True);
+            Assert.That(AquariumGait.For(SwimGait.Ambush).Speed, Is.LessThan(AquariumGait.For(SwimGait.Normal).Speed));
+            Assert.That(AquariumGait.For(SwimGait.Cruise).TurnMin, Is.GreaterThan(AquariumGait.For(SwimGait.Normal).TurnMax));
+            Assert.That(AquariumGait.For(SwimGait.Wander).Wobble, Is.GreaterThan(AquariumGait.For(SwimGait.Normal).Wobble));
+        }
+
+        [Test]
+        public void EdgeBrake_SlowsSmoothlyNearTheGlass()
+        {
+            Assert.That(AquariumGait.EdgeBrake(5f, 1.6f), Is.EqualTo(1f));
+            Assert.That(AquariumGait.EdgeBrake(0f, 1.6f), Is.EqualTo(0.2f).Within(1e-4f));
+            float half = AquariumGait.EdgeBrake(0.8f, 1.6f);
+            Assert.That(half, Is.GreaterThan(0.2f).And.LessThan(1f));
+            Assert.That(AquariumGait.EdgeBrake(1.2f, 1.6f), Is.GreaterThan(half));
+            Assert.That(AquariumGait.EdgeBrake(1f, 0f), Is.EqualTo(1f));
+        }
+
+        [Test]
         public void HabitatTable_ReadsSurfaceAndPerch()
         {
             var errors = new System.Collections.Generic.List<string>();

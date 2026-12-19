@@ -5,9 +5,10 @@ namespace FishAndChill.World
 {
     /// <summary>
     /// Lecture de la table des milieux de l'aquarium (<c>Data/Milieux_Aquarium.csv</c>, logique pure, testée) : une ligne
-    /// par espèce, <c>zone;espece;milieu;comportement;banc;grandeur;bas;haut;plan;detail</c>. « grandeur » vide : la
+    /// par espèce, <c>zone;espece;milieu;comportement;banc;grandeur;bas;haut;plan;detail;allure</c>. « grandeur » vide : la
     /// miniature ; sinon l'échelle du grand dessin (1 = taille de la fiche, 2 = le double). « detail » : l'espèce suivie
     /// par une escorte, la position « x,y » d'un trou ou d'un perchoir, ou le coin « début,fin » où l'espèce reste (nage, fond).
+    /// « allure » (facultative) : croisiere, picore, affut, flane ; vide : nage normale (<see cref="AquariumGait"/>).
     /// </summary>
     public static class AquariumHabitatTable
     {
@@ -15,6 +16,7 @@ namespace FishAndChill.World
         {
             public string Zone, Species, Habitat, Detail;
             public TankBehaviour Behaviour;
+            public SwimGait Gait;
             public int School, Plane;
             public float Size, Low, High;   // Size 0 : la miniature
         }
@@ -43,6 +45,7 @@ namespace FishAndChill.World
                 ok &= cells[5].Length == 0 || Number(cells[5], out row.Size);
                 ok &= Number(cells[6], out row.Low) & Number(cells[7], out row.High) && row.Low <= row.High;
                 ok &= int.TryParse(cells[8], out row.Plane) && row.Plane >= 0 && row.Plane <= 2;
+                ok &= AquariumGait.Parse(cells.Length > Columns ? cells[Columns] : string.Empty, out row.Gait);
                 if (ok) rows.Add(row);
                 else errors.Add($"ligne {i + 1} ({row.Species}) : valeur inconnue ou nombre mal écrit");
             }

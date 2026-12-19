@@ -42,6 +42,9 @@ namespace FishAndChill.World
 
         /// <summary>Vitesse en dessous de laquelle une copie de banc ne se retourne pas (cases par seconde).</summary>
         private const float FollowTurnSpeed = 0.25f;
+
+        /// <summary>Distance au bord où un poisson commence à freiner avant son demi-tour (cases).</summary>
+        private const float BrakeDistance = 1.6f;
         private const float FramesPerSecond = 6f;
 
         private sealed class Swimmer
@@ -62,7 +65,9 @@ namespace FishAndChill.World
             public float Clock;
             public float NextTurn;
             public float NextBurst;
-            public float PauseTimer;   // ceux du fond s'arrêtent de temps en temps
+            public float PauseTimer;   // ceux du fond, et ceux qui picorent ou guettent, s'arrêtent de temps en temps
+            public float MoveTimer;    // temps de nage avant la prochaine pause
+            public float Velocity;     // vitesse du moment, qui rattrape la vitesse voulue (départs et arrêts en douceur)
             public Vector2 Position;   // position exacte (le sprite, lui, est calé au pixel)
             public Swimmer Leader;     // banc : la copie suit ce poisson
             public Vector2 Offset;     // place dans le banc, par rapport au premier
@@ -297,6 +302,7 @@ namespace FishAndChill.World
                 Phase = Range(0f, 10f),
                 Clock = Range(0f, 1f),
                 NextTurn = Range(3f, 9f),
+                MoveTimer = Range(0.5f, 2f),
                 NextBurst = Range(4f, 12f),
                 Leader = leader,
                 Offset = offset,
@@ -358,51 +364,80 @@ namespace FishAndChill.World
                 swimmer.PauseTimer -= dt;
             }
 
+            AquariumGait gait = AquariumGait.For(swimmer.Place != null ? swimmer.Place.Gait : SwimGait.Normal);
             bool walking = settled && (!swimmer.OnBottom || swimmer.PauseTimer <= 0f);
             swimmer.Renderer.enabled = true;
             if (walking)
             {
+                // Allure : ceux qui picorent ou guettent s'arrêtent, puis repartent.
+                float target = swimmer.OnBottom ? swimmer.Speed : swimmer.Speed * gait.Speed;
+                if (!swimmer.OnBottom && gait.Pauses)
+                {
+                    if (swimmer.PauseTimer > 0f)
+                    {
+                        swimmer.PauseTimer -= dt;
+                        target = 0f;
+                        if (swimmer.PauseTimer <= 0f) swimmer.MoveTimer = Range(gait.MoveMin, gait.MoveMax);
+                    }
+                    else
+                    {
+                        swimmer.MoveTimer -= dt;
+                        if (swimmer.MoveTimer <= 0f)
+                        {
+                            swimmer.PauseTimer = Range(gait.PauseMin, gait.PauseMax);
+                            if (_random.NextDouble() < 0.4) swimmer.TargetDepth = NextDepth(swimmer);
+                        }
+                    }
+                }
+
                 // Coup de queue de temps en temps : il file, puis ralentit.
                 swimmer.NextBurst -= dt;
-                if (!swimmer.OnBottom && swimmer.NextBurst <= 0f)
+                if (!swimmer.OnBottom && gait.Bursts && swimmer.NextBurst <= 0f)
                 {
                     swimmer.Burst = swimmer.Speed * 1.8f;
                     swimmer.NextBurst = Range(5f, 14f);
                 }
 
                 swimmer.Burst = Mathf.MoveTowards(swimmer.Burst, 0f, dt * swimmer.Speed * 1.6f);
+                if (target > 0f) target += swimmer.Burst;
 
-                // Demi-tour aux vitres, et parfois sans raison.
-                swimmer.NextTurn -= dt;
-                float speed = swimmer.TurnTimer > 0f ? swimmer.Speed * 0.3f : swimmer.Speed + swimmer.Burst;
+                // Virage en douceur : il ralentit en approchant du bord, puis se retourne.
+                float ahead = swimmer.Facing > 0f ? area.xMax - halfWidth - position.x : position.x - area.xMin - halfWidth;
+                if (!swimmer.OnBottom) target *= AquariumGait.EdgeBrake(ahead, BrakeDistance);
+                if (swimmer.TurnTimer > 0f) target *= 0.3f;
                 // Pendant un demi-tour, il finit d'abord sa lancée du côté où il regarde encore : jamais à reculons.
-                position.x += swimmer.Facing * speed * dt;
-                if (position.x > area.xMax - halfWidth || position.x < area.xMin + halfWidth || swimmer.NextTurn <= 0f)
+                float accel = swimmer.OnBottom ? 99f : Mathf.Max(0.4f, swimmer.Speed * 1.5f);
+                swimmer.Velocity = Mathf.MoveTowards(swimmer.Velocity, target, accel * dt);
+                position.x += swimmer.Facing * swimmer.Velocity * dt;
+
+                // Demi-tour au bord, et parfois sans raison.
+                swimmer.NextTurn -= dt;
+                bool atEdge = position.x >= area.xMax - halfWidth - 0.02f || position.x <= area.xMin + halfWidth + 0.02f;
+                if (atEdge || swimmer.NextTurn <= 0f)
                 {
                     float before = swimmer.Direction;
                     swimmer.Direction = position.x > area.center.x ? -1f : 1f;
-                    if (swimmer.NextTurn <= 0f && swimmer.TurnTimer <= 0f)
+                    if (!atEdge && swimmer.TurnTimer <= 0f)
                     {
                         swimmer.Direction = -before;
                     }
 
-                    if (swimmer.Direction != before) swimmer.TurnTimer = TurnSeconds;
-                    swimmer.NextTurn = Range(4f, 10f);
-                    if (swimmer.OnBottom)
+                    if (swimmer.Direction != before)
                     {
-                        swimmer.PauseTimer = Range(1f, 4f);   // un temps d'arrêt
-                    }
-                    else
-                    {
-                        swimmer.TargetDepth = NextDepth(swimmer);
+                        swimmer.TurnTimer = TurnSeconds;
+                        // En repartant, il monte ou descend un peu : il glisse en biais au lieu de rester à plat.
+                        if (!swimmer.OnBottom) swimmer.TargetDepth = NextDepth(swimmer);
                     }
 
+                    swimmer.NextTurn = Range(gait.TurnMin, gait.TurnMax);
+                    if (swimmer.OnBottom) swimmer.PauseTimer = Range(1f, 4f);   // un temps d'arrêt
                     position.x = Mathf.Clamp(position.x, area.xMin + halfWidth, area.xMax - halfWidth);
                 }
             }
 
             // Profondeur : les poissons ondulent ; ceux du fond coulent jusqu'au sable puis y restent posés.
-            swimmer.Depth = Mathf.MoveTowards(swimmer.Depth, swimmer.TargetDepth, dt * (swimmer.OnBottom ? 0.6f : 0.2f));
+            float climb = swimmer.OnBottom ? 0.6f : swimmer.Place != null && swimmer.Depth > swimmer.Place.Depth.y ? 0.3f : gait.Climb;
+            swimmer.Depth = Mathf.MoveTowards(swimmer.Depth, swimmer.TargetDepth, dt * climb);
             swimmer.Phase += dt * (1.5f + swimmer.Speed);
             float yMin = area.yMin + halfHeight - (swimmer.OnBottom ? SandBelowSwimArea : 0f);
             float yMax = area.yMax - halfHeight;
@@ -416,7 +451,7 @@ namespace FishAndChill.World
                 if (swimmer.Place.Behaviour == TankBehaviour.Surface) yMin = yMax = tank.yMax - 0.14f;   // la ligne d'eau à hauteur des yeux
             }
 
-            float wobble = swimmer.OnBottom ? 0f : Mathf.Sin(swimmer.Phase) * 0.06f;
+            float wobble = swimmer.OnBottom ? 0f : Mathf.Sin(swimmer.Phase) * gait.Wobble;
             position.y = Mathf.Lerp(yMin, yMax, swimmer.Depth) + wobble;
             swimmer.Position = position;
             swimmer.Clock += dt * (swimmer.OnBottom ? (walking ? 1f : 0f) : 1f + swimmer.Burst * 1.5f);

@@ -184,7 +184,7 @@ namespace FishAndChill.Editor
 
                 var place = new AquariumHabitats.Place
                 {
-                    Species = species, Habitat = habitat, Behaviour = row.Behaviour, School = row.School,
+                    Species = species, Habitat = habitat, Behaviour = row.Behaviour, Gait = row.Gait, School = row.School,
                     Depth = new Vector2(row.Low, row.High), Plane = row.Plane,
                 };
                 if (row.Size > 0f) place.Frames = FishArt.GenerateGiantFrames(row.Species, row.Size);
