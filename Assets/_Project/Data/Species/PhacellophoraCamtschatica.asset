@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: PhacellophoraCamtschatica
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: phacellophora-camtschatica
+  _commonName: "M\xE9duse jaune d'oeuf"
+  _scientificName: Phacellophora camtschatica
+  _rarity: 0
+  _kind: 7
+  _method: 1
+  _feminine: 1
+  _bodyShape: 1
+  _difficulty:
+    _cursorSpeed: 0.85
+    _zoneWidth: 0.28
+    _requiredHits: 2
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 20, y: 60}
+  _basePrice: 6
+  _placeholderColor: {r: 0.9647059, g: 0.7294118, b: 0.15686275, a: 1}
+  _description: 'Une ombrelle laiteuse avec un centre jaune vif : on dirait un oeuf au plat qui flotte. De petits crabes voyagent parfois dessus.'
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 636184bac4fbd794b9f78ef8dfc216de, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 28abd73f56672c44baaf9c532565e808, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 28abd73f56672c44baaf9c532565e808, type: 3}
+  - {fileID: 21300000, guid: 275952a3814ce9d42af27899bed25052, type: 3}
+  - {fileID: 21300000, guid: 6dde3ae6a4a6f6f40854a16a9b0bb508, type: 3}
+  - {fileID: 21300000, guid: ef2c97f59864fe748a70e3616308e7ee, type: 3}
+  _lures: 
+  _hooks: 

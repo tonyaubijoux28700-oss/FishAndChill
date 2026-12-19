@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: CyaneaCapillata
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: cyanea-capillata
+  _commonName: "M\xE9duse \xE0 crini\xE8re de lion"
+  _scientificName: Cyanea capillata
+  _rarity: 0
+  _kind: 7
+  _method: 1
+  _feminine: 1
+  _bodyShape: 1
+  _difficulty:
+    _cursorSpeed: 0.85
+    _zoneWidth: 0.28
+    _requiredHits: 2
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 30, y: 100}
+  _basePrice: 6
+  _placeholderColor: {r: 0.76862746, g: 0.27450982, b: 0.15686275, a: 1}
+  _description: "La plus grande m\xE9duse du monde : une ombrelle rouge orang\xE9 et une crini\xE8re de centaines de tentacules qui tra\xEEnent sur des dizaines de m\xE8tres."
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 569dc3f923270c6428b82479a3af31ec, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 7b5317dbe6a77d848a0554bc0db6840e, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 7b5317dbe6a77d848a0554bc0db6840e, type: 3}
+  - {fileID: 21300000, guid: 2245bd4d9a9733848b2e84eb0435afa8, type: 3}
+  - {fileID: 21300000, guid: e80c8fdc4a95ae44a828410c8ddd7a0c, type: 3}
+  - {fileID: 21300000, guid: ec86d72641b8a7f498cc154d166a1009, type: 3}
+  _lures: 
+  _hooks: 

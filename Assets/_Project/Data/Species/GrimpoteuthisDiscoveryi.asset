@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: GrimpoteuthisDiscoveryi
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: grimpoteuthis-discoveryi
+  _commonName: Poulpe dumbo
+  _scientificName: Grimpoteuthis discoveryi
+  _rarity: 3
+  _kind: 4
+  _method: 1
+  _feminine: 0
+  _bodyShape: 14
+  _difficulty:
+    _cursorSpeed: 1.75
+    _zoneWidth: 0.13
+    _requiredHits: 4
+    _maxMisses: 1
+  _fightStyle: 0
+  _sizeRangeCm: {x: 20, y: 30}
+  _basePrice: 100
+  _placeholderColor: {r: 0.9411765, g: 0.76862746, b: 0.76862746, a: 1}
+  _description: "Un petit poulpe des grands fonds, rose p\xE2le, qui nage en battant deux nageoires rondes comme les oreilles d'un \xE9l\xE9phant."
+  _activeTime: 2
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 1214f236f1123d749bf64dad22c5ef7f, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 3dbcea280c8ed89478e5ffbc484b5302, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 3dbcea280c8ed89478e5ffbc484b5302, type: 3}
+  - {fileID: 21300000, guid: 5bb7778d60cf09c4193af7c6657df626, type: 3}
+  - {fileID: 21300000, guid: f73cc5a2dc6ccc947a0c0191e58a8cf6, type: 3}
+  - {fileID: 21300000, guid: 5adb596ab653d83449c7833a21ad0aac, type: 3}
+  _lures: 
+  _hooks: 

@@ -65,16 +65,8 @@ MonoBehaviour:
     _weight: 3
   - _species: {fileID: 11400000, guid: b7d18dadd4cbfd241881f6e3972a96c9, type: 2}
     _weight: 7
-  - _species: {fileID: 11400000, guid: 63952ea453bac334e8ba732469133d94, type: 2}
-    _weight: 28
-  - _species: {fileID: 11400000, guid: abb7751ef66d7c545af4086eb3a20716, type: 2}
-    _weight: 28
   - _species: {fileID: 11400000, guid: 90e1ab8e393c83a4bbafd302b5736ead, type: 2}
     _weight: 28
-  - _species: {fileID: 11400000, guid: ba7cffc19fed33b4494330770e9e5809, type: 2}
-    _weight: 28
-  - _species: {fileID: 11400000, guid: 0159f0efbf08f7542b892678ee5c9a67, type: 2}
-    _weight: 13
   - _species: {fileID: 11400000, guid: 5c6c97529cdfcbb41b90c08970f2b8b7, type: 2}
     _weight: 13
   - _species: {fileID: 11400000, guid: c03d17d3f3d56c04caf8568cd6f6b589, type: 2}
@@ -82,6 +74,8 @@ MonoBehaviour:
   - _species: {fileID: 11400000, guid: 494e297aff4342b43b25022f2751dc87, type: 2}
     _weight: 2
   - _species: {fileID: 11400000, guid: 6b93f0bfd8f6bcf41b7206d29467100a, type: 2}
+    _weight: 28
+  - _species: {fileID: 11400000, guid: 5c073750eb4d60142894420de8103e0e, type: 2}
     _weight: 28
   _mapPosition: {x: 0.53, y: 0.86}
   _region: "Norv\xE8ge"

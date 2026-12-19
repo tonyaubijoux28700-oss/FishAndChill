@@ -67,10 +67,6 @@ MonoBehaviour:
     _weight: 18
   - _species: {fileID: 11400000, guid: ec726d8e4c5c2e34fbfdf47a5c8153a4, type: 2}
     _weight: 10
-  - _species: {fileID: 11400000, guid: 5d0e9f00023c1774ea74968c021d0db7, type: 2}
-    _weight: 28
-  - _species: {fileID: 11400000, guid: 0dda7b9339c5df54b8d74964661fbfad, type: 2}
-    _weight: 28
   - _species: {fileID: 11400000, guid: fbf5e7568e972d045924c68f410fbc12, type: 2}
     _weight: 13
   - _species: {fileID: 11400000, guid: 3b0a6bc6c6732674cb7d57c6cd0bab27, type: 2}
@@ -82,6 +78,8 @@ MonoBehaviour:
   - _species: {fileID: 11400000, guid: d532988790676c445b9da7fd53f2f57e, type: 2}
     _weight: 7
   - _species: {fileID: 11400000, guid: 16650783fc1d075458b9b9c3b979a68a, type: 2}
+    _weight: 3
+  - _species: {fileID: 11400000, guid: aa1d37ee31202924d9a03c67ce2e95d4, type: 2}
     _weight: 3
   _mapPosition: {x: 0.52, y: 0.74}
   _region: Haute-Savoie, France

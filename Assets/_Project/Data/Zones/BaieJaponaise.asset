@@ -75,8 +75,6 @@ MonoBehaviour:
     _weight: 3
   - _species: {fileID: 11400000, guid: 77c471a4b0892784db9848ce0934eadd, type: 2}
     _weight: 13
-  - _species: {fileID: 11400000, guid: b0c609019aef66548afc9ad02deddcec, type: 2}
-    _weight: 28
   - _species: {fileID: 11400000, guid: 0d5c7fcc6ed38d54aa68548971526361, type: 2}
     _weight: 13
   - _species: {fileID: 11400000, guid: 408c4912f69993e43b4fbfc9bc91f8aa, type: 2}
@@ -88,6 +86,14 @@ MonoBehaviour:
   - _species: {fileID: 11400000, guid: 7d13970b6eb2ba0449b4b1ec072c414d, type: 2}
     _weight: 13
   - _species: {fileID: 11400000, guid: 9d39505cba5b755428367683ef0e7514, type: 2}
+    _weight: 7
+  - _species: {fileID: 11400000, guid: 14590a43337e4f04f882e6361275ad6b, type: 2}
+    _weight: 28
+  - _species: {fileID: 11400000, guid: abda5278c1eb4e8429ecc0cf04c0f0f2, type: 2}
+    _weight: 7
+  - _species: {fileID: 11400000, guid: fe7f571bbd1bb6043825d9ba92d03da5, type: 2}
+    _weight: 13
+  - _species: {fileID: 11400000, guid: 47e5d1bd0a486bf4fac810e24d02fe6e, type: 2}
     _weight: 7
   _mapPosition: {x: 0.85, y: 0.67}
   _region: Shizuoka, Japon

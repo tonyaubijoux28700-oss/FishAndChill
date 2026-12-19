@@ -77,18 +77,16 @@ MonoBehaviour:
     _weight: 7
   - _species: {fileID: 11400000, guid: ef98c375966bfe24b9a0e88c4a886bc6, type: 2}
     _weight: 28
-  - _species: {fileID: 11400000, guid: 7cc97c95df0102c409aacdfc3813ecdf, type: 2}
-    _weight: 28
   - _species: {fileID: 11400000, guid: 50efb2f18e67b784fa96637c836f987c, type: 2}
     _weight: 7
   - _species: {fileID: 11400000, guid: f294e0ea10ee6d84eb19561b6e3f248a, type: 2}
     _weight: 7
   - _species: {fileID: 11400000, guid: ca26173c704fdd14e8558eb80f337a2b, type: 2}
     _weight: 3
-  - _species: {fileID: 11400000, guid: faef388125efe6e418c580e15f6b10d4, type: 2}
-    _weight: 13
   - _species: {fileID: 11400000, guid: 388dba1e81c2b0e4fb58de973b19539a, type: 2}
     _weight: 3
+  - _species: {fileID: 11400000, guid: 160e9e36f07506c42a8a1c021df7bba1, type: 2}
+    _weight: 13
   _mapPosition: {x: 0.12, y: 0.36}
   _region: "Polyn\xE9sie (\xEEle artificielle)"
   _climate:

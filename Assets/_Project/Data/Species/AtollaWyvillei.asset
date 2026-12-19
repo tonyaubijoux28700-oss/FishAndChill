@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: AtollaWyvillei
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: atolla-wyvillei
+  _commonName: "M\xE9duse atolla"
+  _scientificName: Atolla wyvillei
+  _rarity: 1
+  _kind: 7
+  _method: 1
+  _feminine: 1
+  _bodyShape: 1
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 10, y: 17}
+  _basePrice: 18
+  _placeholderColor: {r: 0.6666667, g: 0.09411765, b: 0.15686275, a: 1}
+  _description: "Un disque rouge des grands fonds. Attaqu\xE9e, elle s'allume d'un anneau de lumi\xE8re bleue qui clignote pour appeler \xE0 l'aide de plus gros chasseurs."
+  _activeTime: 2
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 2323d3dab94494b42b698fa3e13ed569, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 3859a837f2ecb774fac31c4dea8b216d, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 3859a837f2ecb774fac31c4dea8b216d, type: 3}
+  - {fileID: 21300000, guid: b67f3f09c12643b40a92f7078e456e4a, type: 3}
+  - {fileID: 21300000, guid: bfd468fa429b04f4baa63354b79a88d0, type: 3}
+  - {fileID: 21300000, guid: 378039ed51c00bd4782eb1d5d171cafb, type: 3}
+  _lures: 
+  _hooks: 

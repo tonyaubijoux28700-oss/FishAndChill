@@ -309,7 +309,7 @@ namespace FishAndChill.Editor
             // d'après les vraies espèces. Les crustacés allongés, dessinés tête en haut, sont couchés tête à droite pour
             // remplir les cases du carnet comme les poissons ; les calmars sont dessinés en diagonale, en plein élan.
             if (CrabArt.TryGet(speciesId, out Color[,] net) || MolluscArt.TryGet(speciesId, out net) || EchinoArt.TryGet(speciesId, out net)
-                || CephaloArt.TryGet(speciesId, out net) || OtherNetArt.TryGet(speciesId, out net) || ArcticNetArt.TryGet(speciesId, out net) || NewNetArt.TryGet(speciesId, out net) || CaveNetArt.TryGet(speciesId, out net) || NewFishArt.TryGet(speciesId, out net))
+                || CephaloArt.TryGet(speciesId, out net) || OtherNetArt.TryGet(speciesId, out net) || ArcticNetArt.TryGet(speciesId, out net) || NewNetArt.TryGet(speciesId, out net) || CaveNetArt.TryGet(speciesId, out net) || MoreNetArt.TryGet(speciesId, out net) || NewFishArt.TryGet(speciesId, out net))
             {
                 return PixelArt.Save($"{Folder}/{speciesId}.png", net, 16, new Vector2(0.5f, 0.5f));
             }

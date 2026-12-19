@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: StygiomedusaGigantea
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: stygiomedusa-gigantea
+  _commonName: "M\xE9duse fant\xF4me g\xE9ante"
+  _scientificName: Stygiomedusa gigantea
+  _rarity: 2
+  _kind: 7
+  _method: 1
+  _feminine: 1
+  _bodyShape: 1
+  _difficulty:
+    _cursorSpeed: 1.5
+    _zoneWidth: 0.17
+    _requiredHits: 4
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 50, y: 100}
+  _basePrice: 45
+  _placeholderColor: {r: 0.43137255, g: 0.13333334, b: 0.15686275, a: 1}
+  _description: "Une ombrelle rouge sombre d'un m\xE8tre et quatre bras en rubans longs de dix m\xE8tres. On ne l'a vue vivante qu'une centaine de fois."
+  _activeTime: 2
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 868f0ec4201e0834f89b00d41ecb9fcd, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 3a78012a8db83914cb53bf4764a00d6f, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 3a78012a8db83914cb53bf4764a00d6f, type: 3}
+  - {fileID: 21300000, guid: 376b70cc03977954cba626cf5747401a, type: 3}
+  - {fileID: 21300000, guid: 7ca6a9c4014b5f349aeb1ba32e563619, type: 3}
+  - {fileID: 21300000, guid: 72dd981da4249ae428896d0ac2e90138, type: 3}
+  _lures: 
+  _hooks: 

@@ -65,8 +65,6 @@ MonoBehaviour:
   _netSpecies:
   - _species: {fileID: 11400000, guid: 39d7fc5ccd60ab54da4d67882092fbdb, type: 2}
     _weight: 13
-  - _species: {fileID: 11400000, guid: 395c356179abbac43aa2f3572d5c326c, type: 2}
-    _weight: 28
   - _species: {fileID: 11400000, guid: b9babf9dd00fd8345acf3ccab7d22184, type: 2}
     _weight: 28
   - _species: {fileID: 11400000, guid: fd258893c5f97ae4ebef51a91b7f388e, type: 2}
@@ -75,12 +73,10 @@ MonoBehaviour:
     _weight: 3
   - _species: {fileID: 11400000, guid: b7d51b658e355f7428afcc511aa0de9d, type: 2}
     _weight: 2
-  - _species: {fileID: 11400000, guid: 915d22c6f580922448336cbffcd2d51f, type: 2}
-    _weight: 28
-  - _species: {fileID: 11400000, guid: 208e87c7003e7fa4e8ffb796d822bf90, type: 2}
-    _weight: 13
-  - _species: {fileID: 11400000, guid: 962dbfd2427adc844b3ad1b0c2468d0c, type: 2}
+  - _species: {fileID: 11400000, guid: caf590e15d05b67438ec7550e1cfcf17, type: 2}
     _weight: 7
+  - _species: {fileID: 11400000, guid: a970c366a73f03f49818bf199df6b502, type: 2}
+    _weight: 13
   _mapPosition: {x: 0.54, y: 0.32}
   _region: Namibie
   _climate:

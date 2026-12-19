@@ -69,11 +69,11 @@ MonoBehaviour:
     _weight: 28
   - _species: {fileID: 11400000, guid: 92cb2c28fa19e60418f73c3bd4b0ade5, type: 2}
     _weight: 13
-  - _species: {fileID: 11400000, guid: 3e1f95f6fb4a985459241032242a32da, type: 2}
-    _weight: 13
   - _species: {fileID: 11400000, guid: 6187ac2874fa224439e1c4db97b0f8bc, type: 2}
     _weight: 7
   - _species: {fileID: 11400000, guid: 86590935862209e48b230d880f657731, type: 2}
+    _weight: 3
+  - _species: {fileID: 11400000, guid: 12f91306003b18e4f9b279423ac3e474, type: 2}
     _weight: 3
   _mapPosition: {x: 0.24, y: 0.88}
   _region: Arctique canadien

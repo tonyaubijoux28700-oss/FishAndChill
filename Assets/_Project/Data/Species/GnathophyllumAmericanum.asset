@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: GnathophyllumAmericanum
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: gnathophyllum-americanum
+  _commonName: Crevette bourdon
+  _scientificName: Gnathophyllum americanum
+  _rarity: 1
+  _kind: 1
+  _method: 1
+  _feminine: 1
+  _bodyShape: 1
+  _difficulty:
+    _cursorSpeed: 1.15
+    _zoneWidth: 0.22
+    _requiredHits: 3
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 1, y: 3}
+  _basePrice: 18
+  _placeholderColor: {r: 0.18039216, g: 0.13333334, b: 0.11764706, a: 1}
+  _description: "Petite et bossue, brun noir ray\xE9e de jaune comme un bourdon. Elle grignote les pieds des oursins."
+  _activeTime: 2
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: 7363372b4d7d1414ca63c8ffd4655074, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 768e56f1834bec14e949e00b56d2474f, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 768e56f1834bec14e949e00b56d2474f, type: 3}
+  - {fileID: 21300000, guid: 330ab06dcd2030441aa34e965c0a1a4b, type: 3}
+  - {fileID: 21300000, guid: 4ba85d8322df218449ae671c80cf5d5d, type: 3}
+  - {fileID: 21300000, guid: 96ea0ed09295dea4ca0eb277200f607a, type: 3}
+  _lures: 
+  _hooks: 

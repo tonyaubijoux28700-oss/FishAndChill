@@ -77,7 +77,9 @@ MonoBehaviour:
     _weight: 28
   - _species: {fileID: 11400000, guid: a1d165c5991a77747a708638a840d430, type: 2}
     _weight: 7
-  - _species: {fileID: 11400000, guid: dd1bb50be7a786d4d95b3e7bd2a65c83, type: 2}
+  - _species: {fileID: 11400000, guid: e476cbdae15f39b47a06641dd605b6ef, type: 2}
+    _weight: 28
+  - _species: {fileID: 11400000, guid: a8d3515110e159042a9e4d7d4cadfa9b, type: 2}
     _weight: 7
   _mapPosition: {x: 0.77, y: 0.58}
   _region: "Quang Ninh, Vi\xEAt Nam"

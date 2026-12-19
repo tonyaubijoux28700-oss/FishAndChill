@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a92982aede12464686c150f64ae247d, type: 3}
+  m_Name: ThaumoctopusMimicus
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.FishSpecies
+  _id: thaumoctopus-mimicus
+  _commonName: "Pieuvre mim\xE9tique"
+  _scientificName: Thaumoctopus mimicus
+  _rarity: 2
+  _kind: 4
+  _method: 1
+  _feminine: 1
+  _bodyShape: 14
+  _difficulty:
+    _cursorSpeed: 1.5
+    _zoneWidth: 0.17
+    _requiredHits: 4
+    _maxMisses: 2
+  _fightStyle: 0
+  _sizeRangeCm: {x: 30, y: 60}
+  _basePrice: 45
+  _placeholderColor: {r: 0.47058824, g: 0.27450982, b: 0.15686275, a: 1}
+  _description: "Ray\xE9e de brun et de blanc, elle imite d'autres b\xEAtes pour faire peur : un poisson-lion, une sole, un serpent de mer."
+  _activeTime: 0
+  _weather: 0
+  _sprite: {fileID: 21300000, guid: a91def7959915f84da31dafed1caf0d5, type: 3}
+  _miniSprite: {fileID: 21300000, guid: 927f0024077547f44851869a498e8491, type: 3}
+  _miniFrames:
+  - {fileID: 21300000, guid: 927f0024077547f44851869a498e8491, type: 3}
+  - {fileID: 21300000, guid: 3767c47e808b4d34985ddba73e502014, type: 3}
+  - {fileID: 21300000, guid: f5f351155c1681441838f8af5b84d1fa, type: 3}
+  - {fileID: 21300000, guid: fc9f139a391757a44a930b23a9e5696b, type: 3}
+  _lures: 
+  _hooks: 

@@ -106,6 +106,11 @@
   lièvre de mer, porcelaines, pipa, tortue de l'Amazone, larve de libellule, sangsue, triton alpestre, hippocampe à
   queue tigrée ; les crabes, crevettes, langouste, oursin et concombre de cet arrivage sont dans leurs fichiers de
   famille). Les bénitiers sont en réserve (dessin pas encore réussi).
+  `MoreNetArt` (le lot de décembre 2026, qui remplace 21 coquillages, moules et bêtes immobiles retirés du jeu :
+  crevettes arlequin, pistolet, empereur, cardinale et bourdon, méduses-boîte, fantôme géante, crinière de lion, jaune
+  d'oeuf et atolla, nudibranches rose de Hopkins et opalescent, lapin de mer, magnapinna, hippocampe pygmée, dragon de mer
+  feuillu, axolotl) ; la pieuvre mimétique et le poulpe dumbo sont dans `CephaloArt`. Les anciens dessins des bêtes
+  retirées restent dans leurs fichiers mais ne servent plus. Une bête retirée disparaît d'une sauvegarde au chargement.
 - **Dessin** : une fiche dessinée à la main dans le code (`MahanaFishArt`, `AnnecyFishArt`, `AmazonFishArt`, `JapanFishArt`,
   `ExtraFishArt`, `CreatureArt`…) reste prioritaire. Sinon, colonne Dessin = silhouette (`FishArchetypes` :
   fuseau, haut, allonge, serpent, rond, disque, poisson-chat) + couleurs `#RRVVBB` (Dos, Flancs, Ventre, Nageoires, Oeil),

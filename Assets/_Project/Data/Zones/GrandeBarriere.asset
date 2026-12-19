@@ -79,8 +79,6 @@ MonoBehaviour:
     _weight: 7
   - _species: {fileID: 11400000, guid: fdf6e56ab0ab33e4da4c10555b3c4be2, type: 2}
     _weight: 3
-  - _species: {fileID: 11400000, guid: 51defec9a157c8e41a0c6d3c07d42c6d, type: 2}
-    _weight: 3
   - _species: {fileID: 11400000, guid: c8001bcecd640734cb0ca69253005368, type: 2}
     _weight: 3
   - _species: {fileID: 11400000, guid: d3cdfd0fa6312124bab8598719c04588, type: 2}
@@ -89,6 +87,14 @@ MonoBehaviour:
     _weight: 2
   - _species: {fileID: 11400000, guid: acd24f1666f698440a9337a85d0f09f7, type: 2}
     _weight: 28
+  - _species: {fileID: 11400000, guid: c1fd169294d80f34688ec85eca9c2837, type: 2}
+    _weight: 13
+  - _species: {fileID: 11400000, guid: bf58904fac3130b49b9fc073d28ac1fd, type: 2}
+    _weight: 7
+  - _species: {fileID: 11400000, guid: 1d0d87f2890d6e74cb32e105e4a1c96d, type: 2}
+    _weight: 3
+  - _species: {fileID: 11400000, guid: d6acc4060cc0a8241ac9ac476767be09, type: 2}
+    _weight: 7
   _mapPosition: {x: 0.88, y: 0.34}
   _region: Queensland, Australie
   _climate:

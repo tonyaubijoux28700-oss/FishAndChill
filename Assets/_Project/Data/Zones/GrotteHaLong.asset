@@ -25,14 +25,14 @@ MonoBehaviour:
     _weight: 7
   - _species: {fileID: 11400000, guid: a6b159df6db19d545a7212fb637c3b9b, type: 2}
     _weight: 3
-  - _species: {fileID: 11400000, guid: 4769ebf8cbd96f048999b8e8ec2b1f08, type: 2}
-    _weight: 3
   - _species: {fileID: 11400000, guid: 67dcedf533b400f4e8cc84d574107273, type: 2}
     _weight: 3
   - _species: {fileID: 11400000, guid: ca620a4fc14684140a48db568b8afd17, type: 2}
     _weight: 3
   - _species: {fileID: 11400000, guid: 7a33b890f48660141a9deab53872d895, type: 2}
     _weight: 2
+  - _species: {fileID: 11400000, guid: eeb79a807da753f4d8855325a32a26c8, type: 2}
+    _weight: 3
   _mapPosition: {x: 0.77, y: 0.58}
   _region: "Baie d'Ha Long, Vi\xEAt Nam"
   _climate:

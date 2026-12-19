@@ -45,6 +45,8 @@ namespace FishAndChill.Editor
                 case "hapalochlaena-lunulata": return Octopus(OctoBlueRing());
                 case "vampyroteuthis-infernalis": return Octopus(Vampire());
                 case "opisthoteuthis-depressa": return Octopus(Umbrella());
+                case "thaumoctopus-mimicus": return Octopus(Mimic());
+                case "grimpoteuthis-discoveryi": return Octopus(Dumbo());
                 case "loligo-forbesii": return Squid(SquidVeined());
                 case "watasenia-scintillans": return Squid(SquidFirefly());
                 case "architeuthis-dux": return Squid(SquidGiant());
@@ -282,6 +284,43 @@ namespace FishAndChill.Editor
             Tex = (x, y, c) => Hash(x / 2, y / 2, 5) > 0.88f ? C(246, 170, 150) : c, Iris = C(40, 30, 30),
             Suckers = new Color(0, 0, 0, 0), Outline = C(90, 36, 30),
         };
+
+        /// <summary>Pieuvre mimétique : petite tête, très longs bras minces, rayée de brun chocolat et de blanc crème partout.</summary>
+        private static Octo Mimic() => new Octo
+        {
+            W = 180, H = 160, Mantle = new Vector2(90f, 30f), MantleRx = 11f, MantleRy = 17f, ArmLen = 96f, ArmR0 = 3f, ArmR1 = 0.7f, Curl = 1.6f,
+            Skin = C(120, 70, 44),
+            Tex = (x, y, c) =>
+            {
+                float band = Mathf.Repeat((x * 0.6f + y) * 0.16f + Mathf.PerlinNoise(x * 0.05f, y * 0.05f) * 1.5f, 1f);
+                if (band < 0.36f) return Color.Lerp(C(244, 230, 204), C(250, 244, 230), Hash(x, y, 2) * 0.5f);
+                return Hash(x, y, 3) > 0.9f ? C(150, 94, 60) : c;
+            },
+            Iris = C(220, 200, 120), Suckers = C(240, 220, 200), Outline = C(50, 26, 16),
+        };
+
+        /// <summary>Poulpe dumbo : manteau rond rose pâle presque translucide, deux grandes nageoires en oreilles, courts bras reliés par une toile.</summary>
+        private static Octo Dumbo()
+        {
+            var o = new Octo
+            {
+                W = 150, H = 130, Mantle = new Vector2(75f, 46f), MantleRx = 22f, MantleRy = 20f, ArmLen = 40f, ArmR0 = 3.4f, Curl = 1.4f,
+                Skin = C(240, 196, 196), Web = true, WebColor = C(226, 170, 176),
+                Tex = (x, y, c) => Hash(x, y, 5) > 0.93f ? C(250, 226, 226) : Mathf.PerlinNoise(x * 0.12f, y * 0.12f) > 0.66f ? C(220, 160, 170) : c,
+                Iris = C(30, 24, 30), Suckers = new Color(0, 0, 0, 0), Outline = C(110, 60, 70),
+            };
+            o.Extras = (v, k) =>
+            {
+                // Les oreilles : deux grandes nageoires rondes sur le haut du manteau, comme celles d'un éléphant.
+                foreach (int s in new[] { -1, 1 })
+                {
+                    float cx = k.Mantle.x + s * (k.MantleRx + 9f), cy = k.Mantle.y - k.MantleRy * 0.45f;
+                    v.Piece((x, y) => { float u = (x - cx) / 12f, w = (y - cy) / 9f; return u * u + w * w <= 1f && (x - k.Mantle.x) * s > k.MantleRx * 0.6f; },
+                        C(236, 180, 186), 5f, (x, y, c) => Mathf.Sin((x - cx) * 0.9f * s + y * 0.2f) > 0.8f ? Darker(c, 0.9f) : k.Tex(x, y, c), 0.85f);
+                }
+            };
+            return o;
+        }
 
         // ---------- Calmars ----------
 
