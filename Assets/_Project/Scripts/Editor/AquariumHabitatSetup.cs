@@ -151,6 +151,21 @@ namespace FishAndChill.Editor
             return Build("FjordsNorvege", habitats, ground, AquariumPanoramaFjordArt.SurfaceHeight);
         }
 
+        /// <summary>Les milieux du hall, l'île Mahana : lagon, ponton, patates de corail, tombant de la passe.</summary>
+        public static AquariumHabitats Mahana()
+        {
+            var habitats = new List<AquariumHabitats.Habitat>
+            {
+                new AquariumHabitats.Habitat { Id = "lagon", Span = new Vector2(0.4f, 16.2f), Water = AquariumPanoramaMahanaArt.WaterTint(260f) },
+                new AquariumHabitats.Habitat { Id = "ponton", Span = new Vector2(16.2f, 31.2f), Water = AquariumPanoramaMahanaArt.WaterTint(760f) },
+                new AquariumHabitats.Habitat { Id = "corail", Span = new Vector2(31.2f, 45.6f), Water = AquariumPanoramaMahanaArt.WaterTint(1230f) },
+                new AquariumHabitats.Habitat { Id = "passe", Span = new Vector2(45.6f, 59.7f), Water = AquariumPanoramaMahanaArt.WaterTint(1700f) },
+            };
+            var ground = new float[AquariumPanoramaArt.Width / VolumeCanvas.PixelsPerUnit + 1];
+            for (int i = 0; i < ground.Length; i++) ground[i] = AquariumPanoramaMahanaArt.GroundHeight(i);
+            return Build("IleMahana", habitats, ground, AquariumPanoramaMahanaArt.SurfaceHeight);
+        }
+
         private static AquariumHabitats Build(string zone, List<AquariumHabitats.Habitat> habitats, float[] ground, float surface)
         {
             var errors = new List<string>();

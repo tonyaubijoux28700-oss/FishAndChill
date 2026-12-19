@@ -177,9 +177,9 @@ namespace FishAndChill.Story
             _curator.ScriptHide(true);
             while (!_aquarium.IsPlayerInside) yield return null;
             _lockPlayer = true;
-            // Un peu plus haut dans le hall, pour qu'on les voie au-dessus de la boîte de dialogue.
-            _player.Teleport(_aquarium.InsideDoor + new Vector2(0f, 3f), Vector2.up);
-            Vector2 hall = _aquarium.InsideDoor + new Vector2(1.4f, 4.2f);
+            // Sur le parquet du hall, devant la grande vitre.
+            _player.Teleport(_aquarium.InsideDoor + new Vector2(-0.8f, 1.1f), Vector2.up);
+            Vector2 hall = _aquarium.InsideDoor + new Vector2(0.8f, 1.5f);
             _curator.BeginScript(hall);
             _curator.ScriptFace(Vector2.down);
             yield return Wait(0.8f, null);

@@ -472,14 +472,11 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   bâtiment trop long) : de chaque côté de la gaine d'ascenseur vitrée et de sa cabine éclairée, une grande baie cintrée monte
   du pied jusqu'au dôme comme une colonne d'eau (algues, poissons, raie, bulles), une seule corniche sous le dôme, et le dôme de verre à nervures, sa lanterne et sa girouette en poisson au sommet. Emprise au sol 11,2×5,2,
   site cherché autour du centre de l'île avec 9 cases de marge, la boutique à ≥ 14 cases.
-  **Un étage par zone** (`AquariumBuilding.Floors`, ordre des zones dans `_floorZones`) : rez-de-chaussée = grand hall du
-  lagon (30 cases, `VolumeAquariumHallArt` à 32 px : bassin tropical au cadre d'acier riveté, eau tramée et rayons,
-  lointains de récif bleutés, massifs de roche et arche couverts de coraux, anémones, éponges et gorgones, coffre et
-  amphore ; colonnes à appliques, sol de marbre aux joints dorés et reflets du bassin, allée noire à vague dorée,
-  médaillon au poisson d'or, une colonne à méduses, bancs en fer forgé), étage 1 = lac d'Annecy en **grande vitre** (`LakeTank`), étage 2 =
+  **Un étage par zone** (`AquariumBuilding.Floors`, ordre des zones dans `_floorZones`) : rez-de-chaussée = grand hall en **grande vitre**, l'île Mahana
+  (voir plus bas ; `HallTank`, porte au milieu, conservateur à côté, deux bancs en fer forgé), étage 1 = lac d'Annecy en **grande vitre** (`LakeTank`), étage 2 =
   Amazonie en **grande vitre** (voir plus bas ; `AmazonTank`), étage 3 = Japon en **grande vitre** (`JapanTank`), étage 4 = Grande Barrière en **grande vitre** (`ReefTank`), étage 5 = Maldives en **grande vitre** (voir plus bas), … étage 9 = baie d'Ha Long, étage 10 = Banquise en grande vitre.
-  Dans la scène, les salles restent côte à côte (intérieur 346 cases de large) mais les passages sont murés
-  (`AquariumAmazonArt.CloseLeftPassage`, sols marchables salle par salle) et la caméra est bornée à l'étage courant
+  Dans la scène, les salles restent côte à côte (intérieur 346 cases de large) sans passage entre elles
+  (sols marchables salle par salle) et la caméra est bornée à l'étage courant
   (`InteriorBuilding.CameraRect`). **Ascenseur** à chaque étage, dans le mur du bas qu'on ne voit
   pas : seul un **tapis** contre ce mur l'indique, comme un paillasson (`ElevatorSpots` = milieu du tapis : hall à
   droite du paillasson de sortie, autres salles au milieu ; dessin `ElevatorArt.Mat`, velours bordeaux, cadre de laiton,
@@ -491,12 +488,12 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   Un `AquariumTank` par bassin (`_zone`, `_area` = `HallTank` / `LakeTank`) : chaque bassin montre les espèces de sa zone,
   à leur taille réelle (échelle de `FishDisplayScale`). **Vie des bassins** (`World/TankLife`, dessins `AquariumLifeArt`) :
   plantes qui ondulent (laminaires, herbiers / potamots, élodées ; derrière et devant les poissons), bulles, rayons de
-  lumière, bancs d'anthias / de vairons, reflets d'eau au sol, méduses qui pulsent dans les colonnes. Ordres : fond -6,
-  plantes du fond et reflets -5, poissons -4, plantes de devant, bulles, rayons -3, vitre -2, mobilier 10, méduses 11.
+  lumière, petits bancs. Ordres : fond -6,
+  plantes du fond et reflets -5, poissons -4, plantes de devant, bulles, rayons -3, vitre -2, paillasson -5, bancs 10.
   **Coraux en volume** (`Editor/VolumeAquariumTankArt`) : coraux branchus, tables, éponges, anémones, gorgones, cerveaux
   et étoiles de mer dessinés sur un `VolumeCanvas`, posés dans les grandes vitres. **Plus de mobilier** dans les étages :
   les bancs en fer ne restent que dans le grand hall (`AquariumBuilding.Benches`).
-  **Étages en grande vitre** (Maldives, lac, Amazonie, Japon, Grande Barrière, Ha Long, Côte des Squelettes, fjords et Banquise : tous les étages, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
+  **Étages en grande vitre** (grand hall, Maldives, lac, Amazonie, Japon, Grande Barrière, Ha Long, Côte des Squelettes, fjords et Banquise : tous les étages, chacun avec son voyage ; `AquariumBuilding.IsWindowFloor`) : une seule vitre
   vue de face, 60 cases de long, qui défile quand on la longe. **On n'y voit que l'eau, jamais le ciel** : chaque décor se
   dessine en entier puis `AquariumPanoramaArt.Frame` coupe ses 60 px du haut (`Lift`) ; la vitre fait 6,75 cases d'eau
   (`WindowWater`) au-dessus d'un sol de 4,125 cases (`WindowBase` : rebord puis parquet où l'on se déplace librement,
@@ -561,9 +558,16 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   froide (sébaste, lingue, baudroie, loup de mer qui sort la tête de sa crevasse, `HoleSpot`) et le **grand fond** dans la
   neige marine, sur un champ de plumes de mer (requin pèlerin, requin du Groenland, chimère, flétan). Crabes, coquillages,
   calmars et méduses restent hors du bassin.
+  **Grand hall, île Mahana**, rez-de-chaussée (`Editor/AquariumPanoramaMahanaArt`, `AquariumHabitatSetup.Mahana`, asset
+  `Milieux_IleMahana`) : le **lagon** du village (sable blanc ridé, herbier, holothuries, porcelaines, étoile de mer bleue ;
+  sergents-majors, chirurgiens, rouget, banane de mer, poisson-ballon), **sous le ponton** des voyages (pieux aux éponges,
+  corps-mort, chaîne et bouée ; vivaneaux, poissons-flûte et trompette, mérou paon, rascasse feuille), les **patates de
+  corail** (balistes, papillon, perroquet, poisson-lion, poisson-grenouille, nason) et le **tombant de la passe** (marlin,
+  voilier, requin-marteau, raie léopard, carangues, barracuda, coryphène). C'est aussi l'entrée : paillasson de sortie
+  au milieu du parquet (`VolumeAquariumHallArt.Doormat`), le conservateur à côté, le tapis de l'ascenseur à droite, deux bancs.
   **Visiteurs mis de côté** pour l'instant : `World/AquariumVisitors` et `MapSetup.BuildVisitors` (pêcheur recoloré,
   promenade devant les bassins, +1 toutes les 6 espèces) existent mais ne sont plus appelés. La faune de la zone
-  (`AmbientLife`) se cache à l'intérieur des bâtiments. Obstacles : `AquariumBuilding.JellyfishColumns` / `Benches`. **Le conservateur** (habitant en costume, `NpcExtras.Jacket`, dans le grand hall, `Villager._aquarium`) prend le sac quand on lui parle (`Villager.CuratorLines` → `AquariumBuilding.Deposit`, nouvelles espèces annoncées, total `AquariumBuilding.TotalProgress` ; **la quête d'abord** : tant que l'Introduction est en cours ou que la clé n'est pas donnée, il parle de la quête, puis du sac, sauf pour les 3 premières espèces, qui sont la quête) ; devant les bassins, plus de dépôt, seulement Haut : regarder de près (`AquariumCollection.Deposit`, testé) : le plus
+  (`AmbientLife`) se cache à l'intérieur des bâtiments. Obstacles : les bancs du hall (`AquariumBuilding.Benches`). **Le conservateur** (habitant en costume, `NpcExtras.Jacket`, dans le grand hall, `Villager._aquarium`) prend le sac quand on lui parle (`Villager.CuratorLines` → `AquariumBuilding.Deposit`, nouvelles espèces annoncées, total `AquariumBuilding.TotalProgress` ; **la quête d'abord** : tant que l'Introduction est en cours ou que la clé n'est pas donnée, il parle de la quête, puis du sac, sauf pour les 3 premières espèces, qui sont la quête) ; devant les bassins, plus de dépôt, seulement Haut : regarder de près (`AquariumCollection.Deposit`, testé) : le plus
   gros de chaque nouvelle espèce entre ; **la taille ne compte pas ensuite** : une espèce déjà exposée n'est jamais
   remplacée, même par un plus gros, et tous ses exemplaires restent dans le sac pour le marchand (`FishShop` les achète).
   Les poissons nagent dans le bassin (`AquariumTank`) avec leur **miniature animée** (`FishSpecies.MiniFrames`, 4 images,

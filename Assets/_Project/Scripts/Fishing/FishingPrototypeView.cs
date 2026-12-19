@@ -161,8 +161,8 @@ namespace FishAndChill.Fishing
             }
             else if (World.InteriorBuilding.Occupied is World.AquariumBuilding aquarium)
             {
-                // Le paillasson n'existe qu'au rez-de-chaussée ; aux étages, on repart par l'ascenseur.
-                _message.text = aquarium.CurrentFloor == 0 ? AquariumHint : string.Empty;
+                // Le paillasson n'existe qu'au rez-de-chaussée : l'aide n'apparaît qu'à côté, pour ne pas cacher les poissons.
+                _message.text = aquarium.PlayerNearExit ? AquariumHint : string.Empty;
             }
             else if (World.InteriorBuilding.Occupied != null)
             {

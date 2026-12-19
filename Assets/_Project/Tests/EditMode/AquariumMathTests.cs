@@ -112,6 +112,7 @@ namespace FishAndChill.Tests
             Assert.That(rows.FindAll(r => r.Zone == "LacAnnecy").Count, Is.GreaterThanOrEqualTo(23));
             Assert.That(rows.FindAll(r => r.Zone == "BaieHaLong").Count, Is.GreaterThanOrEqualTo(21));
             Assert.That(rows.FindAll(r => r.Zone == "FjordsNorvege").Count, Is.GreaterThanOrEqualTo(22));
+            Assert.That(rows.FindAll(r => r.Zone == "IleMahana").Count, Is.GreaterThanOrEqualTo(25));
         }
 
         [Test]
@@ -142,7 +143,6 @@ namespace FishAndChill.Tests
         [Test]
         public void WindowFloors_AreTheGrandWindows()
         {
-            Assert.That(AquariumBuilding.IsWindowFloor(0), Is.False);
             Assert.That(AquariumBuilding.IsWindowFloor(2), Is.True, "Amazonie");
             Assert.That(AquariumBuilding.IsWindowFloor(5), Is.True, "Maldives");
             Assert.That(AquariumBuilding.IsWindowFloor(6), Is.True, "Côte des Squelettes");
@@ -150,6 +150,7 @@ namespace FishAndChill.Tests
             Assert.That(AquariumBuilding.IsWindowFloor(3), Is.True, "Japon");
             Assert.That(AquariumBuilding.IsWindowFloor(1), Is.True, "lac");
             Assert.That(AquariumBuilding.IsWindowFloor(4), Is.True, "Grande Barrière");
+            Assert.That(AquariumBuilding.IsWindowFloor(0), Is.True, "hall");
             Assert.That(AquariumBuilding.IsWindowFloor(7), Is.True, "fjords");
             Assert.That(AquariumBuilding.IsWindowFloor(8), Is.True, "Ha Long");
             Assert.That(AquariumBuilding.IsWindowFloor(-1), Is.False);

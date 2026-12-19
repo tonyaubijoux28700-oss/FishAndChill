@@ -367,7 +367,7 @@ namespace FishAndChill.Editor
                 {
                     case "tavita": anchor = dockArrival + new Vector2(0f, 3f); break;
                     case "cartographe": anchor = dockArrival + new Vector2(-2.5f, 4.5f); break;
-                    case "conservateur": anchor = aquarium != null ? aquarium.InteriorOrigin + new Vector2(18.5f, 3.4f) : dockArrival; break;
+                    case "conservateur": anchor = aquarium != null ? aquarium.InteriorOrigin + new Vector2(AquariumBuilding.HallWidth * 0.5f - 3.5f, 2f) : dockArrival; break;
                     case "rose": anchor = home != null ? (Vector2)home.transform.position + new Vector2(0f, -2.6f) : dockArrival; break;
                     default: anchor = aquarium != null ? (Vector2)aquarium.transform.position + new Vector2(0f, -3.6f) : dockArrival; break;
                 }

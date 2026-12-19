@@ -3701,8 +3701,8 @@ namespace FishAndChill.Editor
         {
             const string folder = "Assets/_Project/Art/Buildings";
             Sprite exterior = PixelArt.Save($"{folder}/Aquarium.png", VolumeTownArt.AquariumTower(), VolumeCanvas.PixelsPerUnit, VolumeTownArt.AquariumPivot);   // la tour des bassins
-            Sprite interior = PixelArt.Save($"{folder}/Aquarium_Interieur.png", VolumeAquariumHallArt.Interior(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
-            Sprite glass = PixelArt.Save($"{folder}/Aquarium_Vitre.png", VolumeAquariumHallArt.TankGlass(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite interior = PixelArt.Save($"{folder}/Aquarium_Interieur.png", AquariumPanoramaMahanaArt.Mahana(), VolumeCanvas.PixelsPerUnit, Vector2.zero);
+            Sprite glass = PixelArt.Save($"{folder}/Aquarium_Vitre.png", AquariumPanoramaArt.Glass(AquariumPanoramaMahanaArt.Light), VolumeCanvas.PixelsPerUnit, Vector2.zero);
 
             GameObject go = EnsureObject("Aquarium", null);
             go.transform.position = position;
@@ -3849,28 +3849,14 @@ namespace FishAndChill.Editor
                 SetSprite(lift, liftMat, -5).spriteSortPoint = SpriteSortPoint.Pivot;
             }
 
-            // Mobilier de la salle (triés par les pieds, comme le joueur) : colonnes à méduses et bancs.
-            Sprite column = PixelArt.Save($"{folder}/Aquarium_Colonne_Meduses.png", AquariumArt.JellyfishColumnV2(), TileArt.Size, new Vector2(0.5f, 0f));
-            Sprite columnGlass = PixelArt.Save($"{folder}/Aquarium_Colonne_Meduses_Vitre.png", AquariumArt.JellyfishColumnGlass(), TileArt.Size, new Vector2(0.5f, 0f));
+            // Le hall en grande vitre : plus de colonne à méduses ; le paillasson de sortie et les bancs sur le parquet.
+            Transform oldJellies = room.transform.Find("Colonne à méduses 1");
+            if (oldJellies != null) Object.DestroyImmediate(oldJellies.gameObject);
+            Sprite doormat = PixelArt.Save($"{folder}/Aquarium_Paillasson.png", VolumeAquariumHallArt.Doormat(), VolumeCanvas.PixelsPerUnit, new Vector2(0.5f, 0f));
+            GameObject mat = EnsureObject("Paillasson de sortie", room.transform);
+            mat.transform.position = interiorOrigin + new Vector2(AquariumBuilding.HallWidth * 0.5f, 0f);
+            SetSprite(mat, doormat, -5).spriteSortPoint = SpriteSortPoint.Pivot;
             Sprite bench = PixelArt.Save($"{folder}/Aquarium_Banc.png", VolumeAquariumHallArt.Bench(), VolumeCanvas.PixelsPerUnit, new Vector2(0.5f, 0f));
-            for (int i = 0; i < AquariumBuilding.JellyfishColumns.Length; i++)
-            {
-                GameObject item = EnsureObject($"Colonne à méduses {i + 1}", room.transform);
-                item.transform.position = interiorOrigin + AquariumBuilding.JellyfishColumns[i];
-                // Groupe de tri : colonne (0), méduses et bulles (1), vitre (2), triés ensemble avec le joueur par le pied.
-                SetSprite(item, column, 0);
-                var group = item.GetComponent<UnityEngine.Rendering.SortingGroup>();
-                if (group == null)
-                {
-                    group = item.AddComponent<UnityEngine.Rendering.SortingGroup>();
-                }
-
-                group.sortingOrder = 10;
-                GameObject glassFront = EnsureObject("Vitre", item.transform);
-                glassFront.transform.localPosition = Vector3.zero;
-                SetSprite(glassFront, columnGlass, 2);
-            }
-
             for (int i = 0; i < AquariumBuilding.Benches.Length; i++)
             {
                 GameObject item = EnsureObject($"Banc {i + 1}", room.transform);
@@ -3907,7 +3893,7 @@ namespace FishAndChill.Editor
             // Un bassin par zone : les espèces du lagon dans le grand hall, celles du lac dans la salle du lac.
             var mahana = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/IleMahana.asset");
             var annecy = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/LacAnnecy.asset");
-            BuildTank(room.transform, "Poissons du bassin", aquarium, mahana, AquariumBuilding.HallTank);
+            BuildTank(room.transform, "Poissons du bassin", aquarium, mahana, AquariumBuilding.HallTank, AquariumHabitatSetup.Mahana());
             BuildTank(room.transform, "Poissons du bassin du lac", aquarium, annecy, AquariumBuilding.LakeTank, AquariumHabitatSetup.Lake());
             var amazon = AssetDatabase.LoadAssetAtPath<FishingZone>("Assets/_Project/Data/Zones/FleuveAmazone.asset");
             BuildTank(room.transform, "Poissons du bassin Amazonie", aquarium, amazon, AquariumBuilding.AmazonTank, AquariumHabitatSetup.Amazon());
@@ -3973,27 +3959,16 @@ namespace FishAndChill.Editor
             Sprite bubble = PixelArt.Save($"{folder}/Aquarium/Bulle.png", AquariumLifeArt.Bubble(), TileArt.Size, center);
             Sprite ray = PixelArt.Save($"{folder}/Aquarium/Rayon.png", AquariumLifeArt.LightRay(), TileArt.Size, center);
 
-            // Lagon : laminaires dorées, herbiers verts devant, anthias orange en bancs, reflets turquoise, méduses.
-            Sprite[] kelp = Frames("Laminaire", 3, f => AquariumLifeArt.Plant(f, 16, 46, 2, new Color(0.56f, 0.60f, 0.22f), new Color(0.40f, 0.44f, 0.16f), new Color(0.74f, 0.74f, 0.36f), true, 3), bottom);
-            Sprite[] seagrass = Frames("Herbier", 3, f => AquariumLifeArt.Plant(f, 18, 20, 5, new Color(0.30f, 0.72f, 0.42f), new Color(0.18f, 0.52f, 0.30f), new Color(0.56f, 0.86f, 0.56f), false, 7), bottom);
-            Sprite[] anthias = Frames("Anthias", 2, f => AquariumLifeArt.TinyFish(f, new Color(1f, 0.52f, 0.30f), new Color(1f, 0.78f, 0.62f), new Color(0.96f, 0.36f, 0.50f)), center);
-            Sprite[] lagoonCaustics = Frames("Reflets_Lagon", 3, f => AquariumLifeArt.Caustics(f, new Color(0.70f, 0.95f, 1f)), center);
-            var columns = new Transform[AquariumBuilding.JellyfishColumns.Length];
-            for (int i = 0; i < columns.Length; i++)
-            {
-                columns[i] = room.Find($"Colonne à méduses {i + 1}");
-            }
-
-            Sprite[][] jelly =
-            {
-                Frames("Meduse_Aurelie", 3, f => AquariumLifeArt.JellyDetailed(f, 0), center),
-                Frames("Meduse_Pelagie", 3, f => AquariumLifeArt.JellyDetailed(f, 1), center),
-                Frames("Meduse_Mauve", 3, f => AquariumLifeArt.JellyDetailed(f, 2), center),
-            };
-            BuildLife(room, "Vie du bassin", aquarium, AquariumBuilding.HallTank, 11, new[] { (kelp, 7, false), (seagrass, 6, true) },
-                bubble, 4, ray, 4, anthias, 2, 8, lagoonCaustics, jelly, columns);
 
             Sprite shortRay = PixelArt.Save($"{folder}/Aquarium/Rayon_SousSurface.png", AquariumPanoramaArt.Ray(192), VolumeCanvas.PixelsPerUnit, center);
+            // Hall (île Mahana) : herbier qui ondule dans le lagon ; bulles et rayons du lagon aux patates de corail.
+            Sprite[] seagrass = Frames("Herbier", 3, f => AquariumLifeArt.Plant(f, 18, 20, 5, new Color(0.30f, 0.72f, 0.42f), new Color(0.18f, 0.52f, 0.30f), new Color(0.56f, 0.86f, 0.56f), false, 7), bottom);
+            Rect hallWater = AquariumBuilding.HallTank;
+            hallWater.height = AquariumPanoramaMahanaArt.SurfaceHeight;
+            BuildLife(room, "Vie du bassin", aquarium, new Rect(hallWater.x + 3.5f, hallWater.y + 0.4f, 15f, 1.2f), 11, new[] { (seagrass, 3, false), (seagrass, 3, true) },
+                null, 0, null, 0, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
+            BuildLife(room, "Lumière du bassin", aquarium, new Rect(hallWater.x + 2f, hallWater.y, 44f, hallWater.height), 13, new (Sprite[], int, bool)[0],
+                bubble, 4, shortRay, 5, new Sprite[0], 0, 1, new Sprite[0], new Sprite[0][], new Transform[0]);
             // Lac : élodées qui ondulent dans la roselière ; bulles et rayons sur le tombant.
             Sprite[] elodea = Frames("Elodee", 3, f => AquariumLifeArt.Plant(f, 18, 24, 4, new Color(0.20f, 0.46f, 0.24f), new Color(0.12f, 0.32f, 0.16f), new Color(0.36f, 0.62f, 0.34f), false, 13), bottom);
             Rect lakeWater = AquariumBuilding.LakeTank;

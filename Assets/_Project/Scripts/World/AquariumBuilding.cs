@@ -26,7 +26,7 @@ namespace FishAndChill.World
     /// </summary>
     public sealed class AquariumBuilding : InteriorBuilding
     {
-        public const float HallWidth = 30f;
+        public const float HallWidth = 60f;
         public const float PassageWidth = 2f;
         public const float LakeRoomWidth = 60f;
         public const float LakeRoomX = HallWidth + PassageWidth;
@@ -49,7 +49,7 @@ namespace FishAndChill.World
         public const float InteriorWidth = IceRoomX + IceRoomWidth;
         public const float InteriorHeight = 18f;
 
-        /// <summary>Les étages en grande vitre (lac, Amazonie, Japon, Grande Barrière, Ha Long, Maldives, Côte des Squelettes, fjords, Banquise) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
+        /// <summary>Les étages en grande vitre (grand hall, lac, Amazonie, Japon, Grande Barrière, Ha Long, Maldives, Côte des Squelettes, fjords, Banquise) : juste la hauteur de l'écran, un bout de parquet en bas.</summary>
         public const float WindowRoomHeight = 11.25f;
         /// <summary>Grandes vitres : parquet et rebord sous la vitre, puis l'eau seule (pas de ciel), en cases.</summary>
         public const float WindowBase = 4.125f, WindowWater = 6.75f;
@@ -64,7 +64,7 @@ namespace FishAndChill.World
         public const float PassageTop = 6.0f;
 
         /// <summary>Eau du bassin du hall et de celui de la salle du lac (relatives au coin de la salle).</summary>
-        public static readonly Rect HallTank = new Rect(2.4f, 12.4f, HallWidth - 4.8f, 4.4f);
+        public static readonly Rect HallTank = new Rect(0f, WindowBase, HallWidth, WindowWater);
         public static readonly Rect LakeTank = new Rect(LakeRoomX, WindowBase, LakeRoomWidth, WindowWater);
         public static readonly Rect AmazonTank = new Rect(AmazonRoomX, WindowBase, AmazonRoomWidth, WindowWater);
         public static readonly Rect JapanTank = new Rect(JapanRoomX, WindowBase, JapanRoomWidth, WindowWater);
@@ -81,7 +81,7 @@ namespace FishAndChill.World
         /// </summary>
         public static readonly Rect[] Floors =
         {
-            new Rect(0f, 0f, HallWidth, InteriorHeight),
+            new Rect(0f, 0f, HallWidth, WindowRoomHeight),
             new Rect(LakeRoomX, 0f, LakeRoomWidth, WindowRoomHeight),
             new Rect(AmazonRoomX, 0f, AmazonRoomWidth, WindowRoomHeight),
             new Rect(JapanRoomX, 0f, JapanRoomWidth, WindowRoomHeight),
@@ -99,7 +99,7 @@ namespace FishAndChill.World
         /// </summary>
         public static readonly Vector2[] ElevatorSpots =
         {
-            new Vector2(24f, 0f),                      // hall : à droite du paillasson de sortie
+            new Vector2(HallWidth * 0.5f + 4f, 0f),   // hall : à droite du paillasson de sortie
             new Vector2(LakeRoomX + 6.5f, 0f),   // devant le torrent
             new Vector2(AmazonRoomX + 6.5f, 0f),     // au début du voyage, côté ruisseau
             new Vector2(JapanRoomX + 6.5f, 0f),   // devant le bassin du jardin
@@ -111,13 +111,10 @@ namespace FishAndChill.World
             new Vector2(IceRoomX + 6.5f, 0f),   // côté rivière
         };
 
-        /// <summary>Colonnes à méduses (pied, relatif au coin de la salle).</summary>
-        public static readonly Vector2[] JellyfishColumns = { new Vector2(4.5f, 3.2f) };
-
-        /// <summary>Bancs face aux bassins (pied, relatif au coin de la salle).</summary>
+        /// <summary>Bancs du hall sur le parquet, face à la vitre (pied, relatif au coin de la salle).</summary>
         public static readonly Vector2[] Benches =
         {
-            new Vector2(9f, 6.2f), new Vector2(21f, 6.2f),
+            new Vector2(12f, 1.9f), new Vector2(48f, 1.9f),
         };
 
         [SerializeField] private PlayerProgress _progress;
@@ -149,6 +146,12 @@ namespace FishAndChill.World
         {
             CurrentFloor = 0;
             base.Enter();
+            // Le hall aussi est une grande vitre : la caméra le montre juste à la hauteur de l'écran.
+            if (FollowCamera != null)
+            {
+                FollowCamera.SetBoundsOverride(CameraRect, CameraSize);
+                FollowCamera.SnapToTarget();
+            }
         }
 
         private static readonly Rect[] Tanks = { HallTank, LakeTank, AmazonTank, JapanTank, ReefTank, AtollTank, SkeletonTank, FjordTank, HaLongTank, IceTank };
@@ -170,6 +173,9 @@ namespace FishAndChill.World
 
         /// <summary>Place des aides du bas de l'écran (repère 1920×1080, depuis le milieu du bord bas) devant une grande vitre.</summary>
         public static readonly Vector2 WindowPromptSpot = new Vector2(640f, 60f);
+
+        /// <summary>Le joueur est au rez-de-chaussée, près du paillasson de sortie (l'aide « sortir » ne s'affiche que là).</summary>
+        public bool PlayerNearExit => IsPlayerInside && CurrentFloor == 0 && Player != null && Mathf.Abs(Player.transform.position.x - InteriorOrigin.x - EntranceX) < 3f;
 
         /// <summary>L'étage dont le joueur est sur le tapis de l'ascenseur, ou -1.</summary>
         public int PlayerAtElevator
@@ -221,7 +227,7 @@ namespace FishAndChill.World
         /// <summary>La porte d'entrée est au milieu du mur du bas du grand hall.</summary>
         protected override float EntranceX => HallWidth * 0.5f;
 
-        protected override Rect FloorArea => new Rect(0.7f, 0.15f, HallWidth - 1.4f, FloorTop - 0.15f);
+        protected override Rect FloorArea => new Rect(0.7f, 0.15f, HallWidth - 1.4f, WindowFloorTop - 0.15f);
 
         /// <summary>Eau d'un bassin en coordonnées du monde.</summary>
         public Rect WorldRect(Rect local) => new Rect(InteriorOrigin + local.position, local.size);
@@ -240,8 +246,10 @@ namespace FishAndChill.World
                 }
 
                 Vector2 feet = (Vector2)Player.transform.position - InteriorOrigin;
-                // Sur la bande de parquet d'une grande vitre, le tapis de l'ascenseur passe d'abord.
+                // Sur la bande de parquet d'une grande vitre, le tapis de l'ascenseur passe d'abord ; au-dessus du paillasson
+                // non plus (en entrant, Haut encore enfoncé, on ne veut pas tomber tout de suite sur la vue de près).
                 if (AtWindow && PlayerAtElevator >= 0) return false;
+                if (CurrentFloor == 0 && Mathf.Abs(feet.x - EntranceX) < 1.6f) return false;
 
                 for (int i = 0; i < Tanks.Length; i++)
                 {
@@ -290,12 +298,6 @@ namespace FishAndChill.World
             for (int i = 1; i < Floors.Length; i++)
             {
                 map.AddWalkableArea(new Rect(InteriorOrigin + new Vector2(Floors[i].x + 0.7f, 0.15f), new Vector2(Floors[i].width - 1.4f, FloorTopOf(i) - 0.15f)));
-            }
-
-            foreach (Vector2 spot in JellyfishColumns)
-            {
-                Vector2 foot = InteriorOrigin + spot;
-                map.AddObstacle(new Rect(foot.x - 1.3f, foot.y - 0.1f, 2.6f, 1.1f));
             }
 
             foreach (Vector2 spot in Benches)

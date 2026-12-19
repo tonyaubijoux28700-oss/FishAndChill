@@ -186,9 +186,8 @@
   intérieur et comptoir de la boutique (`Editor/VolumeShopArt`, 320×224 et 160×44, mêmes limites que `ShopBuilding` :
   voir « Boutique » dans `batiments-et-progression.md`), animalerie et magasin de cartes (outils communs des pièces :
   `Editor/RoomKit`, mur ombré, sol éclairé, fenêtre, tapis, suspensions, plantes ; calques animés posés par
-  `MapSetup.LoopLayer`), grand hall de l'aquarium (`Editor/VolumeAquariumHallArt`, 960×576, salle, vitre et banc ; la colonne
-  à méduses reste à 16 px), bassins des étages (`Editor/VolumeAquariumTankArt` : salle à 16 px agrandie, bassin
-  redessiné à 32 px par-dessus)),
+  `MapSetup.LoopLayer`), aquarium en grandes vitres (`Editor/AquariumPanorama*Art`, 1920×360 par étage ; bancs et
+  paillasson du hall dans `Editor/VolumeAquariumHallArt`, coraux dans `Editor/VolumeAquariumTankArt`)),
   façades de la maison du joueur et de la tour de l'aquarium (`Editor/VolumeTownArt`), du phare (`Editor/LighthouseFacadeArt`),
   du labo (`Editor/LabFacadeArt`), de l'animalerie (`Editor/PetShopFacadeArt`), des maisons d'habitants
   (`Editor/VillageFacadeArt`) et du magasin de cartes (`Editor/CardShopArt`) : toute l'île principale.
