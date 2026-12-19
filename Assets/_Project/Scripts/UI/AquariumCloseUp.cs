@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace FishAndChill.UI
 {
     /// <summary>
-    /// Vue de près d'un bassin de l'aquarium : devant la vitre, Haut fait zoomer la caméra sur le bassin (il remplit
+    /// Vue de près d'un bassin de l'aquarium : devant la vitre, E (ou X / Carré) fait zoomer la caméra sur le bassin (il remplit
     /// l'écran en hauteur), Gauche / Droite longent la vitre, la souris ou Espace (poisson suivant) choisissent un
     /// pensionnaire : il est encadré et sa fiche s'affiche en bas (nom, nom savant, rareté, taille, description).
     /// Échap, Bas ou E reviennent. Le pêcheur ne bouge pas pendant ce temps.
@@ -25,7 +25,6 @@ namespace FishAndChill.UI
 
         private const float ZoomSeconds = 0.45f;
         private const float PanSpeed = 7f;
-        private const float HoldToOpen = 0.2f;
 
         private static readonly Color Gold = new Color(1f, 0.86f, 0.42f);
         private static readonly Color Muted = new Color(0.82f, 0.86f, 0.90f);
@@ -39,7 +38,6 @@ namespace FishAndChill.UI
         private float _closeSize;
         private float _zoom;          // 0 vue normale, 1 vue de près
         private bool _leaving;
-        private float _upHeld;
         private CaughtFish _selected;
         private int _cycle = -1;
         private Vector2 _lastMouse;
@@ -85,10 +83,8 @@ namespace FishAndChill.UI
         {
             if (_tank == null)
             {
-                // Devant la vitre, on pousse vers le haut un court instant : on regarde de près.
-                bool up = Held(Key.UpArrow, "z", "w") || (Gamepad.current != null && (Gamepad.current.dpad.up.isPressed || Gamepad.current.leftStick.y.ReadValue() > 0.6f));
-                _upHeld = up && CanOpen ? _upHeld + Time.deltaTime : 0f;
-                if (_upHeld >= HoldToOpen) Open(TankInFront());
+                // Devant la vitre, E fait regarder de près (pas quand un habitant attend qu'on lui parle).
+                if (CanOpen && !DialogueBox.Busy && InteractInput.PressedThisFrame()) Open(TankInFront());
                 return;
             }
 
@@ -199,7 +195,6 @@ namespace FishAndChill.UI
             _player.Locked = true;
             _leaving = false;
             _zoom = 0f;
-            _upHeld = 0f;
             _selected = null;
             _cycle = -1;
             _lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;

@@ -444,6 +444,12 @@ namespace FishAndChill.UI
                 return false;
             }
 
+            // Devant une vitre de l'aquarium, E fait regarder de près.
+            if (_closeUp != null && (_closeUp.CanOpen || _closeUp.IsOpen))
+            {
+                return false;
+            }
+
             // Devant la longue-vue du phare, E fait regarder le large.
             if (FishAndChill.World.LighthouseTop.PlayerAtScope)
             {
@@ -543,7 +549,7 @@ namespace FishAndChill.UI
             if (_closeUp != null && _closeUp.CanOpen && !IsOpen && _toastTimer <= 0f)
             {
                 _prompt.gameObject.SetActive(true);
-                _prompt.text = "Haut : regarder de près";
+                _prompt.text = $"{KeyNames.Of(Key.E, "E")} : regarder de près";
                 // Devant une grande vitre, le pêcheur est tout en bas de l'écran : l'aide se met à côté de lui.
                 _prompt.rectTransform.anchoredPosition = _aquarium != null && _aquarium.AtWindow ? AquariumBuilding.WindowPromptSpot : PromptSpot;
                 return;

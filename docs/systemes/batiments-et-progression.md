@@ -577,7 +577,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   au milieu du parquet (`VolumeAquariumHallArt.Doormat`), le conservateur à côté, le tapis de l'ascenseur à droite, deux bancs.
   **Visiteurs mis de côté** pour l'instant : `World/AquariumVisitors` et `MapSetup.BuildVisitors` (pêcheur recoloré,
   promenade devant les bassins, +1 toutes les 6 espèces) existent mais ne sont plus appelés. La faune de la zone
-  (`AmbientLife`) se cache à l'intérieur des bâtiments. Obstacles : les bancs du hall (`AquariumBuilding.Benches`). **Le conservateur** (habitant en costume, `NpcExtras.Jacket`, dans le grand hall, `Villager._aquarium`) prend le sac quand on lui parle (`Villager.CuratorLines` → `AquariumBuilding.Deposit`, nouvelles espèces annoncées, total `AquariumBuilding.TotalProgress` ; **la quête d'abord** : tant que l'Introduction est en cours ou que la clé n'est pas donnée, il parle de la quête, puis du sac, sauf pour les 3 premières espèces, qui sont la quête) ; devant les bassins, plus de dépôt, seulement Haut : regarder de près (`AquariumCollection.Deposit`, testé) : le plus
+  (`AmbientLife`) se cache à l'intérieur des bâtiments. Obstacles : les bancs du hall (`AquariumBuilding.Benches`). **Le conservateur** (habitant en costume, `NpcExtras.Jacket`, dans le grand hall, `Villager._aquarium`) prend le sac quand on lui parle (`Villager.CuratorLines` → `AquariumBuilding.Deposit`, nouvelles espèces annoncées, total `AquariumBuilding.TotalProgress` ; **la quête d'abord** : tant que l'Introduction est en cours ou que la clé n'est pas donnée, il parle de la quête, puis du sac, sauf pour les 3 premières espèces, qui sont la quête) ; devant les bassins, plus de dépôt, seulement E : regarder de près (`AquariumCollection.Deposit`, testé) : le plus
   gros de chaque nouvelle espèce entre ; **la taille ne compte pas ensuite** : une espèce déjà exposée n'est jamais
   remplacée, même par un plus gros, et tous ses exemplaires restent dans le sac pour le marchand (`FishShop` les achète).
   Les poissons nagent dans le bassin (`AquariumTank`) avec leur **miniature animée** (`FishSpecies.MiniFrames`, 4 images,
@@ -593,7 +593,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   (`AquariumMath.SchoolSize`, les copies suivent le premier), **trois plans** (`AquariumMath.PlaneTint` / `PlaneSpeed` /
   `DepthInPlane` : le fond plus sombre, plus bleu, plus lent et plus haut, le devant vif et plus bas), position calée
   à 32 px par case. **Vue de près** (`UI/AquariumCloseUp`, canvas ordre 16, sur « Partie ») : devant la vitre, l'aide
-  ajoute « Haut : regarder de près » ; tenir Haut 0,2 s zoome la caméra sur le bassin en 0,45 s
+  ajoute « E : regarder de près » ; E (ou X / Carré) zoome (marcher vers le haut ne suffit plus ; devant une vitre, E n'ouvre pas le sac, et un habitant à qui parler passe avant) la caméra sur le bassin en 0,45 s
   (`AquariumMath.CloseUpSize` : le bassin remplit l'écran en hauteur), Gauche / Droite longent la vitre, la souris ou
   Espace (poisson suivant, la vue le suit) choisissent un pensionnaire : coins dorés autour de lui et fiche en bas à
   gauche (nom à la couleur de sa rareté, nom savant et nature, rareté et taille, description). Échap, Bas ou E reviennent.
