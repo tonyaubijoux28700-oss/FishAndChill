@@ -39,6 +39,9 @@ namespace FishAndChill.World
         private AquariumHabitats _habitats;
 
         private const float TurnSeconds = 0.35f;
+
+        /// <summary>Vitesse en dessous de laquelle une copie de banc ne se retourne pas (cases par seconde).</summary>
+        private const float FollowTurnSpeed = 0.25f;
         private const float FramesPerSecond = 6f;
 
         private sealed class Swimmer
@@ -199,11 +202,25 @@ namespace FishAndChill.World
             if (swimmer.Place.Behaviour == TankBehaviour.Perch) return new Rect(area.xMin + spot.x - PerchHalf, area.yMin, PerchHalf * 2f, area.height);
             Vector2 span = _habitats.Habitats[Mathf.Clamp(swimmer.Place.Habitat, 0, _habitats.Habitats.Count - 1)].Span;
             span = spot.y > spot.x && swimmer.Place.Behaviour != TankBehaviour.Hole ? spot : AquariumMath.Territory(span, swimmer.Rank, swimmer.SchoolHalf.x, swimmer.Frames[0] != null ? swimmer.Frames[0].bounds.size.x : 0f);
-            return new Rect(area.xMin + span.x + swimmer.SchoolHalf.x, area.yMin, Mathf.Max(0.5f, span.y - span.x - swimmer.SchoolHalf.x * 2f), area.height);
+            // Un coin trop étroit pour la bête la ferait buter sans cesse aux deux bords (demi-tours en boucle) : il
+            // s'élargit autour de son milieu jusqu'à sa longueur plus de quoi nager.
+            float body = swimmer.Frames[0] != null ? swimmer.Frames[0].bounds.size.x : 1f;
+            float room = span.y - span.x - swimmer.SchoolHalf.x * 2f, need = body + MinSwimRoom;
+            float left = area.xMin + span.x + swimmer.SchoolHalf.x;
+            if (room < need)
+            {
+                left = Mathf.Clamp(left + room * 0.5f - need * 0.5f, area.xMin, area.xMax - need);
+                room = need;
+            }
+
+            return new Rect(left, area.yMin, room, area.height);
         }
 
         /// <summary>Hauteur du relief sous ce point (le bas du bassin sans milieux).</summary>
         private float GroundAt(float worldX, Rect area) => area.yMin + (_habitats != null ? Mathf.Max(0f, _habitats.Ground(worldX - area.xMin)) : 0f);
+
+        /// <summary>Place pour nager en plus de sa longueur, dans le coin d'une espèce (cases).</summary>
+        private const float MinSwimRoom = 4f;
 
         /// <summary>Demi-longueur du perchoir d'une bête posée.</summary>
         private const float PerchHalf = 1.9f;
@@ -358,12 +375,13 @@ namespace FishAndChill.World
                 // Demi-tour aux vitres, et parfois sans raison.
                 swimmer.NextTurn -= dt;
                 float speed = swimmer.TurnTimer > 0f ? swimmer.Speed * 0.3f : swimmer.Speed + swimmer.Burst;
-                position.x += swimmer.Direction * speed * dt;
+                // Pendant un demi-tour, il finit d'abord sa lancée du côté où il regarde encore : jamais à reculons.
+                position.x += swimmer.Facing * speed * dt;
                 if (position.x > area.xMax - halfWidth || position.x < area.xMin + halfWidth || swimmer.NextTurn <= 0f)
                 {
                     float before = swimmer.Direction;
                     swimmer.Direction = position.x > area.center.x ? -1f : 1f;
-                    if (swimmer.NextTurn <= 0f)
+                    if (swimmer.NextTurn <= 0f && swimmer.TurnTimer <= 0f)
                     {
                         swimmer.Direction = -before;
                     }
@@ -421,8 +439,9 @@ namespace FishAndChill.World
             float dx = swimmer.Position.x - before.x;
             // L'escorte regarde comme son hôte ; les copies d'un banc, là où elles vont.
             bool escort = swimmer.Place != null && swimmer.Place.Behaviour == TankBehaviour.Escort;
-            float heading = escort ? leader.Direction : Mathf.Abs(dx) > 0.0005f ? Mathf.Sign(dx) : swimmer.Direction;
-            if (heading != swimmer.Direction)
+            // Pas de demi-tour pour un frémissement : il faut vraiment repartir dans l'autre sens, et pas en plein demi-tour.
+            float heading = escort ? leader.Direction : Mathf.Abs(dx) > FollowTurnSpeed * dt ? Mathf.Sign(dx) : swimmer.Direction;
+            if (heading != swimmer.Direction && (escort || swimmer.TurnTimer <= 0f))
             {
                 swimmer.Direction = heading;
                 swimmer.TurnTimer = TurnSeconds;

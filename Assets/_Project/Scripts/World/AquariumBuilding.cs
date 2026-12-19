@@ -100,15 +100,15 @@ namespace FishAndChill.World
         public static readonly Vector2[] ElevatorSpots =
         {
             new Vector2(HallWidth * 0.5f + 4f, 0f),   // hall : à droite du paillasson de sortie
-            new Vector2(LakeRoomX + 6.5f, 0f),   // devant le torrent
-            new Vector2(AmazonRoomX + 6.5f, 0f),     // au début du voyage, côté ruisseau
-            new Vector2(JapanRoomX + 6.5f, 0f),   // devant le bassin du jardin
-            new Vector2(ReefRoomX + 6.5f, 0f),   // devant la mangrove
-            new Vector2(AtollRoomX + 6.5f, 0f),      // au début du voyage, côté récif (et pas sous les icônes du sac)
-            new Vector2(SkeletonRoomX + 6.5f, 0f),   // côté plage
-            new Vector2(FjordRoomX + 6.5f, 0f),   // devant le quai
-            new Vector2(HaLongRoomX + 6.5f, 0f),   // devant la vasière
-            new Vector2(IceRoomX + 6.5f, 0f),   // côté rivière
+            new Vector2(LakeRoomX + LakeRoomWidth * 0.5f, 0f),
+            new Vector2(AmazonRoomX + AmazonRoomWidth * 0.5f, 0f),
+            new Vector2(JapanRoomX + JapanRoomWidth * 0.5f, 0f),
+            new Vector2(ReefRoomX + ReefRoomWidth * 0.5f, 0f),
+            new Vector2(AtollRoomX + AtollRoomWidth * 0.5f, 0f),
+            new Vector2(SkeletonRoomX + SkeletonRoomWidth * 0.5f, 0f),
+            new Vector2(FjordRoomX + FjordRoomWidth * 0.5f, 0f),
+            new Vector2(HaLongRoomX + HaLongRoomWidth * 0.5f, 0f),
+            new Vector2(IceRoomX + IceRoomWidth * 0.5f, 0f),
         };
 
         /// <summary>Bancs du hall sur le parquet, face à la vitre (pied, relatif au coin de la salle).</summary>

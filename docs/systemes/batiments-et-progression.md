@@ -479,7 +479,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   (sols marchables salle par salle) et la caméra est bornée à l'étage courant
   (`InteriorBuilding.CameraRect`). **Ascenseur** à chaque étage, dans le mur du bas qu'on ne voit
   pas : seul un **tapis** contre ce mur l'indique, comme un paillasson (`ElevatorSpots` = milieu du tapis : hall à
-  droite du paillasson de sortie, autres salles au milieu ; dessin `ElevatorArt.Mat`, velours bordeaux, cadre de laiton,
+  droite du paillasson de sortie, autres salles au milieu de l'étage, pour aller autant à gauche qu'à droite ; dessin `ElevatorArt.Mat`, velours bordeaux, cadre de laiton,
   losange aux deux triangles, ordre -5 au sol). Marcher vers le bas sur le tapis (ou **E** dessus) ouvre
   `UI/ElevatorMenu` (étages du haut vers le bas, « RDC » / « Étage N », nom de la zone, espèces exposées / total,
   Haut / Bas, E ou Espace pour y aller, Échap pour fermer), fondu au noir, `AquariumBuilding.GoToFloor` (arrivée un pas au-dessus du tapis), bandeau
@@ -505,7 +505,9 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   `fond` / `trou` / `escorte`, nombre du banc, grandeur, hauteurs basse et haute, plan). « grandeur » vide = la miniature ;
   sinon échelle du grand dessin (requin-tigre et manta × 2, images dans `Art/Fish/Geants`, contours doublés au Scale2x).
   On nage au-dessus du relief (hauteurs relevées sur le décor) ; chaque espèce a son coin dans son milieu
-  (`AquariumMath.Territory`) pour ne pas s'attrouper ; les bancs gardent leur forme (`AquariumMath.SchoolSlot`),
+  (`AquariumMath.Territory`) pour ne pas s'attrouper, jamais plus étroit que sa longueur plus 4 cases (sinon elle buterait
+  aux deux bords et ferait demi-tour en boucle) ; un demi-tour finit sa lancée, jamais à reculons, et une copie de banc
+  ne se retourne que si elle repart vraiment dans l'autre sens ; les bancs gardent leur forme (`AquariumMath.SchoolSlot`),
   la murène respire dans son trou, le rémora suit le requin-tigre, la pastenague glisse sur le sable. Une espèce absente de
   la table va au récif, au tombant ou au large selon sa taille (`AquariumMath.DefaultHabitat`). Ordres : poissons -5 (loin),
   -4, -3 (près). Vue de près : on voit un morceau de vitre (5,8 cases de haut), les flèches montent et descendent aussi,
