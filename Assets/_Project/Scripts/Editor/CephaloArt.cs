@@ -129,6 +129,7 @@ namespace FishAndChill.Editor
             public Action<VolumeCanvas, Octo> Extras;
             public Color Outline = new Color(0.18f, 0.1f, 0.1f);
             public bool Fins;
+            public bool Pattern;   // le motif de la peau compte (anneaux, rayures) : on le garde sur le dessin lisse
         }
 
         /// <summary>
@@ -164,6 +165,7 @@ namespace FishAndChill.Editor
 
         private static Color[,] Octopus(Octo o)
         {
+            if (!o.Web) return CurlOctopus(o);
             var v = new VolumeCanvas(o.W, o.H);
             var head = o.Mantle + new Vector2(0f, o.MantleRy * 0.95f);
             // Les huit bras, qui tombent vers le bas derrière la tête, chacun avec sa courbe.
@@ -209,6 +211,107 @@ namespace FishAndChill.Editor
             return v.Finish(o.Outline, 0.55f);
         }
 
+        /// <summary>
+        /// Pieuvre vue de face, bien ronde : grand manteau lisse incliné vers l'arrière, yeux sur les côtés de la tête,
+        /// huit bras qui partent en étoile et s'enroulent en spirale au bout (ceux du haut vers le haut, ceux du bas vers
+        /// l'extérieur), ventouses claires à l'intérieur des boucles.
+        /// </summary>
+        private static Color[,] CurlOctopus(Octo o)
+        {
+            float k = o.MantleRx / 16f, reach = Mathf.Min(1.15f, o.ArmLen / 66f);
+            int w = Mathf.RoundToInt(184f * k * Mathf.Lerp(1f, reach, 0.7f)), h = Mathf.RoundToInt(164f * k * Mathf.Lerp(1f, reach, 0.5f));
+            var v = new VolumeCanvas(w, h);
+            float cx = w * 0.5f, baseY = 86f * k;
+            Color back = Color.Lerp(o.Skin, Color.black, 0.14f);
+            Func<int, int, Color, Color> tex = o.Pattern ? o.Tex : null;   // sinon des aplats propres, sans grain
+            // Les bras : angle de départ (degrés, 0 = à droite, y vers le bas), longueur, sens et force de l'enroulement.
+            var arms = new[]
+            {
+                (a: -24f, len: 80f, turn: -1f, back: true),
+                (a: 14f, len: 76f, turn: 1f, back: true),
+                (a: 46f, len: 72f, turn: -1f, back: false),
+                (a: 80f, len: 62f, turn: -1f, back: false),
+            };
+            foreach (bool behind in new[] { true, false })
+            {
+                foreach (var arm in arms)
+                {
+                    if (arm.back != behind) continue;
+                    foreach (int side in new[] { 1, -1 })
+                    {
+                        float a0 = side > 0 ? arm.a : 180f - arm.a, turn = arm.turn * side;
+                        var root = new Vector2(cx + side * 11f * k * Mathf.Cos(arm.a * Mathf.Deg2Rad), baseY + 5f * k * Mathf.Sin(arm.a * Mathf.Deg2Rad));
+                        CurlArm(v, root, a0, arm.len * k * reach, turn, o.ArmR0 * 1.5f * k, behind ? back : o.Skin, tex, o.Suckers, (int)(arm.a + side * 7));
+                    }
+                }
+            }
+
+            // La jupe qui relie les bras sous la tête, puis le manteau, bombé et penché vers l'arrière.
+            v.Piece(Ellipse(cx, baseY, 17f * k, 9f * k), o.Skin, 6f * k, tex, 0.7f);
+            v.Piece((x, y) =>
+            {
+                float u = (x - cx) / (26f * k), t = (y - 50f * k) / (29f * k);
+                if (t > 0.2f) u /= Mathf.Lerp(1f, 0.72f, (t - 0.2f) / 0.8f);   // la tête se resserre vers le bas
+                return u * u + t * t <= 1f;
+            }, o.Skin, 16f * k, tex, 0.6f);
+            foreach (int s in new[] { -1, 1 })
+            {
+                var at = new Vector2(cx + s * 12f * k, 66f * k);
+                v.Piece(Ellipse(at.x, at.y + 1f * k, 5.4f * k, 4.4f * k), Color.Lerp(o.Skin, Color.white, 0.12f), 3f * k, null, 0.85f);   // la paupière en bosse
+                Eye(v, at, Mathf.Max(2.2f, 3.2f * k), o.Iris);
+            }
+
+            o.Extras?.Invoke(v, o);
+            return v.Finish(o.Outline, 0.55f);
+        }
+
+        /// <summary>Un bras qui s'affine et s'enroule de plus en plus serré au bout, ventouses claires à l'intérieur de la boucle.</summary>
+        private static void CurlArm(VolumeCanvas v, Vector2 root, float angleDeg, float len, float turn, float r0, Color skin, Func<int, int, Color, Color> tex, Color suckers, int seed)
+        {
+            const int steps = 44;
+            float a = angleDeg * Mathf.Deg2Rad, step = len / steps;
+            Vector2 p = root;
+            var pts = new List<Vector2> { p };
+            var dirs = new List<Vector2>();
+            for (int i = 0; i < steps; i++)
+            {
+                float t = i / (float)steps;
+                a += turn * (0.02f + Mathf.Pow(Mathf.Max(0f, t - 0.4f), 1.2f) * 1.05f) + Mathf.Sin(t * 6f + seed) * 0.015f;
+                var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                p += d * step * Mathf.Lerp(1.15f, 0.75f, t);
+                pts.Add(p);
+                dirs.Add(d);
+            }
+
+            // Tout le bras d'un seul morceau : une seule lumière, sans bosses entre les tronçons.
+            var radii = new float[steps + 1];
+            for (int i = 0; i <= steps; i++) radii[i] = Mathf.Lerp(r0, 0.9f, Mathf.Pow(i / (float)steps, 0.6f));
+            v.Piece((x, y) =>
+            {
+                var q = new Vector2(x, y);
+                for (int i = 0; i < steps; i++)
+                {
+                    Vector2 a0 = pts[i], ab = pts[i + 1] - a0;
+                    float u = Mathf.Clamp01(Vector2.Dot(q - a0, ab) / Mathf.Max(0.0001f, ab.sqrMagnitude));
+                    float r = Mathf.Lerp(radii[i], radii[i + 1], u);
+                    if ((q - (a0 + ab * u)).sqrMagnitude <= r * r) return true;
+                }
+
+                return false;
+            }, skin, r0 * 0.9f, tex, 0.78f);
+
+            if (suckers.a <= 0f) return;
+            // Les ventouses, du côté intérieur de la courbe.
+            for (int i = steps / 2; i < steps - 3; i += 4)
+            {
+                float t = i / (float)steps, r = Mathf.Lerp(r0, 0.9f, Mathf.Pow(t, 0.6f));
+                var inner = new Vector2(-dirs[i].y, dirs[i].x) * turn;
+                Vector2 q = pts[i] + inner * r * 0.62f;
+                float s = Mathf.Max(0.7f, r * 0.34f);
+                v.Piece(Ellipse(q.x, q.y, s, s), Color.Lerp(suckers, skin, 0.5f), Mathf.Max(0.6f, s), null, 0.97f);
+            }
+        }
+
         /// <summary>Poulpe cyané : brun-rouge marbré, peau grumeleuse, un ocelle sombre cerclé de clair à la base des bras.</summary>
         private static Octo OctoCyanea()
         {
@@ -251,7 +354,7 @@ namespace FishAndChill.Editor
             return new Octo
             {
                 W = 124, H = 118, Mantle = new Vector2(62f, 28f), MantleRx = 13f, MantleRy = 17f, ArmLen = 48f, ArmR0 = 3.4f, Curl = 3.4f,
-                Skin = C(210, 170, 90), Tex = rings, Iris = C(200, 160, 60),
+                Skin = C(210, 170, 90), Tex = rings, Iris = C(200, 160, 60), Pattern = true,
             };
         }
 
@@ -289,12 +392,11 @@ namespace FishAndChill.Editor
         private static Octo Mimic() => new Octo
         {
             W = 180, H = 160, Mantle = new Vector2(90f, 30f), MantleRx = 11f, MantleRy = 17f, ArmLen = 96f, ArmR0 = 3f, ArmR1 = 0.7f, Curl = 1.6f,
-            Skin = C(120, 70, 44),
+            Skin = C(120, 70, 44), Pattern = true,
             Tex = (x, y, c) =>
             {
                 float band = Mathf.Repeat((x * 0.6f + y) * 0.16f + Mathf.PerlinNoise(x * 0.05f, y * 0.05f) * 1.5f, 1f);
-                if (band < 0.36f) return Color.Lerp(C(244, 230, 204), C(250, 244, 230), Hash(x, y, 2) * 0.5f);
-                return Hash(x, y, 3) > 0.9f ? C(150, 94, 60) : c;
+                return band < 0.36f ? C(246, 234, 212) : c;
             },
             Iris = C(220, 200, 120), Suckers = C(240, 220, 200), Outline = C(50, 26, 16),
         };
