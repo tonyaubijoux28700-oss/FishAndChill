@@ -97,19 +97,20 @@ namespace FishAndChill.Editor
                 new SoundCue(SoundId.StepWood, 0.13f, new Vector2(0.75f, 0.85f), Clips("Pas/Net", 6)),
             };
 
-            // Zone, vagues, grillons, musique (la seule pour l'instant est une musique de plage : zones chaudes seulement).
+            // Zone, vagues, grillons, musique (la seule pour l'instant est une musique de plage : zones chaudes seulement),
+            // vent (zones froides et arides), oiseaux le jour (lacs, fleuve, côtes boisées).
             ZoneAmbience[] zones =
             {
-                new ZoneAmbience("IleMahana", 1f, 0.8f, true),
-                new ZoneAmbience("LacAnnecy", 0.35f, 0.8f, false),
-                new ZoneAmbience("FleuveAmazone", 0.25f, 1f, false),
-                new ZoneAmbience("BaieJaponaise", 0.9f, 0.6f, false),
+                new ZoneAmbience("IleMahana", 1f, 0.8f, true, 0f, 0.25f),
+                new ZoneAmbience("LacAnnecy", 0.35f, 0.8f, false, 0f, 0.8f),
+                new ZoneAmbience("FleuveAmazone", 0.25f, 1f, false, 0f, 1f),
+                new ZoneAmbience("BaieJaponaise", 0.9f, 0.6f, false, 0.1f, 0.3f),
                 new ZoneAmbience("GrandeBarriere", 1f, 0.5f, true),
                 new ZoneAmbience("Maldives", 1f, 0.6f, true),
-                new ZoneAmbience("CoteDesSquelettes", 1f, 0.3f, false),
-                new ZoneAmbience("FjordsNorvege", 0.6f, 0.2f, false),
-                new ZoneAmbience("BaieHaLong", 0.5f, 0.9f, false),
-                new ZoneAmbience("Banquise", 0.5f, 0f, false),
+                new ZoneAmbience("CoteDesSquelettes", 1f, 0.3f, false, 0.8f, 0f),
+                new ZoneAmbience("FjordsNorvege", 0.6f, 0.2f, false, 0.6f, 0.15f),
+                new ZoneAmbience("BaieHaLong", 0.5f, 0.9f, false, 0f, 0.4f),
+                new ZoneAmbience("Banquise", 0.5f, 0f, false, 1f, 0f),
                 new ZoneAmbience("GrotteHaLong", 0.3f, 0f, false),
             };
 
@@ -124,6 +125,14 @@ namespace FishAndChill.Editor
             so.FindProperty("_rainVolume").floatValue = 0.22f;
             so.FindProperty("_crickets").objectReferenceValue = Clip("Ambiance/Grillons");
             so.FindProperty("_cricketsVolume").floatValue = 0.9f;
+            so.FindProperty("_wind").objectReferenceValue = Clip("Ambiance/Vent");
+            so.FindProperty("_windVolume").floatValue = 0.35f;
+            so.FindProperty("_birds").objectReferenceValue = Clip("Ambiance/Oiseaux");
+            so.FindProperty("_birdsVolume").floatValue = 0.3f;
+            so.FindProperty("_cave").objectReferenceValue = Clip("Ambiance/Grotte");
+            so.FindProperty("_caveVolume").floatValue = 0.55f;
+            SetClips(so.FindProperty("_bubbles"), Clips("Ambiance/Bulles", 2));
+            so.FindProperty("_bubblesVolume").floatValue = 0.25f;
             so.FindProperty("_music").objectReferenceValue = Clip("Musique/Plage");
             so.FindProperty("_musicVolume").floatValue = 0.6f;
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -155,6 +164,8 @@ namespace FishAndChill.Editor
                 item.FindPropertyRelative("_waves").floatValue = zones[i].Waves;
                 item.FindPropertyRelative("_crickets").floatValue = zones[i].Crickets;
                 item.FindPropertyRelative("_music").boolValue = zones[i].Music;
+                item.FindPropertyRelative("_wind").floatValue = zones[i].Wind;
+                item.FindPropertyRelative("_birds").floatValue = zones[i].Birds;
             }
         }
 
@@ -185,7 +196,7 @@ namespace FishAndChill.Editor
             var importer = AssetImporter.GetAtPath(path) as AudioImporter;
             if (importer == null) return;
             bool music = path.Contains("/Musique/");
-            bool loop = path.Contains("/Pluie") || path.Contains("/Grillons");
+            bool loop = path.Contains("/Pluie") || path.Contains("/Grillons") || path.Contains("/Vent") || path.Contains("/Oiseaux") || path.Contains("/Grotte") || path.Contains("/Bulles");
             AudioImporterSampleSettings settings = importer.defaultSampleSettings;
             AudioClipLoadType load = music ? AudioClipLoadType.Streaming : loop ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
             if (settings.loadType == load && settings.compressionFormat == AudioCompressionFormat.Vorbis && Mathf.Approximately(settings.quality, 0.7f)) return;

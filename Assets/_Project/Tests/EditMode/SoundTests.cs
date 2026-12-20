@@ -55,6 +55,9 @@ namespace FishAndChill.Tests
             }
 
             Assert.That(bank.Reel && bank.Rain && bank.Crickets && bank.Music);
+            Assert.That(bank.Wind && bank.Birds && bank.Cave);
+            Assert.That(bank.Bubbles.Count, Is.EqualTo(2));
+            Assert.That(bank.Bubbles.All(c => c != null));
             Assert.That(bank.Waves.Count, Is.GreaterThan(1));
             Assert.That(bank.Waves.All(c => c != null));
         }

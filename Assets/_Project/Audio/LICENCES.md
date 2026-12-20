@@ -12,3 +12,12 @@ Tous proposés en **CC0** (domaine public) sur OpenGameArt, téléchargés le 16
 | `Interface/*` | Interface Sounds (Kenney) : https://opengameart.org/content/interface-sounds |
 | `Objets/*` | 50 RPG sound effects (Kenney) : https://opengameart.org/content/50-rpg-sound-effects |
 | `Musique/Plage` | vintage hawaii : https://opengameart.org/content/vintage-hawaii |
+
+Ajoutés le 21 décembre 2026, tous en **CC0** sur OpenGameArt :
+
+| Fichiers | Source |
+|---|---|
+| `Ambiance/Vent` | Icy Heights, fichier wind.ogg : https://lpc.opengameart.org/comment/100148 |
+| `Ambiance/Grotte` | Loopable Dungeon Ambience (JaggedStone) : https://opengameart.org/content/loopable-dungeon-ambience |
+| `Ambiance/Oiseaux` | Ambient Bird Sounds (isaiah658) : https://opengameart.org/content/ambient-bird-sounds |
+| `Ambiance/Bulles1`, `Bulles2` | Bubble Sound Effects (BMacZero, bubbles-loop1-amp et loop2-amp) : https://opengameart.org/content/bubble-sound-effects |

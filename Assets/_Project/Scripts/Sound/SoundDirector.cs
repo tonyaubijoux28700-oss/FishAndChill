@@ -36,6 +36,10 @@ namespace FishAndChill.Sound
         private AudioSource _reel;
         private AudioSource _rain;
         private AudioSource _crickets;
+        private AudioSource _wind;
+        private AudioSource _birds;
+        private AudioSource _cave;
+        private readonly AudioSource[] _bubbles = new AudioSource[2];
         private AudioSource _music;
         private PlayerAnimator _animator;
 
@@ -74,6 +78,14 @@ namespace FishAndChill.Sound
             _reel = NewSource(_bank != null ? _bank.Reel : null, true);
             _rain = NewSource(_bank != null ? _bank.Rain : null, true);
             _crickets = NewSource(_bank != null ? _bank.Crickets : null, true);
+            _wind = NewSource(_bank != null ? _bank.Wind : null, true);
+            _birds = NewSource(_bank != null ? _bank.Birds : null, true);
+            _cave = NewSource(_bank != null ? _bank.Cave : null, true);
+            for (int i = 0; i < _bubbles.Length; i++)
+            {
+                _bubbles[i] = NewSource(_bank != null && _bank.Bubbles.Count > i ? _bank.Bubbles[i] : null, true);
+                _bubbles[i].pitch = i == 0 ? 1f : 0.86f;
+            }
             _music = NewSource(_bank != null ? _bank.Music : null, false);
             for (int i = 0; i < _lastVariant.Length; i++) _lastVariant[i] = -1;
             if (_player != null)
@@ -335,6 +347,15 @@ namespace FishAndChill.Sound
             Loop(_rain, rain * _bank.RainVolume * (inside ? 0.35f : 1f), dt);
             float night = _cycle != null ? SoundMath.Night(_cycle.Hour) : 0f;
             Loop(_crickets, night * (1f - rain) * zone.Crickets * _bank.CricketsVolume * (inside ? 0.25f : 1f), dt);
+
+            // Les salles qui ont leur propre ambiance : la grotte de Chiyo et l'aquarium (le dehors s'y tait).
+            InteriorBuilding room = InteriorBuilding.Occupied;
+            float outdoors = room is CaveBuilding || room is AquariumBuilding ? 0f : inside ? 0.25f : 1f;
+            // Vent et oiseaux selon la zone (les oiseaux se taisent la nuit et sous la pluie), étouffés à l'intérieur.
+            Loop(_wind, zone.Wind * _bank.WindVolume * (1f + rain * 0.3f) * outdoors, dt);
+            Loop(_birds, (1f - night) * (1f - rain) * zone.Birds * _bank.BirdsVolume * outdoors, dt);
+            Loop(_cave, room is CaveBuilding ? _bank.CaveVolume : 0f, dt);
+            for (int i = 0; i < _bubbles.Length; i++) Loop(_bubbles[i], room is AquariumBuilding ? _bank.BubblesVolume * (i == 0 ? 1f : 0.6f) : 0f, dt);
         }
 
         private static void Loop(AudioSource source, float target, float dt)

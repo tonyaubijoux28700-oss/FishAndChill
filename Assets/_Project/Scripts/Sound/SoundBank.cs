@@ -18,6 +18,14 @@ namespace FishAndChill.Sound
         [SerializeField, Range(0f, 1f)] private float _rainVolume = 0.5f;
         [SerializeField] private AudioClip _crickets;
         [SerializeField, Range(0f, 1f)] private float _cricketsVolume = 0.4f;
+        [SerializeField, Tooltip("Vent en boucle (Banquise, fjords, côtes arides).")] private AudioClip _wind;
+        [SerializeField, Range(0f, 1f)] private float _windVolume = 0.4f;
+        [SerializeField, Tooltip("Chants d'oiseaux en boucle, le jour.")] private AudioClip _birds;
+        [SerializeField, Range(0f, 1f)] private float _birdsVolume = 0.4f;
+        [SerializeField, Tooltip("Grotte de Chiyo : souffle sourd et gouttes, en boucle.")] private AudioClip _cave;
+        [SerializeField, Range(0f, 1f)] private float _caveVolume = 0.5f;
+        [SerializeField, Tooltip("Aquarium : bulles des bassins, deux boucles mêlées.")] private AudioClip[] _bubbles = new AudioClip[0];
+        [SerializeField, Range(0f, 1f)] private float _bubblesVolume = 0.3f;
 
         [Header("Musique")]
         [SerializeField] private AudioClip _music;
@@ -34,6 +42,14 @@ namespace FishAndChill.Sound
         public float RainVolume => _rainVolume;
         public AudioClip Crickets => _crickets;
         public float CricketsVolume => _cricketsVolume;
+        public AudioClip Wind => _wind;
+        public float WindVolume => _windVolume;
+        public AudioClip Birds => _birds;
+        public float BirdsVolume => _birdsVolume;
+        public AudioClip Cave => _cave;
+        public float CaveVolume => _caveVolume;
+        public IReadOnlyList<AudioClip> Bubbles => _bubbles;
+        public float BubblesVolume => _bubblesVolume;
         public AudioClip Music => _music;
         public float MusicVolume => _musicVolume;
         public float MusicPause => _musicPause;

@@ -140,46 +140,68 @@ MonoBehaviour:
   - _zoneId: IleMahana
     _waves: 1
     _crickets: 0.8
+    _wind: 0
+    _birds: 0.25
     _music: 1
   - _zoneId: LacAnnecy
     _waves: 0.35
     _crickets: 0.8
+    _wind: 0
+    _birds: 0.8
     _music: 0
   - _zoneId: FleuveAmazone
     _waves: 0.25
     _crickets: 1
+    _wind: 0
+    _birds: 1
     _music: 0
   - _zoneId: BaieJaponaise
     _waves: 0.9
     _crickets: 0.6
+    _wind: 0.1
+    _birds: 0.3
     _music: 0
   - _zoneId: GrandeBarriere
     _waves: 1
     _crickets: 0.5
+    _wind: 0
+    _birds: 0
     _music: 1
   - _zoneId: Maldives
     _waves: 1
     _crickets: 0.6
+    _wind: 0
+    _birds: 0
     _music: 1
   - _zoneId: CoteDesSquelettes
     _waves: 1
     _crickets: 0.3
+    _wind: 0.8
+    _birds: 0
     _music: 0
   - _zoneId: FjordsNorvege
     _waves: 0.6
     _crickets: 0.2
+    _wind: 0.6
+    _birds: 0.15
     _music: 0
   - _zoneId: BaieHaLong
     _waves: 0.5
     _crickets: 0.9
+    _wind: 0
+    _birds: 0.4
     _music: 0
   - _zoneId: Banquise
     _waves: 0.5
     _crickets: 0
+    _wind: 1
+    _birds: 0
     _music: 0
   - _zoneId: GrotteHaLong
     _waves: 0.3
     _crickets: 0
+    _wind: 0
+    _birds: 0
     _music: 0
   _reel: {fileID: 8300000, guid: 8e90a80611105704d9c59237c45bc83a, type: 3}
   _reelVolume: 0.9
@@ -193,6 +215,16 @@ MonoBehaviour:
   _rainVolume: 0.22
   _crickets: {fileID: 8300000, guid: 7ecfe4f1063e7ff4a8a8f0f0159f6fbb, type: 3}
   _cricketsVolume: 0.9
+  _wind: {fileID: 8300000, guid: 3ad19aec59fd9c94f8e8bc319899f6a3, type: 3}
+  _windVolume: 0.35
+  _birds: {fileID: 8300000, guid: ac61e377348306341b6205a83a397b06, type: 3}
+  _birdsVolume: 0.3
+  _cave: {fileID: 8300000, guid: c97885a8fe7ef1f4389ecf7677178658, type: 3}
+  _caveVolume: 0.55
+  _bubbles:
+  - {fileID: 8300000, guid: 3b4c56a5e20fe80418043093330107b7, type: 3}
+  - {fileID: 8300000, guid: 9e28ff15159bc23439181b314530e9c4, type: 3}
+  _bubblesVolume: 0.25
   _music: {fileID: 8300000, guid: 5b5b86f3dfbb5e942bd74dc7f6b2a5ce, type: 3}
   _musicVolume: 0.6
   _musicPause: 40

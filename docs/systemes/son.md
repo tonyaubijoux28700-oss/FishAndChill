@@ -14,8 +14,12 @@ Provenance et licences : `Assets/_Project/Audio/LICENCES.md` (à compléter pour
   laboratoire, aquarium, phare), bois (pontons, maisons). Pas sourds et discrets : `Doux` (sol mou) et `Net` (sol dur) ;
   une première série plus aiguë (froissement) a été refusée. La pluie doit rester basse (trop forte au premier essai).
 - **Ambiance** : quatre vagues mêlées au hasard, plus fortes près de l'eau ; pluie selon la météo ; grillons de 19 h 30 à
-  6 h 30, sauf sous la pluie. Tout est étouffé à l'intérieur.
+  6 h 30, sauf sous la pluie. **Vent** et **oiseaux** (le jour, pas sous la pluie) selon la zone (`ZoneAmbience.Wind` /
+  `Birds`) : vent fort sur la Banquise, la Côte des Squelettes et les fjords ; oiseaux à Annecy, en Amazonie (en attendant
+  un vrai son de jungle CC0), un peu à Ha Long, au Japon, à Mahana. Salles à part : la **grotte de Chiyo** (souffle sourd et
+  gouttes) et l'**aquarium** (deux boucles de bulles) ; le dehors s'y tait. Tout est étouffé à l'intérieur.
+  Mouettes essayées puis refusées (Solo Seagull Sound Effects).
 - **Musique** : une seule, de plage ; écran titre, Mahana, Grande Barrière et Maldives. 40 s de silence entre deux passages,
   coupée pendant un combat de légende. Réglage « Musique » du menu pause (`SoundOptions`), en plus du volume général.
 - Calculs purs dans `SoundMath`, testés (`SoundTests` vérifie aussi que chaque son et chaque zone sont remplis).
-- Pas encore de son : tonnerre, animaux, habitants, musiques des autres zones.
+- Pas encore de son : tonnerre, animaux, habitants, musiques des autres zones, vraie jungle pour l'Amazonie.
