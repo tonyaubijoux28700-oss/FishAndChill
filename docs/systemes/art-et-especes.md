@@ -111,6 +111,12 @@
   d'oeuf et atolla, nudibranches rose de Hopkins et opalescent, lapin de mer, magnapinna, hippocampe pygmée, dragon de mer
   feuillu, axolotl) ; la pieuvre mimétique et le poulpe dumbo sont dans `CephaloArt`. Les anciens dessins des bêtes
   retirées restent dans leurs fichiers mais ne servent plus. Une bête retirée disparaît d'une sauvegarde au chargement.
+  `ShrimpArt` passe en premier : les 11 crevettes (bandes rouges et blanches, tigre épineuse, Amazonie, géante d'eau
+  douce, tigrée, nordique, arlequin, pistolet, empereur, cardinale, bourdon) sur un même modèle de profil, tête à droite,
+  la queue repliée en C ; corps d'un seul tube le long de l'échine, anneaux lus par un trait sombre et un reflet ;
+  chaque espèce y pose ses couleurs, son motif (`Style.Pattern`) et ses pinces (petites, longues, grosse, en pétale).
+  Leurs anciens dessins (`CrustaceanArt`, `ArcticNetArt`, `MoreNetArt`…) ne servent plus. Squilles, crevette-mante et
+  gammare gardent les leurs.
 - **Dessin** : une fiche dessinée à la main dans le code (`MahanaFishArt`, `AnnecyFishArt`, `AmazonFishArt`, `JapanFishArt`,
   `ExtraFishArt`, `CreatureArt`…) reste prioritaire. Sinon, colonne Dessin = silhouette (`FishArchetypes` :
   fuseau, haut, allonge, serpent, rond, disque, poisson-chat) + couleurs `#RRVVBB` (Dos, Flancs, Ventre, Nageoires, Oeil),
