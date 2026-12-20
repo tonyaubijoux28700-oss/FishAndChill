@@ -615,67 +615,120 @@ namespace FishAndChill.Editor
 
         private sealed class Cu
         {
-            public int W = 96, H = 132;
-            public float Cx = 48f, Cy = 52f, Rx = 24f, Ry = 40f;
+            public float Scale = 1f, Stubby = 1f;
             public Color Skin, Fin;
             public Func<int, int, Color, Color> Tex;
-            public float ArmLen = 22f;
-            public Color Iris = new Color(0.8f, 0.7f, 0.4f), Outline = new Color(0.16f, 0.1f, 0.08f);
+            public Color Iris = new Color(0.93f, 0.81f, 0.43f), Outline = new Color(0.2f, 0.09f, 0.12f);
         }
 
+        /// <summary>
+        /// Seiche de profil en pleine nage, tête à droite : le manteau d'un seul tenant avec la tête, large devant et
+        /// resserré à l'arrière ; la nageoire claire et ondulée qui en fait tout le tour ; le gros œil doré à pupille en W ;
+        /// les huit bras serrés en pointe vers l'avant.
+        /// </summary>
         private static Color[,] Cuttle(Cu s)
         {
-            var v = new VolumeCanvas(s.W, s.H);
-            float headY = s.Cy + s.Ry;
-            // Huit bras courts en bouquet, vers le bas.
+            float k = s.Scale, len = s.Stubby;
+            var v = new VolumeCanvas(Mathf.RoundToInt(200f * k * (0.3f + 0.7f * len)), Mathf.RoundToInt(100f * k));
+            float shift = 200f * (1f - len) * 0.7f;   // une seiche trapue est plus courte : tout glisse vers la gauche
+            Vector2 P(float x, float y) => new Vector2((x - shift) * k, y * k);
+            Vector2 m = P(84f + (1f - len) * 30f, 50f);
+            float rx = 50f * len * k, ry = 20f * k;
+
+            // La nageoire, un peu plus grande que le manteau, au bord ondulé et rayé de fines nervures.
+            v.Piece(Mantle(m, rx + 8f * k, ry + 8f * k, 0.06f), s.Fin, 3f * k,
+                (x, y, c) => Mathf.Repeat(x * 0.25f / k, 1f) < 0.2f ? Color.Lerp(c, s.Outline, 0.15f) : c, 0.8f);
+
+            // Les bras, en bouquet pointé vers l'avant.
+            Vector2 root = P(146f, 56f);
             for (int i = 0; i < 8; i++)
             {
-                float a = Mathf.Lerp(62f, 118f, i / 7f) * Mathf.Deg2Rad;
-                Vector2[] arm = Arm(new Vector2(s.Cx, headY + 4f), a, s.ArmLen * (0.8f + Hash(i, 2, 3) * 0.3f), (i < 4 ? -1f : 1f) * 1.2f, 10);
-                DrawArm(v, arm, 2.8f, 0.8f, s.Skin, s.Tex, new Color(0, 0, 0, 0));
+                float o = (i - 3.5f) / 3.5f;
+                List<Vector2> pts = CuttleArm(root + new Vector2(0f, o * 6.4f * k), 10f + o * 9f, 52f * k * (0.85f + 0.15f * (1f - Mathf.Abs(o))), -o * 0.5f, i);
+                Color c = Mathf.Abs(o) > 0.6f ? Color.Lerp(s.Skin, Color.black, 0.12f) : s.Skin;
+                TaperedTube(v, pts, 4f * k, 0.7f, c, s.Tex, 3.2f * k);
             }
 
-            // La nageoire qui borde tout le manteau, ondulante.
-            v.Piece((x, y) =>
-            {
-                float u = (x - s.Cx) / (s.Rx + 4.5f), t = (y - s.Cy) / (s.Ry + 3f);
-                return u * u + t * t <= 1f + Mathf.Sin(y * 0.8f) * 0.03f && y < headY - 2f;
-            }, s.Fin, 2f, (x, y, c) => (y % 4 == 0) ? Darker(c, 0.9f) : c, 0.8f);
-            v.Piece(Ellipse(s.Cx, s.Cy, s.Rx, s.Ry), s.Skin, s.Rx * 0.7f, s.Tex, 0.6f);
-            // La tête et ses yeux en W.
-            v.Piece(Ellipse(s.Cx, headY, s.Rx * 0.8f, 7f), s.Skin, 5f, s.Tex);
-            foreach (int side in new[] { -1, 1 }) Eye(v, new Vector2(s.Cx + side * s.Rx * 0.62f, headY - 1f), 3.6f, s.Iris, wPupil: true);
+            Vector2 head = P(136f, 52f);
+            v.Piece(Union(Mantle(m, rx, ry, 0f), Ellipse(head.x, head.y, 17f * k, 16f * k)), s.Skin, 18f * k, s.Tex, 0.55f);
+            CuttleEye(v, P(140f, 46f), 6.5f * k, s);
             return v.Finish(s.Outline, 0.55f);
+        }
+
+        /// <summary>Le manteau vu de profil : une ellipse qui se resserre vers l'arrière, au bord éventuellement ondulé.</summary>
+        private static Func<float, float, bool> Mantle(Vector2 m, float rx, float ry, float wobble) => (x, y) =>
+        {
+            float u = (x - m.x) / rx, w = (y - m.y) / ry;
+            if (u < 0.2f) w /= Mathf.Lerp(1f, 0.72f, Mathf.Clamp01((0.2f - u) / 1.2f));
+            return u * u + w * w <= 1f + Mathf.Sin(u * 16f) * wobble;
+        };
+
+        private static List<Vector2> CuttleArm(Vector2 root, float angleDeg, float len, float turn, int seed)
+        {
+            const int steps = 24;
+            float a = angleDeg * Mathf.Deg2Rad;
+            Vector2 p = root;
+            var pts = new List<Vector2> { p };
+            for (int i = 0; i < steps; i++)
+            {
+                float t = i / (float)steps;
+                a += turn * (0.006f + Mathf.Pow(Mathf.Max(0f, t - 0.4f), 1.2f) * 1.05f) + Mathf.Sin(t * 8f + seed) * 0.02f;
+                p += new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (len / steps) * Mathf.Lerp(1.15f, 0.85f, t);
+                pts.Add(p);
+            }
+
+            return pts;
+        }
+
+        /// <summary>L'œil de seiche : paupière claire, iris doré, pupille sombre en W, un reflet.</summary>
+        private static void CuttleEye(VolumeCanvas v, Vector2 at, float r, Cu s)
+        {
+            v.Piece(Ellipse(at.x, at.y, r * 1.25f, r), Color.Lerp(s.Skin, Color.white, 0.25f), r * 0.8f, null, 0.85f);
+            v.Piece(Ellipse(at.x, at.y, r, r * 0.82f), s.Iris, r * 0.7f);
+            var w = new List<Vector2>();
+            Vector2[] ctrl =
+            {
+                at + new Vector2(-r * 0.7f, -r * 0.25f), at + new Vector2(-r * 0.35f, r * 0.35f), at + new Vector2(0f, -r * 0.05f),
+                at + new Vector2(r * 0.35f, r * 0.35f), at + new Vector2(r * 0.7f, -r * 0.25f),
+            };
+            for (int i = 0; i < ctrl.Length - 1; i++)
+                for (int j = 0; j < 5; j++) w.Add(Vector2.Lerp(ctrl[i], ctrl[i + 1], j / 5f));
+            w.Add(ctrl[ctrl.Length - 1]);
+            TaperedTube(v, w, Mathf.Max(0.8f, r * 0.2f), Mathf.Max(0.7f, r * 0.18f), C(20, 12, 16), null, 0.6f);
+            v.Dot(Mathf.RoundToInt(at.x - r * 0.5f), Mathf.RoundToInt(at.y - r * 0.55f), Color.white);
         }
 
         /// <summary>Seiche à larges bras : brun marbré de blanc, fines rayures zébrées sur le dos.</summary>
         private static Cu CuttleBroadclub() => new Cu
         {
-            Skin = C(150, 120, 90), Fin = C(210, 196, 170),
-            Tex = (x, y, c) => Mathf.PerlinNoise(x * 0.15f, y * 0.15f) > 0.6f ? C(232, 222, 200) : Mathf.Sin(y * 0.9f + x * 0.2f) > 0.8f ? C(90, 70, 50) : c,
+            Scale = 0.9f, Skin = C(150, 120, 90), Fin = C(214, 202, 178),
+            Tex = (x, y, c) => Mathf.PerlinNoise(x * 0.15f, y * 0.15f) > 0.62f ? C(232, 222, 200) : Mathf.Sin(y * 0.9f + x * 0.2f) > 0.8f ? C(96, 74, 54) : c,
         };
 
-        /// <summary>Seiche pharaon : zébrée de bandes ondulées brun pourpre et crème en travers du dos.</summary>
+        /// <summary>Seiche pharaon : bandes ondulées et marbrées brun pourpre en travers du dos crème.</summary>
         private static Cu CuttlePharaoh() => new Cu
         {
-            Skin = C(214, 190, 160), Fin = C(190, 170, 200),
-            Tex = (x, y, c) => Mathf.Sin(y * 0.55f + Mathf.Sin(x * 0.25f) * 1.6f) > 0.35f ? C(120, 70, 90) : c,
+            Skin = C(214, 190, 160), Fin = C(206, 186, 214),
+            Tex = (x, y, c) =>
+            {
+                float w = Mathf.Sin(x * 0.36f + Mathf.PerlinNoise(x * 0.06f, y * 0.09f) * 5f + y * 0.08f);
+                Color o = w > 0.45f ? Color.Lerp(c, C(122, 70, 92), 0.75f) : w > 0.2f ? Color.Lerp(c, C(122, 70, 92), 0.35f) : c;
+                return Mathf.PerlinNoise(x * 0.3f + 9f, y * 0.3f) > 0.7f ? Color.Lerp(o, Color.white, 0.25f) : o;
+            },
         };
 
         /// <summary>Seiche flamboyante : petite et trapue, brun pourpre sombre, plaques blanches, bordure jaune et rouge.</summary>
         private static Cu CuttleFlamboyant() => new Cu
         {
-            W = 80, H = 104, Cx = 40f, Cy = 40f, Rx = 20f, Ry = 28f, ArmLen = 18f,
-            Skin = C(80, 40, 60), Fin = C(250, 210, 60),
-            Tex = (x, y, c) => Mathf.PerlinNoise(x * 0.2f, y * 0.2f) > 0.66f ? C(240, 236, 226) : Mathf.PerlinNoise(x * 0.3f + 5f, y * 0.3f) > 0.68f ? C(220, 60, 70) : c,
+            Scale = 0.62f, Stubby = 0.78f, Skin = C(86, 42, 62), Fin = C(250, 210, 60),
+            Tex = (x, y, c) => Mathf.PerlinNoise(x * 0.2f, y * 0.2f) > 0.64f ? C(240, 236, 226) : Mathf.PerlinNoise(x * 0.3f + 5f, y * 0.3f) > 0.66f ? C(220, 60, 70) : c,
             Iris = C(250, 210, 80), Outline = C(30, 14, 22),
         };
 
-        /// <summary>Seiche trapue : petite, brun chaud, semée de petites taches blanches, bras courts.</summary>
+        /// <summary>Seiche trapue : petite, brun chaud, semée de petites taches blanches.</summary>
         private static Cu CuttleStumpy() => new Cu
         {
-            W = 72, H = 92, Cx = 36f, Cy = 36f, Rx = 17f, Ry = 24f, ArmLen = 14f,
-            Skin = C(150, 100, 66), Fin = C(196, 160, 120),
+            Scale = 0.56f, Stubby = 0.82f, Skin = C(150, 100, 66), Fin = C(200, 166, 126),
             Tex = (x, y, c) => Hash(x / 2, y / 2, 11) > 0.84f ? C(240, 230, 214) : c,
         };
 

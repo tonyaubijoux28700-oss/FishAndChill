@@ -117,6 +117,9 @@
   chaque espèce y pose ses couleurs, son motif (`Style.Pattern`) et ses pinces (petites, longues, grosse, en pétale).
   Leurs anciens dessins (`CrustaceanArt`, `ArcticNetArt`, `MoreNetArt`…) ne servent plus. Squilles, crevette-mante et
   gammare gardent les leurs.
+  Les 4 seiches (`CephaloArt.Cuttle`) sont de profil en pleine nage, tête à droite : manteau d'un seul tenant resserré à
+  l'arrière, nageoire ondulée tout autour, œil doré à pupille en W, bras serrés en pointe vers l'avant ; `Cu.Scale` et
+  `Cu.Stubby` règlent la taille et la longueur.
 - **Dessin** : une fiche dessinée à la main dans le code (`MahanaFishArt`, `AnnecyFishArt`, `AmazonFishArt`, `JapanFishArt`,
   `ExtraFishArt`, `CreatureArt`…) reste prioritaire. Sinon, colonne Dessin = silhouette (`FishArchetypes` :
   fuseau, haut, allonge, serpent, rond, disque, poisson-chat) + couleurs `#RRVVBB` (Dos, Flancs, Ventre, Nageoires, Oeil),
