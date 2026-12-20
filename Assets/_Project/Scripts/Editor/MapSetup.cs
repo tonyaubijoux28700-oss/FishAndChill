@@ -3544,6 +3544,9 @@ namespace FishAndChill.Editor
             GameObject floor = EnsureObject("Sol et parois", room.transform);
             floor.transform.localPosition = Vector3.zero;
             SetSprite(floor, interior, -5).spriteSortPoint = SpriteSortPoint.Center;
+
+            // La salle animée : l'eau qui ondule, les gouttes, la poussière dans le rayon de soleil.
+            LoopLayer(room.transform, "Grotte", "Assets/_Project/Art/Buildings/Grotte_Anim", CaveArt.FrameCount, CaveArt.FrameTime, CaveArt.InteriorFrame);
         }
 
         /// <summary>Porte de la cabane de Chiyo à Izu (posée par <c>BuildJapan</c>, utilisée avec les maisons d'habitants).</summary>

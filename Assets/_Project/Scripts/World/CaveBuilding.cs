@@ -76,7 +76,7 @@ namespace FishAndChill.World
 
         public override Vector2 InteriorSize => new Vector2(InteriorWidth, InteriorHeight);
 
-        protected override Rect FloorArea => new Rect(0.3f, 0.15f, InteriorWidth - 0.6f, 6.4f);
+        protected override Rect FloorArea => new Rect(0.6f, 0.15f, InteriorWidth - 1.2f, 6.4f);
 
         /// <summary>Le joueur se tient au bord de la flaque (dans la grotte).</summary>
         public bool PlayerAtPool
