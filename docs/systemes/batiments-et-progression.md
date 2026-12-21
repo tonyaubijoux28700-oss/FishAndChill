@@ -254,8 +254,10 @@
   **Dans les fjords de Norvège** (`Editor/FjordVillageSetup`, répliques dans `FjordVillageSetup.Profiles.cs`, dessins
   `Editor/FjordVillageArt`) : Ingrid la pêcheuse (ciré jaune, bonnet rouge, tresses grises) travaille à son chantier, sur la
   pointe de galets à gauche du ponton ; Sander, son petit-fils, la suit (pas de commande) ; le pasteur Halvor se promène devant
-  l'église et y disparaît le soir (`_doorstep`). Ingrid et Sander disparaissent au rorbu rouge près du ponton (on n'y entre pas
-  encore). **Barque d'Ingrid** (`Story/BoatRebuild`, testé, gardé dans `VillagerMemory`) : chaque commande servie à Ingrid ou à
+  l'église et y disparaît le soir (`_doorstep`). Ingrid et Sander dorment dans le rorbu rouge près du ponton (14e maison d'habitant,
+  `FjordVillageSetup.BuildRorbu`, pièce `HomeArt.RorbuHome` : poêle en fonte, gaufres en coeur, lits clos, flotteurs de verre,
+  coffre peint ; animés par `RorbuFire` et `RorbuSlow`) ; sa porte donne sur la plate-forme au-dessus de l'eau, rendue
+  praticable depuis la rive (`World/WalkableDeck`). **Barque d'Ingrid** (`Story/BoatRebuild`, testé, gardé dans `VillagerMemory`) : chaque commande servie à Ingrid ou à
   Halvor fait avancer la barque de son père sur ses tréteaux (quille, membrures, premiers bordages, coque fermée, barque
   goudronnée et peinte ; pot de goudron qui fume ; `World/BoatYard`) ; finie, elle fait le tour du fjord sous sa voile carrée
   rayée le jour (tréteaux vides) et revient sur ses tréteaux la nuit.

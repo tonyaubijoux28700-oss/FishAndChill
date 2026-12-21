@@ -544,6 +544,9 @@ namespace FishAndChill.Editor
             // La maison bleue sur pilotis du fleuve Amazone : 13e.
             AmazonVillageSetup.BuildStiltHouse(worldMap, player.GetComponent<PlayerMovement>(), follow);
 
+            // Le rorbu d'Ingrid et Sander, dans les fjords : 14e.
+            FjordVillageSetup.BuildRorbu(worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 
@@ -2588,7 +2591,8 @@ namespace FishAndChill.Editor
                 GameObject go = EnsureObject($"Rorbu {i + 1}", mapRoot);
                 go.transform.position = World(r.x + 0.5f, r.y + 0.2f);
                 SetSprite(go, rorbu, 10);
-                Solid(r.x + 0.5f, r.y + 0.2f, 3.6f, 1.6f);
+                if (i != FjordVillageSetup.OpenRorbu)   // celui où l'on entre est posé avec les maisons d'habitants
+                    Solid(r.x + 0.5f, r.y + 0.2f, 3.6f, 1.6f);
                 MinimapBlocks.Add((new Rect(bounds.xMin + r.x + 0.5f - 1.8f, bounds.yMin + r.y + 0.2f, 3.6f, 3f), red, false));
             }
 

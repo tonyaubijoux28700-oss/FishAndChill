@@ -37,11 +37,57 @@ namespace FishAndChill.Editor
             bool halvor = id == "halvor";
             Vector2 anchor = halvor ? new Vector2(73.5f, 38.4f) : id == "ingrid" ? new Vector2(51.6f, 26.4f) : new Vector2(53.2f, 26.2f);
             villager.FindProperty("_anchor").vector2Value = At(anchor);
-            // Halvor rentre à l'église ; Ingrid et Sander au rorbu rouge près du ponton, où l'on n'entre pas encore.
-            villager.FindProperty("_doorstep").vector2Value = At(halvor ? new Vector2(74.5f, 39.7f) : new Vector2(64.5f, 26.4f));
+            // Halvor rentre à l'église ; Ingrid et Sander dorment dans leur rorbu (BuildRorbu).
+            villager.FindProperty("_doorstep").vector2Value = halvor ? At(new Vector2(74.5f, 39.7f)) : Vector2.zero;
             villager.FindProperty("_focus").vector2Value = halvor ? Vector2.zero : At(Yard + Vector2.up * 1.2f);
             villager.FindProperty("_whereabouts").stringValue = "dans les fjords de Norvège";
             if (id == "sander") villager.FindProperty("_leaderOffset").vector2Value = new Vector2(1.3f, -0.3f);
+        }
+
+        /// <summary>Le rorbu où l'on entre (indice dans <see cref="FjordPlan.Rorbuer"/>) : le rouge près du ponton.</summary>
+        public const int OpenRorbu = 2;
+
+        /// <summary>
+        /// Le rorbu d'Ingrid et Sander : 14e maison d'habitant, pièce au-dessus de la maison bleue. Sa porte donne sur la plate-forme
+        /// au-dessus de l'eau, rendue praticable depuis la rive (<see cref="WalkableDeck"/>).
+        /// </summary>
+        public static void BuildRorbu(WorldMap map, PlayerMovement player, CameraFollow follow)
+        {
+            GameObject facade = GameObject.Find($"Rorbu {OpenRorbu + 1}");   // l'ancienne façade, sans porte
+            if (facade != null) Object.DestroyImmediate(facade);
+            Vector2 origin = map.RegionBounds(Region).min;
+            Vector2Int cell = FjordPlan.Build().Rorbuer[OpenRorbu];
+            Vector2 foot = origin + new Vector2(cell.x + 0.5f, cell.y + 0.2f);
+            ForgetSolid(map, new Rect(foot.x - 1.8f, foot.y, 3.6f, 1.6f));   // l'ancien pied plein, d'avant la porte
+
+            const float doorRise = 43f / VolumeCanvas.PixelsPerUnit;   // du pied des pilotis au seuil de la porte
+            Vector2 door = foot + Vector2.up * doorRise;
+            Vector2 interior = GameObject.Find("Maison d'habitant 13").GetComponent<VillagerHouseBuilding>().InteriorOrigin + Vector2.up * 14f;
+            PixelArt.EnsureFolder(Folder);
+            var pivot = new Vector2(FjordLandmarkArt.RorbuPivot.x, FjordLandmarkArt.RorbuPivot.y + doorRise * VolumeCanvas.PixelsPerUnit / FjordLandmarkArt.RorbuHeight);
+            Sprite sprite = Save("Rorbu", FjordLandmarkArt.Rorbu(), pivot);
+            MapSetup.BuildVillagerHouse(13, door, interior, map, player, follow, HomeArt.RorbuHome, sprite, new Vector2(3.6f, 1f));
+
+            GameObject house = GameObject.Find("Maison d'habitant 14");
+            WalkableDeck platform = house.GetComponent<WalkableDeck>();
+            if (platform == null) platform = house.AddComponent<WalkableDeck>();
+            var deck = new SerializedObject(platform);
+            deck.FindProperty("_map").objectReferenceValue = map;
+            deck.FindProperty("_area").rectValue = new Rect(foot.x - 1.7f, door.y - 1.1f, 3.4f, 1.1f);
+            deck.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void ForgetSolid(WorldMap map, Rect solid)
+        {
+            var so = new SerializedObject(map);
+            SerializedProperty list = so.FindProperty("_staticObstacles");
+            for (int i = list.arraySize - 1; i >= 0; i--)
+            {
+                Rect r = list.GetArrayElementAtIndex(i).rectValue;
+                if (Vector2.Distance(r.position, solid.position) < 0.01f && Vector2.Distance(r.size, solid.size) < 0.01f) list.DeleteArrayElementAtIndex(i);
+            }
+
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static Sprite Save(string file, Color[,] pixels, Vector2 pivot) => PixelArt.Save($"{Folder}/{file}.png", pixels, VolumeCanvas.PixelsPerUnit, pivot);
@@ -79,6 +125,7 @@ namespace FishAndChill.Editor
         public static void InstallInOpenScene()
         {
             var player = Object.FindAnyObjectByType<PlayerMovement>();
+            BuildRorbu(Map, player, Object.FindAnyObjectByType<CameraFollow>());
             VillagerSetup.Place(Profiles(), null, Vector2.zero, Map, player, Object.FindAnyObjectByType<DayNightCycle>(),
                 Object.FindAnyObjectByType<WeatherSystem>(), Object.FindAnyObjectByType<PlayerProgress>());
             Install(player);
