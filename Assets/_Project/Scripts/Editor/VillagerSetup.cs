@@ -291,6 +291,7 @@ namespace FishAndChill.Editor
             all.AddRange(HaLongVillageSetup.Profiles());
             all.AddRange(IceVillageSetup.Profiles());
             all.AddRange(AmazonVillageSetup.Profiles());
+            all.AddRange(FjordVillageSetup.Profiles());
             return all.ToArray();
         }
 
@@ -398,6 +399,7 @@ namespace FishAndChill.Editor
                 if (Story.LanternFestival.Lives(profile.Id)) HaLongVillageSetup.Settle(so, profile.Id);
                 if (Story.IglooBuild.Lives(profile.Id)) IceVillageSetup.Settle(so, profile.Id);
                 if (Story.FloatingGarden.Family(profile.Id)) AmazonVillageSetup.Settle(so, profile.Id);
+                if (Story.BoatRebuild.Family(profile.Id)) FjordVillageSetup.Settle(so, profile.Id);
                 so.FindProperty("_map").objectReferenceValue = map;
                 so.FindProperty("_player").objectReferenceValue = player;
                 so.FindProperty("_clock").objectReferenceValue = clock;
@@ -412,8 +414,8 @@ namespace FishAndChill.Editor
                 placed[i] = villager;
             }
 
-            // Manu suit sa maman, Linh court après Nam et son cerf-volant, Cauã suit son grand-père.
-            foreach ((string follower, string leader) in new[] { ("manu", "hinano"), ("linh", "nam"), ("caua", "raimundo") })
+            // Manu suit sa maman, Linh court après Nam et son cerf-volant, Cauã suit son grand-père, Sander sa grand-mère.
+            foreach ((string follower, string leader) in new[] { ("manu", "hinano"), ("linh", "nam"), ("caua", "raimundo"), ("sander", "ingrid") })
             {
                 int f = System.Array.FindIndex(profiles, p => p.Id == follower), l = System.Array.FindIndex(profiles, p => p.Id == leader);
                 if (f < 0 || l < 0) continue;

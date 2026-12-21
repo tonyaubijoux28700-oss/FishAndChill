@@ -251,6 +251,14 @@
   (`Story/FloatingGarden`, testé, gardé dans `VillagerMemory`) : chaque commande servie à Iara ou à Seu Raimundo le fait
   pousser d'une étape (radeau nu, manioc, piments, treille au fruit de la passion et pots de fleurs, papayer ; `World/GardenRaft` :
   plantes au vent, radeau qui flotte) ; fini, deux colibris le butinent le jour.
+  **Dans les fjords de Norvège** (`Editor/FjordVillageSetup`, répliques dans `FjordVillageSetup.Profiles.cs`, dessins
+  `Editor/FjordVillageArt`) : Ingrid la pêcheuse (ciré jaune, bonnet rouge, tresses grises) travaille à son chantier, sur la
+  pointe de galets à gauche du ponton ; Sander, son petit-fils, la suit (pas de commande) ; le pasteur Halvor se promène devant
+  l'église et y disparaît le soir (`_doorstep`). Ingrid et Sander disparaissent au rorbu rouge près du ponton (on n'y entre pas
+  encore). **Barque d'Ingrid** (`Story/BoatRebuild`, testé, gardé dans `VillagerMemory`) : chaque commande servie à Ingrid ou à
+  Halvor fait avancer la barque de son père sur ses tréteaux (quille, membrures, premiers bordages, coque fermée, barque
+  goudronnée et peinte ; pot de goudron qui fume ; `World/BoatYard`) ; finie, elle fait le tour du fjord sous sa voile carrée
+  rayée le jour (tréteaux vides) et revient sur ses tréteaux la nuit.
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et
   celui qui n'est pas encore rentré rentre d'un coup chez lui (sauf en pleine conversation). Ils glissent le long des
   obstacles et sautent au but s'ils restent bloqués 1,5 s. Ils s'arrêtent et se tournent vers

@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Ingrid
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: ingrid
+  _displayName: Ingrid
+  _look:
+    Name: 
+    Skin: 0
+    HairStyle: 2
+    HairColor: 5
+    Hat: 0
+    Top: 3
+    TopColor: 4
+    Bottom: 0
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0.8, g: 0.22, b: 0.2, a: 1}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.18, g: 0.22, b: 0.32, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0.96, g: 0.76, b: 0.2, a: 1}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0.84, g: 0.84, b: 0.82, a: 1}
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6
+  _homeHour: 19
+  _wanderRadius: 1.2
+  _speed: 0.6
+  _minPause: 5
+  _maxPause: 12
+  _zones:
+  - {fileID: 11400000, guid: 8bcd8d84eef02ef4da0fef7bccc6df31, type: 2}
+  _lines:
+    Intro:
+    - "Hei ! Attention aux copeaux, ils piquent. Je suis Ingrid. Quarante ans de p\xEAche sur ce fjord, et toujours aussi froide, l'eau."
+    - "Ce que tu vois sur les tr\xE9teaux, c'est la quille de la barque de mon p\xE8re. La vieille a pourri l'hiver dernier, alors je la reb\xE2tis."
+    - "Il me manque du bois, des clous, du goudron... Si tu p\xEAches pour moi, chaque poisson vendu fera avancer le chantier."
+    Daily:
+    - "Mon p\xE8re disait : une barque, c'est un arbre qui a appris \xE0 nager. Il ne disait pas grand-chose, mais il le disait bien."
+    - "Le goudron de pin, \xE7a prot\xE8ge le bois et \xE7a parfume tout le village. Le pasteur dit que \xE7a sent l'enfer. Moi, \xE7a sent l'\xE9t\xE9."
+    - "Sander veut que je peigne un dragon sur la proue. Je lui ai dit qu'on verrait. \xC7a veut dire non, mais il ne le sait pas encore."
+    - "La morue s\xE8che sur le s\xE9choir tout l'hiver. Le vent fait le travail, nous on attend. C'est un bon m\xE9tier, attendre."
+    - "En \xE9t\xE9, le soleil ne se couche presque pas. Les poissons ne savent plus quand dormir. Moi non plus."
+    Rain:
+    - De la pluie ? Ici, c'est juste le fjord qui monte voir comment on va.
+    - "Un vrai cir\xE9, \xE7a ne craint rien. Mon chapeau, par contre, il est en laine. Il sent le mouton mouill\xE9."
+    Night:
+    - La nuit tombe. Je range les outils, sinon les trolls viennent les emprunter. C'est ce qu'on raconte, en tout cas.
+    Aquarium:
+    - "{0} esp\xE8ces ? Mon p\xE8re n'en connaissait que trois : la morue, le hareng, et celle qui s'est \xE9chapp\xE9e."
+    Ask:
+    - "Le marchand du port me paie bien pour ce poisson : {0}. Avec \xE7a, j'ach\xE8te des planches de ch\xEAne. Tu me le p\xEAches ?"
+    - "Il me faut ce poisson : {0}. Le forgeron l'\xE9change contre une bo\xEEte de clous."
+    Waiting:
+    - Toujours pas de poisson ({0}) ? Ma barque attend, et elle a de la patience. Plus que moi.
+    - "Le chantier ne bouge pas sans ({0}). Les tr\xE9teaux commencent \xE0 s'ennuyer."
+    Thanks:
+    - Takk ! Merci ! Tiens, pour ta peine. Et viens voir le chantier demain.
+    - "Un bien beau poisson. Mon p\xE8re l'aurait accroch\xE9 au mur, moi je l'\xE9change contre du bois."
+    KeepIt:
+    - "C'est le seul que tu as ({0}) ? Non, garde-le. Un p\xEAcheur ne vend pas sa premi\xE8re prise."
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

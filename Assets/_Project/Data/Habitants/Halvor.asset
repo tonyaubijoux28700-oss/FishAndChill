@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Halvor
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: halvor
+  _displayName: Halvor
+  _look:
+    Name: 
+    Skin: 1
+    HairStyle: 0
+    HairColor: 5
+    Hat: 0
+    Top: 1
+    TopColor: 8
+    Bottom: 0
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0.13, g: 0.13, b: 0.17, a: 1}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 1
+    Child: 0
+  _leaveHour: 7
+  _homeHour: 19.5
+  _wanderRadius: 1.6
+  _speed: 0.55
+  _minPause: 6
+  _maxPause: 14
+  _zones:
+  - {fileID: 11400000, guid: 8bcd8d84eef02ef4da0fef7bccc6df31, type: 2}
+  _lines:
+    Intro:
+    - "Bienvenue, voyageur. Je suis Halvor, le pasteur de ce petit village. Petite \xE9glise, petit village, mais grands hivers."
+    - Si tu cherches le calme, tu es au bon endroit. Si tu cherches autre chose... il y a du poisson. Beaucoup de poisson.
+    - "Tu as vu Ingrid ? Elle reb\xE2tit la barque de son p\xE8re. Je l'aide comme je peux, c'est-\xE0-dire en lui portant du caf\xE9."
+    Daily:
+    - "Le clocher grince quand le vent vient du nord. Je lui ai demand\xE9 d'arr\xEAter. Il n'\xE9coute pas, comme mes paroissiens."
+    - "Le dimanche, je pr\xEAche devant douze personnes, trois mouettes et un chat. Le chat est le plus attentif."
+    - "La cascade, au fond du fjord, ne s'arr\xEAte jamais. M\xEAme en hiver, elle chante sous la glace."
+    - "J'ai les lunettes embu\xE9es six mois par an. Les six autres, je les perds."
+    - "On dit qu'un poisson g\xE9ant vit au fond du fjord. Je ne l'ai jamais vu. Mais je ne l'ai jamais cherch\xE9 non plus."
+    Rain:
+    - Ah, la pluie. Elle lave les toits, remplit les tonneaux et fait taire les mauvaises langues. Un vrai miracle quotidien.
+    - Entre un instant sous le porche. On voit le fjord d'ici, et on reste au sec.
+    Night:
+    - "Il se fait tard. Je vais allumer une bougie \xE0 la fen\xEAtre, pour ceux qui sont encore en mer."
+    Aquarium:
+    - "{0} esp\xE8ces ? Toute une cr\xE9ation dans un seul b\xE2timent. Je suis impressionn\xE9, et un peu jaloux."
+    Ask:
+    - "Pour le repas des anciens, apr\xE8s l'office, il me faudrait ce poisson : {0}. Ce qu'il en reste ira au chantier d'Ingrid."
+    - "Une vieille dame du village r\xEAve de ce poisson : {0}. Tu me ferais une grande joie."
+    Waiting:
+    - "Le poisson ({0}) viendra, j'en suis s\xFBr. La foi, c'est mon m\xE9tier."
+    - J'attends toujours ({0}). Sans impatience. Enfin, presque sans.
+    Thanks:
+    - "Merci, mon enfant. Prends ceci, et passe donc \xE0 l'\xE9glise, il y a toujours du caf\xE9."
+    - Magnifique ! Les anciens vont en parler tout l'hiver.
+    KeepIt:
+    - Ton seul exemplaire ({0}) ? Garde-le. Je ne voudrais pas qu'un don te prive.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

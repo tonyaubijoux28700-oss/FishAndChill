@@ -499,6 +499,9 @@ namespace FishAndChill.Villagers
             // Une commande servie au bord du fleuve Amazone : le potager flottant d'Iara pousse d'une étape.
             if (FloatingGarden.Lives(id) && waiting && _request.DoneToday) pages.AddRange(FloatingGarden.Advance());
 
+            // Une commande servie dans les fjords : la barque d'Ingrid avance d'une étape.
+            if (BoatRebuild.Lives(id) && waiting && _request.DoneToday) pages.AddRange(BoatRebuild.Advance());
+
             // Chiyo donne son épuisette à qui n'en a pas encore.
             string[] gift = _profile != null ? _profile.Lines.NetGift : null;
             if (gift != null && gift.Length > 0 && _progress != null && _progress.ReceiveNet()) pages.AddRange(gift);

@@ -342,6 +342,7 @@ namespace FishAndChill.UI
                 if (LanternFestival.Lives(villager.Id) && !LanternFestival.Ready) quest.Note += $"   •   Fête des lanternes : {LanternFestival.Hung} / {LanternFestival.Steps}";
                 if (IglooBuild.Lives(villager.Id) && !IglooBuild.Ready) quest.Note += $"   •   Igloo de Nuka : {IglooBuild.Built} / {IglooBuild.Steps}";
                 if (FloatingGarden.Lives(villager.Id) && !FloatingGarden.Ready) quest.Note += $"   •   Potager d'Iara : {FloatingGarden.Grown} / {FloatingGarden.Steps}";
+                if (BoatRebuild.Lives(villager.Id) && !BoatRebuild.Ready) quest.Note += $"   •   Barque d'Ingrid : {BoatRebuild.Built} / {BoatRebuild.Steps}";
                 list.Add(quest);
             }
 

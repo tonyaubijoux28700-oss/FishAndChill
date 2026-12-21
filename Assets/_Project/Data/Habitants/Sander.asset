@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Sander
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: sander
+  _displayName: Sander
+  _look:
+    Name: 
+    Skin: 0
+    HairStyle: 1
+    HairColor: 2
+    Hat: 0
+    Top: 1
+    TopColor: 0
+    Bottom: 1
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0.24, g: 0.44, b: 0.74, a: 1}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 1
+  _leaveHour: 8
+  _homeHour: 18.5
+  _wanderRadius: 1.3
+  _speed: 1.5
+  _minPause: 3
+  _maxPause: 8
+  _zones: []
+  _lines:
+    Intro:
+    - "Salut ! Moi c'est Sander. Tu as vu la barque ? Quand elle sera finie, mormor m'apprendra \xE0 la barrer !"
+    - "Mormor, \xE7a veut dire grand-m\xE8re. La m\xE8re de ma m\xE8re. C'est Ingrid. Elle sait tout faire, sauf les cr\xEApes."
+    Daily:
+    - "J'ai vu un aigle p\xEAcher un poisson plus gros que lui ! Enfin, presque aussi gros."
+    - "Je voudrais un dragon sur la proue, comme les Vikings. Mormor dit \xAB on verra \xBB. \xC7a veut dire oui, je crois."
+    - "En hiver, il fait nuit toute la journ\xE9e. On va \xE0 l'\xE9cole avec une lampe sur le front."
+    - "Le pasteur m'a dit qu'il y a un monstre au fond du fjord. Je vais le p\xEAcher. Mais pas aujourd'hui."
+    Rain:
+    - "Quand il pleut, je saute dans toutes les flaques. Mormor dit que je suis plus mouill\xE9 que le fjord."
+    Night:
+    - Le soir, on boit du chocolat chaud et mormor raconte des histoires de trolls. J'ai pas peur. Un peu.
+    Aquarium:
+    - "{0} esp\xE8ces ! Tu as un poisson-dragon ? Non ? Alors moi j'en dessinerai un sur la barque."
+    Ask: []
+    Waiting: []
+    Thanks: []
+    KeepIt: []
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []
