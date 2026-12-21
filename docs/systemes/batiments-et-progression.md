@@ -242,6 +242,13 @@
   `HomeArt.Floating` : fourneau, trappe sur la mer, hamacs, animés par `FloatingLife`) ; Bao disparaît au temple (`_doorstep`). **Fête des lanternes** (`Story/LanternFestival`, testé, gardé dans `VillagerMemory`) : chaque commande
   servie à Ha Long accroche une paire de lanternes sur la passerelle (`World/LanternWalk`) ; aux 5 paires, elles s'allument
   chaque soir et des lanternes-lotus flottent sur la baie.
+  **Au bord du fleuve Amazone** (`Editor/AmazonVillageSetup`, répliques dans `AmazonVillageSetup.Profiles.cs`, dessins
+  `Editor/AmazonVillageArt`) : Iara, debout dans sa pirogue à côté de son radeau-potager (`_aboard`, pirogue `VillagerBoat`, on
+  lui parle depuis la berge), Seu Raimundo son grand-père, devant la maison bleue sur pilotis, et Cauã son petit frère, qui le
+  suit (pas de commande). Ils disparaissent à la maison bleue (`_doorstep`, on n'y entre pas encore). **Potager flottant**
+  (`Story/FloatingGarden`, testé, gardé dans `VillagerMemory`) : chaque commande servie à Iara ou à Seu Raimundo le fait
+  pousser d'une étape (radeau nu, manioc, piments, treille au fruit de la passion et pots de fleurs, papayer ; `World/GardenRaft` :
+  plantes au vent, radeau qui flotte) ; fini, deux colibris le butinent le jour.
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et
   celui qui n'est pas encore rentré rentre d'un coup chez lui (sauf en pleine conversation). Ils glissent le long des
   obstacles et sautent au but s'ils restent bloqués 1,5 s. Ils s'arrêtent et se tournent vers

@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: "Cau\xE3"
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: caua
+  _displayName: "Cau\xE3"
+  _look:
+    Name: 
+    Skin: 4
+    HairStyle: 1
+    HairColor: 1
+    Hat: 0
+    Top: 1
+    TopColor: 1
+    Bottom: 1
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 1
+  _leaveHour: 8
+  _homeHour: 18
+  _wanderRadius: 1.3
+  _speed: 1.5
+  _minPause: 3
+  _maxPause: 8
+  _zones: []
+  _lines:
+    Intro:
+    - "Salut ! Moi c'est Cau\xE3. Tu sais qu'un colibri, \xE7a bat des ailes plus vite que tu clignes des yeux ?"
+    - Iara, c'est ma grande soeur. Le radeau, c'est son potager. Moi, je l'aide. Surtout pour manger.
+    Daily:
+    - "J'ai vu un paresseux ce matin ! Enfin, je crois. Il n'a pas boug\xE9 de la journ\xE9e."
+    - "Grand-p\xE8re dit qu'il a p\xEAch\xE9 un poisson g\xE9ant. Chaque fois qu'il le raconte, le poisson grandit."
+    - Quand le potager sera fini, les colibris viendront. Iara l'a promis !
+    - "Je sais imiter le singe hurleur. Tu veux entendre ? Non ? Tant pis, c'\xE9tait tr\xE8s bien."
+    Rain:
+    - "Quand il pleut, je mets une grande feuille sur ma t\xEAte. C'est mon parapluie de la for\xEAt !"
+    Night:
+    - "Le soir, les lucioles sortent. Je les compte jusqu'\xE0 ce que je m'endorme."
+    Aquarium:
+    - "{0} esp\xE8ces ! Tu as un piranha ? Il mord ? Je peux le voir ?"
+    Ask: []
+    Waiting: []
+    Thanks: []
+    KeepIt: []
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

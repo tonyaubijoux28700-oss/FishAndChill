@@ -496,6 +496,9 @@ namespace FishAndChill.Villagers
             // Une commande servie sur la banquise : l'igloo de Nuka monte d'un rang.
             if (IglooBuild.Lives(id) && waiting && _request.DoneToday) pages.AddRange(IglooBuild.Advance());
 
+            // Une commande servie au bord du fleuve Amazone : le potager flottant d'Iara pousse d'une étape.
+            if (FloatingGarden.Lives(id) && waiting && _request.DoneToday) pages.AddRange(FloatingGarden.Advance());
+
             // Chiyo donne son épuisette à qui n'en a pas encore.
             string[] gift = _profile != null ? _profile.Lines.NetGift : null;
             if (gift != null && gift.Length > 0 && _progress != null && _progress.ReceiveNet()) pages.AddRange(gift);

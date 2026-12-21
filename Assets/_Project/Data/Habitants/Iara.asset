@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Iara
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: iara
+  _displayName: Iara
+  _look:
+    Name: 
+    Skin: 4
+    HairStyle: 3
+    HairColor: 1
+    Hat: 0
+    Top: 2
+    TopColor: 2
+    Bottom: 4
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0.18, g: 0.52, b: 0.5, a: 1}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0.92, g: 0.3, b: 0.36, a: 1}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6
+  _homeHour: 18.5
+  _wanderRadius: 0.5
+  _speed: 0.5
+  _minPause: 5
+  _maxPause: 12
+  _zones:
+  - {fileID: 11400000, guid: 8a5236730c657e747b4596b02007df66, type: 2}
+  _lines:
+    Intro:
+    - Oh, bonjour ! Fais attention en marchant sur la berge, elle glisse. Moi, c'est Iara.
+    - Tu vois ce radeau ? C'est mon potager. Sur le fleuve, la terre part avec les crues, alors je fais flotter mon jardin.
+    - Pour l'instant, il n'y pousse pas grand-chose. Mais si tu m'aides un peu, tu verras ce qu'il deviendra !
+    Daily:
+    - "Quand le fleuve monte, mon potager monte avec lui. Il n'a jamais eu les pieds mouill\xE9s."
+    - "Les tortues viennent parfois go\xFBter mes feuilles. Je les laisse faire : elles \xE9taient l\xE0 avant moi."
+    - "Le manioc, \xE7a se plante avec un simple bout de tige. On le pose, on attend, et un jour on a \xE0 manger pour toute la famille."
+    - "Mon grand-p\xE8re dit que le fleuve donne tout, mais jamais deux fois la m\xEAme chose. Il a raison, comme d'habitude."
+    - Le matin, l'eau est si calme qu'on dirait que le radeau flotte dans le ciel.
+    Rain:
+    - "La pluie ? Parfait, je n'aurai pas \xE0 arroser ! Enfin... je n'arrose jamais, je suis sur un fleuve."
+    - "\xC9coute la pluie sur les grandes feuilles. On dirait que la for\xEAt applaudit."
+    Night:
+    - "Le soir, la for\xEAt se met \xE0 chanter. Les grenouilles d'abord, puis tout le reste."
+    Aquarium:
+    - "{0} esp\xE8ces ? Le fleuve en cache encore plein, tu sais. Il y a plus de poissons ici que d'\xE9toiles l\xE0-haut."
+    Ask:
+    - "Si tu me p\xEAches ceci : {0}, je pourrai l'\xE9changer au march\xE9 contre des boutures. Mon potager compte sur toi !"
+    - "Un voisin me donne des graines en \xE9change de ce poisson : {0}. Tu crois que tu peux l'attraper ?"
+    Waiting:
+    - Toujours pas de poisson ({0}) ? Mes boutures attendent, mais elles ne savent pas attendre longtemps.
+    - "Le march\xE9 ferme bient\xF4t... Tu as trouv\xE9 ({0}) ?"
+    Thanks:
+    - "Merci ! Tiens, pour ta peine. Et viens voir le radeau tout \xE0 l'heure."
+    - "Il est magnifique ! Avec \xE7a, mon potager va pousser plus vite que la for\xEAt."
+    KeepIt:
+    - C'est ton seul ({0}) ? Alors non, garde-le pour ton aquarium. Mes plantes peuvent attendre un peu.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

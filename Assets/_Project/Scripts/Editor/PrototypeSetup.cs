@@ -859,6 +859,7 @@ namespace FishAndChill.Editor
             LakeVillageSetup.Install(movement);
             HaLongVillageSetup.Install(movement);
             IceVillageSetup.Install(movement);
+            AmazonVillageSetup.Install(movement);
             var dialogueBox = partie.GetComponent<UI.DialogueBox>();
             if (dialogueBox == null)
             {
