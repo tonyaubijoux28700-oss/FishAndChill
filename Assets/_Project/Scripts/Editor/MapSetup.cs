@@ -541,6 +541,9 @@ namespace FishAndChill.Editor
             // La cabane en rondins de la banquise : 12e.
             IceVillageSetup.BuildLogCabin(worldMap, player.GetComponent<PlayerMovement>(), follow);
 
+            // La maison bleue sur pilotis du fleuve Amazone : 13e.
+            AmazonVillageSetup.BuildStiltHouse(worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 

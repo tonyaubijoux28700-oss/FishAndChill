@@ -34,6 +34,9 @@ namespace FishAndChill.Editor
                 case "Fillette": return "linh";
                 case "Doyenne": return "anik";
                 case "Apprenti": return "nuka";
+                case "Jardinière": return "iara";
+                case "Grand-père": return "raimundo";
+                case "Petit frère": return "caua";
                 default: return "rose";
             }
         }
@@ -424,7 +427,7 @@ namespace FishAndChill.Editor
         private static VillagerHouseBuilding HomeOf(string id, out SpriteRenderer indoor)
         {
             indoor = null;
-            for (int house = 1; house <= 12; house++)
+            for (int house = 1; house <= 13; house++)
             {
                 GameObject room = GameObject.Find($"Maison d'habitant {house} - Intérieur");
                 Transform resident = room != null ? room.transform.Find($"Habitant {id}") : null;

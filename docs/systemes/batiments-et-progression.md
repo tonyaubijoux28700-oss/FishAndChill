@@ -245,7 +245,9 @@
   **Au bord du fleuve Amazone** (`Editor/AmazonVillageSetup`, répliques dans `AmazonVillageSetup.Profiles.cs`, dessins
   `Editor/AmazonVillageArt`) : Iara, debout dans sa pirogue à côté de son radeau-potager (`_aboard`, pirogue `VillagerBoat`, on
   lui parle depuis la berge), Seu Raimundo son grand-père, devant la maison bleue sur pilotis, et Cauã son petit frère, qui le
-  suit (pas de commande). Ils disparaissent à la maison bleue (`_doorstep`, on n'y entre pas encore). **Potager flottant**
+  suit (pas de commande). Tous trois dorment dans la maison bleue (13e maison d'habitant, `AmazonVillageSetup.BuildStiltHouse`, pièce
+  `HomeArt.Stilt` : fourneau et poêle à farine de manioc, fenêtre où saute un dauphin rose, boutures d'Iara, hamac et arc de Seu
+  Raimundo, dessins de colibris de Cauã, perroquet ; animés par `StiltFire` et `StiltSlow`). **Potager flottant**
   (`Story/FloatingGarden`, testé, gardé dans `VillagerMemory`) : chaque commande servie à Iara ou à Seu Raimundo le fait
   pousser d'une étape (radeau nu, manioc, piments, treille au fruit de la passion et pots de fleurs, papayer ; `World/GardenRaft` :
   plantes au vent, radeau qui flotte) ; fini, deux colibris le butinent le jour.

@@ -36,12 +36,24 @@ namespace FishAndChill.Editor
             bool aboard = id == "iara";
             Vector2 anchor = aboard ? Canoe : id == "raimundo" ? new Vector2(33.4f, 26.1f) : new Vector2(32.2f, 25.8f);
             villager.FindProperty("_anchor").vector2Value = At(anchor);
-            // La maison bleue sur pilotis, où l'on n'entre pas encore ; Iara laisse sa pirogue près du radeau.
-            villager.FindProperty("_doorstep").vector2Value = aboard ? At(Canoe + Vector2.left * 0.2f) : At(new Vector2(34.5f, 21.6f));
+            // Tous dorment dans la maison bleue (BuildStiltHouse) ; Iara laisse d'abord sa pirogue près du radeau.
+            villager.FindProperty("_doorstep").vector2Value = aboard ? At(Canoe + Vector2.left * 0.2f) : Vector2.zero;
             villager.FindProperty("_aboard").boolValue = aboard;
             villager.FindProperty("_focus").vector2Value = At(Raft + Vector2.up * 0.8f);
             villager.FindProperty("_whereabouts").stringValue = "au bord du fleuve Amazone";
             if (id == "caua") villager.FindProperty("_leaderOffset").vector2Value = new Vector2(-1.2f, -0.3f);
+        }
+
+        /// <summary>La maison bleue sur pilotis (la première de <see cref="AmazonPlan.Houses"/>) : 13e maison d'habitant, pièce au-dessus de la cabane en rondins.</summary>
+        public static void BuildStiltHouse(WorldMap map, PlayerMovement player, CameraFollow follow)
+        {
+            GameObject facade = GameObject.Find("Maison sur pilotis 1");   // l'ancienne façade, sans porte
+            if (facade != null) Object.DestroyImmediate(facade);
+            Vector2 interior = GameObject.Find("Maison d'habitant 12").GetComponent<VillagerHouseBuilding>().InteriorOrigin + Vector2.up * 14f;
+            Vector2Int cell = AmazonPlan.Build().Houses[0];
+            PixelArt.EnsureFolder(Folder);
+            Sprite sprite = Save("MaisonBleue", AmazonLandmarkArt.StiltHouse(0), AmazonLandmarkArt.HousePivot);
+            MapSetup.BuildVillagerHouse(12, map.RegionBounds(Region).min + cell + Vector2.right * 0.5f, interior, map, player, follow, HomeArt.Stilt, sprite, new Vector2(3.8f, 1.6f));
         }
 
         private static Sprite Save(string file, Color[,] pixels, Vector2 pivot) => PixelArt.Save($"{Folder}/{file}.png", pixels, VolumeCanvas.PixelsPerUnit, pivot);
@@ -87,6 +99,7 @@ namespace FishAndChill.Editor
         public static void InstallInOpenScene()
         {
             var player = Object.FindAnyObjectByType<PlayerMovement>();
+            BuildStiltHouse(Map, player, Object.FindAnyObjectByType<CameraFollow>());
             VillagerSetup.Place(Profiles(), null, Vector2.zero, Map, player, Object.FindAnyObjectByType<DayNightCycle>(),
                 Object.FindAnyObjectByType<WeatherSystem>(), Object.FindAnyObjectByType<PlayerProgress>());
             Install(player);
