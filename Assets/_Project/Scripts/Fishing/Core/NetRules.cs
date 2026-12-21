@@ -17,35 +17,35 @@ namespace FishAndChill.Fishing
     }
 
     /// <summary>
-    /// Règles de la pêche à l'épuisette (logique pure, testée), en pixels de la flaque (320×192) : l'épuisette suit la
-    /// souris avec du retard ; bougée vite près d'une bestiole, elle l'inquiète. Un coup d'épuisette éclabousse : une
-    /// bestiole déjà inquiète file, une calme sous le cercle est prise. Plus elle est rare, plus elle est grande et méfiante.
+    /// Règles de la pêche à l'épuisette, « Coince-la » (logique pure, testée), en pixels de la flaque (320×192) : le
+    /// filet suit le pointeur ; maintenir l'action le plonge sur une bête, et un cercle se remplit tant qu'elle reste
+    /// dessous. Elle se débat pour sortir, plus vite si elle est rare ; plongé, le filet est freiné par l'eau.
     /// </summary>
     public static class NetRules
     {
-        /// <summary>Coups d'épuisette par flaque (une seule prise : chaque raté compte).</summary>
+        /// <summary>Plongées par flaque (une seule prise : chaque raté compte).</summary>
         public const int Tries = 3;
 
         /// <summary>Bestioles dans la flaque à l'ouverture.</summary>
         public const int Critters = 5;
 
         /// <summary>Rayon du cercle de l'épuisette (pixels de la flaque).</summary>
-        public const float NetRadius = 14f;
+        public const float NetRadius = 18f;
 
-        /// <summary>Durée d'un coup d'épuisette (le cercle se referme).</summary>
-        public const float ScoopSeconds = 0.35f;
+        /// <summary>Vitesse de l'épuisette plongée (pixels par seconde) : l'eau la freine.</summary>
+        public const float DiveSpeed = 90f;
 
-        /// <summary>Vitesse de l'épuisette (pixels par seconde) au-delà de laquelle l'eau se trouble.</summary>
-        public const float CalmSpeed = 66f;
+        /// <summary>Durée maximale d'une plongée : au-delà, le pêcheur doit relever le filet.</summary>
+        public const float DiveSeconds = 3.2f;
 
-        /// <summary>Distance à laquelle une épuisette agitée inquiète.</summary>
-        public const float WarnDistance = 76f;
-
-        /// <summary>Distance de l'éclaboussure d'un coup d'épuisette.</summary>
+        /// <summary>Distance à laquelle une plongée effraie les autres bêtes.</summary>
         public const float SplashDistance = 44f;
 
-        /// <summary>Retard de l'épuisette dans l'eau : part du chemin vers la souris faite en une seconde.</summary>
-        public const float Drag = 8.4f;
+        /// <summary>Hors de l'eau, l'épuisette suit vite le pointeur (part du chemin faite en une seconde).</summary>
+        public const float Drag = 22f;
+
+        /// <summary>Vitesse à laquelle le cercle se vide quand la bête est sortie de dessous (par seconde).</summary>
+        public const float Drain = 1.5f;
 
         public static CritterBehaviour Behaviour(CreatureKind kind)
         {
@@ -70,36 +70,43 @@ namespace FishAndChill.Fishing
         /// <summary>Taille de la bestiole (1 = dessin de base) : de 0,8 pour une commune à 1,6 pour une légendaire.</summary>
         public static float Scale(Rarity rarity) => 0.8f + 0.2f * (int)rarity;
 
-        /// <summary>Méfiance : une rare s'inquiète plus vite qu'une commune.</summary>
-        public static float Sensitivity(Rarity rarity) => 1f + 0.25f * (int)rarity;
+        /// <summary>
+        /// Temps à la garder sous le filet : 0,8 s pour une commune, 2,2 s pour une légendaire ; celles qui s'enfouissent
+        /// s'accrochent au sable un peu plus longtemps.
+        /// </summary>
+        public static float HoldSeconds(Rarity rarity, CritterBehaviour behaviour) =>
+            (0.8f + 0.35f * (int)rarity) * (behaviour == CritterBehaviour.Burrow ? 1.3f : 1f);
 
         /// <summary>
-        /// Variation de l'inquiétude (0 = calme, 1 = elle réagit) pendant <paramref name="dt"/> : monte si l'épuisette va vite
-        /// et près, redescend doucement sinon. Celles qui s'enfouissent s'inquiètent moins vite.
+        /// Vitesse à laquelle elle se débat pour sortir du filet : les crabes filent, les coquillages traînent, les rares un
+        /// peu plus vite. Le premier quart de seconde, la surprise la retient.
         /// </summary>
-        public static float AlarmDelta(float netSpeed, float distance, float sensitivity, CritterBehaviour behaviour, float dt)
+        public static float StruggleSpeed(CritterBehaviour behaviour, Rarity rarity, float diveTime)
         {
-            float near = Mathf.Max(0f, 1f - distance / WarnDistance);
-            if (netSpeed <= CalmSpeed || near <= 0f)
+            float speed;
+            switch (behaviour)
             {
-                return -0.36f * dt;
+                case CritterBehaviour.Hide: speed = 62f; break;
+                case CritterBehaviour.Dart: speed = 70f; break;
+                case CritterBehaviour.Ink: speed = 55f; break;
+                default: speed = 28f; break;
             }
 
-            float rate = netSpeed / 120f * 3f * near * sensitivity * (behaviour == CritterBehaviour.Burrow ? 0.6f : 1f);
-            return rate * dt;
+            return speed * (1f + 0.1f * (int)rarity) * Mathf.Clamp01(diveTime * 4f);
         }
 
-        /// <summary>L'éclaboussure d'un coup d'épuisette : une bestiole déjà inquiète file, une calme sursaute un peu.</summary>
-        public static float SplashAlarm(float alarm, float distance)
+        /// <summary>Le cercle se remplit tant qu'elle est sous le filet, se vide sinon.</summary>
+        public static float Progress(float progress, bool under, float holdSeconds, float dt) =>
+            Mathf.Clamp01(under ? progress + dt / holdSeconds : progress - Drain * dt);
+
+        /// <summary>Sous le filet : son centre dans le cercle (un peu plus large pour une grosse bête).</summary>
+        public static bool Under(float distance, float scale) => distance < NetRadius + 3f * scale;
+
+        /// <summary>L'épuisette suit le pointeur : vite hors de l'eau, plafonnée à <see cref="DiveSpeed"/> une fois plongée.</summary>
+        public static Vector2 FollowPointer(Vector2 net, Vector2 pointer, bool diving, float dt)
         {
-            if (distance >= SplashDistance) return alarm;
-            return alarm > 0.5f ? 1f : alarm + 0.25f;
+            if (!diving) return net + (pointer - net) * (1f - Mathf.Exp(-Drag * dt));
+            return Vector2.MoveTowards(net, pointer, DiveSpeed * dt);
         }
-
-        /// <summary>Prise : sous le cercle quand il se referme, et pas en train de fuir.</summary>
-        public static bool Caught(float distance, float alarm, float scale) => distance < NetRadius + 3f * scale && alarm < 1f;
-
-        /// <summary>Le cercle suit la souris avec du retard (l'eau le freine).</summary>
-        public static Vector2 FollowPointer(Vector2 net, Vector2 pointer, float dt) => net + (pointer - net) * (1f - Mathf.Exp(-Drag * dt));
     }
 }

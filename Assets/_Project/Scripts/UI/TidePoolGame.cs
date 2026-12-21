@@ -12,8 +12,10 @@ namespace FishAndChill.UI
     /// <summary>
     /// Pêche à pied à l'épuisette. Face à un coin à bulles à portée, l'action (Espace, clic, A) sort l'épuisette au lieu de
     /// lancer : la flaque s'ouvre en grand, vue de dessus, avec quelques bestioles de la zone (une seule forme, plus grande
-    /// quand elle est rare). L'épuisette suit la souris (ou le stick, ZQSD) avec le retard de l'eau ; bougée vite, elle
-    /// inquiète les bêtes proches. Un coup (clic, Espace, A) attrape la bête calme la plus proche sous le cercle (<see cref="NetRules"/>), puis vient la remontée : des anneaux se resserrent sur elle (<see cref="RingQte"/>). Une seule prise par flaque.
+    /// quand elle est rare). L'épuisette suit la souris (ou le stick, ZQSD) ; un contour blanc montre la bête
+    /// visée. « Coince-la » : maintenir l'action (clic, Espace, A) plonge le filet, et un cercle se remplit autour de la bête
+    /// tant qu'elle reste dessous ; elle se débat pour sortir, le filet est lent dans l'eau (<see cref="NetRules"/>). Trois
+    /// plongées, une seule prise par flaque.
     /// Chaque bête réagit selon sa nature : se cacher sous un rocher, filer, s'enfouir, ou lâcher de l'encre. Les prises
     /// sont montrées sur une carte (<see cref="CatchCard.ShowCritter"/>), notées dans le journal (<see cref="CatchLog"/>) et vont dans le sac, pour la Dr Hina Teva (<see cref="CritterStudy"/>). Échap ou B pour revenir.
     /// </summary>
@@ -65,7 +67,6 @@ namespace FishAndChill.UI
             public Vector2 Velocity;
             public Vector2 Target;
             public float Scale;
-            public float Sensitivity;
             public float Alarm;
             public float Hidden;
             public bool Running;
@@ -88,9 +89,6 @@ namespace FishAndChill.UI
         private Sprite _inkSprite;
         private Vector2 _netPos;
         private Vector2 _netTarget;
-        private Vector2 _lastNet;
-        private float _netSpeed;
-        private float _scoop = -1f;
         private int _triesLeft;
         private int _caught;
         private Vector2 _spotCenter;
@@ -153,16 +151,19 @@ namespace FishAndChill.UI
             return true;
         }
 
-        // Remontée de l'épuisette : une bête dans le filet, des anneaux qui se resserrent sur elle (RingQte).
-        private RingQte _qte;
-        private Critter _hooked;
+        // « Coince-la » : on maintient l'action pour plonger le filet sur une bête ; le cercle se remplit tant qu'elle
+        // reste dessous (NetRules).
+        private bool _diving;
+        private float _diveTime;
+        private Critter _target;
+        private float _hold;
+        private bool _inked;
         private bool _won;
         private CatchCard _card;
         private float _cardAge;
 
-        /// <summary>Le temps de voir la carte : un appui en trop sur le dernier anneau ne la ferme pas.</summary>
+        /// <summary>Le temps de voir la carte : un appui encore tenu au moment de la prise ne la ferme pas.</summary>
         private const float CardDelay = 0.5f;
-        private float _flash;
         private float _endTimer;
 
         /// <summary>Temps pour lire le résultat avant que la flaque se ferme toute seule.</summary>
@@ -171,16 +172,16 @@ namespace FishAndChill.UI
         private Image _ringTarget;
         private Sprite _ringSprite;
 
-        /// <summary>Rayon de la bête pour les anneaux (pixels de la flaque, à l'échelle 1).</summary>
-        private const float CritterRadius = 11f;
+        /// <summary>Rayon de la bête pour son contour et le cercle qui se remplit (pixels de la flaque, à l'échelle 1).</summary>
+        private const float CritterRadius = 13f;
 
-        /// <summary>La flaque est-elle ouverte ?</summary>
         /// <summary>L'épuisette plonge dans la flaque (pour le son).</summary>
         public event System.Action Scooped;
 
         /// <summary>Une bête attrapée part dans le sac (pour le son).</summary>
         public event System.Action CritterBagged;
 
+        /// <summary>La flaque est-elle ouverte ?</summary>
         public bool IsOpen => _window != null && _window.activeSelf;
 
         private void Start()
@@ -240,20 +241,20 @@ namespace FishAndChill.UI
             _player.Locked = true;
             _triesLeft = NetRules.Tries;
             _caught = 0;
-            _scoop = -1f;
-            _qte = null;
-            _hooked = null;
+            _diving = false;
+            _target = null;
+            _hold = 0f;
             _won = false;
             _endTimer = 0f;
             _ring.enabled = _ringTarget.enabled = false;
-            _netPos = _netTarget = _lastNet = new Vector2(PoolWidth * 0.5f, PoolHeight * 0.5f);
+            _netPos = _netTarget = new Vector2(PoolWidth * 0.5f, PoolHeight * 0.5f);
             _lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
             foreach (Critter c in _critters) Destroy(c.Image.gameObject);
             _critters.Clear();
             foreach (var ink in _inks) Destroy(ink.image.gameObject);
             _inks.Clear();
             SpawnCritters();
-            Say("Approche doucement, puis donne un coup d'épuisette.");
+            Say("Vise une bête, puis maintiens Clic ou Espace : garde-la sous le filet !");
             RefreshTries();
         }
 
@@ -325,7 +326,6 @@ namespace FishAndChill.UI
                     Species = species,
                     Behaviour = NetRules.Behaviour(species.Kind),
                     Scale = NetRules.Scale(species.Rarity),
-                    Sensitivity = NetRules.Sensitivity(species.Rarity),
                     Position = RandomSpot(),
                     Wander = (float)_random.NextDouble() * 3f,
                 };
@@ -377,50 +377,39 @@ namespace FishAndChill.UI
             }
 
             MoveTarget(dt);
-            _netPos = NetRules.FollowPointer(_netPos, _netTarget, dt);
-            float speed = dt > 0f ? Vector2.Distance(_netPos, _lastNet) / dt : 0f;
-            _netSpeed = Mathf.Lerp(_netSpeed, speed, 0.2f);
-            _lastNet = _netPos;
+            _netPos = NetRules.FollowPointer(_netPos, _netTarget, _diving, dt);
 
             bool justOpened = Time.frameCount == _openedFrame;   // l'appui qui a ouvert la flaque ne compte pas
-            bool scoopPressed = !justOpened && ((Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            bool pressed = !justOpened && ((Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
                 || (k != null && k.spaceKey.wasPressedThisFrame) || (g != null && g.buttonSouth.wasPressedThisFrame));
-            if (_qte != null)
-            {
-                // Remontée : l'épuisette reste sur la bête, les anneaux se resserrent.
-                foreach (Critter c in _critters)
-                {
-                    if (c != _hooked) UpdateCritter(c, dt);
-                }
-
-                UpdateInks(dt);
-                DrawNet();
-                UpdateQte(dt, scoopPressed);   // après l'épuisette : les anneaux passent devant
-                return;
-            }
+            bool held = (Mouse.current != null && Mouse.current.leftButton.isPressed)
+                || (k != null && k.spaceKey.isPressed) || (g != null && g.buttonSouth.isPressed);
 
             bool finished = Finished;
-            if (finished && _scoop < 0f) _endTimer += dt;   // fin : la flaque se ferme toute seule après un moment
-            if ((scoopPressed || _endTimer >= EndDelay) && finished && _scoop < 0f)
+            if (finished && !_diving) _endTimer += dt;   // fin : la flaque se ferme toute seule après un moment
+            if ((pressed || _endTimer >= EndDelay) && finished && !_diving)
             {
                 Close();
                 return;
             }
 
-            if (scoopPressed && _scoop < 0f && !finished)
+            if (pressed && !_diving && !finished) StartDive();
+            if (_diving)
             {
-                StartScoop();
+                _diveTime += dt;
+                if (!held || _diveTime >= NetRules.DiveSeconds) EndDive();
             }
 
-            if (_scoop >= 0f)
+            foreach (Critter c in _critters)
             {
-                _scoop += dt;
-                if (_scoop >= NetRules.ScoopSeconds) FinishScoop();
+                if (_diving && c == _target) Struggle(c, dt);
+                else UpdateCritter(c, dt);
             }
 
-            foreach (Critter c in _critters) UpdateCritter(c, dt);
+            if (_diving) UpdateHold(dt);
             UpdateInks(dt);
             DrawNet();
+            DrawRings();
         }
 
         /// <summary>La carte de la bête ramassée : Espace, clic, A (ou Échap, B) referme la flaque.</summary>
@@ -466,122 +455,153 @@ namespace FishAndChill.UI
             _netTarget = new Vector2(Mathf.Clamp(_netTarget.x, 0f, PoolWidth), Mathf.Clamp(_netTarget.y, 0f, PoolHeight));
         }
 
-        private void StartScoop()
+        /// <summary>Le filet plonge : la bête la plus proche sous le cercle est visée, les autres proches s'effraient.</summary>
+        private void StartDive()
         {
             _triesLeft--;
             Scooped?.Invoke();
-            _scoop = 0f;
+            _diving = true;
+            _diveTime = 0f;
+            _hold = 0f;
+            _inked = false;
+            _target = Aimed();
             foreach (Critter c in _critters)
             {
-                if (c.Caught || c.Hidden > 0f) continue;
-                c.Alarm = NetRules.SplashAlarm(c.Alarm, Vector2.Distance(c.Position, _netPos));
+                if (c == _target || c.Caught || c.Hidden > 0f) continue;
+                if (Vector2.Distance(c.Position, _netPos) < NetRules.SplashDistance) React(c);
             }
 
             RefreshTries();
+            Say(_target != null ? "Garde-la sous le filet !" : "Rien sous le filet… vise une bête.");
         }
 
-        /// <summary>La flaque est finie : une bête prise, ou plus de coups.</summary>
-        private bool Finished => _won || _triesLeft <= 0;
-
-        private string EndLine => "\nPlus de coups : la bête a gagné cette fois.";
-
-        /// <summary>Le cercle se referme : une seule bête au plus, la plus proche ; sa remontée commence.</summary>
-        private void FinishScoop()
+        /// <summary>La bête visible la plus proche sous le cercle du filet, ou aucune.</summary>
+        private Critter Aimed()
         {
-            _scoop = -1f;
             Critter best = null;
             float bestDistance = float.MaxValue;
             foreach (Critter c in _critters)
             {
+                if (c.Caught || c.Hidden > 0f) continue;
                 float d = Vector2.Distance(c.Position, _netPos);
-                if (c.Caught || c.Hidden > 0f || !NetRules.Caught(d, c.Alarm, c.Scale) || d >= bestDistance) continue;
+                if (!NetRules.Under(d, c.Scale) || d >= bestDistance) continue;
                 best = c;
                 bestDistance = d;
             }
 
-            if (best == null)
-            {
-                Say("Raté… l'eau s'est troublée." + (Finished ? EndLine : string.Empty));
-                return;
-            }
-
-            _hooked = best;
-            _netPos = _netTarget = best.Position;
-            _qte = new RingQte(best.Species.Rarity, best.Behaviour, _random);
-            _flash = 0f;
-            Say(QteLine());
+            return best;
         }
 
-        private string QteLine() =>
-            $"Elle se débat ! Clic ou Espace quand l'anneau touche la bête.   Anneau {_qte.Ring} / {_qte.Rings}";
-
-        /// <summary>Remontée de l'épuisette : un appui par anneau ; toutes réussies, la bête est prise et la flaque finie.</summary>
-        private void UpdateQte(float dt, bool pressed)
+        /// <summary>Le filet est relevé (bouton lâché ou souffle à bout) sans que le cercle soit plein : elle file.</summary>
+        private void EndDive()
         {
-            if (pressed)
+            _diving = false;
+            Critter c = _target;
+            _target = null;
+            _hold = 0f;
+            if (c != null && !c.Caught)
             {
-                RingResult result = _qte.Press();
-                if (result != RingResult.None) _flash = 0.3f;
+                c.Alarm = 1.2f;
+                React(c);
+                Say("Elle s'est échappée !" + (Finished ? EndLine : $"   Encore {_triesLeft} plongée{(_triesLeft > 1 ? "s" : string.Empty)}."));
+            }
+            else if (!_won)
+            {
+                Say(Finished ? "Plus de plongées : les bêtes ont gagné cette fois." : "Vise une bête, puis maintiens Clic ou Espace.");
+            }
+        }
+
+        /// <summary>La flaque est finie : une bête prise, ou plus de plongées.</summary>
+        private bool Finished => _won || _triesLeft <= 0;
+
+        private string EndLine => "\nPlus de plongées : la bête a gagné cette fois.";
+
+        /// <summary>
+        /// Sous le filet, elle se débat pour sortir : elle fuit le centre du cercle, chaque famille à sa façon (le crabe
+        /// louvoie, la lamproie file par à-coups, le céphalopode lâche son encre à mi-chemin).
+        /// </summary>
+        private void Struggle(Critter c, float dt)
+        {
+            Vector2 away = c.Position - _netPos;
+            if (away.sqrMagnitude < 0.01f) away = new Vector2(Range(-1f, 1f), Range(-1f, 1f));
+            away.Normalize();
+            float speed = NetRules.StruggleSpeed(c.Behaviour, c.Species.Rarity, _diveTime);
+            switch (c.Behaviour)
+            {
+                case CritterBehaviour.Hide:
+                    float sway = Mathf.Sin(_diveTime * 6f + c.Wander) * 0.8f;
+                    away = (away + new Vector2(-away.y, away.x) * sway).normalized;
+                    break;
+                case CritterBehaviour.Dart:
+                    speed *= Mathf.Repeat(_diveTime, 0.45f) < 0.15f ? 2.6f : 0.25f;
+                    break;
+                case CritterBehaviour.Ink:
+                    if (!_inked && _hold > 0.5f)
+                    {
+                        _inked = true;
+                        AddInk(c.Position, c.Scale);
+                        c.Position += away * 18f;
+                    }
+
+                    break;
             }
 
-            int missesBefore = _qte.Misses;
-            _qte.Tick(dt);
-            if (_qte.Misses > missesBefore) _flash = 0.3f;   // anneau passé sans appui
-            _flash = Mathf.Max(0f, _flash - dt);
-            DrawRings();
+            c.Position += away * speed * dt;
+            c.Position = new Vector2(Mathf.Clamp(c.Position.x, 10f, PoolWidth - 10f), Mathf.Clamp(c.Position.y, 10f, PoolHeight - 10f));
+            c.Image.rectTransform.anchoredPosition = c.Position * Zoom;
+            c.Anim += dt * 14f;
+            if (_critter.Length >= 3) c.Image.sprite = _critter[1 + (int)c.Anim % 2];
+            c.Image.color = Color.white;
+        }
 
-            if (!_qte.Done)
+        /// <summary>Le cercle se remplit tant qu'elle reste dessous ; plein, elle est prise. Sans cible, la première qui passe dessous.</summary>
+        private void UpdateHold(float dt)
+        {
+            if (_target == null)
             {
-                if (_flash <= 0f) Say(QteLine());
-                else Say(_qte.LastResult == RingResult.Hit ? "Bien !   Anneau suivant…" : "Raté ! Elle gigote de plus belle…");
+                _target = Aimed();
+                if (_target != null) Say("Garde-la sous le filet !");
                 return;
             }
 
-            Critter c = _hooked;
-            bool success = _qte.Success;
-            _qte = null;
-            _hooked = null;
+            bool under = NetRules.Under(Vector2.Distance(_target.Position, _netPos), _target.Scale);
+            _hold = NetRules.Progress(_hold, under, NetRules.HoldSeconds(_target.Species.Rarity, _target.Behaviour), dt);
+            if (_hold >= 1f) Land(_target);
+        }
+
+        /// <summary>Le cercle est plein : la bête est dans le filet, puis dans le sac.</summary>
+        private void Land(Critter c)
+        {
+            _diving = false;
             _ring.enabled = _ringTarget.enabled = false;
-            if (success)
+            _target = null;
+            _hold = 0f;
+            c.Caught = true;
+            c.Image.gameObject.SetActive(false);
+            CritterBagged?.Invoke();
+            _caught++;
+            _won = true;
+            bool first = !_fishing.CatchLog.IsDiscovered(c.Species.Id);
+            if (first && _caveZone != null && c.Species.Id == CaveRules.LastId) _chiyoAppears = true;   // la méduse immortelle : Chiyo arrive
+            Vector2 range = c.Species.SizeRangeCm;
+            float size = Mathf.Lerp(range.x, range.y, (float)_random.NextDouble());
+            float beaten = _fishing.CatchLog.WouldBeRecord(c.Species.Id, size) ? _fishing.CatchLog.BestSizeOf(c.Species.Id) : 0f;
+            _fishing.CatchLog.Register(c.Species.Id, size);
+            string pearl = FindPearl();
+            CountZone(out int found, out int total);
+            var caught = new CritterCatch(new CaughtFish(c.Species, size), first, beaten, found, total, pearl,
+                _progress != null && _progress.Critters.IsStudied(c.Species.Id));
+            if (_progress != null && !_progress.Bag.TryAdd(caught.Critter))
             {
-                c.Caught = true;
-                c.Image.gameObject.SetActive(false);
-                CritterBagged?.Invoke();
-                _caught++;
-                _won = true;
-                bool first = !_fishing.CatchLog.IsDiscovered(c.Species.Id);
-                if (first && _caveZone != null && c.Species.Id == CaveRules.LastId) _chiyoAppears = true;   // la méduse immortelle : Chiyo arrive
-                Vector2 range = c.Species.SizeRangeCm;
-                float size = Mathf.Lerp(range.x, range.y, (float)_random.NextDouble());
-                float beaten = _fishing.CatchLog.WouldBeRecord(c.Species.Id, size) ? _fishing.CatchLog.BestSizeOf(c.Species.Id) : 0f;
-                _fishing.CatchLog.Register(c.Species.Id, size);
-                string pearl = FindPearl();
-                CountZone(out int found, out int total);
-                var caught = new CritterCatch(new CaughtFish(c.Species, size), first, beaten, found, total, pearl,
-                    _progress != null && _progress.Critters.IsStudied(c.Species.Id));
-                if (_progress != null && !_progress.Bag.TryAdd(caught.Critter))
-                {
-                    // Sac plein : la flaque se ferme et on choisit quoi relâcher, comme pour un poisson.
-                    _fishing.OfferCritter(caught);
-                    Close();
-                    return;
-                }
-
-                Say(_caveZone != null ? "La flaque se calme jusqu'à demain." : "Les bulles se dispersent.");
-                _cardAge = 0f;
-                _card.ShowCritter(caught, false, _progress != null ? _progress.Bag.Count : 0, _progress != null ? _progress.Bag.Capacity : 0);
+                // Sac plein : la flaque se ferme et on choisit quoi relâcher, comme pour un poisson.
+                _fishing.OfferCritter(caught);
+                Close();
                 return;
             }
 
-            // Ratée : elle s'échappe en panique et toute la flaque s'inquiète.
-            c.Alarm = 1.2f;
-            React(c);
-            foreach (Critter other in _critters)
-            {
-                if (other != c && !other.Caught) other.Alarm = Mathf.Min(1.2f, other.Alarm + 0.5f);
-            }
-
-            Say("Elle s'est échappée du filet !" + (Finished ? EndLine : $"   Encore {_triesLeft} coup{(_triesLeft > 1 ? "s" : string.Empty)}."));
+            Say(_caveZone != null ? "La flaque se calme jusqu'à demain." : "Les bulles se dispersent.");
+            _cardAge = 0f;
+            _card.ShowCritter(caught, false, _progress != null ? _progress.Bag.Count : 0, _progress != null ? _progress.Bag.Capacity : 0);
         }
 
         /// <summary>Bestioles de la zone déjà au carnet, et combien il y en a.</summary>
@@ -614,22 +634,30 @@ namespace FishAndChill.UI
             return PearlLore.NameOf(zone.Id);
         }
 
-        /// <summary>L'anneau qui se resserre et le contour de la bête : doré quand il la touche, vert ou rouge au verdict.</summary>
+        /// <summary>
+        /// Hors de l'eau, le contour blanc montre la bête visée ; plongé, le cercle se remplit autour d'elle (jaune, puis
+        /// vert près de la prise).
+        /// </summary>
         private void DrawRings()
         {
-            float radius = CritterRadius * _hooked.Scale * Zoom;
-            Vector2 at = _hooked.Position * Zoom;
+            Critter c = _diving ? _target : Aimed();
+            if (c == null || _card.IsVisible || (Finished && !_diving))
+            {
+                _ring.enabled = _ringTarget.enabled = false;
+                return;
+            }
+
+            float radius = CritterRadius * c.Scale * Zoom;
+            Vector2 at = c.Position * Zoom;
             _ringTarget.enabled = true;
             _ringTarget.rectTransform.anchoredPosition = at;
             _ringTarget.rectTransform.sizeDelta = Vector2.one * radius * 2f;
-            _ringTarget.color = new Color(1f, 1f, 1f, 0.45f);
-
-            Color flash = _qte.LastResult == RingResult.Hit ? new Color(0.45f, 1f, 0.45f) : new Color(1f, 0.35f, 0.3f);
-            _ring.enabled = _qte.Visible || _flash > 0f;
+            _ringTarget.color = _diving ? new Color(0.1f, 0.12f, 0.18f, 0.6f) : new Color(1f, 1f, 1f, 0.8f);
+            _ring.enabled = _diving;
             _ring.rectTransform.anchoredPosition = at;
-            _ring.rectTransform.sizeDelta = Vector2.one * radius * 2f * (_flash > 0f && _qte.Waiting ? 1f : _qte.Radius);
-            _ring.color = _flash > 0f && _qte.Waiting ? flash : _qte.OnTarget ? new Color(1f, 0.86f, 0.3f) : Color.white;
-            _hooked.Image.transform.SetAsLastSibling();   // la bête devant l'épuisette, les anneaux devant elle
+            _ring.rectTransform.sizeDelta = Vector2.one * radius * 2f;
+            _ring.fillAmount = _hold;
+            _ring.color = _hold > 0.7f ? new Color(0.5f, 1f, 0.6f) : new Color(1f, 0.88f, 0.45f);
             _ringTarget.transform.SetAsLastSibling();
             _ring.transform.SetAsLastSibling();
         }
@@ -653,8 +681,7 @@ namespace FishAndChill.UI
                 return;
             }
 
-            float distance = Vector2.Distance(c.Position, _netPos);
-            c.Alarm = Mathf.Clamp(c.Alarm + NetRules.AlarmDelta(_netSpeed, distance, c.Sensitivity, c.Behaviour, dt), 0f, 1.2f);
+            if (c.Alarm < 1f) c.Alarm = Mathf.Max(0f, c.Alarm - 0.36f * dt);   // seules les plongées effraient
             bool moving = false;
             if (c.Alarm >= 1f && !c.Running)
             {
@@ -777,16 +804,16 @@ namespace FishAndChill.UI
 
         private void DrawNet()
         {
-            float squeeze = _scoop >= 0f ? 1f - _scoop / NetRules.ScoopSeconds * 0.4f : 1f;
+            float squeeze = _diving ? 0.9f : 1f;   // plongé, le cerceau s'enfonce un peu
             _netRect.anchoredPosition = _netPos * Zoom;
             _netRect.localScale = Vector3.one * squeeze;
-            _netImage.color = new Color(1f, 1f, 1f, _qte != null ? 0.3f : 1f);   // pendant la remontée, on voit la bête à travers
+            _netImage.color = _diving ? new Color(0.75f, 0.85f, 0.95f, 0.8f) : Color.white;   // sous l'eau : plus terne, on voit la bête
             _netRect.SetAsLastSibling();
         }
 
         private void Say(string text) => _message.text = text;
 
-        private void RefreshTries() => _tries.text = $"Coups : {_triesLeft}";
+        private void RefreshTries() => _tries.text = $"Plongées : {_triesLeft}";
 
         // ---------- Construction ----------
 
@@ -838,15 +865,19 @@ namespace FishAndChill.UI
             _message.horizontalOverflow = HorizontalWrapMode.Wrap;
             UiFactory.Place(_message.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(60f, 90f), new Vector2(-320f, 64f));
             Text help = UiFactory.Label(window.rectTransform, "Aide", 22, TextAnchor.MiddleRight, new Color(0.66f, 0.72f, 0.78f));
-            help.text = $"Souris ou {KeyNames.Move} : bouger   •   Clic ou Espace : coup   •   Échap : revenir";
+            help.text = $"Souris ou {KeyNames.Move} : bouger   •   Clic ou Espace (maintenus) : plonger   •   Échap : revenir";
             UiFactory.Place(help.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0f, 38f), new Vector2(-80f, 30f));
 
             _inkSprite = MakeInk();
 
-            // Les anneaux de la remontée : le contour de la bête, et celui qui se resserre.
+            // Le contour de la bête visée, et le cercle qui se remplit pendant la plongée.
             _ringSprite = MakeRing();
             _ringTarget = RingImage("Contour de la bête");
-            _ring = RingImage("Anneau qui se resserre");
+            _ring = RingImage("Cercle qui se remplit");
+            _ring.type = Image.Type.Filled;
+            _ring.fillMethod = Image.FillMethod.Radial360;
+            _ring.fillOrigin = (int)Image.Origin360.Top;
+            _ring.fillClockwise = true;
             _card = new CatchCard(root, _skin);   // par-dessus la flaque
         }
 
@@ -861,7 +892,7 @@ namespace FishAndChill.UI
             return ring;
         }
 
-        /// <summary>Anneau pixel art (64×64, trait de 3 px, bord sombre à l'extérieur pour se voir sur l'eau claire).</summary>
+        /// <summary>Anneau pixel art (64×64, trait de 5 px, bord sombre à l'extérieur pour se voir sur l'eau claire).</summary>
         private static Sprite MakeRing()
         {
             const int size = 64;
@@ -871,7 +902,7 @@ namespace FishAndChill.UI
             {
                 float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(32f, 32f));
                 Color c = new Color(0f, 0f, 0f, 0f);
-                if (d >= 28f && d < 31f) c = Color.white;
+                if (d >= 26f && d < 31f) c = Color.white;
                 else if (d >= 31f && d < 32f) c = new Color(0.1f, 0.12f, 0.18f, 0.8f);
                 tex.SetPixel(x, y, c);
             }

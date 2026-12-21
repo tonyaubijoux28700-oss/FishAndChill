@@ -157,15 +157,16 @@
   scène ouverte ; règles pures testées `Fishing/Core/NetRules`) : face à un coin à bulles à moins de 4,8 cases, invite
   « Espace : sortir l'épuisette » ; l'action ouvre la flaque au lieu de lancer (`FishingController.BeforeCast`).
   Flaque 320×192 affichée ×4 (fenêtre de presque tout l'écran), 5 bestioles tirées dans `FishingZone.NetSpecies` (fréquences, heure), plus grandes et plus
-  méfiantes quand elles sont rares (`NetRules.Scale` / `Sensitivity`). L'épuisette suit la souris, le stick ou ZQSD avec
-  le retard de l'eau ; bougée vite près d'une bête, elle l'inquiète. **Une seule prise par flaque**, 3 coups (clic, Espace,
-  A) : l'éclaboussure fait fuir les bêtes déjà inquiètes ; la bête calme la plus proche sous le cercle est dans le filet
-  et la **remontée** commence (`Fishing/Core/RingQte`, testé) : des anneaux se resserrent un par un sur elle, il faut
-  appuyer quand l'anneau touche son contour (doré à ce moment). Commune 1 anneau, peu commune et rare 2, épique et
-  légendaire 3 ; plus rare = anneaux un peu plus rapides et marge plus fine ; deux ratés permis pour commune et peu commune,
-  un au-delà ; un anneau qui passe la bête compte raté. Rythme par famille : crabes et crustacés serrent en hésitant (sans à-coups),
-  crevettes, poissons et vers changent de vitesse à chaque anneau, l'encre des céphalopodes cache l'anneau au milieu de
-  sa course, coquillages et oursins lents mais marge étroite. Pendant la remontée l'épuisette devient transparente. Sans prise, la flaque se ferme toute seule 2,5 s après la fin (un clic la ferme tout de suite). Dessin du filet (`TidePoolArt.Landing`, 60×60 dans l'eau, 32×32 en icône) : cerceau en D au bord droit devant comme un haveneau, poche à mailles en losange qui se resserrent vers le fond, fourche, long manche en bambou.
+  plus dures à garder quand elles sont rares (`NetRules.Scale`). **« Coince-la »** (choisi le 21 décembre 2026 sur trois prototypes
+  jouables, à la place du coup d'épuisette et des anneaux de remontée) : l'épuisette suit vite la souris, le stick ou ZQSD,
+  et un contour blanc montre la bête visée. **Maintenir** l'action (clic, Espace, A) plonge le filet : un cercle se remplit
+  autour de la bête tant qu'elle reste dessous (`NetRules.Progress`, `HoldSeconds` : 0,8 s pour une commune à 2,2 s pour une
+  légendaire, x1,3 pour celles qui s'enfouissent ; il se vide hors du filet). Elle se débat pour sortir
+  (`TidePoolGame.Struggle`, `NetRules.StruggleSpeed`) : crabes et crustacés louvoient, la lamproie et les vers filent par
+  à-coups, le céphalopode lâche son encre à mi-cercle et saute plus loin, coquillages et oursins traînent ; plus rare = plus
+  vite. Plongé, le filet est freiné (`NetRules.DiveSpeed`, 90 px/s) : il faut la suivre. Lâcher l'action ou dépasser
+  3,2 s relève le filet : elle file se cacher. La plongée effraie les autres bêtes proches (rocher, encre, sable).
+  **3 plongées, une seule prise par flaque.** Sans prise, la flaque se ferme toute seule 2,5 s après la fin (un clic la ferme tout de suite). Dessin du filet (`TidePoolArt.Landing`, 60×60 dans l'eau, 32×32 en icône) : cerceau en D au bord droit devant comme un haveneau, poche à mailles en losange qui se resserrent vers le fond, fourche, long manche en bambou.
   Réussie : une **carte de prise** s'ouvre (`CatchCard.ShowCritter`, la même que pour les poissons : photo et tampon pour une nouvelle
   espèce, record), avec taille (au dixième sous 10 cm), rareté, famille et le nombre de bestioles de la zone au carnet, ou la perle
   trouvée ; Espace, clic ou A ferme la flaque ; la bête est dans le sac. La bête est notée, le coin à bulles se disperse (`FishingSpots.Deplete`) ; ratée : elle s'échappe et la
