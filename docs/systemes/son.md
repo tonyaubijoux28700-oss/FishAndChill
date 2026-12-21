@@ -10,6 +10,9 @@ Provenance et licences : `Assets/_Project/Audio/LICENCES.md` (à compléter pour
   régénération de carte). Remplacer un son : même nom de fichier dans `Audio/`. Nouvelle zone : sa ligne `ZoneAmbience`.
 - **Pêche** : fil au lancer et moulinet pendant le combat (même boucle), plouf, titillement, touche, coup réussi ou raté,
   prise, prise rare (nouvelle espèce, record, bouteille, fragment, oeuf, trésor, légende), poisson perdu.
+- **Épuisette et cartes** : plouf de l'épuisette qui plonge dans la flaque et bruit de sacoche quand une bête part dans
+  le sac (`TidePoolGame.Scooped` / `CritterBagged`) ; à la boutique de cartes, booster déchiré, cartes posées, carte
+  retournée (`CardShopMenu.PackTorn` / `CardsDealt` / `CardFlipped`). Le `SoundDirector` trouve ces deux écrans tout seul.
 - **Pas** tous les 1,45 case, selon le sol (`Ground`) : sable, herbe, neige (Banquise), pierre (pavés, grotte,
   laboratoire, aquarium, phare), bois (pontons, maisons). Pas sourds et discrets : `Doux` (sol mou) et `Net` (sol dur) ;
   une première série plus aiguë (froissement) a été refusée. La pluie doit rester basse (trop forte au premier essai).

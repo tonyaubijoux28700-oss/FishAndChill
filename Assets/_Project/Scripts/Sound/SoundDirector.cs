@@ -42,6 +42,8 @@ namespace FishAndChill.Sound
         private readonly AudioSource[] _bubbles = new AudioSource[2];
         private AudioSource _music;
         private PlayerAnimator _animator;
+        private TidePoolGame _tidePool;
+        private CardShopMenu _cardShop;
 
         private int _voice;
         private int _wave;
@@ -87,6 +89,8 @@ namespace FishAndChill.Sound
                 _bubbles[i].pitch = i == 0 ? 1f : 0.86f;
             }
             _music = NewSource(_bank != null ? _bank.Music : null, false);
+            _tidePool = FindAnyObjectByType<TidePoolGame>(FindObjectsInactive.Include);
+            _cardShop = FindAnyObjectByType<CardShopMenu>(FindObjectsInactive.Include);
             for (int i = 0; i < _lastVariant.Length; i++) _lastVariant[i] = -1;
             if (_player != null)
             {
@@ -108,6 +112,19 @@ namespace FishAndChill.Sound
 
         private void OnEnable()
         {
+            if (_tidePool != null)
+            {
+                _tidePool.Scooped += OnScoop;
+                _tidePool.CritterBagged += OnBagged;
+            }
+
+            if (_cardShop != null)
+            {
+                _cardShop.PackTorn += OnPackTorn;
+                _cardShop.CardsDealt += OnCardsDealt;
+                _cardShop.CardFlipped += OnCardFlipped;
+            }
+
             if (_fishing == null) return;
             _fishing.StateChanged += OnFishingState;
             _fishing.QtePressed += OnQte;
@@ -124,6 +141,19 @@ namespace FishAndChill.Sound
 
         private void OnDisable()
         {
+            if (_tidePool != null)
+            {
+                _tidePool.Scooped -= OnScoop;
+                _tidePool.CritterBagged -= OnBagged;
+            }
+
+            if (_cardShop != null)
+            {
+                _cardShop.PackTorn -= OnPackTorn;
+                _cardShop.CardsDealt -= OnCardsDealt;
+                _cardShop.CardFlipped -= OnCardFlipped;
+            }
+
             if (_fishing == null) return;
             _fishing.StateChanged -= OnFishingState;
             _fishing.QtePressed -= OnQte;
@@ -180,6 +210,16 @@ namespace FishAndChill.Sound
         }
 
         private void OnNibble(int count) => Play(SoundId.Nibble);
+
+        private void OnScoop() => Play(SoundId.NetDip);
+
+        private void OnBagged() => Play(SoundId.NetBag);
+
+        private void OnPackTorn() => Play(SoundId.PackOpen);
+
+        private void OnCardsDealt() => Play(SoundId.CardDeal);
+
+        private void OnCardFlipped() => Play(SoundId.CardFlip);
         private void OnFish(CaughtFish fish, bool isNew, bool bagFull) => Reward(isNew || _fishing.LastBeatenRecord > 0f);
         private void OnBottle(string text, int coins) => Reward(true);
         private void OnFragment(LegendFish legend, int count) => Reward(true);

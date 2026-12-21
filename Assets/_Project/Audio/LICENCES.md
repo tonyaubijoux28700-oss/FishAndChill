@@ -21,3 +21,6 @@ Ajoutés le 21 décembre 2026, tous en **CC0** sur OpenGameArt :
 | `Ambiance/Grotte` | Loopable Dungeon Ambience (JaggedStone) : https://opengameart.org/content/loopable-dungeon-ambience |
 | `Ambiance/Oiseaux` | Ambient Bird Sounds (isaiah658) : https://opengameart.org/content/ambient-bird-sounds |
 | `Ambiance/Bulles1`, `Bulles2` | Bubble Sound Effects (BMacZero, bubbles-loop1-amp et loop2-amp) : https://opengameart.org/content/bubble-sound-effects |
+| `Objets/Epuisette1`, `Epuisette2` | Water Splash and sand footsteps (Peludo, splash1 et splash2) : https://opengameart.org/content/water-splash-and-sand-footsteps |
+| `Objets/Sac1`, `Sac2` | 50 RPG sound effects (Kenney, handleSmallLeather 1 et 2) : https://opengameart.org/content/50-rpg-sound-effects |
+| `Objets/PaquetOuvre*`, `CartePose`, `CarteRetourne*` | 54 Casino sound effects (Kenney, cards-pack-open, card-place-1, card-slide 1 à 3) : https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips |

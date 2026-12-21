@@ -102,6 +102,11 @@ namespace FishAndChill.UI
 
         public bool IsOpen => _phase != Phase.Closed;
 
+        /// <summary>Le booster est déchiré, les cartes sont posées, une carte se retourne (pour le son).</summary>
+        public event System.Action PackTorn;
+        public event System.Action CardsDealt;
+        public event System.Action CardFlipped;
+
         private CardCatalog Catalog => _progress != null ? _progress.CardCatalog : null;
 
         private void Start() => BuildUi();
@@ -252,6 +257,8 @@ namespace FishAndChill.UI
         {
             _phase = phase;
             _time = 0f;
+            if (phase == Phase.Tear) PackTorn?.Invoke();
+            else if (phase == Phase.Deal) CardsDealt?.Invoke();
             switch (phase)
             {
                 case Phase.Choose: _help.text = $"Gauche / Droite ou souris : choisir   •   {KeyNames.Of(Key.E, "E")}, Espace ou clic : acheter   •   Échap : sortir"; break;
@@ -362,12 +369,20 @@ namespace FishAndChill.UI
         {
             if (slot.Revealed || slot.FlipTime >= 0f) return;
             slot.FlipTime = 0f;
+            CardFlipped?.Invoke();
             slot.Hover = false;
         }
 
         /// <summary>Échap : saute l'animation, toutes les cartes face visible.</summary>
         private void RevealAllNow()
         {
+            foreach (Slot slot in _slots)
+            {
+                if (slot.Revealed) continue;
+                CardFlipped?.Invoke();
+                break;
+            }
+
             _boosterBody.gameObject.SetActive(false);
             _boosterTop.gameObject.SetActive(false);
             _halo.gameObject.SetActive(false);

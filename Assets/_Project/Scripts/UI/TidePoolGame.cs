@@ -175,6 +175,12 @@ namespace FishAndChill.UI
         private const float CritterRadius = 11f;
 
         /// <summary>La flaque est-elle ouverte ?</summary>
+        /// <summary>L'épuisette plonge dans la flaque (pour le son).</summary>
+        public event System.Action Scooped;
+
+        /// <summary>Une bête attrapée part dans le sac (pour le son).</summary>
+        public event System.Action CritterBagged;
+
         public bool IsOpen => _window != null && _window.activeSelf;
 
         private void Start()
@@ -463,6 +469,7 @@ namespace FishAndChill.UI
         private void StartScoop()
         {
             _triesLeft--;
+            Scooped?.Invoke();
             _scoop = 0f;
             foreach (Critter c in _critters)
             {
@@ -539,6 +546,7 @@ namespace FishAndChill.UI
             {
                 c.Caught = true;
                 c.Image.gameObject.SetActive(false);
+                CritterBagged?.Invoke();
                 _caught++;
                 _won = true;
                 bool first = !_fishing.CatchLog.IsDiscovered(c.Species.Id);

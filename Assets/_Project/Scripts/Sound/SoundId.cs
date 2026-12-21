@@ -23,5 +23,10 @@ namespace FishAndChill.Sound
         StepSnow,
         StepStone,
         StepWood,
+        NetDip,
+        NetBag,
+        PackOpen,
+        CardDeal,
+        CardFlip,
     }
 }

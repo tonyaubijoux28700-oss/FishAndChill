@@ -95,6 +95,11 @@ namespace FishAndChill.Editor
                 new SoundCue(SoundId.StepSnow, 0.2f, new Vector2(0.75f, 0.85f), Clips("Pas/Doux", 4)),
                 new SoundCue(SoundId.StepStone, 0.11f, step, Clips("Pas/Net", 6)),
                 new SoundCue(SoundId.StepWood, 0.13f, new Vector2(0.75f, 0.85f), Clips("Pas/Net", 6)),
+                new SoundCue(SoundId.NetDip, 0.45f, new Vector2(0.9f, 1.1f), Clips("Objets/Epuisette", 2)),
+                new SoundCue(SoundId.NetBag, 0.5f, new Vector2(0.95f, 1.08f), Clips("Objets/Sac", 2)),
+                new SoundCue(SoundId.PackOpen, 0.6f, new Vector2(0.95f, 1.05f), Clips("Objets/PaquetOuvre", 2)),
+                new SoundCue(SoundId.CardDeal, 0.5f, new Vector2(0.95f, 1.05f), Clip("Objets/CartePose")),
+                new SoundCue(SoundId.CardFlip, 0.5f, new Vector2(0.9f, 1.1f), Clips("Objets/CarteRetourne", 3)),
             };
 
             // Zone, vagues, grillons, musique (la seule pour l'instant est une musique de plage : zones chaudes seulement),

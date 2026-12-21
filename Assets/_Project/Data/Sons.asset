@@ -136,6 +136,36 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 476451a5fa426ab4a8626342fcede095, type: 3}
     _volume: 0.13
     _pitch: {x: 0.75, y: 0.85}
+  - _id: 20
+    _clips:
+    - {fileID: 8300000, guid: 1e5ad77493835f745aa24658d282182d, type: 3}
+    - {fileID: 8300000, guid: 65b9a25fd94e27341b396b9a8c002145, type: 3}
+    _volume: 0.45
+    _pitch: {x: 0.9, y: 1.1}
+  - _id: 21
+    _clips:
+    - {fileID: 8300000, guid: f56684e8e9653004ba1a0271d8eadf86, type: 3}
+    - {fileID: 8300000, guid: fbcacf149a59852498b169c38084bcf7, type: 3}
+    _volume: 0.5
+    _pitch: {x: 0.95, y: 1.08}
+  - _id: 22
+    _clips:
+    - {fileID: 8300000, guid: 26d6fe5fd1a78b944901b2b99af9cd48, type: 3}
+    - {fileID: 8300000, guid: 637ae43bcb7289d4abfab8ee26b7335d, type: 3}
+    _volume: 0.6
+    _pitch: {x: 0.95, y: 1.05}
+  - _id: 23
+    _clips:
+    - {fileID: 8300000, guid: 2cf275a618d306f4fa5c84db5d5cfa81, type: 3}
+    _volume: 0.5
+    _pitch: {x: 0.95, y: 1.05}
+  - _id: 24
+    _clips:
+    - {fileID: 8300000, guid: 411965ee2b9d9a74099c05a1c1ee0bea, type: 3}
+    - {fileID: 8300000, guid: 5b932907c11c53646b78897f9da3a864, type: 3}
+    - {fileID: 8300000, guid: 090b08ab597c0364eaf908f9d5c3a92e, type: 3}
+    _volume: 0.5
+    _pitch: {x: 0.9, y: 1.1}
   _zones:
   - _zoneId: IleMahana
     _waves: 1
