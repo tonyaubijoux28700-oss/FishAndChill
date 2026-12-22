@@ -646,8 +646,84 @@ namespace FishAndChill.Player
                 }
             }
 
+            if (e.HasVeil) DrawVeil(c, e, side, back);
+
             Color[,] pixels = c.Render();
             return e.Child ? Squash(pixels, new[] { 12, 16, 20, 21 }) : pixels;
+        }
+
+        /// <summary>Images du voile dans le vent (<see cref="NpcExtras.VeilSway"/>).</summary>
+        public const int VeilFrames = 4;
+
+        /// <summary>
+        /// Silhouette du désert : longue cape jusqu'aux pieds et grand voile sur la tête et les épaules ; le visage ne se voit jamais.
+        /// <see cref="NpcExtras.VeilSway"/> (0 à 3) fait flotter le pan du voile dans le vent.
+        /// </summary>
+        private static void DrawVeil(Canvas c, NpcExtras e, bool side, bool back)
+        {
+            Color robe = e.HasRobe ? e.Robe : Color.Lerp(e.Veil, Color.black, 0.5f);
+            Color hem = Color.Lerp(robe, Color.black, 0.35f), fold = Color.Lerp(e.Veil, Color.black, 0.24f);
+            Color shade = new Color(0.05f, 0.04f, 0.06f);
+
+            // Ni mains, ni pieds, ni nez : rien du corps ne dépasse.
+            for (int x = 0; x < Width; x++)
+            {
+                for (int y = 0; y < Height; y++)
+                {
+                    if (y >= 21) c.Paint(x, y, hem);
+                    else if (c.Is(x, y, Part.Skin) || c.Is(x, y, Part.Hair)) c.Clear(x, y);
+                }
+            }
+
+            // Cape : elle cache les bras et les jambes, s'évase vers le bas.
+            for (int y = 13; y <= 22; y++)
+            {
+                int half = side ? (y < 17 ? 3 : 4) : y < 15 ? 4 : y < 20 ? 5 : 6;
+                for (int x = 8 - half; x < 8 + half; x++)
+                {
+                    float u = (x + 0.5f - 8f) / half;
+                    bool crease = (x == 5 || x == 10) && y > 16;
+                    c.Set(x, y, y == 22 ? hem : crease ? hem : robe, Part.Shirt, 1.06f - u * 0.26f);
+                }
+            }
+
+            // Pan du voile qui flotte derrière (à gauche de profil, sur le côté de face et de dos).
+            int[] wave = { 0, 1, 1, 0 };
+            int tail = side ? 4 : back ? 11 : 4, dir = side || !back ? -1 : 1;
+            for (int k = 0; k < 8; k++)
+            {
+                int lift = wave[(e.VeilSway + k / 2) % 4];
+                int reach = side ? k / 2 : k / 3;
+                for (int w = 0; w < (side ? 3 : 2); w++) c.Set(tail + dir * reach + w, 12 + k - lift, w == 0 ? fold : e.Veil, Part.Hat, 0.92f);
+            }
+
+            // Voile : tête, puis drapé sur les épaules.
+            float hx = side ? 7.6f : 8f;
+            c.Ellipse(hx, 9f, side ? 4.5f : 4.9f, 5.3f, e.Veil, Part.Hat, 13);
+            for (int y = 12; y <= 16; y++)
+            {
+                int half = side ? (y < 14 ? 4 : y < 16 ? 5 : 3) : y < 14 ? 5 : y < 16 ? 6 : 4;
+                for (int x = Mathf.RoundToInt(hx) - half; x < Mathf.RoundToInt(hx) + half; x++)
+                {
+                    float u = (x + 0.5f - hx) / 6f;
+                    c.Set(x, y, (x + y) % 4 == 0 ? fold : e.Veil, Part.Hat, 1.04f - u * 0.28f);
+                }
+            }
+
+            if (back)
+            {
+                for (int y = 6; y <= 14; y++) c.Paint(y < 10 ? 8 : 7, y, fold, Part.Hat);
+                return;
+            }
+
+            // Étoffe enroulée : les bandes couvrent tout, il ne reste qu'une fente noire.
+            for (int y = 7; y <= 13; y++)
+            {
+                for (int x = side ? 9 : 5; x <= (side ? 11 : 10); x++) c.Paint(x, y, (y * 2 + x / 3) % 3 == 0 ? fold : Color.Lerp(e.Veil, Color.white, 0.16f), Part.Hat);
+            }
+
+            for (int x = side ? 9 : 5; x <= (side ? 11 : 10); x++) c.Set(x, 9, shade, Part.Hat, 1f);
+            for (int x = side ? 10 : 6; x <= (side ? 11 : 9); x++) c.Set(x, 10, shade, Part.Hat, 1f);
         }
 
         /// <summary>Retire des rangées (comptées depuis le haut) et fait descendre le haut de l'image : pieds en place.</summary>

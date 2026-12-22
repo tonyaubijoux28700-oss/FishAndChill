@@ -24,6 +24,7 @@ namespace FishAndChill.Villagers
         private const float TalkDistance = 1.3f;
         private const float BoatTalkDistance = 1.9f;   // du bord de l'eau
         private const float FramesPerSecond = 6f;
+        private const float VeilFramesPerSecond = 3f;
 
         [SerializeField] private VillagerProfile _profile;
         [SerializeField, Tooltip("Sa maison : il en sort le matin et y rentre le soir.")] private VillagerHouseBuilding _home;
@@ -63,6 +64,7 @@ namespace FishAndChill.Villagers
 
         private SpriteRenderer _renderer;
         private CharacterSprites _sprites;
+        private CharacterSprites[] _veil;   // le voile dans le vent, image par image (seulement une silhouette voilée)
         private System.Random _random;
         private State _state;
         private Vector2 _target;
@@ -74,6 +76,7 @@ namespace FishAndChill.Villagers
         private bool _talking;
         private int _leg;   // prochaine étape du chemin vers son coin
         private bool _keptVigil;   // il a veillé : il dort dans l'igloo
+        private bool _wasDay;      // sans maison : pour voir le jour se lever
 
         /// <summary>Tous les habitants présents (pour trouver celui à qui parler).</summary>
         public static IReadOnlyList<Villager> Everyone => All;
@@ -118,6 +121,7 @@ namespace FishAndChill.Villagers
             if (_profile != null)
             {
                 _sprites = CharacterSprites.Build(_profile.Look, _profile.Extras);
+                if (_profile.Extras != null && _profile.Extras.HasVeil) _veil = WindInVeil();
                 if (_indoor != null) _indoor.sprite = _sprites.Down[0];
                 _request = VillagerRequests.Get(_profile.Id);
                 EnsureRequest();
@@ -139,9 +143,19 @@ namespace FishAndChill.Villagers
                 _state = State.Home;
             }
 
+            _wasDay = IsDay;
             ApplyVisibility();
             ApplySprite();
         }
+
+        private CharacterSprites[] WindInVeil()
+        {
+            var frames = new CharacterSprites[CharacterPainter.VeilFrames];
+            for (int i = 0; i < frames.Length; i++) frames[i] = CharacterSprites.Build(_profile.Look, _profile.Extras.Swaying(i));
+            return frames;
+        }
+
+        private bool IsDay => _profile == null || VillagerSchedule.IsOutside(Hour, _profile.LeaveHour, _profile.HomeHour);
 
         private void Update()
         {
@@ -171,6 +185,13 @@ namespace FishAndChill.Villagers
             {
                 transform.position = DoorStep;
                 _state = State.Home;
+            }
+
+            // Sans maison, il ne sort jamais de chez lui : c'est le lever du jour qui lui donne une nouvelle commande.
+            if (Homeless)
+            {
+                if (IsDay && !_wasDay) NewDay();
+                _wasDay = IsDay;
             }
 
             _moving = false;
@@ -427,6 +448,7 @@ namespace FishAndChill.Villagers
 
         private void ApplySprite()
         {
+            if (_veil != null) _sprites = _veil[(int)(Time.time * VeilFramesPerSecond) % _veil.Length];
             Sprite[] frames;
             switch (PlayerAnimator.DirectionOf(_facing))
             {
@@ -501,6 +523,9 @@ namespace FishAndChill.Villagers
 
             // Une commande servie dans les fjords : la barque d'Ingrid avance d'une étape.
             if (BoatRebuild.Lives(id) && waiting && _request.DoneToday) pages.AddRange(BoatRebuild.Advance());
+
+            // Une commande servie sur la Côte des Squelettes : le fanal du cargo avance d'une étape.
+            if (WreckLight.Lives(id) && waiting && _request.DoneToday) pages.AddRange(WreckLight.Advance());
 
             // Chiyo donne son épuisette à qui n'en a pas encore.
             string[] gift = _profile != null ? _profile.Lines.NetGift : null;

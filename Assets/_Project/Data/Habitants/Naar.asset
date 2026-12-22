@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Naar
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: naar
+  _displayName: Naar
+  _look:
+    Name: 
+    Skin: 4
+    HairStyle: 0
+    HairColor: 1
+    Hat: 0
+    Top: 1
+    TopColor: 9
+    Bottom: 7
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0.62, g: 0.46, b: 0.28, a: 1}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Veil: {r: 0.24, g: 0.27, b: 0.38, a: 1}
+    VeilSway: 0
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6
+  _homeHour: 20
+  _wanderRadius: 2
+  _speed: 0.5
+  _minPause: 8
+  _maxPause: 18
+  _zones:
+  - {fileID: 11400000, guid: 27bf4c31fbfd77b4fb3b24008c86517e, type: 2}
+  _lines:
+    Intro:
+    - ...
+    - Tu marches comme quelqu'un qui n'a pas peur du sable. Il s'en souviendra.
+    - "On m'appelle Naar. Le reste, le vent l'a effac\xE9."
+    - "Ce cargo a suivi une lumi\xE8re, une nuit de brume. Elle mentait. Je veux en allumer une vraie."
+    Daily:
+    - "Le d\xE9sert et la mer se touchent ici. Aucun des deux ne c\xE8de."
+    - "J'ai compt\xE9 les \xE9paves. Puis j'ai arr\xEAt\xE9. Elles, non."
+    - La baleine est venue mourir face aux dunes. Je crois qu'elle voulait voir.
+    - Tu regardes mon voile. Tout le monde le regarde. Personne ne demande.
+    - "Il y a une cabane, \xE0 l'est. L'homme cherchait des diamants. Le sable a gard\xE9 les deux."
+    - "Marche l\xE0 o\xF9 le sable est dur. Ailleurs, il \xE9coute."
+    Rain:
+    - La pluie. Ici, on la salue. On ne sait jamais si elle reviendra.
+    - "\xC9coute. Le d\xE9sert boit."
+    Night:
+    - "La nuit, une lanterne se prom\xE8ne au large. Ne la suis pas."
+    - Je ne dors pas. Quelqu'un doit regarder la brume.
+    Aquarium:
+    - "{0} esp\xE8ces, derri\xE8re du verre. Est-ce qu'elles r\xEAvent encore du large ?"
+    Ask:
+    - "La mer garde quelque chose qu'il me faut : {0}. Je l'\xE9changerai contre ce qui manque au fanal."
+    - 'Un poisson : {0}. Ne demande pas pourquoi. Apporte-le.'
+    Waiting:
+    - Pas encore ({0}). Le sable sait attendre. Moi aussi.
+    - La brume revient. Le poisson, non ({0}).
+    Thanks:
+    - "Bien. Prends ceci. Les pi\xE8ces ne valent rien dans le d\xE9sert."
+    - "Tu tiens parole. C'est rare, sur cette c\xF4te."
+    KeepIt:
+    - Le seul que tu as ({0}) ? Garde-le. Je ne prends pas ce qui est unique.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

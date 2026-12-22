@@ -1,0 +1,136 @@
+using System.Linq;
+using FishAndChill.Collection;
+using FishAndChill.Player;
+using FishAndChill.Story;
+using FishAndChill.Villagers;
+using FishAndChill.World;
+using UnityEditor;
+using UnityEngine;
+
+namespace FishAndChill.Editor
+{
+    /// <summary>
+    /// La Côte des Squelettes n'a qu'un seul habitant : Naar, silhouette voilée dont on ne voit jamais le visage, qui veille jour et
+    /// nuit devant le cargo échoué (<see cref="Profiles"/>) et y rallume un fanal, commande après commande (<see cref="Install"/>,
+    /// <see cref="WreckLight"/>). Places en cases dans la région (<see cref="SkeletonPlan"/>).
+    /// </summary>
+    public static class SkeletonVillageSetup
+    {
+        private const int Region = 6;
+        private const string Folder = "Assets/_Project/Art/Characters/Squelettes";
+        private const string RootName = "Vie de la Côte des Squelettes - Fanal";
+
+        private static WorldMap Map => Object.FindAnyObjectByType<WorldMap>();
+
+        private static Vector2 At(Vector2 cell) => Map.RegionBounds(Region).min + cell;
+
+        /// <summary>Le pied du cargo (le pivot de son image).</summary>
+        private static Vector2 Wreck
+        {
+            get
+            {
+                Vector2Int cell = SkeletonPlan.Build().Wreck;
+                return new Vector2(cell.x + 0.5f, cell.y);
+            }
+        }
+
+        public static VillagerProfile[] Profiles()
+        {
+            VillagerProfile naar = VillagerSetup.Save(WreckLight.Keeper, "Naar",
+                new CharacterLook { Skin = 4, HairStyle = 0, HairColor = 1, Hat = 0, Top = 1, TopColor = 9, Bottom = 7 },
+                new NpcExtras { Veil = new Color(0.24f, 0.27f, 0.38f), Robe = new Color(0.62f, 0.46f, 0.28f) },
+                6f, 20f, 2f, 0.5f, 8f, 18f,
+                new VillagerLines
+                {
+                    Intro = new[]
+                    {
+                        "...",
+                        "Tu marches comme quelqu'un qui n'a pas peur du sable. Il s'en souviendra.",
+                        "On m'appelle Naar. Le reste, le vent l'a effacé.",
+                        "Ce cargo a suivi une lumière, une nuit de brume. Elle mentait. Je veux en allumer une vraie.",
+                    },
+                    Daily = new[]
+                    {
+                        "Le désert et la mer se touchent ici. Aucun des deux ne cède.",
+                        "J'ai compté les épaves. Puis j'ai arrêté. Elles, non.",
+                        "La baleine est venue mourir face aux dunes. Je crois qu'elle voulait voir.",
+                        "Tu regardes mon voile. Tout le monde le regarde. Personne ne demande.",
+                        "Il y a une cabane, à l'est. L'homme cherchait des diamants. Le sable a gardé les deux.",
+                        "Marche là où le sable est dur. Ailleurs, il écoute.",
+                    },
+                    Rain = new[]
+                    {
+                        "La pluie. Ici, on la salue. On ne sait jamais si elle reviendra.",
+                        "Écoute. Le désert boit.",
+                    },
+                    Night = new[]
+                    {
+                        "La nuit, une lanterne se promène au large. Ne la suis pas.",
+                        "Je ne dors pas. Quelqu'un doit regarder la brume.",
+                    },
+                    Aquarium = new[] { "{0} espèces, derrière du verre. Est-ce qu'elles rêvent encore du large ?" },
+                });
+            VillagerSetup.Requests(naar, new[] { "CoteDesSquelettes" },
+                new[]
+                {
+                    "La mer garde quelque chose qu'il me faut : {0}. Je l'échangerai contre ce qui manque au fanal.",
+                    "Un poisson : {0}. Ne demande pas pourquoi. Apporte-le.",
+                },
+                new[] { "Pas encore ({0}). Le sable sait attendre. Moi aussi.", "La brume revient. Le poisson, non ({0})." },
+                new[] { "Bien. Prends ceci. Les pièces ne valent rien dans le désert.", "Tu tiens parole. C'est rare, sur cette côte." },
+                new[] { "Le seul que tu as ({0}) ? Garde-le. Je ne prends pas ce qui est unique." });
+            return new[] { naar };
+        }
+
+        /// <summary>Devant le cargo, tourné vers le large ; ni maison ni porte : toujours dehors, même la nuit.</summary>
+        public static void Settle(SerializedObject villager)
+        {
+            villager.FindProperty("_anchor").vector2Value = At(Wreck + new Vector2(2f, -1.1f));
+            villager.FindProperty("_doorstep").vector2Value = Vector2.zero;
+            villager.FindProperty("_focus").vector2Value = At(Wreck + new Vector2(2f, -30f));
+            villager.FindProperty("_whereabouts").stringValue = "sur la Côte des Squelettes";
+        }
+
+        private static Sprite Save(string file, Color[,] pixels) =>
+            PixelArt.Save($"{Folder}/{file}.png", pixels, VolumeCanvas.PixelsPerUnit, SkeletonLandmarkArt.WreckPivot);
+
+        /// <summary>Le fanal sur le cargo.</summary>
+        public static void Install()
+        {
+            PixelArt.EnsureFolder(Folder);
+            GameObject old = GameObject.Find(RootName);
+            if (old != null) Object.DestroyImmediate(old);
+            Transform root = new GameObject(RootName).transform;
+
+            Sprite[] stages = Enumerable.Range(0, SkeletonVillageArt.Stages).Select(i => Save($"Fanal_{i}", SkeletonVillageArt.Beacon(i))).ToArray();
+            Sprite[] shining = Enumerable.Range(0, SkeletonVillageArt.ShineFrames).Select(i => Save($"Fanal_Allume_{i}", SkeletonVillageArt.Shine(i))).ToArray();
+            GameObject beacon = LakeVillageSetup.Put(root, "Fanal du cargo", At(Wreck), stages[0]);
+            var renderer = beacon.GetComponent<SpriteRenderer>();
+            renderer.sortingOrder = 11;   // juste devant le cargo, posé au même point
+            renderer.enabled = false;     // rien avant la première commande
+            var so = new SerializedObject(beacon.AddComponent<WreckBeacon>());
+            so.FindProperty("_map").objectReferenceValue = Map;
+            so.FindProperty("_region").intValue = Region;
+            so.FindProperty("_cycle").objectReferenceValue = Object.FindAnyObjectByType<DayNightCycle>();
+            LakeVillageSetup.Fill(so.FindProperty("_stages"), stages);
+            LakeVillageSetup.Fill(so.FindProperty("_shining"), shining);
+            so.FindProperty("_glow").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+            Vector2 lamp = SkeletonVillageArt.Lamp;
+            so.FindProperty("_lamp").vector2Value = new Vector2(lamp.x - SkeletonLandmarkArt.WreckWidth * 0.5f,
+                SkeletonLandmarkArt.WreckHeight * (1f - SkeletonLandmarkArt.WreckPivot.y) - lamp.y) / VolumeCanvas.PixelsPerUnit;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Pose Naar et son fanal dans la scène ouverte, sans régénérer la carte.</summary>
+        [MenuItem("FishAndChill/Prototype/Installer Naar sur la Côte des Squelettes")]
+        public static void InstallInOpenScene()
+        {
+            var player = Object.FindAnyObjectByType<PlayerMovement>();
+            VillagerSetup.Place(Profiles(), null, Vector2.zero, Map, player, Object.FindAnyObjectByType<DayNightCycle>(),
+                Object.FindAnyObjectByType<WeatherSystem>(), Object.FindAnyObjectByType<PlayerProgress>());
+            Install();
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(player.gameObject.scene);
+            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(player.gameObject.scene);
+        }
+    }
+}

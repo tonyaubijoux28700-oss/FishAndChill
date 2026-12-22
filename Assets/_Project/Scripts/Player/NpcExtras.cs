@@ -24,6 +24,8 @@ namespace FishAndChill.Player
         public Color Robe;
         public Color Parka;
         public Color Braids;
+        public Color Veil;
+        public int VeilSway;   // le pan du voile dans le vent (0 à 3)
         public bool Glasses;
         public bool Child;
 
@@ -40,5 +42,14 @@ namespace FishAndChill.Player
         public bool HasRobe => Robe.a > 0f;
         public bool HasParka => Parka.a > 0f;
         public bool HasBraids => Braids.a > 0f;
+        public bool HasVeil => Veil.a > 0f;
+
+        /// <summary>Le même habitant, le voile à une autre image du vent.</summary>
+        public NpcExtras Swaying(int sway)
+        {
+            var copy = (NpcExtras)MemberwiseClone();
+            copy.VeilSway = sway;
+            return copy;
+        }
     }
 }

@@ -261,6 +261,12 @@
   Halvor fait avancer la barque de son père sur ses tréteaux (quille, membrures, premiers bordages, coque fermée, barque
   goudronnée et peinte ; pot de goudron qui fume ; `World/BoatYard`) ; finie, elle fait le tour du fjord sous sa voile carrée
   rayée le jour (tréteaux vides) et revient sur ses tréteaux la nuit.
+  **Sur la Côte des Squelettes** (`Editor/SkeletonVillageSetup`, dessins `Editor/SkeletonVillageArt`) : un seul habitant, choix du
+  propriétaire : **Naar**, silhouette voilée dont on ne voit jamais le visage, ni les mains, ni les pieds (`NpcExtras.Veil`,
+  `CharacterPainter.DrawVeil` ; le pan du voile flotte au vent, `VeilFrames` images), aux phrases courtes et mystérieuses. Sans maison
+  ni porte : toujours dehors devant le cargo, même la nuit ; sa nouvelle commande arrive au lever du jour. **Fanal du cargo**
+  (`Story/WreckLight`, testé, gardé dans `VillagerMemory`) : chaque commande servie avance d'une étape (panneau solaire et batteries,
+  guirlande, lanterne sur le mât, allumage ; `World/WreckBeacon`, images posées sur le cargo) ; fini, il brille toutes les nuits.
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et
   celui qui n'est pas encore rentré rentre d'un coup chez lui (sauf en pleine conversation). Ils glissent le long des
   obstacles et sautent au but s'ils restent bloqués 1,5 s. Ils s'arrêtent et se tournent vers

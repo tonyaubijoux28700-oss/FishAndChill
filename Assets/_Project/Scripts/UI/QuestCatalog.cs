@@ -343,6 +343,7 @@ namespace FishAndChill.UI
                 if (IglooBuild.Lives(villager.Id) && !IglooBuild.Ready) quest.Note += $"   •   Igloo de Nuka : {IglooBuild.Built} / {IglooBuild.Steps}";
                 if (FloatingGarden.Lives(villager.Id) && !FloatingGarden.Ready) quest.Note += $"   •   Potager d'Iara : {FloatingGarden.Grown} / {FloatingGarden.Steps}";
                 if (BoatRebuild.Lives(villager.Id) && !BoatRebuild.Ready) quest.Note += $"   •   Barque d'Ingrid : {BoatRebuild.Built} / {BoatRebuild.Steps}";
+                if (WreckLight.Lives(villager.Id) && !WreckLight.Ready) quest.Note += $"   •   Fanal du cargo : {WreckLight.Built} / {WreckLight.Steps}";
                 list.Add(quest);
             }
 
