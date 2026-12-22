@@ -73,7 +73,7 @@ namespace FishAndChill.Editor
             if (platform == null) platform = house.AddComponent<WalkableDeck>();
             var deck = new SerializedObject(platform);
             deck.FindProperty("_map").objectReferenceValue = map;
-            deck.FindProperty("_area").rectValue = new Rect(foot.x - 1.7f, door.y - 1.1f, 3.4f, 1.1f);
+            deck.FindProperty("_area").rectValue = new Rect(foot.x - 1.7f, door.y - 1.25f, 3.4f, 1.25f);
             deck.ApplyModifiedPropertiesWithoutUndo();
         }
 

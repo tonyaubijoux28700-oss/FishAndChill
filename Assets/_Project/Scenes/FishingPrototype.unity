@@ -7824,9 +7824,9 @@ MonoBehaviour:
   _area:
     serializedVersion: 2
     x: 980.8
-    y: -7.556249
+    y: -7.706249
     width: 3.4
-    height: 1.1
+    height: 1.25
 --- !u!114 &341850307
 MonoBehaviour:
   m_ObjectHideFlags: 0
