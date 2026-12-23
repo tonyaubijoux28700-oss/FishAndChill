@@ -547,6 +547,9 @@ namespace FishAndChill.Editor
             // Le rorbu d'Ingrid et Sander, dans les fjords : 14e.
             FjordVillageSetup.BuildRorbu(worldMap, player.GetComponent<PlayerMovement>(), follow);
 
+            // La cabane de Naar, sur la Côte des Squelettes : 15e.
+            SkeletonVillageSetup.BuildShack(worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 
@@ -2154,8 +2157,7 @@ namespace FishAndChill.Editor
             Solid(plan.Whale.x + 0.5f - 2f, plan.Whale.y - 0.1f, 2.6f, 1f);    // crâne
             Solid(plan.Whale.x + 0.5f + 1f, plan.Whale.y + 0.1f, 4.4f, 0.6f);  // colonne
             MinimapBlocks.Add((new Rect(bounds.xMin + plan.Whale.x + 0.5f - 3.4f, bounds.yMin + plan.Whale.y, 6.8f, 1f), new Color(0.90f, 0.88f, 0.80f), false));
-            Landmark("Cabane du prospecteur", $"{TilesFolder}/Squelettes_Cabane.png", SkeletonLandmarkArt.Shack(), SkeletonLandmarkArt.ShackPivot, plan.Shack.x + 0.5f, plan.Shack.y);
-            Solid(plan.Shack.x + 0.5f - 0.3f, plan.Shack.y - 0.1f, 3.8f, 2.1f);
+            // La cabane du prospecteur, où vit Naar, est posée par SkeletonVillageSetup.BuildShack (on y entre).
             MinimapBlocks.Add((new Rect(bounds.xMin + plan.Shack.x + 0.5f - 2f, bounds.yMin + plan.Shack.y, 4f, 2.5f), new Color(0.50f, 0.40f, 0.34f), false));
             for (int i = 0; i < plan.Dunes.Count; i++)
             {

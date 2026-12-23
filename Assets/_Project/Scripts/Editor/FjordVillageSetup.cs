@@ -77,7 +77,7 @@ namespace FishAndChill.Editor
             deck.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void ForgetSolid(WorldMap map, Rect solid)
+        internal static void ForgetSolid(WorldMap map, Rect solid)
         {
             var so = new SerializedObject(map);
             SerializedProperty list = so.FindProperty("_staticObstacles");

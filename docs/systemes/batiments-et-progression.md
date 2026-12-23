@@ -263,8 +263,13 @@
   rayée le jour (tréteaux vides) et revient sur ses tréteaux la nuit.
   **Sur la Côte des Squelettes** (`Editor/SkeletonVillageSetup`, dessins `Editor/SkeletonVillageArt`) : un seul habitant, choix du
   propriétaire : **Naar**, silhouette voilée dont on ne voit jamais le visage, ni les mains, ni les pieds (`NpcExtras.Veil`,
-  `CharacterPainter.DrawVeil` ; le pan du voile flotte au vent, `VeilFrames` images), aux phrases courtes et mystérieuses. Sans maison
-  ni porte : toujours dehors devant le cargo, même la nuit ; sa nouvelle commande arrive au lever du jour. **Fanal du cargo**
+  `CharacterPainter.DrawVeil` ; le pan du voile flotte au vent, `VeilFrames` images), aux phrases courtes et mystérieuses. Le jour
+  devant le cargo ; la nuit dans la **cabane du prospecteur** (15e maison d'habitant, `SkeletonVillageSetup.BuildShack`, pièce
+  `HomeArt.DarkShack`, `Editor/HomeArt.Shack` : jours comptés dans la tôle, voiles vides, bocaux, lit-caisse, poupée face au coin), seule
+  pièce sombre du jeu : `World/CandleRoom` baisse la lumière (`InteriorBuilding.RoomLight`) et une seule bougie, vraie lumière qui
+  vacille, éclaire murs et gens, ombres mouvantes. `World/CandleHaunting` (logique testée) tire au hasard des yeux à la fenêtre, qui
+  suivent le pêcheur (toutes les 12 à 30 s), et la bougie qui faiblit 2,8 s (toutes les 35 à 80 s) : dans le noir, les yeux, parfois
+  deux lueurs dans le voile du milieu et la poupée retournée. **Fanal du cargo**
   (`Story/WreckLight`, testé, gardé dans `VillagerMemory`) : chaque commande servie avance d'une étape (panneau solaire et batteries,
   guirlande, lanterne sur le mât, allumage ; `World/WreckBeacon`, images posées sur le cargo) ; fini, il brille toutes les nuits.
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et

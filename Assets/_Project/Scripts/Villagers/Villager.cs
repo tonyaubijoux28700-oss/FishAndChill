@@ -448,7 +448,12 @@ namespace FishAndChill.Villagers
 
         private void ApplySprite()
         {
-            if (_veil != null) _sprites = _veil[(int)(Time.time * VeilFramesPerSecond) % _veil.Length];
+            if (_veil != null)
+            {
+                _sprites = _veil[(int)(Time.time * VeilFramesPerSecond) % _veil.Length];
+                if (_indoor != null) _indoor.sprite = _sprites.Down[0];
+            }
+
             Sprite[] frames;
             switch (PlayerAnimator.DirectionOf(_facing))
             {

@@ -1,6 +1,7 @@
 using FishAndChill.Player;
 using FishAndChill.Story;
 using FishAndChill.Villagers;
+using FishAndChill.World;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -32,6 +33,36 @@ namespace FishAndChill.Tests
         {
             Assert.That(WreckLight.Lives("naar"), Is.True);
             Assert.That(WreckLight.Lives("ingrid"), Is.False);
+        }
+
+        [Test]
+        public void The_candle_weakens_but_never_dies_and_the_room_calms_down_again()
+        {
+            for (int seed = 0; seed < 20; seed++)
+            {
+                var room = new CandleHaunting(new System.Random(seed));
+                int breaths = 0, watched = 0;
+                bool weak = false, watching = false;
+                for (float t = 0f; t < 300f; t += 0.05f)
+                {
+                    room.Tick(0.05f);
+                    if (t < 5f) Assert.That(room.Eyes, Is.EqualTo(-1), "calme en entrant");
+                    Assert.That(room.Life, Is.InRange(0.09f, 1f));
+                    Assert.That(room.Eyes, Is.InRange(-1, 2));
+                    if (room.Life > 0.5f) Assert.That(room.VeilStares || room.DollTurned, Is.False, "rien ne bouge en pleine lumière");
+                    if (room.Life < 0.5f && !weak) breaths++;
+                    if (room.Eyes >= 0 && !watching) watched++;
+                    weak = room.Life < 0.5f;
+                    watching = room.Eyes >= 0;
+                }
+
+                Assert.That(breaths, Is.InRange(3, 9), "rare");
+                Assert.That(watched, Is.GreaterThan(breaths), "les yeux viennent plus souvent");
+                room.Blow();
+                room.Reset();
+                room.Tick(0.05f);
+                Assert.That(room.Life, Is.EqualTo(1f));
+            }
         }
 
         [Test]

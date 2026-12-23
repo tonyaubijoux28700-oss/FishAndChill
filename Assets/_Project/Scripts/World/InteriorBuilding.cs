@@ -48,6 +48,9 @@ namespace FishAndChill.World
         public bool IsPlayerInside { get; private set; }
         public Vector2 InteriorOrigin => _interiorOrigin;
 
+        /// <summary>Lumière ambiante propre à la pièce (null : la lumière ordinaire des intérieurs).</summary>
+        public Color? RoomLight { get; set; }
+
         /// <summary>Taille de la pièce intérieure, en cases.</summary>
         public abstract Vector2 InteriorSize { get; }
 

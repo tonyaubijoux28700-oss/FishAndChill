@@ -60,14 +60,16 @@ MonoBehaviour:
     - "J'ai compt\xE9 les \xE9paves. Puis j'ai arr\xEAt\xE9. Elles, non."
     - La baleine est venue mourir face aux dunes. Je crois qu'elle voulait voir.
     - Tu regardes mon voile. Tout le monde le regarde. Personne ne demande.
-    - "Il y a une cabane, \xE0 l'est. L'homme cherchait des diamants. Le sable a gard\xE9 les deux."
+    - "La cabane, \xE0 l'est, \xE9tait \xE0 un chercheur de diamants. Il n'en a plus besoin. J'y garde une bougie."
     - "Marche l\xE0 o\xF9 le sable est dur. Ailleurs, il \xE9coute."
     Rain:
     - La pluie. Ici, on la salue. On ne sait jamais si elle reviendra.
     - "\xC9coute. Le d\xE9sert boit."
     Night:
     - "La nuit, une lanterne se prom\xE8ne au large. Ne la suis pas."
-    - Je ne dors pas. Quelqu'un doit regarder la brume.
+    - Je ne dors pas. Quelqu'un doit garder la flamme.
+    - "Si une bougie faiblit, ne regarde pas les fen\xEAtres."
+    - Trois voiles pendent chez moi. N'en compte jamais quatre.
     Aquarium:
     - "{0} esp\xE8ces, derri\xE8re du verre. Est-ce qu'elles r\xEAvent encore du large ?"
     Ask:

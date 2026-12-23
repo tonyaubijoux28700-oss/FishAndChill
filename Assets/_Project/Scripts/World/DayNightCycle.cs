@@ -167,7 +167,7 @@ namespace FishAndChill.World
                     flash = _weather.Flash;
                 }
 
-                _globalLight.color = indoors ? _indoorColor : Color.Lerp(sky, new Color(0.92f, 0.95f, 1f), flash * 0.85f);
+                _globalLight.color = indoors ? InteriorBuilding.Occupied.RoomLight ?? _indoorColor : Color.Lerp(sky, new Color(0.92f, 0.95f, 1f), flash * 0.85f);
                 _globalLight.intensity = _baseGlobalIntensity * (1f + flash * 0.9f);
             }
 
