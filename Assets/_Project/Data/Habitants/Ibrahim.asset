@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Ibrahim
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: ibrahim
+  _displayName: Ibrahim
+  _look:
+    Name: 
+    Skin: 4
+    HairStyle: 0
+    HairColor: 5
+    Hat: 0
+    Top: 3
+    TopColor: 4
+    Bottom: 7
+  _extras:
+    Beard: {r: 0.92, g: 0.92, b: 0.9, a: 1}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0.2, g: 0.46, b: 0.4, a: 1}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Mask: {r: 0, g: 0, b: 0, a: 0}
+    Cap: {r: 0.97, g: 0.96, b: 0.92, a: 1}
+    Hem: {r: 0.92, g: 0.92, b: 0.9, a: 1}
+    Veil: {r: 0, g: 0, b: 0, a: 0}
+    VeilSway: 0
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6
+  _homeHour: 19
+  _wanderRadius: 1
+  _speed: 0.5
+  _minPause: 6
+  _maxPause: 14
+  _zones:
+  - {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}
+  _lines:
+    Intro:
+    - "Approche, approche. Tu vois ce dhoni ? Cinquante ans qu'il me porte. Moi, je m'appelle Ibrahim, et lui, il pr\xE9f\xE8re qu'on ne dise pas son \xE2ge."
+    - "Avant, on naviguait avec les \xE9toiles, les courants et le vol des oiseaux. Maintenant, il y a un petit \xE9cran. Il tombe en panne. Pas les \xE9toiles."
+    - "La petite A\xEFcha soigne le r\xE9cif. Sans r\xE9cif, plus de lagon, et sans lagon, plus d'\xEEle. Alors je l'aide. Toi aussi, peut-\xEAtre ?"
+    Daily:
+    - "Quand les oiseaux blancs tournent bas au large, le thon est dessous. C'est vieux comme le monde, et \xE7a marche mieux que l'\xE9cran."
+    - "La proue de mon dhoni monte haut, comme un cou d'oiseau. C'est pour voir loin. Et pour \xEAtre beau. Surtout pour \xEAtre beau."
+    - "On p\xEAche le thon \xE0 la canne, un par un. Jamais plus que ce qu'on mange. La mer sait compter, tu sais."
+    - "Mon grand-p\xE8re me disait : le sable se prom\xE8ne. Une plage ici cette ann\xE9e, l\xE0-bas l'an prochain. Il ne faut pas le vexer."
+    - "Je me repose. Oui, encore. \xC0 mon \xE2ge, c'est un m\xE9tier."
+    Rain:
+    - "La mousson. Le bateau se lave tout seul, c'est toujours \xE7a de fait."
+    - "Vingt-sept petites saisons dans une ann\xE9e, voil\xE0 ce que disaient les anciens. Celle-ci s'appelle \xAB prends ton parapluie \xBB."
+    Night:
+    - Par une nuit sans lune, j'ai vu la mer briller comme le ciel. On ne savait plus dans quel sens naviguer.
+    Aquarium:
+    - "{0} esp\xE8ces ? J'en ai crois\xE9 autant, mais elles ne sont pas rest\xE9es pour la photo."
+    Ask:
+    - 'Mes vieux bras ne suivent plus. Tu m''apporterais ce poisson : {0} ? Ce qu''il rapporte ira au jardin de la petite.'
+    - "Voil\xE0 longtemps que je n'ai pas mang\xE9 ce poisson : {0}. Au lait de coco, tu verrais \xE7a..."
+    Waiting:
+    - "Pas encore ({0}) ? La mar\xE9e revient toujours. Toi aussi."
+    - "J'attends ({0}). Assis. C'est la meilleure fa\xE7on d'attendre."
+    Thanks:
+    - "Voil\xE0 un vrai p\xEAcheur. Tiens, tu l'as m\xE9rit\xE9."
+    - Beau poisson, belle prise. Le dhoni te salue.
+    KeepIt:
+    - "Le seul que tu as ({0}) ? Range-moi \xE7a. On ne prend pas le dernier, jamais."
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

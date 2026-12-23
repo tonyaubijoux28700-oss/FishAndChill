@@ -296,6 +296,7 @@ namespace FishAndChill.Editor
             all.AddRange(AmazonVillageSetup.Profiles());
             all.AddRange(FjordVillageSetup.Profiles());
             all.AddRange(SkeletonVillageSetup.Profiles());
+            all.AddRange(MaldivesVillageSetup.Profiles());
             return all.ToArray();
         }
 
@@ -405,6 +406,7 @@ namespace FishAndChill.Editor
                 if (Story.FloatingGarden.Family(profile.Id)) AmazonVillageSetup.Settle(so, profile.Id);
                 if (Story.BoatRebuild.Family(profile.Id)) FjordVillageSetup.Settle(so, profile.Id);
                 if (Story.WreckLight.Lives(profile.Id)) SkeletonVillageSetup.Settle(so);
+                if (Story.CoralNursery.Lives(profile.Id)) MaldivesVillageSetup.Settle(so, profile.Id);
                 so.FindProperty("_map").objectReferenceValue = map;
                 so.FindProperty("_player").objectReferenceValue = player;
                 so.FindProperty("_clock").objectReferenceValue = clock;

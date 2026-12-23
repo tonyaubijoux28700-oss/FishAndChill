@@ -532,6 +532,9 @@ namespace FishAndChill.Villagers
             // Une commande servie sur la Côte des Squelettes : le fanal du cargo avance d'une étape.
             if (WreckLight.Lives(id) && waiting && _request.DoneToday) pages.AddRange(WreckLight.Advance());
 
+            // Une commande servie aux Maldives : le jardin de corail pousse d'une étape.
+            if (CoralNursery.Lives(id) && waiting && _request.DoneToday) pages.AddRange(CoralNursery.Advance());
+
             // Chiyo donne son épuisette à qui n'en a pas encore.
             string[] gift = _profile != null ? _profile.Lines.NetGift : null;
             if (gift != null && gift.Length > 0 && _progress != null && _progress.ReceiveNet()) pages.AddRange(gift);

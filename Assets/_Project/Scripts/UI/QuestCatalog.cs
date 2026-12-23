@@ -344,6 +344,7 @@ namespace FishAndChill.UI
                 if (FloatingGarden.Lives(villager.Id) && !FloatingGarden.Ready) quest.Note += $"   •   Potager d'Iara : {FloatingGarden.Grown} / {FloatingGarden.Steps}";
                 if (BoatRebuild.Lives(villager.Id) && !BoatRebuild.Ready) quest.Note += $"   •   Barque d'Ingrid : {BoatRebuild.Built} / {BoatRebuild.Steps}";
                 if (WreckLight.Lives(villager.Id) && !WreckLight.Ready) quest.Note += $"   •   Fanal du cargo : {WreckLight.Built} / {WreckLight.Steps}";
+                if (CoralNursery.Lives(villager.Id) && !CoralNursery.Ready) quest.Note += $"   •   Jardin de corail : {CoralNursery.Grown} / {CoralNursery.Steps}";
                 list.Add(quest);
             }
 

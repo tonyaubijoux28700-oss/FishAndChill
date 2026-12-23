@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: "A\xEFcha"
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: aicha
+  _displayName: "A\xEFcha"
+  _look:
+    Name: 
+    Skin: 4
+    HairStyle: 3
+    HairColor: 1
+    Hat: 0
+    Top: 2
+    TopColor: 0
+    Bottom: 1
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0.98, g: 0.46, b: 0.4, a: 1}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Mask: {r: 1, g: 0.56, b: 0.16, a: 1}
+    Cap: {r: 0, g: 0, b: 0, a: 0}
+    Hem: {r: 1, g: 0.86, b: 0.6, a: 1}
+    Veil: {r: 0, g: 0, b: 0, a: 0}
+    VeilSway: 0
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6.5
+  _homeHour: 19
+  _wanderRadius: 1.4
+  _speed: 0.7
+  _minPause: 5
+  _maxPause: 12
+  _zones:
+  - {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}
+  _lines:
+    Intro:
+    - "Salut ! Fais attention o\xF9 tu nages, il y a des b\xE9b\xE9s dans le lagon. Des b\xE9b\xE9s coraux, je veux dire. Moi, c'est A\xEFcha."
+    - "Une ann\xE9e, l'eau est devenue trop chaude, et une partie du r\xE9cif a blanchi. Alors j'en replante, bouture apr\xE8s bouture, sur des cadres en m\xE9tal."
+    - "Il me faut du mat\xE9riel, et le mat\xE9riel co\xFBte cher. Si tu p\xEAches pour nous, chaque poisson livr\xE9 fera grandir le jardin."
+    Daily:
+    - "Le corail, on dirait une plante, \xE7a a l'air d'un caillou, et c'est un animal. Il a bien le droit d'h\xE9siter."
+    - "Certains coraux poussent d'un centim\xE8tre par an. Avec eux, on apprend la patience. Ou on change de m\xE9tier."
+    - "J'ai compt\xE9 : j'ai pass\xE9 plus de temps sous l'eau que sur un v\xE9lo. En m\xEAme temps, l'\xEEle fait trois minutes \xE0 v\xE9lo."
+    - "Un poisson-clown m'a mordu le doigt ce matin. Il d\xE9fend sa maison, je le comprends. Mais c'est moi qui l'ai plant\xE9e, sa maison !"
+    - "Mon petit fr\xE8re Yassir joue du tambour toute la journ\xE9e. Heureusement, sous l'eau, on n'entend presque rien."
+    Rain:
+    - "La pluie rafra\xEEchit le lagon. Les coraux adorent. Moi aussi, je suis d\xE9j\xE0 mouill\xE9e de toute fa\xE7on."
+    - "Sous l'eau, la pluie fait un bruit de friture. Va \xE9couter, un jour."
+    Night:
+    - "La nuit, les coraux sortent leurs petits bras pour manger. Le jour, ils font semblant d'\xEAtre des cailloux."
+    Aquarium:
+    - "{0} esp\xE8ces ? Et elles vont bien ? Elles ont de la place ? Bon. Alors bravo, c'est du beau travail."
+    Ask:
+    - "Le magasin de plong\xE9e veut ce poisson pour son menu du soir : {0}. En \xE9change, il me donne des attaches pour mes boutures. Tu m'aides ?"
+    - "J'\xE9change ce poisson contre un nouveau cadre en m\xE9tal : {0}. Tu crois que tu peux me l'attraper ?"
+    Waiting:
+    - "Toujours pas ({0}) ? Pas grave. Le corail m'a appris \xE0 attendre."
+    - 'Mes boutures attendent leur cadre. Il me faut ce poisson : {0}.'
+    Thanks:
+    - "Tu es g\xE9nial ! Tiens, c'est pour toi. Et regarde bien le lagon."
+    - "Parfait ! Je file accrocher de nouvelles boutures avant la mar\xE9e."
+    KeepIt:
+    - "C'est ton seul exemplaire ({0}) ? Ah non, garde-le pr\xE9cieusement."
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

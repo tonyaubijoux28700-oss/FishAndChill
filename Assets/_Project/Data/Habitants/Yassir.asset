@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Yassir
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: yassir
+  _displayName: Yassir
+  _look:
+    Name: 
+    Skin: 5
+    HairStyle: 0
+    HairColor: 1
+    Hat: 4
+    Top: 2
+    TopColor: 2
+    Bottom: 1
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Mask: {r: 0, g: 0, b: 0, a: 0}
+    Cap: {r: 0, g: 0, b: 0, a: 0}
+    Hem: {r: 0, g: 0, b: 0, a: 0}
+    Veil: {r: 0, g: 0, b: 0, a: 0}
+    VeilSway: 0
+    Glasses: 0
+    Child: 0
+  _leaveHour: 8
+  _homeHour: 19.3
+  _wanderRadius: 0
+  _speed: 0.9
+  _minPause: 20
+  _maxPause: 40
+  _zones:
+  - {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}
+  _lines:
+    Intro:
+    - Bienvenue au bar de la plage ! Jus de coco, eau de coco, coco. La carte est courte. Moi, c'est Yassir !
+    - "\xC7a, c'est mon bodu beru, \xAB grand tambour \xBB dans ma langue. On commence tout doucement, et \xE0 la fin tout le monde danse. C'est math\xE9matique."
+    - "Ma soeur A\xEFcha fait pousser un jardin sous l'eau. Aide-la, sinon elle va me demander de plonger, et j'ai horreur d'avoir les cheveux mouill\xE9s."
+    Daily:
+    - Le secret du rythme, c'est les silences. Le secret du jus de coco, c'est la coco.
+    - "Tu as vu le bernard-l'ermite ? Il a vol\xE9 une demi-noix de coco au bar. Maintenant, c'est sa maison. Je n'ai pas os\xE9 la reprendre."
+    - Mon meilleur client, c'est Ibrahim. Il ne boit rien, mais il reste longtemps.
+    - Un jour, une raie manta est venue juste devant la plage pendant que je jouais. Depuis, je joue tous les jours. On ne sait jamais.
+    - J'ai appris le tambour tout petit. Les voisins aussi, du coup.
+    Rain:
+    - "Quand il pleut, le toit du bar fait la batterie. On joue \xE0 deux !"
+    - "Viens t'abriter ! Ici, on n'est mouill\xE9 que d'un c\xF4t\xE9."
+    Night:
+    - La nuit, le sable est encore chaud. Le tambour aussi.
+    Aquarium:
+    - "{0} esp\xE8ces ! Tu m'en laisses une pour danser ? Non ? Dommage, le poisson-coffre a l'air d'avoir le sens du rythme."
+    Ask:
+    - "Ce soir, grillades au bar ! Il ne me manque que ce poisson : {0}. La moiti\xE9 de la recette ira au jardin de ma soeur."
+    - "Un client me r\xE9clame ce poisson : {0}. J'ai dit \xAB bien s\xFBr ! \xBB. Je n'aurais pas d\xFB. Aide-moi."
+    Waiting:
+    - "Et mon poisson ({0}) ? Le client en est \xE0 sa quatri\xE8me coco."
+    - "Toujours pas ({0}) ? Je vais jouer plus fort, \xE7a l'attirera peut-\xEAtre."
+    Thanks:
+    - "Ouais ! Celle-l\xE0, je te la joue au tambour !"
+    - "Tu me sauves la soir\xE9e ! Tiens, et la prochaine coco est pour moi."
+    KeepIt:
+    - "Attends, c'est ton seul ({0}) ? Garde-le, je servirai du coco grill\xE9."
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

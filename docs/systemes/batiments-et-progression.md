@@ -272,6 +272,15 @@
   deux lueurs dans le voile du milieu et la poupée retournée. **Fanal du cargo**
   (`Story/WreckLight`, testé, gardé dans `VillagerMemory`) : chaque commande servie avance d'une étape (panneau solaire et batteries,
   guirlande, lanterne sur le mât, allumage ; `World/WreckBeacon`, images posées sur le cargo) ; fini, il brille toutes les nuits.
+  **Aux Maldives** (`Editor/MaldivesVillageSetup`, répliques dans `MaldivesVillageSetup.Profiles.cs`, dessins
+  `Editor/MaldivesVillageArt`) : Aïcha (masque de plongée sur le front, `NpcExtras.Mask` ; sarong rayé, `Hem`) sur la plage face à son
+  jardin, Ibrahim le vieux capitaine (calotte, `Cap`) près du dhoni, Yassir, le petit frère d'Aïcha, assis au bar derrière son tambour
+  (`World/BeachDrum` : ses mains frappent quand il est à sa place et qu'on ne lui parle pas ; muet pour l'instant). Le soir, Ibrahim
+  disparaît à la maison de l'ouest, Aïcha et Yassir à celle au toit rouge (`_doorstep`). **Jardin de corail** (`Story/CoralNursery`,
+  testé, gardé dans `VillagerMemory`) : chaque commande servie à l'un des trois le fait pousser d'une étape au fond du lagon, entre les
+  villas et le ponton (cadres nus, boutures, couleurs et premiers poissons, récif, jardin plein de vie ; `World/CoralGarden`) ; fini,
+  une tortue en fait le tour et une raie manta le traverse sous les bouées. **Bernard-l'ermite** à la noix de coco devant le bar
+  (`World/CoconutHermit`) : il rentre sous sa noix quand on approche.
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et
   celui qui n'est pas encore rentré rentre d'un coup chez lui (sauf en pleine conversation). Ils glissent le long des
   obstacles et sautent au but s'ils restent bloqués 1,5 s. Ils s'arrêtent et se tournent vers

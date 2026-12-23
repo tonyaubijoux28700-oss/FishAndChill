@@ -405,6 +405,14 @@ namespace FishAndChill.Player
             {
                 c.Cylinder(x0, 18, x1, 22, e.Skirt, Part.Shorts);
                 for (int x = x0; x <= x1; x++) c.Darken(x, 22, 0.12f);
+                if (e.HasHem)
+                {
+                    for (int x = x0; x <= x1; x++)
+                    {
+                        c.Paint(x, 20, e.Hem, Part.Shorts);
+                        c.Paint(x, 22, e.Hem, Part.Shorts);
+                    }
+                }
             }
 
             if (e.HasRobe)
@@ -643,6 +651,38 @@ namespace FishAndChill.Player
                     c.Flat(fx, 7, e.HairFlower, Part.Hat);
                     c.Flat(back ? fx - 1 : fx + 1, 8, e.HairFlower, Part.Hat);
                     c.Flat(fx, 8, heart, Part.Hat);
+                }
+            }
+
+            if (e.HasCap)
+            {
+                // Calotte ronde et basse, bordure brodée.
+                Color stitch = Color.Lerp(e.Cap, new Color(0.24f, 0.40f, 0.56f), 0.55f);
+                float cx = side ? 7.6f : 8f;
+                c.Ellipse(cx, 7.4f, side ? 3.5f : 3.9f, 2.1f, e.Cap, Part.Hat, 8);
+                for (int x = side ? 5 : 4; x <= (side ? 10 : 11); x++) c.Set(x, 7, x % 2 == 0 ? stitch : e.Cap, Part.Hat, 0.92f);
+            }
+
+            if (e.HasMask)
+            {
+                // Masque de plongée relevé sur les cheveux : sangle noire, deux verres bleutés dans un cadre de couleur.
+                Color strap = new Color(0.10f, 0.11f, 0.14f), glass = new Color(0.46f, 0.80f, 0.94f), shine = new Color(0.94f, 1f, 1f);
+                for (int x = side ? 5 : 4; x <= 11; x++) c.Paint(x, 6, strap, Part.Hair);
+                if (side)
+                {
+                    foreach ((int x, int y, Color tone) in new[] { (9, 5, e.Mask), (10, 5, e.Mask), (9, 6, e.Mask), (10, 6, glass), (11, 6, shine), (9, 7, e.Mask), (10, 7, glass), (11, 7, glass) }) c.Flat(x, y, tone, Part.Hat);
+                }
+                else if (!back)
+                {
+                    string[] rows = { ".oooooo.", "obsoobso", "obboobbo", ".oo..oo." };
+                    for (int j = 0; j < rows.Length; j++)
+                    {
+                        for (int i = 0; i < 8; i++)
+                        {
+                            char k = rows[j][i];
+                            if (k != '.') c.Flat(4 + i, 4 + j, k == 'o' ? e.Mask : k == 's' ? shine : glass, Part.Hat);
+                        }
+                    }
                 }
             }
 
