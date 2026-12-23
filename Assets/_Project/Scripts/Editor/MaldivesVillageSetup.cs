@@ -11,7 +11,7 @@ namespace FishAndChill.Editor
     /// <summary>
     /// La vie des Maldives : Aïcha qui soigne les coraux, le vieux capitaine Ibrahim et Yassir au bar de plage (<see cref="Profiles"/>),
     /// puis leur coin dans la scène (<see cref="Install"/>) : le jardin de corail qui pousse dans le lagon commande après commande
-    /// (<see cref="Story.CoralNursery"/>), le tambour de Yassir et le bernard-l'ermite à la noix de coco. Places en cases dans la
+    /// (<see cref="Story.CoralNursery"/>), la maison au toit rouge où l'on entre (<see cref="BuildCoralHouse"/>), le tambour de Yassir et le bernard-l'ermite à la noix de coco. Places en cases dans la
     /// région de l'atoll (<see cref="AtollPlan"/>).
     /// </summary>
     public static partial class MaldivesVillageSetup
@@ -34,6 +34,32 @@ namespace FishAndChill.Editor
 
         private static Vector2 At(Vector2 cell) => Map.RegionBounds(Region).min + cell;
 
+        /// <summary>La maison au toit rouge d'Aïcha et de Yassir, où l'on entre : 16e maison d'habitant, pièce au-dessus de celle de Naar.</summary>
+        public static void BuildCoralHouse(WorldMap map, PlayerMovement player, CameraFollow follow)
+        {
+            GameObject facade = GameObject.Find("Maison en corail 2");   // l'ancien décor, sans porte
+            if (facade != null) Object.DestroyImmediate(facade);
+            Vector2Int cell = AtollPlan.Build().Houses[1];
+            Vector2 door = map.RegionBounds(Region).min + new Vector2(cell.x + 0.5f, cell.y);
+            // Ses anciens pieds pleins (murs, puis murets et joali), qui débordaient devant la porte.
+            FjordVillageSetup.ForgetSolid(map, new Rect(door.x - 2f, door.y - 0.1f, 4f, 2.4f));
+            FjordVillageSetup.ForgetSolid(map, new Rect(door.x - 2.5f, door.y + 0.1f, 5f, 0.7f));
+
+            Vector2 interior = GameObject.Find("Maison d'habitant 15").GetComponent<VillagerHouseBuilding>().InteriorOrigin + Vector2.up * 14f;
+            Sprite sprite = PixelArt.Save("Assets/_Project/Art/Buildings/Atoll_Maison_1.png", AtollLandmarkArt.House(1), VolumeCanvas.PixelsPerUnit, AtollLandmarkArt.HousePivot);
+            MapSetup.BuildVillagerHouse(15, door, interior, map, player, follow, HomeArt.CoralHouse, sprite, new Vector2(4f, 2.3f));
+
+            Transform house = GameObject.Find("Maison d'habitant 16").transform;
+            foreach ((string name, float x) in new[] { ("Muret de gauche", -2.5f), ("Muret de droite et joali", 1.9f) })
+            {
+                Transform old = house.Find(name);
+                if (old != null) Object.DestroyImmediate(old.gameObject);
+                var wall = new GameObject(name);
+                wall.transform.SetParent(house, false);
+                LakeVillageSetup.Solid(wall, new Rect(x, 0.1f, 0.6f, 0.7f));
+            }
+        }
+
         /// <summary>Son coin, le chemin qui y mène, la porte où il disparaît le soir et ce qu'il regarde.</summary>
         public static void Settle(SerializedObject villager, string id)
         {
@@ -43,7 +69,7 @@ namespace FishAndChill.Editor
             // Ibrahim habite la maison de l'ouest ; Aïcha et son frère Yassir celle du milieu, au toit rouge.
             Vector2Int house = plan.Houses[ibrahim ? 0 : 1];
             villager.FindProperty("_anchor").vector2Value = At(anchor);
-            villager.FindProperty("_doorstep").vector2Value = At(new Vector2(house.x + 0.5f, house.y - 0.5f));
+            villager.FindProperty("_doorstep").vector2Value = ibrahim ? At(new Vector2(house.x + 0.5f, house.y - 0.5f)) : Vector2.zero;   // sa maison à lui reste fermée
             villager.FindProperty("_focus").vector2Value = ibrahim ? At(new Vector2(plan.Dhoni.x + 0.5f, plan.Dhoni.y)) : id == "aicha" ? At(Garden) : At(Seat + Vector2.down * 10f);
             villager.FindProperty("_whereabouts").stringValue = "aux Maldives";
 
@@ -117,6 +143,7 @@ namespace FishAndChill.Editor
         public static void InstallInOpenScene()
         {
             var player = Object.FindAnyObjectByType<PlayerMovement>();
+            BuildCoralHouse(Map, player, Object.FindAnyObjectByType<CameraFollow>());
             VillagerSetup.Place(Profiles(), null, Vector2.zero, Map, player, Object.FindAnyObjectByType<DayNightCycle>(),
                 Object.FindAnyObjectByType<WeatherSystem>(), Object.FindAnyObjectByType<PlayerProgress>());
             Install(player);

@@ -550,6 +550,9 @@ namespace FishAndChill.Editor
             // La cabane de Naar, sur la Côte des Squelettes : 15e.
             SkeletonVillageSetup.BuildShack(worldMap, player.GetComponent<PlayerMovement>(), follow);
 
+            // La maison d'Aïcha et de Yassir, aux Maldives : 16e.
+            MaldivesVillageSetup.BuildCoralHouse(worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 
