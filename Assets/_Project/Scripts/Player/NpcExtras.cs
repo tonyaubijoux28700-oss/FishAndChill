@@ -6,7 +6,7 @@ namespace FishAndChill.Player
     /// <summary>
     /// Ce qu'un habitant porte en plus d'une apparence de pêcheur (<see cref="CharacterLook"/>), dessiné par
     /// <see cref="CharacterPainter"/> dans les 4 directions avec le même pas : barbe, bonnet à pompon, jupe ou robe,
-    /// pantalon long et bottes, lunettes, fleur dans les cheveux, foulard d'ama noué (avec ses deux signes porte-bonheur), parka à capuche de fourrure, tresses, masque de plongée sur le front, calotte, sarong rayé, chapeau de brousse à bouchons, bonnet de sauveteur, taille d'enfant. Une couleur à alpha 0 = absent.
+    /// pantalon long et bottes, lunettes, fleur dans les cheveux, foulard d'ama noué (avec ses deux signes porte-bonheur), parka à capuche de fourrure, tresses, masque de plongée sur le front, calotte, sarong rayé, chapeau de brousse à bouchons, bonnet de sauveteur, bandeau torsadé, taille d'enfant. Une couleur à alpha 0 = absent.
     /// </summary>
     [Serializable]
     public sealed class NpcExtras
@@ -29,6 +29,7 @@ namespace FishAndChill.Player
         public Color Hem;     // rayures en bas de la jupe (sarong)
         public Color BushHat;   // chapeau de brousse à large bord, bouchons pendus au bout de ficelles
         public Color SurfCap;   // bonnet des sauveteurs australiens, quartiers rouges et de cette couleur ; crème blanche sur le nez
+        public Color Hachimaki;   // bandeau de tissu torsadé, noué sur le front
         public Color Veil;
         public int VeilSway;   // le pan du voile dans le vent (0 à 3)
         public bool Glasses;
@@ -52,6 +53,7 @@ namespace FishAndChill.Player
         public bool HasHem => Hem.a > 0f;
         public bool HasBushHat => BushHat.a > 0f;
         public bool HasSurfCap => SurfCap.a > 0f;
+        public bool HasHachimaki => Hachimaki.a > 0f;
         public bool HasVeil => Veil.a > 0f;
 
         /// <summary>Le même habitant, le voile à une autre image du vent.</summary>

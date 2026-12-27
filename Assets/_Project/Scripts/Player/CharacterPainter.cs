@@ -711,6 +711,16 @@ namespace FishAndChill.Player
                 else if (!back) { c.Paint(7, 10, Color.white, Part.Skin); c.Paint(8, 10, Color.white, Part.Skin); }
             }
 
+            if (e.HasHachimaki)
+            {
+                // Bandeau torsadé autour du front, noeud devant (de face) ou deux bouts qui pendent derrière.
+                Color twist = Color.Lerp(e.Hachimaki, new Color(0.30f, 0.40f, 0.62f), 0.45f);
+                for (int x = side ? 5 : 4; x <= 11; x++) c.Set(x, 7, x % 3 == 0 ? twist : e.Hachimaki, Part.Hat, x < 8 ? 1.05f : 0.92f);
+                if (side) { c.Set(4, 7, e.Hachimaki, Part.Hat, 1f); c.Set(4, 8, twist, Part.Hat, 1f); c.Set(3, 9, e.Hachimaki, Part.Hat, 0.95f); }
+                else if (back) { c.Set(7, 8, e.Hachimaki, Part.Hat, 1f); c.Set(8, 9, twist, Part.Hat, 1f); c.Set(7, 10, e.Hachimaki, Part.Hat, 0.9f); }
+                else { c.Set(7, 6, e.Hachimaki, Part.Hat, 1.05f); c.Set(8, 6, twist, Part.Hat, 1f); }
+            }
+
             if (e.HasVeil) DrawVeil(c, e, side, back);
 
             Color[,] pixels = c.Render();

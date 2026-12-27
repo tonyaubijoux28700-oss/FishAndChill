@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Fumiko
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: fumiko
+  _displayName: Fumiko
+  _look:
+    Name: 
+    Skin: 1
+    HairStyle: 5
+    HairColor: 1
+    Hat: 0
+    Top: 1
+    TopColor: 5
+    Bottom: 1
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0.96, g: 0.92, b: 0.86, a: 1}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0.56, g: 0.34, b: 0.62, a: 1}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Mask: {r: 0, g: 0, b: 0, a: 0}
+    Cap: {r: 0, g: 0, b: 0, a: 0}
+    Hem: {r: 0, g: 0, b: 0, a: 0}
+    BushHat: {r: 0, g: 0, b: 0, a: 0}
+    SurfCap: {r: 0, g: 0, b: 0, a: 0}
+    Hachimaki: {r: 0, g: 0, b: 0, a: 0}
+    Veil: {r: 0, g: 0, b: 0, a: 0}
+    VeilSway: 0
+    Glasses: 0
+    Child: 0
+  _leaveHour: 5.6
+  _homeHour: 18.4
+  _wanderRadius: 0.25
+  _speed: 0.8
+  _minPause: 7
+  _maxPause: 14
+  _zones:
+  - {fileID: 11400000, guid: 1f23c7bcb94141241a3822bb70be8c18, type: 2}
+  _lines:
+    Intro:
+    - Bienvenue au bain chaud de la baie ! Je suis Fumiko, la patronne. C'est complet. Oui, encore.
+    - "Ils sont arriv\xE9s un matin d'hiver, pour cinq minutes. C'\xE9tait il y a deux ans. Le gros m'a m\xEAme pris une serviette."
+    - "Mon mari, c'est Genzo, sur la plage. Il p\xEAche, moi je n\xE9gocie avec des singes. Aide-nous pour le bassin de Hana : au moins, les carpes, \xE7a ne pique pas les savons."
+    Daily:
+    - "Tu as vu ? D\xE8s que je parle, ils se tournent. Quatre dos. Quatre !"
+    - "L'eau vient du volcan. Elle est bien chaude, elle d\xE9tend, elle rend la peau douce. Regarde-les. Ils ont une peau de b\xE9b\xE9."
+    - "On se lave avant d'entrer dans le bain, c'est la r\xE8gle. Eux aussi, ils le font. Je ne peux m\xEAme pas les mettre dehors pour \xE7a."
+    - "J'ai mis un panneau \xAB interdit aux singes \xBB. Ils s'en servent pour poser leurs affaires."
+    - "Le petit m'a offert une noisette, hier. Ce n'est pas un loyer. Mais c'est un d\xE9but."
+    Rain:
+    - Un bain chaud sous la pluie, il n'y a rien de meilleur. Enfin, c'est ce qu'ils ont l'air de penser.
+    - "Avec la pluie, le bain d\xE9borde. Les singes, eux, ne bougent pas d'un poil."
+    Night:
+    - Le soir, le bain ferme. Je le dis bien fort. Personne ne sort.
+    Aquarium:
+    - "{0} esp\xE8ces, et elles restent toutes dans leur bassin ? Il faudra m'expliquer comment tu fais."
+    Ask:
+    - 'J''ai de vrais clients demain. Avec des tickets ! Je voudrais leur servir ce poisson : {0}. Tu me le trouves ?'
+    - 'Le marchand de carpes vient prendre un bain. Il aime ce poisson : {0}. S''il est content, il fera un geste pour le bassin. Tu m''aides ?'
+    Waiting:
+    - Et ce poisson ({0}) ? Mes clients attendent. Ceux qui paient, je veux dire.
+    - Pas encore ({0}) ? Respire. Prends un bain. Ah non, c'est vrai, c'est complet.
+    Thanks:
+    - "Merci mille fois ! Tiens, voil\xE0 pour toi. Et une serviette gratuite, si j'en retrouve une."
+    - "Quel beau poisson ! Vite, \xE0 la cuisine, avant que le gros ne le voie."
+    KeepIt:
+    - "C'est ton seul ({0}) ? Garde-le, voyons. Ici, on sait ce que c'est, de ne plus rien avoir \xE0 soi."
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Hana
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: hana
+  _displayName: Hana
+  _look:
+    Name: 
+    Skin: 0
+    HairStyle: 4
+    HairColor: 1
+    Hat: 0
+    Top: 1
+    TopColor: 8
+    Bottom: 3
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0.86, g: 0.2, b: 0.16, a: 1}
+    Pants: {r: 0, g: 0, b: 0, a: 0}
+    HairFlower: {r: 1, g: 0.94, b: 0.96, a: 1}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Mask: {r: 0, g: 0, b: 0, a: 0}
+    Cap: {r: 0, g: 0, b: 0, a: 0}
+    Hem: {r: 0, g: 0, b: 0, a: 0}
+    BushHat: {r: 0, g: 0, b: 0, a: 0}
+    SurfCap: {r: 0, g: 0, b: 0, a: 0}
+    Hachimaki: {r: 0, g: 0, b: 0, a: 0}
+    Veil: {r: 0, g: 0, b: 0, a: 0}
+    VeilSway: 0
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6
+  _homeHour: 19
+  _wanderRadius: 0.05
+  _speed: 0.7
+  _minPause: 8
+  _maxPause: 16
+  _zones:
+  - {fileID: 11400000, guid: 1f23c7bcb94141241a3822bb70be8c18, type: 2}
+  _lines:
+    Intro:
+    - "Bonjour ! Je suis Hana, la gardienne du sanctuaire. Attention, tu marches sur mon tas. Ce n'est rien, il \xE9tait rat\xE9."
+    - "Je balaie les p\xE9tales. J'ai commenc\xE9 il y a trois ans. Je sens que j'y suis presque."
+    - "Tu vois le bassin, juste l\xE0 ? Avant, il \xE9tait plein de carpes de toutes les couleurs. Si tu p\xEAches pour nous, on pourra le remettre en \xE9tat. Une carpe apr\xE8s l'autre !"
+    Daily:
+    - Les cerisiers fleurissent une dizaine de jours par an. Sauf ici. Personne ne sait pourquoi. Mon balai non plus.
+    - "Le grand portail rouge s'appelle un torii. Quand tu passes dessous, tu entres chez les esprits. Essuie tes pieds, s'il te pla\xEEt."
+    - "Une carpe ko\xEF peut vivre plus de cinquante ans. Elle reconna\xEEt celui qui la nourrit. Et elle fait semblant de ne pas voir les autres."
+    - "J'ai demand\xE9 un petit miracle au sanctuaire : moins de vent. J'ai re\xE7u plus de p\xE9tales."
+    - "Genzo me garde toujours un poisson s\xE9ch\xE9. Son chat me le reprend toujours."
+    Rain:
+    - "Les p\xE9tales mouill\xE9s collent au balai. Et au sol. Et \xE0 moi."
+    - "Quand il pleut, les carpes montent \xE0 la surface. Elles croient qu'on leur lance \xE0 manger."
+    Night:
+    - "La nuit, les lanternes s'allument le long de l'all\xE9e. Les esprits rentrent chez eux. Moi aussi."
+    Aquarium:
+    - "{0} esp\xE8ces ! Il te faudrait un sanctuaire. Et quelqu'un pour balayer devant."
+    Ask:
+    - "Pour la f\xEAte du sanctuaire, il nous faut une offrande : ce poisson, {0}. Le vieux vendeur de carpes l'adore, il nous fera un prix. Tu m'aides ?"
+    - "J'ai promis ce poisson au jardinier : {0}. En \xE9change, il s'occupe du bassin avec nous. Tu veux bien ?"
+    Waiting:
+    - Pas encore de poisson ({0}) ? Pas de souci. Moi non plus, je n'ai pas fini.
+    - "J'attends toujours ce poisson : {0}. J'ai fait un tas expr\xE8s pour patienter."
+    Thanks:
+    - "Merci ! Les esprits sont contents. Ils ont souffl\xE9 sur mon tas, \xE7a veut dire oui."
+    - Magnifique ! Tiens, c'est pour toi. Et ne marche pas sur le tas en partant.
+    KeepIt:
+    - C'est le seul que tu as ({0}) ? Alors garde-le. Les esprits comprendront.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

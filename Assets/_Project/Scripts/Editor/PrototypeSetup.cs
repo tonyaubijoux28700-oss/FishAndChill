@@ -864,6 +864,7 @@ namespace FishAndChill.Editor
             SkeletonVillageSetup.Install();
             MaldivesVillageSetup.Install(movement);
             ReefVillageSetup.Install(movement);
+            JapanVillageSetup.Install();
             var dialogueBox = partie.GetComponent<UI.DialogueBox>();
             if (dialogueBox == null)
             {

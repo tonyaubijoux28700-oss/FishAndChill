@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Genzo
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: genzo
+  _displayName: Genzo
+  _look:
+    Name: 
+    Skin: 3
+    HairStyle: 6
+    HairColor: 5
+    Hat: 0
+    Top: 1
+    TopColor: 8
+    Bottom: 1
+  _extras:
+    Beard: {r: 0.82, g: 0.82, b: 0.8, a: 1}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.3, g: 0.3, b: 0.34, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0.2, g: 0.3, b: 0.52, a: 1}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Mask: {r: 0, g: 0, b: 0, a: 0}
+    Cap: {r: 0, g: 0, b: 0, a: 0}
+    Hem: {r: 0, g: 0, b: 0, a: 0}
+    BushHat: {r: 0, g: 0, b: 0, a: 0}
+    SurfCap: {r: 0, g: 0, b: 0, a: 0}
+    Hachimaki: {r: 0.96, g: 0.96, b: 0.94, a: 1}
+    Veil: {r: 0, g: 0, b: 0, a: 0}
+    VeilSway: 0
+    Glasses: 0
+    Child: 0
+  _leaveHour: 5.3
+  _homeHour: 18.6
+  _wanderRadius: 0.35
+  _speed: 0.5
+  _minPause: 7
+  _maxPause: 15
+  _zones:
+  - {fileID: 11400000, guid: 1f23c7bcb94141241a3822bb70be8c18, type: 2}
+  _lines:
+    Intro:
+    - "Hm. Un p\xEAcheur. Genzo, pareil. Ma barque et moi, on a le m\xEAme \xE2ge. Elle fuit moins que moi."
+    - Le chat, c'est Sashimi. Je ne l'ai pas choisi. Il a choisi mes poissons, et je suis venu avec.
+    - "La petite Hana veut ramener des carpes dans le bassin. Rends-nous service avec ta canne, et on lui fait la surprise. Enfin, une carpe \xE0 la fois."
+    Daily:
+    - "Un poisson s\xE9ch\xE9 au soleil, c'est meilleur le lendemain. Encore faut-il qu'il y ait un lendemain. Sashimi, descends de l\xE0 !"
+    - Ce matin, j'avais quatre poissons sur la corde. Ce soir, j'en aurai trois et un chat qui dort.
+    - "Chiyo ? Elle \xE9tait d\xE9j\xE0 vieille quand j'\xE9tais gamin. Bon. Tu n'aurais pas vu mon chat ?"
+    - "Les deux rochers dans la mer, attach\xE9s par une corde, on dit que c'est un couple mari\xE9. Comme Fumiko et moi. Sauf qu'eux, ils ne parlent pas de singes."
+    - "Si la mer est trop calme, m\xE9fie-toi. Si elle est agit\xE9e, m\xE9fie-toi aussi. C'est tout ce que je sais, et j'ai mis soixante ans."
+    Rain:
+    - Il pleut sur mes poissons secs. Ce sont redevenus des poissons.
+    - "Sashimi d\xE9teste la pluie. Il est sous ma barque. Il fait comme si c'\xE9tait son id\xE9e."
+    Night:
+    - "La nuit, les calmars montent vers la lumi\xE8re. Les vieux p\xEAcheurs, eux, montent se coucher."
+    Aquarium:
+    - "{0} esp\xE8ces, et aucune \xE0 s\xE9cher ? Quel g\xE2chis. Enfin, c'est joli."
+    Ask:
+    - "Je voulais p\xEAcher ce poisson : {0}. Mais Sashimi a mang\xE9 l'app\xE2t, puis le bouchon. Tu y vas pour moi ?"
+    - "L'\xE9leveur de carpes est un vieux copain. Il \xE9change contre ce poisson : {0}. Tu m'en rapportes un ?"
+    Waiting:
+    - Alors, ce poisson ({0}) ? Prends ton temps. Le chat, lui, il attend.
+    - Toujours pas ({0}) ? La mer n'est pas une boutique. C'est dommage, d'ailleurs.
+    Thanks:
+    - "Hm. Belle b\xEAte. Venant de moi, c'est un tr\xE8s grand compliment. Tiens."
+    - Parfait. Cache-le vite, il nous regarde. Pas le poisson. Le chat.
+    KeepIt:
+    - Tu n'en as qu'un ({0}) ? Garde-le. Et surtout, garde-le loin du chat.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

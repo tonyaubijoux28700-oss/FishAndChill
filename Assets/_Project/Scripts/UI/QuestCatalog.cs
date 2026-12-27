@@ -346,6 +346,7 @@ namespace FishAndChill.UI
                 if (WreckLight.Lives(villager.Id) && !WreckLight.Ready) quest.Note += $"   •   Fanal du cargo : {WreckLight.Built} / {WreckLight.Steps}";
                 if (CoralNursery.Lives(villager.Id) && !CoralNursery.Ready) quest.Note += $"   •   Jardin de corail : {CoralNursery.Grown} / {CoralNursery.Steps}";
                 if (TurtleCare.Lives(villager.Id) && !TurtleCare.Free) quest.Note += $"   •   Tortue Crêpe : {TurtleCare.Healed} / {TurtleCare.Steps}";
+                if (KoiBasin.Lives(villager.Id) && !KoiBasin.Ready) quest.Note += $"   •   Bassin aux carpes : {KoiBasin.Koi} / {KoiBasin.Steps}";
                 list.Add(quest);
             }
 

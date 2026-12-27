@@ -538,6 +538,9 @@ namespace FishAndChill.Villagers
             // Une commande servie sur la Grande Barrière : la tortue Crêpe va mieux.
             if (TurtleCare.Lives(id) && waiting && _request.DoneToday) pages.AddRange(TurtleCare.Advance());
 
+            // Une commande servie dans la baie d'Izu : une carpe de plus dans le bassin du sanctuaire.
+            if (KoiBasin.Lives(id) && waiting && _request.DoneToday) pages.AddRange(KoiBasin.Advance());
+
             // Chiyo donne son épuisette à qui n'en a pas encore.
             string[] gift = _profile != null ? _profile.Lines.NetGift : null;
             if (gift != null && gift.Length > 0 && _progress != null && _progress.ReceiveNet()) pages.AddRange(gift);
