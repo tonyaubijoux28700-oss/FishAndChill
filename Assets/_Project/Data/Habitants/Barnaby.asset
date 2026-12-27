@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Barnaby
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: barnaby
+  _displayName: Barnaby
+  _look:
+    Name: 
+    Skin: 3
+    HairStyle: 0
+    HairColor: 5
+    Hat: 0
+    Top: 1
+    TopColor: 8
+    Bottom: 2
+  _extras:
+    Beard: {r: 0.86, g: 0.85, b: 0.82, a: 1}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.46, g: 0.4, b: 0.3, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0.62, g: 0.52, b: 0.34, a: 1}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Mask: {r: 0, g: 0, b: 0, a: 0}
+    Cap: {r: 0, g: 0, b: 0, a: 0}
+    Hem: {r: 0, g: 0, b: 0, a: 0}
+    BushHat: {r: 0.56, g: 0.38, b: 0.22, a: 1}
+    SurfCap: {r: 0, g: 0, b: 0, a: 0}
+    Veil: {r: 0, g: 0, b: 0, a: 0}
+    VeilSway: 0
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6
+  _homeHour: 18.8
+  _wanderRadius: 0.7
+  _speed: 0.5
+  _minPause: 7
+  _maxPause: 16
+  _zones:
+  - {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}
+  _lines:
+    Intro:
+    - Tiens, de la visite. Barnaby. Soixante ans de brousse, trois serpents dans les bottes, et j'ai toujours les bottes.
+    - "Le panneau l\xE0-bas dit \xAB attention, crocodiles \xBB. Il est vieux, le panneau. Il n'y en a plus un seul dans cette crique. Je le saurais."
+    - "La petite Tilly, c'est ma petite-fille. Elle s'est mis en t\xEAte de sauver une tortue. Donne-lui un coup de main, et je te raconterai la fois o\xF9 j'ai box\xE9 un kangourou."
+    Daily:
+    - "Le crocodile de 1974 faisait douze m\xE8tres. Quinze, avec le chapeau. Oui, il portait mon chapeau."
+    - "Les bouchons sur mon chapeau, c'est pour les mouches. Elles s'y cognent et elles r\xE9fl\xE9chissent \xE0 leur vie."
+    - "Je te le dis : pas un crocodile dans cette crique. Pourquoi tu regardes derri\xE8re moi comme \xE7a ?"
+    - "Les grandes tours rouges dans l'herbe, ce sont des termiti\xE8res. Des millions d'ouvri\xE8res, et pas une qui se plaint. Enfin, je n'entends pas bien."
+    - "J'ai box\xE9 un kangourou, une fois. Match nul. Il a demand\xE9 une revanche, j'ai d\xE9m\xE9nag\xE9."
+    Rain:
+    - Bah, une averse. En 1988, il a plu si fort que les poissons traversaient sur la piste.
+    - "Quand il pleut, la crique monte. Et avec elle, ce qu'il y a dedans. C'est-\xE0-dire rien. Rien du tout."
+    Night:
+    - "La nuit, tu verras peut-\xEAtre deux petites lumi\xE8res jaunes sur la crique. Des lucioles. S\xFBrement des lucioles."
+    Aquarium:
+    - "{0} esp\xE8ces ? J'en ai p\xEAch\xE9 le double. Mais personne n'\xE9tait l\xE0 pour voir."
+    Ask:
+    - "J'ai promis ce poisson \xE0 la petite pour sa tortue : {0}. Mais mon dos dit non. Tu irais pour moi ?"
+    - "En 1962, j'ai p\xEAch\xE9 ce poisson avec un lacet : {0}. Aujourd'hui, je n'ai plus que des scratchs. Tu m'en rapportes un ?"
+    Waiting:
+    - "Alors, ce poisson ({0}) ? En 1962, \xE7a m'a pris quatre minutes."
+    - "Pas encore ({0}) ? Prends ton temps. Mais reste loin de la crique. Pour rien. Comme \xE7a."
+    Thanks:
+    - "Ha ! Il est presque aussi gros que le mien. Presque. Tiens, tu l'as m\xE9rit\xE9."
+    - "Beau travail. Je raconterai qu'il faisait deux m\xE8tres, \xE7a te va ?"
+    KeepIt:
+    - "C'est ton seul ({0}) ? Alors garde-le. Une belle histoire, \xE7a commence toujours par un seul poisson."
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

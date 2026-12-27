@@ -283,6 +283,15 @@
   villas et le ponton (cadres nus, boutures, couleurs et premiers poissons, récif, jardin plein de vie ; `World/CoralGarden`) ; fini,
   une tortue en fait le tour et une raie manta le traverse sous les bouées. **Bernard-l'ermite** à la noix de coco devant le bar
   (`World/CoconutHermit`) : il rentre sous sa noix quand on approche.
+  **Sur la Grande Barrière** (`Editor/ReefVillageSetup`, répliques dans `ReefVillageSetup.Profiles.cs`, dessins
+  `Editor/ReefVillageArt`) : Tilly la soigneuse près du ponton, Lachlan le sauveteur au pied de sa tour (bonnet rouge et jaune, crème
+  sur le nez, `NpcExtras.SurfCap`), le vieux Barnaby, grand-père de Tilly, au bord de la crique (chapeau à bouchons,
+  `NpcExtras.BushHat`). Le soir, Tilly et Barnaby disparaissent à la maison sur pilotis, Lachlan à sa tour (`_doorstep`). **Tortue
+  Crêpe** (`Story/TurtleCare`, testé, gardé dans `VillagerMemory`) : chaque commande servie à l'un des trois la guérit d'une étape dans
+  son bassin (filet, pansement et parasol, salades de mer, elle nage, bassin vide ; `World/TurtlePool`, l'ardoise coche les étapes) ;
+  relâchée, elle va et vient devant la plage. **Crocodile** de la crique (`World/CreekCrocodile`) : il s'enfonce et ne montre plus que
+  ses yeux quand on approche ; Barnaby jure qu'il n'y en a plus. **Kookaburra** sur la tour (`World/LaughingBird`) : il rit de temps en
+  temps et chaque fois que Lachlan parle, se tait la nuit ; muet pour l'instant.
   **La nuit tombée** (lampadaires tout allumés, `VillagerSchedule.IsDark`, de 19 h 30 à l'aube), personne ne sort et
   celui qui n'est pas encore rentré rentre d'un coup chez lui (sauf en pleine conversation). Ils glissent le long des
   obstacles et sautent au but s'ils restent bloqués 1,5 s. Ils s'arrêtent et se tournent vers

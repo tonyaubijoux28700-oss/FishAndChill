@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab56bbc658e2934ba802a381e643029, type: 3}
+  m_Name: Tilly
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Villagers.VillagerProfile
+  _id: tilly
+  _displayName: Tilly
+  _look:
+    Name: 
+    Skin: 1
+    HairStyle: 4
+    HairColor: 3
+    Hat: 0
+    Top: 1
+    TopColor: 3
+    Bottom: 2
+  _extras:
+    Beard: {r: 0, g: 0, b: 0, a: 0}
+    Beanie: {r: 0, g: 0, b: 0, a: 0}
+    Skirt: {r: 0, g: 0, b: 0, a: 0}
+    Pants: {r: 0.72, g: 0.62, b: 0.42, a: 1}
+    HairFlower: {r: 0, g: 0, b: 0, a: 0}
+    Headscarf: {r: 0, g: 0, b: 0, a: 0}
+    Jacket: {r: 0, g: 0, b: 0, a: 0}
+    Beret: {r: 0, g: 0, b: 0, a: 0}
+    Apron: {r: 0, g: 0, b: 0, a: 0}
+    ConicalHat: {r: 0, g: 0, b: 0, a: 0}
+    Robe: {r: 0, g: 0, b: 0, a: 0}
+    Parka: {r: 0, g: 0, b: 0, a: 0}
+    Braids: {r: 0, g: 0, b: 0, a: 0}
+    Mask: {r: 0, g: 0, b: 0, a: 0}
+    Cap: {r: 0, g: 0, b: 0, a: 0}
+    Hem: {r: 0, g: 0, b: 0, a: 0}
+    BushHat: {r: 0, g: 0, b: 0, a: 0}
+    SurfCap: {r: 0, g: 0, b: 0, a: 0}
+    Veil: {r: 0, g: 0, b: 0, a: 0}
+    VeilSway: 0
+    Glasses: 0
+    Child: 0
+  _leaveHour: 6.3
+  _homeHour: 19
+  _wanderRadius: 0.35
+  _speed: 0.7
+  _minPause: 6
+  _maxPause: 14
+  _zones:
+  - {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}
+  _lines:
+    Intro:
+    - "Chut, pas trop fort, j'ai une patiente. Moi, c'est Tilly, je soigne les animaux marins. Et elle, dans le bassin, c'est Cr\xEApe."
+    - "Cr\xEApe, parce que je l'ai trouv\xE9e toute plate sur le sable, emm\xEAl\xE9e dans un vieux filet. Elle a au moins quarante ans, et d\xE9j\xE0 son petit caract\xE8re."
+    - "Les soins, \xE7a co\xFBte cher. Si tu p\xEAches pour nous, chaque poisson livr\xE9 l'aidera \xE0 retrouver la mer. Regarde l'ardoise, je coche les \xE9tapes !"
+    Daily:
+    - "Une tortue verte, \xE7a peut vivre plus de soixante-dix ans. Et \xE7a ne conna\xEEt m\xEAme pas la d\xE9finition du mot \xAB press\xE9 \xBB."
+    - "Les tortues reviennent pondre sur la plage o\xF9 elles sont n\xE9es. Moi, je me perds en revenant de la boulangerie."
+    - "Tu vois un filet qui tra\xEEne ? Tu le ramasses. Tu vois un sac en plastique ? Pareil. Pour une tortue, \xE7a ressemble \xE0 une m\xE9duse."
+    - "Ma derni\xE8re patiente \xE9tait une raie. Tr\xE8s polie. Elle m'a piqu\xE9e, mais poliment."
+    - "Papi Barnaby dit qu'il a \xE9lev\xE9 un crocodile au biberon. Il dit beaucoup de choses, papi."
+    Rain:
+    - "Il pleut ! Cr\xEApe est ravie. Elle est d\xE9j\xE0 dans l'eau, tu me diras."
+    - La pluie des tropiques, c'est comme une douche, mais tu n'as pas choisi l'heure.
+    Night:
+    - "La nuit, les b\xE9b\xE9s tortues suivent la lune jusqu'\xE0 la mer. Alors ici, on \xE9teint les lampes de la plage."
+    Aquarium:
+    - "{0} esp\xE8ces \xE0 l'aquarium ? J'esp\xE8re que tu leur parles. Moi, je leur parle."
+    Ask:
+    - "Le v\xE9t\xE9rinaire de la ville adore ce poisson : {0}. En \xE9change, il me donne des pansements \xE9tanches pour Cr\xEApe. Tu m'aides ?"
+    - "J'ai un march\xE9 avec le cuisinier du bateau de plong\xE9e. Ce poisson : {0}, contre des vitamines. Tu veux bien ?"
+    Waiting:
+    - "Pas encore de poisson ({0}) ? Cr\xEApe a tout son temps. C'est moi qui n'en ai pas."
+    - "Il me faut toujours ce poisson : {0}. Le v\xE9t\xE9rinaire m'a rappel\xE9e deux fois."
+    Thanks:
+    - "Merci ! Cr\xEApe te remercie aussi. Enfin, elle a clign\xE9 de l'oeil."
+    - "G\xE9nial ! Tiens, c'est pour toi. Je file m'occuper de ma patiente."
+    KeepIt:
+    - C'est le seul que tu as ({0}) ? Non, non, garde-le.
+    NetGift: []
+    ShovelGift: []
+    TreasureReward: []

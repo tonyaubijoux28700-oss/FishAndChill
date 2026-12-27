@@ -686,6 +686,31 @@ namespace FishAndChill.Player
                 }
             }
 
+            if (e.HasBushHat)
+            {
+                // Chapeau de brousse : calotte pincée, ruban sombre, large bord ; les bouchons chassent les mouches.
+                Color band = Color.Lerp(e.BushHat, Color.black, 0.55f), cork = new Color(0.90f, 0.72f, 0.46f);
+                float cx = side ? 7.6f : 8f;
+                c.Ellipse(cx, 5.4f, side ? 3.3f : 3.6f, 3f, e.BushHat, Part.Hat, 7);
+                for (int x = side ? 5 : 5; x <= 10; x++) c.Set(x, 6, band, Part.Hat, 1f);
+                for (int x = 1; x <= 14; x++) c.Set(x, 7, e.BushHat, Part.Hat, x < 5 ? 1.16f : x < 11 ? 1f : 0.82f);
+                for (int x = 2; x <= 13; x++) c.Set(x, 8, Color.Lerp(e.BushHat, Color.black, 0.26f), Part.Hat, 0.9f);
+                foreach (int x in side ? new[] { 2, 13 } : new[] { 1, 14 }) { c.Set(x, 9, cork, Part.Hat, 1f); c.Set(x, 10, cork, Part.Hat, 0.82f); }
+            }
+
+            if (e.HasSurfCap)
+            {
+                // Bonnet des sauveteurs : quartiers rouges et jaunes, noué sous le menton ; crème solaire blanche sur le nez.
+                Color red = new Color(0.88f, 0.18f, 0.16f);
+                float cx = side ? 7.6f : 8f;
+                c.Ellipse(cx, 6.8f, side ? 3.8f : 4.2f, 2.9f, e.SurfCap, Part.Hat, 8);
+                for (int x = 3; x <= 12; x++)
+                    for (int y = 3; y <= 8; y++)
+                        if (side ? x < 8 : x < 6 || x > 9) c.Paint(x, y, red, Part.Hat);
+                if (side) { c.Paint(8, 11, e.SurfCap, Part.Skin); c.Flat(12, 10, Color.white, Part.Skin); }
+                else if (!back) { c.Paint(7, 10, Color.white, Part.Skin); c.Paint(8, 10, Color.white, Part.Skin); }
+            }
+
             if (e.HasVeil) DrawVeil(c, e, side, back);
 
             Color[,] pixels = c.Render();
