@@ -556,6 +556,9 @@ namespace FishAndChill.Editor
             // La maison sur pilotis de Tilly et Barnaby, sur la Grande Barrière : 17e.
             ReefVillageSetup.BuildQueenslander(worldMap, player.GetComponent<PlayerMovement>(), follow);
 
+            // La maison au toit de paille de Genzo et Fumiko, dans la baie d'Izu : 18e.
+            JapanVillageSetup.BuildHearthHouse(worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 

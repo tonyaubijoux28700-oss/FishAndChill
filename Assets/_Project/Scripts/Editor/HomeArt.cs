@@ -40,6 +40,7 @@ namespace FishAndChill.Editor
                 case 0: return new[] { new Rect(0.3f, 3.4f, 1.6f, 1.2f), new Rect(7.1f, 3.3f, 1.6f, 1.3f), new Rect(6.0f, 1.1f, 2.6f, 1.0f) };
                 case 1: return new[] { new Rect(0.8f, 3.6f, 3.0f, 1.0f), new Rect(6.8f, 3.6f, 1.9f, 1.0f), new Rect(4.6f, 1.8f, 1.4f, 0.6f) };
                 case LogCabin: return new[] { new Rect(0.2f, 3.4f, 2.6f, 1.2f), new Rect(3.1f, 3.4f, 2.0f, 0.9f), new Rect(6.3f, 3.3f, 2.5f, 1.3f), new Rect(0.75f, 1.45f, 1.9f, 0.8f), new Rect(6.1f, 1.4f, 2.2f, 0.8f) };
+                case HearthHouse: return new[] { new Rect(0.2f, 3.4f, 2.1f, 1.2f), new Rect(6.0f, 3.4f, 1.3f, 1.2f), new Rect(7.35f, 3.4f, 1.55f, 1.2f), new Rect(3.72f, 1.6f, 1.7f, 0.95f), new Rect(6.9f, 1.2f, 1.2f, 0.65f), new Rect(0.4f, 0.8f, 1.4f, 0.85f) };
                 case Queenslander: return new[] { new Rect(0.2f, 3.4f, 2.1f, 1.2f), new Rect(4.75f, 3.25f, 2f, 1.15f), new Rect(7.35f, 3.35f, 1.55f, 1.25f), new Rect(0.35f, 1.3f, 1.9f, 1.0f), new Rect(7.15f, 0.95f, 1.2f, 0.85f), new Rect(0.5f, 0.35f, 1.1f, 0.6f) };
                 case CoralHouse: return new[] { new Rect(0.2f, 3.35f, 1.9f, 1.25f), new Rect(4.6f, 3.2f, 2.2f, 1.2f), new Rect(6.85f, 3.3f, 1.95f, 1.3f), new Rect(0.35f, 1.25f, 2.55f, 0.85f), new Rect(6.2f, 0.55f, 2.4f, 1.15f), new Rect(0.3f, 0.45f, 0.65f, 0.45f) };
                 case DarkShack: return new[] { new Rect(0.3f, 3.3f, 2.5f, 1.3f), new Rect(3.65f, 3.05f, 1.7f, 0.7f), new Rect(6.0f, 3.1f, 2.9f, 1.4f), new Rect(7.4f, 0.55f, 1.0f, 0.75f), new Rect(0.6f, 2.1f, 1.2f, 0.5f) };
@@ -60,6 +61,7 @@ namespace FishAndChill.Editor
                 case 0: return new[] { ("Vieux pêcheur", new Vector2(3.2f, 3.0f)) };
                 case AmaHut: return new[] { ("Ama", new Vector2(3.4f, 3.0f)) };
                 case LogCabin: return new[] { ("Doyenne", new Vector2(5.55f, 3.05f)), ("Apprenti", new Vector2(3.15f, 1.6f)) };
+                case HearthHouse: return new[] { ("Pêcheur au bandeau", new Vector2(2.95f, 2.0f)), ("Patronne du bain", new Vector2(5.8f, 2.5f)) };
                 case Queenslander: return new[] { ("Soigneuse", new Vector2(5.6f, 2.75f)), ("Vieux de la brousse", new Vector2(2.9f, 1.75f)) };
                 case CoralHouse: return new[] { ("Plongeuse", new Vector2(4.1f, 2.95f)), ("Tambour", new Vector2(6.6f, 1.95f)) };
                 case DarkShack: return new[] { ("Silhouette", new Vector2(5.75f, 2.55f)) };
@@ -84,6 +86,7 @@ namespace FishAndChill.Editor
                 case Floating: FloatingHome(cv); break;
                 case LogCabin: LogCabinHome(cv); break;
                 case Stilt: StiltHome(cv); break;
+                case HearthHouse: HearthInside(cv); break;
                 case Queenslander: QueenslandInside(cv); break;
                 case CoralHouse: CoralInside(cv); break;
                 case DarkShack: ShackInside(cv); break;
@@ -656,6 +659,12 @@ namespace FishAndChill.Editor
                     float flick = 0.5f + 0.5f * Mathf.Sin(frame * 2.3f);
                     LampGlass(cv, 92f, 10f, flick);
                     cv.Piece(Ellipse(268f, 142f + (frame % 2) * 0.4f, 3.4f + flick * 0.4f, 5f), Color.Lerp(C(1f, 0.82f, 0.48f), C(1f, 0.95f, 0.72f), 1f - flick), 3f, null, 0.95f);
+                    break;
+                case HearthHouse when !slow:
+                    HearthFast(cv, frame);
+                    break;
+                case HearthHouse:
+                    HearthSlow(cv, frame);
                     break;
                 case Queenslander when !slow:
                     QueenslandFast(cv, frame);

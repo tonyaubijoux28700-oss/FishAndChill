@@ -11,7 +11,7 @@ namespace FishAndChill.Editor
 {
     /// <summary>
     /// La vie de la baie d'Izu, autour de Chiyo : Hana la gardienne du sanctuaire, Genzo le vieux pêcheur et sa femme Fumiko, patronne
-    /// de l'onsen (<see cref="Profiles"/>), puis leur coin dans la scène (<see cref="Install"/>) : le bassin aux carpes
+    /// de l'onsen (<see cref="Profiles"/>), puis leur coin dans la scène (<see cref="Install"/>) : leur maison où l'on entre (<see cref="BuildHearthHouse"/>), le bassin aux carpes
     /// (<see cref="Story.KoiBasin"/>), les macaques de l'onsen, le séchoir à poissons et son chat, le balai et les pétales. Places en
     /// cases dans la région de la baie (<see cref="BayPlan"/>).
     /// </summary>
@@ -20,6 +20,9 @@ namespace FishAndChill.Editor
         private const int Region = 3;
         private const string Folder = "Assets/_Project/Art/Characters/Izu";
         private const string RootName = "Vie de la baie d'Izu - Habitants";
+
+        /// <summary>La porte coulissante est à droite du milieu de la façade (cases).</summary>
+        private const float DoorShift = 0.75f;
 
         /// <summary>Le pied du bassin, sur l'herbe entre la maison de Genzo et l'allée du sanctuaire.</summary>
         private static readonly Vector2 Pond = new Vector2(37.4f, 33.4f);
@@ -30,15 +33,37 @@ namespace FishAndChill.Editor
 
         private static Vector2 At(Vector2 cell) => Map.RegionBounds(Region).min + cell;
 
+        /// <summary>
+        /// La maison au toit de paille de Genzo et Fumiko, où l'on entre : 18e maison d'habitant, pièce au-dessus de celle de Tilly et
+        /// de Barnaby.
+        /// </summary>
+        public static void BuildHearthHouse(WorldMap map, PlayerMovement player, CameraFollow follow)
+        {
+            GameObject facade = GameObject.Find("Maison de pêcheur 2");   // l'ancien décor, sans porte
+            if (facade != null) Object.DestroyImmediate(facade);
+            Vector2Int cell = BayPlan.Build().Houses[1];
+            Vector2 origin = map.RegionBounds(Region).min;
+            FjordVillageSetup.ForgetSolid(map, new Rect(origin.x + cell.x + 0.5f - 1.75f, origin.y + cell.y - 0.1f, 3.5f, 1.9f));
+
+            Vector2 door = origin + new Vector2(cell.x + 0.5f + DoorShift, cell.y);
+            Vector2 interior = GameObject.Find("Maison d'habitant 17").GetComponent<VillagerHouseBuilding>().InteriorOrigin + Vector2.up * 14f;
+            PixelArt.EnsureFolder(Folder);
+            Sprite sprite = PixelArt.Save($"{Folder}/Maison.png", JapanLandmarkArt.House(1), VolumeCanvas.PixelsPerUnit,
+                new Vector2(0.5f + DoorShift * VolumeCanvas.PixelsPerUnit / JapanLandmarkArt.HouseWidth, JapanLandmarkArt.HousePivot.y));
+            MapSetup.BuildVillagerHouse(17, door, interior, map, player, follow, HomeArt.HearthHouse, sprite, new Vector2(3.5f, 1.9f), -DoorShift);
+            MapSetup.NightLayer(18, $"{Folder}/Fenetre_Nuit", HomeArt.HearthNight);
+            MapSetup.LoopLayer(GameObject.Find("Maison d'habitant 18 - Intérieur").transform, "Sashimi", $"{Folder}/Sashimi", HomeArt.SlowFrames, HomeArt.SlowFrameTime, HomeArt.SleepingCat);
+        }
+
         /// <summary>Son coin, le chemin qui y mène, la porte où il disparaît le soir et ce qu'il regarde.</summary>
         public static void Settle(SerializedObject villager, string id)
         {
             BayPlan plan = BayPlan.Build();
             bool hana = id == "hana", genzo = id == "genzo";
             // Genzo et sa femme Fumiko habitent la deuxième maison de pêcheur ; Hana dort au sanctuaire.
-            Vector2 door = plan.Houses[1] + new Vector2(1.25f, -0.6f), shrine = new Vector2(plan.Shrine.x + 0.5f, plan.Shrine.y - 0.6f);
+            Vector2 door = plan.Houses[1] + new Vector2(0.5f + DoorShift, -0.9f), shrine = new Vector2(plan.Shrine.x + 0.5f, plan.Shrine.y - 0.6f);
             villager.FindProperty("_anchor").vector2Value = At(hana ? HanaSpot : genzo ? new Vector2(38.5f, 22.7f) : new Vector2(75.2f, 28.1f));
-            villager.FindProperty("_doorstep").vector2Value = At(hana ? shrine : door);
+            villager.FindProperty("_doorstep").vector2Value = hana ? At(shrine) : Vector2.zero;
             villager.FindProperty("_focus").vector2Value = At(hana ? new Vector2(46f, HanaSpot.y) : genzo ? new Vector2(38.5f, 5f) : new Vector2(79f, 28.1f));
             villager.FindProperty("_whereabouts").stringValue = "dans la baie d'Izu";
 
@@ -102,12 +127,17 @@ namespace FishAndChill.Editor
             Wire(bath.AddComponent<BathMonkeys>(), monkeys, "_owner", "Fumiko").ApplyModifiedPropertiesWithoutUndo();
 
             // Séchoir et chat.
-            Sprite[] drying = Frames("Sechoir", JapanVillageArt.RackFrames, new Vector2(0.5f, 6f / JapanVillageArt.RackHeight), JapanVillageArt.Rack);
+            var low = new Vector2(0.5f, 6f / JapanVillageArt.RackHeight);
+            Sprite[] drying = Frames("Sechoir", JapanVillageArt.RackFrames, low, i => JapanVillageArt.Rack(i));
             GameObject rack = LakeVillageSetup.Put(root, "Séchoir de Genzo", At(Rack), drying[0]);
             LakeVillageSetup.Solid(rack, new Rect(-1.25f, 0f, 2.5f, 0.35f));
-            so = new SerializedObject(rack.AddComponent<SpriteLoop>());
+            GameObject people = GameObject.Find("Habitants"), house = GameObject.Find("Maison d'habitant 18 - Intérieur");
+            Transform genzo = people != null ? people.transform.Find("Genzo") : null, asleep = house != null ? house.transform.Find("Animation - Sashimi") : null;
+            so = new SerializedObject(rack.AddComponent<HouseCat>());
+            so.FindProperty("_owner").objectReferenceValue = genzo != null ? genzo.GetComponent<Villager>() : null;
             LakeVillageSetup.Fill(so.FindProperty("_frames"), drying);
-            so.FindProperty("_frameTime").floatValue = 0.32f;
+            LakeVillageSetup.Fill(so.FindProperty("_alone"), Frames("Sechoir_Seul", JapanVillageArt.RackFrames, low, i => JapanVillageArt.Rack(i, false)));
+            so.FindProperty("_indoor").objectReferenceValue = asleep != null ? asleep.GetComponent<SpriteRenderer>() : null;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             // Balai : ses mains sont à gauche de l'image, un peu devant elle.
@@ -123,6 +153,7 @@ namespace FishAndChill.Editor
         public static void InstallInOpenScene()
         {
             var player = Object.FindAnyObjectByType<PlayerMovement>();
+            BuildHearthHouse(Map, player, Object.FindAnyObjectByType<CameraFollow>());
             VillagerSetup.Place(Profiles(), null, Vector2.zero, Map, player, Object.FindAnyObjectByType<DayNightCycle>(),
                 Object.FindAnyObjectByType<WeatherSystem>(), Object.FindAnyObjectByType<PlayerProgress>());
             Install();

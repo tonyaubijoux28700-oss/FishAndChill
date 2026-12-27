@@ -306,7 +306,7 @@ namespace FishAndChill.Editor
         public const int RackFrames = 8;
 
         /// <summary>Poissons ouverts qui sèchent sur une corde, et le chat à queue courte qui les veut : 0 à 4 il fixe, 5 à 7 il tend la patte.</summary>
-        public static Color[,] Rack(int frame)
+        public static Color[,] Rack(int frame, bool cat = true)
         {
             var cv = new VolumeCanvas(RackWidth, RackHeight);
             float turn = frame * Mathf.PI * 2f / RackFrames;
@@ -327,6 +327,8 @@ namespace FishAndChill.Editor
                     (px, py, c) => px == (int)(x + sway * (py - 14f) / 22f) ? Darker(c, 0.66f) : (py + Mathf.Abs(px - (int)x)) % 4 == 0 ? Darker(c, 0.84f) : c);
                 cv.Piece((px, py) => py > 34f && py < 40f && Mathf.Abs(px - x - sway) < (py - 33f) * 0.8f, C(0.52f, 0.56f, 0.62f), 1f);
             }
+
+            if (!cat) return cv.Finish(Ink, 0.5f);
 
             // Le chat, trois couleurs, assis de dos à demi, le museau levé.
             bool reach = frame >= 5;

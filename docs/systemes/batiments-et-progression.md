@@ -298,8 +298,11 @@
   **Dans la baie d'Izu** (`Editor/JapanVillageSetup`, répliques dans `JapanVillageSetup.Profiles.cs`, dessins `Editor/JapanVillageArt`),
   autour de Chiyo : Hana la gardienne du sanctuaire, au bord de l'allée (elle balaie les pétales, `World/PetalBroom` : balai visible
   seulement à sa place, arrêté quand elle parle), Genzo le vieux pêcheur sur la plage (bandeau torsadé `NpcExtras.Hachimaki`,
-  séchoir à poissons et son chat Sashimi) et sa femme Fumiko, patronne de l'onsen. Le soir, Hana rentre au sanctuaire, Genzo et
-  Fumiko à la deuxième maison de pêcheur (`_doorstep`, on n'y entre pas encore). **Bassin aux carpes** (`Story/KoiBasin`, testé, gardé
+  séchoir à poissons et son chat Sashimi) et sa femme Fumiko, patronne de l'onsen. Le soir, Hana rentre au sanctuaire
+  (`_doorstep`), Genzo et Fumiko dans leur **maison au toit de paille**, où l'on entre (18e maison d'habitant,
+  `JapanVillageSetup.BuildHearthHouse`, pièce `HomeArt.HearthHouse`, `Editor/HomeArt.Izu` : foyer creusé et bouilloire, empreinte de
+  poisson, petit macaque dans le panier à serviettes, jardin et mont Fuji ; lucioles et lanternes la nuit). Sashimi suit Genzo
+  (`World/HouseCat`) : sous le séchoir quand il est dehors, sur son coussin quand il est rentré. **Bassin aux carpes** (`Story/KoiBasin`, testé, gardé
   dans `VillagerMemory`) : chaque commande servie à l'un des trois ramène une carpe koï (eau claire ; nénuphars et bambou à bascule ;
   fleurs ; lotus et lanterne allumée ; `World/KoiPond`, carpes entre l'eau et les nénuphars dans un groupe de tri). **Macaques** dans
   l'onsen (`World/BathMonkeys`) : ils tournent le dos dès que Fumiko parle. Genzo glisse un seul indice sur l'âge de Chiyo.
