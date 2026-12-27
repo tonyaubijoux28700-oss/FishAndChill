@@ -83,6 +83,15 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void Speech_InShopsSaysOnlyTheQuotes()
+        {
+            Assert.That(SpeechMath.Quoted("« Marché conclu ! » Perche vendue : +12 pièces"), Is.EqualTo("Marché conclu !"));
+            Assert.That(SpeechMath.Quoted("Dr Teva : « Aïe, doucement ! »"), Is.EqualTo("Aïe, doucement !"));
+            Assert.That(SpeechMath.Quoted("Ta place 3 est vide."), Is.Empty);
+            Assert.That(SpeechMath.Quoted(null), Is.Empty);
+        }
+
+        [Test]
         public void Bank_GivesAVoiceToEveryVillager()
         {
             var bank = AssetDatabase.LoadAssetAtPath<SoundBank>("Assets/_Project/Data/Sons.asset");
@@ -90,6 +99,11 @@ namespace FishAndChill.Tests
             {
                 var villager = AssetDatabase.LoadAssetAtPath<FishAndChill.Villagers.VillagerProfile>(AssetDatabase.GUIDToAssetPath(guid));
                 Assert.That(bank.HasVoice(villager.DisplayName), villager.DisplayName);
+            }
+
+            foreach (string name in new[] { FishAndChill.World.LabBuilding.ScientistName, FishAndChill.UI.Talk.Merchant, FishAndChill.UI.Talk.PetSeller, FishAndChill.UI.Talk.CardSeller })
+            {
+                Assert.That(bank.HasVoice(name), name);
             }
         }
 

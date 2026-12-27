@@ -55,6 +55,8 @@ namespace FishAndChill.UI
         private bool _finished;
         private float _hitAge = 99f;
         private float _warning;
+        private readonly HashSet<string> _told = new HashSet<string>();
+        private string _shownHint;
         private int _nextChip;
         private int _openedFrame = -1;
         private Action _whenCleaned;
@@ -97,6 +99,8 @@ namespace FishAndChill.UI
             _at = new Vector2(FossilDigArt.CellsWide, FossilDigArt.CellsHigh) * 0.5f;
             _lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
             _openedFrame = Time.frameCount;
+            _told.Clear();
+            _shownHint = null;
             _warning = 0f;
             _window.SetActive(true);
             if (_player != null) _player.Locked = true;
@@ -280,7 +284,12 @@ namespace FishAndChill.UI
             _hammerSlot.color = !_brushing ? Color.white : off;
             _brushSlot.color = _brushing ? Color.white : off;
             _state.text = $"Dégagé\n{Mathf.FloorToInt(_block.Progress * 100f)} %\n\nFissures\n{_block.Cracks} / {FossilBlock.MaxCracks}";
-            _hint.text = Hint();
+            string hint = Hint();
+            _hint.text = hint;
+            if (hint == _shownHint) return;
+            _shownHint = hint;
+            // Chaque conseil est dit une fois ; les avertissements, à chaque fois.
+            if (!_finished && (_told.Add(hint) || _warning > 0f)) Talk.Say(World.LabBuilding.ScientistName, hint);
         }
 
         private string Hint()

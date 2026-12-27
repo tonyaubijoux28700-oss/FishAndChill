@@ -416,6 +416,22 @@ MonoBehaviour:
     _pitch: 1.45
     _gap: 0.125
     _volume: 1
+  - _speaker: Dr Hina Teva
+    _pitch: 1.56
+    _gap: 0.1
+    _volume: 1
+  - _speaker: Le marchand
+    _pitch: 1.05
+    _gap: 0.11
+    _volume: 1
+  - _speaker: Le vendeur d'animaux
+    _pitch: 1.22
+    _gap: 0.105
+    _volume: 1
+  - _speaker: La vendeuse de cartes
+    _pitch: 1.74
+    _gap: 0.1
+    _volume: 1
   _reel: {fileID: 8300000, guid: 8e90a80611105704d9c59237c45bc83a, type: 3}
   _reelVolume: 0.9
   _waves:

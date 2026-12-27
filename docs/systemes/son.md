@@ -14,10 +14,12 @@ Provenance et licences : `Assets/_Project/Audio/LICENCES.md` (à compléter pour
   le sac (`TidePoolGame.Scooped` / `CritterBagged`) ; à la boutique de cartes, booster déchiré, cartes posées, carte
   retournée (`CardShopMenu.PackTorn` / `CardsDealt` / `CardFlipped`). Le `SoundDirector` trouve ces deux écrans tout seul.
 - **Voix des habitants** (parler inventé) : 18 syllabes d'une vraie voix d'homme (`Audio/Voix`), une par groupe de voyelles
-  pendant que la réplique s'écrit (`DialogueBox.Typed`, calcul pur `Sound/SpeechMath`). Chaque habitant a sa hauteur, son rythme
+  pendant que la réplique s'écrit (`UI/Talk`, calcul pur `Sound/SpeechMath`). Chaque habitant a sa hauteur, son rythme
   et son volume : table `VillagerVoice` dans `Editor/SoundSetup`, au nom du bandeau (**nouvel habitant : sa ligne**, un test le
   vérifie). La voix monte avant un « ? » ; les répliques entre parenthèses et les pensées sont muettes. Pendant un dialogue,
   mer, vent et musique baissent (`SoundDirector.TalkDuck`) : au premier essai, les voix étaient noyées dessous.
+  **Tout écran où quelqu'un parle passe par `UI/Talk`** : `Type` si le texte s'écrit (dialogues, Dr Hina Teva), `Say` s'il
+  s'affiche d'un coup (marchand, animalerie, cartes, conseils de la fouille ; seul ce qui est entre « » est dit).
 - **Fouille d'un fossile** (`FossilDigGame.Struck` / `Brushed` / `Freed`) : vrais coups d'un tailleur de pierre (ceux du pack
   de casse ont été refusés), pinceau tant qu'on frotte, craquement quand le fossile se fend, son de prise rare une fois dégagé.
 - **Tonnerre** 0,5 à 1,8 s après l'éclair, un seul à la fois ; **plouf** quand on dépose de nouvelles espèces à l'aquarium.

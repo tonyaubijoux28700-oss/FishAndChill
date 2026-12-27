@@ -147,6 +147,7 @@ namespace FishAndChill.UI
         private void Say(string text, Color color)
         {
             _say.text = text;
+            Talk.Say(Talk.CardSeller, text);
             _say.color = color;
             _say.gameObject.SetActive(true);
             _sayTimer = 3f;

@@ -94,6 +94,7 @@ namespace FishAndChill.World
         private Text _hint;
         private string[] _lines;
         private int _index;
+        private float _typed;
         private bool _metBefore;
         private bool _nurseryTold;
         [SerializeField, Tooltip("La fouille des fossiles, sur le bureau.")] private FossilDigGame _dig;
@@ -761,6 +762,14 @@ namespace FishAndChill.World
                 return;
             }
 
+            string full = _lines[_index];
+            if (_typed < full.Length)
+            {
+                _typed = full.Length;   // Espace : toute la réplique d'un coup
+                _line.text = full;
+                return;
+            }
+
             _index++;
             if (_index >= _lines.Length)
             {
@@ -786,6 +795,7 @@ namespace FishAndChill.World
 
         private void UpdateDialog()
         {
+            TypeLine();
             // L'appui qui a ouvert le dialogue ne doit pas déjà le faire avancer.
             if (Time.frameCount == _openedFrame)
             {
@@ -802,9 +812,21 @@ namespace FishAndChill.World
             }
         }
 
+        /// <summary>Le texte s'écrit lettre par lettre, comme dans les autres dialogues.</summary>
+        private void TypeLine()
+        {
+            string full = _lines[_index];
+            if (_typed >= full.Length) return;
+            int before = (int)_typed;
+            _typed = Mathf.Min(full.Length, _typed + Time.unscaledDeltaTime * DialogueBox.LettersPerSecond);
+            _line.text = full.Substring(0, (int)_typed);
+            UI.Talk.Type(ScientistName, full, before, (int)_typed);
+        }
+
         private void ShowLine()
         {
-            _line.text = _lines[_index];
+            _typed = 0f;
+            _line.text = string.Empty;
             _hint.text = _index < _lines.Length - 1 ? "E / Espace : suite   •   Échap : fermer" : "E / Espace : au revoir";
         }
 

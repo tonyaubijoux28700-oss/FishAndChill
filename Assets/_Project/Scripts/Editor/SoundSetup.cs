@@ -160,6 +160,10 @@ namespace FishAndChill.Editor
                 new VillagerVoice("Hana", 1.72f, 0.11f),
                 new VillagerVoice("Genzo", 0.86f, 0.15f),
                 new VillagerVoice("Fumiko", 1.45f, 0.125f),
+                new VillagerVoice(LabBuilding.ScientistName, 1.56f, 0.1f),
+                new VillagerVoice(Talk.Merchant, 1.05f, 0.11f),
+                new VillagerVoice(Talk.PetSeller, 1.22f, 0.105f),
+                new VillagerVoice(Talk.CardSeller, 1.74f, 0.1f),
             };
 
             var so = new SerializedObject(bank);

@@ -50,6 +50,10 @@ namespace FishAndChill.Sound
         private AquariumBuilding _aquarium;
         private AudioSource _speech;
         private float _nextSyllable;
+        private float _talkUntil;
+        private string _saidBy;
+        private string _said;
+        private float _saidAt;
         private float _duck = 1f;
         private float _nextBrush;
         private float _thunderAt = -1f;
@@ -139,7 +143,8 @@ namespace FishAndChill.Sound
                 _cardShop.CardFlipped += OnCardFlipped;
             }
 
-            if (_dialogue != null) _dialogue.Typed += OnTyped;
+            Talk.Typed += OnTyped;
+            Talk.Said += OnSaid;
             if (_dig != null)
             {
                 _dig.Struck += OnStruck;
@@ -179,7 +184,8 @@ namespace FishAndChill.Sound
                 _cardShop.CardFlipped -= OnCardFlipped;
             }
 
-            if (_dialogue != null) _dialogue.Typed -= OnTyped;
+            Talk.Typed -= OnTyped;
+            Talk.Said -= OnSaid;
             if (_dig != null)
             {
                 _dig.Struck -= OnStruck;
@@ -282,7 +288,9 @@ namespace FishAndChill.Sound
         /// <summary>Une syllabe par groupe de voyelles qui s'écrit, à la voix de celui qui parle.</summary>
         private void OnTyped(string speaker, string line, int from, int to)
         {
-            if (Time.unscaledTime < _nextSyllable || SpeechMath.IsAside(line) || !SpeechMath.HasSyllable(line, from, to)) return;
+            if (SpeechMath.IsAside(line)) return;
+            _talkUntil = Time.unscaledTime + 1f;
+            if (Time.unscaledTime < _nextSyllable || !SpeechMath.HasSyllable(line, from, to)) return;
             SoundCue cue = _bank != null ? _bank.Cue(SoundId.Speech) : null;
             if (cue == null || cue.Clips.Length == 0) return;
             VillagerVoice voice = _bank.Voice(speaker);
@@ -295,6 +303,26 @@ namespace FishAndChill.Sound
             _speech.Play();
             LastPlayed = SoundId.Speech;
             PlayedCount++;
+        }
+
+        /// <summary>Boutiques et fouille : le texte s'affiche d'un coup, la voix le lit à la vitesse des dialogues.</summary>
+        private void OnSaid(string speaker, string text)
+        {
+            string said = SpeechMath.Quoted(text);
+            if (said.Length == 0 || said == _said) return;
+            _saidBy = speaker;
+            _said = said;
+            _saidAt = 0f;
+        }
+
+        private void UpdateSaid(float dt)
+        {
+            if (_said == null) return;
+            int before = (int)_saidAt;
+            _saidAt += dt * DialogueBox.LettersPerSecond;
+            OnTyped(_saidBy, _said, before, (int)_saidAt);
+            // Écran refermé : il se tait.
+            if (_saidAt >= _said.Length || !_player.Locked) _said = null;
         }
 
         private void OnStruck(HammerHit hit)
@@ -347,10 +375,11 @@ namespace FishAndChill.Sound
             UpdateDoors(ready);
             UpdateMenus(title, ready);
             UpdateSteps(title);
+            UpdateSaid(dt);
             UpdateThunder();
             UpdateReel(dt);
             // La mer, le vent et la musique se font discrets pendant qu'un habitant parle.
-            _duck = SoundMath.Fade(_duck, _dialogue != null && _dialogue.IsOpen ? TalkDuck : 1f, dt, 0.5f);
+            _duck = SoundMath.Fade(_duck, Time.unscaledTime < _talkUntil || (_dialogue != null && _dialogue.IsOpen) || LabBuilding.DialogOpen ? TalkDuck : 1f, dt, 0.5f);
             UpdateAmbience(dt);
             UpdateMusic(dt, title);
         }

@@ -9,6 +9,22 @@ namespace FishAndChill.Sound
         /// <summary>Une réplique entre parenthèses est une action ou une pensée : personne ne la dit.</summary>
         public static bool IsAside(string line) => string.IsNullOrEmpty(line) || line.TrimStart().StartsWith("(");
 
+        /// <summary>Ce qu'un personnage dit dans un texte de boutique : seulement ce qui est entre « et » (vide : rien).</summary>
+        public static string Quoted(string text)
+        {
+            string said = string.Empty;
+            int open = string.IsNullOrEmpty(text) ? -1 : text.IndexOf('«');
+            while (open >= 0)
+            {
+                int close = text.IndexOf('»', open);
+                if (close < 0) close = text.Length;
+                said += text.Substring(open + 1, close - open - 1).Trim() + " ";
+                open = close < text.Length ? text.IndexOf('«', close) : -1;
+            }
+
+            return said.Trim();
+        }
+
         /// <summary>Une syllabe commence-t-elle parmi les lettres écrites de <paramref name="from"/> (compris) à <paramref name="to"/> (exclu) ?</summary>
         public static bool HasSyllable(string line, int from, int to)
         {

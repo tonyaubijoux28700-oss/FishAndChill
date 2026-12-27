@@ -350,6 +350,7 @@ namespace FishAndChill.UI
             _choiceLine.text = introBait
                 ? "« Ah, c'est toi que le conservateur m'envoie ? Vends-moi tes doublons, et je te montrerai mes leurres ! »"
                 : "« Bienvenue à la boutique ! Qu'est-ce qui t'amène aujourd'hui ? »";
+            Talk.Say(Talk.Merchant, _choiceLine.text);
             ApplyChoice(-1);
         }
 
@@ -829,6 +830,7 @@ namespace FishAndChill.UI
         {
             _feedback.text = text;
             _feedback.color = color;
+            Talk.Say(Talk.Merchant, text);
         }
 
         private void RefreshIfOpen()

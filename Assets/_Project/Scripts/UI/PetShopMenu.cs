@@ -205,6 +205,7 @@ namespace FishAndChill.UI
         {
             _message.text = text;
             _message.color = color;
+            Talk.Say(Talk.PetSeller, text);
         }
 
         private static bool Over(RectTransform rect, Vector2 screen) =>

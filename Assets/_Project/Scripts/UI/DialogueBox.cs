@@ -29,7 +29,7 @@ namespace FishAndChill.UI
         private RectTransform _plaque;
         private string[] _sceneSpeakers;
         private Sprite[] _scenePortraits;
-        private const float LettersPerSecond = 45f;
+        public const float LettersPerSecond = 45f;
         private Villager _speaker;
         private Villager _nearest;
         private string[] _lines;
@@ -41,9 +41,6 @@ namespace FishAndChill.UI
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => Busy = false;
-
-        /// <summary>Des lettres viennent de s'écrire : qui parle, la réplique, première lettre (comprise), dernière (exclue).</summary>
-        public event System.Action<string, string, int, int> Typed;
 
         public bool IsOpen => _box != null && _box.activeSelf;
 
@@ -207,7 +204,7 @@ namespace FishAndChill.UI
             _typed = Mathf.Min(full.Length, _typed + Time.unscaledDeltaTime * LettersPerSecond);
             _line.text = full.Substring(0, (int)_typed);
             string who = _sceneSpeakers != null ? _sceneSpeakers[_index] : _name.text;
-            if (!string.IsNullOrEmpty(who) && (int)_typed > before) Typed?.Invoke(who, full, before, (int)_typed);
+            Talk.Type(who, full, before, (int)_typed);
         }
 
         /// <summary>Le portrait de celui qui parle, à gauche ; sans portrait, le texte prend toute la largeur.</summary>
