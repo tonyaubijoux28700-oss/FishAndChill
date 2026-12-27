@@ -553,6 +553,9 @@ namespace FishAndChill.Editor
             // La maison d'Aïcha et de Yassir, aux Maldives : 16e.
             MaldivesVillageSetup.BuildCoralHouse(worldMap, player.GetComponent<PlayerMovement>(), follow);
 
+            // La maison sur pilotis de Tilly et Barnaby, sur la Grande Barrière : 17e.
+            ReefVillageSetup.BuildQueenslander(worldMap, player.GetComponent<PlayerMovement>(), follow);
+
             // La grotte de Chiyo, à Ha Long : intérieur au-dessus de la cabane de Chiyo.
             BuildCave(CaveDoor, new Vector2(bounds.xMax + 20f, bounds.yMin + 44f + 9 * 14f), worldMap, player.GetComponent<PlayerMovement>(), follow);
 
@@ -4170,6 +4173,16 @@ namespace FishAndChill.Editor
         /// du sol) : ses <paramref name="count"/> images, dessinées par <paramref name="draw"/>, sont enregistrées en
         /// <c>{pathPrefix}_{n}.png</c> et défilent en boucle (<see cref="SpriteLoop"/>).
         /// </summary>
+        /// <summary>La nuit dans la fenêtre d'une maison d'habitant, calque posé par-dessus le jour (<see cref="NightWindow"/>).</summary>
+        internal static void NightLayer(int house, string pathPrefix, System.Func<int, Color[,]> draw)
+        {
+            Transform room = GameObject.Find($"Maison d'habitant {house} - Intérieur").transform;
+            LoopLayer(room, "Nuit", pathPrefix, HomeArt.NightFrames, HomeArt.SlowFrameTime, draw);
+            GameObject night = room.Find("Animation - Nuit").gameObject;
+            night.GetComponent<SpriteRenderer>().sortingOrder = -3;
+            if (night.GetComponent<NightWindow>() == null) night.AddComponent<NightWindow>();
+        }
+
         internal static void LoopLayer(Transform room, string name, string pathPrefix, int count, float frameTime, System.Func<int, Color[,]> draw)
         {
             var frames = new Sprite[count];

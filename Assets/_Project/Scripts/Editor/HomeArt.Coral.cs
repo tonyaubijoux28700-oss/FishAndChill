@@ -141,19 +141,24 @@ namespace FishAndChill.Editor
             cv.Piece((x, y) => inWindow(x, y) && Ellipse(lantern.x, lantern.y, 1.7f, 1.9f)(x, y), frame % 3 == 0 ? C(1f, 0.80f, 0.40f) : C(1f, 0.90f, 0.56f), 0.4f, null, 0f);
             CoralPots(cv, 0.62f);
 
-            Color[,] p2 = cv.Finish(C(0.15f, 0.11f, 0.09f), 0.4f);
-            for (int y = WallBottom + 1; y < WallBottom + 74 && y < 134; y++)
+            return Moonlit(cv.Finish(C(0.15f, 0.11f, 0.09f), 0.4f), 112f, 30f, 134);
+        }
+
+        /// <summary>Ajoute la tache de lune au sol, à la place de celle du soleil (mêmes repères que <see cref="Floor"/>, coupée en <paramref name="end"/>).</summary>
+        private static Color[,] Moonlit(Color[,] night, float sunX, float sunHalf, int end)
+        {
+            for (int y = WallBottom + 1; y < WallBottom + 74 && y < end; y++)
             {
                 float depth = y - WallBottom;
                 for (int x = 0; x < Width; x++)
                 {
-                    if (Mathf.Abs(x - 112f - depth * 0.35f) >= 30f - depth * 0.12f) continue;
+                    if (Mathf.Abs(x - sunX - depth * 0.35f) >= sunHalf - depth * 0.12f) continue;
                     int py = Height - 1 - y;
-                    if (p2[x, py].a < 0.01f) p2[x, py] = C(0.50f, 0.58f, 0.86f, 0.30f);
+                    if (night[x, py].a < 0.01f) night[x, py] = C(0.50f, 0.58f, 0.86f, 0.30f);
                 }
             }
 
-            return p2;
+            return night;
         }
 
         /// <summary>Les pots de fleurs sur l'appui de la fenêtre (<paramref name="light"/> : 1 le jour, plus sombres la nuit).</summary>

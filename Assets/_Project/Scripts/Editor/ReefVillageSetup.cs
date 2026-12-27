@@ -11,7 +11,7 @@ namespace FishAndChill.Editor
     /// <summary>
     /// La vie de la Grande Barrière : Tilly la soigneuse, Lachlan le sauveteur et le vieux Barnaby (<see cref="Profiles"/>), puis leur
     /// coin dans la scène (<see cref="Install"/>) : le bassin où la tortue Crêpe guérit commande après commande
-    /// (<see cref="Story.TurtleCare"/>), le crocodile de la crique et le kookaburra du poste de secours. Places en cases dans la
+    /// (<see cref="Story.TurtleCare"/>), la maison sur pilotis où l'on entre (<see cref="BuildQueenslander"/>), le crocodile de la crique et le kookaburra du poste de secours. Places en cases dans la
     /// région du récif (<see cref="ReefPlan"/>).
     /// </summary>
     public static partial class ReefVillageSetup
@@ -28,15 +28,45 @@ namespace FishAndChill.Editor
 
         private static Vector2 At(Vector2 cell) => Map.RegionBounds(Region).min + cell;
 
+        /// <summary>
+        /// La maison sur pilotis de Tilly et Barnaby, où l'on entre par l'escalier : 17e maison d'habitant, pièce au-dessus de celle
+        /// d'Aïcha et de Yassir.
+        /// </summary>
+        public static void BuildQueenslander(WorldMap map, PlayerMovement player, CameraFollow follow)
+        {
+            GameObject facade = GameObject.Find("Maison Queenslander");   // l'ancien décor, sans porte
+            if (facade != null) Object.DestroyImmediate(facade);
+            const float stairs = 104f;   // le milieu de l'escalier, sur l'image
+            Vector2Int cell = ReefPlan.Build().House;
+            Vector2 origin = map.RegionBounds(Region).min;
+            Vector2 door = origin + new Vector2(cell.x + 0.5f + (stairs - ReefLandmarkArt.HouseWidth * 0.5f) / VolumeCanvas.PixelsPerUnit, cell.y);
+            // Ses anciens pieds pleins : pilotis, puis citerne.
+            FjordVillageSetup.ForgetSolid(map, new Rect(origin.x + cell.x + 0.25f - 3f, origin.y + cell.y - 0.1f, 6f, 1.6f));
+            FjordVillageSetup.ForgetSolid(map, new Rect(origin.x + cell.x + 3.7f - 0.6f, origin.y + cell.y - 0.1f, 1.2f, 1.4f));
+
+            Vector2 interior = GameObject.Find("Maison d'habitant 16").GetComponent<VillagerHouseBuilding>().InteriorOrigin + Vector2.up * 14f;
+            PixelArt.EnsureFolder(Folder);
+            Sprite sprite = Save("Maison", ReefLandmarkArt.House(), new Vector2(stairs / ReefLandmarkArt.HouseWidth, ReefLandmarkArt.HousePivot.y));
+            MapSetup.BuildVillagerHouse(16, door, interior, map, player, follow, HomeArt.Queenslander, sprite, new Vector2(6f, 1.5f));
+            MapSetup.NightLayer(17, $"{Folder}/Fenetre_Nuit", HomeArt.QueenslandNight);
+
+            Transform house = GameObject.Find("Maison d'habitant 17").transform;
+            Transform old = house.Find("Citerne");
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            var tank = new GameObject("Citerne");
+            tank.transform.SetParent(house, false);
+            LakeVillageSetup.Solid(tank, new Rect(2.85f, 0f, 1.2f, 1.3f));
+        }
+
         /// <summary>Son coin, le chemin qui y mène, la porte où il disparaît le soir et ce qu'il regarde.</summary>
         public static void Settle(SerializedObject villager, string id)
         {
             ReefPlan plan = ReefPlan.Build();
             bool lachlan = id == "lachlan", tilly = id == "tilly";
             // Tilly et son grand-père Barnaby habitent la maison sur pilotis ; Lachlan dort dans sa tour.
-            Vector2 porch = new Vector2(plan.House.x + 0.5f, plan.House.y - 0.6f), tower = new Vector2(plan.Tower.x + 0.5f, plan.Tower.y - 0.5f);
+            Vector2 porch = new Vector2(plan.House.x + 0.25f, plan.House.y - 0.7f), tower = new Vector2(plan.Tower.x + 0.5f, plan.Tower.y - 0.5f);
             villager.FindProperty("_anchor").vector2Value = At(tilly ? new Vector2(41.9f, 22.4f) : lachlan ? new Vector2(34.1f, 22.7f) : new Vector2(18.6f, 42.7f));
-            villager.FindProperty("_doorstep").vector2Value = At(lachlan ? tower : porch);
+            villager.FindProperty("_doorstep").vector2Value = lachlan ? At(tower) : Vector2.zero;
             villager.FindProperty("_focus").vector2Value = At(tilly ? Pool + Vector2.up : lachlan ? new Vector2(34.1f, 5f) : new Vector2(40f, 42.7f));   // Barnaby tourne le dos à la crique
             villager.FindProperty("_whereabouts").stringValue = "sur la Grande Barrière";
 
@@ -111,6 +141,7 @@ namespace FishAndChill.Editor
         public static void InstallInOpenScene()
         {
             var player = Object.FindAnyObjectByType<PlayerMovement>();
+            BuildQueenslander(Map, player, Object.FindAnyObjectByType<CameraFollow>());
             VillagerSetup.Place(Profiles(), null, Vector2.zero, Map, player, Object.FindAnyObjectByType<DayNightCycle>(),
                 Object.FindAnyObjectByType<WeatherSystem>(), Object.FindAnyObjectByType<PlayerProgress>());
             Install(player);

@@ -286,7 +286,10 @@
   **Sur la Grande Barrière** (`Editor/ReefVillageSetup`, répliques dans `ReefVillageSetup.Profiles.cs`, dessins
   `Editor/ReefVillageArt`) : Tilly la soigneuse près du ponton, Lachlan le sauveteur au pied de sa tour (bonnet rouge et jaune, crème
   sur le nez, `NpcExtras.SurfCap`), le vieux Barnaby, grand-père de Tilly, au bord de la crique (chapeau à bouchons,
-  `NpcExtras.BushHat`). Le soir, Tilly et Barnaby disparaissent à la maison sur pilotis, Lachlan à sa tour (`_doorstep`). **Tortue
+  `NpcExtras.BushHat`). Le soir, Lachlan disparaît à sa tour
+  (`_doorstep`), Tilly et Barnaby rentrent dans la **maison sur pilotis**, où l'on entre (17e maison d'habitant,
+  `ReefVillageSetup.BuildQueenslander`, pièce `HomeArt.Queenslander`, `Editor/HomeArt.Queensland` : clinique de Tilly, bébé kangourou
+  dans son sac, souvenirs de Barnaby, kangourou dehors le jour, roussettes devant la lune la nuit, `MapSetup.NightLayer`). **Tortue
   Crêpe** (`Story/TurtleCare`, testé, gardé dans `VillagerMemory`) : chaque commande servie à l'un des trois la guérit d'une étape dans
   son bassin (filet, pansement et parasol, salades de mer, elle nage, bassin vide ; `World/TurtlePool`, l'ardoise coche les étapes) ;
   relâchée, elle va et vient devant la plage. **Crocodile** de la crique (`World/CreekCrocodile`) : il s'enfonce et ne montre plus que
