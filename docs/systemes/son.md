@@ -13,6 +13,13 @@ Provenance et licences : `Assets/_Project/Audio/LICENCES.md` (à compléter pour
 - **Épuisette et cartes** : plouf de l'épuisette qui plonge dans la flaque et bruit de sacoche quand une bête part dans
   le sac (`TidePoolGame.Scooped` / `CritterBagged`) ; à la boutique de cartes, booster déchiré, cartes posées, carte
   retournée (`CardShopMenu.PackTorn` / `CardsDealt` / `CardFlipped`). Le `SoundDirector` trouve ces deux écrans tout seul.
+- **Voix des habitants** (parler inventé) : 18 syllabes d'une vraie voix d'homme (`Audio/Voix`), une par groupe de voyelles
+  pendant que la réplique s'écrit (`DialogueBox.Typed`, calcul pur `Sound/SpeechMath`). Chaque habitant a sa hauteur, son rythme
+  et son volume : table `VillagerVoice` dans `Editor/SoundSetup`, au nom du bandeau (**nouvel habitant : sa ligne**, un test le
+  vérifie). La voix monte avant un « ? » ; les répliques entre parenthèses et les pensées sont muettes.
+- **Fouille d'un fossile** (`FossilDigGame.Struck` / `Brushed` / `Freed`) : vrais coups d'un tailleur de pierre (ceux du pack
+  de casse ont été refusés), pinceau tant qu'on frotte, craquement quand le fossile se fend, son de prise rare une fois dégagé.
+- **Tonnerre** 0,5 à 1,8 s après l'éclair, un seul à la fois ; **plouf** quand on dépose de nouvelles espèces à l'aquarium.
 - **Pas** tous les 1,45 case, selon le sol (`Ground`) : sable, herbe, neige (Banquise), pierre (pavés, grotte,
   laboratoire, aquarium, phare), bois (pontons, maisons). Pas sourds et discrets : `Doux` (sol mou) et `Net` (sol dur) ;
   une première série plus aiguë (froissement) a été refusée. La pluie doit rester basse (trop forte au premier essai).
@@ -25,4 +32,4 @@ Provenance et licences : `Assets/_Project/Audio/LICENCES.md` (à compléter pour
 - **Musique** : une seule, de plage ; écran titre, Mahana, Grande Barrière et Maldives. 40 s de silence entre deux passages,
   coupée pendant un combat de légende. Réglage « Musique » du menu pause (`SoundOptions`), en plus du volume général.
 - Calculs purs dans `SoundMath`, testés (`SoundTests` vérifie aussi que chaque son et chaque zone sont remplis).
-- Pas encore de son : tonnerre, animaux, habitants, musiques des autres zones, vraie jungle pour l'Amazonie.
+- Pas encore de son : animaux, voyage en bateau, petits objets (tambour de Yassir, kookaburra, bambou d'Izu : remis à plus tard), musiques des autres zones, vraie jungle pour l'Amazonie.

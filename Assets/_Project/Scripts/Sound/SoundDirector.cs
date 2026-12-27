@@ -44,6 +44,14 @@ namespace FishAndChill.Sound
         private PlayerAnimator _animator;
         private TidePoolGame _tidePool;
         private CardShopMenu _cardShop;
+        private DialogueBox _dialogue;
+        private FossilDigGame _dig;
+        private AquariumBuilding _aquarium;
+        private AudioSource _speech;
+        private float _nextSyllable;
+        private float _nextBrush;
+        private float _thunderAt = -1f;
+        private float _nextThunder;
 
         private int _voice;
         private int _wave;
@@ -91,6 +99,10 @@ namespace FishAndChill.Sound
             _music = NewSource(_bank != null ? _bank.Music : null, false);
             _tidePool = FindAnyObjectByType<TidePoolGame>(FindObjectsInactive.Include);
             _cardShop = FindAnyObjectByType<CardShopMenu>(FindObjectsInactive.Include);
+            _dialogue = FindAnyObjectByType<DialogueBox>(FindObjectsInactive.Include);
+            _dig = FindAnyObjectByType<FossilDigGame>(FindObjectsInactive.Include);
+            _aquarium = FindAnyObjectByType<AquariumBuilding>(FindObjectsInactive.Include);
+            _speech = NewSource(null, false);
             for (int i = 0; i < _lastVariant.Length; i++) _lastVariant[i] = -1;
             if (_player != null)
             {
@@ -125,6 +137,17 @@ namespace FishAndChill.Sound
                 _cardShop.CardFlipped += OnCardFlipped;
             }
 
+            if (_dialogue != null) _dialogue.Typed += OnTyped;
+            if (_dig != null)
+            {
+                _dig.Struck += OnStruck;
+                _dig.Brushed += OnBrushed;
+                _dig.Freed += OnFreed;
+            }
+
+            if (_aquarium != null) _aquarium.Deposited += OnDeposited;
+            if (_weather != null) _weather.Lightning += OnLightning;
+
             if (_fishing == null) return;
             _fishing.StateChanged += OnFishingState;
             _fishing.QtePressed += OnQte;
@@ -153,6 +176,17 @@ namespace FishAndChill.Sound
                 _cardShop.CardsDealt -= OnCardsDealt;
                 _cardShop.CardFlipped -= OnCardFlipped;
             }
+
+            if (_dialogue != null) _dialogue.Typed -= OnTyped;
+            if (_dig != null)
+            {
+                _dig.Struck -= OnStruck;
+                _dig.Brushed -= OnBrushed;
+                _dig.Freed -= OnFreed;
+            }
+
+            if (_aquarium != null) _aquarium.Deposited -= OnDeposited;
+            if (_weather != null) _weather.Lightning -= OnLightning;
 
             if (_fishing == null) return;
             _fishing.StateChanged -= OnFishingState;
@@ -241,6 +275,61 @@ namespace FishAndChill.Sound
             _rewarded = _rareReward = _ended = _endedEmpty = false;
         }
 
+        // ---------- Habitants, fouille, orage ----------
+
+        /// <summary>Une syllabe par groupe de voyelles qui s'écrit, à la voix de celui qui parle.</summary>
+        private void OnTyped(string speaker, string line, int from, int to)
+        {
+            if (Time.unscaledTime < _nextSyllable || SpeechMath.IsAside(line) || !SpeechMath.HasSyllable(line, from, to)) return;
+            SoundCue cue = _bank != null ? _bank.Cue(SoundId.Speech) : null;
+            if (cue == null || cue.Clips.Length == 0) return;
+            VillagerVoice voice = _bank.Voice(speaker);
+            _nextSyllable = Time.unscaledTime + voice.Gap;
+            int variant = SoundMath.NextVariant(_lastVariant[(int)SoundId.Speech], cue.Clips.Length, UnityEngine.Random.value);
+            _lastVariant[(int)SoundId.Speech] = variant;
+            _speech.clip = cue.Clips[variant];
+            _speech.volume = cue.Volume * voice.Volume;
+            _speech.pitch = voice.Pitch * UnityEngine.Random.Range(cue.Pitch.x, cue.Pitch.y) * (SpeechMath.IsRising(line, to) ? 1.14f : 1f);
+            _speech.Play();
+            LastPlayed = SoundId.Speech;
+            PlayedCount++;
+        }
+
+        private void OnStruck(HammerHit hit)
+        {
+            Play(SoundId.FossilHammer, hit == HammerHit.Nothing ? 0.45f : 1f);
+            if (hit == HammerHit.Cracked) Play(SoundId.FossilCrack);
+        }
+
+        private void OnBrushed()
+        {
+            if (Time.unscaledTime < _nextBrush) return;
+            _nextBrush = Time.unscaledTime + 0.24f;
+            Play(SoundId.FossilBrush);
+        }
+
+        private void OnFreed() => Play(SoundId.RareCatch);
+
+        private void OnDeposited(DepositResult result)
+        {
+            if (result != null && !result.IsEmpty) Play(SoundId.Splash, 0.7f);
+        }
+
+        /// <summary>Le tonnerre suit l'éclair ; un seul à la fois, même quand les éclairs s'enchaînent.</summary>
+        private void OnLightning(float epic)
+        {
+            if (_thunderAt >= 0f || Time.unscaledTime < _nextThunder) return;
+            _thunderAt = Time.unscaledTime + (epic > 0.3f ? 0.25f : UnityEngine.Random.Range(0.5f, 1.8f));
+        }
+
+        private void UpdateThunder()
+        {
+            if (_thunderAt < 0f || Time.unscaledTime < _thunderAt) return;
+            _thunderAt = -1f;
+            _nextThunder = Time.unscaledTime + 4f;
+            Play(SoundId.Thunder, InteriorBuilding.Sheltered ? 0.3f : 1f);
+        }
+
         // ---------- À chaque image ----------
 
         private void LateUpdate()
@@ -256,6 +345,7 @@ namespace FishAndChill.Sound
             UpdateDoors(ready);
             UpdateMenus(title, ready);
             UpdateSteps(title);
+            UpdateThunder();
             UpdateReel(dt);
             UpdateAmbience(dt);
             UpdateMusic(dt, title);
@@ -294,7 +384,8 @@ namespace FishAndChill.Sound
                 return;
             }
 
-            if ((!locked && !title) || digging) return;
+            // Pendant une fouille, Espace tape et les touches déplacent l'outil : pas de bruit de menu.
+            if ((!locked && !title) || digging || (_dig != null && _dig.IsOpen)) return;
             (int dx, int dy) = IndexInput.NavigationThisFrame();
             if (dx != 0 || dy != 0) Play(SoundId.MenuMove);
             else if (IndexInput.ConfirmPressedThisFrame()) Play(SoundId.MenuConfirm);

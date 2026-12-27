@@ -28,5 +28,18 @@ namespace FishAndChill.Sound
         PackOpen,
         CardDeal,
         CardFlip,
+
+        /// <summary>Une syllabe d'un habitant qui parle.</summary>
+        Speech,
+
+        /// <summary>Fouille : coup de marteau.</summary>
+        FossilHammer,
+
+        /// <summary>Fouille : passage du pinceau.</summary>
+        FossilBrush,
+
+        /// <summary>Fouille : le fossile se fend.</summary>
+        FossilCrack,
+        Thunder,
     }
 }

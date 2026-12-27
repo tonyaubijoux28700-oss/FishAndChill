@@ -166,6 +166,56 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 090b08ab597c0364eaf908f9d5c3a92e, type: 3}
     _volume: 0.5
     _pitch: {x: 0.9, y: 1.1}
+  - _id: 25
+    _clips:
+    - {fileID: 8300000, guid: 85653d5c50365ae4aa6addc4482bff79, type: 3}
+    - {fileID: 8300000, guid: 5cdf0b50266eb99439be9f3a955bca2b, type: 3}
+    - {fileID: 8300000, guid: 43903984c5b5d524b876d0dbf73c3f0d, type: 3}
+    - {fileID: 8300000, guid: b078d2a083ff564438e879259bed6165, type: 3}
+    - {fileID: 8300000, guid: 6b6cd3862a97f1145bdbab332781401a, type: 3}
+    - {fileID: 8300000, guid: 92f65a404d51e084d81b610473991566, type: 3}
+    - {fileID: 8300000, guid: 461f84d958003e74eb281a099357fec5, type: 3}
+    - {fileID: 8300000, guid: a2487390178aab443a86be26586a448e, type: 3}
+    - {fileID: 8300000, guid: 150f7ca9572b50044b1d3bd8f6022e7f, type: 3}
+    - {fileID: 8300000, guid: 4e23b6e0a23deaf40958d258426b6f4e, type: 3}
+    - {fileID: 8300000, guid: db4e1c94bcd9cf94fa8d925d3260ca3e, type: 3}
+    - {fileID: 8300000, guid: 1f94f411f104f8e449c6cb00f90c447a, type: 3}
+    - {fileID: 8300000, guid: 01f8dd1dfa8851d46a4d7592ea5dbc07, type: 3}
+    - {fileID: 8300000, guid: c9ab66982eb740d4e87b0d51e3fcba6b, type: 3}
+    - {fileID: 8300000, guid: db65cd44d127d764ab1d97e9d3e0d8ba, type: 3}
+    - {fileID: 8300000, guid: c8b3534df617e9c47ab70eb083e73b4e, type: 3}
+    - {fileID: 8300000, guid: fa61e6abe98982649989071e255dc780, type: 3}
+    - {fileID: 8300000, guid: 3ab66c46c056a9b46beadcec97ae5fcf, type: 3}
+    _volume: 0.4
+    _pitch: {x: 0.94, y: 1.07}
+  - _id: 26
+    _clips:
+    - {fileID: 8300000, guid: 8b1939853ed6d68489c42fd211378e38, type: 3}
+    - {fileID: 8300000, guid: fd3b048ea5a82d643ad220d493286a91, type: 3}
+    - {fileID: 8300000, guid: 70892d77b08d9894d88311449238f153, type: 3}
+    - {fileID: 8300000, guid: 64d1868038edb3544a7990c0e8da9e37, type: 3}
+    - {fileID: 8300000, guid: 4b128d0eb93565d4c8080094ce27c9ec, type: 3}
+    - {fileID: 8300000, guid: dd845c80bedcfed4caa10229c276af12, type: 3}
+    _volume: 0.5
+    _pitch: {x: 0.94, y: 1.06}
+  - _id: 27
+    _clips:
+    - {fileID: 8300000, guid: 44a56d87dcc83ed4b94d233ec590db68, type: 3}
+    - {fileID: 8300000, guid: 6292a70166813424c8054bd155b6c716, type: 3}
+    - {fileID: 8300000, guid: f0b8a268ee7c06242b9c769d647a8a3d, type: 3}
+    _volume: 0.45
+    _pitch: {x: 0.92, y: 1.1}
+  - _id: 28
+    _clips:
+    - {fileID: 8300000, guid: 70366313661d288448d6023e4cc699a4, type: 3}
+    - {fileID: 8300000, guid: 0fad1281d5bdff149aef11bf3dd1befc, type: 3}
+    _volume: 0.45
+    _pitch: {x: 0.95, y: 1.05}
+  - _id: 29
+    _clips:
+    - {fileID: 8300000, guid: 162bc8d3dcb586f42a642f6867e44d04, type: 3}
+    _volume: 0.6
+    _pitch: {x: 0.85, y: 1.05}
   _zones:
   - _zoneId: IleMahana
     _waves: 1
@@ -233,6 +283,139 @@ MonoBehaviour:
     _wind: 0
     _birds: 0
     _music: 0
+  _voices:
+  - _speaker: Tavita
+    _pitch: 0.98
+    _gap: 0.13
+    _volume: 1
+  - _speaker: Hinano
+    _pitch: 1.6
+    _gap: 0.11
+    _volume: 1
+  - _speaker: Manu
+    _pitch: 2
+    _gap: 0.095
+    _volume: 1
+  - _speaker: Mamie Rose
+    _pitch: 1.42
+    _gap: 0.14
+    _volume: 1
+  - _speaker: Le conservateur
+    _pitch: 1.12
+    _gap: 0.13
+    _volume: 1
+  - _speaker: Le cartographe
+    _pitch: 0.92
+    _gap: 0.125
+    _volume: 1
+  - _speaker: Chiyo
+    _pitch: 1.36
+    _gap: 0.15
+    _volume: 1
+  - _speaker: Josette
+    _pitch: 1.5
+    _gap: 0.11
+    _volume: 1
+  - _speaker: Camille
+    _pitch: 1.68
+    _gap: 0.105
+    _volume: 1
+  - _speaker: "\xC9mile"
+    _pitch: 0.95
+    _gap: 0.135
+    _volume: 1
+  - _speaker: Anik
+    _pitch: 1.33
+    _gap: 0.14
+    _volume: 1
+  - _speaker: Siku
+    _pitch: 1.18
+    _gap: 0.11
+    _volume: 1
+  - _speaker: Nuka
+    _pitch: 1.95
+    _gap: 0.095
+    _volume: 1
+  - _speaker: Mai
+    _pitch: 1.55
+    _gap: 0.105
+    _volume: 1
+  - _speaker: Bao
+    _pitch: 0.9
+    _gap: 0.15
+    _volume: 1
+  - _speaker: Nam
+    _pitch: 1.88
+    _gap: 0.095
+    _volume: 1
+  - _speaker: Linh
+    _pitch: 2.12
+    _gap: 0.1
+    _volume: 1
+  - _speaker: Iara
+    _pitch: 1.64
+    _gap: 0.11
+    _volume: 1
+  - _speaker: Seu Raimundo
+    _pitch: 0.94
+    _gap: 0.14
+    _volume: 1
+  - _speaker: "Cau\xE3"
+    _pitch: 2.05
+    _gap: 0.09
+    _volume: 1
+  - _speaker: Ingrid
+    _pitch: 1.38
+    _gap: 0.125
+    _volume: 1
+  - _speaker: Sander
+    _pitch: 1.92
+    _gap: 0.1
+    _volume: 1
+  - _speaker: Halvor
+    _pitch: 1.02
+    _gap: 0.14
+    _volume: 1
+  - _speaker: Naar
+    _pitch: 0.76
+    _gap: 0.17
+    _volume: 0.7
+  - _speaker: "A\xEFcha"
+    _pitch: 1.62
+    _gap: 0.105
+    _volume: 1
+  - _speaker: Ibrahim
+    _pitch: 0.88
+    _gap: 0.14
+    _volume: 1
+  - _speaker: Yassir
+    _pitch: 1.34
+    _gap: 0.1
+    _volume: 1
+  - _speaker: Tilly
+    _pitch: 1.66
+    _gap: 0.1
+    _volume: 1
+  - _speaker: Lachlan
+    _pitch: 1.14
+    _gap: 0.105
+    _volume: 1
+  - _speaker: Barnaby
+    _pitch: 0.97
+    _gap: 0.135
+    _volume: 1
+  - _speaker: Hana
+    _pitch: 1.72
+    _gap: 0.11
+    _volume: 1
+  - _speaker: Genzo
+    _pitch: 0.86
+    _gap: 0.15
+    _volume: 1
+  - _speaker: Fumiko
+    _pitch: 1.45
+    _gap: 0.125
+    _volume: 1
   _reel: {fileID: 8300000, guid: 8e90a80611105704d9c59237c45bc83a, type: 3}
   _reelVolume: 0.9
   _waves:

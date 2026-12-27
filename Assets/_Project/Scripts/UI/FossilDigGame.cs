@@ -62,6 +62,15 @@ namespace FishAndChill.UI
         private PrehistoricSpecies _species;
         private string _piece;
 
+        /// <summary>Un coup de marteau vient de tomber (même dans le vide).</summary>
+        public event Action<HammerHit> Struck;
+
+        /// <summary>Le pinceau frotte.</summary>
+        public event Action Brushed;
+
+        /// <summary>Le fossile est entièrement dégagé.</summary>
+        public event Action Freed;
+
         public bool IsOpen => _window != null && _window.activeSelf;
 
         private void Start() => BuildUi();
@@ -191,6 +200,7 @@ namespace FishAndChill.UI
             if (_block == null || _finished) return HammerHit.Nothing;
             HammerHit hit = _block.Hammer(at);
             _hitAge = 0f;
+            Struck?.Invoke(hit);
             if (hit == HammerHit.Nothing) return hit;
             for (int i = 0; i < 9; i++) Throw(at);
             if (hit == HammerHit.Cracked)
@@ -209,6 +219,7 @@ namespace FishAndChill.UI
         {
             if (_block == null || _finished) return;
             _lastSweep = at;
+            Brushed?.Invoke();
             if (!_block.Brush(at)) return;
             if (_block.Done)
             {
@@ -216,6 +227,7 @@ namespace FishAndChill.UI
                 _finished = true;
                 if (_piece == null) Hunt.CleanFirst(_block.Cracks);
                 else Hunt.CleanStone(_piece, _block.Cracks);
+                Freed?.Invoke();
             }
 
             Repaint();

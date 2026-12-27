@@ -8,6 +8,7 @@ namespace FishAndChill.Sound
     {
         [SerializeField] private SoundCue[] _cues = new SoundCue[0];
         [SerializeField] private ZoneAmbience[] _zones = new ZoneAmbience[0];
+        [SerializeField] private VillagerVoice[] _voices = new VillagerVoice[0];
 
         [Header("Boucles et ambiance")]
         [SerializeField] private AudioClip _reel;
@@ -32,6 +33,7 @@ namespace FishAndChill.Sound
         [SerializeField, Range(0f, 1f)] private float _musicVolume = 0.6f;
         [SerializeField, Min(0f), Tooltip("Silence entre deux passages de la musique, en secondes.")] private float _musicPause = 40f;
 
+        private static readonly VillagerVoice DefaultVoice = new VillagerVoice(string.Empty, 1.25f, 0.11f);
         private static readonly ZoneAmbience Default = new ZoneAmbience(string.Empty, 1f, 0.5f, false);
 
         public AudioClip Reel => _reel;
@@ -63,6 +65,19 @@ namespace FishAndChill.Sound
 
             return null;
         }
+
+        /// <summary>La voix de celui qui parle (nom du bandeau) ; une voix moyenne pour un inconnu.</summary>
+        public VillagerVoice Voice(string speaker)
+        {
+            foreach (VillagerVoice voice in _voices)
+            {
+                if (voice != null && voice.Speaker == speaker) return voice;
+            }
+
+            return DefaultVoice;
+        }
+
+        public bool HasVoice(string speaker) => Voice(speaker) != DefaultVoice;
 
         public ZoneAmbience Ambience(string zoneId)
         {

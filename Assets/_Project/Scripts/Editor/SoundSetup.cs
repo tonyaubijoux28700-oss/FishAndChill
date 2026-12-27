@@ -100,6 +100,11 @@ namespace FishAndChill.Editor
                 new SoundCue(SoundId.PackOpen, 0.6f, new Vector2(0.95f, 1.05f), Clips("Objets/PaquetOuvre", 2)),
                 new SoundCue(SoundId.CardDeal, 0.5f, new Vector2(0.95f, 1.05f), Clip("Objets/CartePose")),
                 new SoundCue(SoundId.CardFlip, 0.5f, new Vector2(0.9f, 1.1f), Clips("Objets/CarteRetourne", 3)),
+                new SoundCue(SoundId.Speech, 0.4f, new Vector2(0.94f, 1.07f), Clips("Voix/Syllabe", 18)),
+                new SoundCue(SoundId.FossilHammer, 0.5f, new Vector2(0.94f, 1.06f), Clips("Fossile/Marteau", 6)),
+                new SoundCue(SoundId.FossilBrush, 0.45f, new Vector2(0.92f, 1.1f), Clips("Fossile/Pinceau", 3)),
+                new SoundCue(SoundId.FossilCrack, 0.45f, new Vector2(0.95f, 1.05f), Clips("Fossile/Fissure", 2)),
+                new SoundCue(SoundId.Thunder, 0.6f, new Vector2(0.85f, 1.05f), Clip("Ambiance/Tonnerre")),
             };
 
             // Zone, vagues, grillons, musique (la seule pour l'instant est une musique de plage : zones chaudes seulement),
@@ -119,7 +124,46 @@ namespace FishAndChill.Editor
                 new ZoneAmbience("GrotteHaLong", 0.3f, 0f, false),
             };
 
+            // Les voix : nom du bandeau, hauteur (1 = la voix d'homme enregistrée), secondes entre deux syllabes, volume.
+            VillagerVoice[] voices =
+            {
+                new VillagerVoice("Tavita", 0.98f, 0.13f),
+                new VillagerVoice("Hinano", 1.6f, 0.11f),
+                new VillagerVoice("Manu", 2f, 0.095f),
+                new VillagerVoice("Mamie Rose", 1.42f, 0.14f),
+                new VillagerVoice("Le conservateur", 1.12f, 0.13f),
+                new VillagerVoice("Le cartographe", 0.92f, 0.125f),
+                new VillagerVoice("Chiyo", 1.36f, 0.15f),
+                new VillagerVoice("Josette", 1.5f, 0.11f),
+                new VillagerVoice("Camille", 1.68f, 0.105f),
+                new VillagerVoice("Émile", 0.95f, 0.135f),
+                new VillagerVoice("Anik", 1.33f, 0.14f),
+                new VillagerVoice("Siku", 1.18f, 0.11f),
+                new VillagerVoice("Nuka", 1.95f, 0.095f),
+                new VillagerVoice("Mai", 1.55f, 0.105f),
+                new VillagerVoice("Bao", 0.9f, 0.15f),
+                new VillagerVoice("Nam", 1.88f, 0.095f),
+                new VillagerVoice("Linh", 2.12f, 0.1f),
+                new VillagerVoice("Iara", 1.64f, 0.11f),
+                new VillagerVoice("Seu Raimundo", 0.94f, 0.14f),
+                new VillagerVoice("Cauã", 2.05f, 0.09f),
+                new VillagerVoice("Ingrid", 1.38f, 0.125f),
+                new VillagerVoice("Sander", 1.92f, 0.1f),
+                new VillagerVoice("Halvor", 1.02f, 0.14f),
+                new VillagerVoice("Naar", 0.76f, 0.17f, 0.7f),
+                new VillagerVoice("Aïcha", 1.62f, 0.105f),
+                new VillagerVoice("Ibrahim", 0.88f, 0.14f),
+                new VillagerVoice("Yassir", 1.34f, 0.1f),
+                new VillagerVoice("Tilly", 1.66f, 0.1f),
+                new VillagerVoice("Lachlan", 1.14f, 0.105f),
+                new VillagerVoice("Barnaby", 0.97f, 0.135f),
+                new VillagerVoice("Hana", 1.72f, 0.11f),
+                new VillagerVoice("Genzo", 0.86f, 0.15f),
+                new VillagerVoice("Fumiko", 1.45f, 0.125f),
+            };
+
             var so = new SerializedObject(bank);
+            WriteVoices(so.FindProperty("_voices"), voices);
             WriteCues(so.FindProperty("_cues"), cues);
             WriteZones(so.FindProperty("_zones"), zones);
             so.FindProperty("_reel").objectReferenceValue = Clip("Peche/Moulinet");
@@ -171,6 +215,19 @@ namespace FishAndChill.Editor
                 item.FindPropertyRelative("_music").boolValue = zones[i].Music;
                 item.FindPropertyRelative("_wind").floatValue = zones[i].Wind;
                 item.FindPropertyRelative("_birds").floatValue = zones[i].Birds;
+            }
+        }
+
+        private static void WriteVoices(SerializedProperty list, VillagerVoice[] voices)
+        {
+            list.arraySize = voices.Length;
+            for (int i = 0; i < voices.Length; i++)
+            {
+                SerializedProperty item = list.GetArrayElementAtIndex(i);
+                item.FindPropertyRelative("_speaker").stringValue = voices[i].Speaker;
+                item.FindPropertyRelative("_pitch").floatValue = voices[i].Pitch;
+                item.FindPropertyRelative("_gap").floatValue = voices[i].Gap;
+                item.FindPropertyRelative("_volume").floatValue = voices[i].Volume;
             }
         }
 

@@ -63,6 +63,37 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void Speech_FallsOnVowelGroups()
+        {
+            Assert.That(SpeechMath.HasSyllable("Bonjour", 0, 1), Is.False);
+            Assert.That(SpeechMath.HasSyllable("Bonjour", 1, 2), Is.True);
+            Assert.That(SpeechMath.HasSyllable("Bonjour", 5, 6), Is.False, "« ou » ne fait qu'une syllabe");
+            Assert.That(SpeechMath.HasSyllable("Été", 0, 1), Is.True);
+            Assert.That(SpeechMath.HasSyllable("Oh", 5, 9), Is.False);
+        }
+
+        [Test]
+        public void Speech_SkipsAsidesAndRisesOnQuestions()
+        {
+            Assert.That(SpeechMath.IsAside("(Il te tend une perle.)"), Is.True);
+            Assert.That(SpeechMath.IsAside("Bonjour !"), Is.False);
+            Assert.That(SpeechMath.IsRising("Tu vas pêcher ?", 8), Is.True);
+            Assert.That(SpeechMath.IsRising("Bonjour. Ça va ?", 5), Is.False);
+            Assert.That(SpeechMath.IsRising("Tu vas pêcher demain matin ?", 0), Is.False);
+        }
+
+        [Test]
+        public void Bank_GivesAVoiceToEveryVillager()
+        {
+            var bank = AssetDatabase.LoadAssetAtPath<SoundBank>("Assets/_Project/Data/Sons.asset");
+            foreach (string guid in AssetDatabase.FindAssets("t:VillagerProfile"))
+            {
+                var villager = AssetDatabase.LoadAssetAtPath<FishAndChill.Villagers.VillagerProfile>(AssetDatabase.GUIDToAssetPath(guid));
+                Assert.That(bank.HasVoice(villager.DisplayName), villager.DisplayName);
+            }
+        }
+
+        [Test]
         public void Bank_KnowsEveryZone()
         {
             var bank = AssetDatabase.LoadAssetAtPath<SoundBank>("Assets/_Project/Data/Sons.asset");
