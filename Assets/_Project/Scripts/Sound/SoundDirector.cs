@@ -19,6 +19,7 @@ namespace FishAndChill.Sound
         private const int WaveVoices = 3;
         private const float StepLength = 1.45f;
         private const float IndoorSea = 0.18f;
+        private const float TalkDuck = 0.35f;
 
         [SerializeField] private SoundBank _bank;
         [SerializeField] private FishingController _fishing;
@@ -49,6 +50,7 @@ namespace FishAndChill.Sound
         private AquariumBuilding _aquarium;
         private AudioSource _speech;
         private float _nextSyllable;
+        private float _duck = 1f;
         private float _nextBrush;
         private float _thunderAt = -1f;
         private float _nextThunder;
@@ -347,6 +349,8 @@ namespace FishAndChill.Sound
             UpdateSteps(title);
             UpdateThunder();
             UpdateReel(dt);
+            // La mer, le vent et la musique se font discrets pendant qu'un habitant parle.
+            _duck = SoundMath.Fade(_duck, _dialogue != null && _dialogue.IsOpen ? TalkDuck : 1f, dt, 0.5f);
             UpdateAmbience(dt);
             UpdateMusic(dt, title);
         }
@@ -460,7 +464,7 @@ namespace FishAndChill.Sound
             }
 
             _sea = SoundMath.Fade(_sea, _seaTarget * zone.Waves * (inside ? IndoorSea : 1f), dt, 2f);
-            foreach (AudioSource wave in _waves) wave.volume = _sea * _bank.WavesVolume;
+            foreach (AudioSource wave in _waves) wave.volume = _sea * _bank.WavesVolume * _duck;
             _nextWave -= dt;
             if (_nextWave <= 0f && _bank.Waves.Count > 0)
             {
@@ -489,10 +493,11 @@ namespace FishAndChill.Sound
             for (int i = 0; i < _bubbles.Length; i++) Loop(_bubbles[i], room is AquariumBuilding ? _bank.BubblesVolume * (i == 0 ? 1f : 0.6f) : 0f, dt);
         }
 
-        private static void Loop(AudioSource source, float target, float dt)
+        private void Loop(AudioSource source, float target, float dt)
         {
+            target *= _duck;
             if (target > 0f && !source.isPlaying) source.Play();
-            source.volume = SoundMath.Fade(source.volume, target, dt, 2f);
+            source.volume = SoundMath.Fade(source.volume, target, dt, _duck < 1f ? 0.5f : 2f);
             if (target <= 0f && source.volume <= 0f && source.isPlaying) source.Stop();
         }
 
@@ -518,7 +523,7 @@ namespace FishAndChill.Sound
             bool epic = (_weather != null && _weather.Epic > 0.3f) || (_fishing != null && _fishing.HookedLegend != null && _fishing.State == FishingState.Reeling);
             bool wanted = !epic && (title || _bank.Ambience(ZoneId).Music);
             _musicFade = SoundMath.Fade(_musicFade, wanted ? 1f : 0f, dt, 3f);
-            _music.volume = _musicFade * _bank.MusicVolume * SoundOptions.Music;
+            _music.volume = _musicFade * _bank.MusicVolume * SoundOptions.Music * _duck;
             if (_musicStarted && !_music.isPlaying)
             {
                 _musicStarted = false;

@@ -100,7 +100,7 @@ namespace FishAndChill.Editor
                 new SoundCue(SoundId.PackOpen, 0.6f, new Vector2(0.95f, 1.05f), Clips("Objets/PaquetOuvre", 2)),
                 new SoundCue(SoundId.CardDeal, 0.5f, new Vector2(0.95f, 1.05f), Clip("Objets/CartePose")),
                 new SoundCue(SoundId.CardFlip, 0.5f, new Vector2(0.9f, 1.1f), Clips("Objets/CarteRetourne", 3)),
-                new SoundCue(SoundId.Speech, 0.4f, new Vector2(0.94f, 1.07f), Clips("Voix/Syllabe", 18)),
+                new SoundCue(SoundId.Speech, 1f, new Vector2(0.94f, 1.07f), Clips("Voix/Syllabe", 18)),
                 new SoundCue(SoundId.FossilHammer, 0.5f, new Vector2(0.94f, 1.06f), Clips("Fossile/Marteau", 6)),
                 new SoundCue(SoundId.FossilBrush, 0.45f, new Vector2(0.92f, 1.1f), Clips("Fossile/Pinceau", 3)),
                 new SoundCue(SoundId.FossilCrack, 0.45f, new Vector2(0.95f, 1.05f), Clips("Fossile/Fissure", 2)),

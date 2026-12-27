@@ -186,7 +186,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: c8b3534df617e9c47ab70eb083e73b4e, type: 3}
     - {fileID: 8300000, guid: fa61e6abe98982649989071e255dc780, type: 3}
     - {fileID: 8300000, guid: 3ab66c46c056a9b46beadcec97ae5fcf, type: 3}
-    _volume: 0.4
+    _volume: 1
     _pitch: {x: 0.94, y: 1.07}
   - _id: 26
     _clips:
