@@ -278,7 +278,7 @@
   (`World/BeachDrum` : ses mains frappent quand il est à sa place et qu'on ne lui parle pas ; muet pour l'instant). Le soir, Ibrahim
   disparaît à la maison de l'ouest (`_doorstep`), qui reste fermée ; Aïcha et Yassir rentrent dans la **maison au toit rouge**, où l'on
   entre (16e maison d'habitant, `MaldivesVillageSetup.BuildCoralHouse`, pièce `HomeArt.CoralHouse`, `Editor/HomeArt.Coral` : bac à
-  boutures, coin plongée, tambours, balancelle « undholi » qui berce, natte tressée, dhoni qui passe dans la fenêtre, gecko). **Jardin de corail** (`Story/CoralNursery`,
+  boutures, coin plongée, tambours, balancelle « undholi » qui berce, natte tressée, gecko ; dhoni qui passe dans la fenêtre, où la nuit tombe en fondu avec l'allumage des lampadaires, `World/NightWindow`). **Jardin de corail** (`Story/CoralNursery`,
   testé, gardé dans `VillagerMemory`) : chaque commande servie à l'un des trois le fait pousser d'une étape au fond du lagon, entre les
   villas et le ponton (cadres nus, boutures, couleurs et premiers poissons, récif, jardin plein de vie ; `World/CoralGarden`) ; fini,
   une tortue en fait le tour et une raie manta le traverse sous les bouées. **Bernard-l'ermite** à la noix de coco devant le bar

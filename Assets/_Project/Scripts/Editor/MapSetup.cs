@@ -4170,7 +4170,7 @@ namespace FishAndChill.Editor
         /// du sol) : ses <paramref name="count"/> images, dessinées par <paramref name="draw"/>, sont enregistrées en
         /// <c>{pathPrefix}_{n}.png</c> et défilent en boucle (<see cref="SpriteLoop"/>).
         /// </summary>
-        private static void LoopLayer(Transform room, string name, string pathPrefix, int count, float frameTime, System.Func<int, Color[,]> draw)
+        internal static void LoopLayer(Transform room, string name, string pathPrefix, int count, float frameTime, System.Func<int, Color[,]> draw)
         {
             var frames = new Sprite[count];
             for (int f = 0; f < count; f++)

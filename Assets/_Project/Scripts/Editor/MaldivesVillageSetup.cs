@@ -58,6 +58,14 @@ namespace FishAndChill.Editor
                 wall.transform.SetParent(house, false);
                 LakeVillageSetup.Solid(wall, new Rect(x, 0.1f, 0.6f, 0.7f));
             }
+
+            // La nuit dans la fenêtre, par-dessus le jour et son dhoni.
+            Transform room = GameObject.Find("Maison d'habitant 16 - Intérieur").transform;
+            PixelArt.EnsureFolder(Folder);
+            MapSetup.LoopLayer(room, "Nuit", $"{Folder}/Fenetre_Nuit", HomeArt.NightFrames, HomeArt.SlowFrameTime, HomeArt.CoralNight);
+            GameObject night = room.Find("Animation - Nuit").gameObject;
+            night.GetComponent<SpriteRenderer>().sortingOrder = -3;
+            if (night.GetComponent<NightWindow>() == null) night.AddComponent<NightWindow>();
         }
 
         /// <summary>Son coin, le chemin qui y mène, la porte où il disparaît le soir et ce qu'il regarde.</summary>

@@ -87,6 +87,86 @@ namespace FishAndChill.Editor
             cv.Dot(215, (int)(gy - 6f), Color.black);
         }
 
+        public const int NightFrames = 12;
+
+        private static readonly (int X, int Y)[] NightStars =
+        {
+            (85, 30), (89, 37), (91, 28), (95, 33), (98, 40), (101, 29), (104, 35), (108, 31), (107, 41), (86, 42), (115, 28), (128, 29), (131, 38), (134, 31), (138, 35), (140, 28), (136, 42), (126, 42),
+        };
+
+        /// <summary>
+        /// La nuit dans la fenêtre d'Aïcha et de Yassir, calque posé par-dessus le jour : lune et étoiles qui scintillent, son reflet
+        /// sur le lagon, plancton lumineux au bord, dhoni rentrant à la lanterne, et la tache de lune sur le sol à la place du soleil.
+        /// </summary>
+        public static Color[,] CoralNight(int frame)
+        {
+            var cv = new VolumeCanvas(Width, Height);
+            float turn = frame * Mathf.PI * 2f / NightFrames;
+            float bx = 74f + frame / (float)NightFrames * 76f, by = 49f + Mathf.Sin(turn * 2f) * 0.6f;
+            var lantern = new Vector2(bx - 8f, by - 5f);
+            Color moonlight = C(0.96f, 0.95f, 0.82f);
+            cv.Piece(Box(82, 26, 142, 62), C(0.08f, 0.12f, 0.28f), 0.3f, (x, y, c) =>
+            {
+                if (Mathf.Abs(x - 112f) <= 1f) return Darker(CoconutWood, 0.62f);
+                float glow = Mathf.Clamp01(1f - Vector2.Distance(new Vector2(x, y), lantern) / 8f);
+                Color p;
+                if (y < 44)
+                {
+                    float moon = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(120.5f, 34.5f));
+                    if (moon < 4.6f) return (x == 119 && y == 33) || (x == 121 && y == 35) || (x == 118 && y == 36) ? C(0.82f, 0.82f, 0.72f) : moonlight;
+                    p = Color.Lerp(C(0.05f, 0.07f, 0.20f), C(0.16f, 0.22f, 0.46f), (y - 26f) / 18f);
+                    p = Color.Lerp(p, C(0.50f, 0.56f, 0.78f), Mathf.Clamp01(1f - (moon - 4.6f) / 7f) * 0.45f);
+                    int star = System.Array.IndexOf(NightStars, (x, y));
+                    if (star >= 0) p = (star + frame / 2) % 4 == 0 ? C(0.46f, 0.52f, 0.76f) : star % 3 == 0 ? Color.white : C(0.78f, 0.84f, 1f);
+                }
+                else if (y < 47) p = C(0.05f, 0.12f, 0.28f);
+                else
+                {
+                    p = Color.Lerp(C(0.07f, 0.24f, 0.44f), C(0.10f, 0.42f, 0.56f), (y - 47f) / 14f);
+                    float path = 2f + (y - 47f) * 0.34f;   // le chemin de lune, en éclats qui dansent
+                    if (Mathf.Abs(x - 120.5f + Mathf.Sin(turn + y * 1.9f) * 1.2f) < path && (x + y * 3 + frame) % 4 < 2) p = Color.Lerp(p, moonlight, 0.8f - (y - 47f) * 0.025f);
+                    else if (y > 52 && Mathf.PerlinNoise(x * 0.9f + frame / 3 * 5.3f, y * 0.9f) > 0.70f) p = C(0.36f, 0.94f, 1f);   // plancton qui brille
+                    if (Mathf.Abs(x - lantern.x) < 1.5f && y > by + 3f && (y + frame) % 3 != 0) p = Color.Lerp(p, C(1f, 0.70f, 0.30f), 0.8f);
+                }
+
+                return Color.Lerp(p, C(1f, 0.62f, 0.26f), glow * glow * 0.55f);
+            }, 0.02f);
+
+            // Le dhoni qui rentre, en ombre, sa lanterne à la poupe.
+            System.Func<float, float, bool> inWindow = (x, y) => x > 82 && x < 142 && y > 26 && y < 62 && Mathf.Abs(x - 112f) > 1.6f;
+            Color dark = C(0.40f, 0.24f, 0.17f);
+            cv.Piece((x, y) => inWindow(x, y) && y > by && y < by + 4f && Mathf.Abs(x - bx) < 9f - (y - by) * 0.7f, dark, 1f, null, 0f);
+            cv.Piece((x, y) => inWindow(x, y) && Capsule(bx + 8f, by + 1f, bx + 10f, by - 5f, 0.9f)(x, y), dark, 0.6f, null, 0f);
+            cv.Piece((x, y) => inWindow(x, y) && x < bx + 1f && y > by - 12f && y < by - 0.5f && x > bx - 7f + (by - y) * 0.45f, C(0.70f, 0.72f, 0.82f), 0.6f, null, 0f);
+            cv.Piece((x, y) => inWindow(x, y) && Ellipse(lantern.x, lantern.y, 1.7f, 1.9f)(x, y), frame % 3 == 0 ? C(1f, 0.80f, 0.40f) : C(1f, 0.90f, 0.56f), 0.4f, null, 0f);
+            CoralPots(cv, 0.62f);
+
+            Color[,] p2 = cv.Finish(C(0.15f, 0.11f, 0.09f), 0.4f);
+            for (int y = WallBottom + 1; y < WallBottom + 74 && y < 134; y++)
+            {
+                float depth = y - WallBottom;
+                for (int x = 0; x < Width; x++)
+                {
+                    if (Mathf.Abs(x - 112f - depth * 0.35f) >= 30f - depth * 0.12f) continue;
+                    int py = Height - 1 - y;
+                    if (p2[x, py].a < 0.01f) p2[x, py] = C(0.50f, 0.58f, 0.86f, 0.30f);
+                }
+            }
+
+            return p2;
+        }
+
+        /// <summary>Les pots de fleurs sur l'appui de la fenêtre (<paramref name="light"/> : 1 le jour, plus sombres la nuit).</summary>
+        private static void CoralPots(VolumeCanvas cv, float light)
+        {
+            foreach ((float fx, Color petal) in new[] { (92f, Cream), (99f, C(0.97f, 0.78f, 0.28f)), (128f, Cream), (135f, C(0.98f, 0.60f, 0.66f)) })
+            {
+                cv.Piece(Box(fx - 3f, 60f, fx + 3f, 66f), Darker(C(0.78f, 0.42f, 0.28f), light), 1.4f);
+                cv.Piece(Ellipse(fx, 57f, 3.6f, 3f), Darker(Leaf, light), 1.6f);
+                cv.Piece(Ellipse(fx, 56f, 1.9f, 1.8f), Darker(petal, light), 1f);
+            }
+        }
+
         private static void CoralInside(VolumeCanvas cv)
         {
             Color red = C(0.86f, 0.28f, 0.24f), yellow = C(0.97f, 0.78f, 0.28f), orange = C(1f, 0.56f, 0.18f);
@@ -117,12 +197,7 @@ namespace FishAndChill.Editor
                 return (x * 3 + y * 5) % 17 < 2 ? C(0.80f, 1f, 0.96f) : Color.Lerp(C(0.10f, 0.66f, 0.76f), C(0.40f, 0.92f, 0.84f), (y - 47f) / 14f);
             }, 0.1f);
             foreach (float vx in new[] { 68f, 145f }) cv.Piece(Box(vx, 23f, vx + 11f, 65f), Turquoise, 1.6f, (x, y, c) => (y - 23) % 5 == 0 ? Darker(c, 0.7f) : c);
-            foreach ((float fx, Color petal) in new[] { (92f, Cream), (99f, yellow), (128f, Cream), (135f, C(0.98f, 0.60f, 0.66f)) })
-            {
-                cv.Piece(Box(fx - 3f, 60f, fx + 3f, 66f), C(0.78f, 0.42f, 0.28f), 1.4f);
-                cv.Piece(Ellipse(fx, 57f, 3.6f, 3f), Leaf, 1.6f);
-                cv.Piece(Ellipse(fx, 56f, 1.9f, 1.8f), petal, 1f);
-            }
+            CoralPots(cv, 1f);
 
             // ---------- Le coin cuisine : réchaud, marmite de soupe au thon, étagère aux épices, bananes ----------
             cv.Piece(Box(10, 84, 62, 114), Lime, 2.4f, (x, y, c) => (y - 84) % 10 == 0 || (x + (y - 84) / 10 * 9) % 18 == 0 ? Darker(c, 0.84f) : c);
