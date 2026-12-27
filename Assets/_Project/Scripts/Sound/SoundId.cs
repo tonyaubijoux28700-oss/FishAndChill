@@ -47,5 +47,8 @@ namespace FishAndChill.Sound
 
         /// <summary>Voyage : la coque touche le ponton.</summary>
         BoatDock,
+
+        /// <summary>Voyage : le bois de la coque grince.</summary>
+        HullCreak,
     }
 }

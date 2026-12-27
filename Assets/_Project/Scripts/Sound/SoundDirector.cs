@@ -21,6 +21,14 @@ namespace FishAndChill.Sound
         private const float IndoorSea = 0.18f;
         private const float TalkDuck = 0.35f;
 
+        /// <summary>Ce qu'on entend du voilier en route : secondes après le départ, bruitage, force.</summary>
+        private static readonly (float At, SoundId Id, float Gain)[] SailPlan =
+        {
+            (0.35f, SoundId.HullCreak, 1f),
+            (0.75f, SoundId.SailFlap, 0.7f),
+            (1.1f, SoundId.HullCreak, 0.85f),
+        };
+
         [SerializeField] private SoundBank _bank;
         [SerializeField] private FishingController _fishing;
         [SerializeField] private PlayerMovement _player;
@@ -52,7 +60,8 @@ namespace FishAndChill.Sound
         private TravelMenu _boat;
         private AudioSource _hull;
         private float _dockedAt = -10f;
-        private float _flapAt = -1f;
+        private int _sailStep = SailPlan.Length;
+        private float _departedAt;
         private float _nextSyllable;
         private float _talkUntil;
         private string _saidBy;
@@ -359,7 +368,8 @@ namespace FishAndChill.Sound
         private void OnDeparted()
         {
             Play(SoundId.SailFlap);
-            _flapAt = Time.unscaledTime + 0.7f;
+            _departedAt = Time.unscaledTime;
+            _sailStep = 0;
             _hull.time = 0f;
             _hull.Play();
         }
@@ -373,11 +383,10 @@ namespace FishAndChill.Sound
         /// <summary>L'eau contre l'étrave monte au départ et s'éteint doucement après le ponton.</summary>
         private void UpdateHull(float dt)
         {
-            // La voile reprend le vent une deuxième fois, en route.
-            if (_flapAt >= 0f && Time.unscaledTime >= _flapAt)
+            while (_sailStep < SailPlan.Length && Time.unscaledTime - _departedAt >= SailPlan[_sailStep].At)
             {
-                _flapAt = -1f;
-                Play(SoundId.SailFlap, 0.7f);
+                Play(SailPlan[_sailStep].Id, SailPlan[_sailStep].Gain);
+                _sailStep++;
             }
 
             if (!_hull.isPlaying) return;

@@ -42,3 +42,4 @@ Ajoutés le 28 décembre 2026, tous en **CC0** sur Freesound (version MP3 d'éco
 | `Voyage/Toile1` à `3` | flag (GeorgeHopkins), trois claquements découpés : https://freesound.org/people/GeorgeHopkins/sounds/448975/ |
 | `Voyage/Etrave` | Sailboat Bow (myLoop), extrait : https://freesound.org/people/myLoop/sounds/852108/ |
 | `Voyage/Ponton` | SHIP DOCK IMPACT WOOD (allsowill) : https://freesound.org/people/allsowill/sounds/865175/ |
+| `Voyage/Bois1` à `3` | Lovis ship, cale près du mât (kyles), trois grincements découpés : https://freesound.org/people/kyles/sounds/450255/ |

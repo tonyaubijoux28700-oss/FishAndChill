@@ -107,6 +107,7 @@ namespace FishAndChill.Editor
                 new SoundCue(SoundId.Thunder, 0.6f, new Vector2(0.85f, 1.05f), Clip("Ambiance/Tonnerre")),
                 new SoundCue(SoundId.SailFlap, 1f, new Vector2(0.92f, 1.05f), Clips("Voyage/Toile", 3)),
                 new SoundCue(SoundId.BoatDock, 0.9f, new Vector2(0.95f, 1.05f), Clip("Voyage/Ponton")),
+                new SoundCue(SoundId.HullCreak, 0.8f, new Vector2(0.9f, 1.05f), Clips("Voyage/Bois", 3)),
             };
 
             // Zone, vagues, grillons, musique (la seule pour l'instant est une musique de plage : zones chaudes seulement),

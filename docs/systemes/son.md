@@ -22,7 +22,7 @@ Provenance et licences : `Assets/_Project/Audio/LICENCES.md` (à compléter pour
   s'affiche d'un coup (marchand, animalerie, cartes, conseils de la fouille ; seul ce qui est entre « » est dit).
 - **Fouille d'un fossile** (`FossilDigGame.Struck` / `Brushed` / `Freed`) : vrais coups d'un tailleur de pierre (ceux du pack
   de casse ont été refusés), pinceau tant qu'on frotte, craquement quand le fossile se fend, son de prise rare une fois dégagé.
-- **Voyage** (`TravelMenu.Departed` / `Arrived`) : la toile claque au départ puis en route, l'étrave fend l'eau pendant la traversée (mer et
+- **Voyage** (`TravelMenu.Departed` / `Arrived`) : la toile claque et le bois grince (`SoundDirector.SailPlan`), l'étrave fend l'eau pendant la traversée (mer et
   musique baissées ; **l'eau doit rester basse** : trop forte au premier essai, on n'entendait que des vagues), la coque touche le ponton à l'arrivée. Pas de moteur : c'est un voilier.
 - **Tonnerre** 0,5 à 1,8 s après l'éclair, un seul à la fois ; **plouf** quand on dépose de nouvelles espèces à l'aquarium.
 - **Pas** tous les 1,45 case, selon le sol (`Ground`) : sable, herbe, neige (Banquise), pierre (pavés, grotte,
