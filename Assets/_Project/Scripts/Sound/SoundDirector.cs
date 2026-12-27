@@ -52,6 +52,7 @@ namespace FishAndChill.Sound
         private TravelMenu _boat;
         private AudioSource _hull;
         private float _dockedAt = -10f;
+        private float _flapAt = -1f;
         private float _nextSyllable;
         private float _talkUntil;
         private string _saidBy;
@@ -358,6 +359,7 @@ namespace FishAndChill.Sound
         private void OnDeparted()
         {
             Play(SoundId.SailFlap);
+            _flapAt = Time.unscaledTime + 0.7f;
             _hull.time = 0f;
             _hull.Play();
         }
@@ -371,6 +373,13 @@ namespace FishAndChill.Sound
         /// <summary>L'eau contre l'étrave monte au départ et s'éteint doucement après le ponton.</summary>
         private void UpdateHull(float dt)
         {
+            // La voile reprend le vent une deuxième fois, en route.
+            if (_flapAt >= 0f && Time.unscaledTime >= _flapAt)
+            {
+                _flapAt = -1f;
+                Play(SoundId.SailFlap, 0.7f);
+            }
+
             if (!_hull.isPlaying) return;
             bool sailing = _boat != null && _boat.Traveling && Time.unscaledTime - _dockedAt > 2f;
             _hull.volume = SoundMath.Fade(_hull.volume, sailing ? _bank.HullVolume : 0f, dt, sailing ? 0.8f : 1.6f);
