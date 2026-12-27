@@ -216,6 +216,18 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 162bc8d3dcb586f42a642f6867e44d04, type: 3}
     _volume: 0.6
     _pitch: {x: 0.85, y: 1.05}
+  - _id: 30
+    _clips:
+    - {fileID: 8300000, guid: 6ce8d0e3bfe1e50419f9ad8cc63b843c, type: 3}
+    - {fileID: 8300000, guid: 7d75ddc7098d7c549b6500735d6a7dc6, type: 3}
+    - {fileID: 8300000, guid: 40a702a2789902840ae983ac1de6781b, type: 3}
+    _volume: 0.5
+    _pitch: {x: 0.92, y: 1.05}
+  - _id: 31
+    _clips:
+    - {fileID: 8300000, guid: a3f89bbc089b91345859007541de86ba, type: 3}
+    _volume: 0.55
+    _pitch: {x: 0.95, y: 1.05}
   _zones:
   - _zoneId: IleMahana
     _waves: 1
@@ -454,6 +466,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3b4c56a5e20fe80418043093330107b7, type: 3}
   - {fileID: 8300000, guid: 9e28ff15159bc23439181b314530e9c4, type: 3}
   _bubblesVolume: 0.25
+  _hull: {fileID: 8300000, guid: c469798333a439d4884f60e7e5b80966, type: 3}
+  _hullVolume: 1
   _music: {fileID: 8300000, guid: 5b5b86f3dfbb5e942bd74dc7f6b2a5ce, type: 3}
   _musicVolume: 0.6
   _musicPause: 40

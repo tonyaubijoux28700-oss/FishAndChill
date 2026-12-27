@@ -49,6 +49,9 @@ namespace FishAndChill.Sound
         private FossilDigGame _dig;
         private AquariumBuilding _aquarium;
         private AudioSource _speech;
+        private TravelMenu _boat;
+        private AudioSource _hull;
+        private float _dockedAt = -10f;
         private float _nextSyllable;
         private float _talkUntil;
         private string _saidBy;
@@ -109,6 +112,8 @@ namespace FishAndChill.Sound
             _dig = FindAnyObjectByType<FossilDigGame>(FindObjectsInactive.Include);
             _aquarium = FindAnyObjectByType<AquariumBuilding>(FindObjectsInactive.Include);
             _speech = NewSource(null, false);
+            _boat = FindAnyObjectByType<TravelMenu>(FindObjectsInactive.Include);
+            _hull = NewSource(_bank != null ? _bank.Hull : null, true);
             for (int i = 0; i < _lastVariant.Length; i++) _lastVariant[i] = -1;
             if (_player != null)
             {
@@ -141,6 +146,12 @@ namespace FishAndChill.Sound
                 _cardShop.PackTorn += OnPackTorn;
                 _cardShop.CardsDealt += OnCardsDealt;
                 _cardShop.CardFlipped += OnCardFlipped;
+            }
+
+            if (_boat != null)
+            {
+                _boat.Departed += OnDeparted;
+                _boat.Arrived += OnArrived;
             }
 
             Talk.Typed += OnTyped;
@@ -182,6 +193,12 @@ namespace FishAndChill.Sound
                 _cardShop.PackTorn -= OnPackTorn;
                 _cardShop.CardsDealt -= OnCardsDealt;
                 _cardShop.CardFlipped -= OnCardFlipped;
+            }
+
+            if (_boat != null)
+            {
+                _boat.Departed -= OnDeparted;
+                _boat.Arrived -= OnArrived;
             }
 
             Talk.Typed -= OnTyped;
@@ -338,6 +355,28 @@ namespace FishAndChill.Sound
             Play(SoundId.FossilBrush);
         }
 
+        private void OnDeparted()
+        {
+            Play(SoundId.SailFlap);
+            _hull.time = 0f;
+            _hull.Play();
+        }
+
+        private void OnArrived()
+        {
+            Play(SoundId.BoatDock);
+            _dockedAt = Time.unscaledTime;
+        }
+
+        /// <summary>L'eau contre l'étrave monte au départ et s'éteint doucement après le ponton.</summary>
+        private void UpdateHull(float dt)
+        {
+            if (!_hull.isPlaying) return;
+            bool sailing = _boat != null && _boat.Traveling && Time.unscaledTime - _dockedAt > 2f;
+            _hull.volume = SoundMath.Fade(_hull.volume, sailing ? _bank.HullVolume : 0f, dt, sailing ? 0.8f : 1.6f);
+            if (!sailing && _hull.volume <= 0f) _hull.Stop();
+        }
+
         private void OnFreed() => Play(SoundId.RareCatch);
 
         private void OnDeposited(DepositResult result)
@@ -378,8 +417,9 @@ namespace FishAndChill.Sound
             UpdateSaid(dt);
             UpdateThunder();
             UpdateReel(dt);
-            // La mer, le vent et la musique se font discrets pendant qu'un habitant parle.
-            _duck = SoundMath.Fade(_duck, Time.unscaledTime < _talkUntil || (_dialogue != null && _dialogue.IsOpen) || LabBuilding.DialogOpen ? TalkDuck : 1f, dt, 0.5f);
+            UpdateHull(dt);
+            // La mer, le vent et la musique se font discrets pendant qu'un habitant parle ou que le voilier navigue.
+            _duck = SoundMath.Fade(_duck, Time.unscaledTime < _talkUntil || (_dialogue != null && _dialogue.IsOpen) || LabBuilding.DialogOpen || (_boat != null && _boat.Traveling) ? TalkDuck : 1f, dt, 0.5f);
             UpdateAmbience(dt);
             UpdateMusic(dt, title);
         }
@@ -413,7 +453,9 @@ namespace FishAndChill.Sound
             if (locked != _locked)
             {
                 _locked = locked;
-                if (ready && !digging) Play(locked ? SoundId.MenuOpen : SoundId.MenuClose);
+                // Débarquer n'est pas refermer un menu.
+                bool docking = Time.unscaledTime - _dockedAt < 2f;
+                if (ready && !digging && !docking) Play(locked ? SoundId.MenuOpen : SoundId.MenuClose);
                 return;
             }
 

@@ -22,6 +22,8 @@ Provenance et licences : `Assets/_Project/Audio/LICENCES.md` (à compléter pour
   s'affiche d'un coup (marchand, animalerie, cartes, conseils de la fouille ; seul ce qui est entre « » est dit).
 - **Fouille d'un fossile** (`FossilDigGame.Struck` / `Brushed` / `Freed`) : vrais coups d'un tailleur de pierre (ceux du pack
   de casse ont été refusés), pinceau tant qu'on frotte, craquement quand le fossile se fend, son de prise rare une fois dégagé.
+- **Voyage** (`TravelMenu.Departed` / `Arrived`) : la toile claque au départ, l'étrave fend l'eau pendant la traversée (la mer et
+  la musique baissent, sinon on ne l'entend pas), la coque touche le ponton à l'arrivée. Pas de moteur : c'est un voilier.
 - **Tonnerre** 0,5 à 1,8 s après l'éclair, un seul à la fois ; **plouf** quand on dépose de nouvelles espèces à l'aquarium.
 - **Pas** tous les 1,45 case, selon le sol (`Ground`) : sable, herbe, neige (Banquise), pierre (pavés, grotte,
   laboratoire, aquarium, phare), bois (pontons, maisons). Pas sourds et discrets : `Doux` (sol mou) et `Net` (sol dur) ;
@@ -35,4 +37,4 @@ Provenance et licences : `Assets/_Project/Audio/LICENCES.md` (à compléter pour
 - **Musique** : une seule, de plage ; écran titre, Mahana, Grande Barrière et Maldives. 40 s de silence entre deux passages,
   coupée pendant un combat de légende. Réglage « Musique » du menu pause (`SoundOptions`), en plus du volume général.
 - Calculs purs dans `SoundMath`, testés (`SoundTests` vérifie aussi que chaque son et chaque zone sont remplis).
-- Pas encore de son : animaux, voyage en bateau, petits objets (tambour de Yassir, kookaburra, bambou d'Izu : remis à plus tard), musiques des autres zones, vraie jungle pour l'Amazonie.
+- Pas encore de son : animaux, petits objets (tambour de Yassir, kookaburra, bambou d'Izu : remis à plus tard), musiques des autres zones, vraie jungle pour l'Amazonie.

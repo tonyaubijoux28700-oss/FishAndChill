@@ -27,6 +27,8 @@ namespace FishAndChill.Sound
         [SerializeField, Range(0f, 1f)] private float _caveVolume = 0.5f;
         [SerializeField, Tooltip("Aquarium : bulles des bassins, deux boucles mêlées.")] private AudioClip[] _bubbles = new AudioClip[0];
         [SerializeField, Range(0f, 1f)] private float _bubblesVolume = 0.3f;
+        [SerializeField, Tooltip("Voyage : l'étrave du voilier qui fend l'eau.")] private AudioClip _hull;
+        [SerializeField, Range(0f, 1f)] private float _hullVolume = 0.6f;
 
         [Header("Musique")]
         [SerializeField] private AudioClip _music;
@@ -52,6 +54,8 @@ namespace FishAndChill.Sound
         public float CaveVolume => _caveVolume;
         public IReadOnlyList<AudioClip> Bubbles => _bubbles;
         public float BubblesVolume => _bubblesVolume;
+        public AudioClip Hull => _hull;
+        public float HullVolume => _hullVolume;
         public AudioClip Music => _music;
         public float MusicVolume => _musicVolume;
         public float MusicPause => _musicPause;

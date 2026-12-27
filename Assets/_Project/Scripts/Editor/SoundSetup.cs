@@ -105,6 +105,8 @@ namespace FishAndChill.Editor
                 new SoundCue(SoundId.FossilBrush, 0.45f, new Vector2(0.92f, 1.1f), Clips("Fossile/Pinceau", 3)),
                 new SoundCue(SoundId.FossilCrack, 0.45f, new Vector2(0.95f, 1.05f), Clips("Fossile/Fissure", 2)),
                 new SoundCue(SoundId.Thunder, 0.6f, new Vector2(0.85f, 1.05f), Clip("Ambiance/Tonnerre")),
+                new SoundCue(SoundId.SailFlap, 0.5f, new Vector2(0.92f, 1.05f), Clips("Voyage/Toile", 3)),
+                new SoundCue(SoundId.BoatDock, 0.55f, new Vector2(0.95f, 1.05f), Clip("Voyage/Ponton")),
             };
 
             // Zone, vagues, grillons, musique (la seule pour l'instant est une musique de plage : zones chaudes seulement),
@@ -186,6 +188,8 @@ namespace FishAndChill.Editor
             so.FindProperty("_caveVolume").floatValue = 0.55f;
             SetClips(so.FindProperty("_bubbles"), Clips("Ambiance/Bulles", 2));
             so.FindProperty("_bubblesVolume").floatValue = 0.25f;
+            so.FindProperty("_hull").objectReferenceValue = Clip("Voyage/Etrave");
+            so.FindProperty("_hullVolume").floatValue = 1f;
             so.FindProperty("_music").objectReferenceValue = Clip("Musique/Plage");
             so.FindProperty("_musicVolume").floatValue = 0.6f;
             so.ApplyModifiedPropertiesWithoutUndo();

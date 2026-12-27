@@ -69,6 +69,12 @@ namespace FishAndChill.UI
 
         public bool IsOpen => _window != null && _window.activeSelf;
 
+        /// <summary>Le voilier quitte le ponton.</summary>
+        public event System.Action Departed;
+
+        /// <summary>Il accoste à destination (écran encore noir).</summary>
+        public event System.Action Arrived;
+
         /// <summary>Un voyage est en cours (bateau en route ou fondu au noir).</summary>
         public bool Traveling => _fadeTimer >= 0f || _sailTimer >= 0f;
 
@@ -177,6 +183,7 @@ namespace FishAndChill.UI
             Refresh();
             _pendingDestination = index;
             _sailTimer = 0f;
+            Departed?.Invoke();
             if (_player != null)
             {
                 _player.Locked = true;
@@ -216,6 +223,7 @@ namespace FishAndChill.UI
                 _travel.TravelTo(_pendingDestination);
                 _pendingDestination = -1;
                 ShowBanner();
+                Arrived?.Invoke();
             }
 
             float alpha = _fadeTimer < half ? _fadeTimer / half : 1f - (_fadeTimer - half - 0.15f) / half;

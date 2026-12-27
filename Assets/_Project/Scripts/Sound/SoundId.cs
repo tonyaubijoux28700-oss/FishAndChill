@@ -41,5 +41,11 @@ namespace FishAndChill.Sound
         /// <summary>Fouille : le fossile se fend.</summary>
         FossilCrack,
         Thunder,
+
+        /// <summary>Voyage : la toile claque au départ.</summary>
+        SailFlap,
+
+        /// <summary>Voyage : la coque touche le ponton.</summary>
+        BoatDock,
     }
 }

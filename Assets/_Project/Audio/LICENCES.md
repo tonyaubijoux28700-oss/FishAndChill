@@ -34,3 +34,11 @@ Ajoutés le 27 décembre 2026, tous en **CC0**. Ceux de Freesound viennent de la
 | `Fossile/Pinceau1` à `3` | SmallBrush (Ches_Bar), trois passages découpés : https://freesound.org/people/Ches_Bar/sounds/650357/ |
 | `Fossile/Fissure1`, `Fissure2` | 75 CC0 breaking / falling / hit sfx (rubberduck, rock_breaking_02 et 03) : https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
 | `Ambiance/Tonnerre` | 100 CC0 SFX #2 (rubberduck, thunder_01) : https://opengameart.org/content/100-cc0-sfx-2 |
+
+Ajoutés le 28 décembre 2026, tous en **CC0** sur Freesound (version MP3 d'écoute, découpée et remise à niveau) :
+
+| Fichiers | Source |
+|---|---|
+| `Voyage/Toile1` à `3` | flag (GeorgeHopkins), trois claquements découpés : https://freesound.org/people/GeorgeHopkins/sounds/448975/ |
+| `Voyage/Etrave` | Sailboat Bow (myLoop), extrait : https://freesound.org/people/myLoop/sounds/852108/ |
+| `Voyage/Ponton` | SHIP DOCK IMPACT WOOD (allsowill) : https://freesound.org/people/allsowill/sounds/865175/ |
