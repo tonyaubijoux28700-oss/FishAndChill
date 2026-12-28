@@ -663,6 +663,7 @@ namespace FishAndChill.UI
             GearLine line = _progress.GearCatalog != null ? _progress.GearCatalog.Line(category) : null;
             if (line == null) return;
             int equipped = _progress.Gear.Level(category);
+            var book = category == GearCategory.Hook ? FindAnyObjectByType<FishIndex>(FindObjectsInactive.Include) : null;
             for (int i = 0; i < line.Levels.Count; i++)
             {
                 GearLevel item = line.Levels[i];
@@ -673,7 +674,7 @@ namespace FishAndChill.UI
                     Picture = category == GearCategory.Rod ? item.Illustration : item.Icon != null ? item.Icon : line.Icon,
                     Tall = category == GearCategory.Rod,
                     Name = item.Name,
-                    Detail = EffectText(category, item),
+                    Detail = EffectText(category, item) + (book != null ? GuideText(book.GuideFor((HookType)i), "rares l'exigent", true) : string.Empty),
                     Buy = () => BuyItem(category, index),
                 };
 
@@ -703,10 +704,13 @@ namespace FishAndChill.UI
         private string BaitDetail(Bait bait, BaitCatalog catalog, FishIndex book)
         {
             string text = $"{bait.Description} {(bait.Unlimited ? "Réutilisable." : $"Paquet de {bait.Uses}.")}";
-            if (book == null) return text;
-            LureGuide guide = book.GuideFor(bait);
-            text += $"\n<color=#FFD64D>{guide.Text}</color>";
-            return guide.BestZones.Count == 0 || bait == catalog.Default ? text : text + $"\nSurtout ici : {string.Join(", ", guide.BestZones)}.";
+            return book == null ? text : text + GuideText(book.GuideFor(bait), "y mordent", bait != catalog.Default);
+        }
+
+        private static string GuideText(LureGuide guide, string verb, bool zones)
+        {
+            string text = $"\n<color=#FFD64D>{guide.Text(verb)}</color>";
+            return zones && guide.BestZones.Count > 0 ? text + $"\nSurtout ici : {string.Join(", ", guide.BestZones)}." : text;
         }
 
         private void AddBaits()

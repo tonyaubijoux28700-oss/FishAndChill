@@ -470,7 +470,7 @@ namespace FishAndChill.Fishing
             float petNew = pet != null ? pet.NewSpeciesMultiplier : 1f;   // l'axolotl : les espèces jamais pêchées
             // Le leurre et l'hameçon : peu communes et rares exigent leur type de leurre, épiques et légendaires aussi leur hameçon.
             Gear.LureType lure = bait != null ? bait.LureType : Gear.LureType.Natural;
-            Gear.HookType hook = _progress != null ? (Gear.HookType)_progress.Gear.Level(Gear.GearCategory.Hook) : Gear.HookType.Aberdeen;
+            Gear.HookType hook = _progress != null ? (Gear.HookType)_progress.Gear.Level(Gear.GearCategory.Hook) : Gear.HookType.Small;
             bool starter = bait != null && _progress.BaitCatalog != null && bait == _progress.BaitCatalog.Default;
             bool Fits(FishSpecies s) => (bait != null && bait.Universal) || Gear.LureRules.Allows(s.Rarity, lure, hook, bait != null && bait.LabBait ? null : s.Lures, s.Hooks, starter);
             // Ce qui se ramasse à l'épuisette ne mord jamais à la canne.

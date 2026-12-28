@@ -54,6 +54,21 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void OldHooks_AreConverted_WhenLoading()
+        {
+            var data = new SaveData();
+            data.Gear.Add(new SaveData.GearLevel { Category = (int)GearCategory.Hook, Level = 3 });
+            data.GearOwned.Add(new SaveData.GearLevel { Category = (int)GearCategory.Hook, Level = 3 });
+            data.GearOwned.Add(new SaveData.GearLevel { Category = (int)GearCategory.Rod, Level = 4 });
+            var gear = new GearLoadout();
+            SaveSerializer.Restore(data, Find, new Inventory(3), new AquariumCollection(), new Wallet(), gear, new CatchLog());
+            Assert.That(gear.Level(GearCategory.Hook), Is.EqualTo(2));
+            Assert.That(gear.Owns(GearCategory.Hook, 2), Is.True);
+            Assert.That(gear.Owns(GearCategory.Hook, 3), Is.False);
+            Assert.That(gear.Owns(GearCategory.Rod, 4), Is.True);
+        }
+
+        [Test]
         public void Load_SkipsSpeciesThatNoLongerExist()
         {
             var data = new SaveData

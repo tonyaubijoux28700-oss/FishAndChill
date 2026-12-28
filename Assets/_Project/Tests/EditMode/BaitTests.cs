@@ -94,11 +94,11 @@ namespace FishAndChill.Tests
             Assert.That(catalog.For(rare), Is.EqualTo(new[] { fresh, minnow }));
 
             var zones = new[] { new KeyValuePair<string, IEnumerable<FishSpecies>>("Lac", new[] { common, uncommon }), new KeyValuePair<string, IEnumerable<FishSpecies>>("Mer", new[] { uncommon, rare }) };
-            LureGuide guide = LureGuide.For(worm, catalog, zones, null);
+            LureGuide guide = LureGuide.For(s => catalog.For(s).Contains(worm), zones, null);
             Assert.That(guide.Total, Is.EqualTo(2));
             Assert.That(guide.Missing, Is.EqualTo(2));
             Assert.That(guide.BestZones[0], Is.EqualTo("Lac"));
-            Assert.That(LureGuide.For(minnow, catalog, zones, null).BestZones, Is.EqualTo(new[] { "Mer" }));
+            Assert.That(LureGuide.For(s => catalog.For(s).Contains(minnow), zones, null).BestZones, Is.EqualTo(new[] { "Mer" }));
         }
 
         [Test]

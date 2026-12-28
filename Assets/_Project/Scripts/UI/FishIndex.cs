@@ -196,8 +196,8 @@ namespace FishAndChill.UI
         private Text _description;
         private readonly Text[] _stats = new Text[3];
         private RectTransform _lureBox;
-        private readonly RectTransform[] _lureSlots = new RectTransform[2];
-        private readonly Image[] _lureIcons = new Image[2];
+        private readonly RectTransform[] _lureSlots = new RectTransform[3];
+        private readonly Image[] _lureIcons = new Image[3];
         private Text _lureName;
         private Text _lureState;
         private Text _aquarium;
@@ -1123,29 +1123,30 @@ namespace FishAndChill.UI
             _lureBox.gameObject.SetActive(shown);
             if (!shown) return;
 
-            for (int i = 0; i < _lureSlots.Length; i++)
-            {
-                bool used = i < suited.Count;
-                _lureSlots[i].gameObject.SetActive(used);
-                if (used) _lureIcons[i].sprite = suited[i].Icon;
-            }
+            // Les images : un ou deux leurres, puis l'hameçon exigé.
+            GearLevel hook = NeededHook(s, out int hookIndex);
+            int used = 0;
+            foreach (Bait bait in suited.Take(2)) _lureIcons[used++].sprite = bait.Icon;
+            if (hook != null) _lureIcons[used++].sprite = hook.Icon;
+            for (int i = 0; i < _lureSlots.Length; i++) _lureSlots[i].gameObject.SetActive(i < used);
 
-            float left = -300f + Mathf.Min(suited.Count, _lureSlots.Length) * 98f + 14f;
-            _lureName.text = s.Rarity == Rarity.Common ? "Mord à tout"
-                : $"Mord {JoinOr(suited.Select(b => LureRules.To(b.DisplayName)))}";
-            if (LureRules.NeedsHook(s.Rarity) && s.Hooks.Count > 0)
-            {
-                _lureName.text += $"\n<size={UiFactory.Size(18)}>Hameçon {JoinOr(s.Hooks.Select(h => LureRules.Name(h)))} obligatoire</size>";
-            }
+            bool any = s.Rarity == Rarity.Common;
+            _lureName.text = any ? "Mord à tout" : $"Mord {JoinOr(suited.Select(b => LureRules.To(b.DisplayName)))}";
+            if (hook != null) _lureName.text += $"\n<size={UiFactory.Size(18)}>{hook.Name} obligatoire</size>";
 
             Bait owned = OwnedLure(suited);
-            bool hooked = suited.Exists(b => b.Id == _progress.Baits.Equipped);
-            bool any = s.Rarity == Rarity.Common;
+            bool lureOn = suited.Exists(b => b.Id == _progress.Baits.Equipped);
+            bool hookOwned = hook == null || _progress.Gear.Owns(GearCategory.Hook, hookIndex);
+            bool hookOn = hook == null || _progress.Gear.Level(GearCategory.Hook) == hookIndex;
             _lureState.text = any ? "N'importe quel leurre lui va, même le ver"
-                : hooked ? "Accroché à ta ligne"
-                : owned != null ? $"À toi   •   {(_zoneListFocused ? "Clic" : "Espace")} : accrocher {LureRules.The(owned.DisplayName)}"
-                : $"Chez le marchand, {suited[0].Price} pièces";
-            _lureState.color = any || hooked || owned != null ? new Color(0.18f, 0.42f, 0.16f) : InkSoft;
+                : lureOn && hookOn ? "Accroché à ta ligne"
+                : owned != null && hookOwned ? $"À toi   •   {(_zoneListFocused ? "Clic" : "Espace")} : accrocher"
+                : owned != null ? $"Il te manque l'hameçon : {hook.Price} pièces chez le marchand"
+                : hookOwned ? $"Chez le marchand, {suited[0].Price} pièces"
+                : $"Leurre et hameçon chez le marchand, {suited[0].Price + hook.Price} pièces";
+            _lureState.color = any || (owned != null && hookOwned) ? new Color(0.18f, 0.42f, 0.16f) : InkSoft;
+
+            float left = -300f + used * 98f + 14f;
             foreach (Text text in new[] { _lureName, _lureState })
             {
                 RectTransform rect = text.rectTransform;
@@ -1154,20 +1155,37 @@ namespace FishAndChill.UI
             }
         }
 
-        /// <summary>Accroche le bon leurre pour l'espèce affichée, s'il est déjà au joueur.</summary>
+        /// <summary>L'hameçon exigé par une épique ou une légendaire (null sinon), et son numéro.</summary>
+        private GearLevel NeededHook(FishSpecies s, out int index)
+        {
+            index = 0;
+            GearLine line = _progress.GearCatalog != null ? _progress.GearCatalog.Line(GearCategory.Hook) : null;
+            if (line == null || !LureRules.NeedsHook(s.Rarity) || s.Hooks.Count == 0) return null;
+            index = (int)s.Hooks.First();
+            return line.At(index);
+        }
+
+        /// <summary>Accroche le bon leurre et le bon hameçon pour l'espèce affichée, s'ils sont déjà au joueur.</summary>
         public void HookLure()
         {
             FishSpecies s = LureSpecies();
             if (s == null || s.Rarity == Rarity.Common) return;
             List<Bait> suited = _progress.BaitCatalog.For(s);
             Bait owned = OwnedLure(suited);
-            if (owned == null || suited.Exists(b => b.Id == _progress.Baits.Equipped)) return;
-            _progress.Baits.Equip(owned.Id);
+            bool needsHook = NeededHook(s, out int hookIndex) != null;
+            if (owned == null || (needsHook && !_progress.Gear.Owns(GearCategory.Hook, hookIndex))) return;
+            if (!suited.Exists(b => b.Id == _progress.Baits.Equipped)) _progress.Baits.Equip(owned.Id);
+            if (needsHook) _progress.Gear.Equip(GearCategory.Hook, hookIndex);
             RefreshLure();
         }
 
         /// <summary>Ce que ce leurre apporte au joueur, d'après toutes les zones du carnet.</summary>
-        public LureGuide GuideFor(Bait bait) => LureGuide.For(bait, _progress.BaitCatalog,
+        public LureGuide GuideFor(Bait bait) => Guide(s => _progress.BaitCatalog.For(s).Contains(bait));
+
+        /// <summary>Combien d'épiques et de légendaires exigent cet hameçon.</summary>
+        public LureGuide GuideFor(HookType hook) => Guide(s => LureRules.NeedsHook(s.Rarity) && s.Hooks.Contains(hook));
+
+        private LureGuide Guide(System.Func<FishSpecies, bool> suits) => LureGuide.For(suits,
             _zones.Where(z => z != null).Select(z => new KeyValuePair<string, IEnumerable<FishSpecies>>(z.DisplayName, z.Species.Select(e => e.Species))), Log);
 
         private void BuildLure(RectTransform page)

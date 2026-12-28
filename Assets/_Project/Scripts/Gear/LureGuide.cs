@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using FishAndChill.Collection;
@@ -5,7 +6,7 @@ using FishAndChill.Collection;
 namespace FishAndChill.Gear
 {
     /// <summary>
-    /// Ce qu'un leurre apporte (logique pure, testée) : combien d'espèces y mordent, combien manquent encore au joueur, et
+    /// Ce qu'un leurre ou un hameçon apporte (logique pure, testée) : combien d'espèces le demandent, combien manquent encore au joueur, et
     /// les zones où il sert le plus. Affiché par le marchand.
     /// </summary>
     public sealed class LureGuide
@@ -18,7 +19,7 @@ namespace FishAndChill.Gear
         /// <summary>Noms des deux zones où le plus d'espèces y mordent, la meilleure d'abord.</summary>
         public IReadOnlyList<string> BestZones { get; private set; }
 
-        public static LureGuide For(Bait bait, BaitCatalog catalog, IEnumerable<KeyValuePair<string, IEnumerable<FishSpecies>>> zones, CatchLog log)
+        public static LureGuide For(Func<FishSpecies, bool> suits, IEnumerable<KeyValuePair<string, IEnumerable<FishSpecies>>> zones, CatchLog log)
         {
             var seen = new HashSet<string>();
             var perZone = new List<KeyValuePair<string, int>>();
@@ -28,7 +29,7 @@ namespace FishAndChill.Gear
                 int here = 0;
                 foreach (FishSpecies species in zone.Value)
                 {
-                    if (species == null || !catalog.For(species).Contains(bait)) continue;
+                    if (species == null || !suits(species)) continue;
                     here++;
                     if (seen.Add(species.Id) && (log == null || !log.IsDiscovered(species.Id))) missing++;
                 }
@@ -44,8 +45,8 @@ namespace FishAndChill.Gear
             };
         }
 
-        /// <summary>« 27 poissons y mordent, dont 12 à trouver. »</summary>
-        public string Text => $"{Total} poissons y mordent"
+        /// <summary>« 27 poissons y mordent, dont 12 à trouver. » (<paramref name="verb"/> : « y mordent », « l'exigent »)</summary>
+        public string Text(string verb) => $"{Total} poissons {verb}"
             + (Missing == 0 ? ", et tu les as tous !" : Missing == Total ? ", et tu n'en as aucun." : $", dont {Missing} à trouver.");
     }
 }

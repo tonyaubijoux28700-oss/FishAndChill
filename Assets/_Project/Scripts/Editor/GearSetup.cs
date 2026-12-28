@@ -38,17 +38,14 @@ namespace FishAndChill.Editor
                 RodItem(3, "Canne lourde", 220, 0.05f).WithStats("Pour les gros et les légendes : tension très lente, rushs espacés, curseur plus vif.", cursor: 1.1f, tension: 0.4f, rush: 1.6f),
                 RodItem(4, "Canne de compétition", 480, 0.35f).WithStats("Zone +35 % et curseur lent, mais fragile face aux lourds.", cursor: 0.85f, tension: 1.35f, nervous: 0.8f));
 
-            // Hameçons : de vrais modèles (dans l'ordre de HookType : les 4 premiers gardent la place des anciens).
-            // Value = ratés tolérés en plus. Les épiques et les légendaires exigent l'hameçon qui leur va.
-            GearLevel HookItem(int i, string name, int price, float value) =>
-                new GearLevel(name, price, value).WithIcon(Item($"Hamecon_{i}", LureArt.Hook(i)));
+            // Trois hameçons (dans l'ordre de HookType). Value = ratés tolérés en plus. Les épiques et les légendaires exigent
+            // l'hameçon qui leur va ; chacun aide aussi contre son genre de combat (rushs des chasseurs, tension des lourds).
+            GearLevel HookItem(int i, string name, int price, float value, int art) =>
+                new GearLevel(name, price, value).WithIcon(Item($"Hamecon_{i}", LureArt.Hook(art)));
             GearLine hook = Line("Hamecon", GearCategory.Hook, "Hameçon", hookIcon,
-                HookItem(0, "Hameçon Aberdeen", 0, 0f).WithStats("Simple, fin, longue hampe : petits poissons et appâts naturels."),
-                HookItem(1, "Hameçon triple", 60, 2f).WithStats("Trois pointes : cuillères, poissons nageurs, surface, jigs. 2 ratés de plus."),
-                HookItem(2, "Hameçon circulaire", 150, 1f).WithStats("Se plante au coin de la mâchoire : thons, requins, gros du large.", tension: 0.8f, rush: 1.3f),
-                HookItem(3, "Hameçon O'Shaughnessy forgé", 340, 3f).WithStats("Épais et forgé : gros poissons de mer. 3 ratés de plus, les fuyants glissent moins.", drift: 0.6f),
-                HookItem(4, "Hameçon texan", 90, 1f).WithStats("Hampe coudée qui cache la pointe dans le leurre souple : rochers et herbiers.", tension: 0.9f),
-                HookItem(5, "Hameçon à mouche", 70, 0f).WithStats("Léger, oeillet relevé : truites, ombles, saumons.", cursor: 0.95f));
+                HookItem(0, "Petit hameçon", 0, 0f, 0).WithStats("Fin et discret : les petits poissons et les délicats."),
+                HookItem(1, "Hameçon triple", 60, 2f, 1).WithStats("Trois pointes pour les chasseurs. 2 ratés de plus, et leurs rushs sont plus espacés.", rush: 1.3f),
+                HookItem(2, "Gros hameçon", 240, 3f, 3).WithStats("Du solide pour les géants. 3 ratés de plus, et la ligne casse moins vite.", tension: 0.8f, drift: 0.8f));
 
             // Sac : Value = nombre de places.
             GearLine bag = Line("Sac", GearCategory.Bag, "Sac", bagIcon,
@@ -62,6 +59,7 @@ namespace FishAndChill.Editor
             // Les appâts ne sont plus du matériel à niveaux : ils ont leur propre catalogue (BaitSetup).
             catalog.Configure(new[] { rod, hook, bag });
             AssetDatabase.DeleteAsset($"{Folder}/Appat.asset");
+            for (int i = hook.Levels.Count; i < 6; i++) AssetDatabase.DeleteAsset($"{IconFolder}/Materiel/Hamecon_{i}.png");   // les six anciens
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
             return catalog;

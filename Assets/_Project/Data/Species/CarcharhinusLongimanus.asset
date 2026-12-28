@@ -40,4 +40,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e99c62947d6dc244588be5853d129dd1, type: 3}
   - {fileID: 21300000, guid: f3617bcc2ff7c96478fd805a710bf711, type: 3}
   _lures: 0800000003000000i
-  _hooks: 0300000002000000i
+  _hooks: 02000000i

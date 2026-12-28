@@ -64,11 +64,13 @@ namespace FishAndChill.Save
                 return;
             }
 
+            // Les six anciens hameçons deviennent les trois d'aujourd'hui.
+            int Item(int category, int index) => category == (int)GearCategory.Hook ? LureRules.ConvertOldHook(index) : index;
             foreach (SaveData.GearLevel entry in data.Gear)
             {
                 if (Enum.IsDefined(typeof(GearCategory), entry.Category))
                 {
-                    gear.SetLevel((GearCategory)entry.Category, entry.Level);
+                    gear.SetLevel((GearCategory)entry.Category, Item(entry.Category, entry.Level));
                 }
             }
 
@@ -80,7 +82,7 @@ namespace FishAndChill.Save
                 {
                     for (int i = 1; i <= entry.Level && entry.Category != (int)GearCategory.Bag; i++)
                     {
-                        gear.Own((GearCategory)entry.Category, i);
+                        gear.Own((GearCategory)entry.Category, Item(entry.Category, i));
                     }
                 }
             }
@@ -90,7 +92,7 @@ namespace FishAndChill.Save
                 {
                     if (Enum.IsDefined(typeof(GearCategory), entry.Category))
                     {
-                        gear.Own((GearCategory)entry.Category, entry.Level);
+                        gear.Own((GearCategory)entry.Category, Item(entry.Category, entry.Level));
                     }
                 }
             }

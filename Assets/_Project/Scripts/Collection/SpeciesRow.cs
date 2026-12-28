@@ -44,7 +44,7 @@ namespace FishAndChill.Collection
         /// <summary>Types de leurres auxquels l'espèce mord (naturel, cuillere, ondulante, nageur, souple, surface, jig, turlutte, traine, mouche).</summary>
         public string[] Baits = new string[0];
 
-        /// <summary>Hameçons qui la tiennent (aberdeen, triple, circulaire, forge, texan, mouche).</summary>
+        /// <summary>Hameçons qui la tiennent (petit, triple, gros).</summary>
         public string[] Hooks = new string[0];
 
         public string Description;

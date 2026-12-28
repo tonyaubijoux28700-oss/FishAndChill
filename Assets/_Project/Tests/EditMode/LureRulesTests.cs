@@ -12,20 +12,20 @@ namespace FishAndChill.Tests
         [Test]
         public void CommonsBiteOnAnything()
         {
-            Assert.IsTrue(LureRules.Allows(Rarity.Common, LureType.Fly, HookType.Circle, Lures, Hooks));
+            Assert.IsTrue(LureRules.Allows(Rarity.Common, LureType.Fly, HookType.Big, Lures, Hooks));
         }
 
         [Test]
         public void RaresNeedTheirLureButNotTheHook()
         {
             Assert.IsFalse(LureRules.Allows(Rarity.Rare, LureType.Natural, HookType.Treble, Lures, Hooks));
-            Assert.IsTrue(LureRules.Allows(Rarity.Uncommon, LureType.Spinner, HookType.Aberdeen, Lures, Hooks));
+            Assert.IsTrue(LureRules.Allows(Rarity.Uncommon, LureType.Spinner, HookType.Small, Lures, Hooks));
         }
 
         [Test]
         public void EpicsNeedLureAndHook()
         {
-            Assert.IsFalse(LureRules.Allows(Rarity.Epic, LureType.Minnow, HookType.Aberdeen, Lures, Hooks));
+            Assert.IsFalse(LureRules.Allows(Rarity.Epic, LureType.Minnow, HookType.Small, Lures, Hooks));
             Assert.IsFalse(LureRules.Allows(Rarity.Legendary, LureType.Jig, HookType.Treble, Lures, Hooks));
             Assert.IsTrue(LureRules.Allows(Rarity.Legendary, LureType.Minnow, HookType.Treble, Lures, Hooks));
         }
@@ -34,8 +34,8 @@ namespace FishAndChill.Tests
         public void StarterBaitStopsAtRares()
         {
             var natural = new[] { LureType.Natural };
-            Assert.IsTrue(LureRules.Allows(Rarity.Uncommon, LureType.Natural, HookType.Aberdeen, natural, Hooks, starterBait: true));
-            Assert.IsFalse(LureRules.Allows(Rarity.Rare, LureType.Natural, HookType.Aberdeen, natural, Hooks, starterBait: true));
+            Assert.IsTrue(LureRules.Allows(Rarity.Uncommon, LureType.Natural, HookType.Small, natural, Hooks, starterBait: true));
+            Assert.IsFalse(LureRules.Allows(Rarity.Rare, LureType.Natural, HookType.Small, natural, Hooks, starterBait: true));
             Assert.IsFalse(LureRules.Allows(Rarity.Epic, LureType.Natural, HookType.Treble, natural, new[] { HookType.Treble }, starterBait: true));
             Assert.IsTrue(LureRules.Allows(Rarity.Epic, LureType.Natural, HookType.Treble, natural, new[] { HookType.Treble }));
         }
@@ -43,7 +43,7 @@ namespace FishAndChill.Tests
         [Test]
         public void EmptyListsAllowEverything()
         {
-            Assert.IsTrue(LureRules.Allows(Rarity.Epic, LureType.Fly, HookType.Fly, new LureType[0], new HookType[0]));
+            Assert.IsTrue(LureRules.Allows(Rarity.Epic, LureType.Fly, HookType.Small, new LureType[0], new HookType[0]));
         }
 
         [Test]
@@ -55,8 +55,8 @@ namespace FishAndChill.Tests
             Assert.AreEqual(LureType.Troll, LureRules.ParseLure("traîne"));
             Assert.AreEqual(LureType.Natural, LureRules.ParseLure("crevette"));
             Assert.IsNull(LureRules.ParseLure("banane"));
-            Assert.AreEqual(HookType.Forged, LureRules.ParseHook("forgé"));
-            Assert.AreEqual(HookType.Offset, LureRules.ParseHook("texan"));
+            Assert.AreEqual(HookType.Big, LureRules.ParseHook("forgé"));
+            Assert.AreEqual(HookType.Small, LureRules.ParseHook("petit"));
         }
 
         [Test]
@@ -68,6 +68,31 @@ namespace FishAndChill.Tests
             Assert.AreEqual("PaletteColorado", LureRules.ConvertOldBait("OndulanteCrocodile"));
             Assert.AreEqual("Crankbait", LureRules.ConvertOldBait("Grub"));
             Assert.AreEqual("SlowJig", LureRules.ConvertOldBait("TurluttePhospho"));
+        }
+
+        [Test]
+        public void EveryOldLure_BecomesOneOfTheSeven()
+        {
+            Assert.AreEqual("JupeOctopus", LureRules.ConvertOldBait("PlumeTraine"));
+            Assert.AreEqual("CrevetteGrise", LureRules.ConvertOldBait("LaniereCalmar"));
+            Assert.AreEqual("StreamerClouser", LureRules.ConvertOldBait("MoucheAdams"));
+            Assert.AreEqual("LeurreDeLegende", LureRules.ConvertOldBait("LeurreDeLegende"));
+        }
+
+        [Test]
+        public void LureNames_TakeTheirArticle()
+        {
+            Assert.AreEqual("au poisson nageur", LureRules.To("Poisson nageur"));
+            Assert.AreEqual("à l'appât frais", LureRules.To("Appât frais"));
+            Assert.AreEqual("à la cuillère", LureRules.To("Cuillère"));
+            Assert.AreEqual("la mouche", LureRules.The("Mouche"));
+        }
+
+        [Test]
+        public void OldHooks_BecomeOneOfTheThree()
+        {
+            int[] expected = { 0, 1, 2, 2, 1, 0 };
+            for (int i = 0; i < expected.Length; i++) Assert.AreEqual(expected[i], LureRules.ConvertOldHook(i));
         }
     }
 }

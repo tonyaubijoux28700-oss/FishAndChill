@@ -65,12 +65,9 @@ namespace FishAndChill.Gear
         {
             switch (SpeciesTable.Normalize(word))
             {
-                case "aberdeen": case "simple": return HookType.Aberdeen;
+                case "petit": case "aberdeen": case "simple": case "mouche": return HookType.Small;
                 case "triple": return HookType.Treble;
-                case "circulaire": return HookType.Circle;
-                case "forge": return HookType.Forged;
-                case "texan": case "offset": return HookType.Offset;
-                case "mouche": return HookType.Fly;
+                case "gros": case "circulaire": case "forge": case "texan": case "offset": return HookType.Big;
                 default: return null;
             }
         }
@@ -90,18 +87,10 @@ namespace FishAndChill.Gear
             return the.StartsWith("le ") ? "au " + the.Substring(3) : "à " + the;
         }
 
-        public static string Name(HookType type)
-        {
-            switch (type)
-            {
-                case HookType.Aberdeen: return "Aberdeen";
-                case HookType.Treble: return "triple";
-                case HookType.Circle: return "circulaire";
-                case HookType.Forged: return "O'Shaughnessy";
-                case HookType.Offset: return "texan";
-                default: return "à mouche";
-            }
-        }
+        public static string Name(HookType type) => type == HookType.Treble ? "Hameçon triple" : type == HookType.Big ? "Gros hameçon" : "Petit hameçon";
+
+        /// <summary>Numéro d'un des six anciens hameçons → un des trois d'aujourd'hui (circulaire et forgé : gros ; texan : triple ; à mouche : petit).</summary>
+        public static int ConvertOldHook(int index) => index == 3 ? (int)HookType.Big : index == 4 ? (int)HookType.Treble : index > 4 ? (int)HookType.Small : index;
 
         /// <summary>
         /// Ancien appât d'une sauvegarde → appât d'aujourd'hui (mêmes usages) ; identifiant inchangé s'il existe toujours.

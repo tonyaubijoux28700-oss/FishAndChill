@@ -101,8 +101,7 @@
   (surfcasting, trois brins emmanchés, gros moulinet ; +3 cases, fuyants ×0,5), lourde (pêche au gros, cardan, anneaux à
   rouleaux, moulinet doré dessus ; tension ×0,4, rushs ×1,6 plus espacés, curseur ×1,1 : la canne des gros et des légendes),
   compétition (carbone, garnitures dorées, moulinet casting ; zone +35 %, curseur ×0,85, mais tension ×1,35). La **canne en
-  main** pendant la pêche (`FishingPrototypeView.RodLooks`) prend les couleurs, l'épaisseur et la longueur de celle équipée. Hameçons : Aberdeen, triple (+2 ratés), circulaire (tension ×0,8, rushs
-  rares), forgé (+3 ratés, fuyants ralentis), texan, à mouche. Possédés dans `GearLoadout` (`Owns`/`Own`/`Equip`/`Cycle`), achat par
+  main** pendant la pêche (`FishingPrototypeView.RodLooks`) prend les couleurs, l'épaisseur et la longueur de celle équipée. Hameçons : voir « Trois hameçons » plus bas. Possédés dans `GearLoadout` (`Owns`/`Own`/`Equip`/`Cycle`), achat par
   `GearShop.TryBuyItem` / `PlayerProgress.BuyGearItem` (testés), sauvegardés dans `SaveData.GearOwned` (ancienne
   sauvegarde : tout ce qui était sous le niveau atteint est gardé). Marchand : onglets Vendre / Cannes / Hameçons /
   Leurres / Sacs. Inventaire : **R** (physique) change de canne, **F** d'hameçon (gâchettes hautes à la manette). Niveaux du joueur dans
@@ -124,12 +123,13 @@
   (`LureRules.Allows`, paramètre `starterBait`). Dans la table, « ondulante » compte comme cuillère, « surface » et « souple » comme
   poisson nageur, « turlutte » comme jig. **Leurre conseillé** pour une espèce : `BaitCatalog.For` (testé), utilisé par le carnet, le
   marchand et la bouteille à la mer. Pas de message au bord de l'eau (refusé par le propriétaire).
-  Hameçons (`GearSetup`, ordre = `HookType`) : Aberdeen (départ), triple (60 p., +2 ratés), circulaire (150 p.,
-  tension ×0,8), O'Shaughnessy forgé (340 p., +3 ratés), texan (90 p., tension ×0,9), à mouche (70 p.). Anciens appâts
+  **Trois hameçons** (28 décembre 2026, il y en avait six ; `GearSetup`, ordre = `HookType`) : petit (départ : petits et délicats), triple (60 p.,
+  +2 ratés, rushs ×1,3 plus espacés : les chasseurs), gros (240 p., +3 ratés, tension ×0,8 : les géants). Chaque épique ou légendaire en exige
+  **un seul** (colonne Hamecons : petit, triple ou gros). Anciennes sauvegardes : `LureRules.ConvertOldHook`, appliqué par `SaveSerializer.Restore`. Anciens appâts
   des sauvegardes convertis (`LureRules.ConvertOldBait`). Possédés et accroché dans `PlayerProgress.Baits` (`BaitBag`,
   testé ; `SaveData.Baits`, `EquippedBait`) ; un lancer consomme une utilisation d'appât naturel, le dernier parti on
   revient au ver de terreau. Marchand : onglet **« Leurres »** (combien d'espèces y mordent, combien restent à trouver, les deux meilleures zones : `LureGuide`). Inventaire : touche physique Q
-  (A en AZERTY) ou X manette pour changer. Carnet : encadré avec l'image du bon leurre, l'hameçon exigé, et Espace ou clic pour l'accrocher (`FishIndex.HookLure`), ou son prix chez le marchand ; affiché même pour les « ??? » ; la bouteille à la mer donne aussi le type.
+  (A en AZERTY) ou X manette pour changer. Carnet : encadré avec l'image du bon leurre, l'hameçon exigé, et Espace ou clic pour accrocher les deux (`FishIndex.HookLure`), ou son prix chez le marchand ; affiché même pour les « ??? » ; la bouteille à la mer donne aussi le type.
 - **Bestioles pour la Dr Hina Teva** (`Collection/CritterStudy`, logique pure testée) : une bestiole (`CaughtFish.IsCritter`) prend une
   place dans le sac. Sac plein : la flaque se ferme et l'écran habituel propose quoi relâcher (`FishingController.OfferCritter`,
   événement `CritterOffered`, carte à gauche). Ni l'aquarium (`Deposit`), ni le marchand (`FishShop.IsSellable`, « Pour la Dr Teva »)
