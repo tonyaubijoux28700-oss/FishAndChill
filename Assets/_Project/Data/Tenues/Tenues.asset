@@ -41,6 +41,10 @@ MonoBehaviour:
     _name: "D\xE9tective"
     _rarity: 0
     _description: "Imperm\xE9able et chapeau mou. Qui a mang\xE9 l'app\xE2t ?"
+  - _outfit: 33
+    _name: Pyjama
+    _rarity: 0
+    _description: "Bonnet \xE0 pompon et chaussons. Il para\xEEt que \xE7a mord mieux au r\xE9veil."
   - _outfit: 4
     _name: Yukata
     _rarity: 1
@@ -69,6 +73,14 @@ MonoBehaviour:
     _name: Pieuvre
     _rarity: 1
     _description: Huit bras de plus pour tenir la canne.
+  - _outfit: 34
+    _name: Champignon
+    _rarity: 1
+    _description: "Un chapeau si large qu'il p\xEAche toujours \xE0 l'ombre."
+  - _outfit: 37
+    _name: Pompier
+    _rarity: 1
+    _description: "Casque chrom\xE9, bandes r\xE9fl\xE9chissantes et bouteille d'air. L'eau, il conna\xEEt."
   - _outfit: 6
     _name: Capitaine
     _rarity: 2
@@ -93,6 +105,10 @@ MonoBehaviour:
     _name: Sorcier
     _rarity: 2
     _description: "Robe \xE9toil\xE9e, barbe d'\xE9cume et chapeau tordu \xE0 la lune d'or."
+  - _outfit: 38
+    _name: Aviateur
+    _rarity: 2
+    _description: "Bonnet de cuir, grosses lunettes et \xE9charpe au vent."
   - _outfit: 8
     _name: Pirate
     _rarity: 3
@@ -121,6 +137,14 @@ MonoBehaviour:
     _name: Chevalier
     _rarity: 3
     _description: Heaume, panache, et un poisson d'or sur le tabard.
+  - _outfit: 35
+    _name: Ninja
+    _rarity: 3
+    _description: Le poisson ne l'a pas vu venir. Toi non plus.
+  - _outfit: 39
+    _name: Mousquetaire
+    _rarity: 3
+    _description: Un pour tous, tous pour un poisson.
   - _outfit: 11
     _name: Requin
     _rarity: 4
@@ -141,3 +165,11 @@ MonoBehaviour:
     _name: Astronaute
     _rarity: 4
     _description: "Un petit pas pour le p\xEAcheur, un grand plouf pour l'humanit\xE9."
+  - _outfit: 36
+    _name: Roi des abysses
+    _rarity: 4
+    _description: Couronne de corail, trident, et sa propre lanterne pour les grands fonds.
+  - _outfit: 40
+    _name: Centurion
+    _rarity: 4
+    _description: "Cuirasse dor\xE9e et grande cr\xEAte. Il est venu, il a vu, il a p\xEAch\xE9."

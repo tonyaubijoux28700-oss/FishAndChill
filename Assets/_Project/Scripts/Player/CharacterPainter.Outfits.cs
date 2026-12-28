@@ -47,12 +47,26 @@ namespace FishAndChill.Player
                 case Outfit.Magician: return Rgb(0.28f, 0.22f, 0.58f);
                 case Outfit.Knight: return Rgb(0.66f, 0.71f, 0.80f);
                 case Outfit.Astronaut: return Rgb(0.93f, 0.94f, 0.97f);
+                case Outfit.Pajamas: return Rgb(0.60f, 0.78f, 0.95f);
+                case Outfit.Mushroom: return Rgb(0.95f, 0.88f, 0.76f);
+                case Outfit.Ninja: return Rgb(0.22f, 0.24f, 0.38f);
+                case Outfit.AbyssKing: return Rgb(0.20f, 0.20f, 0.46f);
+                case Outfit.Firefighter: return Rgb(0.20f, 0.23f, 0.36f);
+                case Outfit.Aviator: return Rgb(0.56f, 0.34f, 0.20f);
+                case Outfit.Musketeer: return Rgb(0.20f, 0.38f, 0.76f);
+                case Outfit.Centurion: return Rgb(0.95f, 0.70f, 0.28f);
                 default: return Rgb(1f, 0.52f, 0.12f);   // poisson-clown
             }
         }
 
-        private static void DrawOutfit(Canvas c, Outfit outfit, bool side, bool back)
+        private static void DrawOutfit(Canvas c, Outfit outfit, bool side, bool back, int step)
         {
+            if (outfit >= Outfit.Pajamas)
+            {
+                DrawPartyOutfit(c, outfit, side, back, step);
+                return;
+            }
+
             if (outfit >= Outfit.Ranger)
             {
                 DrawMoreOutfit(c, outfit, side, back);

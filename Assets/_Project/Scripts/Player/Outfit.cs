@@ -9,5 +9,7 @@ namespace FishAndChill.Player
         Islander, Mountaineer, Macaw, Samurai, Turtle, Manta, Skeleton, Viking, Dragon, PolarBear,
 
         Ranger, Ronin, Cyber, Cook, Detective, Cowboy, Octopus, Magician, Knight, Astronaut,
+
+        Pajamas, Mushroom, Ninja, AbyssKing, Firefighter, Aviator, Musketeer, Centurion,
     }
 }

@@ -487,17 +487,18 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   11×8 au-dessus de celui du magasin de cartes : portant, étagère à chapeaux, casier de tissus, miroir, cabine, deux mannequins,
   table à couture, machine à capsules (sprite à part, ampoules animées) ; calque animé « Animation - Atelier » (rideau, machine à coudre) ; couturière animée (`ClothesShopArt.Keeper`,
   voix `Talk.Dressmaker`). Pas d'animal dans la pièce (choix du propriétaire).
-  - **Tenues** (`Player/Outfit`, 32, **purement cosmétiques, aucun bonus**) : noms, raretés et descriptions dans
+  - **Tenues** (`Player/Outfit`, 40, **purement cosmétiques, aucun bonus**) : noms, raretés et descriptions dans
     `Data/Tenues/Tenues.asset` (`OutfitCatalog`, écrit par `Editor/OutfitSetup`). Dix d'entre elles représentent une zone
-    (`CharacterPainter.ZoneOutfits.cs`) ; les dix dernières (rôdeur, ronin, cyber...) sont dans
-    `CharacterPainter.MoreOutfits.cs`. Dessinées par-dessus le pêcheur
+    (`CharacterPainter.ZoneOutfits.cs`) ; les suivantes sont dans
+    `CharacterPainter.MoreOutfits.cs` (rôdeur, ronin, cyber...) et `CharacterPainter.PartyOutfits.cs` (pompier, centurion...), où le dessin
+    peut suivre le pas (`step` : écharpes et capes qui bougent en marchant). Dessinées par-dessus le pêcheur
     (`CharacterPainter.Outfits.cs`) dans toutes les poses ; visage, peau et cheveux restent ceux du joueur, son chapeau et son haut
     sont cachés. **Nouvelle zone : prévoir sa tenue.** Nouvelle tenue = une valeur à la fin de l'énumération, sa couleur dans
     `ShirtOf`, son dessin, sa ligne dans `OutfitSetup`.
   - **Machine à capsules** (`UI/CapsuleMenu`, règles pures `Player/CapsuleMachine`, dessins `Editor/CapsuleMachineArt`, décor
     `DressingRoomArt.Stage`), contre le mur du fond entre le portant et le comptoir : seule façon d'obtenir les tenues, en pièces du
     jeu. 1000 pièces le lancer (voulu cher) ; chances affichées : commune 38 %, peu commune 28 %, rare 18 %, épique 11 %,
-    légendaire 5 %. Un doublon devient un ticket. En moyenne 66 lancers pour les 32 tenues, tickets compris.
+    légendaire 5 %. Un doublon devient un ticket. En moyenne 85 lancers pour les 40 tenues, tickets compris.
     Tirage **en plein écran, joué par le joueur** : les pièces volent, il tourne la manivelle (E plusieurs fois, ou maintenu), la capsule
     roule vers lui et s'ouvre en trois coups, sa couleur montant jusqu'à la vraie rareté ; le pêcheur bondit dans la tenue (R : enfiler).
     La tenue est acquise et enregistrée dès la pièce mise ; Échap passe l'animation. Bruitages déjà dans le jeu (cartes, prise),

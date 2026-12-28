@@ -47,6 +47,9 @@ namespace FishAndChill.Player
             public Outfit Outfit;
             public bool Mannequin;
 
+            /// <summary>Image du pas (0 à l'arrêt) : certaines tenues bougent avec.</summary>
+            public int Step;
+
             /// <summary>Sous une tenue : pas de chapeau, un haut uni de la couleur de la tenue.</summary>
             private void Undress()
             {
@@ -313,6 +316,7 @@ namespace FishAndChill.Player
 
         private static Color[,] DrawFront(Palette p, int frame, bool back, int idle = -1, FishingPose pose = FishingPose.None)
         {
+            p.Step = frame;
             var c = new Canvas();
 
             // Jambes et sandales (une jambe se lève à chaque pas, ou le pied droit tape en attendant).
@@ -402,7 +406,7 @@ namespace FishAndChill.Player
         {
             if (p.Outfit != Outfit.None)
             {
-                DrawOutfit(c, p.Outfit, side, back);
+                DrawOutfit(c, p.Outfit, side, back, p.Step);
                 return c.Render();
             }
 
@@ -1416,6 +1420,7 @@ namespace FishAndChill.Player
 
         private static Color[,] DrawSide(Palette p, int frame, FishingPose pose = FishingPose.None)
         {
+            p.Step = frame;
             var c = new Canvas();
 
             // Jambes : ensemble à l'arrêt, écartées ou levées pendant le pas. La jambe du fond est plus sombre.
