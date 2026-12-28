@@ -48,7 +48,7 @@ MonoBehaviour:
   _rewardCoins: 600
   _artifactName: Idole de corail
   _fragmentCount: 4
-  _fragmentChance: 0.03
+  _fragmentChance: 0.08
   _artifact: {fileID: 21300000, guid: 3c83e6356e8467745ab20a6def6cbdde, type: 3}
   _fragments:
   - {fileID: 21300000, guid: 783c51c2d8ce98a40b35b735932852cf, type: 3}

@@ -198,7 +198,7 @@
   de la zone, onde sur la destination choisie, route en pointillés animés depuis la zone actuelle (chemin le plus court,
   passe par le bord pour traverser le Pacifique), voilier qui navigue jusqu'à la destination (1,5 s) avant le fondu.
   Fiche : barre des espèces découvertes et décompte par rareté.
-  **Toutes les destinations sont ouvertes** : l'ordre de déblocage sera conçu plus tard. La zone actuelle est
+  Zones fermées : voir « Déroulé du jeu », plus bas. La zone actuelle est
   sauvegardée (`SaveData.Zone` = nom de l'asset de zone) et on y reprend au lancement.
   Nouvelle zone = une région de plus dans `MapSetup`, une destination dans `PrototypeSetup` (`SetDestination`), et la
   zone dans les `_zones` de l'index et du `SaveManager`.
@@ -244,3 +244,17 @@
   Chaque maison a sa petite cour pavée, un chemin vers le pavé le plus proche
   (`TownLayout.PavePaths`) et un buisson à côté (`DecorateVillagers`).
 
+- **Déroulé du jeu** (`Collection/VoyagePlan`, données `Data/Voyage.asset` écrites par `Editor/VoyageSetup` ; composant
+  `World/Voyage` sur « Partie ») : deux verrous.
+  - **Le voilier** ouvre les chapitres, il se mérite et ne se paie pas : 1 « le lagon » (Mahana) ; 2 « les premiers voyages »
+    (Annecy, Amazone, Izu : 15 espèces à l'aquarium et Tuna vaincue) ; 3 « le grand large » (Maldives, Grande Barrière,
+    Squelettes : 55 espèces et une légende du chapitre 2) ; 4 « les mers dangereuses » (Fjords, Ha Long, Banquise : 110 espèces
+    et une légende du chapitre 3). Réparé dès que le joueur est libre, avec un grand bandeau (`TravelMenu.Announce`). Quatre
+    dessins (`DockArt.Boat(chapitre)`), changés à tous les pontons.
+  - **La licence** ouvre une zone pour toujours (`Collection/LicenceBook`) : 400, 1200 ou 3000 pièces selon le chapitre, celle de
+    Mahana offerte ; le voyage reste gratuit. Elle s'achète sur la carte du monde, depuis n'importe quel ponton : cadenas doré = à
+    vendre (prix, poissons en ombres), cadenas gris et brume = trop loin (ce qu'il manque au voilier). Achetée : le cadenas saute
+    et le tampon de la zone tombe (`Editor/LicenceArt`). La grotte de Chiyo suit Ha Long, rien de plus à payer.
+  - Les habitants ne commandent que des poissons de zones ouvertes (sinon du lagon de Mahana).
+  - Chiffres réglés sur des parties simulées à la canne : chapitre 2 vers 1 h, chapitre 3 vers 2 h 30, chapitre 4 vers 4 h 30.
+  - Triche : **Toutes les licences**.

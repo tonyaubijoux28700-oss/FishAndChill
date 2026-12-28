@@ -3110,12 +3110,12 @@ namespace FishAndChill.Editor
             Sprite planks = PixelArt.Save($"{TilesFolder}/{(up ? "Ponton_VersLeHaut" : "Ponton")}.png", DockArt.Dock(yMax - yMin, up), ppu, Vector2.one * 0.5f);
             SetSprite(dock, planks, -9);
 
-            // Le voilier des voyages (celui de la carte du monde), amarré le long du bout du ponton, côté est.
+            // Le voilier des voyages (celui de la carte du monde ; `Voyage` montre son état du moment), amarré le long du bout du ponton, côté est.
             GameObject boat = EnsureObject("Barque", dock.transform);
             float boatLength = DockArt.BoatHeight / (float)ppu;
             float endY = bounds.yMin + end + 0.5f - direction.y * (boatLength * 0.5f + 0.2f);
             boat.transform.position = new Vector3(area.xMax + 0.35f + DockArt.BoatWidth / (2f * ppu), endY, 0f);
-            Sprite boatSprite = PixelArt.Save($"{TilesFolder}/Voilier.png", DockArt.Boat(), ppu, Vector2.one * 0.5f);
+            Sprite boatSprite = PixelArt.Save($"{TilesFolder}/Voilier.png", DockArt.Boat(3), ppu, Vector2.one * 0.5f);
             SetSprite(boat, boatSprite, -8);
 
             return new DockInfo

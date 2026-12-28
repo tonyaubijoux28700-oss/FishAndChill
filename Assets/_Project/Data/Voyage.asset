@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb7e9707ba61c2408e629b22655b412, type: 3}
+  m_Name: Voyage
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Collection.VoyagePlan
+  _stages:
+  - Name: le lagon
+    Repair: "des planches clou\xE9es et une voile rapi\xE9c\xE9e"
+    Boat: {fileID: 21300000, guid: b748e335949e675498d696d08ef0309a, type: 3}
+    Species: 0
+    Price: 0
+    Licences:
+    - Zone: {fileID: 11400000, guid: 7ea8dcc9fb1ff8c4382048a784d597fd, type: 2}
+      Stamp: {fileID: 21300000, guid: dc493fad565d1d5498c653588f5d2b6f, type: 3}
+  - Name: les premiers voyages
+    Repair: une voile neuve
+    Boat: {fileID: 21300000, guid: d33eeca91c5515841b9117f0c2da88f8, type: 3}
+    Species: 15
+    Price: 400
+    Licences:
+    - Zone: {fileID: 11400000, guid: e71143147af136242879c044a37974a4, type: 2}
+      Stamp: {fileID: 21300000, guid: 8adbb0847698e874291f5a774c83de38, type: 3}
+    - Zone: {fileID: 11400000, guid: 8a5236730c657e747b4596b02007df66, type: 2}
+      Stamp: {fileID: 21300000, guid: 4c170d6dc037ddd449da4441ef39cb44, type: 3}
+    - Zone: {fileID: 11400000, guid: 1f23c7bcb94141241a3822bb70be8c18, type: 2}
+      Stamp: {fileID: 21300000, guid: 9d576cd7a3c6af54cbcef68298066ad1, type: 3}
+  - Name: le grand large
+    Repair: une coque solide
+    Boat: {fileID: 21300000, guid: a068d54f0e40b854a91f7f0e8a73e855, type: 3}
+    Species: 55
+    Price: 1200
+    Licences:
+    - Zone: {fileID: 11400000, guid: 3b48e273813a1bc43ba7dfd094286920, type: 2}
+      Stamp: {fileID: 21300000, guid: 1d2f20f0018d87e4f9ca02484d1afe18, type: 3}
+    - Zone: {fileID: 11400000, guid: b3bab3c8683334044805b234f309ae0b, type: 2}
+      Stamp: {fileID: 21300000, guid: 6c4451f50fc8a36418a3ad297003968e, type: 3}
+    - Zone: {fileID: 11400000, guid: 27bf4c31fbfd77b4fb3b24008c86517e, type: 2}
+      Stamp: {fileID: 21300000, guid: 96d1912af958ebe4a9d5f00c513ede3e, type: 3}
+  - Name: les mers dangereuses
+    Repair: "une coque renforc\xE9e"
+    Boat: {fileID: 21300000, guid: 02a7ead51fb3a7f4ebe49be55c8e0d34, type: 3}
+    Species: 110
+    Price: 3000
+    Licences:
+    - Zone: {fileID: 11400000, guid: 8bcd8d84eef02ef4da0fef7bccc6df31, type: 2}
+      Stamp: {fileID: 21300000, guid: 2f8707a91a08f634da7b281c2953ad45, type: 3}
+    - Zone: {fileID: 11400000, guid: 9204d229f8dc6e74a812fd1f376b7476, type: 2}
+      Stamp: {fileID: 21300000, guid: c97fe4eccab2b4b41bd31159a0d96f5e, type: 3}
+    - Zone: {fileID: 11400000, guid: 03118c217dd0c114496a51de1bba6068, type: 2}
+      Stamp: {fileID: 21300000, guid: b209c329a02df8440bdf276352c10138, type: 3}
+  _book: {fileID: 21300000, guid: 53354a50c57157e4b9220714637c079e, type: 3}
+  _emptyStamp: {fileID: 21300000, guid: 7eaacf43cba82b84385973def6b3531e, type: 3}
+  _openLock: {fileID: 21300000, guid: 0593c0e8cfec2c245ba2530c3fbc29e1, type: 3}
+  _farLock: {fileID: 21300000, guid: 8db93cea7f784584393dde2cc8e534ae, type: 3}
+  _mist: {fileID: 21300000, guid: f9ead29939e85044f95a696b15932871, type: 3}

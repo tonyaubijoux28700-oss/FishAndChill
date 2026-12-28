@@ -111,13 +111,17 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>
-        /// Le voilier des voyages, vu de dessus, proue en haut : coque blanche à liston bleu, pont en teck, cockpit,
-        /// mât et bôme avec la voile roulée, haubans, gouvernail.
+        /// Le voilier des voyages, vu de dessus, proue en haut : coque à liston, pont en teck, cockpit, mât et bôme avec la
+        /// voile roulée, haubans, gouvernail. Quatre états (<paramref name="chapter"/>) : 1 rapiécé, coque écaillée et planches
+        /// clouées ; 2 voile neuve ; 3 coque blanche refaite et bouées ; 4 coque bleu nuit cerclée d'acier, étrave blindée.
         /// </summary>
-        public static Color[,] Boat()
+        public static Color[,] Boat(int chapter)
         {
             var cv = new VolumeCanvas(BoatWidth, BoatHeight);
             float cx = BoatWidth / 2f;
+            bool old = chapter <= 1;
+            bool solid = chapter >= 3;
+            bool armored = chapter >= 4;
             System.Func<float, float, bool> Hull(float top, float bottom, float half) => (x, y) =>
             {
                 if (y < top || y > bottom) return false;
@@ -127,23 +131,73 @@ namespace FishAndChill.Editor
                 return Mathf.Abs(x - cx) <= w;
             };
 
+            Color hull = old ? C(0.62f, 0.58f, 0.50f) : armored ? C(0.20f, 0.30f, 0.42f) : solid ? C(0.95f, 0.95f, 0.93f) : C(0.80f, 0.78f, 0.72f);
+            Color band = old ? C(0.40f, 0.44f, 0.48f) : armored ? C(0.90f, 0.70f, 0.28f) : C(0.18f, 0.38f, 0.66f);
+            Color metal = old ? C(0.46f, 0.34f, 0.22f) : C(0.86f, 0.86f, 0.88f);
+            Color rope = C(0.70f, 0.70f, 0.72f);
+
             cv.Piece(Capsule(cx, BoatHeight - 6, cx, BoatHeight - 1, 2f), C(0.36f, 0.26f, 0.18f), 1.5f);   // gouvernail
-            cv.Piece(Hull(2, BoatHeight - 4, 24f), C(0.94f, 0.94f, 0.92f), 4f,
-                (x, y, c) => Mathf.Abs(Mathf.Abs(x - cx) - 20.5f) < 1.3f ? C(0.18f, 0.38f, 0.66f) : c);
-            cv.Piece(Hull(8, BoatHeight - 8, 19f), C(0.76f, 0.56f, 0.32f), 2f, (x, y, c) => (int)x % 4 == 0 ? Darker(c, 0.84f) : c, 0.85f, 0.6f);   // pont en teck
-            cv.Piece(Box(cx - 12, 76, cx + 12, BoatHeight - 14), C(0.62f, 0.44f, 0.26f), 2f, (x, y, c) => y % 6 == 0 ? Darker(c, 0.8f) : c, 0.8f, 0.6f);   // cockpit
-            cv.Piece(Box(cx - 9, 50, cx + 9, 72), C(0.92f, 0.92f, 0.90f), 3f);                                // roof de la cabine
-            cv.Piece(Ellipse(cx - 4, 58, 2.4f, 1.6f), C(0.56f, 0.78f, 0.86f), 1.5f);                         // hublots
-            cv.Piece(Ellipse(cx + 4, 58, 2.4f, 1.6f), C(0.56f, 0.78f, 0.86f), 1.5f);
+            if (armored)
+            {
+                // Ceinture d'acier rivetée autour de la coque.
+                cv.Piece(Hull(1, BoatHeight - 3, 27f), C(0.56f, 0.60f, 0.66f), 4f,
+                    (x, y, c) => (int)y % 9 == 4 && Mathf.Abs(x - cx) > 10 ? C(0.84f, 0.87f, 0.90f) : c);
+            }
+
+            cv.Piece(Hull(armored ? 5 : 2, BoatHeight - 4, solid ? 24.5f : 23f), hull, 4f, (x, y, c) =>
+            {
+                bool worn = old && Mathf.PerlinNoise(x * 0.3f, y * 0.12f) < 0.5f;
+                if (Mathf.Abs(Mathf.Abs(x - cx) - 20.5f) < 1.3f && !worn) return band;
+                return old && Mathf.PerlinNoise(x * 0.25f + 9, y * 0.2f) > 0.62f ? C(0.44f, 0.34f, 0.24f) : c;   // peinture écaillée
+            });
+            cv.Piece(Hull(8, BoatHeight - 8, 19f), old ? C(0.52f, 0.44f, 0.34f) : C(0.76f, 0.56f, 0.32f), 2f,
+                (x, y, c) => (int)x % 4 == 0 ? Darker(c, 0.84f) : c, 0.85f, 0.6f);   // pont en teck
+            if (old)
+            {
+                // Planches clouées sur les trous du pont.
+                foreach (Vector2 plank in new[] { new Vector2(20, 30), new Vector2(44, 96), new Vector2(17, 74) })
+                {
+                    cv.Piece(Box(plank.x - 6, plank.y - 4, plank.x + 6, plank.y + 4), C(0.74f, 0.60f, 0.40f), 1.5f,
+                        (x, y, c) => Mathf.Abs(Mathf.Abs(x - plank.x) - 4) < 0.8f && Mathf.Abs(Mathf.Abs(y - plank.y) - 2) < 0.8f ? C(0.26f, 0.24f, 0.24f) : c);
+                }
+            }
+
+            cv.Piece(Box(cx - 12, 76, cx + 12, BoatHeight - 14), C(0.62f, 0.44f, 0.26f), 2f, (x, y, c) => (int)y % 6 == 0 ? Darker(c, 0.8f) : c, 0.8f, 0.6f);   // cockpit
+            cv.Piece(Box(cx - 9, 50, cx + 9, 72), old ? C(0.60f, 0.58f, 0.52f) : C(0.92f, 0.92f, 0.90f), 3f);   // roof de la cabine
+            foreach (int side in new[] { -1, 1 })
+            {
+                cv.Piece(Ellipse(cx + side * 4, 58, 2.4f, 1.6f), armored ? C(1f, 0.84f, 0.44f) : C(0.56f, 0.78f, 0.86f), 1.5f);   // hublots
+            }
 
             // Haubans, mât, bôme et voile roulée.
-            cv.Piece(Capsule(cx, 40, cx - 20, 50, 0.5f), C(0.70f, 0.70f, 0.72f), 0.5f);
-            cv.Piece(Capsule(cx, 40, cx + 20, 50, 0.5f), C(0.70f, 0.70f, 0.72f), 0.5f);
-            cv.Piece(Capsule(cx, 40, cx, 10, 0.5f), C(0.70f, 0.70f, 0.72f), 0.5f);
-            cv.Piece(Capsule(cx, 40, cx, 92, 2f), C(0.86f, 0.86f, 0.88f), 1.5f);                             // bôme
-            cv.Piece(Capsule(cx, 44, cx, 88, 3.4f), C(0.98f, 0.96f, 0.90f), 3f, (x, y, c) => y % 7 == 0 ? C(0.18f, 0.38f, 0.66f) : c);   // voile roulée et ses rabans
-            cv.Piece(Ellipse(cx, 40, 3.4f, 3.4f), C(0.86f, 0.86f, 0.88f), 2.5f);                             // pied du mât
-            cv.Piece(Capsule(cx - 15, 18, cx + 15, 18, 0.9f), C(0.70f, 0.70f, 0.72f), 0.8f);                  // balcon avant
+            cv.Piece(Capsule(cx, 40, cx - 20, 50, 0.5f), rope, 0.5f);
+            cv.Piece(Capsule(cx, 40, cx + 20, 50, 0.5f), rope, 0.5f);
+            cv.Piece(Capsule(cx, 40, cx, 10, 0.5f), rope, 0.5f);
+            cv.Piece(Capsule(cx, 40, cx, 92, 2f), metal, 1.5f);   // bôme
+            Color sail = old ? C(0.72f, 0.66f, 0.52f) : C(0.99f, 0.97f, 0.91f);
+            Color tie = old ? C(0.40f, 0.32f, 0.22f) : armored ? C(0.76f, 0.20f, 0.18f) : C(0.18f, 0.38f, 0.66f);
+            cv.Piece(Capsule(cx, 44, cx, 88, old ? 2.8f : solid ? 4.4f : 3.8f), sail, 3f,
+                (x, y, c) => (int)y % 7 == 0 ? tie : old && (int)y % 19 < 5 ? C(0.56f, 0.40f, 0.34f) : c);   // rabans, et pièces cousues
+            cv.Piece(Ellipse(cx, 40, 3.4f, 3.4f), metal, 2.5f);   // pied du mât
+            cv.Piece(Capsule(cx - 15, 18, cx + 15, 18, 0.9f), rope, 0.8f);   // balcon avant
+            if (solid)
+            {
+                foreach (int side in new[] { -1, 1 })
+                {
+                    float bx = cx + side * 15;
+                    cv.Piece((x, y) => { float d = (x - bx) * (x - bx) + (y - 94) * (y - 94); return d <= 20 && d >= 4; }, C(0.94f, 0.94f, 0.90f), 1.5f,
+                        (x, y, c) => Mathf.Abs(x - bx) < 1.4f || Mathf.Abs(y - 94) < 1.4f ? C(0.86f, 0.26f, 0.20f) : c);   // bouées
+                }
+            }
+
+            if (armored)
+            {
+                cv.Piece((x, y) => y >= 3 && y <= 16 && Mathf.Abs(x - cx) <= (y - 2) * 1.05f, C(0.66f, 0.70f, 0.76f), 3f,
+                    (x, y, c) => (int)x % 6 == 2 && (int)y % 6 == 2 ? C(0.36f, 0.40f, 0.46f) : c);   // étrave blindée
+                cv.Piece(Ellipse(cx, 27, 4, 4), C(0.90f, 0.70f, 0.28f), 2.5f);   // fanal
+                cv.Piece(Ellipse(cx, 27, 2.2f, 2.2f), C(1f, 0.95f, 0.70f), 1.5f);
+            }
+
             return cv.Finish(C(0.10f, 0.12f, 0.16f), 0.5f);
         }
     }

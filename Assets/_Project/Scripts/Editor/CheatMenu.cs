@@ -41,5 +41,22 @@ namespace FishAndChill.Editor
 
         [MenuItem(Root + "Collier de Chiyo complet %&p", true)]
         private static bool CanGiveNecklace() => InGame();
+
+        /// <summary>Le voilier entièrement réparé et toutes les licences.</summary>
+        [MenuItem(Root + "Toutes les licences")]
+        private static void GiveLicences()
+        {
+            World.Voyage voyage = World.Voyage.Instance;
+            foreach (Collection.VoyagePlan.Stage stage in voyage.Plan.Stages)
+            {
+                foreach (Collection.VoyagePlan.Licence licence in stage.Licences) voyage.Book.Grant(licence.Zone.Id);
+            }
+
+            voyage.Book.Reach(voyage.Plan.Stages.Count);
+            Debug.Log("[FishAndChill] Toutes les licences, et le voilier réparé.");
+        }
+
+        [MenuItem(Root + "Toutes les licences", true)]
+        private static bool CanGiveLicences() => InGame() && World.Voyage.Instance != null;
     }
 }

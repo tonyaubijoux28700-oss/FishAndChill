@@ -717,6 +717,11 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   font toujours défiler ; sac plein, clic sur une case = relâcher ce poisson. `FishingInput.PointerOnInterface` empêche ces clics de
   lancer la ligne.
   Icônes de la boutique et de l'aquarium sur la minimap (`Minimap._landmarks`).
+- **Onglet « Licences » du sac** (`UI/LicencePage`, 6e onglet) : carnet de cuir ouvert, un tampon par zone rangé par chapitre, le prix ou un
+  cadenas dans les cercles vides, et le voilier dans son état du moment. Sauvegarde : `Licences`, `VoyageChapter` (0 = ancienne partie :
+  les zones déjà visitées gardent leur licence, `SaveManager.VisitedZones` puis `Voyage.AdoptOldGame`).
+- **Quête « Prendre le large »** (`UI/VoyageQuest`, journal, quêtes principales, dès la fin de l'introduction) : ce qu'il manque au voilier
+  pour le chapitre suivant, et le compte des licences.
 - **Onglet « Outils » du sac** (`UI/ToolPage`, 5e onglet après « Cartes » ; Tab ou Gauche / Droite pour y aller, souris ou
   Haut / Bas pour choisir un outil) : un **mur à outils** en volume (`Editor/ToolRackArt` : planches de bois, cadre,
   crochets forgés ; ×4 comme la charte, `Art/UI/Outils/`, branché par `ToolRackArt.Wire` depuis `PrototypeSetup`) où

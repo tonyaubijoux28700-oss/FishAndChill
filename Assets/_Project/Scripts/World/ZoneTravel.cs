@@ -11,7 +11,7 @@ namespace FishAndChill.World
     /// Les zones du jeu et le voyage de l'une à l'autre. Toutes les zones sont sur la même grille, éloignées les unes
     /// des autres (chacune est une « région » de <see cref="WorldMap"/>) ; voyager = arriver au bout du ponton de la
     /// destination, changer la zone de pêche, les limites de la caméra et la minimap.
-    /// Toutes les destinations sont ouvertes pour l'instant (l'ordre de déblocage viendra plus tard).
+    /// Les zones fermées (licence, portée du voilier) sont gardées par <see cref="Voyage"/>.
     /// </summary>
     [DefaultExecutionOrder(100)]
     public sealed class ZoneTravel : MonoBehaviour

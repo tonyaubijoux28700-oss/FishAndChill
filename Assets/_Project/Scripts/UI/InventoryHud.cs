@@ -223,7 +223,7 @@ namespace FishAndChill.UI
                     int tab = TabPressed();
                     if (tab != 0)
                     {
-                        ShowPage((InventoryPage)(((int)_page + tab + 5) % 5));
+                        ShowPage((InventoryPage)(((int)_page + tab + 6) % 6));
                     }
                     else if (_page == InventoryPage.Relics)
                     {
@@ -306,6 +306,7 @@ namespace FishAndChill.UI
             Grow(_treasureTab.rectTransform, Over(_treasureTab.rectTransform, p));
             Grow(_cardTab.rectTransform, Over(_cardTab.rectTransform, p));
             Grow(_toolTab.rectTransform, Over(_toolTab.rectTransform, p));
+            Grow(_licenceTab.rectTransform, Over(_licenceTab.rectTransform, p));
 
             bool onPicker = _picker.Contains(p);
             if (onPicker && _picker.HandleMouse(p, click, mouse.scroll.ReadValue().y))
@@ -321,6 +322,7 @@ namespace FishAndChill.UI
             else if (Over(_treasureTab.rectTransform, p)) ShowPage(InventoryPage.Treasures);
             else if (Over(_cardTab.rectTransform, p)) ShowPage(InventoryPage.Cards);
             else if (Over(_toolTab.rectTransform, p)) ShowPage(InventoryPage.Tools);
+            else if (Over(_licenceTab.rectTransform, p)) ShowPage(InventoryPage.Licences);
             else if (rod) OpenPicker(GearCategory.Rod);
             else if (hook) OpenPicker(GearCategory.Hook);
             else if (bait) OpenPicker(GearCategory.Bait);
@@ -518,7 +520,7 @@ namespace FishAndChill.UI
             _windowHelp.text = Choosing
                 ? $"Clic ou 1 à {_progress.Bag.Capacity} : relâcher   •   Espace : relâcher le nouveau"
                 : _picker.IsOpen ? "Clic : prendre en main   •   Molette : page   •   Échap : retour"
-                : (_page == InventoryPage.Bag ? "Clic sur le matériel : choisir   •   " + ChangeHelp() : _page == InventoryPage.Relics && _relics != null ? _relics.Help : _page == InventoryPage.Treasures && _treasures != null ? _treasures.Help : _page == InventoryPage.Cards && _cards != null ? _cards.Help : _page == InventoryPage.Tools && _tools != null ? _tools.Help : string.Empty) + "Tab : onglet   •   E ou Échap : fermer";
+                : (_page == InventoryPage.Bag ? "Clic sur le matériel : choisir   •   " + ChangeHelp() : _page == InventoryPage.Relics && _relics != null ? _relics.Help : _page == InventoryPage.Treasures && _treasures != null ? _treasures.Help : _page == InventoryPage.Cards && _cards != null ? _cards.Help : _page == InventoryPage.Tools && _tools != null ? _tools.Help : _page == InventoryPage.Licences && _licences != null ? _licences.Help : string.Empty) + "Tab : onglet   •   E ou Échap : fermer";
             _windowHelp.color = Choosing ? Gold : Muted;
         }
 
@@ -734,25 +736,28 @@ namespace FishAndChill.UI
             _treasurePage = Page("Page des trésors");
             _cardPage = Page("Page des cartes");
             _toolPage = Page("Page des outils");
+            _licencePage = Page("Page des licences");
             // Les onglets ne prennent plus de place dans la fenêtre : ces pages remontent d'autant.
-            foreach (RectTransform page in new[] { _relicPage, _treasurePage, _cardPage, _toolPage }) page.anchoredPosition = new Vector2(0f, 18f);
+            foreach (RectTransform page in new[] { _relicPage, _treasurePage, _cardPage, _toolPage, _licencePage }) page.anchoredPosition = new Vector2(0f, 18f);
             Image Tab(string title, float x)
             {
                 UiFactory.TitlePlaque(_windowRect, _skin, title, 28, new Vector2(x, 404f), new Vector2(256f, 60f), out RectTransform tab);
                 return tab.GetComponent<Image>();
             }
 
-            _bagTab = Tab("Sac et matériel", -580f);
-            _relicTab = Tab("Reliques", -316f);
-            _treasureTab = Tab("Trésors", -52f);
-            _cardTab = Tab("Cartes", 212f);
-            _toolTab = Tab("Outils", 476f);
+            _bagTab = Tab("Sac et matériel", -660f);
+            _relicTab = Tab("Reliques", -396f);
+            _treasureTab = Tab("Trésors", -132f);
+            _cardTab = Tab("Cartes", 132f);
+            _toolTab = Tab("Outils", 396f);
+            _licenceTab = Tab("Licences", 660f);
 
             BuildGearPanel();
             _relics = new RelicChestPage(_relicPage, _skin, _relicChest, _jewelBox, _roundTag, _progress, _fishing);
             _treasures = new TreasurePage(_treasurePage, _skin, _roundTag, _progress);
             _cards = new CardAlbumPage(_cardPage, _skin, _progress, _roundTag, _roundCard);
             _tools = new ToolPage(_toolPage, _skin, _roundTag, _roundRim, _toolBoard, _toolPictures, _toolShapes, _toolSlots, _progress, _fishing);
+            _licences = new LicencePage(_licencePage);
 
             _fishTitle = UiFactory.Label(_bagPage, "Titre poissons", 32, TextAnchor.MiddleLeft, Gold);
             UiFactory.Bold(_fishTitle);
@@ -787,7 +792,7 @@ namespace FishAndChill.UI
 
         // ---------- Onglets ----------
 
-        private enum InventoryPage { Bag, Relics, Treasures, Cards, Tools }
+        private enum InventoryPage { Bag, Relics, Treasures, Cards, Tools, Licences }
 
         private InventoryPage _page = InventoryPage.Bag;
         private RectTransform _bagPage;
@@ -803,6 +808,9 @@ namespace FishAndChill.UI
         private Image _toolTab;
         private RectTransform _toolPage;
         private ToolPage _tools;
+        private Image _licenceTab;
+        private RectTransform _licencePage;
+        private LicencePage _licences;
         private RelicChestPage _relics;
 
         private RectTransform Page(string name)
@@ -834,20 +842,24 @@ namespace FishAndChill.UI
             _treasurePage.gameObject.SetActive(_page == InventoryPage.Treasures);
             _cardPage.gameObject.SetActive(_page == InventoryPage.Cards);
             _toolPage.gameObject.SetActive(_page == InventoryPage.Tools);
+            _licencePage.gameObject.SetActive(_page == InventoryPage.Licences);
             Color dim = new Color(0.72f, 0.70f, 0.68f);
             _bagTab.color = _page == InventoryPage.Bag ? Color.white : dim;
             _relicTab.color = _page == InventoryPage.Relics ? Color.white : dim;
             _treasureTab.color = _page == InventoryPage.Treasures ? Color.white : dim;
             _cardTab.color = _page == InventoryPage.Cards ? Color.white : dim;
             _toolTab.color = _page == InventoryPage.Tools ? Color.white : dim;
+            _licenceTab.color = _page == InventoryPage.Licences ? Color.white : dim;
             _bagTab.gameObject.SetActive(!Choosing);
             _relicTab.gameObject.SetActive(!Choosing);
             _treasureTab.gameObject.SetActive(!Choosing);
             _cardTab.gameObject.SetActive(!Choosing);
             _toolTab.gameObject.SetActive(!Choosing);
+            _licenceTab.gameObject.SetActive(!Choosing);
             if (_page == InventoryPage.Treasures) _treasures?.Refresh();
             if (_page == InventoryPage.Cards) _cards?.Refresh();
             if (_page == InventoryPage.Tools) _tools?.Refresh();
+            if (_page == InventoryPage.Licences) _licences?.Refresh();
             if (_page == InventoryPage.Relics)
             {
                 _relics?.Refresh();

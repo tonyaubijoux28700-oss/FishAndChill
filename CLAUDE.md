@@ -65,7 +65,7 @@ générale).
   `MapSetup`, une destination dans `PrototypeSetup`, et la zone dans les `_zones` de l'index et du `SaveManager`.
 - Style de dessin du jeu : « en volume » (`Editor/VolumeCanvas`, 32 px par case). Les boss sont de vrais monstres
   marins, très détaillés et sombres (`Editor/TunaArt`, `PearlDragonArt`). Dessins toujours originaux.
-- Ordre de déblocage des zones : reporté à plus tard, ne pas le proposer.
+- Déblocage des zones : par chapitres (voilier réparé) et licences, voir « Déroulé du jeu » dans `docs/systemes/carte-et-zones.md`.
 - Sons : de vrais sons libres (CC0), jamais fabriqués par code ; noter leur provenance dans `Audio/LICENCES.md`.
 
 ## Conventions de code

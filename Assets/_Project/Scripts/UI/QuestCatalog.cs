@@ -22,6 +22,8 @@ namespace FishAndChill.UI
             AddAquarium(list, progress);
             QuestEntry legends = LegendQuest.Build(fishing.Legends, progress.Legends, IntroQuest.Done ? IntroQuest.FirstLegend : null);
             if (legends != null) list.Add(legends);
+            World.Voyage voyage = World.Voyage.Instance;
+            if (voyage != null && (IntroQuest.Done || voyage.Chapter > 1)) list.Add(VoyageQuest.Build(voyage.Plan, voyage.Book, voyage.Species, voyage.BeatenZones));
             return list;
         }
 

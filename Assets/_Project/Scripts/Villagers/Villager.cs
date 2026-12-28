@@ -899,7 +899,7 @@ namespace FishAndChill.Villagers
             {
                 FishSpecies species = RequestedSpecies;
                 if (species == null || _profile == null) return string.Empty;
-                foreach (FishingZone zone in _profile.Zones)
+                foreach (FishingZone zone in KnownZones())
                 {
                     if (zone == null) continue;
                     foreach (FishingZone.SpeciesEntry entry in zone.Species)
@@ -912,12 +912,53 @@ namespace FishAndChill.Villagers
             }
         }
 
+        /// <summary>
+        /// Les zones dont il peut demander un poisson : ses préférées, si on en a la licence ; sinon, le lagon de Mahana.
+        /// </summary>
+        private List<FishingZone> OrderZones()
+        {
+            var zones = new List<FishingZone>();
+            Voyage voyage = Voyage.Instance;
+            foreach (FishingZone zone in _profile.Zones)
+            {
+                if (zone != null && (voyage == null || voyage.Licensed(zone))) zones.Add(zone);
+            }
+
+            if (zones.Count == 0 && _profile.Zones.Count > 0 && voyage != null) zones.Add(voyage.Home);
+            return zones;
+        }
+
+        /// <summary>Toutes les zones où peut vivre le poisson commandé : ses préférées, et le lagon de Mahana.</summary>
+        private IEnumerable<FishingZone> KnownZones()
+        {
+            foreach (FishingZone zone in _profile.Zones) yield return zone;
+            if (Voyage.Instance != null) yield return Voyage.Instance.Home;
+        }
+
+        /// <summary>Le poisson commandé vit-il dans une zone où l'on a le droit de pêcher ?</summary>
+        private bool Reachable(string speciesId)
+        {
+            if (Voyage.Instance == null) return true;
+            foreach (FishingZone zone in KnownZones())
+            {
+                if (zone == null || !Voyage.Instance.Licensed(zone)) continue;
+                foreach (FishingZone.SpeciesEntry entry in zone.Species)
+                {
+                    if (entry.Species != null && entry.Species.Id == speciesId) return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>Une commande s'il n'en a pas et n'a pas déjà été servi aujourd'hui (espèce de ses zones préférées).</summary>
         private void EnsureRequest()
         {
-            if (_request == null || _request.IsOpen || _request.DoneToday || _profile == null) return;
+            if (_request == null || _request.DoneToday || _profile == null) return;
+            if (_request.IsOpen && !Reachable(_request.SpeciesId)) _request.SpeciesId = null;
+            if (_request.IsOpen) return;
             var candidates = new List<FishSpecies>();
-            foreach (FishingZone zone in _profile.Zones)
+            foreach (FishingZone zone in OrderZones())
             {
                 if (zone == null) continue;
                 foreach (FishingZone.SpeciesEntry entry in zone.Species) candidates.Add(entry.Species);
@@ -931,7 +972,7 @@ namespace FishAndChill.Villagers
         private FishSpecies FindSpecies(string id)
         {
             if (_profile == null) return null;
-            foreach (FishingZone zone in _profile.Zones)
+            foreach (FishingZone zone in KnownZones())
             {
                 if (zone == null) continue;
                 foreach (FishingZone.SpeciesEntry entry in zone.Species)

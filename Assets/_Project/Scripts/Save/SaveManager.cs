@@ -322,6 +322,8 @@ namespace FishAndChill.Save
             data.TreasureMaps = new List<string>(_progress.Treasures.Maps);
             data.TreasuresDug = new List<string>(_progress.Treasures.Dug);
             data.TreasureReward = _progress.Treasures.RewardGiven;
+            data.Licences = new List<string>(_progress.Licences.Zones);
+            data.VoyageChapter = _progress.Licences.Chapter;
             data.FossilStep = (int)_progress.Fossils.Step;
             data.FossilHammerDay = _progress.Fossils.HammerDay;
             data.FossilRockDay = _progress.Fossils.RockDay;
@@ -407,6 +409,32 @@ namespace FishAndChill.Save
 
             Time.timeScale = 1f;
             UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.path);
+        }
+
+        /// <summary>Ancienne sauvegarde, d'avant les licences : les zones où le joueur est allé, d'après ce qu'il en a rapporté.</summary>
+        private List<string> VisitedZones(SaveData data, CatchLog log)
+        {
+            var visited = new HashSet<string>(data.TreasureMaps);
+            visited.UnionWith(data.TreasuresDug);
+            visited.UnionWith(data.PearlsFound);
+            visited.UnionWith(data.PearlsThreaded);
+            if (!string.IsNullOrEmpty(data.Zone)) visited.Add(data.Zone);
+            var homes = new Dictionary<string, FishingZone>();   // espèce : sa zone, ou null si elle vit dans plusieurs
+            foreach (FishingZone zone in _zones)
+            {
+                if (zone == null) continue;
+                foreach (FishingZone.SpeciesEntry entry in zone.Species)
+                {
+                    if (entry.Species != null) homes[entry.Species.Id] = homes.ContainsKey(entry.Species.Id) ? null : zone;
+                }
+            }
+
+            foreach (string id in log.SpeciesIds)
+            {
+                if (homes.TryGetValue(id, out FishingZone home) && home != null) visited.Add(home.Id);
+            }
+
+            return new List<string>(visited);
         }
 
         private void Load()
@@ -504,6 +532,7 @@ namespace FishAndChill.Save
             _progress.Critters.Restore(data.CrittersStudied, data.CritterZones, data.CritterJar);
             _progress.Lantern.Restore(data.HasLantern, data.Fireflies);
             _progress.Treasures.Restore(data.HasShovel, data.TreasureMaps, data.TreasuresDug, data.TreasureReward);
+            _progress.Licences.Restore(data.VoyageChapter > 0 ? data.Licences : VisitedZones(data, log), data.VoyageChapter);
             _progress.Fossils.Restore(data.FossilStep, data.FossilHammerDay, data.FossilRockDay, data.Fossils, data.FossilCracks, data.RevivedFossils, data.FossilDeposits, data.FossilStones);
             _progress.Nursery.Restore(data.NurserySpecies, data.NurseryMeals, data.NurseryFedDays, data.NurseryGrown, data.NurseryTastes);
             _progress.Cards.Restore(data.CardIds, data.CardCounts, data.CardShiny);

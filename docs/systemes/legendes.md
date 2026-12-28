@@ -50,7 +50,7 @@
   un objet simple, le gros oeil du boss au milieu, un ou deux traits de lui autour ; coupés pareil (`PieceAround`) : le haut, les deux
   moitiés de l'oeil, le bas, cassures dentelées, chaque fragment dans le cadre entier (`LegendArt.Cut`, `Silhouette`). L'idole : bloc de
   corail couronné de branches, oeil bleu, gueule à crocs, éclairs. **Fragments** (`FragmentRules`, testé) : dans la zone de la légende, une prise réussie (tirée dès le lancer, combat et silhouette d'un poisson commun)
-  sur ≈ 33 (3 %, ≈ 130 prises pour l'artefact) est un fragment, jamais en double, plus aucun
+  sur ≈ 33 (3 %, ≈ 130 prises pour l'artefact ; Tuna : 8 %, car elle ouvre le deuxième chapitre) est un fragment, jamais en double, plus aucun
   une fois tous trouvés. Un fragment pêché va **en poche** ; l'artefact n'est complet qu'une fois tous ses fragments
   **posés** au labo, dans l'ordre. Avancée dans `PlayerProgress.Legends` (`LegendProgress`, testé : `Fragments`,
   `Placed`, `InHand`, `PlaceFragment` ; `Collecting` → `Complete` → `Summoned` → `Beaten`), sauvegardée

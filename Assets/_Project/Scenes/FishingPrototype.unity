@@ -7674,6 +7674,7 @@ GameObject:
   - component: {fileID: 332295301}
   - component: {fileID: 332295302}
   - component: {fileID: 332295303}
+  - component: {fileID: 332295304}
   m_Layer: 0
   m_Name: Partie
   m_TagString: Untagged
@@ -8780,6 +8781,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FishAndChill::FishAndChill.UI.CurtainWipe
   _curtain: {fileID: 21300000, guid: 01456c873f01a4f4b87ef3dcef106ded, type: 3}
+--- !u!114 &332295304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 829f8fdc667ab094db4aaa4c9474f740, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.World.Voyage
+  _plan: {fileID: 11400000, guid: c223f63b64c6349489cf33c1d69e1399, type: 2}
+  _progress: {fileID: 332295271}
+  _fishing: {fileID: 1235020156}
+  _player: {fileID: 1141459283}
+  _travel: {fileID: 332295279}
+  _map: {fileID: 1254510490}
+  _menu: {fileID: 332295278}
+  _boats:
+  - {fileID: 710499115}
+  - {fileID: 727521578}
+  - {fileID: 331780324}
+  - {fileID: 560982188}
+  - {fileID: 1940111345}
+  - {fileID: 860902335}
+  - {fileID: 1611568986}
+  - {fileID: 1108350345}
+  - {fileID: 114908338}
+  - {fileID: 957328801}
 --- !u!1 &334646267
 GameObject:
   m_ObjectHideFlags: 0

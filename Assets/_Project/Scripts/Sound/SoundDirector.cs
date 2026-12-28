@@ -173,6 +173,9 @@ namespace FishAndChill.Sound
             {
                 _boat.Departed += OnDeparted;
                 _boat.Arrived += OnArrived;
+                _boat.Stamped += OnStamped;
+                _boat.Refused += OnRefused;
+                _boat.Announced += OnAnnounced;
             }
 
             Talk.Typed += OnTyped;
@@ -229,6 +232,9 @@ namespace FishAndChill.Sound
             {
                 _boat.Departed -= OnDeparted;
                 _boat.Arrived -= OnArrived;
+                _boat.Stamped -= OnStamped;
+                _boat.Refused -= OnRefused;
+                _boat.Announced -= OnAnnounced;
             }
 
             Talk.Typed -= OnTyped;
@@ -311,6 +317,12 @@ namespace FishAndChill.Sound
         private void OnCardsDealt() => Play(SoundId.CardDeal);
 
         private void OnCardFlipped() => Play(SoundId.CardFlip);
+
+        private void OnStamped() => Play(SoundId.BoatDock);
+
+        private void OnRefused() => Play(SoundId.QteMiss);
+
+        private void OnAnnounced() => Play(SoundId.RareCatch);
         private void OnFish(CaughtFish fish, bool isNew, bool bagFull) => Reward(isNew || _fishing.LastBeatenRecord > 0f);
         private void OnBottle(string text, int coins) => Reward(true);
         private void OnFragment(LegendFish legend, int count) => Reward(true);

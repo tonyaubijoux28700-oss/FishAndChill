@@ -841,6 +841,9 @@ namespace FishAndChill.Editor
             // Chasse au trésor : cartes dans les bouteilles, coups de pelle, coffres (pelle donnée par le cartographe).
             TreasureSetup.Install(partie, controller, movement, travel, progress);
 
+            // Le déroulé : le voilier réparé ouvre les chapitres, une licence ouvre chaque zone.
+            VoyageSetup.Install(partie, controller, movement, travel, progress);
+
             // Météo : temps tiré selon le climat de la zone, ciel teinté, pluie, brume et éclairs (objet « Météo »).
             WeatherSystem weather = BuildWeather(partie.transform, cycle, controller, movement.transform);
             cycleSo.Update();

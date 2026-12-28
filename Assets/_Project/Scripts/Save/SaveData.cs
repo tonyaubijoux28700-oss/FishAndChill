@@ -93,6 +93,10 @@ namespace FishAndChill.Save
         public List<string> TreasuresDug = new List<string>();
         public bool TreasureReward;
 
+        /// <summary>Licences de pêche (identifiants de zone) et chapitre du voilier ; 0 : sauvegarde d'avant les licences.</summary>
+        public List<string> Licences = new List<string>();
+        public int VoyageChapter;
+
         // Quête des fossiles : étape (FossilStep), jour du marteau, fossiles dégagés et leurs fissures.
         public int FossilStep;
         public int FossilHammerDay = -1;

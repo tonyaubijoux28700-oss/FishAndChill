@@ -70,6 +70,9 @@ namespace FishAndChill.Collection
         /// <summary>La chasse au trésor du cartographe : pelle, cartes, coffres déterrés.</summary>
         public TreasureHunt Treasures { get; } = new TreasureHunt();
 
+        /// <summary>Le carnet de licences : les zones ouvertes, et le chapitre atteint par le voilier.</summary>
+        public LicenceBook Licences { get; } = new LicenceBook();
+
         /// <summary>La quête des fossiles : marteau de Marco, pinceau de la scientifique, fossiles dégagés.</summary>
         public FossilHunt Fossils { get; } = new FossilHunt();
 
@@ -152,6 +155,7 @@ namespace FishAndChill.Collection
             Legends.Changed += RaiseChanged;
             Pearls.Changed += RaiseChanged;   // perle trouvée ou enfilée : l'interface et la sauvegarde suivent
             Treasures.Changed += RaiseChanged;
+            Licences.Changed += RaiseChanged;
             Fossils.Changed += RaiseChanged;
             Nursery.Changed += RaiseChanged;
             Lantern.Changed += RaiseChanged;

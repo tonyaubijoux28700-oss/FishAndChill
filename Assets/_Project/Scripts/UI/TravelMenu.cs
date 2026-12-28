@@ -26,6 +26,8 @@ namespace FishAndChill.UI
         private const int WaveFrames = 3;
         private const int RouteDots = 26;
         private const float SailSeconds = 1.5f;
+        private const float StampSeconds = 2.2f;
+        private const int ShadowCount = 5;
         private static readonly Vector2 MapSize = new Vector2(1120f, 520f);
 
         [SerializeField] private ZoneTravel _travel;
@@ -66,6 +68,17 @@ namespace FishAndChill.UI
         private float _sailTimer = -1f;
         private int _pendingDestination = -1;
         private float _bannerTimer;
+        private float _bannerLength;
+        private readonly List<Image> _locks = new List<Image>();
+        private readonly List<Image> _mists = new List<Image>();
+        private readonly Image[] _shadows = new Image[ShadowCount];
+        private RectTransform _shadowRow;
+        private Text _hint;
+        private RectTransform _stampCard;
+        private Image _stampImage;
+        private float _stampTimer = -1f;
+        private float _refuseTimer = -1f;
+        private int _bought = -1;
 
         public bool IsOpen => _window != null && _window.activeSelf;
 
@@ -74,6 +87,15 @@ namespace FishAndChill.UI
 
         /// <summary>Il accoste à destination (écran encore noir).</summary>
         public event System.Action Arrived;
+
+        /// <summary>Une licence est achetée : le tampon tombe.</summary>
+        public event System.Action Stamped;
+
+        /// <summary>Zone trop loin, ou pas assez de pièces.</summary>
+        public event System.Action Refused;
+
+        /// <summary>Le grand bandeau annonce une nouvelle (voilier réparé).</summary>
+        public event System.Action Announced;
 
         /// <summary>Un voyage est en cours (bateau en route ou fondu au noir).</summary>
         public bool Traveling => _fadeTimer >= 0f || _sailTimer >= 0f;
@@ -115,6 +137,11 @@ namespace FishAndChill.UI
                 return; // le bateau est parti : on regarde
             }
 
+            if (_stampTimer >= 0f)
+            {
+                return; // le tampon tombe : on regarde
+            }
+
             if (PauseInput.TogglePressedThisFrame() || PauseInput.BackPressedThisFrame())
             {
                 Close();
@@ -130,7 +157,7 @@ namespace FishAndChill.UI
             }
             else if (PauseInput.ConfirmPressedThisFrame() || InteractInput.PressedThisFrame())
             {
-                Depart(_selected);
+                Confirm();
             }
         }
 
@@ -163,10 +190,35 @@ namespace FishAndChill.UI
 
         public void Close()
         {
+            _stampTimer = -1f;
             _window.SetActive(false);
             if (_player != null)
             {
                 _player.Locked = false;
+            }
+        }
+
+        /// <summary>Espace sur la zone choisie : partir, ou acheter sa licence si elle est à portée du voilier.</summary>
+        public void Confirm()
+        {
+            Voyage voyage = Voyage.Instance;
+            FishingZone zone = _travel.Destinations[_selected].Zone;
+            if (voyage == null || voyage.Licensed(zone))
+            {
+                Depart(_selected);
+            }
+            else if (voyage.Buy(zone))
+            {
+                _bought = _selected;
+                _stampTimer = 0f;
+                _stampImage.sprite = voyage.Plan.Find(zone.Id).Stamp;
+                Stamped?.Invoke();
+                Refresh();
+            }
+            else
+            {
+                _refuseTimer = 0f;
+                Refused?.Invoke();
             }
         }
 
@@ -177,6 +229,11 @@ namespace FishAndChill.UI
             {
                 _description.text = "Tu es déjà ici ! Choisis une autre destination avec Gauche / Droite.";
                 return;
+            }
+
+            if (Voyage.Instance != null && !Voyage.Instance.Licensed(_travel.Destinations[index].Zone))
+            {
+                return; // pas de licence, pas de voyage
             }
 
             _selected = index;
@@ -249,7 +306,16 @@ namespace FishAndChill.UI
 
             _banner.text = zone.DisplayName;
             _bannerSub.text = zone.Region;
-            _bannerTimer = _bannerSeconds;
+            _bannerLength = _bannerTimer = _bannerSeconds;
+        }
+
+        /// <summary>Le grand bandeau, pour une nouvelle importante (le voilier réparé).</summary>
+        public void Announce(string title, string detail)
+        {
+            _banner.text = title;
+            _bannerSub.text = detail;
+            _bannerLength = _bannerTimer = 6f;
+            Announced?.Invoke();
         }
 
         private void UpdateBanner()
@@ -262,7 +328,7 @@ namespace FishAndChill.UI
 
             _bannerTimer -= Time.unscaledDeltaTime;
             _banner.gameObject.SetActive(true);
-            float shown = _bannerSeconds - _bannerTimer;
+            float shown = _bannerLength - _bannerTimer;
             float alpha = Mathf.Min(Mathf.Clamp01(shown / 0.4f), Mathf.Clamp01(_bannerTimer / 0.6f));
             SetAlpha(_banner, alpha);
             SetAlpha(_bannerSub, alpha);
@@ -330,10 +396,65 @@ namespace FishAndChill.UI
                 _markers[i].localScale = Vector3.one * (selected ? 1.35f + Mathf.Sin(time * 4f) * 0.08f : 1f);
             }
 
+            AnimateLicences(time);
             Vector2 pulse = MinimapMath.Pulse(time, 1.2f);
             _ring.anchoredPosition = to;
             _ring.localScale = Vector3.one * pulse.x;
             _ringImage.color = new Color(1f, 0.92f, 0.60f, pulse.y * 0.9f);
+        }
+
+        /// <summary>Brume qui respire, cadenas qui tremble (refusé) ou qui saute (licence achetée), tampon qui tombe.</summary>
+        private void AnimateLicences(float time)
+        {
+            for (int i = 0; i < _mists.Count; i++)
+            {
+                _mists[i].rectTransform.anchoredPosition = _markers[i].anchoredPosition + new Vector2(Mathf.Sin(time * 0.5f + i * 1.7f) * 10f, Mathf.Cos(time * 0.4f + i) * 4f);
+            }
+
+            if (_refuseTimer >= 0f)
+            {
+                _refuseTimer += Time.unscaledDeltaTime;
+                if (_refuseTimer > 0.4f) _refuseTimer = -1f;
+            }
+
+            for (int i = 0; i < _locks.Count; i++)
+            {
+                float shake = i == _selected && _refuseTimer >= 0f ? Mathf.Sin(_refuseTimer * 48f) * 16f * (1f - _refuseTimer / 0.4f) : 0f;
+                Vector2 fall = Vector2.zero;
+                float alpha = 1f;
+                if (i == _bought && _stampTimer >= 0f)
+                {
+                    float t = Mathf.Clamp01(_stampTimer / 0.8f);
+                    fall = new Vector2(t * 26f, t * 26f - t * t * 92f);
+                    shake = -70f * t;
+                    alpha = 1f - Mathf.Clamp01((t - 0.6f) / 0.4f);
+                }
+
+                _locks[i].rectTransform.anchoredPosition = _markers[i].anchoredPosition + new Vector2(0f, 3f) + fall;
+                _locks[i].rectTransform.localRotation = Quaternion.Euler(0f, 0f, shake);
+                _locks[i].color = new Color(1f, 1f, 1f, alpha);
+            }
+
+            _stampCard.gameObject.SetActive(_stampTimer >= 0f);
+            if (_stampTimer < 0f)
+            {
+                return;
+            }
+
+            _stampTimer += Time.unscaledDeltaTime;
+            float drop = Mathf.Clamp01(_stampTimer / 0.28f);
+            float bump = drop < 1f ? 0f : Mathf.Exp(-(_stampTimer - 0.28f) * 14f) * 0.08f;
+            _stampImage.rectTransform.localScale = Vector3.one * (Mathf.Lerp(3f, 1f, drop * drop) - bump);
+            _stampImage.color = new Color(1f, 1f, 1f, drop);
+            float leave = Mathf.Clamp01((_stampTimer - (StampSeconds - 0.3f)) / 0.3f);
+            _stampCard.localScale = Vector3.one * (Mathf.Clamp01(_stampTimer / 0.12f) * (1f - leave));
+            if (_stampTimer >= StampSeconds)
+            {
+                _stampTimer = -1f;
+                _bought = -1;
+                _stampCard.gameObject.SetActive(false);
+                Refresh();
+            }
         }
 
         /// <summary>
@@ -412,6 +533,85 @@ namespace FishAndChill.UI
             }
 
             _rarities.text = line.ToString();
+            RefreshLicences(chosen);
+        }
+
+        /// <summary>Les cadenas de la carte, et la fiche d'une zone fermée : son prix, ou ce qu'il manque au voilier.</summary>
+        private void RefreshLicences(FishingZone chosen)
+        {
+            Voyage voyage = Voyage.Instance;
+            _shadowRow.gameObject.SetActive(false);
+            const string Move = "Gauche / Droite : choisir la destination   •   ";
+            _hint.text = Move + "Espace : partir   •   Échap : fermer";
+            if (voyage == null)
+            {
+                foreach (Image image in _locks) image.enabled = false;
+                foreach (Image image in _mists) image.enabled = false;
+                return;
+            }
+
+            IReadOnlyList<ZoneTravel.Destination> destinations = _travel.Destinations;
+            for (int i = 0; i < _locks.Count; i++)
+            {
+                FishingZone zone = destinations[i].Zone;
+                bool licensed = voyage.Licensed(zone);
+                bool near = voyage.InReach(zone);
+                _locks[i].enabled = !licensed || i == _bought;
+                _locks[i].sprite = near ? voyage.Plan.OpenLock : voyage.Plan.FarLock;
+                _mists[i].enabled = !licensed && !near;
+                _mists[i].sprite = voyage.Plan.Mist;
+                if (i != _selected) _markerLabels[i].color = licensed ? Ink : Muted;
+            }
+
+            if (voyage.Licensed(chosen))
+            {
+                return;
+            }
+
+            int coins = _fishing != null && _fishing.Progress != null ? _fishing.Progress.Wallet.Coins : 0;
+            if (voyage.InReach(chosen))
+            {
+                int price = voyage.PriceOf(chosen);
+                _species.text = $"Licence : {price} pièces";
+                _barFill.anchorMax = new Vector2(price > 0 ? Mathf.Clamp01(coins / (float)price) : 1f, 1f);
+                _rarities.text = coins >= price ? $"<color=#75D67F>Tu as {coins} pièces.</color>" : $"<color=#FF9D7A>Il te manque {price - coins} pièces.</color>";
+                _hint.text = Move + (coins >= price ? "Espace : acheter la licence   •   " : string.Empty) + "Échap : fermer";
+                ShowShadows(chosen);
+                return;
+            }
+
+            int next = voyage.Chapter + 1;
+            VoyagePlan.Stage stage = voyage.Plan.At(voyage.Plan.ChapterOf(chosen.Id));
+            _species.text = "Trop loin pour ton voilier";
+            _hint.text = Move + "Échap : fermer";
+            if (voyage.Plan.ChapterOf(chosen.Id) > next)
+            {
+                _barFill.anchorMax = new Vector2(0f, 1f);
+                _rarities.text = $"Il lui faudra {stage.Repair}.\nD'abord, il lui faut {voyage.Plan.At(next).Repair}.";
+                return;
+            }
+
+            _barFill.anchorMax = new Vector2(stage.Species > 0 ? Mathf.Clamp01(voyage.Species / (float)stage.Species) : 1f, 1f);
+            bool beaten = voyage.Plan.LegendBeaten(next, voyage.BeatenZones);
+            _rarities.text = $"Il lui faut {stage.Repair} :\nEspèces à l'aquarium : {Mathf.Min(voyage.Species, stage.Species)} / {stage.Species}\n"
+                + (beaten ? "<color=#75D67F>Une légende vaincue : fait</color>" : $"Une légende vaincue ({voyage.Plan.ZoneNames(voyage.Chapter, "ou")})");
+        }
+
+        /// <summary>Quelques poissons de la zone, en ombres, pour donner envie : du plus rare au plus courant.</summary>
+        private void ShowShadows(FishingZone zone)
+        {
+            var species = new List<FishSpecies>();
+            foreach (FishingZone.SpeciesEntry entry in zone.Species)
+            {
+                if (entry.Species != null && entry.Species.Sprite != null) species.Add(entry.Species);
+            }
+
+            species.Sort((a, b) => a.Rarity != b.Rarity ? b.Rarity.CompareTo(a.Rarity) : string.CompareOrdinal(a.Id, b.Id));
+            _shadowRow.gameObject.SetActive(species.Count >= ShadowCount);
+            for (int i = 0; i < ShadowCount && species.Count >= ShadowCount; i++)
+            {
+                _shadows[i].sprite = species[i * (species.Count - 1) / (ShadowCount - 1)].Sprite;
+            }
         }
 
         private static Vector2 MarkerPosition(FishingZone zone)
@@ -671,6 +871,23 @@ namespace FishAndChill.UI
                 _markerLabels.Add(label);
             }
 
+            // Zones fermées : la brume sous le cadenas.
+            foreach (RectTransform marker in _markers)
+            {
+                Image mist = UiFactory.Plain(_mapArea, "Brume", Color.white);
+                mist.raycastTarget = false;
+                UiFactory.Center(mist.rectTransform, marker.anchoredPosition, new Vector2(160f, 80f));
+                _mists.Add(mist);
+            }
+
+            foreach (RectTransform marker in _markers)
+            {
+                Image padlock = UiFactory.Plain(_mapArea, "Cadenas", Color.white);
+                padlock.raycastTarget = false;
+                UiFactory.Center(padlock.rectTransform, marker.anchoredPosition, new Vector2(36f, 42f));
+                _locks.Add(padlock);
+            }
+
             // Le bateau du joueur.
             Image boat = UiFactory.Plain(_mapArea, "Bateau", Color.white);
             boat.sprite = MakeSprite(16, 14, BoatPixel);
@@ -717,9 +934,34 @@ namespace FishAndChill.UI
             _rarities.horizontalOverflow = HorizontalWrapMode.Overflow;
             UiFactory.Center(_rarities.rectTransform, new Vector2(380f, -300f), new Vector2(380f, 70f));
 
-            Text hint = UiFactory.Label(panel, "Aide", 22, TextAnchor.MiddleCenter, Muted);
-            UiFactory.Center(hint.rectTransform, new Vector2(0f, -395f), new Vector2(1100f, 32f));
-            hint.text = "Gauche / Droite : choisir la destination   •   Espace : partir   •   Échap : fermer";
+            _hint = UiFactory.Label(panel, "Aide", 22, TextAnchor.MiddleCenter, Muted);
+            UiFactory.Center(_hint.rectTransform, new Vector2(0f, -395f), new Vector2(1100f, 32f));
+
+            // Les poissons de la zone en ombres, sous le prix de la licence.
+            var row = new GameObject("Poissons en ombre", typeof(RectTransform));
+            _shadowRow = row.GetComponent<RectTransform>();
+            _shadowRow.SetParent(panel, false);
+            UiFactory.Center(_shadowRow, new Vector2(380f, -328f), new Vector2(380f, 56f));
+            for (int i = 0; i < ShadowCount; i++)
+            {
+                Image box = UiFactory.Plain(_shadowRow, "Case", new Color(0.04f, 0.06f, 0.10f));
+                UiFactory.Center(box.rectTransform, new Vector2((i - (ShadowCount - 1) * 0.5f) * 77f, 0f), new Vector2(72f, 54f));
+                _shadows[i] = UiFactory.Plain(box.rectTransform, "Ombre", new Color(0.02f, 0.03f, 0.05f));
+                _shadows[i].preserveAspect = true;
+                UiFactory.Stretch(_shadows[i].rectTransform, 5f);
+                box.color = new Color(0.22f, 0.32f, 0.44f);
+            }
+
+            // Le tampon qui tombe sur une page du carnet.
+            Image card = UiFactory.Plain(panel, "Page du carnet", new Color(0.42f, 0.28f, 0.14f));
+            _stampCard = card.rectTransform;
+            UiFactory.Center(_stampCard, new Vector2(0f, 105f), new Vector2(330f, 330f));
+            Image paper = UiFactory.Plain(_stampCard, "Papier", new Color(0.94f, 0.89f, 0.77f));
+            UiFactory.Stretch(paper.rectTransform, 8f);
+            _stampImage = UiFactory.Plain(_stampCard, "Tampon", Color.white);
+            UiFactory.Center(_stampImage.rectTransform, Vector2.zero, new Vector2(288f, 288f));
+            _stampImage.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 8f);
+            _stampCard.gameObject.SetActive(false);
 
             // Fondu au noir du voyage, puis grand bandeau avec le nom de la zone.
             _fade = UiFactory.Plain(root, "Fondu", new Color(0f, 0f, 0f, 0f));

@@ -19,6 +19,9 @@ namespace FishAndChill.Editor
     /// </summary>
     public static class LegendSetup
     {
+        /// <summary>Tuna ouvre le deuxième chapitre : ses fragments tombent plus souvent, pour que le premier dure environ une heure.</summary>
+        private const float FirstLegendChance = 0.08f;
+
         private const string Folder = "Assets/_Project/Data/Legendes";
         private const string ArtFolder = "Assets/_Project/Art/Legendes";
 
@@ -51,7 +54,7 @@ namespace FishAndChill.Editor
 
             LegendFish tuna = LoadOrCreate(path);
             tuna.Configure("tuna", "Tuna", species, zone, 420f, "Idole de corail", CoralIdolArt.Fragments,
-                FragmentRules.DefaultChance, idol, fragments, centers, silhouette, new[]
+                FirstLegendChance, idol, fragments, centers, silhouette, new[]
                 {
                     "La couronne de l'idole, des branches de corail rouge. Elle est étrangement tiède dans ta main.",
                     "Une moitié du grand oeil bleu. Un éclair est gravé à côté ; il te picote le bout des doigts.",
