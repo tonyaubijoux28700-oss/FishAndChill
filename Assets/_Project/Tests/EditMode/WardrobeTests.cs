@@ -1,5 +1,4 @@
 using System;
-using FishAndChill.Collection;
 using FishAndChill.Player;
 using NUnit.Framework;
 using UnityEngine;
@@ -9,17 +8,18 @@ namespace FishAndChill.Tests
     public class WardrobeTests
     {
         [Test]
-        public void Buying_SpendsOnce_AndKeepsTheOutfit()
+        public void Duplicates_BecomeTickets_TradedForAnOutfit()
         {
-            var wallet = new Wallet();
-            wallet.Add(500);
             var wardrobe = new Wardrobe();
-            Assert.IsFalse(wardrobe.TryBuy(Outfit.Shark, 2000, wallet));
-            Assert.AreEqual(500, wallet.Coins);
-            Assert.IsTrue(wardrobe.TryBuy(Outfit.Raincoat, 300, wallet));
-            Assert.IsFalse(wardrobe.TryBuy(Outfit.Raincoat, 300, wallet));
-            Assert.AreEqual(200, wallet.Coins);
-            Assert.IsTrue(wardrobe.Owns(Outfit.Raincoat));
+            Assert.IsTrue(wardrobe.Receive(Outfit.Raincoat));
+            Assert.IsFalse(wardrobe.Receive(Outfit.Raincoat));
+            Assert.IsFalse(wardrobe.TryTrade(Outfit.Winter, 2));
+            Assert.IsFalse(wardrobe.Receive(Outfit.Raincoat));
+            Assert.IsFalse(wardrobe.TryTrade(Outfit.Raincoat, 2));
+            Assert.AreEqual(2, wardrobe.Tickets);
+            Assert.IsTrue(wardrobe.TryTrade(Outfit.Winter, 2));
+            Assert.AreEqual(0, wardrobe.Tickets);
+            Assert.IsTrue(wardrobe.Owns(Outfit.Winter));
             Assert.IsTrue(wardrobe.Owns(Outfit.None));
         }
 
@@ -27,9 +27,11 @@ namespace FishAndChill.Tests
         public void Load_IgnoresUnknownNames_AndRestoresTheRest()
         {
             var wardrobe = new Wardrobe();
-            wardrobe.Load(new[] { "Pirate", "Licorne", "Pirate", "99" });
+            wardrobe.Load(new[] { "Pirate", "Licorne", "Pirate", "99" }, 3);
             CollectionAssert.AreEqual(new[] { "Pirate" }, wardrobe.Capture());
-            wardrobe.Load(null);
+            Assert.AreEqual(3, wardrobe.Tickets);
+            wardrobe.Load(null, -1);
+            Assert.AreEqual(0, wardrobe.Tickets);
             Assert.AreEqual(0, wardrobe.Owned.Count);
         }
 

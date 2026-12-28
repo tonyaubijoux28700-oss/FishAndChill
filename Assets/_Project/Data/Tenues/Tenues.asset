@@ -15,49 +15,89 @@ MonoBehaviour:
   _entries:
   - _outfit: 1
     _name: "Cir\xE9 jaune"
-    _price: 300
+    _rarity: 0
     _description: "Long cir\xE9, bottes et suro\xEEt : m\xEAme l'orage n'y peut rien."
   - _outfit: 2
     _name: "Pull de No\xEBl"
-    _price: 300
+    _rarity: 0
     _description: "Gros pull \xE0 frise, \xE9charpe et bonnet \xE0 pompon, tricot\xE9s maison."
   - _outfit: 3
     _name: Explorateur
-    _price: 400
+    _rarity: 0
     _description: "Chapeau de cuir, foulard rouge et sac \xE0 dos, pr\xEAt pour la jungle."
+  - _outfit: 13
+    _name: "F\xEAte de Mahana"
+    _rarity: 0
+    _description: "Par\xE9o rouge, collier et couronne de fleurs fra\xEEches. La tenue de l'\xEEle Mahana."
+  - _outfit: 14
+    _name: Montagnard
+    _rarity: 0
+    _description: "Gilet vert, culotte de velours et feutre \xE0 plume. La tenue du lac d'Annecy."
   - _outfit: 4
     _name: Yukata
-    _price: 500
+    _rarity: 1
     _description: "Coton indigo sem\xE9 de vaguelettes, large ceinture et chapeau de paille."
   - _outfit: 5
     _name: Plongeur
-    _price: 600
+    _rarity: 1
     _description: "Combinaison, masque relev\xE9, bouteille et palmes. Pour rester au sec."
+  - _outfit: 17
+    _name: Tortue verte
+    _rarity: 1
+    _description: "La maison sur le dos, sans se presser. La tenue de la Grande Barri\xE8re."
+  - _outfit: 18
+    _name: Raie manta
+    _rarity: 1
+    _description: Deux grandes ailes pour planer entre les atolls. La tenue des Maldives.
+  - _outfit: 19
+    _name: Squelette
+    _rarity: 1
+    _description: "Tous les os sont \xE0 leur place, promis. La tenue de la C\xF4te des Squelettes."
   - _outfit: 6
     _name: Capitaine
-    _price: 800
+    _rarity: 2
     _description: "Boutons dor\xE9s, \xE9paulettes et casquette blanche : \xE0 vos ordres !"
   - _outfit: 7
     _name: Smoking
-    _price: 1000
+    _rarity: 2
     _description: "Noeud papillon et haut-de-forme, pour les grandes soir\xE9es \xE0 l'aquarium."
+  - _outfit: 15
+    _name: Ara
+    _rarity: 2
+    _description: Bec crochu, plumes vives et longue queue bleue. La tenue du fleuve Amazone.
+  - _outfit: 20
+    _name: Viking
+    _rarity: 2
+    _description: "Col de fourrure, cape bleue et casque \xE0 cornes. La tenue des fjords de Norv\xE8ge."
   - _outfit: 8
     _name: Pirate
-    _price: 1200
+    _rarity: 3
     _description: "Manteau galonn\xE9 d'or, tricorne et bandeau sur l'oeil."
   - _outfit: 9
     _name: Poisson-clown
-    _price: 1200
+    _rarity: 3
     _description: "Trois bandes blanches et des nageoires. An\xE9mone non fournie."
   - _outfit: 10
     _name: Homard
-    _price: 1500
+    _rarity: 3
     _description: "De vraies grosses pinces, et des antennes qui d\xE9passent."
+  - _outfit: 16
+    _name: "Samoura\xEF"
+    _rarity: 3
+    _description: "Armure laqu\xE9e et casque au croissant d'or. La tenue de la baie d'Izu."
+  - _outfit: 22
+    _name: Ours polaire
+    _rarity: 3
+    _description: "Chaud, doux, et de bonne humeur apr\xE8s manger. La tenue de la banquise."
   - _outfit: 11
     _name: Requin
-    _price: 2000
+    _rarity: 4
     _description: Une capuche pleine de dents et un aileron dans le dos.
   - _outfit: 12
     _name: Scaphandrier
-    _price: 3000
+    _rarity: 4
     _description: "Casque de cuivre \xE0 hublots et semelles de plomb : la pi\xE8ce rare."
+  - _outfit: 21
+    _name: Dragon de jade
+    _rarity: 4
+    _description: "\xC9cailles de jade, bois dor\xE9s et crini\xE8re de feu. La tenue de la baie d'Ha Long."

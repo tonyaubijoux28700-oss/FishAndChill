@@ -80,6 +80,7 @@ namespace FishAndChill.Save
         public List<string> Pets = new List<string>();
         public string EquippedPet;
         public List<string> Outfits = new List<string>();
+        public int OutfitTickets;
 
         /// <summary>L'épuisette a-t-elle été achetée ?</summary>
         public bool HasNet;

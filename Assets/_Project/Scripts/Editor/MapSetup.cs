@@ -3469,7 +3469,7 @@ namespace FishAndChill.Editor
         }
 
         /// <summary>La boutique de vêtements : façade animée sur l'île, pièce hors de l'île avec la couturière derrière son comptoir.</summary>
-        private static ClothesShopBuilding BuildClothesShop(Vector3 position, Vector2 interiorOrigin, WorldMap map, PlayerMovement player, CameraFollow follow)
+        internal static ClothesShopBuilding BuildClothesShop(Vector3 position, Vector2 interiorOrigin, WorldMap map, PlayerMovement player, CameraFollow follow)
         {
             const string folder = "Assets/_Project/Art/Buildings";
             int ppu = VolumeCanvas.PixelsPerUnit;
@@ -3501,6 +3501,10 @@ namespace FishAndChill.Editor
             keeper.transform.position = shop.KeeperSpot;
             Animate(keeper, 10, ClothesShopArt.KeeperFrames, ClothesShopArt.KeeperFrameTime,
                 f => PixelArt.Save($"Assets/_Project/Art/Characters/Couturiere_{f}.png", ClothesShopArt.Keeper(f), TileArt.Size, CharacterArt.Pivot));
+            GameObject machine = EnsureObject("Machine à capsules", room.transform);
+            machine.transform.position = shop.MachineSpot;
+            Animate(machine, 10, CapsuleMachineArt.SmallFrames, 0.5f,
+                f => PixelArt.Save($"{folder}/Vetements_Machine_{f}.png", CapsuleMachineArt.Small(f), ppu, new Vector2(0.5f, 1f / CapsuleMachineArt.SmallHeight)));
             return shop;
         }
 

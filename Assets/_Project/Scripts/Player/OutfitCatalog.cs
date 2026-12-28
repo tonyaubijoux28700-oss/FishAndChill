@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FishAndChill.Player
 {
-    /// <summary>Les tenues à vendre dans la boutique de vêtements, dans l'ordre de la liste.</summary>
+    /// <summary>Les tenues de la machine à capsules (boutique de vêtements), avec leur rareté, dans l'ordre de la liste.</summary>
     public sealed class OutfitCatalog : ScriptableObject
     {
         [Serializable]
@@ -12,20 +12,20 @@ namespace FishAndChill.Player
         {
             [SerializeField] private Outfit _outfit;
             [SerializeField] private string _name;
-            [SerializeField, Min(0)] private int _price;
+            [SerializeField] private Collection.Rarity _rarity;
             [SerializeField, TextArea] private string _description;
 
-            public Entry(Outfit outfit, string name, int price, string description)
+            public Entry(Outfit outfit, string name, Collection.Rarity rarity, string description)
             {
                 _outfit = outfit;
                 _name = name;
-                _price = price;
+                _rarity = rarity;
                 _description = description;
             }
 
             public Outfit Outfit => _outfit;
             public string Name => _name;
-            public int Price => _price;
+            public Collection.Rarity Rarity => _rarity;
             public string Description => _description;
         }
 

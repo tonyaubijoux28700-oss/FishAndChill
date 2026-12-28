@@ -36,7 +36,7 @@ namespace FishAndChill.Collection
         /// <summary>Animaux de compagnie achetés, et celui qui accompagne le joueur.</summary>
         public PetCollection Pets { get; private set; }
 
-        /// <summary>Les tenues achetées à la boutique de vêtements.</summary>
+        /// <summary>Les tenues et les tickets de la boutique de vêtements.</summary>
         public Player.Wardrobe Wardrobe { get; private set; }
 
         public PetCatalog PetCatalog => _petCatalog;

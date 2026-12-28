@@ -27,12 +27,28 @@ namespace FishAndChill.Player
                 case Outfit.Lobster: return Rgb(0.88f, 0.22f, 0.16f);
                 case Outfit.Tuxedo: return Rgb(0.17f, 0.16f, 0.21f);
                 case Outfit.Winter: return Rgb(0.80f, 0.20f, 0.20f);
+                case Outfit.Islander: return Rgb(0.16f, 0.70f, 0.72f);
+                case Outfit.Mountaineer: return Snow;
+                case Outfit.Macaw: return Rgb(0.90f, 0.16f, 0.16f);
+                case Outfit.Samurai: return Rgb(0.74f, 0.13f, 0.16f);
+                case Outfit.Turtle: return Rgb(0.46f, 0.74f, 0.36f);
+                case Outfit.Manta: return Rgb(0.20f, 0.25f, 0.40f);
+                case Outfit.Skeleton: return Rgb(0.17f, 0.16f, 0.22f);
+                case Outfit.Viking: return Rgb(0.56f, 0.40f, 0.26f);
+                case Outfit.Dragon: return Rgb(0.12f, 0.62f, 0.48f);
+                case Outfit.PolarBear: return Rgb(0.95f, 0.96f, 0.99f);
                 default: return Rgb(1f, 0.52f, 0.12f);   // poisson-clown
             }
         }
 
         private static void DrawOutfit(Canvas c, Outfit outfit, bool side, bool back)
         {
+            if (outfit >= Outfit.Islander)
+            {
+                DrawZoneOutfit(c, outfit, side, back);
+                return;
+            }
+
             Color main = ShirtOf(outfit), dark = Color.Lerp(main, Color.black, 0.28f), light = Color.Lerp(main, Color.white, 0.35f);
             bool front = !side && !back;
             int x0 = side ? 5 : 4, x1 = side ? 10 : 11;

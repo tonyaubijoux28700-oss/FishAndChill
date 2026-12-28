@@ -309,6 +309,7 @@ namespace FishAndChill.Save
             data.Pets = new List<string>(_progress.Pets.Owned);
             data.EquippedPet = _progress.Pets.Equipped;
             data.Outfits = _progress.Wardrobe.Capture();
+            data.OutfitTickets = _progress.Wardrobe.Tickets;
             data.HasNet = _progress.HasNet;
             data.PearlsFound = new List<string>(_progress.Pearls.Found);
             data.PearlsThreaded = new List<string>(_progress.Pearls.Threaded);
@@ -497,7 +498,7 @@ namespace FishAndChill.Save
 
             Villagers.VillagerRequests.Load(data.VillagerRequests);
             _progress.Pets.Load(data.Pets, data.EquippedPet);
-            _progress.Wardrobe.Load(data.Outfits);
+            _progress.Wardrobe.Load(data.Outfits, data.OutfitTickets);
             _progress.RestoreNet(data.HasNet);
             _progress.Pearls.Restore(data.PearlsFound, data.PearlsThreaded);
             _progress.Critters.Restore(data.CrittersStudied, data.CritterZones, data.CritterJar);

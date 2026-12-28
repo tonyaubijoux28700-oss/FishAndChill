@@ -53,6 +53,7 @@ namespace FishAndChill.Sound
         private PlayerAnimator _animator;
         private TidePoolGame _tidePool;
         private CardShopMenu _cardShop;
+        private CapsuleMenu _capsules;
         private DialogueBox _dialogue;
         private FossilDigGame _dig;
         private AquariumBuilding _aquarium;
@@ -118,6 +119,7 @@ namespace FishAndChill.Sound
             _music = NewSource(_bank != null ? _bank.Music : null, false);
             _tidePool = FindAnyObjectByType<TidePoolGame>(FindObjectsInactive.Include);
             _cardShop = FindAnyObjectByType<CardShopMenu>(FindObjectsInactive.Include);
+            _capsules = FindAnyObjectByType<CapsuleMenu>(FindObjectsInactive.Include);
             _dialogue = FindAnyObjectByType<DialogueBox>(FindObjectsInactive.Include);
             _dig = FindAnyObjectByType<FossilDigGame>(FindObjectsInactive.Include);
             _aquarium = FindAnyObjectByType<AquariumBuilding>(FindObjectsInactive.Include);
@@ -149,6 +151,13 @@ namespace FishAndChill.Sound
             {
                 _tidePool.Scooped += OnScoop;
                 _tidePool.CritterBagged += OnBagged;
+            }
+
+            if (_capsules != null)
+            {
+                _capsules.Dropped += OnCardsDealt;
+                _capsules.Opened += OnPackTorn;
+                _capsules.Revealed += OnOutfit;
             }
 
             if (_cardShop != null)
@@ -196,6 +205,13 @@ namespace FishAndChill.Sound
             {
                 _tidePool.Scooped -= OnScoop;
                 _tidePool.CritterBagged -= OnBagged;
+            }
+
+            if (_capsules != null)
+            {
+                _capsules.Dropped -= OnCardsDealt;
+                _capsules.Opened -= OnPackTorn;
+                _capsules.Revealed -= OnOutfit;
             }
 
             if (_cardShop != null)
@@ -285,6 +301,8 @@ namespace FishAndChill.Sound
         private void OnBagged() => Play(SoundId.NetBag);
 
         private void OnPackTorn() => Play(SoundId.PackOpen);
+
+        private void OnOutfit(bool great) => Play(great ? SoundId.RareCatch : SoundId.Catch);
 
         private void OnCardsDealt() => Play(SoundId.CardDeal);
 

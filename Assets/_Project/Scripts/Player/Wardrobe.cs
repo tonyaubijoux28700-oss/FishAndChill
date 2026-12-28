@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
-using FishAndChill.Collection;
 
 namespace FishAndChill.Player
 {
     /// <summary>
-    /// La garde-robe du joueur (logique pure, testée) : les tenues achetées, gardées pour toujours. Celle qu'il porte est dans
+    /// La garde-robe du joueur (logique pure, testée) : les tenues sorties de la machine à capsules, gardées pour toujours. Celle qu'il porte est dans
     /// son apparence (<see cref="CharacterLook.Outfit"/>). Aucune tenue ne donne de bonus.
     /// </summary>
     public sealed class Wardrobe
@@ -19,18 +18,33 @@ namespace FishAndChill.Player
         /// <summary>Ses propres habits sont toujours à lui.</summary>
         public bool Owns(Outfit outfit) => outfit == Outfit.None || _owned.Contains(outfit);
 
-        /// <summary>Achète une tenue ; faux si elle est déjà à lui ou s'il manque des pièces (rien n'est alors dépensé).</summary>
-        public bool TryBuy(Outfit outfit, int price, Wallet wallet)
+        /// <summary>Tickets gagnés avec les doublons.</summary>
+        public int Tickets { get; private set; }
+
+        /// <summary>Une tenue sort de la machine : vrai si elle est nouvelle, faux si c'est un doublon (elle devient un ticket).</summary>
+        public bool Receive(Outfit outfit)
         {
-            if (Owns(outfit) || wallet == null || !wallet.TrySpend(price)) return false;
+            bool isNew = !Owns(outfit);
+            if (isNew) _owned.Add(outfit);
+            else Tickets++;
+            Changed?.Invoke();
+            return isNew;
+        }
+
+        /// <summary>Échange des tickets contre une tenue ; faux si elle est déjà à lui ou s'il manque des tickets.</summary>
+        public bool TryTrade(Outfit outfit, int tickets)
+        {
+            if (Owns(outfit) || Tickets < tickets) return false;
+            Tickets -= tickets;
             _owned.Add(outfit);
             Changed?.Invoke();
             return true;
         }
 
         /// <summary>Recharge depuis la sauvegarde (noms des tenues ; un nom inconnu est ignoré).</summary>
-        public void Load(IEnumerable<string> names)
+        public void Load(IEnumerable<string> names, int tickets)
         {
+            Tickets = Math.Max(0, tickets);
             _owned.Clear();
             if (names != null)
             {

@@ -71,16 +71,13 @@ namespace FishAndChill.Editor
             Mannequin(cv, 74f, 200f, C(0.68f, 0.14f, 0.18f), 1);
             SewingTable(cv);
 
-            // Plante, carton à chapeaux et rouleaux posés dans un panier.
+            // Plante (la machine à capsules est posée à sa droite, dans son propre sprite) et rouleaux dans un panier.
             RoomKit.PottedPlant(cv, 28f, 240f, 16f, Teal, 3);
-            cv.Piece(Box(64, 222, 94, 240), Honey, 4f, (x, y, c) => x % 8 < 2 ? White : c);
-            cv.Piece(Box(61, 217, 97, 224), Rose, 3f);
-            cv.Piece(Union(Ellipse(75f, 215f, 5f, 2.6f), Ellipse(84f, 215f, 5f, 2.6f)), White, 2f);
             foreach ((float rx, Color color) in new[] { (318f, Teal), (326f, Rose), (333f, Honey) }) cv.Piece(Capsule(rx, 212f, rx + (rx - 326f) * 0.5f, 240f, 3.4f), color, 3f, (x, y, c) => (x + y) % 6 == 0 ? Darker(c, 0.86f) : c);
             cv.Piece((x, y) => y > 228 && y < 246 && Mathf.Abs(x - 326f) < 15f - (y - 228f) * 0.15f, Wood, 3f, (x, y, c) => (x + y * 2) % 6 < 2 ? Darker(c, 0.8f) : c);
 
             // Une pelote de laine oubliée par terre.
-            cv.Piece(Ellipse(152f, 229f, 5.6f, 5.4f), Rose, 4f, (x, y, c) => (x + y * 2) % 5 == 0 ? Darker(c, 0.76f) : (x * 2 - y + 400) % 7 == 0 ? Darker(c, 1.16f) : c);
+            cv.Piece(Ellipse(152f, 233f, 5.6f, 5.4f), Rose, 4f, (x, y, c) => (x + y * 2) % 5 == 0 ? Darker(c, 0.76f) : (x * 2 - y + 400) % 7 == 0 ? Darker(c, 1.16f) : c);
             cv.Piece(Union(Capsule(156f, 233f, 170f, 236f, 0.6f), Capsule(170f, 236f, 180f, 232f, 0.6f)), Rose, 0.6f);
 
             return cv.Finish(C(0.18f, 0.12f, 0.18f), 0.4f);

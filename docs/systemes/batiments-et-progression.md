@@ -485,17 +485,23 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   `Editor/ClothesShopFacadeArt`, intérieur `Editor/ClothesShopArt`, style en volume) : au bord de la rue du port, entre l'animalerie
   et l'allée centrale (`MapSetup.clothesCell`), icône sur la minicarte. Façade animée (4 images : linge, enseigne, lavande). Intérieur
   11×8 au-dessus de celui du magasin de cartes : portant, étagère à chapeaux, casier de tissus, miroir, cabine, deux mannequins,
-  table à couture ; calque animé « Animation - Atelier » (rideau, machine à coudre) ; couturière animée (`ClothesShopArt.Keeper`,
+  table à couture, machine à capsules (sprite à part, ampoules animées) ; calque animé « Animation - Atelier » (rideau, machine à coudre) ; couturière animée (`ClothesShopArt.Keeper`,
   voix `Talk.Dressmaker`). Pas d'animal dans la pièce (choix du propriétaire).
-  - **Tenues** (`Player/Outfit`, 12, **purement cosmétiques, aucun bonus**) : noms, prix (300 à 3000) et descriptions dans
-    `Data/Tenues/Tenues.asset` (`OutfitCatalog`, écrit par `Editor/OutfitSetup`). Dessinées par-dessus le pêcheur
+  - **Tenues** (`Player/Outfit`, 22, **purement cosmétiques, aucun bonus**) : noms, raretés et descriptions dans
+    `Data/Tenues/Tenues.asset` (`OutfitCatalog`, écrit par `Editor/OutfitSetup`). Dix d'entre elles représentent une zone
+    (`CharacterPainter.ZoneOutfits.cs`). Dessinées par-dessus le pêcheur
     (`CharacterPainter.Outfits.cs`) dans toutes les poses ; visage, peau et cheveux restent ceux du joueur, son chapeau et son haut
-    sont cachés. Nouvelle tenue = une valeur à la fin de l'énumération, sa couleur dans `ShirtOf`, son dessin dans `DrawOutfit`,
-    sa ligne dans `OutfitSetup`.
-  - **Menu** (`UI/ClothesShopMenu`) : la liste (« Mes habits » puis les tenues) et la cabine, où le pêcheur marche et tourne dans la
-    tenue choisie avant l'achat. Une tenue achetée est enfilée aussitôt et gardée pour toujours ; on se change gratuitement ici.
-  - **Sauvegarde** : tenues achetées dans `PlayerProgress.Wardrobe` (`Player/Wardrobe`, `SaveData.Outfits`, par nom), tenue portée
-    dans `CharacterLook.Outfit` (`SaveManager.Wear`).
+    sont cachés. **Nouvelle zone : prévoir sa tenue.** Nouvelle tenue = une valeur à la fin de l'énumération, sa couleur dans
+    `ShirtOf`, son dessin, sa ligne dans `OutfitSetup`.
+  - **Machine à capsules** (`UI/CapsuleMenu`, règles pures `Player/CapsuleMachine`, dessins `Editor/CapsuleMachineArt`) : seule façon
+    d'obtenir les tenues, en pièces du jeu. 1000 pièces le lancer (voulu cher) ; chances affichées : commune 38 %, peu commune 28 %,
+    rare 18 %, épique 11 %, légendaire 5 %. Un doublon devient un ticket. La tenue est acquise et enregistrée dès la pièce mise ;
+    l'animation se passe avec la même touche. En moyenne 44 lancers pour les 22 tenues, tickets compris. Bruitages déjà dans
+    le jeu (cartes, prise rare), branchés dans `SoundDirector`.
+  - **Couturière** (`UI/ClothesShopMenu`) : se changer gratuitement (« Mes habits » puis les tenues, essayées dans la cabine) et
+    échanger ses tickets contre la tenue de son choix (2, 3, 4, 6 ou 8 selon la rareté).
+  - **Sauvegarde** : tenues et tickets dans `PlayerProgress.Wardrobe` (`Player/Wardrobe`, `SaveData.Outfits` par nom,
+    `OutfitTickets`), tenue portée dans `CharacterLook.Outfit` (`SaveManager.Wear`).
 - **Magasin de cartes** (`World/CardShopBuilding`, objet « Magasin de cartes », dessins `Editor/CardShopArt`, style en
   volume) : **en haut de l'île**, à droite de la tour de l'aquarium (`MapSetup` : site cherché autour du centre + (10, 19),
   après les maisons d'habitants, à 8 cases des autres bâtiments et jamais dans la colonne de la tour, qui monte à 20

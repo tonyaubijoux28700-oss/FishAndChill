@@ -22,6 +22,11 @@ namespace FishAndChill.World
         public static readonly Rect Mannequins = new Rect(0.5f, 1.7f, 2.3f, 0.6f);
         public static readonly Rect SewingTable = new Rect(8.1f, 1.0f, 2.4f, 0.9f);
 
+        /// <summary>Pied de la machine à capsules.</summary>
+        public static readonly Rect Machine = new Rect(2.65f, 0.45f, 1.45f, 0.6f);
+
+        public Vector2 MachineSpot => InteriorOrigin + new Vector2(Machine.center.x, Machine.yMin);
+
         public Vector2 CounterSpot => InteriorOrigin + new Vector2(Counter.center.x, Counter.yMin);
 
         /// <summary>La couturière, juste derrière le comptoir.</summary>
@@ -29,7 +34,7 @@ namespace FishAndChill.World
 
         protected override void SetupInterior(WorldMap map)
         {
-            foreach (Rect item in new[] { Counter, Rack, Cabin, Mannequins, SewingTable })
+            foreach (Rect item in new[] { Counter, Rack, Cabin, Mannequins, SewingTable, Machine })
             {
                 map.AddObstacle(new Rect(InteriorOrigin + item.position, item.size));
             }

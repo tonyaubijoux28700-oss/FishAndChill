@@ -11,8 +11,8 @@ namespace FishAndChill.UI
 {
     /// <summary>
     /// La boutique de vêtements : devant le comptoir, « E : parler à la couturière » ouvre une fenêtre avec, à gauche, « Mes habits »
-    /// et les tenues (vignette, nom, prix, « À toi » ou « Sur toi ») ; à droite, la cabine d'essayage : le pêcheur du joueur
-    /// marche sur place dans la tenue choisie, avant même de l'acheter. Mêmes touches que l'animalerie (<see cref="PetShopMenu"/>).
+    /// et les tenues (vignette, nom, tickets demandés, « À toi » ou « Sur toi ») ; à droite, la cabine d'essayage : le pêcheur du joueur
+    /// marche sur place dans la tenue choisie, avant même de l'avoir. Mêmes touches que l'animalerie (<see cref="PetShopMenu"/>).
     /// </summary>
     public sealed class ClothesShopMenu : MonoBehaviour
     {
@@ -147,7 +147,7 @@ namespace FishAndChill.UI
             _window.SetActive(true);
             if (_player != null) _player.Locked = true;
             Busy = true;
-            Say("« Bonjour ! Choisis, essaie, et ne regarde le prix qu'après. »", Muted);
+            Say("« Bonjour ! Tu veux te changer ? La cabine est libre. »", Muted);
             Refresh();
         }
 
@@ -176,7 +176,7 @@ namespace FishAndChill.UI
             return 0;
         }
 
-        /// <summary>Achète la tenue choisie (il l'enfile aussitôt), ou enfile une tenue déjà à lui.</summary>
+        /// <summary>Échange des tickets contre la tenue choisie (il l'enfile aussitôt), ou enfile une tenue déjà à lui.</summary>
         public void Choose()
         {
             OutfitCatalog.Entry entry = EntryAt(_selected);
@@ -188,12 +188,12 @@ namespace FishAndChill.UI
                 _save.Wear(outfit);
                 Say(entry == null ? "« Tes habits à toi, propres et repassés. »" : "« Hop, dans la cabine ! Parfait. »", Good);
             }
-            else if (wardrobe.TryBuy(outfit, entry.Price, _progress.Wallet))
+            else if (wardrobe.TryTrade(outfit, CapsuleMachine.TicketCost(entry.Rarity)))
             {
                 _save.Wear(outfit);
-                Say("« Cousu main ! Garde-la sur toi, elle est à toi pour toujours. »", Good);
+                Say("« Tes tickets, et voilà la tenue ! Elle est à toi pour toujours. »", Good);
             }
-            else Say($"« Il te manque {entry.Price - _progress.Wallet.Coins} pièces, je te la mets de côté. »", Bad);
+            else Say("« Celle-là, il faut la chance à la machine, ou des tickets ! »", Bad);
 
             Refresh();
         }
@@ -210,7 +210,7 @@ namespace FishAndChill.UI
 
         /// <summary>
         /// Souris : survol d'une ligne ou du bouton mis en valeur, clic sur une ligne pour la choisir, sur le bouton pour
-        /// acheter ou enfiler, molette pour passer d'une tenue à l'autre, clic à côté de la fenêtre pour sortir.
+        /// enfiler ou échanger, molette pour passer d'une tenue à l'autre, clic à côté de la fenêtre pour sortir.
         /// Renvoie faux si le menu vient d'être fermé ou si le clic a déjà servi.
         /// </summary>
         private bool HandleMouse()
@@ -287,8 +287,8 @@ namespace FishAndChill.UI
             int count = Count;
             if (_rows.Count != count) BuildRows(count);
             Wardrobe wardrobe = _progress.Wardrobe;
-            int coins = _progress.Wallet.Coins;
-            _coins.text = $"Tes pièces : {coins}";
+            int tickets = wardrobe.Tickets;
+            _coins.text = $"Tes tickets : {tickets}";
 
             LayoutRows(count);
             for (int i = 0; i < count; i++)
@@ -302,13 +302,13 @@ namespace FishAndChill.UI
                 row.Name.text = entry == null ? "Mes habits" : entry.Name;
                 if (OutfitAt(i) == Worn) SetText(row.Price, "Sur toi", Good);
                 else if (wardrobe.Owns(OutfitAt(i))) SetText(row.Price, "À toi", Color.white);
-                else SetText(row.Price, $"{entry.Price} pièces", coins >= entry.Price ? Gold : Bad);
+                else SetText(row.Price, $"{CapsuleMachine.TicketCost(entry.Rarity)} tickets", tickets >= CapsuleMachine.TicketCost(entry.Rarity) ? Gold : Muted);
             }
 
-            RefreshDetail(wardrobe, coins);
+            RefreshDetail(wardrobe, tickets);
         }
 
-        private void RefreshDetail(Wardrobe wardrobe, int coins)
+        private void RefreshDetail(Wardrobe wardrobe, int tickets)
         {
             OutfitCatalog.Entry entry = EntryAt(_selected);
             Outfit outfit = OutfitAt(_selected);
@@ -327,16 +327,12 @@ namespace FishAndChill.UI
                 Badge("À toi", Color.white);
                 _buttonText.text = entry == null ? "Remettre mes habits" : "Enfiler cette tenue";
             }
-            else if (coins >= entry.Price)
-            {
-                Badge("À vendre", Gold);
-                _buttonText.text = $"Acheter : {entry.Price} pièces";
-            }
             else
             {
-                Badge("Trop cher", Bad);
-                _buttonText.text = $"Il te manque {entry.Price - coins} pièces";
-                active = false;
+                int cost = CapsuleMachine.TicketCost(entry.Rarity);
+                Badge(CapsuleMachine.Name(entry.Rarity), entry.Rarity.DisplayColor());
+                active = tickets >= cost;
+                _buttonText.text = active ? $"Échanger {cost} tickets" : $"Il te manque {cost - tickets} {(cost - tickets > 1 ? "tickets" : "ticket")}";
             }
 
             if (entry == null && outfit == Worn) _buttonText.text = "Tu les portes en ce moment";
@@ -431,7 +427,7 @@ namespace FishAndChill.UI
             _windowRect = window.rectTransform;
             UiFactory.Center(_windowRect, Vector2.zero, new Vector2(1820f, 960f));
             UiFactory.TitlePlaque(_windowRect, _skin, "Le Fil à l'eau", 30, new Vector2(0f, 480f), new Vector2(420f, 64f), out _);
-            _coins = UiFactory.TitlePlaque(_windowRect, _skin, "Tes pièces : 0", 28, new Vector2(680f, 400f), new Vector2(340f, 60f), out _);
+            _coins = UiFactory.TitlePlaque(_windowRect, _skin, "Tes tickets : 0", 28, new Vector2(680f, 400f), new Vector2(340f, 60f), out _);
             _message = UiFactory.Label(_windowRect, "Message", 24, TextAnchor.MiddleLeft, Muted);
             UiFactory.Center(_message.rectTransform, new Vector2(-250f, 400f), new Vector2(1200f, 40f));
 
@@ -469,11 +465,11 @@ namespace FishAndChill.UI
             _button = button.GetComponent<Image>();
             _note = UiFactory.Label(_windowRect, "Note", 21, TextAnchor.MiddleCenter, Muted);
             _note.horizontalOverflow = HorizontalWrapMode.Wrap;
-            _note.text = "Une tenue change seulement ton look. Achetée une fois, elle est à toi pour toujours : reviens te changer quand tu veux.";
+            _note.text = "Une tenue change seulement ton look. La machine à capsules les distribue ; un doublon te donne un ticket à échanger ici.";
             UiFactory.Center(_note.rectTransform, new Vector2(335f, -325f), new Vector2(950f, 70f));
 
             Text help = UiFactory.Label(_windowRect, "Aide", 22, TextAnchor.MiddleCenter, Muted);
-            help.text = $"Haut / Bas, molette ou souris : choisir   •   {KeyNames.Of(Key.E, "E")}, Espace ou clic : acheter ou enfiler   •   Échap : fermer";
+            help.text = $"Haut / Bas, molette ou souris : choisir   •   {KeyNames.Of(Key.E, "E")}, Espace ou clic : enfiler ou échanger   •   Échap : fermer";
             UiFactory.Center(help.rectTransform, new Vector2(0f, -440f), new Vector2(1600f, 30f));
             _window.SetActive(false);
         }

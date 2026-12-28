@@ -1,3 +1,4 @@
+using FishAndChill.Collection;
 using FishAndChill.Player;
 using UnityEditor;
 using UnityEngine;
@@ -22,26 +23,37 @@ namespace FishAndChill.Editor
 
             catalog.Configure(new[]
             {
-                new OutfitCatalog.Entry(Outfit.Raincoat, "Ciré jaune", 300, "Long ciré, bottes et suroît : même l'orage n'y peut rien."),
-                new OutfitCatalog.Entry(Outfit.Winter, "Pull de Noël", 300, "Gros pull à frise, écharpe et bonnet à pompon, tricotés maison."),
-                new OutfitCatalog.Entry(Outfit.Explorer, "Explorateur", 400, "Chapeau de cuir, foulard rouge et sac à dos, prêt pour la jungle."),
-                new OutfitCatalog.Entry(Outfit.Yukata, "Yukata", 500, "Coton indigo semé de vaguelettes, large ceinture et chapeau de paille."),
-                new OutfitCatalog.Entry(Outfit.Diver, "Plongeur", 600, "Combinaison, masque relevé, bouteille et palmes. Pour rester au sec."),
-                new OutfitCatalog.Entry(Outfit.Captain, "Capitaine", 800, "Boutons dorés, épaulettes et casquette blanche : à vos ordres !"),
-                new OutfitCatalog.Entry(Outfit.Tuxedo, "Smoking", 1000, "Noeud papillon et haut-de-forme, pour les grandes soirées à l'aquarium."),
-                new OutfitCatalog.Entry(Outfit.Pirate, "Pirate", 1200, "Manteau galonné d'or, tricorne et bandeau sur l'oeil."),
-                new OutfitCatalog.Entry(Outfit.Clownfish, "Poisson-clown", 1200, "Trois bandes blanches et des nageoires. Anémone non fournie."),
-                new OutfitCatalog.Entry(Outfit.Lobster, "Homard", 1500, "De vraies grosses pinces, et des antennes qui dépassent."),
-                new OutfitCatalog.Entry(Outfit.Shark, "Requin", 2000, "Une capuche pleine de dents et un aileron dans le dos."),
-                new OutfitCatalog.Entry(Outfit.HardHat, "Scaphandrier", 3000, "Casque de cuivre à hublots et semelles de plomb : la pièce rare."),
+                new OutfitCatalog.Entry(Outfit.Raincoat, "Ciré jaune", Rarity.Common, "Long ciré, bottes et suroît : même l'orage n'y peut rien."),
+                new OutfitCatalog.Entry(Outfit.Winter, "Pull de Noël", Rarity.Common, "Gros pull à frise, écharpe et bonnet à pompon, tricotés maison."),
+                new OutfitCatalog.Entry(Outfit.Explorer, "Explorateur", Rarity.Common, "Chapeau de cuir, foulard rouge et sac à dos, prêt pour la jungle."),
+                new OutfitCatalog.Entry(Outfit.Islander, "Fête de Mahana", Rarity.Common, "Paréo rouge, collier et couronne de fleurs fraîches. La tenue de l'île Mahana."),
+                new OutfitCatalog.Entry(Outfit.Mountaineer, "Montagnard", Rarity.Common, "Gilet vert, culotte de velours et feutre à plume. La tenue du lac d'Annecy."),
+                new OutfitCatalog.Entry(Outfit.Yukata, "Yukata", Rarity.Uncommon, "Coton indigo semé de vaguelettes, large ceinture et chapeau de paille."),
+                new OutfitCatalog.Entry(Outfit.Diver, "Plongeur", Rarity.Uncommon, "Combinaison, masque relevé, bouteille et palmes. Pour rester au sec."),
+                new OutfitCatalog.Entry(Outfit.Turtle, "Tortue verte", Rarity.Uncommon, "La maison sur le dos, sans se presser. La tenue de la Grande Barrière."),
+                new OutfitCatalog.Entry(Outfit.Manta, "Raie manta", Rarity.Uncommon, "Deux grandes ailes pour planer entre les atolls. La tenue des Maldives."),
+                new OutfitCatalog.Entry(Outfit.Skeleton, "Squelette", Rarity.Uncommon, "Tous les os sont à leur place, promis. La tenue de la Côte des Squelettes."),
+                new OutfitCatalog.Entry(Outfit.Captain, "Capitaine", Rarity.Rare, "Boutons dorés, épaulettes et casquette blanche : à vos ordres !"),
+                new OutfitCatalog.Entry(Outfit.Tuxedo, "Smoking", Rarity.Rare, "Noeud papillon et haut-de-forme, pour les grandes soirées à l'aquarium."),
+                new OutfitCatalog.Entry(Outfit.Macaw, "Ara", Rarity.Rare, "Bec crochu, plumes vives et longue queue bleue. La tenue du fleuve Amazone."),
+                new OutfitCatalog.Entry(Outfit.Viking, "Viking", Rarity.Rare, "Col de fourrure, cape bleue et casque à cornes. La tenue des fjords de Norvège."),
+                new OutfitCatalog.Entry(Outfit.Pirate, "Pirate", Rarity.Epic, "Manteau galonné d'or, tricorne et bandeau sur l'oeil."),
+                new OutfitCatalog.Entry(Outfit.Clownfish, "Poisson-clown", Rarity.Epic, "Trois bandes blanches et des nageoires. Anémone non fournie."),
+                new OutfitCatalog.Entry(Outfit.Lobster, "Homard", Rarity.Epic, "De vraies grosses pinces, et des antennes qui dépassent."),
+                new OutfitCatalog.Entry(Outfit.Samurai, "Samouraï", Rarity.Epic, "Armure laquée et casque au croissant d'or. La tenue de la baie d'Izu."),
+                new OutfitCatalog.Entry(Outfit.PolarBear, "Ours polaire", Rarity.Epic, "Chaud, doux, et de bonne humeur après manger. La tenue de la banquise."),
+                new OutfitCatalog.Entry(Outfit.Shark, "Requin", Rarity.Legendary, "Une capuche pleine de dents et un aileron dans le dos."),
+                new OutfitCatalog.Entry(Outfit.HardHat, "Scaphandrier", Rarity.Legendary, "Casque de cuivre à hublots et semelles de plomb : la pièce rare."),
+                new OutfitCatalog.Entry(Outfit.Dragon, "Dragon de jade", Rarity.Legendary, "Écailles de jade, bois dorés et crinière de feu. La tenue de la baie d'Ha Long."),
             });
+
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
             return catalog;
         }
 
-        /// <summary>Pose le menu de la boutique dans la scène.</summary>
-        public static void Place(GameObject partie, PlayerMovement player, Collection.PlayerProgress progress, UI.UiSkin skin)
+        /// <summary>Pose dans la scène le menu de la couturière et l'écran de la machine à capsules.</summary>
+        public static void Place(GameObject partie, PlayerMovement player, PlayerProgress progress, UI.UiSkin skin)
         {
             var menu = partie.GetComponent<UI.ClothesShopMenu>();
             if (menu == null) menu = partie.AddComponent<UI.ClothesShopMenu>();
@@ -49,9 +61,36 @@ namespace FishAndChill.Editor
             so.FindProperty("_skin").objectReferenceValue = skin;
             so.FindProperty("_player").objectReferenceValue = player;
             so.FindProperty("_progress").objectReferenceValue = progress;
-            so.FindProperty("_shop").objectReferenceValue = Object.FindAnyObjectByType<World.ClothesShopBuilding>();
-            so.FindProperty("_catalog").objectReferenceValue = CreateOrUpdate();
+            var shop = Object.FindAnyObjectByType<World.ClothesShopBuilding>();
+            OutfitCatalog catalog = CreateOrUpdate();
+            so.FindProperty("_shop").objectReferenceValue = shop;
+            so.FindProperty("_catalog").objectReferenceValue = catalog;
             so.ApplyModifiedPropertiesWithoutUndo();
+
+            var capsules = partie.GetComponent<UI.CapsuleMenu>();
+            if (capsules == null) capsules = partie.AddComponent<UI.CapsuleMenu>();
+            so = new SerializedObject(capsules);
+            so.FindProperty("_skin").objectReferenceValue = skin;
+            so.FindProperty("_player").objectReferenceValue = player;
+            so.FindProperty("_progress").objectReferenceValue = progress;
+            so.FindProperty("_shop").objectReferenceValue = shop;
+            so.FindProperty("_catalog").objectReferenceValue = catalog;
+            Fill(so, "_idle", 2, i => Art($"Machine_{i}", CapsuleMachineArt.Machine(0, false, i)));
+            Fill(so, "_turning", CapsuleMachineArt.Turns, i => Art($"Machine_Tour_{i}", CapsuleMachineArt.Machine(i, true)));
+            Fill(so, "_capsules", 15, i => Art($"Capsule_{i / 3}_{i % 3}", CapsuleMachineArt.CapsuleArt(i / 3, i % 3)));
+            so.FindProperty("_ticket").objectReferenceValue = Art("Ticket", CapsuleMachineArt.Ticket());
+            so.FindProperty("_rays").objectReferenceValue = Art("Rayons", CapsuleMachineArt.Rays());
+            so.FindProperty("_glow").objectReferenceValue = Art("Halo", CapsuleMachineArt.Glow());
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static Sprite Art(string name, Color[,] pixels) => PixelArt.Save($"Assets/_Project/Art/UI/Capsules/{name}.png", pixels, VolumeCanvas.PixelsPerUnit, Vector2.one * 0.5f);
+
+        private static void Fill(SerializedObject so, string property, int count, System.Func<int, Sprite> art)
+        {
+            SerializedProperty list = so.FindProperty(property);
+            list.arraySize = count;
+            for (int i = 0; i < count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = art(i);
         }
     }
 }
