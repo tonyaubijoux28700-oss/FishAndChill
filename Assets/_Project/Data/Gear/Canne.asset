@@ -44,7 +44,7 @@ MonoBehaviour:
     _illustration: {fileID: 21300000, guid: a11a268c39f49e94c8e2be341d57b128, type: 3}
   - _name: Canne longue
     _price: 160
-    _value: 0.1
+    _value: 0.15
     _value2: 0
     _icon: {fileID: 21300000, guid: a95cd68c73d510d4d82a44cef6380aa8, type: 3}
     _cursorFactor: 1
@@ -52,32 +52,32 @@ MonoBehaviour:
     _castBonus: 3
     _nervousFactor: 1
     _rushFactor: 1
-    _driftFactor: 0.5
+    _driftFactor: 0.3
     _specialty: Lance 3 cases plus loin et retient les fuyants.
     _illustration: {fileID: 21300000, guid: d9369694ab27efb41aad740f8c8c78d1, type: 3}
   - _name: Canne lourde
-    _price: 220
-    _value: 0.05
+    _price: 300
+    _value: 0.2
     _value2: 0
     _icon: {fileID: 21300000, guid: d325255a6ee11324db60df5e191dae94, type: 3}
-    _cursorFactor: 1.1
-    _tensionFactor: 0.4
+    _cursorFactor: 0.95
+    _tensionFactor: 0.35
     _castBonus: 0
     _nervousFactor: 1
     _rushFactor: 1.6
     _driftFactor: 1
-    _specialty: "Pour les gros et les l\xE9gendes : tension tr\xE8s lente, rushs espac\xE9s, curseur plus vif."
+    _specialty: "La meilleure pour les gros et les l\xE9gendes : la ligne casse rarement, m\xEAme apr\xE8s un rat\xE9."
     _illustration: {fileID: 21300000, guid: b84ed6278e670a4458edc570d30f31c4, type: 3}
   - _name: "Canne de comp\xE9tition"
-    _price: 480
-    _value: 0.35
+    _price: 900
+    _value: 0.3
     _value2: 0
     _icon: {fileID: 21300000, guid: b393bd4861381a047b5c91249b2918b0, type: 3}
-    _cursorFactor: 0.85
-    _tensionFactor: 1.35
+    _cursorFactor: 0.9
+    _tensionFactor: 2.2
     _castBonus: 0
     _nervousFactor: 0.8
     _rushFactor: 1
     _driftFactor: 1
-    _specialty: Zone +35 % et curseur lent, mais fragile face aux lourds.
+    _specialty: "La plus pr\xE9cise : zone +30 % et curseur lent. Mais sa ligne casse tr\xE8s vite avec les lourds."
     _illustration: {fileID: 21300000, guid: 100f513d311a93642baaae672e923049, type: 3}

@@ -193,18 +193,18 @@ namespace FishAndChill.Editor
 
             // Climat de chaque zone, d'après le vrai : beau, nuageux, pluie, orage, brouillard. Orage : 12 au moins partout,
             // même là où il est rare en vrai, car ce sont les orages qui dégagent les gisements de fossiles.
-            SetClimate(startPath, new WeatherClimate(50f, 20f, 18f, 12f, 0f));          // tropiques : averses et orages
-            SetClimate(LakeZonePath, new WeatherClimate(28f, 25f, 20f, 12f, 15f));       // lac alpin : brumes du matin
+            SetClimate(startPath, new WeatherClimate(50f, 20f, 18f, 16f, 0f));          // tropiques : averses et orages
+            SetClimate(LakeZonePath, new WeatherClimate(28f, 25f, 20f, 16f, 15f));       // lac alpin : brumes du matin
             SetClimate(AmazonZonePath, new WeatherClimate(20f, 20f, 40f, 15f, 5f));     // forêt pluviale
-            SetClimate(JapanZonePath, new WeatherClimate(28f, 25f, 20f, 12f, 15f));      // côte japonaise : pluie et brume de mer
-            SetClimate(ReefZonePath, new WeatherClimate(53f, 20f, 15f, 12f, 0f));
-            SetClimate(AtollZonePath, new WeatherClimate(53f, 20f, 15f, 12f, 0f));
-            SetClimate(SkeletonZonePath, new WeatherClimate(10f, 28f, 5f, 12f, 45f));  // courant froid de Benguela : brume de mer presque tous les jours
+            SetClimate(JapanZonePath, new WeatherClimate(28f, 25f, 20f, 16f, 15f));      // côte japonaise : pluie et brume de mer
+            SetClimate(ReefZonePath, new WeatherClimate(53f, 20f, 15f, 16f, 0f));
+            SetClimate(AtollZonePath, new WeatherClimate(53f, 20f, 15f, 16f, 0f));
+            SetClimate(SkeletonZonePath, new WeatherClimate(20f, 28f, 5f, 16f, 45f));  // courant froid de Benguela : brume de mer presque tous les jours
             SetGloom(SkeletonZonePath, new Color(0.62f, 0.66f, 0.72f), 0.35f);
-            SetClimate(FjordZonePath, new WeatherClimate(26f, 27f, 25f, 12f, 10f));      // côte norvégienne : pluie fine, ciel changeant
+            SetClimate(FjordZonePath, new WeatherClimate(26f, 27f, 25f, 16f, 14f));      // côte norvégienne : pluie fine, ciel changeant
             SetGloom(FjordZonePath, new Color(0.84f, 0.90f, 1f), 0.05f);                // lumière froide et bleutée
-            SetClimate(HaLongZonePath, new WeatherClimate(33f, 25f, 20f, 12f, 10f));     // golfe du Tonkin : brumes l'hiver, orages l'été
-            SetClimate(IceZonePath, new WeatherClimate(35f, 33f, 10f, 12f, 10f));          // Arctique : ciel bas, chutes de neige, brouillard givrant
+            SetClimate(HaLongZonePath, new WeatherClimate(33f, 25f, 20f, 16f, 14f));     // golfe du Tonkin : brumes l'hiver, orages l'été
+            SetClimate(IceZonePath, new WeatherClimate(35f, 33f, 10f, 16f, 18f));          // Arctique : ciel bas, chutes de neige, brouillard givrant
             SetGloom(IceZonePath, new Color(0.86f, 0.92f, 1f), 0.08f);                  // lumière froide et bleutée
             return startPath;
         }

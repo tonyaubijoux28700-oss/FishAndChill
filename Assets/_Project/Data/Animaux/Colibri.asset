@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: colibri
   _displayName: Colibri
   _kind: 14
-  _price: 400
+  _price: 600
   _bonusText: "Vif comme l'\xE9clair : le jour, les poissons rares mordent bien plus."
   _biteWaitFactor: 1
   _rareMultiplier: 1

@@ -171,7 +171,7 @@ namespace FishAndChill.Fishing
             Misses++;
             if (UsesTension)
             {
-                AddTension(TensionMissPenalty);
+                AddTension(TensionMissPenalty * Mathf.Sqrt(_tensionRate));   // une canne solide encaisse aussi les ratés, une fragile non
             }
 
             if (Status == QteStatus.InProgress && Misses > MaxMisses)

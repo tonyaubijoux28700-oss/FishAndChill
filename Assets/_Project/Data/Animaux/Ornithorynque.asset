@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: ornithorynque
   _displayName: Ornithorynque
   _kind: 19
-  _price: 500
+  _price: 1000
   _bonusText: 'Sent les poissons sous l''eau : ils mordent bien plus vite.'
   _biteWaitFactor: 0.75
   _rareMultiplier: 1

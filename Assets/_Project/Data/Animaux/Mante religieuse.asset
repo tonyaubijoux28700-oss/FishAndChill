@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: mante
   _displayName: Mante religieuse
   _kind: 11
-  _price: 400
+  _price: 600
   _bonusText: "Pr\xE9cise comme une chasseuse : zone de r\xE9ussite du combat bien plus large."
   _biteWaitFactor: 1
   _rareMultiplier: 1

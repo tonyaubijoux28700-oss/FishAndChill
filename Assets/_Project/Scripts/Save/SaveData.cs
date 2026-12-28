@@ -44,6 +44,9 @@ namespace FishAndChill.Save
         /// <summary>Cannes et hameçons achetés (Level = numéro de l'objet), en plus de ceux du départ.</summary>
         public List<GearLevel> GearOwned = new List<GearLevel>();
         public List<Catches> CatchLog = new List<Catches>();
+
+        /// <summary>Lancers où une espèce jamais pêchée aurait pu mordre (voir <c>SearchPatience</c>).</summary>
+        public List<Catches> Searched = new List<Catches>();
         public int TotalCatches;
 
         /// <summary>Zone où se trouve le joueur (identifiant de la FishingZone) ; vide = zone de départ.</summary>

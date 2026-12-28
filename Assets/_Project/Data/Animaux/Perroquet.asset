@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: perroquet
   _displayName: Perroquet
   _kind: 2
-  _price: 450
+  _price: 800
   _bonusText: "Rep\xE8re les poissons rares : un peu plus de chances d'en attraper."
   _biteWaitFactor: 1
   _rareMultiplier: 1.35
@@ -25,6 +25,14 @@ MonoBehaviour:
   _sellFactor: 1
   _sizeBias: 1
   _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
   _down:
   - {fileID: 21300000, guid: 47c19abcdd8af534790594275494e9f1, type: 3}
   - {fileID: 21300000, guid: 09432873b60ca3d459ee6bfb703c8fcb, type: 3}
@@ -41,3 +49,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bc3def392b07c2248aeb89163ac5af40, type: 3}
   - {fileID: 21300000, guid: 5f118b9ef339ce34db9427263a25ea12, type: 3}
   _flies: 1
+  _moveText: 
+  _skins: []

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: axolotl
   _displayName: Axolotl
   _kind: 18
-  _price: 600
+  _price: 1500
   _bonusText: "Porte-bonheur des collectionneurs : les esp\xE8ces jamais p\xEAch\xE9es mordent plus souvent."
   _biteWaitFactor: 1
   _rareMultiplier: 1

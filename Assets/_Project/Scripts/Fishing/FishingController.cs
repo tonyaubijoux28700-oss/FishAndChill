@@ -176,6 +176,9 @@ namespace FishAndChill.Fishing
         public QteChallenge Challenge { get; private set; }
         public CatchLog CatchLog { get; } = new CatchLog();
 
+        /// <summary>Les espèces longtemps cherchées finissent par mordre plus souvent (sauvegardé).</summary>
+        public SearchPatience Patience { get; } = new SearchPatience();
+
         /// <summary>Appelé avant un lancer : s'il renvoie vrai, on ne lance pas (l'épuisette sort face à un coin à bulles).</summary>
         public System.Func<bool> BeforeCast;
 
@@ -474,12 +477,14 @@ namespace FishAndChill.Fishing
             bool starter = bait != null && _progress.BaitCatalog != null && bait == _progress.BaitCatalog.Default;
             bool Fits(FishSpecies s) => (bait != null && bait.Universal) || Gear.LureRules.Allows(s.Rarity, lure, hook, bait != null && bait.LabBait ? null : s.Lures, s.Hooks, starter);
             // Ce qui se ramasse à l'épuisette ne mord jamais à la canne.
+            bool CanBite(FishSpecies s) => s.Method == CatchMethod.Rod && Fits(s) && DayCycleMath.IsActive(s.ActiveTime, hour) && WeatherMath.Allows(s.Weather, weather);
             HookedSpecies = _zone.PickSpecies(_random, species =>
-                species.Method == CatchMethod.Rod && Fits(species) && DayCycleMath.IsActive(species.ActiveTime, hour) && WeatherMath.Allows(species.Weather, weather)
+                CanBite(species)
                     ? gear.RarityMultiplier(species.Rarity)
                         * (bait != null ? bait.Multiplier(species, night) : 1f)
                         * Pets.PetMath.RarityFactor(species.Rarity, petRare)
                         * Pets.PetMath.NewSpeciesFactor(petNew > 1f && NeverCaught(species.Id), petNew)
+                        * (NeverCaught(species.Id) ? Patience.Factor(species.Id) : 1f)
                     : 0f);
             if (HookedSpecies == null)
             {
@@ -499,6 +504,13 @@ namespace FishAndChill.Fishing
                 FishSpecies common = _zone.PickSpecies(_random, s => s.Method == CatchMethod.Rod && s.Rarity == Rarity.Common && s.BodyShape == BodyShape.Fish ? 1f : 0f)
                     ?? _zone.PickSpecies(_random, s => s.Method == CatchMethod.Rod && s.Rarity == Rarity.Common ? 1f : 0f);
                 if (common != null) HookedSpecies = common;
+            }
+
+            // Les espèces jamais pêchées qui auraient pu mordre et ne l'ont pas fait : leur tour finit par venir.
+            foreach (var entry in _zone.Species)
+            {
+                FishSpecies s = entry.Species;
+                if (s != null && s != HookedSpecies && CanBite(s) && NeverCaught(s.Id)) Patience.Miss(s.Id);
             }
 
             Vector2 range = HookedSpecies.SizeRangeCm;
@@ -827,6 +839,7 @@ namespace FishAndChill.Fishing
             var fish = new CaughtFish(species, HookedSizeCm);
             LastBeatenRecord = CatchLog.WouldBeRecord(species.Id, HookedSizeCm) ? CatchLog.BestSizeOf(species.Id) : 0f;
             bool isNew = NeverCaught(species.Id);   // la toute première prise, quoi que devienne le poisson ensuite
+            Patience.Found(species.Id);
             CatchLog.Register(species.Id, HookedSizeCm);
             LastMissingFromAquarium = IsMissingFromAquarium(species.Id);
             string header = $"{species.CommonName} ({species.Rarity.DisplayName()}) — {HookedSizeCm:0} cm";

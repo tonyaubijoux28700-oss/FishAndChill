@@ -80,10 +80,10 @@ MonoBehaviour:
   _mapPosition: {x: 0.54, y: 0.32}
   _region: Namibie
   _climate:
-    _clear: 10
+    _clear: 20
     _cloudy: 28
     _rain: 5
-    _storm: 12
+    _storm: 16
     _fog: 45
   _ambient: {r: 0.62, g: 0.66, b: 0.72, a: 1}
   _minimumFog: 0.35

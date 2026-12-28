@@ -11,6 +11,21 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void Heavy_StrongRod_AbsorbsMissesBetter_ThanAFragileOne()
+        {
+            float TensionAfterMiss(float rate)
+            {
+                var c = new QteChallenge(new QteDifficulty(1f, 0.1f, 3, 5), new System.Random(7), FightStyle.Heavy, rate);
+                c.Gauge.MoveZone(c.Gauge.Position < 0.5f ? 0.9f : 0.1f);
+                Assert.That(c.Press(), Is.EqualTo(QtePressResult.Miss));
+                return c.Tension;
+            }
+
+            Assert.That(TensionAfterMiss(0.35f), Is.LessThan(TensionAfterMiss(1f)));
+            Assert.That(TensionAfterMiss(2.2f), Is.GreaterThan(TensionAfterMiss(1f)));
+        }
+
+        [Test]
         public void Calm_KeepsTheZoneStill()
         {
             QteChallenge challenge = Create(FightStyle.Calm);

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: manchot
   _displayName: Manchot
   _kind: 3
-  _price: 450
+  _price: 800
   _bonusText: "Le marchand t'ach\xE8te tes poissons 20 % plus cher."
   _biteWaitFactor: 1
   _rareMultiplier: 1
@@ -25,6 +25,14 @@ MonoBehaviour:
   _sellFactor: 1.2
   _sizeBias: 1
   _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
   _down:
   - {fileID: 21300000, guid: 726cf08bed7889c43bb03e0b104f50a5, type: 3}
   - {fileID: 21300000, guid: 101ed2029648e6849ac8fd4b19a578f4, type: 3}
@@ -41,3 +49,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0310192a692551844926f21642aafc10, type: 3}
   - {fileID: 21300000, guid: 5f3b9f8bdfa61aa4bbeb46f9b3799521, type: 3}
   _flies: 0
+  _moveText: 
+  _skins: []

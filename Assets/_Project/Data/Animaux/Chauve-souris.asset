@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: chauvesouris
   _displayName: Chauve-souris
   _kind: 7
-  _price: 400
+  _price: 600
   _bonusText: 'Voit dans le noir : la nuit, les poissons rares mordent deux fois plus.'
   _biteWaitFactor: 1
   _rareMultiplier: 1
@@ -29,6 +29,10 @@ MonoBehaviour:
   _nightRareMultiplier: 2
   _surpriseFactor: 1
   _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
   _down:
   - {fileID: 21300000, guid: 493b85bd3aba64242804f7744e0069bf, type: 3}
   - {fileID: 21300000, guid: ff333cb043513ea43960caf73a7ada4c, type: 3}
@@ -45,3 +49,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 81017e79c4805f443b742af760363d39, type: 3}
   - {fileID: 21300000, guid: 63d3d5c7969e55242bef969fc33e8edf, type: 3}
   _flies: 1
+  _moveText: 
+  _skins: []

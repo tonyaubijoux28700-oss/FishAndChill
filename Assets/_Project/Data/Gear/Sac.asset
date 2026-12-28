@@ -56,7 +56,7 @@ MonoBehaviour:
     _specialty: 
     _illustration: {fileID: 0}
   - _name: "Grande glaci\xE8re"
-    _price: 480
+    _price: 600
     _value: 6
     _value2: 0
     _icon: {fileID: 21300000, guid: bc399a75ca39eb8408578485bfb99163, type: 3}
@@ -69,7 +69,7 @@ MonoBehaviour:
     _specialty: 
     _illustration: {fileID: 0}
   - _name: Malle du capitaine
-    _price: 900
+    _price: 1800
     _value: 8
     _value2: 0
     _icon: {fileID: 21300000, guid: 3ae5b6696d367b240a86b24dc75dc917, type: 3}

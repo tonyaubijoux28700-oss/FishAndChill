@@ -98,9 +98,9 @@
   et `GearArt.Rod` : même courbe pour toutes, mais poignée, moulinet, anneaux et épaisseur différents) : bambou (perche à
   nœuds sans moulinet, plioir en bois ; discrète : touches 20 % plus rapides via `Value2`, ajouté à celui de l'appât
   dans `GearEffects`), légère (brin blanc très fin, petit moulinet ; nerveux ×0,35, zone +20 %, mais tension ×1,5), longue
-  (surfcasting, trois brins emmanchés, gros moulinet ; +3 cases, fuyants ×0,5), lourde (pêche au gros, cardan, anneaux à
-  rouleaux, moulinet doré dessus ; tension ×0,4, rushs ×1,6 plus espacés, curseur ×1,1 : la canne des gros et des légendes),
-  compétition (carbone, garnitures dorées, moulinet casting ; zone +35 %, curseur ×0,85, mais tension ×1,35). La **canne en
+  (surfcasting, trois brins emmanchés, gros moulinet ; +3 cases, zone +15 %, fuyants ×0,3), lourde (pêche au gros, cardan, anneaux à
+  rouleaux, moulinet doré dessus ; 300 p. ; zone +20 %, tension ×0,35, rushs ×1,6 plus espacés, curseur ×0,95 : la meilleure pour les gros et les légendes),
+  compétition (carbone, garnitures dorées, moulinet casting ; 900 p. ; zone +30 %, curseur ×0,9, mais tension ×2,2 : la meilleure partout sauf sur les lourds). La **canne en
   main** pendant la pêche (`FishingPrototypeView.RodLooks`) prend les couleurs, l'épaisseur et la longueur de celle équipée. Hameçons : voir « Trois hameçons » plus bas. Possédés dans `GearLoadout` (`Owns`/`Own`/`Equip`/`Cycle`), achat par
   `GearShop.TryBuyItem` / `PlayerProgress.BuyGearItem` (testés), sauvegardés dans `SaveData.GearOwned` (ancienne
   sauvegarde : tout ce qui était sous le niveau atteint est gardé). Marchand : onglets Vendre / Cannes / Hameçons /
@@ -429,7 +429,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   `DogBed` / `Aquarium` / `Sacks`. Icône sur la minimap.
   **Animaux de compagnie** (`Scripts/Pets`, données `PetDefinition` / `PetCatalog` dans `Data/Animaux/`, images
   `Editor/PetArt` dans `Art/Animaux/` : 3 directions × 3 images, la gauche en miroir ; générés et posés par
-  `Editor/PetSetup`) : **chat** roux tigré (300 pièces, les poissons mordent un peu plus vite : attente × 0,85),
+  `Editor/PetSetup`) : **prix à jour dans `PetSetup`** (les 400 et plus relevés le 28 décembre 2026 : 600 à 1500 ; les prix cités ici sont les anciens). **chat** roux tigré (300 pièces, les poissons mordent un peu plus vite : attente × 0,85),
   **bouledogue** français fauve (300 pièces, trouve parfois 5 à 15 pièces en marchant : une chance sur 75 par seconde
   de marche, bulle avec une pièce `BubbleArt.Coin`), **perroquet** vert qui vole à hauteur d'épaule (450 pièces, rares
   et plus × 1,35 ; `PetMath.RarityFactor`), **manchot** qui se dandine (450 pièces, le marchand paie × 1,2 :
@@ -673,7 +673,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   droite **« Mes poissons »** : le **sac ouvert vu de dessus**, rempli de glace pilée (`UI/BagTray`, placement `UI/BagLayout` testé,
   dessins `Editor/OpenBagArt` dans `Art/UI/SacOuvert/`), chaque prise couchée sur la glace avec son étiquette en papier (numéro, nom,
   taille, trait de rareté), une empreinte dans la glace pour une place libre. Le sac change d'allure avec son niveau : Sacoche (3 places),
-  Besace (4), Glacière (5), Grande glacière (6), **Malle du capitaine (8, 900 pièces)**. Une icône 32×32 par objet (`GearArt`, `Art/UI/Materiel/`, posée par `GearSetup` via
+  Besace (4), Glacière (5), Grande glacière (6), **Malle du capitaine (8, 1800 pièces)**. Une icône 32×32 par objet (`GearArt`, `Art/UI/Materiel/`, posée par `GearSetup` via
   `GearLevel.WithIcon`). Devant le comptoir, E parle au marchand à la place. Sac plein après une prise : la carte de
   prise passe à gauche (×0,82) et la fenêtre s'ouvre à droite avec le seul sac ouvert, étiquettes qui clignotent (clic ou numéro : relâcher). Pièces en haut à droite.
   **Souris** (`InventoryHud.HandleMouse`, sans EventSystem) : clic sur l'icône pour ouvrir, sur un onglet, à côté de la

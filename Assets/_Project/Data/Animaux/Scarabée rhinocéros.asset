@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: scarabee
   _displayName: "Scarab\xE9e rhinoc\xE9ros"
   _kind: 22
-  _price: 450
+  _price: 800
   _bonusText: 'Costaud : prises plus grosses, et le curseur du combat va un peu moins vite.'
   _biteWaitFactor: 1
   _rareMultiplier: 1

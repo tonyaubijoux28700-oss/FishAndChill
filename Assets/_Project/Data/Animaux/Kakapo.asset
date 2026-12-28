@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: kakapo
   _displayName: Kakapo
   _kind: 21
-  _price: 500
+  _price: 1000
   _bonusText: 'Oiseau de nuit : la nuit, les rares mordent plus ; et les poissons mordent un peu plus vite.'
   _biteWaitFactor: 0.9
   _rareMultiplier: 1

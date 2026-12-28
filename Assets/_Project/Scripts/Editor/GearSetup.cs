@@ -34,9 +34,9 @@ namespace FishAndChill.Editor
             GearLine rod = Line("Canne", GearCategory.Rod, "Canne", rodIcon,
                 RodItem(0, "Canne en bambou", 0, 0f, 0.2f).WithStats("Discrète : les poissons mordent 20 % plus vite."),
                 RodItem(1, "Canne légère", 80, 0.20f).WithStats("Calme vraiment les nerveux, zone +20 %, mais casse vite face aux lourds.", tension: 1.5f, nervous: 0.35f),
-                RodItem(2, "Canne longue", 160, 0.10f).WithStats("Lance 3 cases plus loin et retient les fuyants.", cast: 3f, drift: 0.5f),
-                RodItem(3, "Canne lourde", 220, 0.05f).WithStats("Pour les gros et les légendes : tension très lente, rushs espacés, curseur plus vif.", cursor: 1.1f, tension: 0.4f, rush: 1.6f),
-                RodItem(4, "Canne de compétition", 480, 0.35f).WithStats("Zone +35 % et curseur lent, mais fragile face aux lourds.", cursor: 0.85f, tension: 1.35f, nervous: 0.8f));
+                RodItem(2, "Canne longue", 160, 0.15f).WithStats("Lance 3 cases plus loin et retient les fuyants.", cast: 3f, drift: 0.3f),
+                RodItem(3, "Canne lourde", 300, 0.20f).WithStats("La meilleure pour les gros et les légendes : la ligne casse rarement, même après un raté.", cursor: 0.95f, tension: 0.35f, rush: 1.6f),
+                RodItem(4, "Canne de compétition", 900, 0.30f).WithStats("La plus précise : zone +30 % et curseur lent. Mais sa ligne casse très vite avec les lourds.", cursor: 0.9f, tension: 2.2f, nervous: 0.8f));
 
             // Trois hameçons (dans l'ordre de HookType). Value = ratés tolérés en plus. Les épiques et les légendaires exigent
             // l'hameçon qui leur va ; chacun aide aussi contre son genre de combat (rushs des chasseurs, tension des lourds).
@@ -52,8 +52,8 @@ namespace FishAndChill.Editor
                 new GearLevel("Sacoche", 0, 3f).WithIcon(Item("Sac_0", GearArt.Bag(0))),
                 new GearLevel("Besace", 70, 4f).WithIcon(Item("Sac_1", GearArt.Bag(1))),
                 new GearLevel("Glacière", 200, 5f).WithIcon(Item("Sac_2", GearArt.Bag(2))),
-                new GearLevel("Grande glacière", 480, 6f).WithIcon(Item("Sac_3", GearArt.Bag(3))),
-                new GearLevel("Malle du capitaine", 900, 8f).WithIcon(Item("Sac_4", GearArt.Bag(4))));
+                new GearLevel("Grande glacière", 600, 6f).WithIcon(Item("Sac_3", GearArt.Bag(3))),
+                new GearLevel("Malle du capitaine", 1800, 8f).WithIcon(Item("Sac_4", GearArt.Bag(4))));
 
             var catalog = LoadOrCreate<GearCatalog>($"{Folder}/CatalogueMateriel.asset");
             // Les appâts ne sont plus du matériel à niveaux : ils ont leur propre catalogue (BaitSetup).

@@ -29,6 +29,10 @@ MonoBehaviour:
   _nightRareMultiplier: 1
   _surpriseFactor: 1
   _baitChancePerSecond: 0.016666668
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
   _down:
   - {fileID: 21300000, guid: 55ca5884c0d602846a1acb2acb71a653, type: 3}
   - {fileID: 21300000, guid: ab665009021f95d4d8f633082334fe0e, type: 3}
@@ -45,3 +49,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 139801d0183dde04f9c1236321f44ff0, type: 3}
   - {fileID: 21300000, guid: 24970f9eaebda7a49b1d90662647d704, type: 3}
   _flies: 0
+  _moveText: 
+  _skins: []

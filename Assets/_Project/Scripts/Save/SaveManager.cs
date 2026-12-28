@@ -282,6 +282,11 @@ namespace FishAndChill.Save
             _dirty = false;
             CatchLog log = _fishing != null ? _fishing.CatchLog : new CatchLog();
             SaveData data = SaveSerializer.Capture(_progress.Bag, _progress.Aquarium, _progress.Wallet, _progress.Gear, log);
+            if (_fishing != null)
+            {
+                foreach (KeyValuePair<string, int> searched in _fishing.Patience.Counts) data.Searched.Add(new SaveData.Catches { Id = searched.Key, Count = searched.Value });
+            }
+
             data.Zone = _travel != null ? _travel.CurrentZoneId : null;
             data.PlaySeconds = _playSeconds;
             data.SavedAtTicks = System.DateTime.Now.Ticks;
@@ -422,6 +427,11 @@ namespace FishAndChill.Save
             CatchLog log = _fishing != null ? _fishing.CatchLog : new CatchLog();
             SaveSerializer.Restore(data, id => _species.TryGetValue(id, out FishSpecies species) ? species : null,
                 _progress.Bag, _progress.Aquarium, _progress.Wallet, _progress.Gear, log);
+            if (_fishing != null && data.Searched != null)
+            {
+                foreach (SaveData.Catches searched in data.Searched) _fishing.Patience.Restore(searched.Id, searched.Count);
+            }
+
             _loading = false;
             Loaded = true;
             SavedZone = data.Zone;

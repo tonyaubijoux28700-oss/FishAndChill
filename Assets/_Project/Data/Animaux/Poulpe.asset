@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: poulpe
   _displayName: Poulpe
   _kind: 15
-  _price: 550
+  _price: 1200
   _bonusText: "Ses huit bras rattrapent parfois un poisson qui s'\xE9chappe (pas quand la ligne casse)."
   _biteWaitFactor: 1
   _rareMultiplier: 1

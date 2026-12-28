@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: scorpion
   _displayName: Scorpion
   _kind: 20
-  _price: 450
+  _price: 800
   _bonusText: 'Fouille le sable : plus de bouteilles et de fragments d''artefact.'
   _biteWaitFactor: 1
   _rareMultiplier: 1

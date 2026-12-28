@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: araignee
   _displayName: "Grosse araign\xE9e"
   _kind: 5
-  _price: 400
+  _price: 600
   _bonusText: "Sa toile t'aide au combat : zone de r\xE9ussite plus large."
   _biteWaitFactor: 1
   _rareMultiplier: 1
@@ -25,6 +25,14 @@ MonoBehaviour:
   _sellFactor: 1
   _sizeBias: 1
   _zoneFactor: 1.2
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
   _down:
   - {fileID: 21300000, guid: b04129cd7093aa3428914115e84a2032, type: 3}
   - {fileID: 21300000, guid: a5430c206a668ff4a9dc1ac684b6661b, type: 3}
@@ -41,3 +49,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: abfc48e7a3e942e459c34c738ec949d9, type: 3}
   - {fileID: 21300000, guid: 55bd41550ac61a84c8091990f0614d4b, type: 3}
   _flies: 0
+  _moveText: 
+  _skins: []

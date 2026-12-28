@@ -37,10 +37,17 @@
 - **Combats par espèce** (`FishSpecies.FightStyle`, `Fishing/Core/FightStyle`, logique dans `QteChallenge`, testée) :
   `Calm` (jauge simple), `Nervous` (curseur entre 0,5 et 1,5× sa vitesse, `TimingGauge.SpeedMultiplier`), `Drifting`
   (la zone glisse, `DriftSpeed`), `Rusher` (la zone saute loin toutes les 1,6-3 s, annoncée 0,45 s avant : zone qui
-  clignote en rouge, puis secousse), `Heavy` (tension +0,12/s, -0,3 par réussite, +0,22 par raté ; pleine = ligne
+  clignote en rouge, puis secousse), `Heavy` (tension +0,12/s, -0,3 par réussite, +0,22 par raté × racine du facteur de tension de la canne ; pleine = ligne
   cassée, `QteFailReason.LineBroke` ; la canne ralentit la tension). Titre de la jauge selon le style (« Il est lourd ! »),
   conseil au début (`FishingController.FightHint`), barre « Tension » entre les pastilles. Styles réglés dans la colonne Combat de la table des espèces d'après le vrai comportement (barracuda, brochet, crustacés : rushs ; carpe, tanche,
   carangue géante, mérou, crabe, tortue : lourds ; truites, banane de mer : fuyants ; petits poissons : nerveux).
+- **Espèces longtemps cherchées** (`Fishing/Core/SearchPatience`, testé, tenu par `FishingController.Patience`, sauvegardé dans
+  `SaveData.Searched`) : chaque lancer où une espèce jamais pêchée aurait pu mordre (leurre, hameçon, heure et temps bons) compte ; après 15,
+  elle mord de plus en plus (+1 fois tous les 8 lancers, jusqu'à ×10). Un poisson qui s'échappe garde son compte. Rien n'est affiché.
+- **Équilibre mesuré le 28 décembre 2026** (parties simulées, joueur qui va toujours au meilleur endroit : un vrai joueur est plus lent) :
+  50 % des 241 espèces à la canne en 2 h 30, 90 % en 7 à 8 h, 100 % en 13 à 17 h (avant : 24 à plus de 30 h). Lourds épiques et
+  légendaires : 72 % de réussite à la canne lourde, 44 % à la canne de compétition. Climats : orages 16 partout (sauf Amazonie 15), brouillard
+  relevé en Banquise, fjords et Ha Long, beau temps 20 sur la Côte des Squelettes (le poisson-lune en a besoin).
 - **Touche rare** (`Fishing/RareBiteEffect`, sur l'objet du `FishingController`) : quand une espèce rare ou mieux mord,
   étincelles de la couleur de la rareté qui jaillissent du bouchon (7 / 14 / 18, deux gerbes pour une légendaire) ;
   épique et légendaire : bandeau en haut (« Quelque chose de gros a mordu ! », « Une prise LÉGENDAIRE a mordu ! »),

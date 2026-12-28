@@ -87,7 +87,7 @@ MonoBehaviour:
     _clear: 28
     _cloudy: 25
     _rain: 20
-    _storm: 12
+    _storm: 16
     _fog: 15
   _ambient: {r: 1, g: 1, b: 1, a: 1}
   _minimumFog: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: toucan
   _displayName: Toucan
   _kind: 8
-  _price: 450
+  _price: 800
   _bonusText: "Rep\xE8re ce qui flotte : plus de bouteilles et de fragments d'artefact."
   _biteWaitFactor: 1
   _rareMultiplier: 1
@@ -29,6 +29,10 @@ MonoBehaviour:
   _nightRareMultiplier: 1
   _surpriseFactor: 1.6
   _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
   _down:
   - {fileID: 21300000, guid: 03c7f9dea1734c9478154f29a81b6527, type: 3}
   - {fileID: 21300000, guid: 12abb767269c8824baa151c885a9d456, type: 3}
@@ -45,3 +49,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 8e975b6c18f163b448dafa77c90cea68, type: 3}
   - {fileID: 21300000, guid: b271247527474d2478f737a3d8d2bab8, type: 3}
   _flies: 1
+  _moveText: 
+  _skins: []

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: crocodile
   _displayName: Crocodile
   _kind: 4
-  _price: 500
+  _price: 1000
   _bonusText: Les poissons que tu attrapes sont souvent plus gros.
   _biteWaitFactor: 1
   _rareMultiplier: 1
@@ -25,6 +25,14 @@ MonoBehaviour:
   _sellFactor: 1
   _sizeBias: 1.8
   _zoneFactor: 1
+  _cursorFactor: 1
+  _nightRareMultiplier: 1
+  _surpriseFactor: 1
+  _baitChancePerSecond: 0
+  _rainRareMultiplier: 1
+  _dayRareMultiplier: 1
+  _newSpeciesMultiplier: 1
+  _escapeSaveChance: 0
   _down:
   - {fileID: 21300000, guid: d680fb3a0451c6c45b722e0a3b9f243f, type: 3}
   - {fileID: 21300000, guid: ca2d568c4a4659c46ab92fa382352cd1, type: 3}
@@ -41,3 +49,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2d68442c8e17cda4dbc67cf0e1bc8d98, type: 3}
   - {fileID: 21300000, guid: 21fbbf6fe3b2b594394077c09dfa4cf2, type: 3}
   _flies: 0
+  _moveText: 
+  _skins: []
