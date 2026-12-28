@@ -5,7 +5,7 @@
 
 - `PlayerProgress` (objet « Partie ») : `Inventory` (sac, 3 places au départ, `UpgradeCapacity` pour plus tard),
   `AquariumCollection` (un exemplaire par espèce), `Wallet` (pièces). Logique pure testée.
-- Triche d'essai : menu **FishAndChill → Triche (test) → +1000 pièces** (raccourci Ctrl + Alt + M, `Editor/CheatMenu`),
+- Triche d'essai : menu **FishAndChill → Triche (test) → +10000 pièces** (raccourci Ctrl + Alt + M, `Editor/CheatMenu`),
   actif seulement en partie en Play mode ; les pièces sont sauvegardées comme de vraies pièces.
 - Chaque prise va dans le sac. Sac plein → état `FishingState.BagFull` : 1/2/3 relâche ce poisson du sac
   (`ChooseReplace`), Espace relâche le nouveau (`ChooseRelease`).
@@ -493,13 +493,19 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
     (`CharacterPainter.Outfits.cs`) dans toutes les poses ; visage, peau et cheveux restent ceux du joueur, son chapeau et son haut
     sont cachés. **Nouvelle zone : prévoir sa tenue.** Nouvelle tenue = une valeur à la fin de l'énumération, sa couleur dans
     `ShirtOf`, son dessin, sa ligne dans `OutfitSetup`.
-  - **Machine à capsules** (`UI/CapsuleMenu`, règles pures `Player/CapsuleMachine`, dessins `Editor/CapsuleMachineArt`) : seule façon
-    d'obtenir les tenues, en pièces du jeu. 1000 pièces le lancer (voulu cher) ; chances affichées : commune 38 %, peu commune 28 %,
-    rare 18 %, épique 11 %, légendaire 5 %. Un doublon devient un ticket. La tenue est acquise et enregistrée dès la pièce mise ;
-    l'animation se passe avec la même touche. En moyenne 44 lancers pour les 22 tenues, tickets compris. Bruitages déjà dans
-    le jeu (cartes, prise rare), branchés dans `SoundDirector`.
-  - **Couturière** (`UI/ClothesShopMenu`) : se changer gratuitement (« Mes habits » puis les tenues, essayées dans la cabine) et
-    échanger ses tickets contre la tenue de son choix (2, 3, 4, 6 ou 8 selon la rareté).
+  - **Machine à capsules** (`UI/CapsuleMenu`, règles pures `Player/CapsuleMachine`, dessins `Editor/CapsuleMachineArt`, décor
+    `DressingRoomArt.Stage`), contre le mur du fond entre le portant et le comptoir : seule façon d'obtenir les tenues, en pièces du
+    jeu. 1000 pièces le lancer (voulu cher) ; chances affichées : commune 38 %, peu commune 28 %, rare 18 %, épique 11 %,
+    légendaire 5 %. Un doublon devient un ticket. En moyenne 44 lancers pour les 22 tenues, tickets compris.
+    Tirage **en plein écran, joué par le joueur** : les pièces volent, il tourne la manivelle (E plusieurs fois, ou maintenu), la capsule
+    roule vers lui et s'ouvre en trois coups, sa couleur montant jusqu'à la vraie rareté ; le pêcheur bondit dans la tenue (R : enfiler).
+    La tenue est acquise et enregistrée dès la pièce mise ; Échap passe l'animation. Bruitages déjà dans le jeu (cartes, prise),
+    branchés dans `SoundDirector`.
+  - **Dressing** (`UI/DressingRoom`, pièce 15×9 `Editor/DressingRoomArt`, à droite de la boutique ; `ClothesShopBuilding.GoToDressing`) :
+    on y entre par le rideau de la cabine (transition `UI/CurtainWipe`). Un socle par tenue, à la couleur de sa rareté, dans l'ordre du
+    catalogue ; ombre avec « ? » tant qu'on ne l'a pas, socle vide quand on la porte. E : enfiler, reposer, ou échanger ses tickets
+    (2, 3, 4, 6 ou 8 selon la rareté). Le grand miroir montre le reflet et rend ses propres habits. **22 places** : pour une tenue de
+    plus, ajouter une place (`DressingSlots`, `DressingSlot`). La couturière n'a plus de menu, elle explique seulement.
   - **Sauvegarde** : tenues et tickets dans `PlayerProgress.Wardrobe` (`Player/Wardrobe`, `SaveData.Outfits` par nom,
     `OutfitTickets`), tenue portée dans `CharacterLook.Outfit` (`SaveManager.Wear`).
 - **Magasin de cartes** (`World/CardShopBuilding`, objet « Magasin de cartes », dessins `Editor/CardShopArt`, style en

@@ -155,6 +155,8 @@ namespace FishAndChill.Sound
 
             if (_capsules != null)
             {
+                _capsules.Turned += OnCardFlipped;
+                _capsules.Tapped += OnCardFlipped;
                 _capsules.Dropped += OnCardsDealt;
                 _capsules.Opened += OnPackTorn;
                 _capsules.Revealed += OnOutfit;
@@ -209,6 +211,8 @@ namespace FishAndChill.Sound
 
             if (_capsules != null)
             {
+                _capsules.Turned -= OnCardFlipped;
+                _capsules.Tapped -= OnCardFlipped;
                 _capsules.Dropped -= OnCardsDealt;
                 _capsules.Opened -= OnPackTorn;
                 _capsules.Revealed -= OnOutfit;

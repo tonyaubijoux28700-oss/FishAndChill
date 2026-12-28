@@ -6,19 +6,19 @@ namespace FishAndChill.Editor
 {
     /// <summary>
     /// Triches d'essai (FishAndChill → Triche (test)), utilisables seulement pendant une partie en Play mode, comme le menu
-    /// des légendes. Ce qu'elles donnent est sauvegardé comme le vrai. Raccourcis : Ctrl + Alt + M (+1000 pièces), Ctrl + Alt + P
+    /// des légendes. Ce qu'elles donnent est sauvegardé comme le vrai. Raccourcis : Ctrl + Alt + M (+10000 pièces), Ctrl + Alt + P
     /// (collier de Chiyo complet).
     /// </summary>
     public static class CheatMenu
     {
         private const string Root = "FishAndChill/Triche (test)/";
-        private const int Coins = 1000;
+        private const int Coins = 10000;
 
         private static FishingController Fishing => Object.FindAnyObjectByType<FishingController>();
 
         private static bool InGame() => EditorApplication.isPlaying && Save.SaveManager.InGame && Fishing != null && Fishing.Progress != null;
 
-        [MenuItem(Root + "+1000 pièces %&m")]
+        [MenuItem(Root + "+10000 pièces %&m")]
         private static void GiveCoins()
         {
             var wallet = Fishing.Progress.Wallet;
@@ -26,7 +26,7 @@ namespace FishAndChill.Editor
             Debug.Log($"[FishAndChill] +{Coins} pièces (total : {wallet.Coins}).");
         }
 
-        [MenuItem(Root + "+1000 pièces %&m", true)]
+        [MenuItem(Root + "+10000 pièces %&m", true)]
         private static bool CanGiveCoins() => InGame() && Fishing.Progress.Wallet != null;
 
         /// <summary>L'épuisette et les 10 perles enfilées sur le collier de Chiyo : la grotte d'Ha Long s'ouvre.</summary>

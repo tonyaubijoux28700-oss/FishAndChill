@@ -67,12 +67,12 @@ namespace FishAndChill.Editor
             foreach ((float bx, float by) in new[] { (166f, 196f), (186f, 196f), (166f, 204f), (186f, 204f) }) cv.Piece(Ellipse(bx, by, 4f, 2.4f), Plum, 1f);
 
             // Mannequins habillés, à gauche ; table à couture, à droite.
-            Mannequin(cv, 34f, 200f, C(0.42f, 0.54f, 0.66f), 0);
-            Mannequin(cv, 74f, 200f, C(0.68f, 0.14f, 0.18f), 1);
+            Mannequin(cv, 32f, 238f, C(0.42f, 0.54f, 0.66f), 0);
+            Mannequin(cv, 70f, 238f, C(0.68f, 0.14f, 0.18f), 1);
             SewingTable(cv);
 
-            // Plante (la machine à capsules est posée à sa droite, dans son propre sprite) et rouleaux dans un panier.
-            RoomKit.PottedPlant(cv, 28f, 240f, 16f, Teal, 3);
+            // Plante (la machine à capsules, contre le mur du fond, a son propre sprite) et rouleaux dans un panier.
+            RoomKit.PottedPlant(cv, 106f, 240f, 16f, Teal, 3);
             foreach ((float rx, Color color) in new[] { (318f, Teal), (326f, Rose), (333f, Honey) }) cv.Piece(Capsule(rx, 212f, rx + (rx - 326f) * 0.5f, 240f, 3.4f), color, 3f, (x, y, c) => (x + y) % 6 == 0 ? Darker(c, 0.86f) : c);
             cv.Piece((x, y) => y > 228 && y < 246 && Mathf.Abs(x - 326f) < 15f - (y - 228f) * 0.15f, Wood, 3f, (x, y, c) => (x + y * 2) % 6 < 2 ? Darker(c, 0.8f) : c);
 
@@ -123,28 +123,26 @@ namespace FishAndChill.Editor
             cv.Piece(Ellipse(95f, 32f, 1.8f, 1.8f), White, 1f);
         }
 
-        /// <summary>Portant : cinq vêtements sur cintres, du ciré au yukata.</summary>
+        /// <summary>Petit portant : trois vêtements sur cintres.</summary>
         private static void Rack(VolumeCanvas cv)
         {
-            cv.Piece(Union(Capsule(16f, 60f, 104f, 60f, 1.3f), Capsule(17f, 60f, 17f, 126f, 1.4f), Capsule(103f, 60f, 103f, 126f, 1.4f),
-                Capsule(12f, 127f, 23f, 127f, 1.6f), Capsule(97f, 127f, 108f, 127f, 1.6f), Capsule(17f, 118f, 103f, 118f, 1f)), Brass, 1.5f);
-            (Color color, int kind)[] items = { (Honey, 0), (C(0.80f, 0.20f, 0.20f), 1), (C(0.22f, 0.30f, 0.62f), 2), (C(1f, 0.52f, 0.12f), 3), (C(0.17f, 0.24f, 0.46f), 4) };
+            cv.Piece(Union(Capsule(12f, 60f, 56f, 60f, 1.3f), Capsule(13f, 60f, 13f, 126f, 1.4f), Capsule(55f, 60f, 55f, 126f, 1.4f),
+                Capsule(9f, 127f, 18f, 127f, 1.6f), Capsule(50f, 127f, 59f, 127f, 1.6f), Capsule(13f, 118f, 55f, 118f, 1f)), Brass, 1.5f);
+            (Color color, int kind)[] items = { (Honey, 0), (C(0.80f, 0.20f, 0.20f), 1), (C(0.22f, 0.30f, 0.62f), 2) };
             for (int i = 0; i < items.Length; i++)
             {
-                float cx = 28f + i * 16f;
+                float cx = 21f + i * 13f;
                 int kind = items[i].kind;
                 cv.Piece(Union(Capsule(cx, 59f, cx, 64f, 0.7f), Capsule(cx, 64f, cx - 6f, 68f, 0.8f), Capsule(cx, 64f, cx + 6f, 68f, 0.8f)), Steel, 0.8f);
-                float bottom = kind == 1 ? 96f : kind == 4 ? 100f : 112f;
-                cv.Piece((x, y) => y > 66 && y < bottom && Mathf.Abs(x - cx) < (y < 70 ? 4f + (y - 66f) * 0.9f : 7.4f), items[i].color, 4f, (x, y, c) =>
+                float bottom = kind == 1 ? 96f : 112f;
+                cv.Piece((x, y) => y > 66 && y < bottom && Mathf.Abs(x - cx) < (y < 70 ? 4f + (y - 66f) * 0.6f : 6f), items[i].color, 4f, (x, y, c) =>
                 {
                     float dx = x - cx;
                     switch (kind)
                     {
                         case 0: return Mathf.Abs(dx) < 0.8f ? Darker(c, 0.75f) : Mathf.Abs(dx + 2f) < 0.8f && y % 8 == 0 ? White : c;
                         case 1: return y > 78 && y < 83 ? ((x + y) % 2 == 0 ? White : c) : c;
-                        case 2: return y > 86 && y < 92 ? C(0.90f, 0.30f, 0.26f) : (x + y * 2) % 9 == 0 ? White : c;
-                        case 3: return y > 76 && y < 82 || y > 94 && y < 100 ? White : y == 76 || y == 82 || y == 94 || y == 100 ? Ink : c;
-                        default: return Mathf.Abs(dx) < 1.6f && y < 76 ? White : Mathf.Abs(Mathf.Abs(dx) - 3f) < 0.8f && y % 7 == 0 ? Brass : c;
+                        default: return y > 86 && y < 92 ? C(0.90f, 0.30f, 0.26f) : (x + y * 2) % 9 == 0 ? White : c;
                     }
                 });
             }

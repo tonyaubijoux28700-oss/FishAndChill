@@ -103,6 +103,21 @@ namespace FishAndChill.Player
             _renderer.sprite = _down[0];
         }
 
+        /// <summary>Ce que montre un miroir en face : la même image, mais de face quand il est de dos (et l'inverse).</summary>
+        public Sprite Reflection
+        {
+            get
+            {
+                for (int i = 0; i < _up.Length; i++)
+                {
+                    if (_renderer.sprite == _up[i]) return _down[i];
+                    if (_renderer.sprite == _down[i]) return _up[i];
+                }
+
+                return _renderer.sprite;
+            }
+        }
+
         /// <summary>Direction d'image la plus proche du regard (l'horizontal l'emporte à égalité).</summary>
         public static SpriteDirection DirectionOf(Vector2 facing)
         {

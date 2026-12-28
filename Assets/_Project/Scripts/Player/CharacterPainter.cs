@@ -45,6 +45,7 @@ namespace FishAndChill.Player
             public int HairStyle, Hat, Top;
             public NpcExtras Extras;
             public Outfit Outfit;
+            public bool Mannequin;
 
             /// <summary>Sous une tenue : pas de chapeau, un haut uni de la couleur de la tenue.</summary>
             private void Undress()
@@ -81,6 +82,13 @@ namespace FishAndChill.Player
 
         /// <summary>Un habitant de face ou de dos : apparence de pêcheur plus ses <paramref name="extras"/>.</summary>
         public static Color[,] Front(CharacterLook look, NpcExtras extras, int frame, bool back) => DrawFront(new Palette(look) { Extras = extras }, frame, back);
+
+        /// <summary>Une tenue exposée sur un mannequin de bois, sans visage ni cheveux (le dressing).</summary>
+        public static Color[,] Mannequin(Outfit outfit)
+        {
+            var wood = new Color(0.88f, 0.74f, 0.56f);
+            return DrawFront(new Palette(new CharacterLook { Outfit = outfit, HairStyle = HairShaved }) { Skin = wood, Hair = wood, HairLight = wood, Mannequin = true }, 0, false);
+        }
 
         /// <summary>Les 3 images de profil, regard vers la droite.</summary>
         public static Color[,] Side(CharacterLook look, int frame) => DrawSide(new Palette(look), frame);
@@ -352,7 +360,7 @@ namespace FishAndChill.Player
             else
             {
                 c.Ellipse(8f, 10.2f, 3.75f, 3.1f, p.Skin, Part.Skin);
-                DrawFace(c, p, idle);
+                if (!p.Mannequin) DrawFace(c, p, idle);
                 if (pose == FishingPose.Cheer)
                 {
                     // Yeux plissés de joie et bouche grande ouverte.

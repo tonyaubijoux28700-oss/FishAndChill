@@ -52,11 +52,11 @@ namespace FishAndChill.Editor
             return catalog;
         }
 
-        /// <summary>Pose dans la scène le menu de la couturière et l'écran de la machine à capsules.</summary>
+        /// <summary>Pose dans la scène le dressing, l'écran de la machine à capsules et le rideau qui passe de l'un à l'autre.</summary>
         public static void Place(GameObject partie, PlayerMovement player, PlayerProgress progress, UI.UiSkin skin)
         {
-            var menu = partie.GetComponent<UI.ClothesShopMenu>();
-            if (menu == null) menu = partie.AddComponent<UI.ClothesShopMenu>();
+            var menu = partie.GetComponent<UI.DressingRoom>();
+            if (menu == null) menu = partie.AddComponent<UI.DressingRoom>();
             var so = new SerializedObject(menu);
             so.FindProperty("_skin").objectReferenceValue = skin;
             so.FindProperty("_player").objectReferenceValue = player;
@@ -65,6 +65,9 @@ namespace FishAndChill.Editor
             OutfitCatalog catalog = CreateOrUpdate();
             so.FindProperty("_shop").objectReferenceValue = shop;
             so.FindProperty("_catalog").objectReferenceValue = catalog;
+            so.FindProperty("_keeper").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Characters/Couturiere_0.png");
+            so.FindProperty("_glow").objectReferenceValue = Art("Halo", CapsuleMachineArt.Glow());
+            so.FindProperty("_mirrorMask").objectReferenceValue = PixelArt.Save("Assets/_Project/Art/Buildings/Dressing_Miroir.png", DressingRoomArt.MirrorMask(), VolumeCanvas.PixelsPerUnit, new Vector2(0.5f, 0f));
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var capsules = partie.GetComponent<UI.CapsuleMenu>();
@@ -78,9 +81,17 @@ namespace FishAndChill.Editor
             Fill(so, "_idle", 2, i => Art($"Machine_{i}", CapsuleMachineArt.Machine(0, false, i)));
             Fill(so, "_turning", CapsuleMachineArt.Turns, i => Art($"Machine_Tour_{i}", CapsuleMachineArt.Machine(i, true)));
             Fill(so, "_capsules", 15, i => Art($"Capsule_{i / 3}_{i % 3}", CapsuleMachineArt.CapsuleArt(i / 3, i % 3)));
+            so.FindProperty("_stage").objectReferenceValue = Art("Decor", DressingRoomArt.Stage());
+            so.FindProperty("_ring").objectReferenceValue = Art("Anneau", CapsuleMachineArt.Ring());
             so.FindProperty("_ticket").objectReferenceValue = Art("Ticket", CapsuleMachineArt.Ticket());
             so.FindProperty("_rays").objectReferenceValue = Art("Rayons", CapsuleMachineArt.Rays());
             so.FindProperty("_glow").objectReferenceValue = Art("Halo", CapsuleMachineArt.Glow());
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            var wipe = partie.GetComponent<UI.CurtainWipe>();
+            if (wipe == null) wipe = partie.AddComponent<UI.CurtainWipe>();
+            so = new SerializedObject(wipe);
+            so.FindProperty("_curtain").objectReferenceValue = Art("Rideau", DressingRoomArt.Curtain());
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

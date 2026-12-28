@@ -1,0 +1,574 @@
+fileFormatVersion: 2
+guid: 9ac0070b49be8bc42b2e819febfa04a5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4619181204310171364
+    second: Dressing_Guirlande_1_0
+  - first:
+      213: 1493709188948153948
+    second: Dressing_Guirlande_1_1
+  - first:
+      213: -5526334051543216779
+    second: Dressing_Guirlande_1_2
+  - first:
+      213: 6769825800055463724
+    second: Dressing_Guirlande_1_3
+  - first:
+      213: -923455871371012450
+    second: Dressing_Guirlande_1_4
+  - first:
+      213: 230323482783213994
+    second: Dressing_Guirlande_1_5
+  - first:
+      213: -5820008971675661623
+    second: Dressing_Guirlande_1_6
+  - first:
+      213: 7902547133524328611
+    second: Dressing_Guirlande_1_7
+  - first:
+      213: 5910984160987293620
+    second: Dressing_Guirlande_1_8
+  - first:
+      213: 2494160957604753910
+    second: Dressing_Guirlande_1_9
+  - first:
+      213: -6042886528575864854
+    second: Dressing_Guirlande_1_10
+  - first:
+      213: 7618290548395778944
+    second: Dressing_Guirlande_1_11
+  - first:
+      213: 5818444438099129886
+    second: Dressing_Guirlande_1_12
+  - first:
+      213: -7813896828920701025
+    second: Dressing_Guirlande_1_13
+  - first:
+      213: -3100556181597861976
+    second: Dressing_Guirlande_1_14
+  - first:
+      213: -1768991288086704015
+    second: Dressing_Guirlande_1_15
+  - first:
+      213: -477283421541693620
+    second: Dressing_Guirlande_1_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c116eeb0b2f55efb0800000000000000
+      internalID: -4619181204310171364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_1
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 263
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c56ddf4e798bab410800000000000000
+      internalID: 1493709188948153948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_2
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d0f9bb5748e43b0800000000000000
+      internalID: -5526334051543216779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_3
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2f949372b043fd50800000000000000
+      internalID: 6769825800055463724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_4
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 263
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e969e2517c93f23f0800000000000000
+      internalID: -923455871371012450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_5
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa969bebcf5423300800000000000000
+      internalID: 230323482783213994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_6
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca8fad0dac2b3fa0800000000000000
+      internalID: -5820008971675661623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_7
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 263
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0cf7a9fbc7bad60800000000000000
+      internalID: 7902547133524328611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_8
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b7ab94d6c8080250800000000000000
+      internalID: 5910984160987293620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_9
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1fda22d2a0d9220800000000000000
+      internalID: 2494160957604753910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_10
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 263
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeffd3608ba532ca0800000000000000
+      internalID: -6042886528575864854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_11
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083a8dce3ea99b960800000000000000
+      internalID: 7618290548395778944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_12
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16fe3693644fb050800000000000000
+      internalID: 5818444438099129886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_13
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 263
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f51a0eb367f8390800000000000000
+      internalID: -7813896828920701025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_14
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7c7bd849c98f4d0800000000000000
+      internalID: -3100556181597861976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_15
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 265
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170d4d6cbc74377e0800000000000000
+      internalID: -1768991288086704015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dressing_Guirlande_1_16
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 263
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4703d1c1495069f0800000000000000
+      internalID: -477283421541693620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dressing_Guirlande_1_0: -4619181204310171364
+      Dressing_Guirlande_1_1: 1493709188948153948
+      Dressing_Guirlande_1_10: -6042886528575864854
+      Dressing_Guirlande_1_11: 7618290548395778944
+      Dressing_Guirlande_1_12: 5818444438099129886
+      Dressing_Guirlande_1_13: -7813896828920701025
+      Dressing_Guirlande_1_14: -3100556181597861976
+      Dressing_Guirlande_1_15: -1768991288086704015
+      Dressing_Guirlande_1_16: -477283421541693620
+      Dressing_Guirlande_1_2: -5526334051543216779
+      Dressing_Guirlande_1_3: 6769825800055463724
+      Dressing_Guirlande_1_4: -923455871371012450
+      Dressing_Guirlande_1_5: 230323482783213994
+      Dressing_Guirlande_1_6: -5820008971675661623
+      Dressing_Guirlande_1_7: 7902547133524328611
+      Dressing_Guirlande_1_8: 5910984160987293620
+      Dressing_Guirlande_1_9: 2494160957604753910
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

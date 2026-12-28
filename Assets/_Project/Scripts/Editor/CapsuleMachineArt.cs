@@ -41,15 +41,15 @@ namespace FishAndChill.Editor
             return cv.Finish(Ink, 0.5f);
         }
 
-        public const int SmallWidth = 48;
-        public const int SmallHeight = 76;
+        public const int SmallWidth = 58;
+        public const int SmallHeight = 90;
         public const int SmallFrames = 8;
 
         /// <summary>Petite machine de la pièce : les ampoules du chapeau clignotent.</summary>
         public static Color[,] Small(int frame)
         {
             var cv = new VolumeCanvas(SmallWidth, SmallHeight);
-            Draw(cv, 0.43f, 0, frame, false);
+            Draw(cv, 0.51f, 0, frame, false);
             return cv.Finish(Ink, 0.5f);
         }
 
@@ -144,6 +144,9 @@ namespace FishAndChill.Editor
 
         /// <summary>Disque blanc, teinté à l'écran.</summary>
         public static Color[,] Glow() => Mask(64, (dx, dy) => dx * dx + dy * dy < 31f * 31f);
+
+        /// <summary>Anneau blanc autour de la manivelle : il se remplit quand on tourne.</summary>
+        public static Color[,] Ring() => Mask(50, (dx, dy) => dx * dx + dy * dy < 24f * 24f && dx * dx + dy * dy > 21.5f * 21.5f);
 
         private static Color[,] Mask(int size, System.Func<float, float, bool> inside)
         {

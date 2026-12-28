@@ -12,20 +12,27 @@ using UnityEngine.UI;
 namespace FishAndChill.UI
 {
     /// <summary>
-    /// L'écran de la machine à capsules (boutique de vêtements) : à gauche la scène du tirage (pièce, manivelle, capsule qui tombe,
-    /// s'ouvre et montre le pêcheur dans la tenue), à droite les chances de chaque rareté, la collection et les tickets.
+    /// Le tirage de la machine à capsules (boutique de vêtements), en plein écran : le pêcheur glisse ses pièces, le joueur tourne la
+    /// manivelle (E plusieurs fois, ou maintenu), la capsule roule vers nous, s'ouvre en trois coups (sa couleur monte jusqu'à la vraie
+    /// rareté) et le pêcheur bondit dans la tenue. Scène dessinée en 480 × 270 (<c>Editor/DressingRoomArt.Stage</c>), agrandie quatre fois.
     /// La tenue est acquise et enregistrée dès la pièce mise : passer ou fermer l'animation ne fait rien perdre.
     /// </summary>
     public sealed class CapsuleMenu : MonoBehaviour
     {
-        private const float Tick = 0.075f;
+        private enum Phase { Wait, Coin, Crank, Fall, Capsule, Open, Show }
 
-        // Étapes du tirage, en pas de Tick.
-        private const float CrankStart = 8f, CrankEnd = 34f, Drop = 36f, Closeup = 62f, Burst = 88f, Settled = 102f;
-        private const float MachineScale = 4f;
+        private const float Scale = 4f;
+        private const float CrankTurns = 16f;
+        private const float CoinTime = 46f, FallTime = 52f, OpenTime = 16f, Settled = 40f;   // en soixantièmes de seconde
+        private const int Taps = 3;
+
+        // Repères de la scène, en pixels depuis le haut à gauche.
+        private const float MachineX = 270f, MachineTop = 64f, FisherX = 186f, Ground = 244f;
 
         private static readonly Color Gold = new Color(1.00f, 0.84f, 0.30f);
         private static readonly Color Muted = new Color(0.66f, 0.72f, 0.78f);
+        private static readonly Color PromptColor = new Color(1f, 0.92f, 0.60f);
+        private static readonly Color Night = new Color(0.06f, 0.03f, 0.10f);
 
         [SerializeField] private UiSkin _skin;
         [SerializeField] private PlayerMovement _player;
@@ -38,31 +45,40 @@ namespace FishAndChill.UI
         [SerializeField] private Sprite _ticket;
         [SerializeField] private Sprite _rays;
         [SerializeField] private Sprite _glow;
+        [SerializeField] private Sprite _ring;
+        [SerializeField] private Sprite _stage;
 
-        /// <summary>La capsule tombe, s'ouvre, et la tenue apparaît (vrai : nouvelle et au moins épique).</summary>
+        /// <summary>Pour les sons : un cran de manivelle, la capsule qui tombe, un coup dessus, son ouverture, la tenue (vrai : nouvelle et au moins épique).</summary>
+        public event Action Turned;
         public event Action Dropped;
+        public event Action Tapped;
         public event Action Opened;
         public event Action<bool> Revealed;
 
         private SaveManager _save;
         private Text _prompt;
         private GameObject _window;
-        private RectTransform _windowRect;
-        private Text _coins;
-        private Text _tickets;
-        private Image _machine, _coin, _capsule, _lid, _bottom, _glowImage, _raysImage, _fisher, _ticketImage;
-        private readonly List<Image> _confetti = new List<Image>();
-        private Text _name, _result;
+        private RectTransform _scene, _reveal;
+        private Image _machine, _ringImage, _fisher, _dark, _halo, _capsule, _flash, _lid, _bottom;
+        private Image _raysImage, _hero, _heroShadow, _ticketImage, _white;
+        private readonly Image[] _coinImages = new Image[5];
+        private readonly Image[] _confetti = new Image[46];
+        private Text _name, _result, _ticketNote, _hint, _help, _coins, _tickets;
+        private GameObject _chances, _hintPlate;
         private readonly Text[] _counts = new Text[5];
         private Image _drawButton, _wearButton;
         private Text _drawText, _wearText;
         private bool _wearSelected;
-        private float _time = -1f;
-        private int _step;
+
+        private Phase _phase;
+        private float _time, _clock, _angle, _aim, _hop, _zoom = 1f;
+        private int _tapCount;
+        private bool _landed;
         private int _openedFrame = -1;
         private OutfitCatalog.Entry _won;
         private bool _wonNew;
-        private CharacterSprites _wonSprites;
+        private CharacterSprites _sprites, _wonSprites;
+        private Sprite _wonCheer;
 
         /// <summary>L'écran est ouvert, ou le joueur est devant la machine (E y est réservé).</summary>
         public static bool Busy { get; private set; }
@@ -73,10 +89,13 @@ namespace FishAndChill.UI
         public bool IsOpen => _window != null && _window.activeSelf;
 
         /// <summary>Un tirage est en train de se jouer.</summary>
-        public bool Drawing => _time >= 0f && _time < Settled;
+        public bool Drawing => _phase != Phase.Wait && (_phase != Phase.Show || _time < Settled);
 
         /// <summary>La dernière tenue tirée (null : aucune depuis l'ouverture).</summary>
         public OutfitCatalog.Entry Won => _won;
+
+        /// <summary>Où en est le tirage (tests).</summary>
+        public string Step => _phase.ToString();
 
         private bool CanPay => _progress.Wallet.Coins >= CapsuleMachine.Price;
 
@@ -97,20 +116,35 @@ namespace FishAndChill.UI
                 bool near = AtMachine();
                 Busy = near;
                 _prompt.gameObject.SetActive(near);
-                if (near && InteractInput.PressedThisFrame()) Open();
+                if (near && InteractInput.PressedThisFrame())
+                {
+                    _player.Locked = true;
+                    CurtainWipe.Play(Open);
+                }
+
                 return;
             }
 
             Busy = true;
             _prompt.gameObject.SetActive(false);
-            if (_time >= 0f) _time += Time.unscaledDeltaTime / Tick;
-            Announce();
-            Animate();
-            if (Time.frameCount == _openedFrame) return;
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f) * 60f;
+            _time += dt;
+            _clock += dt;
+            _hop = Mathf.Max(0f, _hop - dt);
+            Advance(dt);
+            Animate(dt);
+            if (Time.frameCount == _openedFrame || CurtainWipe.Playing) return;
             if (PauseInput.TogglePressedThisFrame() || PauseInput.BackPressedThisFrame())
             {
                 if (Drawing) Skip();
-                else Close();
+                else CurtainWipe.Play(Close);
+                return;
+            }
+
+            Keyboard keyboard = Keyboard.current;
+            if (CanWear && keyboard != null && (keyboard.FindKeyOnCurrentKeyboardLayout("r") ?? keyboard.rKey).wasPressedThisFrame)
+            {
+                Wear();
                 return;
             }
 
@@ -127,22 +161,23 @@ namespace FishAndChill.UI
             }
         }
 
-        private bool AtMachine() => _shop != null && _player != null && !_player.Locked && _shop.IsPlayerInside && !ClothesShopMenu.Busy
-            && Vector2.Distance(_player.transform.position, _shop.MachineSpot) < 1.5f;
+        private bool AtMachine() => _shop != null && _player != null && !_player.Locked && !CurtainWipe.Playing && _shop.IsPlayerInside && !_shop.InDressing
+            && Vector2.Distance(_player.transform.position, _shop.MachineSpot + Vector2.down * 0.25f) < 0.85f;
 
         /// <summary>Ouvre l'écran (public pour les tests).</summary>
         public void Open()
         {
             _progress.EnsureCreated();
             _openedFrame = Time.frameCount;
-            _time = -1f;
-            _step = 0;
+            Set(Phase.Wait);
+            _zoom = 1f;
             _won = null;
             _wearSelected = false;
+            _sprites = CharacterSprites.Build(_save.Look);
             _window.SetActive(true);
             _player.Locked = true;
             Busy = true;
-            Animate();
+            Animate(0f);
             Refresh();
         }
 
@@ -152,14 +187,39 @@ namespace FishAndChill.UI
             _player.Locked = false;
         }
 
-        private void Act(bool wear)
+        /// <summary>La touche d'action : lancer, un cran de manivelle, un coup sur la capsule, relancer ou enfiler (public pour les tests).</summary>
+        public void Act(bool wear = false)
         {
-            if (Drawing) Skip();
-            else if (wear && CanWear) Wear();
-            else Draw();
+            switch (_phase)
+            {
+                case Phase.Crank:
+                    _aim = Mathf.Min(CrankTurns, _aim + 2f);
+                    _hop = 6f;
+                    Turned?.Invoke();
+                    break;
+                case Phase.Capsule:
+                    if (_time < 22f && _tapCount == 0) break;
+                    _tapCount++;
+                    _hop = 12f;
+                    if (_tapCount < Taps)
+                    {
+                        Tapped?.Invoke();
+                        break;
+                    }
+
+                    Set(Phase.Open);
+                    Opened?.Invoke();
+                    break;
+                case Phase.Wait:
+                case Phase.Show:
+                    if (Drawing) break;
+                    if (wear && CanWear) Wear();
+                    else Draw();
+                    break;
+            }
         }
 
-        /// <summary>Met une pièce et tourne : la tenue (ou le ticket) est acquise tout de suite. Faux s'il manque des pièces.</summary>
+        /// <summary>Met les pièces : la tenue (ou le ticket) est acquise tout de suite. Faux s'il manque des pièces.</summary>
         public bool Draw()
         {
             if (Drawing || !_progress.Wallet.TrySpend(CapsuleMachine.Price)) return false;
@@ -169,9 +229,12 @@ namespace FishAndChill.UI
             CharacterLook look = _save.Look.Clone();
             look.Outfit = _won.Outfit;
             _wonSprites = CharacterSprites.Build(look);
-            _time = 0f;
-            _step = 0;
+            _wonCheer = CharacterSprites.ToSprite(CharacterPainter.Fishing(look, SpriteDirection.Down, FishingPose.Cheer), "Joie");
+            _angle = _aim = 0f;
+            _tapCount = 0;
+            _landed = false;
             _wearSelected = false;
+            Set(Phase.Coin);
             Refresh();
             return true;
         }
@@ -180,125 +243,180 @@ namespace FishAndChill.UI
         public void Skip()
         {
             if (!Drawing) return;
+            if (_phase != Phase.Show) Reveal();
             _time = Settled;
-            Announce();
-            Animate();
+            Refresh();
+            Animate(0f);
         }
 
         /// <summary>Enfile la tenue tirée.</summary>
         public void Wear()
         {
             _save.Wear(_won.Outfit);
+            _sprites = _wonSprites;
             _wearSelected = false;
             Refresh();
         }
 
-        /// <summary>Prévient des étapes franchies (sons) ; les textes ne se dévoilent qu'à l'ouverture.</summary>
-        private void Announce()
+        private void Set(Phase phase)
         {
-            if (_won == null) return;
-            if (_step == 0 && _time >= Drop)
-            {
-                _step = 1;
-                if (_time < Closeup) Dropped?.Invoke();
-            }
+            _phase = phase;
+            _time = 0f;
+        }
 
-            if (_step == 1 && _time >= Burst)
-            {
-                _step = 2;
-                Opened?.Invoke();
-                Revealed?.Invoke(_wonNew && _won.Rarity >= Rarity.Epic);
-            }
+        private void Reveal()
+        {
+            Set(Phase.Show);
+            Refresh();
+            Revealed?.Invoke(_wonNew && _won.Rarity >= Rarity.Epic);
+        }
 
-            if (_step == 2 && _time >= Settled)
+        private void Advance(float dt)
+        {
+            switch (_phase)
             {
-                _step = 3;
-                Refresh();
+                case Phase.Coin when _time > CoinTime: Set(Phase.Crank); break;
+                case Phase.Crank:
+                    if (InteractInput.Held()) _aim = Mathf.Min(CrankTurns, _aim + dt * 0.09f);
+                    _angle += (_aim - _angle) * Mathf.Min(1f, 0.18f * dt);
+                    if (_angle > CrankTurns - 0.5f) Set(Phase.Fall);
+                    break;
+                case Phase.Fall:
+                    if (!_landed && _time > 14f)
+                    {
+                        _landed = true;
+                        Dropped?.Invoke();
+                    }
+
+                    if (_time > FallTime) Set(Phase.Capsule);
+                    break;
+                case Phase.Open when _time > OpenTime: Reveal(); break;
+                case Phase.Show when _time >= Settled && _time - dt < Settled: Refresh(); break;
             }
         }
 
-        private void Animate()
+        private void Animate(float dt)
         {
             float t = _time;
-            bool machine = t < Closeup;
-            Show(_machine, machine);
-            Show(_coin, t >= 0f && t < CrankStart);
-            Show(_capsule, t >= Drop && t < Burst);
-            Show(_glowImage, t >= Closeup && t < Burst);
-            bool open = t >= Burst;
-            Show(_raysImage, open);
-            Show(_fisher, open);
-            Show(_lid, open && t < Settled);
-            Show(_bottom, open && t < Settled);
-            Show(_ticketImage, open && !_wonNew);
-            _name.enabled = _result.enabled = open;
-            foreach (Image spark in _confetti) Show(spark, open && _won.Rarity == Rarity.Legendary);
+            bool show = _phase == Phase.Show, close = _phase == Phase.Capsule || _phase == Phase.Open;
+            float jolt = Mathf.Sin(_hop * 2f) * _hop * 0.25f;
 
-            if (machine)
+            // La vue se rapproche de la machine, puis de la capsule.
+            float target = _phase == Phase.Crank ? 1.18f : _phase == Phase.Fall ? 1.18f + Mathf.Min(1f, t / FallTime) * 0.9f : close ? 2.08f : 1f;
+            _zoom += (target - _zoom) * Mathf.Min(1f, 0.12f * dt);
+            float near = Mathf.Clamp01((_zoom - 1f) / 1.08f);
+            _scene.localScale = Vector3.one * (Scale * _zoom);
+            _scene.anchoredPosition = new Vector2(-30f * near * _zoom + (_phase == Phase.Crank ? jolt : 0f), 73f * near * _zoom) * Scale;
+
+            // La machine, sa manivelle et le pêcheur qui se penche.
+            bool turning = _phase == Phase.Crank && _aim - _angle > 0.15f;
+            _machine.enabled = _fisher.enabled = !show;
+            _machine.sprite = turning ? _turning[(int)_angle % _turning.Length] : _idle[(int)(_clock / 32f) % _idle.Length];
+            At(_machine, MachineX + (turning ? jolt : 0f), MachineTop + 88f, 112f, 176f);
+            _ringImage.enabled = _phase == Phase.Crank;
+            _ringImage.fillAmount = _angle / CrankTurns;
+            bool lean = turning || _phase == Phase.Coin && t < 40f;
+            _fisher.sprite = _sprites.Right[turning ? 1 + (int)(_clock / 8f) % 2 : 0];
+            At(_fisher, FisherX + (lean ? 4f : 0f), Ground - 48f, 64f, 96f);
+            for (int i = 0; i < _coinImages.Length; i++)
             {
-                bool turning = t >= CrankStart && t < CrankEnd;
-                int step = Mathf.FloorToInt(t);
-                _machine.sprite = turning ? _turning[step % _turning.Length] : _idle[(int)(Time.unscaledTime / 0.5f) % _idle.Length];
-                _machine.rectTransform.anchoredPosition = new Vector2(turning ? (step % 4 == 1 ? 1f : step % 4 == 3 ? -1f : 0f) * MachineScale : 0f, 0f);
-                if (_coin.enabled) _coin.rectTransform.anchoredPosition = new Vector2(104f, Mathf.Lerp(190f, -100f, t / CrankStart));
+                float a = (t - i * 6f) / 16f;
+                _coinImages[i].enabled = _phase == Phase.Coin && a > 0f && a < 1f;
+                At(_coinImages[i], Mathf.Lerp(206f, 296f, a), Mathf.Lerp(196f, 179f, a) - Mathf.Sin(a * Mathf.PI) * 34f, 2f + 8f * Mathf.Abs(Mathf.Cos(t * 0.4f)), 10f);
             }
 
-            if (_won == null) return;
-            int rarity = (int)_won.Rarity;
-            Color color = _won.Rarity.DisplayColor();
-            if (t >= Drop && t < Closeup)
+            // La capsule : elle tombe, rebondit, vient vers nous, et change de couleur à chaque coup.
+            _dark.color = new Color(Night.r, Night.g, Night.b, close ? 0.62f : show ? 0.45f : _phase == Phase.Fall ? t / FallTime * 0.5f : 0f);
+            _capsule.enabled = _phase == Phase.Fall || _phase == Phase.Capsule;
+            _halo.enabled = _phase == Phase.Capsule;
+            _flash.enabled = _lid.enabled = _bottom.enabled = _phase == Phase.Open;
+            int rarity = _won != null ? (int)_won.Rarity : 0;
+            int shown = Mathf.Min(rarity, rarity * _tapCount / (Taps - 1));
+            _capsule.sprite = _capsules[shown * 3];
+            if (_phase == Phase.Fall)
             {
-                float a = t - Drop;
-                float y = a < 8f ? -248f - a * 13f : -352f + Mathf.Abs(Mathf.Sin((a - 8f) * 0.5f)) * Mathf.Max(0f, 10f - (a - 8f)) * 4f;
-                _capsule.sprite = _capsules[rarity * 3];
-                Place(_capsule, new Vector2(0f, Mathf.Max(-338f, y)), 88f, -Mathf.Min(a, 14f) * 25.7f);
+                float a = Mathf.Min(1f, t / FallTime);
+                float y = t < 14f ? 210f + t * t * 0.12f : 234f - Mathf.Abs(Mathf.Sin((t - 14f) * 0.28f)) * Mathf.Max(0f, 16f - (t - 14f) * 0.5f);
+                At(_capsule, MachineX, y - a * 14f, 20f + a * 24f, 20f + a * 24f, Mathf.Max(0f, 1f - t / 40f) * -400f);
             }
-            else if (t >= Closeup && t < Burst)
+            else if (_phase == Phase.Capsule)
             {
-                float a = t - Closeup;
-                float shake = a > 12f ? Mathf.Sin(a * 2.6f) * (a - 12f) * 2.4f : 0f;
-                Place(_capsule, new Vector2(shake, 0f), Mathf.Min(384f, 80f + a * 32f), 0f);
-                _glowImage.color = new Color(color.r, color.g, color.b, Mathf.Min(0.5f, a * 0.03f));
-                Place(_glowImage, Vector2.zero, 240f + a * 22f, 0f);
+                At(_capsule, MachineX, 220f - Mathf.Abs(jolt) * 2f, 44f, 44f, jolt * 7f + Mathf.Sin(_clock * 0.5f) * 1.7f * _tapCount);
+                Color color = ((Rarity)shown).DisplayColor();
+                color.a = 0.25f + 0.12f * Mathf.Sin(_clock * 0.15f) + _tapCount * 0.08f;
+                _halo.color = color;
+                At(_halo, MachineX, 220f, 60f + _tapCount * 16f, 60f + _tapCount * 16f);
             }
-            else if (open)
+            else if (_phase == Phase.Open)
             {
-                float b = t - Burst, fade = Mathf.Clamp01(1f - b / 14f);
-                _raysImage.color = new Color(color.r, color.g, color.b, _won.Rarity >= Rarity.Epic ? 0.55f : 0.28f);
-                _raysImage.rectTransform.localEulerAngles = new Vector3(0f, 0f, -b * 1.2f);
+                _flash.color = new Color(1f, 1f, 1f, Mathf.Min(1f, t / 14f));
+                At(_flash, MachineX, 220f, t * t * 2.6f, t * t * 2.6f);
                 _lid.sprite = _capsules[rarity * 3 + 1];
                 _bottom.sprite = _capsules[rarity * 3 + 2];
-                _lid.color = _bottom.color = new Color(1f, 1f, 1f, fade);
-                Place(_lid, new Vector2(0f, 20f + b * 30f), 384f, 0f);
-                Place(_bottom, new Vector2(0f, 20f - b * 30f), 384f, 0f);
-                Sprite[][] turns = { _wonSprites.Down, _wonSprites.Right, _wonSprites.Up, _wonSprites.Left };
-                Sprite[] turn = turns[(int)(Mathf.Max(0f, b - 14f) / 12f) % 4];
-                int walk = (int)(b / 2.4f) % 4;
-                _fisher.sprite = turn[walk % 2 == 0 ? 0 : walk == 1 ? 1 : 2];
-                for (int i = 0; i < _confetti.Count; i++)
-                {
-                    float fall = Mathf.Repeat(b * 8f + i * 137f, 760f);
-                    _confetti[i].rectTransform.anchoredPosition = new Vector2(-400f + i * 211f % 800f, 380f - fall);
-                }
+                At(_lid, MachineX, 220f - t * 3f, 44f, 44f);
+                At(_bottom, MachineX, 220f + t * 2f, 44f, 44f);
             }
+
+            _reveal.gameObject.SetActive(show);
+            _name.enabled = _result.enabled = show && t > 16f;
+            _ticketNote.enabled = show && !_wonNew && t > 58f;
+            if (show) AnimateReveal(t, rarity);
+            ShowHint();
         }
 
-        private static void Show(Image image, bool on)
+        private void AnimateReveal(float t, int rarity)
         {
-            if (image.enabled != on) image.enabled = on;
+            Color color = _won.Rarity.DisplayColor();
+            _raysImage.color = new Color(color.r, color.g, color.b, _won.Rarity >= Rarity.Epic ? 0.5f : 0.26f);
+            _raysImage.rectTransform.localEulerAngles = new Vector3(0f, 0f, _clock * -0.46f);
+            float jump = t < 30f ? Mathf.Sin(Mathf.Min(1f, t / 26f) * Mathf.PI) * 46f : 0f;
+            float rise = (1f - Mathf.Min(1f, t / 14f)) * 30f;
+            At(_heroShadow, 240f, 211f, 88f - jump * 0.8f, 24f - jump * 0.24f);
+            bool cheer = t < 56f || t % 200f > 150f;
+            Sprite[][] turns = { _wonSprites.Right, _wonSprites.Up, _wonSprites.Left, _wonSprites.Down };
+            int walk = (int)(_clock / 8f) % 4;
+            _hero.sprite = cheer ? _wonCheer : turns[(int)((t - 56f) / 16f) % 4][walk % 2 == 0 ? 0 : walk == 1 ? 1 : 2];
+            At(_hero, 240f, 212f - 72f - jump + rise, 96f, 144f);
+            int count = rarity >= (int)Rarity.Legendary ? _confetti.Length : rarity == (int)Rarity.Epic ? 22 : 0;
+            for (int i = 0; i < _confetti.Length; i++)
+            {
+                _confetti[i].enabled = i < count;
+                float fall = Mathf.Repeat(t * (1.2f + i % 3 * 0.4f) + i * 37f, 290f) - 10f;
+                At(_confetti[i], Mathf.Repeat(i * 53f + Mathf.Sin(fall * 0.05f + i) * 12f, 480f), fall, 4f, i % 2 == 0 ? 6f : 4f);
+                if (i % 4 == 3) _confetti[i].color = color;
+            }
+
+            float b = Mathf.Clamp01((t - 34f) / 24f);
+            _ticketImage.enabled = !_wonNew && t > 34f;
+            At(_ticketImage, 240f + b * 96f, 170f - b * 50f - Mathf.Sin(b * Mathf.PI) * 30f, 84f, 54f, Mathf.Sin(_clock * 0.06f) * 8.6f);
+            _white.color = new Color(1f, 1f, 1f, Mathf.Clamp01(1f - t / 12f));
         }
 
-        private static void Place(Image image, Vector2 at, float size, float angle)
+        private void ShowHint()
         {
-            image.rectTransform.anchoredPosition = at;
-            image.rectTransform.sizeDelta = new Vector2(size, size);
-            image.rectTransform.localEulerAngles = new Vector3(0f, 0f, angle);
+            string key = KeyNames.Of(Key.E, "E");
+            string text = _phase == Phase.Crank ? $"{key}, {key}, {key} : tourne la manivelle !"
+                : _phase == Phase.Capsule && (_time > 22f || _tapCount > 0) ? (_tapCount == 0 ? $"{key} : ouvre la capsule !" : _tapCount == 1 ? "Encore !" : "Encore une fois !")
+                : null;
+            _hintPlate.SetActive(text != null);
+            if (text == null) return;
+            _hint.text = text;
+            _hint.color = (int)(_clock / 16f) % 2 == 0 ? PromptColor : Color.white;
+        }
+
+        /// <summary>Place une image de la scène : centre et taille en pixels de la scène, y depuis le haut.</summary>
+        private static void At(Image image, float x, float y, float width, float height, float angle = 0f)
+        {
+            RectTransform rect = image.rectTransform;
+            rect.anchoredPosition = new Vector2(x - 240f, 135f - y);
+            rect.sizeDelta = new Vector2(width, height);
+            rect.localEulerAngles = new Vector3(0f, 0f, angle);
         }
 
         private static bool Over(RectTransform rect, Vector2 screen) =>
             rect.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(rect, screen, null);
 
-        /// <summary>Souris : bouton survolé mis en valeur, clic pour lancer, enfiler ou passer, clic à côté pour sortir. Vrai si le clic a servi.</summary>
+        /// <summary>Souris : bouton survolé mis en valeur ; un clic lance, enfile, ou fait le geste du moment. Vrai si le clic a servi.</summary>
         private bool HandleMouse()
         {
             Mouse mouse = Mouse.current;
@@ -312,19 +430,20 @@ namespace FishAndChill.UI
             }
 
             if (!mouse.leftButton.wasPressedThisFrame) return false;
-            if (Drawing) Skip();
-            else if (!Over(_windowRect, at)) Close();
-            else if (draw || wear) Act(wear);
+            if (Drawing || draw || wear) Act(wear);
             return true;
         }
 
+        /// <summary>Textes et boutons ; rien n'y dévoile le résultat avant l'ouverture de la capsule.</summary>
         private void Refresh()
         {
             Wardrobe wardrobe = _progress.Wardrobe;
+            bool drawing = Drawing;
+            foreach (Text plaque in new[] { _coins, _tickets }) plaque.transform.parent.gameObject.SetActive(!drawing);
             _coins.text = $"Tes pièces : {_progress.Wallet.Coins}";
-            bool hidden = Drawing;   // rien ne dévoile le résultat avant l'ouverture
-            _tickets.text = hidden ? "Tes tickets : ..." : $"Tes tickets : {wardrobe.Tickets}";
-            for (int r = 0; r < _counts.Length && !hidden; r++)
+            _tickets.text = $"Tes tickets : {wardrobe.Tickets}";
+            _chances.SetActive(_phase == Phase.Wait);
+            for (int r = 0; r < _counts.Length; r++)
             {
                 List<OutfitCatalog.Entry> entries = _catalog.Entries.Where(e => (int)e.Rarity == r).ToList();
                 _counts[r].text = $"{entries.Count(e => wardrobe.Owns(e.Outfit))} / {entries.Count}";
@@ -333,19 +452,27 @@ namespace FishAndChill.UI
             if (_won != null)
             {
                 _name.text = _won.Name;
-                _result.text = _wonNew ? $"{CapsuleMachine.Name(_won.Rarity)} !" : "Déjà à toi : un ticket de plus";
-                _result.color = _wonNew ? _won.Rarity.DisplayColor() : Gold;
+                _result.text = $"{CapsuleMachine.Name(_won.Rarity)} !";
+                _result.color = _won.Rarity.DisplayColor();
             }
 
             if (!CanWear) _wearSelected = false;
-            bool ready = Drawing || CanPay;
-            _drawText.text = Drawing ? "Passer" : CanPay ? $"{(_won == null ? "Lancer" : "Relancer")} : {CapsuleMachine.Price} pièces"
-                : $"Il te manque {CapsuleMachine.Price - _progress.Wallet.Coins} pièces";
-            _drawText.color = ready ? UiSkin.PlaqueText : new Color(0.30f, 0.27f, 0.24f);
-            _drawButton.color = !ready ? new Color(0.62f, 0.60f, 0.56f) : _wearSelected ? new Color(0.84f, 0.82f, 0.76f) : Color.white;
-            _wearButton.gameObject.SetActive(_won != null && !Drawing);
+            bool both = _phase == Phase.Show;
+            _drawButton.gameObject.SetActive(!drawing);
+            _wearButton.gameObject.SetActive(!drawing && both);
+            _drawButton.rectTransform.anchoredPosition = both ? new Vector2(-270f, -425f) : new Vector2(660f, -215f);
+            _drawText.text = !CanPay ? $"Il te manque {CapsuleMachine.Price - _progress.Wallet.Coins} pièces" : $"{(both ? "Relancer" : "Lancer")} : {CapsuleMachine.Price} pièces";
+            Paint(_drawButton, _drawText, CanPay, !_wearSelected);
             _wearText.text = CanWear ? "Enfiler la tenue" : "Tu la portes";
-            _wearButton.color = _wearSelected ? Color.white : CanWear ? new Color(0.84f, 0.82f, 0.76f) : new Color(0.62f, 0.60f, 0.56f);
+            Paint(_wearButton, _wearText, CanWear, _wearSelected);
+            _help.text = drawing ? "Échap : passer"
+                : $"{KeyNames.Of(Key.E, "E")} ou clic : {(both ? "relancer" : "lancer")}{(CanWear ? "   •   R : enfiler   •   Gauche / Droite : choisir" : string.Empty)}   •   Échap : sortir";
+        }
+
+        private static void Paint(Image button, Text text, bool ready, bool selected)
+        {
+            button.color = !ready ? new Color(0.62f, 0.60f, 0.56f) : selected ? Color.white : new Color(0.88f, 0.86f, 0.80f);
+            text.color = ready ? UiSkin.PlaqueText : new Color(0.30f, 0.27f, 0.24f);
         }
 
         private void BuildUi()
@@ -362,87 +489,126 @@ namespace FishAndChill.UI
             scaler.matchWidthOrHeight = 0.5f;
             var root = canvasObject.GetComponent<RectTransform>();
 
-            _prompt = UiFactory.Label(root, "Invite", 30, TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.60f));
-            _prompt.text = $"{KeyNames.Of(Key.E, "E")} : tenter ta chance à la machine";
-            UiFactory.Center(_prompt.rectTransform, new Vector2(0f, -395f), new Vector2(1200f, 50f));
+            _prompt = UiFactory.Label(root, "Invite", 30, TextAnchor.MiddleCenter, PromptColor);
+            _prompt.text = $"{KeyNames.Of(Key.E, "E")} : tenter ta chance ({CapsuleMachine.Price} pièces)";
+            UiFactory.Center(_prompt.rectTransform, new Vector2(0f, -425f), new Vector2(1200f, 50f));
             _prompt.gameObject.SetActive(false);
 
-            Image window = UiFactory.Sliced(root, "Fenêtre de la machine", _skin.Panel, Color.white);
+            Image window = UiFactory.Plain(root, "Tirage", new Color(0.10f, 0.05f, 0.10f));
+            UiFactory.Stretch(window.rectTransform);
             _window = window.gameObject;
-            _windowRect = window.rectTransform;
-            UiFactory.Center(_windowRect, Vector2.zero, new Vector2(1820f, 960f));
-            UiFactory.TitlePlaque(_windowRect, _skin, "Machine à capsules", 30, new Vector2(0f, 480f), new Vector2(460f, 64f), out _);
-
-            // La scène du tirage, à gauche.
-            Image stage = UiFactory.Sliced(_windowRect, "Scène", _skin.Slot, Color.white);
-            UiFactory.Center(stage.rectTransform, new Vector2(-440f, 10f), new Vector2(860f, 800f));
-            Image back = UiFactory.Plain(stage.rectTransform, "Fond", new Color(0.14f, 0.10f, 0.22f));
-            UiFactory.Center(back.rectTransform, Vector2.zero, new Vector2(836f, 776f));
-            back.gameObject.AddComponent<RectMask2D>();
-            RectTransform scene = back.rectTransform;
-            _raysImage = Picture(scene, "Rayons", _rays, Vector2.zero, new Vector2(1240f, 1240f));
-            _glowImage = Picture(scene, "Halo", _glow, Vector2.zero, new Vector2(240f, 240f));
-            _machine = Picture(scene, "Machine", _idle[0], Vector2.zero, new Vector2(112f, 176f) * MachineScale);
-            _coin = Picture(scene, "Pièce", _glow, Vector2.zero, new Vector2(30f, 38f));
-            _coin.color = Gold;
-            _fisher = Picture(scene, "Pêcheur", null, new Vector2(0f, 60f), new Vector2(288f, 432f));
-            _capsule = Picture(scene, "Capsule", _capsules[0], Vector2.zero, new Vector2(80f, 80f));
-            _bottom = Picture(scene, "Fond de capsule", _capsules[2], Vector2.zero, new Vector2(384f, 384f));
-            _lid = Picture(scene, "Couvercle", _capsules[1], Vector2.zero, new Vector2(384f, 384f));
-            for (int i = 0; i < 18; i++)
-            {
-                Image spark = Picture(scene, "Confetti", null, Vector2.zero, new Vector2(12f, 12f));
-                spark.color = i % 3 == 0 ? Color.white : i % 3 == 1 ? Gold : new Color(0.94f, 0.46f, 0.60f);
-                _confetti.Add(spark);
-            }
-
-            _name = UiFactory.Label(scene, "Nom", 60, TextAnchor.MiddleCenter, Color.white);
-            UiFactory.Bold(_name);
-            UiFactory.Center(_name.rectTransform, new Vector2(0f, -236f), new Vector2(820f, 80f));
-            _result = UiFactory.Label(scene, "Résultat", 36, TextAnchor.MiddleCenter, Gold);
-            UiFactory.Center(_result.rectTransform, new Vector2(0f, -310f), new Vector2(820f, 50f));
-            _ticketImage = Picture(scene, "Ticket", _ticket, new Vector2(300f, 60f), new Vector2(168f, 108f));
-
-            // Les chances et la collection, à droite.
-            _coins = UiFactory.TitlePlaque(_windowRect, _skin, string.Empty, 28, new Vector2(255f, 380f), new Vector2(380f, 60f), out _);
-            _tickets = UiFactory.TitlePlaque(_windowRect, _skin, string.Empty, 28, new Vector2(665f, 380f), new Vector2(380f, 60f), out _);
-            Image board = UiFactory.Sliced(_windowRect, "Chances", _skin.Slot, Color.white);
-            UiFactory.Center(board.rectTransform, new Vector2(460f, 85f), new Vector2(800f, 500f));
-            Header(board.rectTransform, "Rareté", -180f, 300f, TextAnchor.MiddleLeft);
-            Header(board.rectTransform, "Chances", 90f, 180f, TextAnchor.MiddleCenter);
-            Header(board.rectTransform, "Tes tenues", 280f, 200f, TextAnchor.MiddleCenter);
-            for (int r = 0; r < _counts.Length; r++)
-            {
-                var rarity = (Rarity)r;
-                float y = 128f - r * 78f;
-                Picture(board.rectTransform, "Capsule", _capsules[r * 3], new Vector2(-350f, y), new Vector2(64f, 64f));
-                Cell(board.rectTransform, CapsuleMachine.Name(rarity), -160f, y, 300f, TextAnchor.MiddleLeft, rarity.DisplayColor());
-                Cell(board.rectTransform, $"{CapsuleMachine.Chance(rarity)} %", 90f, y, 180f, TextAnchor.MiddleCenter, Color.white);
-                _counts[r] = Cell(board.rectTransform, string.Empty, 280f, y, 200f, TextAnchor.MiddleCenter, Color.white);
-            }
-
-            _drawText = UiFactory.TitlePlaque(_windowRect, _skin, string.Empty, 34, new Vector2(460f, -225f), new Vector2(780f, 84f), out RectTransform draw);
-            _drawButton = draw.GetComponent<Image>();
-            _wearText = UiFactory.TitlePlaque(_windowRect, _skin, string.Empty, 30, new Vector2(460f, -315f), new Vector2(520f, 70f), out RectTransform wear);
-            _wearButton = wear.GetComponent<Image>();
-            Text note = UiFactory.Label(_windowRect, "Note", 21, TextAnchor.MiddleCenter, Muted);
-            note.text = "Un doublon devient un ticket : la couturière les échange contre la tenue de ton choix.";
-            UiFactory.Center(note.rectTransform, new Vector2(460f, -380f), new Vector2(860f, 40f));
-            Text help = UiFactory.Label(_windowRect, "Aide", 22, TextAnchor.MiddleCenter, Muted);
-            help.text = $"{KeyNames.Of(Key.E, "E")}, Espace ou clic : lancer ou passer   •   Gauche / Droite : choisir   •   Échap : fermer";
-            UiFactory.Center(help.rectTransform, new Vector2(0f, -440f), new Vector2(1600f, 30f));
+            BuildScene(window.rectTransform);
+            BuildReveal(window.rectTransform);
+            BuildPanel(window.rectTransform);
             _window.SetActive(false);
         }
 
-        private static Image Picture(RectTransform parent, string name, Sprite sprite, Vector2 at, Vector2 size)
+        private void BuildScene(RectTransform window)
         {
-            Image image = UiFactory.Plain(parent, name, Color.white);
-            image.sprite = sprite;
-            UiFactory.Center(image.rectTransform, at, size);
-            return image;
+            _scene = Layer(window, "Scène");
+            At(Picture(_scene, "Décor", _stage, Color.white), 240f, 135f, 480f, 270f);
+            var shade = new Color(0.08f, 0.03f, 0.08f, 0.3f);
+            At(Picture(_scene, "Ombre de la machine", _glow, shade), MachineX, 238f, 100f, 26f);
+            At(Picture(_scene, "Ombre du pêcheur", _glow, shade), FisherX, 243f, 52f, 14f);
+            _machine = Picture(_scene, "Machine", _idle[0], Color.white);
+            _ringImage = Picture(_scene, "Manivelle", _ring, PromptColor);
+            _ringImage.type = Image.Type.Filled;
+            _ringImage.fillMethod = Image.FillMethod.Radial360;
+            _ringImage.fillOrigin = (int)Image.Origin360.Top;
+            At(_ringImage, MachineX - 56f + 46f, MachineTop + 116f, 50f, 50f);
+            _fisher = Picture(_scene, "Pêcheur", null, Color.white);
+            for (int i = 0; i < _coinImages.Length; i++) _coinImages[i] = Picture(_scene, "Pièce", _glow, Gold);
+            _dark = Picture(_scene, "Pénombre", null, Color.clear);
+            At(_dark, 240f, 135f, 1000f, 700f);
+            _halo = Picture(_scene, "Halo", _glow, Color.white);
+            _capsule = Picture(_scene, "Capsule", _capsules[0], Color.white);
+            _flash = Picture(_scene, "Éclair", _glow, Color.white);
+            _bottom = Picture(_scene, "Fond de capsule", _capsules[2], Color.white);
+            _lid = Picture(_scene, "Couvercle", _capsules[1], Color.white);
         }
 
-        private static void Header(RectTransform parent, string text, float x, float width, TextAnchor anchor) => Cell(parent, text, x, 200f, width, anchor, Muted, 24);
+        private void BuildReveal(RectTransform window)
+        {
+            _reveal = Layer(window, "Révélation");
+            _reveal.localScale = Vector3.one * Scale;
+            _raysImage = Picture(_reveal, "Rayons", _rays, Color.white);
+            At(_raysImage, 240f, 140f, 760f, 760f);
+            _heroShadow = Picture(_reveal, "Ombre", _glow, new Color(0.08f, 0.03f, 0.08f, 0.4f));
+            _hero = Picture(_reveal, "Pêcheur en tenue", null, Color.white);
+            for (int i = 0; i < _confetti.Length; i++)
+            {
+                _confetti[i] = Picture(_reveal, "Confetti", null, i % 4 == 0 ? Color.white : i % 4 == 1 ? Gold : new Color(0.94f, 0.46f, 0.60f));
+            }
+
+            _ticketImage = Picture(_reveal, "Ticket", _ticket, Color.white);
+            _white = Picture(_reveal, "Éblouissement", null, Color.white);
+            At(_white, 240f, 135f, 1000f, 700f);
+        }
+
+        private void BuildPanel(RectTransform window)
+        {
+            _name = UiFactory.Label(window, "Nom", 110, TextAnchor.MiddleCenter, Color.white);
+            UiFactory.Bold(_name);
+            UiFactory.Center(_name.rectTransform, new Vector2(0f, 400f), new Vector2(1100f, 140f));
+            _result = UiFactory.Label(window, "Rareté", 60, TextAnchor.MiddleCenter, Gold);
+            UiFactory.Center(_result.rectTransform, new Vector2(0f, 312f), new Vector2(900f, 80f));
+            _ticketNote = UiFactory.Label(window, "Doublon", 42, TextAnchor.MiddleCenter, Gold);
+            _ticketNote.text = "Déjà à toi : un ticket !";
+            UiFactory.Center(_ticketNote.rectTransform, new Vector2(400f, -110f), new Vector2(560f, 60f));
+
+            _coins = UiFactory.TitlePlaque(window, _skin, string.Empty, 28, new Vector2(760f, 490f), new Vector2(340f, 60f), out _);
+            _tickets = UiFactory.TitlePlaque(window, _skin, string.Empty, 28, new Vector2(760f, 425f), new Vector2(340f, 60f), out _);
+
+            // Les chances et la collection, avant de lancer.
+            Image board = UiFactory.Sliced(window, "Chances", _skin.Panel, Color.white);
+            _chances = board.gameObject;
+            RectTransform panel = board.rectTransform;
+            UiFactory.Center(panel, new Vector2(660f, 90f), new Vector2(560f, 500f));
+            Cell(panel, "Chances", 75f, 190f, 160f, TextAnchor.MiddleCenter, Muted, 24);
+            Cell(panel, "Tes tenues", 200f, 190f, 150f, TextAnchor.MiddleCenter, Muted, 24);
+            for (int r = 0; r < _counts.Length; r++)
+            {
+                var rarity = (Rarity)r;
+                float y = 125f - r * 66f;
+                Image capsule = Picture(panel, "Capsule", _capsules[r * 3], Color.white);
+                UiFactory.Center(capsule.rectTransform, new Vector2(-232f, y), new Vector2(64f, 64f));
+                Cell(panel, CapsuleMachine.Name(rarity), -85f, y, 210f, TextAnchor.MiddleLeft, rarity.DisplayColor());
+                Cell(panel, $"{CapsuleMachine.Chance(rarity)} %", 75f, y, 120f, TextAnchor.MiddleCenter, Color.white);
+                _counts[r] = Cell(panel, string.Empty, 200f, y, 120f, TextAnchor.MiddleCenter, Color.white);
+            }
+
+            Cell(panel, "Un doublon devient un ticket pour le dressing", 0f, -205f, 540f, TextAnchor.MiddleCenter, Muted, 21);
+
+            Image plate = UiFactory.Sliced(window, "Invite du tirage", _skin.Panel, Color.white);
+            _hintPlate = plate.gameObject;
+            UiFactory.Center(plate.rectTransform, new Vector2(0f, -425f), new Vector2(720f, 86f));
+            _hint = UiFactory.Label(plate.rectTransform, "Texte", 40, TextAnchor.MiddleCenter, PromptColor);
+            UiFactory.Stretch(_hint.rectTransform);
+            _drawText = UiFactory.TitlePlaque(window, _skin, string.Empty, 34, new Vector2(0f, -425f), new Vector2(500f, 80f), out RectTransform draw);
+            _drawButton = draw.GetComponent<Image>();
+            _wearText = UiFactory.TitlePlaque(window, _skin, string.Empty, 34, new Vector2(270f, -425f), new Vector2(500f, 80f), out RectTransform wear);
+            _wearButton = wear.GetComponent<Image>();
+            Image strip = UiFactory.Plain(window, "Bande", new Color(0.06f, 0.03f, 0.10f, 0.75f));
+            UiFactory.Center(strip.rectTransform, new Vector2(0f, -512f), new Vector2(3000f, 56f));
+            _help = UiFactory.Label(window, "Aide", 24, TextAnchor.MiddleCenter, Color.white);
+            UiFactory.Center(_help.rectTransform, new Vector2(0f, -512f), new Vector2(1600f, 40f));
+        }
+
+        private static RectTransform Layer(RectTransform parent, string name)
+        {
+            var layer = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            layer.SetParent(parent, false);
+            UiFactory.Center(layer, Vector2.zero, new Vector2(480f, 270f));
+            return layer;
+        }
+
+        private static Image Picture(RectTransform parent, string name, Sprite sprite, Color color)
+        {
+            Image image = UiFactory.Plain(parent, name, color);
+            image.sprite = sprite;
+            UiFactory.Center(image.rectTransform, Vector2.zero, Vector2.one);
+            return image;
+        }
 
         private static Text Cell(RectTransform parent, string text, float x, float y, float width, TextAnchor anchor, Color color, int size = 32)
         {
