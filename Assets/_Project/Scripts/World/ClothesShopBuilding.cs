@@ -57,6 +57,9 @@ namespace FishAndChill.World
         public static readonly Rect Dais = new Rect(4.75f, 2.65f, 3.5f, 1f);
         public static readonly Vector2 Podium = new Vector2(6.5f, 3.375f);
 
+        /// <summary>Où l'on se retrouve en descendant : assez loin de l'estrade pour pouvoir marcher.</summary>
+        public static readonly Vector2 PodiumStep = new Vector2(6.5f, 2.2f);
+
         /// <summary>Bas du miroir et paillasson du dressing.</summary>
         public static readonly Vector2 MirrorFoot = new Vector2(6.5f, 4.656f);
         public static readonly Vector2 DressingExit = new Vector2(6.5f, 0.6f);

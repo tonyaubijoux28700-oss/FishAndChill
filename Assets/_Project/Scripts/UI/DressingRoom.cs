@@ -277,7 +277,7 @@ namespace FishAndChill.UI
             _model.enabled = false;
             _body.enabled = true;
             _camera.Focus(null);
-            _player.Teleport(_shop.DressingOrigin + new Vector2(ClothesShopBuilding.Podium.x, ClothesShopBuilding.Dais.yMin - 0.15f), Vector2.down);
+            _player.Teleport(_shop.DressingOrigin + ClothesShopBuilding.PodiumStep, Vector2.down);
             _player.Locked = false;
         }
 

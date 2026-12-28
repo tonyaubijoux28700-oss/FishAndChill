@@ -1,5 +1,6 @@
 using FishAndChill.Collection;
 using FishAndChill.Player;
+using FishAndChill.World;
 using NUnit.Framework;
 
 namespace FishAndChill.Tests
@@ -26,6 +27,15 @@ namespace FishAndChill.Tests
             Assert.AreEqual(3, OutfitChoice.JumpRarity(Rarities, 5, -1));
             Assert.AreEqual(1, OutfitChoice.JumpRarity(Rarities, 4, -1));
             Assert.AreEqual(5, OutfitChoice.JumpRarity(Rarities, 0, -1));
+        }
+
+        [Test]
+        public void PodiumStep_LeavesRoomToWalk()
+        {
+            const float radius = 0.25f;   // demi-largeur du pêcheur
+            UnityEngine.Vector2 at = ClothesShopBuilding.PodiumStep;
+            var body = new UnityEngine.Rect(at.x - radius, at.y - radius, radius * 2f, radius * 2f);
+            Assert.IsFalse(body.Overlaps(ClothesShopBuilding.Dais));
         }
 
         [Test]
