@@ -7,5 +7,7 @@ namespace FishAndChill.Player
 
         // Une par zone : Mahana, Annecy, Amazone, Izu, Grande Barrière, Maldives, Squelettes, fjords, Ha Long, banquise.
         Islander, Mountaineer, Macaw, Samurai, Turtle, Manta, Skeleton, Viking, Dragon, PolarBear,
+
+        Ranger, Ronin, Cyber, Cook, Detective, Cowboy, Octopus, Magician, Knight, Astronaut,
     }
 }

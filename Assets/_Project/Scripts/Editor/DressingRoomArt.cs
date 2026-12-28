@@ -1,106 +1,147 @@
-using FishAndChill.Collection;
 using UnityEngine;
 using static FishAndChill.Editor.VolumeCanvas;
 
 namespace FishAndChill.Editor
 {
     /// <summary>
-    /// Le dressing, derrière le rideau de la boutique de vêtements (15×9 cases, 32 px par case, y depuis le haut) : un socle par tenue,
-    /// à la couleur de sa rareté (douze contre le mur, dix sur l'estrade du milieu), et le grand miroir où l'on remet ses habits.
+    /// Le dressing aéré (13×8 cases, 32 px par case, y depuis le haut) : grand miroir et estrade ronde où l'on se change au milieu,
+    /// armoire ouverte à gauche, étagères à chapeaux et chaussures à droite, quatre socles pour les dernières tenues gagnées.
     /// Aussi le décor du tirage en plein écran (<see cref="Stage"/>).
     /// </summary>
     public static class DressingRoomArt
     {
-        public const int Width = 480;
-        public const int Height = 288;
-        private const int WallBottom = 100;
-        public const int Slots = World.ClothesShopBuilding.DressingSlots;
+        public const int Width = 416;
+        public const int Height = 256;
+        private const int WallBottom = 98;
 
         private static Color C(float r, float g, float b, float a = 1f) => new Color(r, g, b, a);
 
-        private static readonly Color Rose = C(0.94f, 0.46f, 0.60f);
-        private static readonly Color Plum = C(0.44f, 0.26f, 0.50f);
-        private static readonly Color White = C(0.98f, 0.96f, 0.93f);
-        private static readonly Color Wood = C(0.66f, 0.45f, 0.27f);
-        private static readonly Color Brass = C(0.92f, 0.74f, 0.34f);
-        private static readonly Color Ink = C(0.18f, 0.12f, 0.20f);
+        private static readonly Color Rose = C(0.94f, 0.46f, 0.60f), Plum = C(0.44f, 0.26f, 0.50f), White = C(0.98f, 0.96f, 0.93f), Wood = C(0.62f, 0.40f, 0.25f),
+            WoodDark = C(0.36f, 0.22f, 0.17f), Brass = C(0.92f, 0.74f, 0.34f), Ink = C(0.18f, 0.12f, 0.20f), Teal = C(0.30f, 0.72f, 0.70f), Honey = C(1f, 0.80f, 0.32f);
 
-        /// <summary>Pieds du mannequin de la place <paramref name="slot"/>, en pixels depuis le haut.</summary>
-        public static Vector2 Slot(int slot)
-        {
-            Vector2 at = World.ClothesShopBuilding.DressingSlot(slot) * VolumeCanvas.PixelsPerUnit;
-            return new Vector2(at.x, Height - at.y);
-        }
-
-        public static Color[,] Interior(Rarity[] rarities)
+        public static Color[,] Interior()
         {
             var cv = new VolumeCanvas(Width, Height);
-            RoomKit.BackWall(cv, Width, WallBottom, C(0.60f, 0.36f, 0.56f), (x, y, c) =>
+            RoomKit.BackWall(cv, Width, WallBottom, C(0.62f, 0.38f, 0.56f), (x, y, c) =>
             {
-                float fold = Mathf.Sin(x * 0.42f);
-                return y < 8 ? Darker(c, 0.8f) : fold > 0.6f ? Darker(c, 1.10f) : fold < -0.6f ? Darker(c, 0.86f) : c;   // tenture plissée
+                if (y > 74) return y == 75 ? Brass : x % 26 == 0 ? C(0.36f, 0.22f, 0.38f) : C(0.48f, 0.28f, 0.46f);
+                int cx = x % 24 - 12, cy = (y + x / 24 % 2 * 12) % 24 - 12;
+                return Mathf.Abs(cx) + Mathf.Abs(cy) < 3 ? C(0.86f, 0.62f, 0.60f) : x / 12 % 2 == 0 ? c : Darker(c, 0.94f);
             }, Plum);
-            RoomKit.Floor(cv, Width, Height, WallBottom, C(0.60f, 0.42f, 0.32f), RoomKit.Planks(WallBottom, C(0.72f, 0.52f, 0.38f)), 0f, 0f,
-                new RoomKit.Light(240f, 150f, 80f, C(1f, 0.92f, 0.72f), 0.34f),
-                new RoomKit.Light(100f, 150f, 90f, C(1f, 0.86f, 0.66f), 0.20f),
-                new RoomKit.Light(380f, 150f, 90f, C(1f, 0.86f, 0.66f), 0.20f),
-                new RoomKit.Light(240f, 224f, 130f, C(1f, 0.86f, 0.66f), 0.16f));
-
+            RoomKit.Floor(cv, Width, Height, WallBottom, C(0.60f, 0.42f, 0.32f), RoomKit.Planks(WallBottom, C(0.74f, 0.54f, 0.38f)), 0f, 0f,
+                new RoomKit.Light(208f, 146f, 100f, C(1f, 0.92f, 0.72f), 0.36f), new RoomKit.Light(80f, 196f, 70f, C(1f, 0.86f, 0.66f), 0.2f), new RoomKit.Light(336f, 196f, 70f, C(1f, 0.86f, 0.66f), 0.2f));
             Color edge = C(0.30f, 0.20f, 0.32f);
             cv.Piece(Union(Box(-1, -1, 7, Height + 1), Box(Width - 7, -1, Width + 1, Height + 1), Box(-1, Height - 5, Width + 1, Height + 1)), edge, 2f);
 
-            // Tapis rouge, de la sortie au miroir, sous l'estrade.
-            cv.Piece(Box(216, 104, 264, Height - 5), C(0.70f, 0.18f, 0.28f), 2f, (x, y, c) => x < 220 || x > 259 ? Brass : c);
+            Wardrobe(cv);
+            Shelves(cv);
 
-            // Guirlande d'ampoules tout le long du mur.
-            for (int x = 14; x < Width - 8; x += 14)
+            // Le grand miroir à ampoules, entre deux rideaux.
+            foreach (int side in new[] { -1, 1 })
             {
-                float y = 13f + Mathf.Abs(Mathf.Sin(x * Mathf.PI / 84f)) * 5f;
-                cv.Piece(Ellipse(x, y, 2.6f, 2.8f), x % 28 == 0 ? C(1f, 0.94f, 0.64f) : C(1f, 0.80f, 0.60f), 1.2f, null, 0f);
+                cv.Piece((x, y) => y > 8 && y < 104 && (x - 208f) * side > 46f && (x - 208f) * side < 64f + Mathf.Sin(y * 0.05f) * 3f, Rose, 5f,
+                    (x, y, c) => y > 66 && y < 71 ? Brass : Mathf.Sin(x * 0.9f) < -0.4f ? Darker(c, 0.8f) : c);
             }
 
-            // Le grand miroir : cadre doré, verre (le reflet du pêcheur est ajouté par-dessus).
-            cv.Piece(Union(Ellipse(240f, 44f, 25f, 24f), Box(215, 44, 265, 112)), Brass, 4f, (x, y, c) => (x + y) % 7 == 0 ? Darker(c, 0.86f) : c);
-            cv.Piece(Union(Ellipse(240f, 45f, 20f, 19f), Box(220, 45, 260, 107)), C(0.66f, 0.82f, 0.92f), 1f, (x, y, c) =>
+            cv.Piece(Capsule(140f, 8f, 276f, 8f, 2f), Brass, 2f);
+            cv.Piece(Union(Ellipse(208f, 46f, 44f, 36f), Box(164, 46, 252, 112)), Brass, 5f, (x, y, c) => (x + y) % 9 == 0 ? Darker(c, 0.86f) : c);
+            cv.Piece(Union(Ellipse(208f, 47f, 37f, 30f), Box(171, 47, 245, 107)), C(0.66f, 0.82f, 0.92f), 1f, (x, y, c) =>
             {
-                int d = x + y / 2;
-                return d % 41 < 3 || d % 41 == 5 ? Color.Lerp(c, Color.white, 0.5f) : Color.Lerp(c, C(0.78f, 0.70f, 0.86f), (y - 30f) / 90f);
+                int d = (x + y / 2) % 53;
+                return d < 4 || d == 7 ? Color.Lerp(c, Color.white, 0.45f) : Color.Lerp(c, C(0.78f, 0.70f, 0.86f), (y - 20f) / 100f);
             });
-            cv.Piece(Ellipse(240f, 22f, 5f, 5f), Rose, 2.5f);
-
-            // L'estrade du milieu, à deux marches.
-            cv.Piece(Box(64, 186, 416, 214), Wood, 3f, (x, y, c) => y > 206 ? Darker(c, 0.72f) : (x * 3 + y * 5) % 29 == 0 ? Darker(c, 0.9f) : c);
-            cv.Piece(Box(64, 204, 416, 207), Brass, 1f);
-
-            for (int i = 0; i < Slots; i++)
+            for (int i = 0; i < 6; i++)
             {
-                Vector2 at = Slot(i);
-                Color color = rarities[i].DisplayColor();
-                if (i < 12) cv.Piece((x, y) => y > 32f && y < at.y - 2f && Mathf.Abs(x - at.x) < 15f && (y > 44f || Ellipse(at.x, 45f, 15f, 13f)(x, y)), C(0.36f, 0.20f, 0.38f), 2f,
-                    (x, y, c) => Color.Lerp(c, C(1f, 0.82f, 0.62f), Mathf.Max(0f, 0.42f - (y - 32f) / 130f)));   // niche éclairée
-                cv.Piece(Ellipse(at.x, at.y + 1f, 14f, 5.5f), Darker(color, 0.62f), 2f);
-                cv.Piece(Ellipse(at.x, at.y - 1.5f, 13f, 4.6f), color, 2f);
+                foreach (int side in new[] { -1, 1 }) cv.Piece(Ellipse(208f + side * 40.5f, 48f + i * 11f, 2.4f, 2.4f), C(1f, 0.95f, 0.68f), 1.2f, null, 0f);
             }
 
-            // Sortie : le rideau relevé, en bas au milieu.
-            cv.Piece(Box(214, Height - 13, 266, Height - 3), Rose, 2.5f, (x, y, c) => x % 6 < 2 ? White : c);
+            cv.Piece(Ellipse(208f, 13f, 6f, 5f), Rose, 2.5f);
+
+            // Estrade ronde à deux marches, puis tapis jusqu'à la sortie.
+            cv.Piece(Box(190, 168, 226, Height - 5), C(0.70f, 0.18f, 0.28f), 2f, (x, y, c) => x < 193 || x > 222 ? Brass : c);
+            cv.Piece(Ellipse(208f, 154f, 56f, 18f), WoodDark, 3f);
+            cv.Piece(Ellipse(208f, 150f, 55f, 17f), Wood, 3f, (x, y, c) => (x * 3 + y * 5) % 31 == 0 ? Darker(c, 0.86f) : c);
+            cv.Piece(Ellipse(208f, 148f, 43f, 12.5f), Darker(Wood, 0.72f), 2f);
+            cv.Piece(Ellipse(208f, 145f, 42f, 12f), Rose, 2f, (x, y, c) => { float dx = (x - 208f) / 42f, dy = (y - 145f) / 12f, r = dx * dx + dy * dy; return r > 0.78f ? Brass : r > 0.62f ? White : c; });
+
+            foreach (Vector2 stand in World.ClothesShopBuilding.Stands)
+            {
+                var at = new Vector2(stand.x * PixelsPerUnit, Height - stand.y * PixelsPerUnit);
+                cv.Piece(Ellipse(at.x, at.y + 2f, 18f, 6.5f), WoodDark, 2f);
+                cv.Piece(Ellipse(at.x, at.y - 1.5f, 17f, 5.6f), Plum, 2f, (x, y, c) => { float dx = (x - at.x) / 17f, dy = (y - at.y + 1.5f) / 5.6f; return dx * dx + dy * dy > 0.7f ? Brass : c; });
+            }
+
+            RoomKit.PottedPlant(cv, 28f, 244f, 15f, Teal, 3);
+            RoomKit.PottedPlant(cv, 388f, 244f, 15f, Honey, 5);
+            cv.Piece(Box(182, Height - 13, 234, Height - 3), Rose, 2.5f, (x, y, c) => x % 6 < 2 ? White : c);
             return cv.Finish(Ink, 0.4f);
         }
 
-        /// <summary>Calque animé : une ampoule de la guirlande sur deux brille plus fort, à tour de rôle.</summary>
+        /// <summary>Grande armoire ouverte, pleine de vêtements sur cintres.</summary>
+        private static void Wardrobe(VolumeCanvas cv)
+        {
+            cv.Piece(Box(22, 16, 126, 122), Wood, 3f, (x, y, c) => (x * 3 + y) % 23 == 0 ? Darker(c, 0.86f) : c);
+            cv.Piece(Box(17, 11, 131, 19), Darker(Wood, 1.15f), 2.5f);
+            cv.Piece(Box(28, 24, 120, 114), C(0.26f, 0.16f, 0.20f), 1.5f);
+            cv.Piece(Capsule(29f, 31f, 119f, 31f, 1.4f), Brass, 1.5f);
+            Color[] cloths = { C(0.22f, 0.42f, 0.28f), C(0.80f, 0.20f, 0.20f), Honey, C(0.22f, 0.30f, 0.62f), White, C(0.62f, 0.34f, 0.78f), Teal, C(1f, 0.52f, 0.12f) };
+            for (int i = 0; i < cloths.Length; i++)
+            {
+                float cx = 35f + i * 11f;
+                int kind = i;
+                float bottom = 84f + i * 7 % 11;
+                cv.Piece(Capsule(cx, 30f, cx, 36f, 0.7f), Brass, 0.8f);
+                cv.Piece((x, y) => y > 36 && y < bottom && Mathf.Abs(x - cx) < Mathf.Min(5.6f, 2.5f + (y - 36f) * 0.7f), cloths[i], 3.5f,
+                    (x, y, c) => kind % 3 == 0 && y % 9 < 2 ? Darker(c, 1.25f) : kind % 3 == 1 && Mathf.Abs(x - cx) < 0.8f ? Darker(c, 0.7f) : kind % 3 == 2 && (x + y * 2) % 9 == 0 ? White : c);
+            }
+
+            foreach ((float bx, Color color) in new[] { (38f, Rose), (62f, Teal), (88f, Honey), (110f, White) }) cv.Piece(Box(bx - 8f, 101f, bx + 8f, 113f), color, 2.5f, (x, y, c) => y == 104 ? Darker(c, 0.75f) : c);
+        }
+
+        /// <summary>Étagères : chapeaux en haut, bottes et boîtes en bas.</summary>
+        private static void Shelves(VolumeCanvas cv)
+        {
+            cv.Piece(Box(290, 16, 394, 122), Wood, 3f, (x, y, c) => (x * 3 + y) % 23 == 0 ? Darker(c, 0.86f) : c);
+            cv.Piece(Box(285, 11, 399, 19), Darker(Wood, 1.15f), 2.5f);
+            foreach (int top in new[] { 23, 53, 84 }) cv.Piece(Box(296, top, 388, top + 27), C(0.26f, 0.16f, 0.20f), 1.5f);
+
+            // Chapeaux : paille, haut-de-forme, toque, conique.
+            Color straw = C(0.94f, 0.80f, 0.48f);
+            cv.Piece(Ellipse(310f, 47f, 11f, 2.8f), straw, 1.5f); cv.Piece(Ellipse(310f, 42f, 6.5f, 6f), straw, 3f, (x, y, c) => y > 43 && y < 46 ? C(0.86f, 0.28f, 0.26f) : c);
+            cv.Piece(Box(329, 30, 341, 47), Ink, 3f, (x, y, c) => y > 41 && y < 45 ? Rose : c); cv.Piece(Ellipse(335f, 47f, 9.5f, 2.4f), Ink, 1.5f);
+            cv.Piece(Union(Ellipse(354f, 35f, 5f, 5f), Ellipse(362f, 35f, 5f, 5f), Box(352, 36, 364, 48)), White, 3f);
+            cv.Piece((x, y) => y > 32 && y < 49 && Mathf.Abs(x - 378f) < (y - 32f) * 0.62f, C(0.78f, 0.62f, 0.38f), 3f, (x, y, c) => y % 4 == 0 ? Darker(c, 0.8f) : c);
+
+            // Bottes et chaussures.
+            Color[] boots = { C(0.16f, 0.42f, 0.36f), C(0.52f, 0.32f, 0.18f), Ink, C(0.86f, 0.28f, 0.26f) };
+            for (int i = 0; i < boots.Length; i++)
+            {
+                float bx = 304f + i * 22f;
+                foreach (float shift in new[] { 0f, 8f }) cv.Piece(Union(Box(bx + shift, 61f, bx + shift + 6f, 78f), Box(bx + shift, 73f, bx + shift + 8f, 79f)), boots[i], 2.5f, (x, y, c) => y == 63 ? White : c);
+            }
+
+            foreach ((float bx, float half, Color color) in new[] { (312f, 13f, Rose), (342f, 12f, Teal), (372f, 13f, Honey) })
+            {
+                cv.Piece(Box(bx - half, 93f, bx + half, 110f), color, 3f, (x, y, c) => Mathf.Abs(x - bx) < 2f ? White : x % 8 == 0 ? Darker(c, 0.86f) : c);
+                cv.Piece(Box(bx - half - 1f, 89f, bx + half + 1f, 95f), Darker(color, 0.86f), 2f, (x, y, c) => Mathf.Abs(x - bx) < 2f ? White : c);
+            }
+        }
+
+        /// <summary>Calque animé : une ampoule du miroir sur deux brille plus fort, à tour de rôle.</summary>
         public static Color[,] Bulbs(int frame)
         {
             var p = new Color[Width, Height];
-            for (int i = 1; i * 14 < Width - 8; i++)
+            for (int i = 0; i < 12; i++)
             {
-                if (i % 2 != frame % 2) continue;
-                float cx = i * 14f, cy = Height - 13f - Mathf.Abs(Mathf.Sin(cx * Mathf.PI / 84f)) * 5f;
+                bool bright = (i / 2 + frame) % 2 == 0;
+                float cx = 208f + (i % 2 == 0 ? -40.5f : 40.5f), cy = Height - 48f - i / 2 * 11f, halo = bright ? 6.5f : 4.5f;
                 for (int x = (int)cx - 7; x <= cx + 7; x++)
                 {
                     for (int y = (int)cy - 7; y <= cy + 7; y++)
                     {
                         float d = Vector2.Distance(new Vector2(x, y), new Vector2(cx, cy));
-                        if (d < 7f) p[x, y] = C(1f, 0.94f, 0.66f, d < 2.6f ? 0.9f : d < 4.6f ? 0.32f : 0.14f);
+                        if (d < 2.6f) p[x, y] = bright ? C(1f, 0.99f, 0.88f) : C(0.96f, 0.82f, 0.46f);
+                        else if (d < halo) p[x, y] = C(1f, 0.95f, 0.69f, bright ? 0.28f : 0.1f);
                     }
                 }
             }
@@ -111,13 +152,13 @@ namespace FishAndChill.Editor
         /// <summary>Forme du verre du miroir (le reflet n'en déborde pas), pivot en bas au milieu.</summary>
         public static Color[,] MirrorMask()
         {
-            var p = new Color[40, 81];
-            for (int x = 0; x < 40; x++)
+            var p = new Color[74, 90];
+            for (int x = 0; x < 74; x++)
             {
-                for (int y = 0; y < 81; y++)
+                for (int y = 0; y < 90; y++)
                 {
-                    float dx = (x - 19.5f) / 20f, dy = (y - 62f) / 19f;
-                    if (y < 62 || dx * dx + dy * dy < 1f) p[x, y] = Color.white;
+                    float dx = (x - 36.5f) / 37f, dy = (y - 60f) / 30f;
+                    if (y < 60 || dx * dx + dy * dy < 1f) p[x, y] = Color.white;
                 }
             }
 

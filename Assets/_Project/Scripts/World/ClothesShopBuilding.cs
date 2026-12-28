@@ -41,28 +41,28 @@ namespace FishAndChill.World
                 map.AddObstacle(new Rect(InteriorOrigin + item.position, item.size));
             }
 
-            map.AddWalkableArea(new Rect(DressingOrigin + new Vector2(0.4f, 0.15f), new Vector2(DressingWidth - 0.8f, 5.05f)));
+            map.AddWalkableArea(new Rect(DressingOrigin + new Vector2(0.4f, 0.15f), new Vector2(DressingWidth - 0.8f, 4f)));
             map.AddObstacle(new Rect(DressingOrigin + Dais.position, Dais.size));
+            foreach (Vector2 stand in Stands) map.AddObstacle(new Rect(DressingOrigin + stand + new Vector2(-0.6f, -0.12f), new Vector2(1.2f, 0.34f)));
+            foreach (float x in new[] { 0.4f, 11.6f }) map.AddObstacle(new Rect(DressingOrigin + new Vector2(x, 0.15f), new Vector2(1f, 0.6f)));   // les plantes
         }
 
-        public const float DressingWidth = 15f;
-        public const float DressingHeight = 9f;
-        public const int DressingSlots = 22;
+        public const float DressingWidth = 13f;
+        public const float DressingHeight = 8f;
 
-        /// <summary>L'estrade du milieu du dressing, relative à son coin.</summary>
-        public static readonly Rect Dais = new Rect(2f, 2.31f, 11f, 0.94f);
+        /// <summary>Demi-hauteur vue par la caméra dans le dressing.</summary>
+        private const float DressingView = 5f;
 
-        /// <summary>Devant le miroir et sur le paillasson du dressing.</summary>
-        public static readonly Vector2 MirrorFoot = new Vector2(7.5f, 5.66f);
-        public static readonly Vector2 DressingExit = new Vector2(7.5f, 0.6f);
+        /// <summary>L'estrade ronde devant le miroir : emprise, puis pieds du pêcheur quand il y monte.</summary>
+        public static readonly Rect Dais = new Rect(4.75f, 2.65f, 3.5f, 1f);
+        public static readonly Vector2 Podium = new Vector2(6.5f, 3.375f);
 
-        /// <summary>Pieds du mannequin d'une place : douze contre le mur, de part et d'autre du miroir, dix sur l'estrade.</summary>
-        public static Vector2 DressingSlot(int slot)
-        {
-            if (slot < 6) return new Vector2(1f + slot * 1.0625f, 5.375f);
-            if (slot < 12) return new Vector2(8.6875f + (slot - 6) * 1.0625f, 5.375f);
-            return new Vector2(2.71875f + (slot - 12) * 1.0625f, 2.75f);
-        }
+        /// <summary>Bas du miroir et paillasson du dressing.</summary>
+        public static readonly Vector2 MirrorFoot = new Vector2(6.5f, 4.656f);
+        public static readonly Vector2 DressingExit = new Vector2(6.5f, 0.6f);
+
+        /// <summary>Pieds des mannequins de décoration : les dernières tenues gagnées.</summary>
+        public static readonly Vector2[] Stands = { new Vector2(3.3125f, 1.375f), new Vector2(9.6875f, 1.375f), new Vector2(1.625f, 1.875f), new Vector2(11.375f, 1.875f) };
 
         /// <summary>Coin bas-gauche du dressing (à droite de la boutique, hors de l'île).</summary>
         public Vector2 DressingOrigin => InteriorOrigin + new Vector2(20f, 0f);
@@ -92,7 +92,7 @@ namespace FishAndChill.World
             if (enter) Player.Teleport(DressingOrigin + DressingExit + new Vector2(0f, 0.3f), Vector2.up);
             else Player.Teleport(InteriorOrigin + new Vector2(Cabin.center.x, Cabin.yMin - 0.35f), Vector2.down);
             if (FollowCamera == null) return;
-            FollowCamera.SetBoundsOverride(CameraRect);
+            FollowCamera.SetBoundsOverride(CameraRect, enter ? DressingView : 0f);
             FollowCamera.SnapToTarget();
         }
     }

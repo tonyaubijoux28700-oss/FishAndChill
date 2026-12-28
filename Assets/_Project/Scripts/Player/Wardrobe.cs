@@ -41,6 +41,14 @@ namespace FishAndChill.Player
             return true;
         }
 
+        /// <summary>Les dernières tenues gagnées, la plus récente d'abord.</summary>
+        public List<Outfit> Latest(int count)
+        {
+            var latest = new List<Outfit>();
+            for (int i = _owned.Count - 1; i >= 0 && latest.Count < count; i--) latest.Add(_owned[i]);
+            return latest;
+        }
+
         /// <summary>Recharge depuis la sauvegarde (noms des tenues ; un nom inconnu est ignoré).</summary>
         public void Load(IEnumerable<string> names, int tickets)
         {

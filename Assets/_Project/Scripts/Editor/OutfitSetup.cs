@@ -28,23 +28,33 @@ namespace FishAndChill.Editor
                 new OutfitCatalog.Entry(Outfit.Explorer, "Explorateur", Rarity.Common, "Chapeau de cuir, foulard rouge et sac à dos, prêt pour la jungle."),
                 new OutfitCatalog.Entry(Outfit.Islander, "Fête de Mahana", Rarity.Common, "Paréo rouge, collier et couronne de fleurs fraîches. La tenue de l'île Mahana."),
                 new OutfitCatalog.Entry(Outfit.Mountaineer, "Montagnard", Rarity.Common, "Gilet vert, culotte de velours et feutre à plume. La tenue du lac d'Annecy."),
+                new OutfitCatalog.Entry(Outfit.Cook, "Cuisinier", Rarity.Common, "Grande toque et tablier déjà taché. Le poisson est frais !"),
+                new OutfitCatalog.Entry(Outfit.Detective, "Détective", Rarity.Common, "Imperméable et chapeau mou. Qui a mangé l'appât ?"),
                 new OutfitCatalog.Entry(Outfit.Yukata, "Yukata", Rarity.Uncommon, "Coton indigo semé de vaguelettes, large ceinture et chapeau de paille."),
                 new OutfitCatalog.Entry(Outfit.Diver, "Plongeur", Rarity.Uncommon, "Combinaison, masque relevé, bouteille et palmes. Pour rester au sec."),
                 new OutfitCatalog.Entry(Outfit.Turtle, "Tortue verte", Rarity.Uncommon, "La maison sur le dos, sans se presser. La tenue de la Grande Barrière."),
                 new OutfitCatalog.Entry(Outfit.Manta, "Raie manta", Rarity.Uncommon, "Deux grandes ailes pour planer entre les atolls. La tenue des Maldives."),
                 new OutfitCatalog.Entry(Outfit.Skeleton, "Squelette", Rarity.Uncommon, "Tous les os sont à leur place, promis. La tenue de la Côte des Squelettes."),
+                new OutfitCatalog.Entry(Outfit.Cowboy, "Cow-boy", Rarity.Uncommon, "Gilet de vachette et grand chapeau. Le lasso est resté au bateau."),
+                new OutfitCatalog.Entry(Outfit.Octopus, "Pieuvre", Rarity.Uncommon, "Huit bras de plus pour tenir la canne."),
                 new OutfitCatalog.Entry(Outfit.Captain, "Capitaine", Rarity.Rare, "Boutons dorés, épaulettes et casquette blanche : à vos ordres !"),
                 new OutfitCatalog.Entry(Outfit.Tuxedo, "Smoking", Rarity.Rare, "Noeud papillon et haut-de-forme, pour les grandes soirées à l'aquarium."),
                 new OutfitCatalog.Entry(Outfit.Macaw, "Ara", Rarity.Rare, "Bec crochu, plumes vives et longue queue bleue. La tenue du fleuve Amazone."),
                 new OutfitCatalog.Entry(Outfit.Viking, "Viking", Rarity.Rare, "Col de fourrure, cape bleue et casque à cornes. La tenue des fjords de Norvège."),
+                new OutfitCatalog.Entry(Outfit.Ranger, "Rôdeur", Rarity.Rare, "Cape à capuche, arc et carquois : personne ne l'entend arriver."),
+                new OutfitCatalog.Entry(Outfit.Magician, "Sorcier", Rarity.Rare, "Robe étoilée, barbe d'écume et chapeau tordu à la lune d'or."),
                 new OutfitCatalog.Entry(Outfit.Pirate, "Pirate", Rarity.Epic, "Manteau galonné d'or, tricorne et bandeau sur l'oeil."),
                 new OutfitCatalog.Entry(Outfit.Clownfish, "Poisson-clown", Rarity.Epic, "Trois bandes blanches et des nageoires. Anémone non fournie."),
                 new OutfitCatalog.Entry(Outfit.Lobster, "Homard", Rarity.Epic, "De vraies grosses pinces, et des antennes qui dépassent."),
                 new OutfitCatalog.Entry(Outfit.Samurai, "Samouraï", Rarity.Epic, "Armure laquée et casque au croissant d'or. La tenue de la baie d'Izu."),
                 new OutfitCatalog.Entry(Outfit.PolarBear, "Ours polaire", Rarity.Epic, "Chaud, doux, et de bonne humeur après manger. La tenue de la banquise."),
+                new OutfitCatalog.Entry(Outfit.Ronin, "Ronin", Rarity.Epic, "Un sabre long, un court, et plus aucun maître à servir."),
+                new OutfitCatalog.Entry(Outfit.Knight, "Chevalier", Rarity.Epic, "Heaume, panache, et un poisson d'or sur le tabard."),
                 new OutfitCatalog.Entry(Outfit.Shark, "Requin", Rarity.Legendary, "Une capuche pleine de dents et un aileron dans le dos."),
                 new OutfitCatalog.Entry(Outfit.HardHat, "Scaphandrier", Rarity.Legendary, "Casque de cuivre à hublots et semelles de plomb : la pièce rare."),
                 new OutfitCatalog.Entry(Outfit.Dragon, "Dragon de jade", Rarity.Legendary, "Écailles de jade, bois dorés et crinière de feu. La tenue de la baie d'Ha Long."),
+                new OutfitCatalog.Entry(Outfit.Cyber, "Cyber", Rarity.Legendary, "Visière, crête de fibres et néons. Pêche connectée."),
+                new OutfitCatalog.Entry(Outfit.Astronaut, "Astronaute", Rarity.Legendary, "Un petit pas pour le pêcheur, un grand plouf pour l'humanité."),
             });
 
             EditorUtility.SetDirty(catalog);
@@ -64,6 +74,7 @@ namespace FishAndChill.Editor
             var shop = Object.FindAnyObjectByType<World.ClothesShopBuilding>();
             OutfitCatalog catalog = CreateOrUpdate();
             so.FindProperty("_shop").objectReferenceValue = shop;
+            so.FindProperty("_camera").objectReferenceValue = Object.FindAnyObjectByType<World.CameraFollow>();
             so.FindProperty("_catalog").objectReferenceValue = catalog;
             so.FindProperty("_keeper").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Characters/Couturiere_0.png");
             so.FindProperty("_glow").objectReferenceValue = Art("Halo", CapsuleMachineArt.Glow());

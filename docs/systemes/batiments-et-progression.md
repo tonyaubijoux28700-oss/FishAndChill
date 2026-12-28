@@ -487,25 +487,29 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   11×8 au-dessus de celui du magasin de cartes : portant, étagère à chapeaux, casier de tissus, miroir, cabine, deux mannequins,
   table à couture, machine à capsules (sprite à part, ampoules animées) ; calque animé « Animation - Atelier » (rideau, machine à coudre) ; couturière animée (`ClothesShopArt.Keeper`,
   voix `Talk.Dressmaker`). Pas d'animal dans la pièce (choix du propriétaire).
-  - **Tenues** (`Player/Outfit`, 22, **purement cosmétiques, aucun bonus**) : noms, raretés et descriptions dans
+  - **Tenues** (`Player/Outfit`, 32, **purement cosmétiques, aucun bonus**) : noms, raretés et descriptions dans
     `Data/Tenues/Tenues.asset` (`OutfitCatalog`, écrit par `Editor/OutfitSetup`). Dix d'entre elles représentent une zone
-    (`CharacterPainter.ZoneOutfits.cs`). Dessinées par-dessus le pêcheur
+    (`CharacterPainter.ZoneOutfits.cs`) ; les dix dernières (rôdeur, ronin, cyber...) sont dans
+    `CharacterPainter.MoreOutfits.cs`. Dessinées par-dessus le pêcheur
     (`CharacterPainter.Outfits.cs`) dans toutes les poses ; visage, peau et cheveux restent ceux du joueur, son chapeau et son haut
     sont cachés. **Nouvelle zone : prévoir sa tenue.** Nouvelle tenue = une valeur à la fin de l'énumération, sa couleur dans
     `ShirtOf`, son dessin, sa ligne dans `OutfitSetup`.
   - **Machine à capsules** (`UI/CapsuleMenu`, règles pures `Player/CapsuleMachine`, dessins `Editor/CapsuleMachineArt`, décor
     `DressingRoomArt.Stage`), contre le mur du fond entre le portant et le comptoir : seule façon d'obtenir les tenues, en pièces du
     jeu. 1000 pièces le lancer (voulu cher) ; chances affichées : commune 38 %, peu commune 28 %, rare 18 %, épique 11 %,
-    légendaire 5 %. Un doublon devient un ticket. En moyenne 44 lancers pour les 22 tenues, tickets compris.
+    légendaire 5 %. Un doublon devient un ticket. En moyenne 66 lancers pour les 32 tenues, tickets compris.
     Tirage **en plein écran, joué par le joueur** : les pièces volent, il tourne la manivelle (E plusieurs fois, ou maintenu), la capsule
     roule vers lui et s'ouvre en trois coups, sa couleur montant jusqu'à la vraie rareté ; le pêcheur bondit dans la tenue (R : enfiler).
     La tenue est acquise et enregistrée dès la pièce mise ; Échap passe l'animation. Bruitages déjà dans le jeu (cartes, prise),
     branchés dans `SoundDirector`.
-  - **Dressing** (`UI/DressingRoom`, pièce 15×9 `Editor/DressingRoomArt`, à droite de la boutique ; `ClothesShopBuilding.GoToDressing`) :
-    on y entre par le rideau de la cabine (transition `UI/CurtainWipe`). Un socle par tenue, à la couleur de sa rareté, dans l'ordre du
-    catalogue ; ombre avec « ? » tant qu'on ne l'a pas, socle vide quand on la porte. E : enfiler, reposer, ou échanger ses tickets
-    (2, 3, 4, 6 ou 8 selon la rareté). Le grand miroir montre le reflet et rend ses propres habits. **22 places** : pour une tenue de
-    plus, ajouter une place (`DressingSlots`, `DressingSlot`). La couturière n'a plus de menu, elle explique seulement.
+  - **Dressing** (`UI/DressingRoom`, pièce 13×8 `Editor/DressingRoomArt`, à droite de la boutique ; `ClothesShopBuilding.GoToDressing`) :
+    on y entre par le rideau de la cabine (transition `UI/CurtainWipe`). Pièce volontairement **peu remplie** : quatre mannequins
+    montrent les dernières tenues gagnées (`Wardrobe.Latest`, E : enfiler ou reposer). Pour choisir parmi toutes, on monte sur
+    l'**estrade** devant le miroir (E) : la caméra s'approche (`CameraFollow.Focus`), le pêcheur porte la tenue montrée, tourne sur
+    lui-même et se reflète. Gauche / Droite (maintenu : défile), Haut / Bas : rareté suivante (`Player/OutfitChoice`, testé), E :
+    garder, ou échanger ses tickets (2, 3, 4, 6 ou 8 selon la rareté), Échap ou B : descendre avec la tenue vraiment portée. Bande du bas :
+    `UI/OutfitStrip` (ombre et « ? » pour une tenue pas encore gagnée). Aucune limite de places : une nouvelle tenue y apparaît toute
+    seule. La couturière n'a plus de menu, elle explique seulement.
   - **Sauvegarde** : tenues et tickets dans `PlayerProgress.Wardrobe` (`Player/Wardrobe`, `SaveData.Outfits` par nom,
     `OutfitTickets`), tenue portée dans `CharacterLook.Outfit` (`SaveManager.Wear`).
 - **Magasin de cartes** (`World/CardShopBuilding`, objet « Magasin de cartes », dessins `Editor/CardShopArt`, style en

@@ -3509,9 +3509,8 @@ namespace FishAndChill.Editor
             // Le dressing, derrière le rideau de la cabine.
             GameObject dressing = EnsureObject("Dressing", room.transform);
             dressing.transform.position = shop.DressingOrigin;
-            Collection.Rarity[] rarities = System.Array.ConvertAll(System.Linq.Enumerable.ToArray(OutfitSetup.CreateOrUpdate().Entries), e => e.Rarity);
-            SetSprite(dressing, PixelArt.Save($"{folder}/Dressing.png", DressingRoomArt.Interior(rarities), ppu, Vector2.zero), -5).spriteSortPoint = SpriteSortPoint.Center;
-            LoopLayer(dressing.transform, "Guirlande", $"{folder}/Dressing_Guirlande", 2, 0.7f, DressingRoomArt.Bulbs);
+            SetSprite(dressing, PixelArt.Save($"{folder}/Dressing.png", DressingRoomArt.Interior(), ppu, Vector2.zero), -5).spriteSortPoint = SpriteSortPoint.Center;
+            LoopLayer(dressing.transform, "Guirlande", $"{folder}/Dressing_Guirlande", 2, 0.55f, DressingRoomArt.Bulbs);
             return shop;
         }
 

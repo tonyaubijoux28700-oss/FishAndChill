@@ -30,6 +30,9 @@ namespace FishAndChill.World
         public void SetBoundsOverride(Rect? bounds, float size = 0f)
         {
             _boundsOverride = bounds;
+            _focus = null;
+            if (_beforeFocus > 0f && _camera != null) _camera.orthographicSize = _beforeFocus;
+            _beforeFocus = 0f;
             if (_camera == null) return;
             if (size > 0f)
             {
@@ -41,6 +44,28 @@ namespace FishAndChill.World
                 _camera.orthographicSize = _usualSize;
                 _usualSize = 0f;
             }
+        }
+
+        private Vector2? _focus;
+        private float _focusSize, _beforeFocus, _sizeVelocity;
+
+        /// <summary>Regarde un point de près (l'estrade du dressing), en douceur ; null pour revenir à la cible.</summary>
+        public void Focus(Vector2? point, float size = 0f)
+        {
+            _focus = point;
+            if (!point.HasValue) return;
+            if (_beforeFocus <= 0f) _beforeFocus = _camera.orthographicSize;
+            _focusSize = size;
+        }
+
+        private void UpdateFocus()
+        {
+            if (_beforeFocus <= 0f) return;
+            float target = _focus.HasValue ? _focusSize : _beforeFocus;
+            float size = Mathf.SmoothDamp(_camera.orthographicSize, target, ref _sizeVelocity, 0.18f);
+            bool arrived = Mathf.Abs(size - target) < 0.005f;
+            _camera.orthographicSize = arrived ? target : size;
+            if (arrived && !_focus.HasValue) _beforeFocus = 0f;
         }
 
         /// <summary>Décalage vers ce qu'il faut regarder (ex. le bouchon pendant la pêche) ; la caméra y glisse en douceur.</summary>
@@ -86,6 +111,8 @@ namespace FishAndChill.World
             {
                 return;
             }
+
+            UpdateFocus();
 
             // La secousse s'ajoute à la position suivie sans la perturber (on la retire avant de suivre).
             Vector3 basePosition = transform.position - _lastShake;
@@ -163,7 +190,7 @@ namespace FishAndChill.World
 
         private Vector3 DesiredPosition()
         {
-            Vector2 center = (Vector2)_target.position + (_boundsOverride.HasValue ? Vector2.zero : LookAhead);
+            Vector2 center = _focus ?? (Vector2)_target.position + (_boundsOverride.HasValue ? Vector2.zero : LookAhead);
             if (_camera != null && _camera.orthographic && (_boundsOverride.HasValue || _map != null))
             {
                 var halfExtents = new Vector2(_camera.orthographicSize * _camera.aspect, _camera.orthographicSize);

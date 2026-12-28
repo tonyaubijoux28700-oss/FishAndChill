@@ -37,12 +37,28 @@ namespace FishAndChill.Player
                 case Outfit.Viking: return Rgb(0.56f, 0.40f, 0.26f);
                 case Outfit.Dragon: return Rgb(0.12f, 0.62f, 0.48f);
                 case Outfit.PolarBear: return Rgb(0.95f, 0.96f, 0.99f);
+                case Outfit.Ranger: return Rgb(0.44f, 0.33f, 0.22f);
+                case Outfit.Ronin: return Rgb(0.30f, 0.32f, 0.38f);
+                case Outfit.Cyber: return Rgb(0.16f, 0.15f, 0.24f);
+                case Outfit.Cook: return Snow;
+                case Outfit.Detective: return Rgb(0.76f, 0.60f, 0.40f);
+                case Outfit.Cowboy: return Rgb(0.74f, 0.26f, 0.20f);
+                case Outfit.Octopus: return Rgb(0.62f, 0.34f, 0.78f);
+                case Outfit.Magician: return Rgb(0.28f, 0.22f, 0.58f);
+                case Outfit.Knight: return Rgb(0.66f, 0.71f, 0.80f);
+                case Outfit.Astronaut: return Rgb(0.93f, 0.94f, 0.97f);
                 default: return Rgb(1f, 0.52f, 0.12f);   // poisson-clown
             }
         }
 
         private static void DrawOutfit(Canvas c, Outfit outfit, bool side, bool back)
         {
+            if (outfit >= Outfit.Ranger)
+            {
+                DrawMoreOutfit(c, outfit, side, back);
+                return;
+            }
+
             if (outfit >= Outfit.Islander)
             {
                 DrawZoneOutfit(c, outfit, side, back);

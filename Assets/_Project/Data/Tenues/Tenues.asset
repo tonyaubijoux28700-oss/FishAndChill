@@ -33,6 +33,14 @@ MonoBehaviour:
     _name: Montagnard
     _rarity: 0
     _description: "Gilet vert, culotte de velours et feutre \xE0 plume. La tenue du lac d'Annecy."
+  - _outfit: 26
+    _name: Cuisinier
+    _rarity: 0
+    _description: "Grande toque et tablier d\xE9j\xE0 tach\xE9. Le poisson est frais !"
+  - _outfit: 27
+    _name: "D\xE9tective"
+    _rarity: 0
+    _description: "Imperm\xE9able et chapeau mou. Qui a mang\xE9 l'app\xE2t ?"
   - _outfit: 4
     _name: Yukata
     _rarity: 1
@@ -53,6 +61,14 @@ MonoBehaviour:
     _name: Squelette
     _rarity: 1
     _description: "Tous les os sont \xE0 leur place, promis. La tenue de la C\xF4te des Squelettes."
+  - _outfit: 28
+    _name: Cow-boy
+    _rarity: 1
+    _description: "Gilet de vachette et grand chapeau. Le lasso est rest\xE9 au bateau."
+  - _outfit: 29
+    _name: Pieuvre
+    _rarity: 1
+    _description: Huit bras de plus pour tenir la canne.
   - _outfit: 6
     _name: Capitaine
     _rarity: 2
@@ -69,6 +85,14 @@ MonoBehaviour:
     _name: Viking
     _rarity: 2
     _description: "Col de fourrure, cape bleue et casque \xE0 cornes. La tenue des fjords de Norv\xE8ge."
+  - _outfit: 23
+    _name: "R\xF4deur"
+    _rarity: 2
+    _description: "Cape \xE0 capuche, arc et carquois : personne ne l'entend arriver."
+  - _outfit: 30
+    _name: Sorcier
+    _rarity: 2
+    _description: "Robe \xE9toil\xE9e, barbe d'\xE9cume et chapeau tordu \xE0 la lune d'or."
   - _outfit: 8
     _name: Pirate
     _rarity: 3
@@ -89,6 +113,14 @@ MonoBehaviour:
     _name: Ours polaire
     _rarity: 3
     _description: "Chaud, doux, et de bonne humeur apr\xE8s manger. La tenue de la banquise."
+  - _outfit: 24
+    _name: Ronin
+    _rarity: 3
+    _description: "Un sabre long, un court, et plus aucun ma\xEEtre \xE0 servir."
+  - _outfit: 31
+    _name: Chevalier
+    _rarity: 3
+    _description: Heaume, panache, et un poisson d'or sur le tabard.
   - _outfit: 11
     _name: Requin
     _rarity: 4
@@ -101,3 +133,11 @@ MonoBehaviour:
     _name: Dragon de jade
     _rarity: 4
     _description: "\xC9cailles de jade, bois dor\xE9s et crini\xE8re de feu. La tenue de la baie d'Ha Long."
+  - _outfit: 25
+    _name: Cyber
+    _rarity: 4
+    _description: "Visi\xE8re, cr\xEAte de fibres et n\xE9ons. P\xEAche connect\xE9e."
+  - _outfit: 32
+    _name: Astronaute
+    _rarity: 4
+    _description: "Un petit pas pour le p\xEAcheur, un grand plouf pour l'humanit\xE9."

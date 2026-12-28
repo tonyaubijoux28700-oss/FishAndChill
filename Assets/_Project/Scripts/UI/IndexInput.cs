@@ -45,6 +45,16 @@ namespace FishAndChill.UI
             return gamepad != null && gamepad.buttonSouth.wasPressedThisFrame;
         }
 
+        /// <summary>Gauche (-1) ou droite (1) maintenue, pour faire défiler une longue liste.</summary>
+        public static int HeldHorizontal()
+        {
+            var keyboard = Keyboard.current;
+            var gamepad = Gamepad.current;
+            bool left = keyboard != null && (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed) || gamepad != null && gamepad.dpad.left.isPressed;
+            bool right = keyboard != null && (keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed) || gamepad != null && gamepad.dpad.right.isPressed;
+            return left == right ? 0 : left ? -1 : 1;
+        }
+
         /// <summary>Direction choisie cette image (-1, 0 ou 1 sur chaque axe, y vers le haut).</summary>
         public static (int dx, int dy) NavigationThisFrame()
         {
