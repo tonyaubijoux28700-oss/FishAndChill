@@ -23,6 +23,7 @@ MonoBehaviour:
     Top: 1
     TopColor: 8
     Bottom: 1
+    Outfit: 0
   _extras:
     Beard: {r: 0.82, g: 0.82, b: 0.8, a: 1}
     Beanie: {r: 0, g: 0, b: 0, a: 0}

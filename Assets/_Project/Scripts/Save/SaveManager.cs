@@ -276,6 +276,16 @@ namespace FishAndChill.Save
             }
         }
 
+        /// <summary>Le pêcheur enfile cette tenue (None : ses propres habits), aussitôt visible et sauvegardée.</summary>
+        public void Wear(Outfit outfit)
+        {
+            Look = Look.Clone();
+            Look.Outfit = outfit;
+            PlayerAnimator player = FindAnyObjectByType<PlayerAnimator>();
+            if (player != null) player.SetLook(Look);
+            MarkDirty();
+        }
+
         /// <summary>Écrit la sauvegarde maintenant.</summary>
         public void Save()
         {
@@ -298,6 +308,7 @@ namespace FishAndChill.Save
             data.VillagerRequests = Villagers.VillagerRequests.Capture();
             data.Pets = new List<string>(_progress.Pets.Owned);
             data.EquippedPet = _progress.Pets.Equipped;
+            data.Outfits = _progress.Wardrobe.Capture();
             data.HasNet = _progress.HasNet;
             data.PearlsFound = new List<string>(_progress.Pearls.Found);
             data.PearlsThreaded = new List<string>(_progress.Pearls.Threaded);
@@ -486,6 +497,7 @@ namespace FishAndChill.Save
 
             Villagers.VillagerRequests.Load(data.VillagerRequests);
             _progress.Pets.Load(data.Pets, data.EquippedPet);
+            _progress.Wardrobe.Load(data.Outfits);
             _progress.RestoreNet(data.HasNet);
             _progress.Pearls.Restore(data.PearlsFound, data.PearlsThreaded);
             _progress.Critters.Restore(data.CrittersStudied, data.CritterZones, data.CritterJar);

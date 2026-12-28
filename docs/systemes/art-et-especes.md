@@ -204,7 +204,7 @@
   paillasson du hall dans `Editor/VolumeAquariumHallArt`, coraux dans `Editor/VolumeAquariumTankArt`)),
   façades de la maison du joueur et de la tour de l'aquarium (`Editor/VolumeTownArt`), du phare (`Editor/LighthouseFacadeArt`),
   du labo (`Editor/LabFacadeArt`), de l'animalerie (`Editor/PetShopFacadeArt`), des maisons d'habitants
-  (`Editor/VillageFacadeArt`) et du magasin de cartes (`Editor/CardShopArt`) : toute l'île principale.
+  (`Editor/VillageFacadeArt`), du magasin de cartes (`Editor/CardShopArt`) et de la boutique de vêtements (`Editor/ClothesShopFacadeArt`) : toute l'île principale.
   Décor de l'île aussi (`Editor/VolumeDecorArt` : haies, buissons, massif, lampadaire, tonneau, caisses, panneau).
   Animaux de l'île aussi (`Editor/VolumeIslandLifeArt` : raie, poisson volant, papillon, bernard-l'ermite, frégate).
   Lac d'Annecy entier (`Editor/VolumeLakeArt` : eau calme, galets, pré alpin, chemin, falaise, cascade, passerelle,

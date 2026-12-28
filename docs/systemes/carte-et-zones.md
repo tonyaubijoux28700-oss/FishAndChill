@@ -205,7 +205,7 @@
 - **Aménagement** (`TownLayout`, appelé par `MapSetup`) : l'aquarium est au **milieu de l'île** (`LandCentroid`, porte une case sous le centre),
   la boutique près du départ. Aménagement **ordonné**, rues droites de 3 cases qui ne se longent jamais (pas de bande d'herbe coincée) : parvis symétrique
   devant l'aquarium, ouvert sur la **grande rue** (est-ouest, jusqu'au laboratoire) ; **allée centrale** dans l'axe de la porte, jusqu'à
-  la **rue du port** (animalerie, boutique, maison du sud-est) ; chemin de la plage en face de la boutique ; **route de l'ouest** (cour
+  la **rue du port** (animalerie, boutique de vêtements, boutique, maison du sud-est) ; chemin de la plage en face de la boutique ; **route de l'ouest** (cour
   de la maison, maison du nord-ouest) et **route de l'est** avec sa traverse (magasin de cartes, maison du nord-est). Tout est calculé
   depuis les portes des bâtiments (`PavePaths`). Décor de l'aquarium posé en miroir (`Mirror`, variantes imposées), lampadaires
   réguliers au bord des rues (`LightStreets`), à 4 cases minimum les uns des autres. **Petits pavés ronds** à bordure de pierres (`Editor/CobblePavingArt`, motif qui se répète toutes les 4 cases ; tuiles `Editor/CobblePavingTiles` dans un seul asset, `Bords/PavesRonds_Tuiles.asset`, choisies selon la case du monde) sur la couche `Rendu - Pavés` (double grille, bords arrondis) ; menu **Redessiner les pavés de Mahana** pour retoucher le dessin sans régénérer la carte. Décor sur `Décor`

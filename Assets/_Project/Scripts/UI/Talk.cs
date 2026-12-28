@@ -10,6 +10,7 @@ namespace FishAndChill.UI
     {
         public const string Merchant = "Le marchand";
         public const string PetSeller = "Le vendeur d'animaux";
+        public const string Dressmaker = "La couturière";
         public const string CardSeller = "La vendeuse de cartes";
 
         /// <summary>Des lettres viennent de s'écrire : qui, la réplique, première lettre (comprise), dernière (exclue).</summary>

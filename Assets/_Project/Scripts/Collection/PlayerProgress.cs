@@ -36,6 +36,9 @@ namespace FishAndChill.Collection
         /// <summary>Animaux de compagnie achetés, et celui qui accompagne le joueur.</summary>
         public PetCollection Pets { get; private set; }
 
+        /// <summary>Les tenues achetées à la boutique de vêtements.</summary>
+        public Player.Wardrobe Wardrobe { get; private set; }
+
         public PetCatalog PetCatalog => _petCatalog;
 
         public CardCatalog CardCatalog => _cardCatalog;
@@ -143,6 +146,8 @@ namespace FishAndChill.Collection
             Baits = new BaitBag();
             Pets = new PetCollection();
             Pets.Changed += RaiseChanged;
+            Wardrobe = new Player.Wardrobe();
+            Wardrobe.Changed += RaiseChanged;
             Legends = new LegendProgress();
             Legends.Changed += RaiseChanged;
             Pearls.Changed += RaiseChanged;   // perle trouvée ou enfilée : l'interface et la sauvegarde suivent

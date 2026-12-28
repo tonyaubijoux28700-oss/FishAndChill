@@ -19,6 +19,9 @@ namespace FishAndChill.Player
         public int TopColor;
         public int Bottom;
 
+        /// <summary>Tenue de la boutique de vêtements portée par-dessus (None : ses propres habits).</summary>
+        public Outfit Outfit;
+
         public CharacterLook Clone() => (CharacterLook)MemberwiseClone();
 
         public int Get(CharacterPart part)

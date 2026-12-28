@@ -9,7 +9,7 @@ namespace FishAndChill.Player
     /// débardeur, marinière) au choix. 3 images par direction (0 = à l'arrêt, 1 et 2 = pas de marche) ; le profil
     /// regarde à droite, la gauche en est le miroir. Tableaux [x, y] avec y depuis le bas ; pivot aux pieds.
     /// </summary>
-    public static class CharacterPainter
+    public static partial class CharacterPainter
     {
         public const int Width = 16;
         public const int Height = 24;
@@ -44,6 +44,16 @@ namespace FishAndChill.Player
             public Color Skin, Hair, HairLight, Shirt, Shorts, Stripe;
             public int HairStyle, Hat, Top;
             public NpcExtras Extras;
+            public Outfit Outfit;
+
+            /// <summary>Sous une tenue : pas de chapeau, un haut uni de la couleur de la tenue.</summary>
+            private void Undress()
+            {
+                if (Outfit == Outfit.None) return;
+                Hat = HatNone;
+                Top = TopTee;
+                Shirt = ShirtOf(Outfit);
+            }
 
             public Palette(CharacterLook look)
             {
@@ -58,6 +68,8 @@ namespace FishAndChill.Player
                 HairStyle = look.HairStyle;
                 Hat = look.Hat;
                 Top = look.Top;
+                Outfit = look.Outfit;
+                Undress();
             }
 
             public bool HasHat => Hat != HatNone;
@@ -380,6 +392,12 @@ namespace FishAndChill.Player
         /// </summary>
         private static Color[,] Finish(Canvas c, Palette p, bool side, bool back)
         {
+            if (p.Outfit != Outfit.None)
+            {
+                DrawOutfit(c, p.Outfit, side, back);
+                return c.Render();
+            }
+
             NpcExtras e = p.Extras;
             if (e == null)
             {

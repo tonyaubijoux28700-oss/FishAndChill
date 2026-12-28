@@ -166,6 +166,7 @@ namespace FishAndChill.Editor
                 new VillagerVoice(LabBuilding.ScientistName, 1.56f, 0.1f),
                 new VillagerVoice(Talk.Merchant, 1.05f, 0.11f),
                 new VillagerVoice(Talk.PetSeller, 1.22f, 0.105f),
+                new VillagerVoice(Talk.Dressmaker, 1.34f, 0.095f),
                 new VillagerVoice(Talk.CardSeller, 1.74f, 0.1f),
             };
 

@@ -79,6 +79,7 @@ namespace FishAndChill.Save
         /// <summary>Animaux de compagnie achetés, et celui qui accompagne le joueur (vide : aucun).</summary>
         public List<string> Pets = new List<string>();
         public string EquippedPet;
+        public List<string> Outfits = new List<string>();
 
         /// <summary>L'épuisette a-t-elle été achetée ?</summary>
         public bool HasNet;

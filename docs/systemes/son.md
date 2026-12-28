@@ -19,7 +19,7 @@ Provenance et licences : `Assets/_Project/Audio/LICENCES.md` (à compléter pour
   vérifie). La voix monte avant un « ? » ; les répliques entre parenthèses et les pensées sont muettes. Pendant un dialogue,
   mer, vent et musique baissent (`SoundDirector.TalkDuck`) : au premier essai, les voix étaient noyées dessous.
   **Tout écran où quelqu'un parle passe par `UI/Talk`** : `Type` si le texte s'écrit (dialogues, Dr Hina Teva), `Say` s'il
-  s'affiche d'un coup (marchand, animalerie, cartes, conseils de la fouille ; seul ce qui est entre « » est dit).
+  s'affiche d'un coup (marchand, animalerie, boutique de vêtements, cartes, conseils de la fouille ; seul ce qui est entre « » est dit).
 - **Fouille d'un fossile** (`FossilDigGame.Struck` / `Brushed` / `Freed`) : vrais coups d'un tailleur de pierre (ceux du pack
   de casse ont été refusés), pinceau tant qu'on frotte, craquement quand le fossile se fend, son de prise rare une fois dégagé.
 - **Voyage** (`TravelMenu.Departed` / `Arrived`) : la toile claque et le bois grince (`SoundDirector.SailPlan`), l'étrave fend l'eau pendant la traversée (mer et

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 723387732101ddf45a75275c78ffe0c4, type: 3}
+  m_Name: Tenues
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Player.OutfitCatalog
+  _entries:
+  - _outfit: 1
+    _name: "Cir\xE9 jaune"
+    _price: 300
+    _description: "Long cir\xE9, bottes et suro\xEEt : m\xEAme l'orage n'y peut rien."
+  - _outfit: 2
+    _name: "Pull de No\xEBl"
+    _price: 300
+    _description: "Gros pull \xE0 frise, \xE9charpe et bonnet \xE0 pompon, tricot\xE9s maison."
+  - _outfit: 3
+    _name: Explorateur
+    _price: 400
+    _description: "Chapeau de cuir, foulard rouge et sac \xE0 dos, pr\xEAt pour la jungle."
+  - _outfit: 4
+    _name: Yukata
+    _price: 500
+    _description: "Coton indigo sem\xE9 de vaguelettes, large ceinture et chapeau de paille."
+  - _outfit: 5
+    _name: Plongeur
+    _price: 600
+    _description: "Combinaison, masque relev\xE9, bouteille et palmes. Pour rester au sec."
+  - _outfit: 6
+    _name: Capitaine
+    _price: 800
+    _description: "Boutons dor\xE9s, \xE9paulettes et casquette blanche : \xE0 vos ordres !"
+  - _outfit: 7
+    _name: Smoking
+    _price: 1000
+    _description: "Noeud papillon et haut-de-forme, pour les grandes soir\xE9es \xE0 l'aquarium."
+  - _outfit: 8
+    _name: Pirate
+    _price: 1200
+    _description: "Manteau galonn\xE9 d'or, tricorne et bandeau sur l'oeil."
+  - _outfit: 9
+    _name: Poisson-clown
+    _price: 1200
+    _description: "Trois bandes blanches et des nageoires. An\xE9mone non fournie."
+  - _outfit: 10
+    _name: Homard
+    _price: 1500
+    _description: "De vraies grosses pinces, et des antennes qui d\xE9passent."
+  - _outfit: 11
+    _name: Requin
+    _price: 2000
+    _description: Une capuche pleine de dents et un aileron dans le dos.
+  - _outfit: 12
+    _name: Scaphandrier
+    _price: 3000
+    _description: "Casque de cuivre \xE0 hublots et semelles de plomb : la pi\xE8ce rare."

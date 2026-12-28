@@ -891,6 +891,7 @@ namespace FishAndChill.Editor
 
             // Animaux de compagnie : celui qui suit le joueur, et la boutique du vendeur de l'animalerie.
             PetSetup.Place(partie, movement, progress, skin);
+            OutfitSetup.Place(partie, movement, progress, skin);
 
             // Quête des fossiles : marteau de Marco, rocher de la tempête, fouille au laboratoire.
             FossilSetup.Install(partie, skin);

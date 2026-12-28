@@ -104,6 +104,7 @@ namespace FishAndChill.Player
                 result.Set(part, Clamp(result.Get(part), part));
             }
 
+            if (!System.Enum.IsDefined(typeof(Outfit), result.Outfit)) result.Outfit = Outfit.None;
             result.Name = CleanName(result.Name);
             return result;
         }

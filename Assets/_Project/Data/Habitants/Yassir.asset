@@ -23,6 +23,7 @@ MonoBehaviour:
     Top: 2
     TopColor: 2
     Bottom: 1
+    Outfit: 0
   _extras:
     Beard: {r: 0, g: 0, b: 0, a: 0}
     Beanie: {r: 0, g: 0, b: 0, a: 0}
@@ -40,6 +41,9 @@ MonoBehaviour:
     Mask: {r: 0, g: 0, b: 0, a: 0}
     Cap: {r: 0, g: 0, b: 0, a: 0}
     Hem: {r: 0, g: 0, b: 0, a: 0}
+    BushHat: {r: 0, g: 0, b: 0, a: 0}
+    SurfCap: {r: 0, g: 0, b: 0, a: 0}
+    Hachimaki: {r: 0, g: 0, b: 0, a: 0}
     Veil: {r: 0, g: 0, b: 0, a: 0}
     VeilSway: 0
     Glasses: 0

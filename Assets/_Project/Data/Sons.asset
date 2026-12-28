@@ -447,6 +447,10 @@ MonoBehaviour:
     _pitch: 1.22
     _gap: 0.105
     _volume: 1
+  - _speaker: "La couturi\xE8re"
+    _pitch: 1.34
+    _gap: 0.095
+    _volume: 1
   - _speaker: La vendeuse de cartes
     _pitch: 1.74
     _gap: 0.1

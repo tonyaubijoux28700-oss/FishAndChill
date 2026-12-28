@@ -99,9 +99,9 @@ namespace FishAndChill.Editor
                 : new Vector2Int((int)(sx / count), (int)(sy / count));
         }
 
-        public static Result Build(TerrainType[,] terrain, Vector2Int shop, Vector2Int aquarium, Vector2Int house, Vector2Int lab, Vector2Int petShop, Vector2Int cardShop, IReadOnlyList<Vector2Int> villagers, int seed)
+        public static Result Build(TerrainType[,] terrain, Vector2Int shop, Vector2Int aquarium, Vector2Int house, Vector2Int lab, Vector2Int petShop, Vector2Int cardShop, Vector2Int clothes, IReadOnlyList<Vector2Int> villagers, int seed)
         {
-            var layout = new Layout(terrain, shop, aquarium, house, lab, petShop, cardShop, villagers);
+            var layout = new Layout(terrain, shop, aquarium, house, lab, petShop, cardShop, clothes, villagers);
             layout.PavePlazas();
             layout.PavePaths();
             layout.ReserveAroundPaving(2);
@@ -111,6 +111,7 @@ namespace FishAndChill.Editor
             layout.DecorateLab();
             layout.DecoratePetShop();
             layout.DecorateCardShop();
+            layout.DecorateClothesShop();
             layout.DecorateVillagers();
             layout.LightStreets();
             layout.PlaceSignpost();
@@ -131,16 +132,18 @@ namespace FishAndChill.Editor
             private readonly Vector2Int _lab;
             private readonly Vector2Int _petShop;
             private readonly Vector2Int _cardShop;
+            private readonly Vector2Int _clothes;
             private readonly IReadOnlyList<Vector2Int> _villagers;
 
             public readonly Result Result;
 
-            public Layout(TerrainType[,] terrain, Vector2Int shop, Vector2Int aquarium, Vector2Int house, Vector2Int lab, Vector2Int petShop, Vector2Int cardShop, IReadOnlyList<Vector2Int> villagers)
+            public Layout(TerrainType[,] terrain, Vector2Int shop, Vector2Int aquarium, Vector2Int house, Vector2Int lab, Vector2Int petShop, Vector2Int cardShop, Vector2Int clothes, IReadOnlyList<Vector2Int> villagers)
             {
                 _house = house;
                 _lab = lab;
                 _petShop = petShop;
                 _cardShop = cardShop;
+                _clothes = clothes;
                 _villagers = villagers ?? new List<Vector2Int>();
                 _terrain = terrain;
                 _width = terrain.GetLength(0);
@@ -157,6 +160,7 @@ namespace FishAndChill.Editor
                 Block(lab.x - 6, lab.y, lab.x + 6, lab.y + 4);   // nurserie à gauche, bâtiment principal, aile des spécimens à droite
                 Block(petShop.x - 3, petShop.y, petShop.x + 3, petShop.y + 4);
                 Block(cardShop.x - 3, cardShop.y, cardShop.x + 3, cardShop.y + 4);
+                Block(clothes.x - 3, clothes.y, clothes.x + 3, clothes.y + 4);
                 foreach (Vector2Int home in _villagers)
                 {
                     Block(home.x - 2, home.y, home.x + 2, home.y + 4);
@@ -231,7 +235,7 @@ namespace FishAndChill.Editor
             {
                 PaveRect(_aquarium.x - PlazaHalfWidth, StreetTop + 1, _aquarium.x + PlazaHalfWidth, _aquarium.y - 1, grassOnly: false);
                 PaveRect(_shop.x - 4, PortBottom, _shop.x + 4, PortTop, grassOnly: false);
-                foreach (Vector2Int door in new[] { _house, _lab, _petShop, _cardShop }.Concat(_villagers)) Yard(door);
+                foreach (Vector2Int door in new[] { _house, _lab, _petShop, _cardShop, _clothes }.Concat(_villagers)) Yard(door);
             }
 
             /// <summary>
@@ -400,6 +404,17 @@ namespace FishAndChill.Editor
                 Put(cx - 3, cy - 3, DecorKind.Lamp);
                 Put(cx + 3, cy - 3, DecorKind.Lamp);
                 Put(cx + 4, cy + 4, DecorKind.Rock, 1);
+            }
+
+            /// <summary>Boutique de vêtements (sa cour touche la rue du port) : un lampadaire de chaque côté de la cour, deux massifs fleuris.</summary>
+            public void DecorateClothesShop()
+            {
+                int cx = _clothes.x;
+                int cy = _clothes.y;
+                Put(cx - 3, cy - 2, DecorKind.Lamp);
+                Put(cx + 3, cy - 2, DecorKind.Lamp);
+                Put(cx - 4, cy + 2, DecorKind.BushFlowers, 0);
+                Put(cx + 4, cy + 2, DecorKind.BushFlowers, 1);
             }
 
             /// <summary>Maisons des habitants : un massif fleuri ou un buisson à côté de chacune, en alternant les côtés.</summary>
