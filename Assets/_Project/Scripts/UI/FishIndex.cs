@@ -195,6 +195,11 @@ namespace FishAndChill.UI
         private Text _zoneText;
         private Text _description;
         private readonly Text[] _stats = new Text[3];
+        private RectTransform _lureBox;
+        private readonly RectTransform[] _lureSlots = new RectTransform[2];
+        private readonly Image[] _lureIcons = new Image[2];
+        private Text _lureName;
+        private Text _lureState;
         private Text _aquarium;
         private Text _help;
         private RectTransform _bannerRect;
@@ -345,6 +350,10 @@ namespace FishAndChill.UI
                 {
                     Select(SpeciesIndex.Move(_selected, dx, -dy, EntryColumns, EntryCount));
                 }
+                else if (IndexInput.ConfirmPressedThisFrame())
+                {
+                    HookLure();   // Espace sur une espèce : son leurre, s'il est déjà au joueur
+                }
 
                 if (zoneStep != 0 && ZoneCount > 1)
                 {
@@ -443,7 +452,11 @@ namespace FishAndChill.UI
                 return true;
             }
 
-            if (Over(_fishTab != null ? _fishTab.rectTransform : null, screen))
+            if (Over(_lureBox, screen))
+            {
+                HookLure();
+            }
+            else if (Over(_fishTab != null ? _fishTab.rectTransform : null, screen))
             {
                 ShowTab(IndexTab.Fish);
             }
@@ -557,6 +570,7 @@ namespace FishAndChill.UI
             _zoneListFocused = focused;
             RefreshZoneList();
             RefreshHelp();
+            RefreshLure();
         }
 
         public void Close()
@@ -1014,6 +1028,7 @@ namespace FishAndChill.UI
 
         private void RefreshDetail(CatchLog log, FishingZone zone)
         {
+            RefreshLure();
             List<FishSpecies> species = Current;
             bool any = species.Count > 0;
             _detailFish.gameObject.SetActive(any);
@@ -1066,7 +1081,7 @@ namespace FishAndChill.UI
                 _detailScientific.text = NetMode ? "Pas encore attrapée" : "Espèce pas encore pêchée";
                 _description.text = $"Indice : {LowerFirst(_timeText.text)}, {s.Rarity.DisplayName().ToLowerInvariant()}, " +
                       $"de {s.SizeRangeCm.x:0} à {s.SizeRangeCm.y:0} cm."
-                      + (NetMode ? "\nRamasse-la à l'épuisette dans les bulles !" : $"{FavoriteBaitText(s)}\nPêche-la pour en savoir plus !");
+                      + (NetMode ? "\nRamasse-la à l'épuisette dans les bulles !" : "\nPêche-la pour en savoir plus !");
                 _stats[0].text = "Prises\n—";
                 _stats[1].text = "Record\n—";
                 _stats[2].text = "Taille\n?";
@@ -1077,7 +1092,7 @@ namespace FishAndChill.UI
             Vector2 range = s.SizeRangeCm;
             _detailName.text = s.CommonName;
             _detailScientific.text = $"{s.ScientificName}  •  {s.Kind.DisplayName()}";
-            _description.text = (string.IsNullOrEmpty(s.Description) ? "—" : s.Description) + (NetMode ? string.Empty : FavoriteBaitText(s, true));   // pas d'appât à l'épuisette
+            _description.text = string.IsNullOrEmpty(s.Description) ? "—" : s.Description;
             _stats[0].text = $"Prises\n{log.CountOf(s.Id)}";
             _stats[1].text = $"Record\n{FishDisplayScale.SizeText(log.BestSizeOf(s.Id))}";
             _stats[2].text = $"Taille\n{range.x:0} à {range.y:0} cm";
@@ -1087,26 +1102,97 @@ namespace FishAndChill.UI
             _aquarium.color = specimen != null || (NetMode && _progress != null && _progress.Critters.IsStudied(s.Id)) ? new Color(0.22f, 0.50f, 0.18f) : InkSoft;
         }
 
-        /// <summary>
-        /// Ce qu'il faut pour la prendre, en couleur : ses types de leurres (exigés à partir de peu commune, sinon
-        /// simplement préférés) et ses hameçons (exigés à partir d'épique).
-        /// </summary>
-        private string FavoriteBaitText(FishSpecies species, bool newLine = false)
+        // ---------- Le bon leurre ----------
+
+        /// <summary>L'espèce de la canne affichée sur la page de droite (null pour l'épuisette, la préhistoire ou une espèce secrète).</summary>
+        private FishSpecies LureSpecies()
         {
-            if (species.Lures.Count == 0)
+            if (NetMode || PrehistoryMode || _progress == null || _progress.BaitCatalog == null || Current.Count == 0) return null;
+            FishSpecies s = Current[Mathf.Clamp(_selected, 0, Current.Count - 1)];
+            return s == null || Secret(s) ? null : s;
+        }
+
+        /// <summary>Le leurre à accrocher : le premier conseillé que le joueur a déjà (null s'il n'en a aucun).</summary>
+        private Bait OwnedLure(List<Bait> suited) => suited.Find(b => _progress.Baits.Owns(b.Id));
+
+        private void RefreshLure()
+        {
+            FishSpecies s = LureSpecies();
+            List<Bait> suited = s != null ? _progress.BaitCatalog.For(s) : null;
+            bool shown = suited != null && suited.Count > 0;
+            _lureBox.gameObject.SetActive(shown);
+            if (!shown) return;
+
+            for (int i = 0; i < _lureSlots.Length; i++)
             {
-                return string.Empty;
+                bool used = i < suited.Count;
+                _lureSlots[i].gameObject.SetActive(used);
+                if (used) _lureIcons[i].sprite = suited[i].Icon;
             }
 
-            string lures = JoinOr(species.Lures.Select(l => LureRules.Name(l)));
-            string text = LureRules.NeedsLure(species.Rarity) ? $"Ne mord qu'aux {lures}" : $"Mord à tout, surtout aux {lures}";
-            if (LureRules.NeedsHook(species.Rarity) && species.Hooks.Count > 0)
+            float left = -300f + Mathf.Min(suited.Count, _lureSlots.Length) * 98f + 14f;
+            _lureName.text = s.Rarity == Rarity.Common ? "Mord à tout"
+                : $"Mord {JoinOr(suited.Select(b => LureRules.To(b.DisplayName)))}";
+            if (LureRules.NeedsHook(s.Rarity) && s.Hooks.Count > 0)
             {
-                text += $", hameçon {JoinOr(species.Hooks.Select(h => LureRules.Name(h)))} obligatoire";
+                _lureName.text += $"\n<size={UiFactory.Size(18)}>Hameçon {JoinOr(s.Hooks.Select(h => LureRules.Name(h)))} obligatoire</size>";
             }
 
-            text = $"<color=#2E6B2A>{text}</color>";
-            return newLine ? "\n" + text : " " + text + ".";
+            Bait owned = OwnedLure(suited);
+            bool hooked = suited.Exists(b => b.Id == _progress.Baits.Equipped);
+            bool any = s.Rarity == Rarity.Common;
+            _lureState.text = any ? "N'importe quel leurre lui va, même le ver"
+                : hooked ? "Accroché à ta ligne"
+                : owned != null ? $"À toi   •   {(_zoneListFocused ? "Clic" : "Espace")} : accrocher {LureRules.The(owned.DisplayName)}"
+                : $"Chez le marchand, {suited[0].Price} pièces";
+            _lureState.color = any || hooked || owned != null ? new Color(0.18f, 0.42f, 0.16f) : InkSoft;
+            foreach (Text text in new[] { _lureName, _lureState })
+            {
+                RectTransform rect = text.rectTransform;
+                rect.sizeDelta = new Vector2(306f - left, rect.sizeDelta.y);
+                rect.anchoredPosition = new Vector2((left + 306f) * 0.5f, rect.anchoredPosition.y);
+            }
+        }
+
+        /// <summary>Accroche le bon leurre pour l'espèce affichée, s'il est déjà au joueur.</summary>
+        public void HookLure()
+        {
+            FishSpecies s = LureSpecies();
+            if (s == null || s.Rarity == Rarity.Common) return;
+            List<Bait> suited = _progress.BaitCatalog.For(s);
+            Bait owned = OwnedLure(suited);
+            if (owned == null || suited.Exists(b => b.Id == _progress.Baits.Equipped)) return;
+            _progress.Baits.Equip(owned.Id);
+            RefreshLure();
+        }
+
+        /// <summary>Ce que ce leurre apporte au joueur, d'après toutes les zones du carnet.</summary>
+        public LureGuide GuideFor(Bait bait) => LureGuide.For(bait, _progress.BaitCatalog,
+            _zones.Where(z => z != null).Select(z => new KeyValuePair<string, IEnumerable<FishSpecies>>(z.DisplayName, z.Species.Select(e => e.Species))), Log);
+
+        private void BuildLure(RectTransform page)
+        {
+            Image box = UiFactory.Sliced(page, "Leurre", _cell, new Color(1f, 0.95f, 0.80f));
+            _lureBox = box.rectTransform;
+            UiFactory.Center(_lureBox, new Vector2(0f, -141f), new Vector2(640f, 102f));
+            for (int i = 0; i < _lureSlots.Length; i++)
+            {
+                Image slot = UiFactory.Sliced(_lureBox, $"Case {i + 1}", _cell, CellTint);
+                _lureSlots[i] = slot.rectTransform;
+                UiFactory.Center(_lureSlots[i], new Vector2(-258f + i * 98f, 0f), new Vector2(92f, 72f));
+                _lureIcons[i] = UiFactory.Plain(_lureSlots[i], "Image", Color.white);
+                _lureIcons[i].preserveAspect = true;
+                UiFactory.Center(_lureIcons[i].rectTransform, Vector2.zero, new Vector2(84f, 56f));
+            }
+
+            _lureName = InkLabel(_lureBox, "Nom", 23, TextAnchor.MiddleLeft, Ink);
+            _lureName.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _lureName.resizeTextForBestFit = true;   // deux leurres et un hameçon : rapetisse au lieu de déborder
+            _lureName.resizeTextMaxSize = _lureName.fontSize;
+            _lureName.resizeTextMinSize = Mathf.Max(10, _lureName.fontSize * 2 / 3);
+            UiFactory.Center(_lureName.rectTransform, new Vector2(60f, 14f), new Vector2(480f, 58f));
+            _lureState = InkLabel(_lureBox, "État", 19, TextAnchor.MiddleLeft, InkSoft);
+            UiFactory.Center(_lureState.rectTransform, new Vector2(60f, -32f), new Vector2(480f, 24f));
         }
 
         /// <summary>« a », « a ou b », « a, b ou c ».</summary>
@@ -1493,7 +1579,7 @@ namespace FishAndChill.UI
             UiFactory.Center(_detailScientific.rectTransform, new Vector2(0f, 272f), new Vector2(680f, 30f));
 
             Image backdrop = UiFactory.Sliced(page, "Fond d'eau", SkinSprite(s => s.WaterBackdrop), SkinTint(new Color(0.2f, 0.55f, 0.65f)));
-            UiFactory.Center(backdrop.rectTransform, new Vector2(0f, 120f), new Vector2(620f, 240f));
+            UiFactory.Center(backdrop.rectTransform, new Vector2(0f, 143f), new Vector2(620f, 212f));
             _detailFish = UiFactory.Plain(backdrop.rectTransform, "Poisson", Color.white);
             _detailFish.preserveAspect = true;
             _detailShine = ShineSweep.Attach(_detailFish);
@@ -1502,28 +1588,29 @@ namespace FishAndChill.UI
             // Ligne d'icônes : rareté, heure, zone.
             _rarityGem = UiFactory.Plain(page, "Rareté", Color.white);
             _rarityGem.sprite = SkinSprite(s => s.Gem);
-            UiFactory.Center(_rarityGem.rectTransform, new Vector2(-290f, -28f), new Vector2(26f, 26f));
+            UiFactory.Center(_rarityGem.rectTransform, new Vector2(-290f, 14f), new Vector2(26f, 26f));
             _rarityText = InkLabel(page, "Rareté (texte)", 22, TextAnchor.MiddleLeft, Ink);
-            UiFactory.Center(_rarityText.rectTransform, new Vector2(-200f, -28f), new Vector2(150f, 30f));
+            UiFactory.Center(_rarityText.rectTransform, new Vector2(-200f, 14f), new Vector2(150f, 30f));
             _timeIcon = UiFactory.Plain(page, "Heure", Color.white);
-            UiFactory.Center(_timeIcon.rectTransform, new Vector2(-95f, -28f), new Vector2(30f, 30f));
+            UiFactory.Center(_timeIcon.rectTransform, new Vector2(-95f, 14f), new Vector2(30f, 30f));
             _timeText = InkLabel(page, "Heure (texte)", 22, TextAnchor.MiddleLeft, Ink);
-            UiFactory.Center(_timeText.rectTransform, new Vector2(10f, -28f), new Vector2(180f, 30f));
+            UiFactory.Center(_timeText.rectTransform, new Vector2(10f, 14f), new Vector2(180f, 30f));
             _timeText.resizeTextForBestFit = true;   // « Le jour, sous la pluie » : rapetisse au lieu de déborder
             _timeText.resizeTextMaxSize = _timeText.fontSize;
             _timeText.resizeTextMinSize = Mathf.Max(10, _timeText.fontSize * 2 / 3);
             _zoneText = InkLabel(page, "Zone", 22, TextAnchor.MiddleRight, InkSoft);
-            UiFactory.Center(_zoneText.rectTransform, new Vector2(220f, -28f), new Vector2(200f, 30f));
+            UiFactory.Center(_zoneText.rectTransform, new Vector2(220f, 14f), new Vector2(200f, 30f));
 
             _description = InkLabel(page, "Description", 23, TextAnchor.UpperCenter, Ink);
             _description.horizontalOverflow = HorizontalWrapMode.Wrap;
             _description.lineSpacing = 1.05f;
-            UiFactory.Center(_description.rectTransform, new Vector2(0f, -110f), new Vector2(640f, 100f));
+            UiFactory.Center(_description.rectTransform, new Vector2(0f, -48f), new Vector2(640f, 88f));
+            BuildLure(page);
 
             for (int i = 0; i < _stats.Length; i++)
             {
                 Image box = UiFactory.Sliced(page, $"Chiffre {i + 1}", _cell, CellTint);
-                UiFactory.Center(box.rectTransform, new Vector2(-215f + i * 215f, -228f), new Vector2(200f, 78f));
+                UiFactory.Center(box.rectTransform, new Vector2(-215f + i * 215f, -234f), new Vector2(200f, 78f));
                 _stats[i] = InkLabel(box.rectTransform, "Texte", 22, TextAnchor.MiddleCenter, Ink);
                 UiFactory.Stretch(_stats[i].rectTransform);
             }

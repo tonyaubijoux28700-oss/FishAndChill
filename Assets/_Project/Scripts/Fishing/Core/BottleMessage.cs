@@ -43,7 +43,7 @@ namespace FishAndChill.Fishing
         public static int Coins(Random random) => MinCoins + random.Next(0, MaxCoins - MinCoins + 1);
 
         /// <summary>
-        /// Le message de la bouteille. <paramref name="favoriteBait"/> donne le nom de l'appât préféré d'une espèce
+        /// Le message de la bouteille. <paramref name="favoriteBait"/> donne l'appât préféré d'une espèce avec son article (« au poisson nageur »)
         /// (ou null). Deux fois sur trois, s'il reste des espèces à découvrir dans la zone, c'est un indice sur l'une d'elles.
         /// </summary>
         public static string Write(IList<FishSpecies> zoneSpecies, CatchLog log, Func<FishSpecies, string> favoriteBait, Random random)
@@ -78,7 +78,7 @@ namespace FishAndChill.Fishing
             if (!string.IsNullOrEmpty(bait))
             {
                 string pronoun = species.Kind == CreatureKind.Fish ? "il" : "elle";
-                text += $" On dit qu'{pronoun} ne résiste pas aux {bait.ToLowerInvariant()}.";
+                text += $" On dit qu'{pronoun} ne résiste pas {bait}.";
             }
 
             return text;

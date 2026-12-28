@@ -59,6 +59,49 @@ namespace FishAndChill.Tests
         }
 
         [Test]
+        public void Bag_MergesOldModelsThatBecameTheSameLure()
+        {
+            var bag = new BaitBag();
+            bag.Restore(new[] { new KeyValuePair<string, int>("frais", 12), new KeyValuePair<string, int>("frais", 8), new KeyValuePair<string, int>("nageur", -1), new KeyValuePair<string, int>("nageur", -1) }, "nageur");
+            Assert.That(bag.Count("frais"), Is.EqualTo(20));
+            Assert.That(bag.Count("nageur"), Is.EqualTo(BaitBag.Unlimited));
+            Assert.That(bag.Owned.Count, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void Catalog_AdvisesTheRightLure_AndTheGuideCounts()
+        {
+            Bait Lure(string id, LureType type)
+            {
+                var b = ScriptableObject.CreateInstance<Bait>();
+                b.hideFlags = HideFlags.HideAndDontSave;
+                b.name = id;
+                b.Configure(id, string.Empty, 10, 0, new FishSpecies[0]);
+                b.ConfigureType(type, string.Empty);
+                return b;
+            }
+
+            Bait worm = Lure("ver", LureType.Natural), fresh = Lure("frais", LureType.Natural), minnow = Lure("nageur", LureType.Minnow);
+            var catalog = ScriptableObject.CreateInstance<BaitCatalog>();
+            catalog.hideFlags = HideFlags.HideAndDontSave;
+            catalog.Configure(new[] { worm, fresh, minnow });
+            FishSpecies common = TestFish.Species("guide-commune", 5), uncommon = TestFish.Species("guide-peu", 10), rare = TestFish.Species("guide-rare", 30);
+            JsonUtility.FromJsonOverwrite("{\"_rarity\":0,\"_lures\":[3]}", common);
+            JsonUtility.FromJsonOverwrite("{\"_rarity\":1,\"_lures\":[0]}", uncommon);
+            JsonUtility.FromJsonOverwrite("{\"_rarity\":2,\"_lures\":[0,3]}", rare);
+            Assert.That(catalog.For(common), Is.EqualTo(new[] { worm }));
+            Assert.That(catalog.For(uncommon), Is.EqualTo(new[] { worm }));
+            Assert.That(catalog.For(rare), Is.EqualTo(new[] { fresh, minnow }));
+
+            var zones = new[] { new KeyValuePair<string, IEnumerable<FishSpecies>>("Lac", new[] { common, uncommon }), new KeyValuePair<string, IEnumerable<FishSpecies>>("Mer", new[] { uncommon, rare }) };
+            LureGuide guide = LureGuide.For(worm, catalog, zones, null);
+            Assert.That(guide.Total, Is.EqualTo(2));
+            Assert.That(guide.Missing, Is.EqualTo(2));
+            Assert.That(guide.BestZones[0], Is.EqualTo("Lac"));
+            Assert.That(LureGuide.For(minnow, catalog, zones, null).BestZones, Is.EqualTo(new[] { "Mer" }));
+        }
+
+        [Test]
         public void LabBait_SuitsEverySpecies_ButRaresMost()
         {
             FishSpecies rare = TestFish.Species("lab-rare", 10);

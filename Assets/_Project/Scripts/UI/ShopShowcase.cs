@@ -77,10 +77,10 @@ namespace FishAndChill.UI
             _name = UiFactory.TitlePlaque(_root, skin, string.Empty, 36, new Vector2(380f, 250f), new Vector2(600f, 84f), out _);
             _detail = UiFactory.Label(_root, "Effet", 27, TextAnchor.UpperLeft, Color.white);
             _detail.horizontalOverflow = HorizontalWrapMode.Wrap;
-            UiFactory.Center(_detail.rectTransform, new Vector2(380f, 110f), new Vector2(580f, 170f));
+            UiFactory.Center(_detail.rectTransform, new Vector2(380f, 116f), new Vector2(580f, 170f));
             _status = UiFactory.Label(_root, "État", 28, TextAnchor.MiddleLeft, Color.white);
             UiFactory.Bold(_status);
-            UiFactory.Center(_status.rectTransform, new Vector2(380f, -10f), new Vector2(580f, 50f));
+            UiFactory.Center(_status.rectTransform, new Vector2(380f, -22f), new Vector2(580f, 50f));
             _price = UiFactory.TitlePlaque(_root, skin, string.Empty, 34, new Vector2(380f, -90f), new Vector2(320f, 72f), out RectTransform pricePlaque);
             _pricePlaque = pricePlaque.GetComponent<Image>();
             _action = UiFactory.TitlePlaque(_root, skin, string.Empty, 28, new Vector2(380f, -180f), new Vector2(440f, 64f), out _actionPlaque);

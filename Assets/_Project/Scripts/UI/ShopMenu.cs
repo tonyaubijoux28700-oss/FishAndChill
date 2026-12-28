@@ -699,9 +699,20 @@ namespace FishAndChill.UI
 
         private static string UpperFirst(string text) => string.IsNullOrEmpty(text) ? text : char.ToUpperInvariant(text[0]) + text.Substring(1);
 
+        /// <summary>À quoi sert le leurre, combien d'espèces y mordent, et où l'emporter.</summary>
+        private string BaitDetail(Bait bait, BaitCatalog catalog, FishIndex book)
+        {
+            string text = $"{bait.Description} {(bait.Unlimited ? "Réutilisable." : $"Paquet de {bait.Uses}.")}";
+            if (book == null) return text;
+            LureGuide guide = book.GuideFor(bait);
+            text += $"\n<color=#FFD64D>{guide.Text}</color>";
+            return guide.BestZones.Count == 0 || bait == catalog.Default ? text : text + $"\nSurtout ici : {string.Join(", ", guide.BestZones)}.";
+        }
+
         private void AddBaits()
         {
             BaitCatalog catalog = _progress.BaitCatalog;
+            var book = FindAnyObjectByType<FishIndex>(FindObjectsInactive.Include);
             for (int i = 0; catalog != null && i < catalog.Baits.Count; i++)
             {
                 Bait bait = catalog.Baits[i];
@@ -713,7 +724,7 @@ namespace FishAndChill.UI
                 {
                     Picture = bait.Icon,
                     Name = bait.DisplayName,
-                    Detail = $"{bait.Description}\n{UpperFirst(LureRules.Name(bait.LureType))}, {(bait.Unlimited ? "réutilisable" : $"paquet de {bait.Uses}")}. {bait.Model}",
+                    Detail = BaitDetail(bait, catalog, book),
                     Buy = () => BuyBait(index),
                 };
 

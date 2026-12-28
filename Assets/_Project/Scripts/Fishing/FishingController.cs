@@ -913,8 +913,8 @@ namespace FishAndChill.Fishing
 
             string Favorite(FishSpecies s)
             {
-                foreach (Gear.LureType lure in s.Lures) return Gear.LureRules.Name(lure);   // son premier type de leurre
-                return null;
+                List<Gear.Bait> suited = _progress.BaitCatalog != null ? _progress.BaitCatalog.For(s) : null;
+                return suited != null && suited.Count > 0 ? Gear.LureRules.To(suited[0].DisplayName) : null;
             }
 
             // Pelle en poche, une bouteille sur trois roule la carte au trésor de la zone (tant qu'elle n'est pas trouvée).

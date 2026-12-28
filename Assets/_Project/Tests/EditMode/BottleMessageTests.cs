@@ -11,7 +11,7 @@ namespace FishAndChill.Tests
         public void Hint_DescribesTheSpecies_WithoutNamingIt()
         {
             FishSpecies species = TestFish.Species("poisson-mystere", 10, 20f, 85f);
-            string hint = BottleMessage.Hint(species, s => "Leurre brillant");
+            string hint = BottleMessage.Hint(species, s => "au leurre brillant");
 
             Assert.That(hint, Does.Contain("85 cm"));
             Assert.That(hint, Does.Contain("leurre brillant"));

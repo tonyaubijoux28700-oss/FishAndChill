@@ -16,11 +16,11 @@ namespace FishAndChill.Gear
 
         /// <summary>
         /// L'espèce peut-elle mordre avec ce leurre et cet hameçon ? <paramref name="starterBait"/> : l'appât de départ (ver
-        /// de terreau, gratuit et illimité) n'attrape que jusqu'aux rares, jamais les épiques ni les légendaires.
+        /// de terreau, gratuit et illimité) n'attrape que les communes et les peu communes, jamais les rares ni au-dessus.
         /// </summary>
         public static bool Allows(Rarity rarity, LureType lure, HookType hook, IReadOnlyCollection<LureType> lures, IReadOnlyCollection<HookType> hooks, bool starterBait = false)
         {
-            if (starterBait && rarity >= Rarity.Epic) return false;
+            if (starterBait && rarity >= Rarity.Rare) return false;
             if (rarity <= Rarity.Common) return true;
             bool lureOk = lures == null || lures.Count == 0 || Contains(lures, lure);
             if (!lureOk) return false;
@@ -28,9 +28,7 @@ namespace FishAndChill.Gear
             return hooks == null || hooks.Count == 0 || Contains(hooks, hook);
         }
 
-        /// <summary>Ce qu'il faut pour cette rareté, en clair : rien, le leurre, ou le leurre et l'hameçon.</summary>
-        public static bool NeedsLure(Rarity rarity) => rarity > Rarity.Common;
-
+        /// <summary>L'hameçon ne compte qu'à partir des épiques.</summary>
         public static bool NeedsHook(Rarity rarity) => rarity >= Rarity.Epic;
 
         private static bool Contains<T>(IReadOnlyCollection<T> list, T value)
@@ -53,7 +51,7 @@ namespace FishAndChill.Gear
                 case "ondulante": return LureType.Spinner;   // ondulantes retirées : rangées avec les cuillères
                 case "nageur": case "leurre": return LureType.Minnow;
                 case "souple": return LureType.Minnow;      // leurres souples retirés : rangés avec les poissons nageurs
-                case "surface": return LureType.Surface;
+                case "surface": return LureType.Minnow;     // leurres de surface retirés : rangés avec le poisson nageur
                 case "jig": case "lumineux": return LureType.Jig;
                 case "turlutte": return LureType.Jig;       // turluttes retirées : rangées avec les jigs
                 case "traine": return LureType.Troll;
@@ -77,22 +75,19 @@ namespace FishAndChill.Gear
             }
         }
 
-        /// <summary>Nom d'un type de leurre, pour le carnet et le marchand (au pluriel).</summary>
-        public static string Name(LureType type)
+        /// <summary>« le poisson nageur », « la cuillère », « l'appât frais » : le nom d'un leurre avec son article.</summary>
+        public static string The(string name)
         {
-            switch (type)
-            {
-                case LureType.Natural: return "appâts naturels";
-                case LureType.Spinner: return "cuillères tournantes";
-                case LureType.Spoon: return "ondulantes";
-                case LureType.Minnow: return "poissons nageurs";
-                case LureType.SoftBait: return "leurres souples";
-                case LureType.Surface: return "leurres de surface";
-                case LureType.Jig: return "jigs métalliques";
-                case LureType.SquidJig: return "turluttes";
-                case LureType.Troll: return "leurres de traîne";
-                default: return "mouches";
-            }
+            string low = name.ToLowerInvariant();
+            if ("aâeéèêiouhy".IndexOf(low[0]) >= 0) return "l'" + low;
+            return (low.StartsWith("cuillère") || low.StartsWith("mouche") ? "la " : "le ") + low;
+        }
+
+        /// <summary>« au poisson nageur », « à la cuillère », « à l'appât frais ».</summary>
+        public static string To(string name)
+        {
+            string the = The(name);
+            return the.StartsWith("le ") ? "au " + the.Substring(3) : "à " + the;
         }
 
         public static string Name(HookType type)
@@ -115,21 +110,15 @@ namespace FishAndChill.Gear
         {
             switch (id)
             {
-                case "MieDePain": return "VerDeTerreau";
-                case "VerDeTerre": return "VerDeTerreau";
-                case "Crevette": return "CrevetteGrise";
-                case "Calmar": return "LaniereCalmar";
-                case "LeurreBrillant": return "PaletteAglia";
-                case "AppatLumineux": return "SlowJig";
-                // Ondulantes, leurres souples et turluttes retirés : remplacés par le modèle voisin.
-                case "OndulanteToby": return "PaletteAglia";
-                case "OndulanteCrocodile": return "PaletteColorado";
-                case "Devon": return "PaletteSaule";
-                case "ShadPalette": return "Minnow";
-                case "Finesse": return "Crankbait";
-                case "Grub": return "Jerkbait";
-                case "Egi": return "CastingJig";
-                case "TurluttePhospho": return "SlowJig";
+                case "MieDePain": case "VerDeTerre": return "VerDeTerreau";
+                case "Crevette": case "Calmar": case "Asticots": case "LaniereCalmar": return "CrevetteGrise";
+                case "LeurreBrillant": case "OndulanteToby": case "OndulanteCrocodile": case "Devon":
+                case "PaletteAglia": case "PaletteSaule": return "PaletteColorado";
+                case "ShadPalette": case "Finesse": case "Grub": case "Minnow": case "Jerkbait":
+                case "Popper": case "Stickbait": case "WalkingTheDog": return "Crankbait";
+                case "AppatLumineux": case "Egi": case "TurluttePhospho": case "Pilker": case "CastingJig": return "SlowJig";
+                case "PlumeTraine": return "JupeOctopus";
+                case "MoucheAdams": case "WoollyBugger": return "StreamerClouser";
                 default: return id;
             }
         }

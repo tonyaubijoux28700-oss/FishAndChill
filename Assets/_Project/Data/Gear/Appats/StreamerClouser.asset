@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2b729c5ebdbd7c4fb75cdff2acb7630, type: 3}
   m_Name: StreamerClouser
   m_EditorClassIdentifier: FishAndChill::FishAndChill.Gear.Bait
-  _displayName: Streamer Clouser
+  _displayName: Mouche
   _icon: {fileID: 21300000, guid: 183962d5e00cfc74499e20230b33e14c, type: 3}
-  _description: "Un streamer \xE0 yeux halt\xE8res qui plonge et remonte comme un petit poisson : saumons et bars."
-  _price: 130
+  _description: "Quelques poils et deux yeux rouges : truites, ombles et leurs cousins n'y r\xE9sistent pas."
+  _price: 110
   _uses: 0
   _favorites: []
   _favoriteBonus: 3
@@ -24,6 +24,6 @@ MonoBehaviour:
   _favoritesOnly: 0
   _biteWaitFactor: 1
   _lureType: 9
-  _model: 'Imite un petit poisson : plus de rares.'
+  _model: Pour les truites et leurs cousins.
   _universal: 0
   _labBait: 0

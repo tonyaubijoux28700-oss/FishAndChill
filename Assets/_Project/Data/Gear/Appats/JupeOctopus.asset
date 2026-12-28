@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2b729c5ebdbd7c4fb75cdff2acb7630, type: 3}
   m_Name: JupeOctopus
   m_EditorClassIdentifier: FishAndChill::FishAndChill.Gear.Bait
-  _displayName: Jupe octopus
+  _displayName: Leurre du large
   _icon: {fileID: 21300000, guid: e898e0c0a0c9222469579186ca9515d2, type: 3}
-  _description: "Un leurre de tra\xEEne \xE0 t\xEAte de r\xE9sine et jupe de lani\xE8res qui pulse derri\xE8re le bateau : thons et coryph\xE8nes."
+  _description: "Une jupe de lani\xE8res qui pulse dans les vagues : thons et marlins foncent dessus."
   _price: 320
   _uses: 0
   _favorites: []
   _favoriteBonus: 3
-  _rareBonus: 1
+  _rareBonus: 1.2
   _nightBonus: 1
   _favoritesOnly: 0
   _biteWaitFactor: 1
   _lureType: 8
-  _model: "T\xEAte de r\xE9sine et jupe de lani\xE8res."
+  _model: "Pour les g\xE9ants du large."
   _universal: 0
   _labBait: 0

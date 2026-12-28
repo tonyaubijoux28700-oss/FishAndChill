@@ -34,7 +34,8 @@ namespace FishAndChill.Tests
         public void StarterBaitStopsAtRares()
         {
             var natural = new[] { LureType.Natural };
-            Assert.IsTrue(LureRules.Allows(Rarity.Rare, LureType.Natural, HookType.Aberdeen, natural, Hooks, starterBait: true));
+            Assert.IsTrue(LureRules.Allows(Rarity.Uncommon, LureType.Natural, HookType.Aberdeen, natural, Hooks, starterBait: true));
+            Assert.IsFalse(LureRules.Allows(Rarity.Rare, LureType.Natural, HookType.Aberdeen, natural, Hooks, starterBait: true));
             Assert.IsFalse(LureRules.Allows(Rarity.Epic, LureType.Natural, HookType.Treble, natural, new[] { HookType.Treble }, starterBait: true));
             Assert.IsTrue(LureRules.Allows(Rarity.Epic, LureType.Natural, HookType.Treble, natural, new[] { HookType.Treble }));
         }
@@ -62,10 +63,10 @@ namespace FishAndChill.Tests
         public void ConvertsOldBaits()
         {
             Assert.AreEqual("VerDeTerreau", LureRules.ConvertOldBait("MieDePain"));
-            Assert.AreEqual("PaletteAglia", LureRules.ConvertOldBait("LeurreBrillant"));
-            Assert.AreEqual("Popper", LureRules.ConvertOldBait("Popper"));
+            Assert.AreEqual("PaletteColorado", LureRules.ConvertOldBait("LeurreBrillant"));
+            Assert.AreEqual("Crankbait", LureRules.ConvertOldBait("Popper"));
             Assert.AreEqual("PaletteColorado", LureRules.ConvertOldBait("OndulanteCrocodile"));
-            Assert.AreEqual("Jerkbait", LureRules.ConvertOldBait("Grub"));
+            Assert.AreEqual("Crankbait", LureRules.ConvertOldBait("Grub"));
             Assert.AreEqual("SlowJig", LureRules.ConvertOldBait("TurluttePhospho"));
         }
     }

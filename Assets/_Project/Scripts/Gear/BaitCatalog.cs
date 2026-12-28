@@ -28,18 +28,29 @@ namespace FishAndChill.Gear
             return null;
         }
 
-        /// <summary>Appât préféré d'une espèce (le premier qui la compte parmi ses favorites, hors appât de départ).</summary>
-        public Bait FavoriteOf(FishSpecies species)
+        /// <summary>
+        /// Les leurres à conseiller pour une espèce, le premier d'abord : l'appât de départ pour une commune (elle mord à
+        /// tout) ; sinon un par famille qu'elle aime, l'appât naturel étant celui de départ jusqu'aux peu communes et l'appât
+        /// acheté à partir des rares. Rien que du vendu (ni leurre de légende, ni appât du labo).
+        /// </summary>
+        public List<Bait> For(FishSpecies species)
         {
-            for (int i = 1; i < _baits.Count; i++)
+            var suited = new List<Bait>();
+            if (species == null || Default == null) return suited;
+            if (species.Rarity == Rarity.Common)
             {
-                if (_baits[i] != null && _baits[i].ForSale && _baits[i].IsFavorite(species))
-                {
-                    return _baits[i];
-                }
+                suited.Add(Default);
+                return suited;
             }
 
-            return Default != null && Default.IsFavorite(species) ? Default : null;
+            foreach (LureType type in species.Lures)
+            {
+                bool starter = type == Default.LureType && species.Rarity < Rarity.Rare;
+                Bait bait = starter ? Default : _baits.Find(b => b != null && b != Default && b.ForSale && b.LureType == type);
+                if (bait != null && !suited.Contains(bait)) suited.Add(bait);
+            }
+
+            return suited;
         }
 
         public void Configure(IEnumerable<Bait> baits)

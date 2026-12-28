@@ -108,27 +108,28 @@
   Leurres / Sacs. Inventaire : **R** (physique) change de canne, **F** d'hameçon (gâchettes hautes à la manette). Niveaux du joueur dans
   `PlayerProgress.Gear` (`GearLoadout`), achat par `PlayerProgress.BuyGear` / `GearShop` (testés). Effets calculés par
   `GearEffects` (testé) et appliqués par `FishingController` (QTE, tirage de l'espèce, attente de la touche).
-- **Leurres et appâts** (`Scripts/Gear` : `Bait`, `BaitCatalog`, `LureType`, `HookType`, `LureRules` ; ScriptableObjects dans
+- **Leurres et appâts** (`Scripts/Gear` : `Bait`, `BaitCatalog`, `LureType`, `HookType`, `LureRules`, `LureGuide` ; ScriptableObjects dans
   `Data/Gear/Appats/`, générés par `BaitSetup`, dessins `Editor/LureArt` 48×32 nez à droite, icônes
-  `Art/UI/Materiel/Leurre_<id>.png`). 21 vrais modèles génériques (pas de marques) rangés en 7 **types**, chacun utile à plusieurs espèces : appâts
-  naturels (ver de terreau de départ gratuit et illimité, asticots, crevette grise, lanière de calmar : en paquets),
-  cuillères tournantes (palettes Aglia, Colorado, Saule), poissons nageurs (minnow, jerkbait, crankbait), surface
-  (popper, stickbait, walking-the-dog), jigs (pilker, casting jig, slow jig), traîne (jupe octopus, plume), mouches (Adams, Woolly Bugger, streamer Clouser). Les leurres sont **réutilisables** ; certains attirent plus de rares
-  ou font mordre plus vite. **Qui mord à quoi** (`LureRules.Allows`, testé, appliqué au tirage par
+  `Art/UI/Materiel/Leurre_<id>.png`). **Sept leurres, un rôle chacun** (28 décembre 2026 : il y en avait 21, trop semblables et aux noms
+  obscurs) : ver de terreau (gratuit, illimité : communes et peu communes), appât frais (paquet de 10 ; les rares et plus qui aiment
+  le naturel), cuillère (chasseurs d'eau douce et d'eau froide), poisson nageur (chasseurs près de la surface, a repris les leurres de
+  surface), leurre de fond, leurre du large, mouche. Les leurres sont **réutilisables**. Les identifiants d'origine sont gardés
+  (`CrevetteGrise` = appât frais, `Crankbait` = poisson nageur…) ; `LureRules.ConvertOldBait` convertit les anciennes sauvegardes et
+  `BaitBag.Restore` additionne les stocks devenus identiques. L'appât frais doit rester **le deuxième de la vitrine** : c'est celui que
+  l'introduction fait acheter (`IntroQuest.SecondBait`). **Qui mord à quoi** (`LureRules.Allows`, testé, appliqué au tirage par
   `FishingController.Cast`) : chaque espèce a ses types de leurres et ses hameçons (colonnes Appats et Hamecons de la
   table) ; les **communes** mordent à tout ; les **peu communes et rares** exigent un de leurs types de leurre ; les
   **épiques et légendaires** exigent en plus un de leurs hameçons. Le bon type de leurre attire aussi l'espèce ×3.
-  **Le ver de terreau** (appât de départ, `BaitCatalog.Default`) n'attrape que jusqu'aux rares : jamais d'épique ni de
-  légendaire (`LureRules.Allows`, paramètre `starterBait`). Ondulantes, leurres souples et turluttes ont été retirés (trop
-  peu d'espèces en avaient besoin) : dans la table, « ondulante » compte comme cuillère, « souple » comme poisson nageur,
-  « turlutte » comme jig ; les sauvegardes convertissent ces leurres en modèle voisin (`ConvertOldBait`).
+  **Le ver de terreau** (appât de départ, `BaitCatalog.Default`) n'attrape **jamais de rare** ni au-dessus
+  (`LureRules.Allows`, paramètre `starterBait`). Dans la table, « ondulante » compte comme cuillère, « surface » et « souple » comme
+  poisson nageur, « turlutte » comme jig. **Leurre conseillé** pour une espèce : `BaitCatalog.For` (testé), utilisé par le carnet, le
+  marchand et la bouteille à la mer. Pas de message au bord de l'eau (refusé par le propriétaire).
   Hameçons (`GearSetup`, ordre = `HookType`) : Aberdeen (départ), triple (60 p., +2 ratés), circulaire (150 p.,
   tension ×0,8), O'Shaughnessy forgé (340 p., +3 ratés), texan (90 p., tension ×0,9), à mouche (70 p.). Anciens appâts
   des sauvegardes convertis (`LureRules.ConvertOldBait`). Possédés et accroché dans `PlayerProgress.Baits` (`BaitBag`,
   testé ; `SaveData.Baits`, `EquippedBait`) ; un lancer consomme une utilisation d'appât naturel, le dernier parti on
-  revient au ver de terreau. Marchand : onglet **« Leurres »** (type, modèle, effet). Inventaire : touche physique Q
-  (A en AZERTY) ou X manette pour changer. Carnet : « Ne mord qu'aux … , hameçon … obligatoire » (ou « Mord à tout,
-  surtout aux … » pour les communes), indice même pour les « ??? » ; la bouteille à la mer donne aussi le type.
+  revient au ver de terreau. Marchand : onglet **« Leurres »** (combien d'espèces y mordent, combien restent à trouver, les deux meilleures zones : `LureGuide`). Inventaire : touche physique Q
+  (A en AZERTY) ou X manette pour changer. Carnet : encadré avec l'image du bon leurre, l'hameçon exigé, et Espace ou clic pour l'accrocher (`FishIndex.HookLure`), ou son prix chez le marchand ; affiché même pour les « ??? » ; la bouteille à la mer donne aussi le type.
 - **Bestioles pour la Dr Hina Teva** (`Collection/CritterStudy`, logique pure testée) : une bestiole (`CaughtFish.IsCritter`) prend une
   place dans le sac. Sac plein : la flaque se ferme et l'écran habituel propose quoi relâcher (`FishingController.OfferCritter`,
   événement `CritterOffered`, carte à gauche). Ni l'aquarium (`Deposit`), ni le marchand (`FishShop.IsSellable`, « Pour la Dr Teva »)

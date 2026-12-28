@@ -118,11 +118,10 @@ namespace FishAndChill.Gear
             {
                 foreach (KeyValuePair<string, int> stock in stocks)
                 {
-                    if (!string.IsNullOrEmpty(stock.Key) && (stock.Value > 0 || stock.Value == Unlimited) && !_counts.ContainsKey(stock.Key))
-                    {
-                        _counts[stock.Key] = stock.Value;
-                        _order.Add(stock.Key);
-                    }
+                    if (string.IsNullOrEmpty(stock.Key) || (stock.Value <= 0 && stock.Value != Unlimited)) continue;
+                    if (!_counts.TryGetValue(stock.Key, out int had)) _order.Add(stock.Key);
+                    // Deux anciens modèles devenus le même leurre : les stocks s'additionnent.
+                    _counts[stock.Key] = had == Unlimited || stock.Value == Unlimited ? Unlimited : had + stock.Value;
                 }
             }
 

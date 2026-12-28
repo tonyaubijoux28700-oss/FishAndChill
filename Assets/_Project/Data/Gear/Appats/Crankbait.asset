@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2b729c5ebdbd7c4fb75cdff2acb7630, type: 3}
   m_Name: Crankbait
   m_EditorClassIdentifier: FishAndChill::FishAndChill.Gear.Bait
-  _displayName: Crankbait plongeant
+  _displayName: Poisson nageur
   _icon: {fileID: 21300000, guid: 755476df49a246748b7231817bb7f10f, type: 3}
-  _description: "Un poisson nageur trapu \xE0 grosse bavette qui plonge et vibre fort sous l'eau."
-  _price: 240
+  _description: "Un petit poisson de bois qui se dandine : les chasseurs l'attaquent pr\xE8s de la surface."
+  _price: 200
   _uses: 0
   _favorites: []
   _favoriteBonus: 3
-  _rareBonus: 1
+  _rareBonus: 1.2
   _nightBonus: 1
   _favoritesOnly: 0
-  _biteWaitFactor: 0.9
+  _biteWaitFactor: 1
   _lureType: 3
-  _model: 'Grosse bavette : descend profond, touches rapides.'
+  _model: "Pour les chasseurs pr\xE8s de la surface."
   _universal: 0
   _labBait: 0
