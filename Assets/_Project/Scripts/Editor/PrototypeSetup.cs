@@ -892,6 +892,9 @@ namespace FishAndChill.Editor
             for (int i = 0; i < 2; i++) crab.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Project/Art/Ambient/BernardLermite_{i}.png");
             introSo.ApplyModifiedPropertiesWithoutUndo();
 
+            // Le guide de l'introduction : objectif à l'écran, repère doré, portes fermées, heure qui suit l'histoire.
+            IntroGuideSetup.Install(partie, controller, movement, cycle, skin, progress);
+
             // Animaux de compagnie : celui qui suit le joueur, et la boutique du vendeur de l'animalerie.
             PetSetup.Place(partie, movement, progress, skin);
             OutfitSetup.Place(partie, movement, progress, skin);

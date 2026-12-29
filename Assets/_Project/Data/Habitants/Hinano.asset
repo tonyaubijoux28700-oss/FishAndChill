@@ -72,7 +72,7 @@ MonoBehaviour:
     Aquarium:
     - "{0} esp\xE8ces \xE0 l'aquarium ! Manu les conna\xEEt toutes par leur nom."
     Ask:
-    - "Je voudrais pr\xE9parer un plat de chez ma m\xE8re. Il me faudrait ce poisson du lac : {0}. Tu pourrais m'aider ?"
+    - "Je voudrais pr\xE9parer un plat de chez ma m\xE8re. Il me faudrait ce poisson : {0}. Tu pourrais m'aider ?"
     Waiting:
     - "Le poisson pour mon plat ({0}), tu n'as pas oubli\xE9 ?"
     Thanks:

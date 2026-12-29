@@ -57,12 +57,15 @@ namespace FishAndChill.UI
                     : !species ? "Le conservateur t'attend dans le grand hall de l'aquarium."
                     : !bait ? "Vends tes doublons au marchand, puis achète-lui cet appât (« Acheter », rayon « Leurres »)."
                     : !asked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
-                    : !nightFish ? "Le conservateur t'a conseillé de lire ce que ton carnet dit du mérou paon."
+                    : !nightFish ? "Le mérou paon ne sort que la nuit : elle durera le temps qu'il faut."
                     : !IntroQuest.GrannyAsked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
-                    : !IntroQuest.GrannyServed ? "Mamie Rose vit dans la chaumière, de 10 h à 17 h devant chez elle."
+                    : !IntroQuest.GrannyServed ? "Mamie Rose est devant sa chaumière."
                     : !IntroQuest.OrdersExplained ? "Le conservateur t'attend dans le grand hall de l'aquarium."
+                    : !IntroQuest.OrderServed ? "Hinano se promène devant l'aquarium, un « ! » au-dessus de la tête."
+                    : !IntroQuest.RodBought(progress) ? "Vends tes doublons au marchand, puis achète-lui la canne (« Acheter », rayon « Cannes »)."
+                    : !IntroQuest.RodTried ? "Les nerveux donnent des coups de tête : chirurgiens, sergents-majors, papillons..."
                     : !IntroQuest.LighthouseAsked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
-                    : !IntroQuest.LegendSeen ? "Monte au phare la nuit, et regarde la mer dans la longue-vue."
+                    : !IntroQuest.LegendSeen ? "Monte au phare, et regarde la mer dans la longue-vue."
                     : !IntroQuest.LegendTold ? "Raconte au conservateur l'ombre que tu as vue en mer."
                     : "La Dr Hina Teva, au laboratoire, étudie les légendes de la mer.",
             };
@@ -73,6 +76,10 @@ namespace FishAndChill.UI
                 .Step("Rendre visite à Mamie Rose", IntroQuest.GrannyVisited, IntroQuest.GrannyAsked)
                 .Step("Apporter un perroquet commun à Mamie Rose", IntroQuest.GrannyServed, IntroQuest.GrannyVisited)
                 .Step("Retourner voir le conservateur", IntroQuest.OrdersExplained, IntroQuest.GrannyServed)
+                .Step("Servir la commande d'Hinano", IntroQuest.OrderServed, IntroQuest.OrdersExplained)
+                .Step("Acheter la « Canne légère » au marchand", IntroQuest.OrderServed && IntroQuest.RodBought(progress), IntroQuest.OrderServed)
+                .Step("Pêcher un poisson nerveux avec elle", IntroQuest.RodTried, IntroQuest.OrderServed && IntroQuest.RodBought(progress))
+                .Step("Retourner voir le conservateur", IntroQuest.LighthouseAsked, IntroQuest.RodTried)
                 .Step("Observer la mer depuis le phare, de nuit", IntroQuest.LegendSeen, IntroQuest.LighthouseAsked)
                 .Step("Raconter au conservateur ce que tu as vu", IntroQuest.LegendTold, IntroQuest.LegendSeen)
                 .Step("Parler à la scientifique, au laboratoire", introDone, IntroQuest.LegendTold);

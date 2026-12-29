@@ -641,29 +641,53 @@ namespace FishAndChill.UI
             }
         }
 
-        /// <summary>Où mène l'étape en cours de la quête « Introduction » (<see cref="Story.IntroQuest.CurrentGoal"/>), ou rien.</summary>
+        /// <summary>Où mène l'étape en cours de l'introduction (<see cref="Story.IntroObjective"/>) ; ensuite, la quête des fossiles.</summary>
         private Vector2? GoalPosition()
         {
-            int shown = _aquarium != null ? _aquarium.TotalProgress(out _) : 0;
-            switch (Story.IntroQuest.CurrentGoal(_progress, shown))
+            Story.IntroObjective objective = Story.IntroScene.Playing ? null : Story.IntroObjective.Current(_progress);
+            if (objective != null) return SpotOf(objective.Target);
+            return FossilSite.Instance != null ? FossilSite.Instance.Goal : null;
+        }
+
+        /// <summary>L'épingle dorée, pour le repère dans le monde.</summary>
+        public Sprite GoalSprite => _goalSprite;
+
+        /// <summary>Une destination de l'introduction, dehors.</summary>
+        public Vector2? SpotOf(Story.IntroObjective.Goal goal)
+        {
+            switch (goal)
             {
-                case Story.IntroQuest.Goal.Curator: return _aquarium != null ? _aquarium.OutsideDoor : (Vector2?)null;
-                case Story.IntroQuest.Goal.Shop: return _shop != null ? _shop.OutsideDoor : (Vector2?)null;
-                case Story.IntroQuest.Goal.Lab:
+                case Story.IntroObjective.Goal.Water: return _beach ??= FindBeach();
+                case Story.IntroObjective.Goal.Curator: return _aquarium != null ? _aquarium.OutsideDoor : (Vector2?)null;
+                case Story.IntroObjective.Goal.Shop: return _shop != null ? _shop.OutsideDoor : (Vector2?)null;
+                case Story.IntroObjective.Goal.Lab:
                     if (_lab == null) _lab = FindAnyObjectByType<LabBuilding>();
                     return _lab != null ? _lab.OutsideDoor : (Vector2?)null;
-                case Story.IntroQuest.Goal.Lighthouse:
+                case Story.IntroObjective.Goal.Lighthouse:
                     if (_lighthouse == null) _lighthouse = FindAnyObjectByType<World.Lighthouse>();
                     return _lighthouse != null ? (Vector2)_lighthouse.transform.position : (Vector2?)null;
-                case Story.IntroQuest.Goal.Granny:
-                    foreach (Villagers.Villager villager in Villagers.Villager.Everyone)
-                    {
-                        if (villager.Id == Story.IntroQuest.Granny) return villager.MapPosition;
-                    }
-
-                    return null;
-                default: return FossilSite.Instance != null ? FossilSite.Instance.Goal : null;
+                case Story.IntroObjective.Goal.Granny: return Above(Story.IntroQuest.Granny);
+                case Story.IntroObjective.Goal.Customer: return Above(Story.IntroQuest.FirstCustomer);
+                default: return null;
             }
+        }
+
+        private static Vector2? Above(string id)
+        {
+            Villagers.Villager villager = Villagers.Villager.ById(id);
+            return villager != null ? villager.MapPosition + new Vector2(0f, 1.6f) : (Vector2?)null;
+        }
+
+        private Vector2? _beach;
+
+        /// <summary>Le bord de l'eau à côté du ponton : du sable vers la mer, jusqu'à la première case d'eau.</summary>
+        private Vector2? FindBeach()
+        {
+            var travel = FindAnyObjectByType<ZoneTravel>();
+            if (travel == null || travel.CurrentDestination == null || _map == null) return null;
+            Vector2 from = travel.CurrentDestination.Arrival + new Vector2(5.5f, 4.5f);
+            for (float d = 0f; d < 8f; d += 0.25f) if (_map.IsWater(from + Vector2.down * d)) return from + Vector2.down * d;
+            return null;
         }
 
         private void UpdateSpots(MapView view, Func<Vector2, Vector2> onMap)

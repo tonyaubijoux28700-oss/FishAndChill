@@ -59,6 +59,7 @@ namespace FishAndChill.Sound
         private AquariumBuilding _aquarium;
         private AudioSource _speech;
         private TravelMenu _boat;
+        private IntroGuide _guide;
         private AudioSource _hull;
         private float _dockedAt = -10f;
         private int _sailStep = SailPlan.Length;
@@ -124,6 +125,7 @@ namespace FishAndChill.Sound
             _dig = FindAnyObjectByType<FossilDigGame>(FindObjectsInactive.Include);
             _aquarium = FindAnyObjectByType<AquariumBuilding>(FindObjectsInactive.Include);
             _speech = NewSource(null, false);
+            _guide = FindAnyObjectByType<IntroGuide>(FindObjectsInactive.Include);
             _boat = FindAnyObjectByType<TravelMenu>(FindObjectsInactive.Include);
             _hull = NewSource(_bank != null ? _bank.Hull : null, true);
             for (int i = 0; i < _lastVariant.Length; i++) _lastVariant[i] = -1;
@@ -169,6 +171,7 @@ namespace FishAndChill.Sound
                 _cardShop.CardFlipped += OnCardFlipped;
             }
 
+            if (_guide != null) _guide.Achieved += OnAchieved;
             if (_boat != null)
             {
                 _boat.Departed += OnDeparted;
@@ -228,6 +231,7 @@ namespace FishAndChill.Sound
                 _cardShop.CardFlipped -= OnCardFlipped;
             }
 
+            if (_guide != null) _guide.Achieved -= OnAchieved;
             if (_boat != null)
             {
                 _boat.Departed -= OnDeparted;
@@ -321,6 +325,8 @@ namespace FishAndChill.Sound
         private void OnStamped() => Play(SoundId.BoatDock);
 
         private void OnRefused() => Play(SoundId.QteMiss);
+
+        private void OnAchieved() => Play(SoundId.Catch);
 
         private void OnAnnounced() => Play(SoundId.RareCatch);
         private void OnFish(CaughtFish fish, bool isNew, bool bagFull) => Reward(isNew || _fishing.LastBeatenRecord > 0f);

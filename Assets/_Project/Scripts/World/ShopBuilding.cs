@@ -16,6 +16,10 @@ namespace FishAndChill.World
         protected override Rect FloorArea => new Rect(0.6f, 0.15f, InteriorWidth - 1.2f, 4.35f);
 
         /// <summary>Devant le comptoir, là où l'on parle au marchand.</summary>
+        public override string ClosedReason => Story.IntroQuest.ShopOpen ? null : "Fermé. « Je rouvre dès qu'un pêcheur aura des poissons à me vendre ! »";
+
+        public override string DoorName => "Boutique";
+
         public Vector2 CounterFront => InteriorOrigin + new Vector2(InteriorWidth * 0.5f, 2.55f);
 
         /// <summary>Emplacement (pieds) du marchand, derrière le comptoir.</summary>

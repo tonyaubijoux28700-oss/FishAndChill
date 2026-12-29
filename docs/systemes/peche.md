@@ -24,6 +24,8 @@
   donne les pensées du pêcheur à chaque moment (lancer, titillements, touche, jauge, raté) ; la touche dure 2,5 fois plus
   longtemps, la jauge est plus lente (× 0,75), la zone verte plus large (× 1,5) et 2 ratés de plus sont permis ; pas de
   bouteille. À la première prise (`IntroQuest.MarkFirstCatch`), une dernière pensée une fois la carte de prise refermée.
+- **Poisson demandé par l'introduction** : il mord 9 fois plus souvent pendant son étape (`IntroQuest.BiteFactor` : mérou paon, perroquet
+  commun, rouget-barbet d'Hinano, puis tous les nerveux pour essayer la canne légère), soit environ une prise sur deux ou trois.
 - Une partie d'avant l'introduction (aucune de ses étapes, mais des fragments de légende ou au moins 20 espèces à l'aquarium, `IntroQuest.IsOldSave`) la saute au chargement (`SkipForOldSave` : terminée, clé donnée).
 - **Oeuf de poisson** (`FishingController.RollSurprise`, surprise `Egg`, 3,5 % une fois la maison ouverte, s'il n'y a d'oeuf ni
   dans le sac ni dans le petit aquarium) : il va dans le sac pour le petit aquarium de la maison (voir

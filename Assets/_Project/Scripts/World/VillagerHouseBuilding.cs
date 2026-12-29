@@ -19,6 +19,13 @@ namespace FishAndChill.World
         [SerializeField, Tooltip("Place des habitants chez eux (pieds), relative au coin bas-gauche de la pièce.")]
         private List<Vector2> _residents = new List<Vector2>();
 
+        /// <summary>Pendant l'introduction, seule Mamie Rose ouvre sa porte, quand le conservateur nous envoie chez elle.</summary>
+        public override string ClosedReason =>
+            Story.IntroQuest.IslandOpen || (Story.IntroQuest.GrannyHomeOpen && Villagers.Villager.LivesIn(Story.IntroQuest.Granny, this)) ? null
+                : "Personne ne répond. On ne se connaît pas encore assez.";
+
+        public override string DoorName => "Toc toc...";
+
         public override Vector2 InteriorSize => new Vector2(InteriorWidth, InteriorHeight);
 
         protected override Rect FloorArea => new Rect(0.3f, 0.15f, InteriorWidth - 0.6f, 4.25f);

@@ -3,6 +3,7 @@ using FishAndChill.Collection;
 using FishAndChill.Fishing;
 using FishAndChill.Gear;
 using FishAndChill.Player;
+using FishAndChill.Story;
 using FishAndChill.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -36,6 +37,8 @@ namespace FishAndChill.UI
         private const string HookGreeting = "« Un bon hameçon, c'est un poisson qui ne se décroche pas ! »";
         private const string BagGreeting = "« Plus de place dans ton sac, moins d'allers-retours ! Et une lanterne à lucioles, pour y voir la nuit ? »";
         private const string BaitGreeting = "« Les poissons rares ne mordent qu'à leur leurre : le carnet te dit lequel ! »";
+        private const string IntroBaitGreeting = "« Le ver attire les petits poissons. L'appât frais tente les plus gros : mérous, raies... »";
+        private const string IntroRodGreeting = "« Les nerveux donnent des coups de tête : la canne légère les calme ! »";
         private const float RowsAreaHeight = 560f;
 
         [SerializeField] private PlayerProgress _progress;
@@ -152,7 +155,10 @@ namespace FishAndChill.UI
             if (tabStep != 0)
             {
                 // Les vitrines seulement (Cannes, Hameçons, Leurres, Sacs) : la vente a son propre menu.
-                ShowTab((Tab)(((int)CurrentTab - 1 + tabStep + (TabCount - 1)) % (TabCount - 1) + 1));
+                Tab next = CurrentTab;
+                do next = (Tab)(((int)next - 1 + tabStep + (TabCount - 1)) % (TabCount - 1) + 1);
+                while (!OnSale(next));
+                if (next != CurrentTab) ShowTab(next);
                 return;
             }
 
@@ -325,10 +331,15 @@ namespace FishAndChill.UI
             _panel.SetActive(true);
             _buying = true;
             LayoutTabs();
-            bool introBait = FishAndChill.Story.IntroQuest.Active && !FishAndChill.Story.IntroQuest.BaitBought;
-            ShowTab(introBait ? Tab.Baits : Tab.Rods);
-            if (introBait && _entries.Count > 1) Select(1);   // l'appât que demande le conservateur (le deuxième de la vitrine)
+            bool introBait = IntroQuest.Active && !IntroQuest.BaitBought;
+            ShowTab(!introBait && OnSale(Tab.Rods) ? Tab.Rods : Tab.Baits);
+            bool introRod = IntroQuest.Active && CurrentTab == Tab.Rods && !IntroQuest.RodBought(_progress);
+            if ((introBait || introRod) && _entries.Count > 1) Select(1);   // l'appât que demande le conservateur, puis la canne légère
         }
+
+        /// <summary>Pendant l'introduction, le marchand ouvre une vitrine à la fois : les appâts, puis les cannes, puis tout.</summary>
+        private static bool OnSale(Tab tab) =>
+            IntroQuest.EverythingOnSale || tab == Tab.Sell || tab == Tab.Baits || (tab == Tab.Rods && IntroQuest.RodsOnSale);
 
         public void Close()
         {
@@ -346,9 +357,13 @@ namespace FishAndChill.UI
             _choice.SetActive(true);
             _choiceIndex = 0;
             _choiceFrame = Time.frameCount;
-            bool introBait = FishAndChill.Story.IntroQuest.Active && !FishAndChill.Story.IntroQuest.BaitBought;
+            bool introBait = IntroQuest.Active && !IntroQuest.BaitBought;
             _choiceLine.text = introBait
                 ? "« Ah, c'est toi que le conservateur m'envoie ? Vends-moi tes doublons, et je te montrerai mes leurres ! »"
+                : IntroQuest.Active && IntroQuest.OrderServed && !IntroQuest.RodBought(_progress)
+                ? "« Hinano m'a parlé de toi ! J'ai sorti mes cannes. La légère est parfaite pour commencer. »"
+                : IntroQuest.TakeShelvesNews()
+                ? "« J'ai enfin tout déballé : hameçons, sacs, et toutes mes cannes ! Regarde donc les vitrines. »"
                 : "« Bienvenue à la boutique ! Qu'est-ce qui t'amène aujourd'hui ? »";
             Talk.Say(Talk.Merchant, _choiceLine.text);
             ApplyChoice(-1);
@@ -402,11 +417,13 @@ namespace FishAndChill.UI
         /// <summary>Vente : aucun rayon affiché ; achat : les quatre vitrines, centrées.</summary>
         private void LayoutTabs()
         {
+            int open = 0, place = 0;
+            for (int i = 1; i < _tabs.Length; i++) if (OnSale((Tab)i)) open++;
             for (int i = 0; i < _tabs.Length; i++)
             {
-                bool shown = _buying && i > 0;
+                bool shown = _buying && i > 0 && OnSale((Tab)i);
                 _tabs[i].gameObject.SetActive(shown);
-                if (shown) _tabs[i].rectTransform.anchoredPosition = new Vector2(-405f + (i - 1) * 270f, 384f);
+                if (shown) _tabs[i].rectTransform.anchoredPosition = new Vector2((place++ - (open - 1) * 0.5f) * 270f, 384f);
             }
         }
 
@@ -424,9 +441,9 @@ namespace FishAndChill.UI
             switch (tab)
             {
                 case Tab.Sell: _help.text = "Clic ou 1, 2, 3… : vendre ce poisson   •   V : tout vendre" + end; Say(Greeting, Muted); break;
-                case Tab.Rods: _help.text = browse + end; Say(GearGreeting, Muted); break;
+                case Tab.Rods: _help.text = browse + end; Say(IntroQuest.Running ? IntroRodGreeting : GearGreeting, Muted); break;
                 case Tab.Hooks: _help.text = browse + end; Say(HookGreeting, Muted); break;
-                case Tab.Baits: _help.text = browse + end; Say(BaitGreeting, Muted); break;
+                case Tab.Baits: _help.text = browse + end; Say(IntroQuest.Running ? IntroBaitGreeting : BaitGreeting, Muted); break;
                 default: _help.text = browse + end; Say(BagGreeting, Muted); break;
             }
 
@@ -589,7 +606,7 @@ namespace FishAndChill.UI
 
             if (_progress.BuyBait(bait))
             {
-                if (bait == FishAndChill.Story.IntroQuest.SecondBait(_progress)) FishAndChill.Story.IntroQuest.MarkBaitBought();
+                if (bait == IntroQuest.SecondBait(_progress)) IntroQuest.MarkBaitBought();
                 Say($"« Bonne pêche ! » À ta ligne : {bait.DisplayName}", Good);
                 return true;
             }
@@ -668,6 +685,7 @@ namespace FishAndChill.UI
             {
                 GearLevel item = line.Levels[i];
                 bool owned = _progress.Gear.Owns(category, i);
+                if (!IntroQuest.EverythingOnSale && !owned && i > IntroQuest.LightRod) continue;   // les autres cannes viendront plus tard
                 int index = i;
                 var entry = new ShowcaseEntry
                 {
@@ -722,6 +740,7 @@ namespace FishAndChill.UI
                 Bait bait = catalog.Baits[i];
                 if (!bait.ForSale) continue;   // ni le leurre de légende, ni l'appât du labo
                 int owned = _progress.Baits.Count(bait.Id);
+                if (!IntroQuest.EverythingOnSale && owned == 0 && bait != catalog.Default && bait != IntroQuest.SecondBait(_progress)) continue;
                 bool equipped = _progress.Baits.Equipped == bait.Id;
                 int index = i;
                 var entry = new ShowcaseEntry

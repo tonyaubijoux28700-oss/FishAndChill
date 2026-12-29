@@ -106,12 +106,9 @@ namespace FishAndChill.World
         }
 
         /// <summary>Fermée à clé pendant l'arrivée et la quête « Introduction » : le conservateur donne la clé à la fin.</summary>
-        protected override bool DoorLocked => FishAndChill.Story.IntroQuest.HouseLocked;
+        public override string ClosedReason => FishAndChill.Story.IntroQuest.HouseLocked ? "C'est fermé à clé. Plus personne n'habite ici." : null;
 
-        protected override void OnDoorClosed()
-        {
-            if (_message != null && _messageTimer <= 0f) ShowMessage("C'est fermé à clé.", 1.8f);
-        }
+        public override string DoorName => "Maison vide";
 
         protected override void Update()
         {

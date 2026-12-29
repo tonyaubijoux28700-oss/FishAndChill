@@ -115,6 +115,10 @@ namespace FishAndChill.World
             PlayerAtPedestal = false;
         }
 
+        public override string ClosedReason => Story.IntroQuest.LabOpen ? null : "« Expérience en cours, ne pas déranger ! »";
+
+        public override string DoorName => "Laboratoire";
+
         public override Vector2 InteriorSize => new Vector2(InteriorWidth, InteriorHeight);
 
         protected override Rect FloorArea => new Rect(0.3f, 0.15f, InteriorWidth - 0.6f, 4.6f);

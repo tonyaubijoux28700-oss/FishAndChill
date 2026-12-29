@@ -1,4 +1,5 @@
 using FishAndChill.Collection;
+using FishAndChill.Fishing;
 using FishAndChill.Gear;
 using FishAndChill.Villagers;
 
@@ -28,7 +29,7 @@ namespace FishAndChill.Story
 
         public static void MarkBaitBought() => VillagerMemory.MarkMet(BaitFlag);
 
-        /// <summary>Étape 4 : le mérou paon, un poisson de nuit ; le conservateur renvoie au carnet sans dire quand le pêcher.</summary>
+        /// <summary>Étape 4 : le mérou paon, un poisson de nuit ; la nuit tombe quand le conservateur en parle.</summary>
         public const string NightFish = "cephalopholis-argus";
         private const string NightFishFlag = "quete-introduction:merou";
 
@@ -61,7 +62,7 @@ namespace FishAndChill.Story
         public static bool GrannyWaiting => Active && GrannyAsked && !GrannyServed;
 
         /// <summary>
-        /// Étape 6 : le phare. Le conservateur conseille d'y monter la nuit pour voir les baleines (<see cref="LighthouseAsked"/>) ;
+        /// Étape 8 : le phare. Le conservateur conseille d'y monter la nuit pour voir les baleines (<see cref="LighthouseAsked"/>) ;
         /// dans la longue-vue passe une ombre immense (<see cref="LegendSeen"/>), et le conservateur raconte la légende de Tuna
         /// (<see cref="LegendTold"/>).
         /// </summary>
@@ -88,7 +89,7 @@ namespace FishAndChill.Story
         public static void MarkFirstCatch() => VillagerMemory.MarkMet(FirstCatchFlag);
 
         /// <summary>
-        /// Étape 7, la dernière : le conservateur envoie au laboratoire ; la scientifique raconte ce qu'elle sait de Tuna et
+        /// Étape 9, la dernière : le conservateur envoie au laboratoire ; la scientifique raconte ce qu'elle sait de Tuna et
         /// donne la grande quête des légendes (<see cref="UI.LegendQuest"/>), en commençant par l'Idole de corail : l'Introduction est alors terminée (<see cref="Done"/>).
         /// Ensuite le conservateur donne la clé de la maison et la première salle à remplir (<see cref="KeyGiven"/>).
         /// </summary>
@@ -123,7 +124,7 @@ namespace FishAndChill.Story
         public static void SkipForOldSave()
         {
             foreach (string flag in new[] { BaitFlag, NightFishFlag, GrannyAskedFlag, GrannyVisitedFlag, GrannyServedFlag, OrdersFlag,
-                         LighthouseFlag, LegendSeenFlag, LegendToldFlag, FirstCatchFlag, DoneFlag, KeyFlag })
+                         OrderFlag, RodFlag, ShopFlag, ShelvesFlag, LighthouseFlag, LegendSeenFlag, LegendToldFlag, FirstCatchFlag, DoneFlag, KeyFlag })
             {
                 VillagerMemory.MarkMet(flag);
             }
@@ -136,52 +137,96 @@ namespace FishAndChill.Story
             Active && !FirstCatchDone && !IntroScene.Playing && progress != null && progress.Bag != null && progress.Aquarium != null
             && progress.Bag.Count == 0 && progress.Aquarium.SpeciesCount == 0;
 
-        /// <summary>Où aller pour l'étape en cours (repère doré de la minimap).</summary>
-        public enum Goal { None, Curator, Shop, Granny, Lighthouse, Lab }
+        /// <summary>L'introduction est en cours, jusqu'à la clé de la maison (le conservateur rencontré).</summary>
+        public static bool Running => VillagerMemory.HasMet(Curator) && !KeyGiven;
 
         /// <summary>
-        /// La destination de l'étape en cours. Pour une étape de pêche, rien tant que le bon poisson n'est pas dans le sac
-        /// (on peut pêcher partout) ; ensuite, celui à qui l'apporter. <paramref name="shown"/> : espèces exposées.
+        /// Étape 6 : la première commande. Mamie Rose offre la besace de son mari, le conservateur explique les « ! », et seule
+        /// <see cref="FirstCustomer"/> en a un (<see cref="OrderServed"/>) : un poisson facile, mieux payé que d'habitude.
         /// </summary>
-        public static Goal CurrentGoal(PlayerProgress progress, int shown)
+        public const string FirstCustomer = "hinano";
+        public const string FirstOrderFish = "mulloidichthys-flavolineatus";
+        public const int FirstOrderBonus = 25;
+        private const string OrderFlag = "quete-introduction:commande-servie";
+
+        public static bool OrderServed => VillagerMemory.HasMet(OrderFlag) || LighthouseAsked;
+        public static void MarkOrderServed() => VillagerMemory.MarkMet(OrderFlag);
+
+        /// <summary>Cet habitant peut-il passer commande (« ! », journal) ? Personne avant que le conservateur l'explique.</summary>
+        public static bool OrdersOpen(string villagerId) => KeyGiven || Done || OrderServed || (OrdersExplained && villagerId == FirstCustomer);
+
+        /// <summary>
+        /// Étape 7 : la canne légère, achetée au marchand, puis essayée sur un poisson nerveux (<see cref="RodTried"/>).
+        /// </summary>
+        public const int LightRod = 1;
+        private const string RodFlag = "quete-introduction:canne-essayee";
+
+        public static bool RodTried => VillagerMemory.HasMet(RodFlag) || LighthouseAsked;
+
+        public static bool RodBought(PlayerProgress progress)
         {
-            if (Done && HouseLocked) return Goal.Curator;   // la clé de la maison et la première salle
-            if (!Active || progress == null || progress.Bag == null || progress.Aquarium == null) return Goal.None;
-            if (shown < Species)
-            {
-                foreach (CaughtFish fish in progress.Bag.Fish)
-                {
-                    if (fish != null && fish.IsFish && fish.Species != null && !progress.Aquarium.Contains(fish.Species.Id)) return Goal.Curator;
-                }
-
-                return Goal.None;
-            }
-
-            if (!BaitBought) return Goal.Shop;
-            if (!NightFishAsked) return Goal.Curator;
-            if (!progress.Aquarium.Contains(NightFish)) return InBag(progress, NightFish) ? Goal.Curator : Goal.None;
-            if (!GrannyAsked) return Goal.Curator;
-            if (!GrannyVisited) return Goal.Granny;
-            if (!GrannyServed)
-            {
-                int slot = Villagers.RequestRules.DeliverySlot(progress.Bag.Fish, GrannyFish, progress.Aquarium.Contains(GrannyFish));
-                return slot >= 0 ? Goal.Granny : slot == Villagers.RequestRules.KeepForAquarium ? Goal.Curator : Goal.None;
-            }
-
-            if (!OrdersExplained || !LighthouseAsked) return Goal.Curator;
-            if (!LegendSeen) return Goal.Lighthouse;
-            return !LegendTold ? Goal.Curator : Goal.Lab;
-        }
-
-        private static bool InBag(PlayerProgress progress, string speciesId)
-        {
-            foreach (CaughtFish fish in progress.Bag.Fish)
-            {
-                if (fish != null && fish.Species != null && fish.Species.Id == speciesId) return true;
-            }
-
+            if (progress == null || progress.Gear == null) return false;
+            for (int i = LightRod; i < 8; i++) if (progress.Gear.Owns(GearCategory.Rod, i)) return true;
             return false;
         }
+
+        public static int RodPrice(PlayerProgress progress)
+        {
+            GearLine line = progress != null && progress.GearCatalog != null ? progress.GearCatalog.Line(GearCategory.Rod) : null;
+            return line != null && line.At(LightRod) != null ? line.At(LightRod).Price : 0;
+        }
+
+        /// <summary>Une prise pendant l'étape de la canne : un nerveux, avec une autre canne que celle en bambou.</summary>
+        public static void Caught(FishSpecies species, PlayerProgress progress)
+        {
+            if (Trying(progress) && species != null && species.FightStyle == FightStyle.Nervous && progress.Gear.Level(GearCategory.Rod) >= LightRod) VillagerMemory.MarkMet(RodFlag);
+        }
+
+        private static bool Trying(PlayerProgress progress) => Active && OrderServed && !RodTried && RodBought(progress);
+
+        /// <summary>Le poisson que l'étape en cours demande mord bien plus souvent.</summary>
+        public const float WantedFactor = 9f;
+
+        public static float BiteFactor(FishSpecies species, PlayerProgress progress)
+        {
+            if (!Active || species == null || progress == null) return 1f;
+            bool wanted = NightFishAsked && !GrannyAsked ? species.Id == NightFish
+                : GrannyVisited && !GrannyServed ? species.Id == GrannyFish
+                : OrdersExplained && !OrderServed ? species.Id == FirstOrderFish
+                : Trying(progress) && species.FightStyle == FightStyle.Nervous;
+            return wanted ? WantedFactor : 1f;
+        }
+
+        // ---------- L'île s'ouvre avec l'histoire ----------
+
+        private const string ShopFlag = "quete-introduction:boutique";
+        private const string ShelvesFlag = "quete-introduction:vitrines";
+
+        /// <summary>La boutique ouvre quand les trois premières espèces sont rendues.</summary>
+        public static bool ShopOpen => !Running || BaitBought || VillagerMemory.HasMet(ShopFlag);
+        public static void MarkShopOpen() => VillagerMemory.MarkMet(ShopFlag);
+
+        /// <summary>Le rayon des cannes ouvre après la première commande ; hameçons, sacs et le reste à la fin de l'introduction.</summary>
+        public static bool RodsOnSale => !Running || OrderServed;
+        public static bool EverythingOnSale => !Running;
+
+        /// <summary>Le marchand annonce une seule fois qu'il a tout déballé.</summary>
+        public static bool TakeShelvesNews()
+        {
+            if (Running || !VillagerMemory.HasMet(OrderFlag) || VillagerMemory.HasMet(ShelvesFlag)) return false;
+            VillagerMemory.MarkMet(ShelvesFlag);
+            return true;
+        }
+
+        public static bool GrannyHomeOpen => !Running || GrannyAsked;
+        public static bool LighthouseOpen => !Running || LighthouseAsked;
+        public static bool LabOpen => !Running || LegendTold;
+
+        /// <summary>Animalerie, vêtements, cartes et maisons des autres habitants : à la fin de l'introduction.</summary>
+        public static bool IslandOpen => !Running;
+
+        /// <summary>L'étape en cours se joue de nuit.</summary>
+        public static bool NightStep => Running && IntroHours.IsNightStep(NightFishAsked, GrannyAsked, LighthouseAsked, LegendTold);
 
         /// <summary>Une espèce pas encore pêchée dont le carnet montre quand même le nom.</summary>
         public static bool Named(string speciesId) => speciesId == NightFish && NightFishAsked;

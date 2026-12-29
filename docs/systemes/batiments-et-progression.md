@@ -331,12 +331,14 @@
   fermer ; `QuestJournal.Open(onglet)` pour les tests ; au-delà de 8 quêtes la liste défile, molette ou Haut / Bas, `ListWindow` testé ; le sac ne s'ouvre pas par-dessus, `QuestJournal.Busy`). Trois
   onglets, chacun listant à gauche **seulement les quêtes récupérées** (en cours d'abord, terminées ensuite) et à droite
   la fiche de celle choisie (image, étapes cochées en or, « ??? » pour celles pas encore atteintes, note) ; modèle commun
-  `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = « Introduction » dès qu'on a rencontré le conservateur (`Story/IntroQuest` : rapporter 3 espèces différentes, acheter le deuxième appât de la vitrine, « Asticots », avec l'argent des doublons, retourner voir le conservateur, puis
-pêcher un mérou paon (`IntroQuest.NightFish`) et le lui rapporter : il ne dit pas qu'il sort la nuit, il renvoie au carnet
+  `UI/QuestEntry`, listes dans `UI/QuestCatalog` : **principales** = « Introduction » dès qu'on a rencontré le conservateur (`Story/IntroQuest` : rapporter 3 espèces différentes, acheter le deuxième appât de la vitrine, « Appât frais », avec l'argent des doublons, retourner voir le conservateur, puis
+pêcher un mérou paon (`IntroQuest.NightFish`) et le lui rapporter : il ne sort que la nuit, et elle tombe aussitôt ; il renvoie aussi au carnet
 (page de Mahana, son numéro par `FishIndex.NumberOf`, son nom y apparaît avant la prise : `IntroQuest.Named`) ; puis il
 envoie chez Mamie Rose (`Villager.GrannyLines`), qui demande un perroquet commun (`IntroQuest.GrannyFish` ; le premier de
 l'espèce reste pour l'aquarium, comme une commande ; pas d'autre commande pour elle pendant ce temps), le prend contre
-des pièces et renvoie au conservateur, qui explique les commandes de tous les jours, puis conseille de monter au phare
+des pièces, offre la besace de son mari (`PlayerProgress.ReceiveBag`, 4 places) et renvoie au conservateur, qui explique les
+commandes de tous les jours ; première commande chez Hinano (`IntroQuest.FirstCustomer`, `FirstOrderFish`, prime de 25 pièces), puis
+la « Canne légère » (80 pièces) au marchand, essayée sur un poisson nerveux (`IntroQuest.Caught`) ; alors il donne la clé du phare et envoie
 la nuit voir les baleines (`IntroQuest.LighthouseAsked`, épingle de la minimap sur le phare) ; dans la longue-vue passe
 l'ombre de Tuna ; de retour, on la lui raconte et il dit la légende de Tuna, gardien du lagon, et de l'Idole de corail
 brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoire ; la Dr Hina Teva (`LabBuilding.IntroLines`) confie la première légende (Tuna, Idole de corail : la quête
@@ -821,3 +823,20 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
   `SaveManager.ReturnToTitle`), Quitter. La police n'a ni ↑ ↓ ni ▼ : écrire « Haut / Bas ». Options dans `PlayerPrefs`. Calculs dans
   `PauseMenuLogic` (testés), touches dans `PauseInput`.
 
+
+## Guide de l'introduction
+
+- **Objectif** (`Story/IntroObjective`, logique pure testée) : l'étape du moment (0 à 16), son titre, son détail, son compte et sa
+  destination, d'après la partie seule. Affiché par `UI/IntroGuide` (objet « Partie », posé par `Editor/IntroGuideSetup`) en haut à
+  droite sous les pièces ; quand l'étape monte : coche verte, bandeau « Objectif réussi ! », son `Catch`, puis l'objectif suivant glisse.
+  Le bandeau attend que la ligne soit rangée. L'aide du haut de l'écran descend d'un cran (`IntroGuide.PanelOpen`).
+- **Repère doré** au-dessus de la destination (la même que la minimap, `Minimap.SpotOf`), flèche au bord de l'écran quand elle est
+  dehors ; dans une pièce, sur celui qui attend, sinon sur le paillasson. Caché près de l'eau pendant une étape de pêche.
+- **Portes** : `InteriorBuilding.ClosedReason` (null = ouverte) et `DoorName` ; cadenas sur la porte, écriteau quand on pousse
+  (`DoorRefused`). Boutique après les trois espèces, chaumière de Mamie Rose quand on y est envoyé, phare et laboratoire à leur étape,
+  tout le reste (animalerie, vêtements, cartes, autres maisons) avec la clé de la maison (`IntroQuest.IslandOpen`).
+- **Boutique** : appâts seuls (les deux premiers), puis les cannes (les deux premières) après la première commande, puis tout
+  (`IntroQuest.RodsOnSale`, `EverythingOnSale`) ; le marchand l'annonce une fois (`TakeShelvesNews`).
+- **Commandes** : aucun « ! » avant l'explication du conservateur, puis Hinano seule, puis tout le monde (`IntroQuest.OrdersOpen`).
+  La chasse au trésor attend elle aussi la fin de l'introduction.
+- Une partie déjà au phare ou plus loin saute les nouvelles étapes ; une partie qui a fini l'introduction ne change pas.

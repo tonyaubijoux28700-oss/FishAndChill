@@ -77,6 +77,9 @@ namespace FishAndChill.World
             }
         }
 
+        /// <summary>L'heure s'arrête là (l'introduction attend le joueur) ; négatif : elle avance librement.</summary>
+        public float HoldAt { get; set; } = -1f;
+
         /// <summary>Règle l'heure (reprise d'une sauvegarde, tests).</summary>
         public void SetHour(float hour)
         {
@@ -149,6 +152,7 @@ namespace FishAndChill.World
             // Time.deltaTime : l'heure s'arrête pendant la pause (timeScale = 0).
             float before = _hour;
             _hour = DayCycleMath.Advance(_hour, Time.deltaTime, _secondsPerDay);
+            if (HoldAt >= 0f) _hour = Story.IntroHours.Hold(before, _hour, HoldAt);
             _totalHours = TotalHours + Mathf.Repeat(_hour - before, 24f);
             Apply();
         }

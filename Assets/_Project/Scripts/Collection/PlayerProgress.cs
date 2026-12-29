@@ -190,6 +190,14 @@ namespace FishAndChill.Collection
             return result;
         }
 
+        /// <summary>La besace offerte par Mamie Rose : le sac d'après, sans payer.</summary>
+        public void ReceiveBag()
+        {
+            EnsureCreated();
+            Gear.Upgrade(GearCategory.Bag);
+            Bag.UpgradeCapacity(GearEffects.BagCapacity);
+        }
+
         /// <summary>Achète (ou, s'il est déjà à soi, équipe) l'objet <paramref name="index"/> de cette famille (canne, hameçon).</summary>
         public GearPurchase BuyGearItem(GearCategory category, int index)
         {

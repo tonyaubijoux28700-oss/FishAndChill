@@ -22,6 +22,10 @@ namespace FishAndChill.World
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => PlayerAtScope = false;
 
+        public override string ClosedReason => Story.IntroQuest.LighthouseOpen ? null : "C'est fermé à clé. Le conservateur sait peut-être où elle est.";
+
+        public override string DoorName => "Phare";
+
         public override Vector2 InteriorSize => new Vector2(InteriorWidth, InteriorHeight);
 
         public override bool Outdoors => true;

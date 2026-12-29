@@ -26,6 +26,10 @@
   main, allumés comme les lampadaires (`DayNightCycle.LampLight`), éteints le jour et à l'abri (`InteriorBuilding.Sheltered`).
   Dessins `Editor/FireflyLanternArt`, posés par `Editor/LanternSetup` (menu **Installer la lanterne à lucioles**). Quête secondaire
   `QuestCatalog.AddLantern`, 5e outil du mur.
+- **L'heure suit l'introduction** (`Story/IntroHours`, testé) : chaque étape se joue de jour (10 h à 16 h 24) ou de nuit (21 h à 4 h 24 :
+  mérou paon, ombre au phare). L'heure avance puis s'arrête au bout de la plage (`DayNightCycle.HoldAt`) ; quand l'étape change de moitié
+  du jour, `UI/IntroGuide` fait filer le soleil en 2,8 s (« La nuit tombe... », « Un nouveau jour se lève »), dialogue fermé et ligne
+  rangée. Beau temps imposé jusqu'à la clé de la maison, puis l'heure et la météo redeviennent libres.
 - **Espèces de jour / de nuit** : `FishSpecies.ActiveTime` (`Always`, `Day` 6 h-20 h, `Night` 19 h-7 h), réglé dans la colonne Heure de la table des espèces d'après le vrai comportement (perroquet, chirurgien, sergent-major, brochet, perche le
   jour ; mérou paon, crabe, langouste, écrevisse la nuit). Le tirage ignore les espèces inactives
   (`FishingController`), l'index affiche « Mord le jour / la nuit ». Calculs dans `DayCycleMath` (testés).
@@ -78,6 +82,5 @@
 - Le canvas du jeu (`FishingPrototypeView`, ordre 10) passe au-dessus de la minimap (ordre 5).
 
 - **Repère de l'objectif** : épingle dorée (dessinée au démarrage, `_goalSprite`) qui flotte au-dessus de la destination
-  de l'étape en cours de la quête « Introduction » (`Story/IntroQuest.CurrentGoal` : conservateur = porte de l'aquarium,
-  marchand = porte de la boutique, Mamie Rose = `Villager.MapPosition`, phare = pied du `Lighthouse`) ; rien pendant une étape de pêche tant que le bon
-  poisson n'est pas dans le sac. Sur la grande carte, la légende devient « Épingle : ton objectif ».
+  de l'étape en cours de la quête « Introduction » (`Story/IntroObjective`, `Minimap.SpotOf` : conservateur = porte de l'aquarium,
+  marchand = porte de la boutique, Mamie Rose = `Villager.MapPosition`, phare = pied du `Lighthouse`, pêche = bord de l'eau près du ponton). Sur la grande carte, la légende devient « Épingle : ton objectif ».

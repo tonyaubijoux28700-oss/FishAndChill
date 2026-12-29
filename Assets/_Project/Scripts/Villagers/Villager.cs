@@ -514,6 +514,16 @@ namespace FishAndChill.Villagers
                 pages.Add(requestLine);
             }
 
+            // La première commande de l'introduction : un petit plus, et la suite chez le marchand.
+            if (id == IntroQuest.FirstCustomer && IntroQuest.Active && !IntroQuest.OrderServed && waiting && _request.DoneToday)
+            {
+                IntroQuest.MarkOrderServed();
+                _progress.Wallet.Add(IntroQuest.FirstOrderBonus);
+                pages.Add($"Et ça, c'est pour ta première commande sur l'île ! (+{IntroQuest.FirstOrderBonus} pièces)");
+                pages.Add("Avec une si vieille canne, tu as du mérite... Le marchand vient de sortir les siennes. Va donc y jeter un oeil !");
+                pages.Add("(Nouvel objectif : acheter la « Canne légère » au marchand.)");
+            }
+
             // Camille vient de recevoir son modèle : son tableau avance.
             if (id == LakePainting.Painter && waiting && _request.DoneToday) pages.AddRange(LakePainting.Advance());
 
@@ -612,11 +622,12 @@ namespace FishAndChill.Villagers
                 else if (before < need)
                 {
                     lines.Add("Trois espèces ! Regarde-moi ce hall : on dirait qu'il respire à nouveau.");
+                    IntroQuest.MarkShopOpen();
                     if (!IntroQuest.BaitBought)
                     {
                         // Étape 2 : les doublons et le marchand.
-                        lines.Add("Écoute bien : quand tu pêcheras une espèce que j'ai déjà, ne la relâche pas. Va voir le marchand, à la boutique : il rachète les doublons.");
-                        lines.Add($"Avec tes pièces, achète-toi un nouvel appât : « {bait} », le deuxième de sa vitrine. Puis reviens me voir.");
+                        lines.Add("Écoute bien : quand tu pêcheras une espèce que j'ai déjà, ne la relâche pas. Va voir le marchand, à la boutique : il rachète les doublons, et il vient de rouvrir.");
+                        lines.Add($"Avec tes pièces, achète-toi un nouvel appât : « {bait} ». Ton ver de terreau n'attire que les petits poissons ; avec ça, de plus gros viendront. Puis reviens me voir.");
                         lines.Add($"(Nouvel objectif : acheter « {bait} » au marchand.)");
                     }
                     else
@@ -636,12 +647,12 @@ namespace FishAndChill.Villagers
                 {
                     // Étape 4 réussie : il a trouvé l'info dans son carnet.
                     lines.Add("Le mérou paon ! Regarde-le, on dirait qu'il a toujours vécu dans ce bassin.");
-                    lines.Add("Tu as compris le secret : chaque poisson a ses habitudes. Ton carnet sera ton meilleur allié.");
+                    lines.Add("Tu as compris le secret : chaque poisson a ses heures et ses goûts. Tout est écrit dans ton carnet.");
                     AskGranny(lines);
                 }
                 else if (!_progress.Aquarium.Contains(IntroQuest.NightFish))
                 {
-                    lines.Add("Toujours pas de mérou paon ? Relis bien ce que ton carnet dit de lui : tout y est écrit.");
+                    lines.Add("Toujours pas de mérou paon ? Prends ton temps, la nuit est à toi. Et ton carnet dit tout ce qu'il faut savoir sur lui.");
                 }
                 else if (!IntroQuest.GrannyAsked)
                 {
@@ -654,15 +665,30 @@ namespace FishAndChill.Villagers
                 else if (!IntroQuest.OrdersExplained)
                 {
                     // Étape 5 terminée : les commandes de tous les jours.
-                    lines.Add("Mamie Rose te fait dire merci ? Ça faisait des années qu'elle n'avait pas mangé de poisson frais. Tu lui as fait un beau cadeau.");
+                    lines.Add("Mamie Rose te fait dire merci ? Et elle t'a donné la besace de son mari ! Ça faisait des années qu'elle n'avait pas mangé de poisson frais. Tu lui as fait un beau cadeau.");
                     lines.Add("Tu sais, elle n'est pas la seule. Chaque jour, les habitants de Mahana ont une envie de poisson : une bulle au-dessus de leur tête te dira laquelle.");
                     lines.Add("Apporte-leur ce qu'ils demandent, ils te paieront bien. Et une île où l'on mange du poisson frais, c'est une île qui revit.");
+                    lines.Add("Commence donc par Hinano : elle se promène devant l'aquarium, avec son fils. Tu verras un « ! » au-dessus de sa tête.");
                     lines.Add("(Les commandes du jour s'affichent dans ton journal, avec les quêtes quotidiennes.)");
+                    lines.Add("(Nouvel objectif : servir la commande d'Hinano.)");
                     IntroQuest.MarkOrdersExplained();
-                    AskLighthouse(lines);
+                    GiveFirstOrder();
+                }
+                else if (!IntroQuest.OrderServed)
+                {
+                    lines.Add("Hinano t'attend devant l'aquarium. Un « ! », une envie de poisson : ce n'est pas plus compliqué que ça !");
+                }
+                else if (!IntroQuest.RodBought(_progress))
+                {
+                    lines.Add("Le marchand a sorti ses cannes ? Prends la « Canne légère » : c'est la meilleure amie des débutants.");
+                }
+                else if (!IntroQuest.RodTried)
+                {
+                    lines.Add("Une canne légère ! Essaie-la donc sur un poisson nerveux, un de ceux qui donnent des coups de tête : un chirurgien, un sergent-major...");
                 }
                 else if (!IntroQuest.LighthouseAsked)
                 {
+                    lines.Add("Alors, cette canne ? Chacune a son caractère : la bonne canne pour le bon poisson, voilà tout le métier.");
                     AskLighthouse(lines);
                 }
                 else if (!IntroQuest.LegendSeen)
@@ -712,15 +738,14 @@ namespace FishAndChill.Villagers
         }
 
         /// <summary>
-        /// Étape 3 : après l'appât, le mérou paon. Il ne dit pas qu'il sort la nuit : il renvoie au carnet (le nom y apparaît,
-        /// <see cref="IntroQuest.Named"/>), où l'heure est écrite. La fin de l'introduction (clé de la maison) viendra plus tard.
+        /// Étape 3 : après l'appât, le mérou paon : il ne sort que la nuit, et le soir tombe aussitôt (<see cref="IntroHours"/>).
         /// </summary>
-        /// <summary>Étape 6 : il envoie voir les baleines de nuit, du haut du phare (l'ombre de Tuna y passera).</summary>
+        /// <summary>Étape 8 : il donne la clé du phare et envoie voir les baleines de nuit, du haut du phare (l'ombre de Tuna y passera).</summary>
         private static void AskLighthouse(List<string> lines)
         {
-            lines.Add("Tiens, tu es déjà monté au phare ? Il y a une longue-vue tout en haut, sur la galerie.");
+            lines.Add("Tu l'as bien mérité : tiens, voici la clé du phare. Il y a une longue-vue tout en haut, sur la galerie.");
             lines.Add("Les nuits de pleine lune, on y voit passer les baleines à bosse. Elles soufflent, elles sautent... Un spectacle !");
-            lines.Add("Va donc y jeter un oeil, une nuit. Et raconte-moi ce que tu as vu.");
+            lines.Add("Va donc y jeter un oeil, ce soir. Et raconte-moi ce que tu as vu.");
             lines.Add("(Nouvel objectif : observer la mer depuis le phare, de nuit.)");
             IntroQuest.MarkLighthouseAsked();
         }
@@ -781,6 +806,13 @@ namespace FishAndChill.Villagers
                 _progress.Wallet.Add(reward);
                 pages.Add($"{(feminine ? "Une" : "Un")} {name} ! Oh, mon petit... Tu me rappelles de si bons souvenirs.");
                 pages.Add($"Tiens, pour ta peine. Et va remercier le conservateur de ma part, veux-tu ? (+{reward} pièces)");
+                if (_progress.Gear.Level(Gear.GearCategory.Bag) == 0)
+                {
+                    pages.Add("Et ton sac, il est minuscule ! Prends la besace de mon mari : elle a vu plus de poissons que toi et moi réunis.");
+                    pages.Add("(Tu reçois une besace : une place de plus pour tes poissons.)");
+                    _progress.ReceiveBag();
+                }
+
                 pages.Add("(Nouvel objectif : retourner voir le conservateur.)");
                 IntroQuest.MarkGrannyServed();
             }
@@ -801,9 +833,10 @@ namespace FishAndChill.Villagers
             int number = Object.FindAnyObjectByType<UI.FishIndex>() is UI.FishIndex index ? index.NumberOf(IntroQuest.NightFish) : 0;
             lines.Add($"Alors, « {bait} » ? Tu vois : quelques doublons, un peu de matériel, et tout devient possible.");
             lines.Add("J'ai un vieux rêve, tu sais : revoir un mérou paon dans le grand bassin. Un poisson splendide, couvert de points bleus.");
+            lines.Add("Mais il dort toute la journée, caché dans son trou, et ne chasse que la nuit. Tiens, justement : le soir tombe.");
             lines.Add(number > 0
-                ? $"Mais il ne se laisse pas attraper n'importe comment. Ouvre ton carnet, page de l'île Mahana : c'est le numéro {number}. Tout ce qu'il faut savoir sur lui y est écrit."
-                : "Mais il ne se laisse pas attraper n'importe comment. Ouvre ton carnet, page de l'île Mahana : tout ce qu'il faut savoir sur lui y est écrit.");
+                ? $"Chaque poisson a ses heures : c'est écrit dans ton carnet. Le mérou paon, c'est le numéro {number} de l'île Mahana."
+                : "Chaque poisson a ses heures : c'est écrit dans ton carnet, page de l'île Mahana.");
             lines.Add("(Nouvel objectif : pêcher un mérou paon et le rapporter au conservateur.)");
             IntroQuest.MarkNightFishAsked();
         }
@@ -812,6 +845,7 @@ namespace FishAndChill.Villagers
         private void TreasureLines(List<string> pages, string[] shovelGift)
         {
             TreasureHunt hunt = _progress.Treasures;
+            if (!IntroQuest.IslandOpen) return;   // une chose à la fois : la chasse au trésor attend la fin de l'introduction
             if (hunt.ReceiveShovel())
             {
                 pages.AddRange(shovelGift);
@@ -870,10 +904,33 @@ namespace FishAndChill.Villagers
         /// <summary>Où le trouver sur la carte : dehors, là où il est ; chez lui, devant sa porte.</summary>
         public Vector2 MapPosition => _state == State.Home ? DoorStep : (Vector2)transform.position;
 
+        /// <summary>L'habitant qui a cet identifiant (null s'il n'est pas là).</summary>
+        public static Villager ById(string id)
+        {
+            foreach (Villager villager in All) if (villager.Id == id) return villager;
+            return null;
+        }
+
+        /// <summary>Cet habitant vit-il dans cette maison ?</summary>
+        public static bool LivesIn(string id, VillagerHouseBuilding house)
+        {
+            Villager resident = ById(id);
+            return resident != null && resident._home == house;
+        }
+
+        /// <summary>L'introduction lui donne sa première commande, un poisson facile.</summary>
+        private static void GiveFirstOrder()
+        {
+            VillagerRequest order = VillagerRequests.Get(IntroQuest.FirstCustomer);
+            order.SpeciesId = IntroQuest.FirstOrderFish;
+            order.Asked = false;
+            order.DoneToday = false;
+        }
+
         public string Id => _profile != null ? _profile.Id : name;
 
         public FishSpecies RequestedSpecies =>
-            _request != null && _request.IsOpen && !(IntroQuest.GrannyWaiting && _profile != null && _profile.Id == IntroQuest.Granny)
+            _request != null && _request.IsOpen && IntroQuest.OrdersOpen(Id) && !(IntroQuest.GrannyWaiting && _profile != null && _profile.Id == IntroQuest.Granny)
                 ? FindSpecies(_request.SpeciesId) : null;
 
         /// <summary>Son portrait de face (pour la liste des quêtes).</summary>

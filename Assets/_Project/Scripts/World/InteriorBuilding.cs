@@ -41,6 +41,7 @@ namespace FishAndChill.World
         private static void ResetStatics()
         {
             Occupied = null;
+            DoorRefused = null;
         }
 
         protected PlayerMovement Player => _player;
@@ -129,15 +130,23 @@ namespace FishAndChill.World
             }
         }
 
-        /// <summary>Porte fermée à clé (la maison, avant que le conservateur en donne la clé).</summary>
-        protected virtual bool DoorLocked => false;
+        /// <summary>Porte fermée pendant l'introduction : ce que dit l'écriteau ; null si elle est ouverte.</summary>
+        public virtual string ClosedReason => null;
+
+        /// <summary>Le nom écrit au-dessus de l'écriteau.</summary>
+        public virtual string DoorName => "Porte fermée";
+
+        private bool DoorLocked => ClosedReason != null;
+
+        /// <summary>Le joueur pousse une porte fermée (à chaque image tant qu'il pousse).</summary>
+        public static event System.Action<InteriorBuilding> DoorRefused;
 
         /// <summary>La petite carte du coin s'efface (une salle à regarder en grand).</summary>
         public virtual bool HidesMinimap => false;
 
-        /// <summary>Le joueur pousse une porte fermée (à chaque image tant qu'il pousse).</summary>
-        protected virtual void OnDoorClosed()
+        private void OnDoorClosed()
         {
+            if (ClosedReason != null) DoorRefused?.Invoke(this);
         }
 
         /// <summary>Entre dans le bâtiment. Public pour pouvoir le déclencher hors clavier (tests).</summary>

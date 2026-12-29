@@ -485,6 +485,7 @@ namespace FishAndChill.Fishing
                         * Pets.PetMath.RarityFactor(species.Rarity, petRare)
                         * Pets.PetMath.NewSpeciesFactor(petNew > 1f && NeverCaught(species.Id), petNew)
                         * (NeverCaught(species.Id) ? Patience.Factor(species.Id) : 1f)
+                        * FishAndChill.Story.IntroQuest.BiteFactor(species, _progress)
                     : 0f);
             if (HookedSpecies == null)
             {
@@ -841,6 +842,7 @@ namespace FishAndChill.Fishing
             bool isNew = NeverCaught(species.Id);   // la toute première prise, quoi que devienne le poisson ensuite
             Patience.Found(species.Id);
             CatchLog.Register(species.Id, HookedSizeCm);
+            FishAndChill.Story.IntroQuest.Caught(species, _progress);
             LastMissingFromAquarium = IsMissingFromAquarium(species.Id);
             string header = $"{species.CommonName} ({species.Rarity.DisplayName()}) — {HookedSizeCm:0} cm";
 

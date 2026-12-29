@@ -281,7 +281,7 @@ namespace FishAndChill.Editor
                 new[] { "Ah, {0} ! Tu as l'oeil, petit. Tiens, c'est pour toi." },
                 new[] { "C'est ton seul exemplaire ({0}) ? Mets-le d'abord dans ton aquarium, je peux attendre." });
             Requests(profiles[1], new[] { "LacAnnecy" },
-                new[] { "Je voudrais préparer un plat de chez ma mère. Il me faudrait ce poisson du lac : {0}. Tu pourrais m'aider ?" },
+                new[] { "Je voudrais préparer un plat de chez ma mère. Il me faudrait ce poisson : {0}. Tu pourrais m'aider ?" },
                 new[] { "Le poisson pour mon plat ({0}), tu n'as pas oublié ?" },
                 new[] { "Merci mille fois ! Avec ça, ce soir ce sera la fête." },
                 new[] { "Oh, c'est ton premier exemplaire ({0}) ? Garde-le pour l'aquarium, Manu serait déçu sinon !" });

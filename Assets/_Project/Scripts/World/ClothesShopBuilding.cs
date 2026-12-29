@@ -12,6 +12,10 @@ namespace FishAndChill.World
         public const float InteriorWidth = 11f;
         public const float InteriorHeight = 8f;
 
+        public override string ClosedReason => Story.IntroQuest.IslandOpen ? null : "Fermé. « On range les tenues. Revenez bientôt ! »";
+
+        public override string DoorName => "Boutique de vêtements";
+
         public override Vector2 InteriorSize => new Vector2(InteriorWidth, InteriorHeight);
 
         protected override Rect FloorArea => new Rect(0.3f, 0.15f, InteriorWidth - 0.6f, 4.6f);
