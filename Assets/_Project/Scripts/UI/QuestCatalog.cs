@@ -31,16 +31,6 @@ namespace FishAndChill.UI
             AddAquarium(list, progress);
             QuestEntry legends = LegendQuest.Build(fishing.Legends, progress.Legends, IntroQuest.Done ? IntroQuest.FirstLegend : null);
             if (legends != null) list.Add(legends);
-            World.Voyage voyage = World.Voyage.Instance;
-            if (voyage != null && (IntroQuest.Done || voyage.Chapter > 1)) 
-            {
-                QuestEntry sail = VoyageQuest.Build(voyage.Plan, voyage.Book, voyage.Species, voyage.BeatenZones);
-                // Il manque des espèces, et il y en a une nouvelle dans le sac.
-                bool species = sail.Current != null && sail.Current.Max > 0 && voyage.Chapter < voyage.Plan.Stages.Count;
-                if (species && IntroObjective.NewSpecies(progress) > 0) sail.Target = IntroObjective.Goal.Curator;
-                list.Add(sail);
-            }
-
             return list;
         }
 

@@ -5,8 +5,8 @@ namespace FishAndChill.UI
 {
     /// <summary>
     /// La quête que le joueur suit (choisie dans <see cref="QuestJournal"/>, affichée sur le côté par <see cref="IntroGuide"/>),
-    /// désignée par son titre et sauvegardée. Sans choix, on suit la première quête principale en cours, « Prendre le large »
-    /// d'abord. Une quête finie rend la place à celle suivie juste avant. Logique pure, testée.
+    /// désignée par son titre et sauvegardée. Sans choix, on suit la première quête principale en cours, les légendes
+    /// (les morceaux de Tuna) d'abord. Une quête finie rend la place à celle suivie juste avant. Logique pure, testée.
     /// </summary>
     public static class QuestTracker
     {
@@ -41,7 +41,7 @@ namespace FishAndChill.UI
             foreach (QuestEntry quest in main)
             {
                 if (quest.Done || quest.Title == QuestCatalog.Introduction) continue;
-                if (quest.Title == VoyageQuest.Title) return quest.Title;
+                if (quest.Title == LegendQuest.Title) return quest.Title;
                 if (first == null) first = quest.Title;
             }
 

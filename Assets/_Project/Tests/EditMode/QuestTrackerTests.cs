@@ -8,20 +8,20 @@ namespace FishAndChill.Tests
 {
     public class QuestTrackerTests
     {
-        private static List<QuestEntry> Main(bool sailDone = false) => new List<QuestEntry>
+        private static List<QuestEntry> Main(bool legendsDone = false) => new List<QuestEntry>
         {
             new QuestEntry { Title = QuestCatalog.Introduction },
             new QuestEntry { Title = "Remplir l'aquarium" },
-            new QuestEntry { Title = VoyageQuest.Title, Done = sailDone },
+            new QuestEntry { Title = LegendQuest.Title, Done = legendsDone },
         };
 
         [SetUp, TearDown]
         public void Clear() => QuestTracker.Load(null);
 
         [Test]
-        public void WithoutChoice_FollowsTheVoyage_ThenTheFirstOpenQuest()
+        public void WithoutChoice_FollowsTheLegends_ThenTheFirstOpenQuest()
         {
-            Assert.That(QuestTracker.Title(Main()), Is.EqualTo(VoyageQuest.Title));
+            Assert.That(QuestTracker.Title(Main()), Is.EqualTo(LegendQuest.Title));
             Assert.That(QuestTracker.Title(Main(true)), Is.EqualTo("Remplir l'aquarium"));
             Assert.That(QuestTracker.Title(new List<QuestEntry>()), Is.Null);
         }
@@ -40,7 +40,7 @@ namespace FishAndChill.Tests
         [Test]
         public void StoppingTheProposedQuest_FollowsNothing()
         {
-            QuestTracker.Toggle(VoyageQuest.Title, QuestTracker.Title(Main()));
+            QuestTracker.Toggle(LegendQuest.Title, QuestTracker.Title(Main()));
             Assert.That(QuestTracker.Title(Main()), Is.Null);
         }
 
@@ -52,7 +52,7 @@ namespace FishAndChill.Tests
             QuestTracker.Release();
             Assert.That(QuestTracker.Title(Main()), Is.EqualTo("Les perles de Chiyo"));
             QuestTracker.Release();
-            Assert.That(QuestTracker.Title(Main()), Is.EqualTo(VoyageQuest.Title));
+            Assert.That(QuestTracker.Title(Main()), Is.EqualTo(LegendQuest.Title));
         }
 
         [Test]

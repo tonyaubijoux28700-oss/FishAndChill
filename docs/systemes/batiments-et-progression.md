@@ -332,7 +332,7 @@
   « Ne plus suivre » de la fiche ; une épingle marque la ligne suivie. L'étape en cours (`QuestEntry.Current`, `UI/TrackedObjective`)
   s'affiche alors dans le même panneau que l'introduction (`UI/IntroGuide`), avec sa barre si elle se compte (`QuestEntry.Counted`),
   « Étape réussie ! » / « Quête terminée ! », et un repère doré quand il y a où aller sur cette île (`QuestEntry.Target`, `Person` ou
-  `Place`, aussi sur la minimap par `QuestTracker.Spot`). Sans choix : « Prendre le large », sinon la première quête principale en
+  `Place`, aussi sur la minimap par `QuestTracker.Spot`). Sans choix : « Les légendes de la mer » (les morceaux de Tuna), sinon la première quête principale en
   cours ; une quête finie, ou une commande de la veille, rend la place à celle suivie juste avant. Pendant l'introduction, pas de choix.
   Nouvelle quête : écrire ses étapes comptées avec `Counted`, et donner sa destination quand il y en a une.
   **Journal de quêtes** (`UI/QuestJournal`, à part du sac : icône parchemin `UiArt.JournalIcon` à droite du carnet,
@@ -731,8 +731,6 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
 - **Onglet « Licences » du sac** (`UI/LicencePage`, 6e onglet) : carnet de cuir ouvert, un tampon par zone rangé par chapitre, le prix ou un
   cadenas dans les cercles vides, et le voilier dans son état du moment. Sauvegarde : `Licences`, `VoyageChapter` (0 = ancienne partie :
   les zones déjà visitées gardent leur licence, `SaveManager.VisitedZones` puis `Voyage.AdoptOldGame`).
-- **Quête « Prendre le large »** (`UI/VoyageQuest`, journal, quêtes principales, dès la fin de l'introduction) : ce qu'il manque au voilier
-  pour le chapitre suivant, et le compte des licences.
 - **Onglet « Outils » du sac** (`UI/ToolPage`, 5e onglet après « Cartes » ; Tab ou Gauche / Droite pour y aller, souris ou
   Haut / Bas pour choisir un outil) : un **mur à outils** en volume (`Editor/ToolRackArt` : planches de bois, cadre,
   crochets forgés ; ×4 comme la charte, `Art/UI/Outils/`, branché par `ToolRackArt.Wire` depuis `PrototypeSetup`) où

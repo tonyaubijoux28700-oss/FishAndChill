@@ -8,7 +8,7 @@ using UnityEditor;
 
 namespace FishAndChill.Tests
 {
-    /// <summary>Le déroulé : chapitres du voilier, licences et quête « Prendre le large », sur le vrai <c>Voyage.asset</c>.</summary>
+    /// <summary>Le déroulé : chapitres du voilier et licences, sur le vrai <c>Voyage.asset</c>.</summary>
     public class VoyageTests
     {
         private static readonly string[] None = new string[0];
@@ -86,24 +86,6 @@ namespace FishAndChill.Tests
             Assert.That(old.Licences, Is.Not.Null.And.Empty);
             Assert.That(_plan.FarthestOf(new[] { "IleMahana" }), Is.EqualTo(1));
             Assert.That(_plan.FarthestOf(new[] { "IleMahana", "Banquise", "LacAnnecy" }), Is.EqualTo(4));
-        }
-
-        [Test]
-        public void Quest_SaysWhatIsMissing_ThenEnds()
-        {
-            var book = new LicenceBook();
-            book.Grant("IleMahana");
-            QuestEntry quest = VoyageQuest.Build(_plan, book, 8, new List<string>());
-            Assert.That(quest.Done, Is.False);
-            Assert.That(quest.Steps[0].Text, Does.Contain("8 / 15"));
-            Assert.That(quest.Note, Does.Contain("Île Mahana"));
-            Assert.That(quest.Steps.Count(s => !s.Reached), Is.EqualTo(2));
-
-            foreach (VoyagePlan.Licence licence in _plan.Stages.SelectMany(s => s.Licences)) book.Grant(licence.Zone.Id);
-            book.Reach(4);
-            quest = VoyageQuest.Build(_plan, book, 200, new List<string>());
-            Assert.That(quest.Done, Is.True);
-            Assert.That(quest.Steps.All(s => s.Done), Is.True);
         }
     }
 }

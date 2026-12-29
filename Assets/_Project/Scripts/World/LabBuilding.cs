@@ -305,6 +305,21 @@ namespace FishAndChill.World
             ? $"{legend.Title}  —  {legend.KindName}, {legend.SizeCm:0} cm  —  {legend.Zone?.DisplayName}"
             : $"???  —  Une légende à vaincre  —  {legend.Zone?.DisplayName}";
 
+        /// <summary>La porte blindée du Gouffre ne s'ouvre qu'après la première légende vaincue : avant, la salle serait vide.</summary>
+        public bool ChasmOpen
+        {
+            get
+            {
+                if (_progress == null || _fishing == null) return false;
+                foreach (Collection.LegendFish legend in _fishing.Legends)
+                {
+                    if (legend != null && _progress.Legends.State(legend.Id) == Collection.LegendState.Beaten) return true;
+                }
+
+                return false;
+            }
+        }
+
         /// <summary>Portes du Gouffre : vers le haut dans le labo, vers le bas à la trappe. Vrai tant qu'on est dans le Gouffre.</summary>
         private bool UpdateChasmDoors()
         {
@@ -318,7 +333,7 @@ namespace FishAndChill.World
             if (!InChasm)
             {
                 Rect door = new Rect(InteriorOrigin + ChasmDoor.position, ChasmDoor.size);
-                if (door.Contains(feet) && input.y > 0.5f)
+                if (door.Contains(feet) && input.y > 0.5f && ChasmOpen)
                 {
                     GoToChasm(true);
                     return true;
@@ -474,7 +489,7 @@ namespace FishAndChill.World
                 bool atDoor = free && Vector2.Distance(Player.transform.position, doorFront) <= 1.2f;
                 _prompt.gameObject.SetActive((atDesk || atPedestal || atDoor || atNursery) && !workshopOpen);
                 _prompt.text = atPedestal ? "E : atelier des artefacts" : atDesk ? $"E : parler au {ScientistName}" 
-                    : atNursery ? (NurseryOpen ? "Gauche : nurserie" : "Cette porte est fermée à clé") : "Haut : le Gouffre";
+                    : atNursery ? (NurseryOpen ? "Gauche : nurserie" : "Cette porte est fermée à clé") : ChasmOpen ? "Haut : le Gouffre" : "Cette porte blindée est verrouillée";
             }
 
             // L'appui sur E qui vient de fermer l'atelier ne le rouvre pas.

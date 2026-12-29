@@ -23,7 +23,7 @@
   `EntranceX`) : enduit bleu des grands fonds, lambris sombre et main courante de laiton, tuyau de cuivre au plafond,
   **tableau noir** où les légendes sont esquissées à la craie (carte du monde punaisée dans le coin), lampe de banquier,
   parquet de bateau avec flaques de lumière, tapis de marin à rose des vents, câble au sol, papiers tombés. Au fond à
-  droite, la **porte blindée** (`LabBuilding.ChasmDoor`, « Haut : le Gouffre ») mène au **Gouffre**.
+  droite, la **porte blindée** (`LabBuilding.ChasmDoor`, « Haut : le Gouffre ») mène au **Gouffre**, verrouillée tant qu'aucune légende n'est vaincue (`LabBuilding.ChasmOpen`).
 - **Le Gouffre** (remplace la salle des spécimens et ses tubes, où les bêtes étaient réduites et figées) : grotte marine de
   30×14 cases sous le labo (`ChasmOrigin` = 7 cases à droite de la pièce), fermée par une **baie vitrée géante** sur les ruines d'un
   temple englouti. Les légendes **vaincues** y nagent **en taille réelle** (32 px par case, environ 14 cases de long), animées,
