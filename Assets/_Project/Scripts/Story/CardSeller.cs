@@ -17,7 +17,7 @@ namespace FishAndChill.Story
     /// sa table (E : le relever). Gagné : la carte est à lui, un booster est offert, et elle retourne derrière son comptoir, où
     /// l'image fixe de la salle la remplace le reste du temps.
     /// </summary>
-    public sealed class CardSeller : MonoBehaviour
+    public sealed class CardSeller : MonoBehaviour, IStoryTalker
     {
         private const float Reach = 1.5f;
 
@@ -99,6 +99,8 @@ namespace FishAndChill.Story
         /// <summary>Le joueur est à la table (de son côté ou du sien), le défi l'attend.</summary>
         public bool CanTalk => enabled && _actor != null && !Playing && IslandVisit.Challenged && _shop.IsPlayerInside
             && (Vector2.Distance(PlayerAt, _shop.InteriorOrigin + SellerSeat) < Reach || Vector2.Distance(PlayerAt, _shop.InteriorOrigin + PlayerSeat) < Reach);
+
+        public string Prompt => "relever le défi";
 
         public void Talk()
         {
@@ -194,18 +196,9 @@ namespace FishAndChill.Story
             _dialogue.OnTop = true;   // la table est en bas de la pièce : la fenêtre du bas la cacherait
             Vector2 seat = _shop.InteriorOrigin + PlayerSeat;
             // Entré par le côté de la vendeuse : la table et les tabourets barrent le chemin, on passe devant.
-            if (PlayerAt.x > seat.x + 0.8f) yield return Step(_shop.InteriorOrigin + new Vector2(PlayerSeat.x, 0.9f), 2.5f);
-            yield return Step(seat, 2.5f);
+            if (PlayerAt.x > seat.x + 0.8f) yield return StoryWalk.Player(_player, _shop.InteriorOrigin + new Vector2(PlayerSeat.x, 0.9f), 2.5f);
+            yield return StoryWalk.Player(_player, seat, 2.5f);
             _player.Teleport(seat, Vector2.right);
-        }
-
-        private IEnumerator Step(Vector2 target, float seconds)
-        {
-            for (float t = 0f; t < seconds && Vector2.Distance(PlayerAt, target) > 0.12f; t += Time.deltaTime)
-            {
-                _player.Move((target - PlayerAt).normalized, Time.deltaTime);
-                yield return null;
-            }
         }
 
         private void End()
@@ -215,18 +208,6 @@ namespace FishAndChill.Story
             _dialogue.OnTop = false;
         }
 
-        private IEnumerator Lines(params string[] lines)
-        {
-            var speakers = new string[lines.Length];
-            var portraits = new Sprite[lines.Length];
-            for (int i = 0; i < lines.Length; i++)
-            {
-                speakers[i] = UI.Talk.CardSeller;
-                portraits[i] = Portrait;
-            }
-
-            _dialogue.OpenScene(speakers, portraits, lines);
-            while (_dialogue.IsOpen) yield return null;
-        }
+        private IEnumerator Lines(params string[] lines) => _dialogue.Say(UI.Talk.CardSeller, Portrait, lines);
     }
 }

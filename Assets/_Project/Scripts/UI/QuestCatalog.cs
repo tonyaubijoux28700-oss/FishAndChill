@@ -42,16 +42,22 @@ namespace FishAndChill.UI
             int found = IslandVisit.FoundCount, all = IslandVisit.Fugitives.Length;
             bool back = IslandVisit.PetShopOpen;
             bool given = IslandVisit.CardGiven, returned = IslandVisit.CardReturned, open = IslandVisit.CardShopOpen;
-            InteriorBuilding shop = back && open || found < all && !back ? null
+            bool boom = IslandVisit.BoomHeard, basket = IslandVisit.MachineSeen, dressed = IslandVisit.ClothesShopOpen;
+            bool done = back && open && dressed;
+            InteriorBuilding shop = done || found < all && !back ? null
+                : back && open ? Object.FindAnyObjectByType<ClothesShopBuilding>()
                 : given && back ? (InteriorBuilding)Object.FindAnyObjectByType<CardShopBuilding>() : Object.FindAnyObjectByType<PetShopBuilding>();
-            Sprite seller = given && CardSeller.Instance != null ? CardSeller.Instance.Portrait : PetSeller.Instance != null ? PetSeller.Instance.Portrait : null;
+            Sprite seller = back && open && CrazyMachine.Instance != null ? CrazyMachine.Instance.Portrait
+                : given && CardSeller.Instance != null ? CardSeller.Instance.Portrait : PetSeller.Instance != null ? PetSeller.Instance.Portrait : null;
             var quest = new QuestEntry
             {
                 Title = IslandVisit.Title,
                 Where = "Île de Mahana",
                 Picture = seller,
-                Done = back && open,
-                Note = back && open ? "Les fugitifs sont rentrés, l'animalerie et la boutique de cartes sont ouvertes."
+                Done = done,
+                Note = done ? "L'animalerie, la boutique de cartes et la boutique de vêtements sont ouvertes."
+                    : back && open ? basket ? "La couturière a besoin de dix capsules. Une capsule ratée, c'est sa casserole qui trinque."
+                        : boom ? "Un grand boum est parti de la rue du port." : "La visite continue dehors..."
                     : returned ? "La vendeuse de cartes t'attend à sa table de jeu : trois bonnes réponses de suite, et la carte est à toi."
                     : given && back ? "La poule avait volé une carte. La boutique de cartes est tout en haut de l'île."
                     : back ? "La vendeuse de l'animalerie a quelque chose à te donner."
@@ -66,6 +72,12 @@ namespace FishAndChill.UI
             {
                 quest.Step("Rapporter la carte perdue", returned || open, given && back)
                     .Step("Gagner le défi de la vendeuse", open, returned);
+            }
+
+            if (boom || !dressed)
+            {
+                quest.Step("Voir ce qui se passe à la boutique de vêtements", basket || dressed, boom)
+                    .Step("Rattraper dix capsules", dressed, basket);
             }
 
             list.Add(quest);

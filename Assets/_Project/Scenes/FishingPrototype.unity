@@ -7682,6 +7682,8 @@ GameObject:
   - component: {fileID: 332295311}
   - component: {fileID: 332295310}
   - component: {fileID: 332295309}
+  - component: {fileID: 332295313}
+  - component: {fileID: 332295312}
   m_Layer: 0
   m_Name: Partie
   m_TagString: Untagged
@@ -8849,7 +8851,6 @@ MonoBehaviour:
   _player: {fileID: 1141459283}
   _progress: {fileID: 332295271}
   _dialogue: {fileID: 332295283}
-  _seller: {fileID: 332295307}
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
   _barrelFrom: {x: 12, y: -18.3}
   _barrelTo: {x: 3, y: -18.3}
@@ -8934,6 +8935,58 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f13c5bfdebc29ed4ba7ac687dbcbc83c, type: 3}
   - {fileID: 21300000, guid: 645c7e83dce2063419e54005dd7d6633, type: 3}
   - {fileID: 21300000, guid: d13b257a912c6594d80ec3a6af202604, type: 3}
+--- !u!114 &332295312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca919137447ff5c4cbbb9d4443196ee0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Story.CrazyMachine
+  _player: {fileID: 1141459283}
+  _progress: {fileID: 332295271}
+  _shop: {fileID: 549960894}
+  _camera: {fileID: 519420033}
+  _dialogue: {fileID: 332295283}
+  _words: {fileID: 332295308}
+  _rush: {fileID: 332295313}
+  _capsules: {fileID: 332295302}
+  _dressing: {fileID: 332295301}
+  _machine: {fileID: 296240501}
+  _keeper: {fileID: 541462009}
+  _portrait: {fileID: 21300000, guid: 55efe98b0dc42b846944618f3a4a11e6, type: 3}
+--- !u!114 &332295313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba142ee372402814f9934b9f5caa03fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Story.CapsuleRush
+  _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
+  _player: {fileID: 1141459283}
+  _shop: {fileID: 549960894}
+  _words: {fileID: 332295308}
+  _capsules:
+  - {fileID: 21300000, guid: e7b0811e106ed3b479abc3ca54b43daa, type: 3}
+  - {fileID: 21300000, guid: b6d43e6d98af74041bfad89aee3a1224, type: 3}
+  - {fileID: 21300000, guid: 4bf51e00b76a37349b285c61ad54c7a8, type: 3}
+  - {fileID: 21300000, guid: 231ec2dfe26ceaf489c3cfc6491d5530, type: 3}
+  - {fileID: 21300000, guid: ea4a216a2232ed742948a7951bc31856, type: 3}
+  _basket: {fileID: 21300000, guid: 7e71135dbbd0cd544a81ef4574993fb9, type: 3}
+  _sock: {fileID: 21300000, guid: 9a3dea50b07fad242b608fefa860d68f, type: 3}
+  _button: {fileID: 21300000, guid: 6b9cb75bc251e6244b6de293ee88a100, type: 3}
+  _pan: {fileID: 21300000, guid: 1eb2ffa790150374dae15f5f5b84c8ef, type: 3}
+  _shadow: {fileID: 21300000, guid: a9309af00ed69f640b4f1fb14cf47177, type: 3}
+  _smoke: {fileID: 21300000, guid: 66b6bde0479cc7845859a30a252057d1, type: 3}
 --- !u!1 &334646267
 GameObject:
   m_ObjectHideFlags: 0

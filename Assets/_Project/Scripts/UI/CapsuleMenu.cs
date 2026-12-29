@@ -77,6 +77,7 @@ namespace FishAndChill.UI
         private int _openedFrame = -1;
         private OutfitCatalog.Entry _won;
         private bool _wonNew;
+        private Action _gift;   // la capsule est offerte : quoi faire une fois la tenue enfilée
         private CharacterSprites _sprites, _wonSprites;
         private Sprite _wonCheer;
 
@@ -137,12 +138,13 @@ namespace FishAndChill.UI
             if (PauseInput.TogglePressedThisFrame() || PauseInput.BackPressedThisFrame())
             {
                 if (Drawing) Skip();
+                else if (_gift != null) FinishGift();
                 else CurtainWipe.Play(Close);
                 return;
             }
 
             Keyboard keyboard = Keyboard.current;
-            if (CanWear && keyboard != null && (keyboard.FindKeyOnCurrentKeyboardLayout("r") ?? keyboard.rKey).wasPressedThisFrame)
+            if (_gift == null && CanWear && keyboard != null && (keyboard.FindKeyOnCurrentKeyboardLayout("r") ?? keyboard.rKey).wasPressedThisFrame)
             {
                 Wear();
                 return;
@@ -150,7 +152,7 @@ namespace FishAndChill.UI
 
             if (HandleMouse()) return;
             (int dx, _) = IndexInput.NavigationThisFrame();
-            if (dx != 0 && CanWear)
+            if (dx != 0 && CanWear && _gift == null)
             {
                 _wearSelected = !_wearSelected;
                 Refresh();
@@ -161,7 +163,7 @@ namespace FishAndChill.UI
             }
         }
 
-        private bool AtMachine() => _shop != null && _player != null && !_player.Locked && !CurtainWipe.Playing && _shop.IsPlayerInside && !_shop.InDressing
+        private bool AtMachine() => _shop != null && _player != null && !_player.Locked && !CurtainWipe.Playing && _shop.IsPlayerInside && !_shop.InDressing && !Story.IslandVisit.ClothesDue
             && Vector2.Distance(_player.transform.position, _shop.MachineSpot + Vector2.down * 0.25f) < 0.85f;
 
         /// <summary>Ouvre l'écran (public pour les tests).</summary>
@@ -179,6 +181,27 @@ namespace FishAndChill.UI
             Busy = true;
             Animate(0f);
             Refresh();
+        }
+
+        /// <summary>La capsule offerte par la couturière : elle tombe tout de suite, rien à payer ; <paramref name="then"/> une fois la tenue enfilée, rideaux fermés.</summary>
+        public void OpenGift(Action then)
+        {
+            Open();
+            _gift = then;
+            Pull(Phase.Fall);
+        }
+
+        private void FinishGift()
+        {
+            if (CurtainWipe.Playing) return;   // le rideau n'écouterait pas : on resterait devant la tenue
+            Action then = _gift;
+            Wear();
+            CurtainWipe.Play(() =>
+            {
+                _gift = null;
+                Close();
+                then();
+            });
         }
 
         public void Close()
@@ -213,7 +236,8 @@ namespace FishAndChill.UI
                 case Phase.Wait:
                 case Phase.Show:
                     if (Drawing) break;
-                    if (wear && CanWear) Wear();
+                    if (_gift != null) FinishGift();
+                    else if (wear && CanWear) Wear();
                     else Draw();
                     break;
             }
@@ -222,7 +246,13 @@ namespace FishAndChill.UI
         /// <summary>Met les pièces : la tenue (ou le ticket) est acquise tout de suite. Faux s'il manque des pièces.</summary>
         public bool Draw()
         {
-            if (Drawing || !_progress.Wallet.TrySpend(CapsuleMachine.Price)) return false;
+            if (Drawing || _gift != null || !_progress.Wallet.TrySpend(CapsuleMachine.Price)) return false;
+            Pull(Phase.Coin);
+            return true;
+        }
+
+        private void Pull(Phase start)
+        {
             List<Rarity> rarities = _catalog.Entries.Select(e => e.Rarity).ToList();
             _won = _catalog.Entries[CapsuleMachine.Draw(rarities, UnityEngine.Random.value, UnityEngine.Random.value)];
             _wonNew = _progress.Wardrobe.Receive(_won.Outfit);
@@ -234,9 +264,8 @@ namespace FishAndChill.UI
             _tapCount = 0;
             _landed = false;
             _wearSelected = false;
-            Set(Phase.Coin);
+            Set(start);
             Refresh();
-            return true;
         }
 
         /// <summary>Saute à la fin du tirage.</summary>
@@ -430,7 +459,7 @@ namespace FishAndChill.UI
             }
 
             if (!mouse.leftButton.wasPressedThisFrame) return false;
-            if (Drawing || draw || wear) Act(wear);
+            if (Drawing || draw || wear || _gift != null) Act(wear);
             return true;
         }
 
@@ -439,7 +468,7 @@ namespace FishAndChill.UI
         {
             Wardrobe wardrobe = _progress.Wardrobe;
             bool drawing = Drawing;
-            foreach (Text plaque in new[] { _coins, _tickets }) plaque.transform.parent.gameObject.SetActive(!drawing);
+            foreach (Text plaque in new[] { _coins, _tickets }) plaque.transform.parent.gameObject.SetActive(!drawing && _gift == null);
             _coins.text = $"Tes pièces : {_progress.Wallet.Coins}";
             _tickets.text = $"Tes tickets : {wardrobe.Tickets}";
             _chances.SetActive(_phase == Phase.Wait);
@@ -458,14 +487,16 @@ namespace FishAndChill.UI
 
             if (!CanWear) _wearSelected = false;
             bool both = _phase == Phase.Show;
-            _drawButton.gameObject.SetActive(!drawing);
+            _drawButton.gameObject.SetActive(!drawing && _gift == null);
+            _wearButton.rectTransform.anchoredPosition = new Vector2(_gift != null ? 0f : 270f, -425f);
             _wearButton.gameObject.SetActive(!drawing && both);
             _drawButton.rectTransform.anchoredPosition = both ? new Vector2(-270f, -425f) : new Vector2(660f, -215f);
             _drawText.text = !CanPay ? $"Il te manque {CapsuleMachine.Price - _progress.Wallet.Coins} pièces" : $"{(both ? "Relancer" : "Lancer")} : {CapsuleMachine.Price} pièces";
             Paint(_drawButton, _drawText, CanPay, !_wearSelected);
             _wearText.text = CanWear ? "Enfiler la tenue" : "Tu la portes";
-            Paint(_wearButton, _wearText, CanWear, _wearSelected);
+            Paint(_wearButton, _wearText, CanWear, _wearSelected || _gift != null);
             _help.text = drawing ? "Échap : passer"
+                : _gift != null ? $"{KeyNames.Of(Key.E, "E")} ou clic : enfiler la tenue et passer au dressing"
                 : $"{KeyNames.Of(Key.E, "E")} ou clic : {(both ? "relancer" : "lancer")}{(CanWear ? "   •   R : enfiler   •   Gauche / Droite : choisir" : string.Empty)}   •   Échap : sortir";
         }
 

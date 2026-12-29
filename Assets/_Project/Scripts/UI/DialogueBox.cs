@@ -130,6 +130,21 @@ namespace FishAndChill.UI
             ShowLine();
         }
 
+        /// <summary>Un personnage de scène dit ces phrases ; on attend qu'il ait fini.</summary>
+        public System.Collections.IEnumerator Say(string speaker, Sprite portrait, params string[] lines)
+        {
+            var speakers = new string[lines.Length];
+            var portraits = new Sprite[lines.Length];
+            for (int i = 0; i < lines.Length; i++)
+            {
+                speakers[i] = speaker;
+                portraits[i] = portrait;
+            }
+
+            OpenScene(speakers, portraits, lines);
+            while (IsOpen) yield return null;
+        }
+
         /// <summary>Une scène écrite (pas un habitant qui se promène) : Chiyo dans la grotte, par exemple.</summary>
         public void OpenScript(string speaker, string[] lines)
         {

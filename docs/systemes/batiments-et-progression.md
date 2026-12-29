@@ -842,17 +842,18 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
   dehors ; dans une pièce, sur celui qui attend, sinon sur le paillasson. Caché près de l'eau pendant une étape de pêche.
 - **Portes** : `InteriorBuilding.ClosedReason` (null = ouverte) et `DoorName` ; cadenas sur la porte, écriteau quand on pousse
   (`DoorRefused`). Boutique après les trois espèces, chaumière de Mamie Rose quand on y est envoyé, phare et laboratoire à leur étape,
-  tout le reste (animalerie, vêtements, cartes, autres maisons) avec la clé de la maison (`IntroQuest.IslandOpen`). L'animalerie et le magasin de cartes, eux, attendent leur étape de la « Visite de l'île ».
+  tout le reste (animalerie, vêtements, cartes, autres maisons) avec la clé de la maison (`IntroQuest.IslandOpen`). L'animalerie, le magasin de cartes et la boutique de vêtements, eux, attendent leur étape de la « Visite de l'île ».
 - **Boutique** : appâts seuls (les deux premiers), puis les cannes (les deux premières) après la première commande, puis tout
   (`IntroQuest.RodsOnSale`, `EverythingOnSale`) ; le marchand l'annonce une fois (`TakeShelvesNews`).
 - **Commandes** : aucun « ! » avant l'explication du conservateur, puis Hinano seule, puis tout le monde (`IntroQuest.OrdersOpen`).
   La chasse au trésor attend elle aussi la fin de l'introduction.
 - Une partie déjà au phare ou plus loin saute les nouvelles étapes ; une partie qui a fini l'introduction ne change pas.
 
-## Visite de l'île (les trois fugitifs, la carte volée)
+## Visite de l'île (les trois fugitifs, la carte volée, la machine folle)
 
 Quête principale lancée juste après « Remplir l'aquarium » (`Story/IslandVisit`, étapes dans `VillagerMemory`, testée). Suivie d'office
-avant les légendes (`QuestTracker`). Premier point : l'animalerie ; deuxième : le magasin de cartes, qui finit la quête pour l'instant.
+avant les légendes (`QuestTracker`). Premier point : l'animalerie ; deuxième : le magasin de cartes ; troisième : la
+boutique de vêtements, qui finit la quête pour l'instant.
 
 - **Arrivée** (`Story/PetSeller`) : dans le hall, dès que le joueur est libre et écarté du paillasson, la vendeuse déboule (porte qui claque),
   raconte que son chat, sa poule et sa tortue se sont enfuis, puis file. Elle attend devant l'animalerie, fermée jusqu'au retour des trois ;
@@ -878,4 +879,15 @@ avant les légendes (`QuestTracker`). Premier point : l'animalerie ; deuxième :
   vente, et E à la table relance le défi.
 - **Récompense** : la carte va dans l'album, un booster du lagon est offert (`CardShopMenu.OpenGift`), la vendeuse retourne au comptoir et
   le magasin ouvre (`IslandVisit.CardShopOpen`). Une partie qui a déjà des cartes garde sa boutique ouverte et saute cette suite.
-- Dessins `Editor/RunawayArt` (`Art/Animaux/Fuite/`), et `Editor/CardDuelArt` (`Art/UI/Cartes/Defi/`), pose par `Editor/PetHuntSetup` et `Editor/CardDuelSetup` ; menu **Prototype → Installer la visite de l'île**.
+- **La machine folle** (`Story/CrazyMachine`, `IslandVisit.ClothesDue` : les deux autres boutiques ouvertes, pas celle-ci) : dehors, un grand
+  boum ; la boutique fume et crache des capsules par la porte ; dedans, la machine saute sur place et la couturière se cache derrière son
+  comptoir, une casserole sur la tête. Rien n'est en vente et le rideau du dressing est fermé jusqu'à la fin.
+- **Le jeu du panier** (`Story/BasketGame`, pur et testé ; à l'écran `Story/CapsuleRush`) : courir de gauche à droite pour rattraper dix
+  capsules ; l'ombre au sol montre où ça tombe. Trois ratées (elles sonnent la casserole) : on recommence, rien n'est perdu. Une
+  chaussette ou un bouton attrapé étourdit une seconde ; ils tombent hors du chemin entre deux capsules. Le rythme monte, mais la
+  capsule suivante reste toujours à portée. Échap : arrêter ; E au comptoir reprend le panier.
+- **Récompense** : une capsule offerte, vraies chances de la machine (`CapsuleMenu.OpenGift`), la tenue est enfilée et le pêcheur se retrouve au
+  dressing (`DressingRoom.Arrive`) ; la boutique ouvre (`IslandVisit.ClothesShopOpen`). Une partie qui a déjà des tenues saute cette suite.
+- Pendant qu'on parle, la vue monte (`CameraFollow.Focus`, `free`) pour laisser la pièce sous la fenêtre de dialogue. Un personnage de quête
+  à qui l'on parle avec E passe par `Story/IStoryTalker`.
+- Dessins `Editor/RunawayArt` (`Art/Animaux/Fuite/`), et `Editor/CardDuelArt` (`Art/UI/Cartes/Defi/`), `Editor/CrazyMachineArt` (`Art/UI/Capsules/Folle/`), pose par `Editor/PetHuntSetup`, `Editor/CardDuelSetup` et `Editor/CrazyMachineSetup` ; menu **Prototype → Installer la visite de l'île**.

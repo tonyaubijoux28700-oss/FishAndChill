@@ -7,7 +7,8 @@ namespace FishAndChill.Story
     /// laissé filer trois animaux (<see cref="Fugitives"/>). On les retrouve (<see cref="Found"/>), on les lui ramène, et on en
     /// garde un ; l'animalerie rouvre alors (<see cref="PetShopOpen"/>). La poule avait volé une carte (<see cref="CardGiven"/>) : on
     /// la rapporte à la vendeuse de cartes (<see cref="CardReturned"/>), et son défi gagné (<see cref="CardDuel"/>) ouvre le
-    /// magasin de cartes (<see cref="CardShopOpen"/>), ce qui finit la quête. Étapes gardées avec les habitants rencontrés
+    /// magasin de cartes (<see cref="CardShopOpen"/>). Enfin la machine à capsules s'emballe (<see cref="ClothesDue"/>) : dix capsules
+    /// rattrapées (<see cref="BasketGame"/>) ouvrent la boutique de vêtements (<see cref="ClothesShopOpen"/>) et finissent la quête. Étapes gardées avec les habitants rencontrés
     /// (<see cref="VillagerMemory"/>), donc dans la sauvegarde. Logique pure, testée.
     /// </summary>
     public static class IslandVisit
@@ -31,6 +32,9 @@ namespace FishAndChill.Story
         private const string CardGivenFlag = Prefix + "carte";
         private const string CardReturnedFlag = Prefix + "carte-rapportee";
         private const string CardShopFlag = Prefix + "cartes";
+        private const string BoomFlag = Prefix + "boum";
+        private const string MachineFlag = Prefix + "machine";
+        private const string ClothesShopFlag = Prefix + "vetements";
 
         /// <summary>La carte que la poule a dans le bec (<see cref="Collection.CardCatalog.Card.Id"/>) : le Baliste clown.</summary>
         public const string LostCard = "balistoides-conspicillum";
@@ -83,6 +87,21 @@ namespace FishAndChill.Story
         /// <summary>Le défi est gagné (ou la partie avait déjà des cartes) : le magasin de cartes vend ses boosters.</summary>
         public static bool CardShopOpen => VillagerMemory.HasMet(CardShopFlag);
         public static void MarkCardShopOpen() => VillagerMemory.MarkMet(CardShopFlag);
+
+        /// <summary>La machine à capsules est folle : les deux autres boutiques sont ouvertes, pas encore celle de vêtements.</summary>
+        public static bool ClothesDue => IntroQuest.KeyGiven && PetShopOpen && CardShopOpen && !ClothesShopOpen;
+
+        /// <summary>Le joueur a entendu le grand boum, en sortant dehors.</summary>
+        public static bool BoomHeard => VillagerMemory.HasMet(BoomFlag);
+        public static void MarkBoomHeard() => VillagerMemory.MarkMet(BoomFlag);
+
+        /// <summary>La couturière lui a donné le panier.</summary>
+        public static bool MachineSeen => VillagerMemory.HasMet(MachineFlag);
+        public static void MarkMachineSeen() => VillagerMemory.MarkMet(MachineFlag);
+
+        /// <summary>La machine est calmée (ou la partie avait déjà des tenues) : la boutique de vêtements est ouverte.</summary>
+        public static bool ClothesShopOpen => VillagerMemory.HasMet(ClothesShopFlag);
+        public static void MarkClothesShopOpen() => VillagerMemory.MarkMet(ClothesShopFlag);
 
         /// <summary>Les indices des animaux qui manquent encore, l'un après l'autre.</summary>
         public static string HintsLeft()

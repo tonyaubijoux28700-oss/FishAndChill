@@ -23,7 +23,6 @@ namespace FishAndChill.Pets
         [SerializeField] private PlayerMovement _player;
         [SerializeField] private PlayerProgress _progress;
         [SerializeField] private DialogueBox _dialogue;
-        [SerializeField] private PetSeller _seller;
         [SerializeField] private UiSkin _skin;
 
         [Header("Le chat")]
@@ -141,18 +140,22 @@ namespace FishAndChill.Pets
             return null;
         }
 
-        private bool SellerNear => _seller != null && _seller.CanTalk;
+        /// <summary>Le personnage de la visite de l'île à qui l'on peut parler ici (null : aucun).</summary>
+        private static IStoryTalker Talker()
+        {
+            if (PetSeller.Instance != null && PetSeller.Instance.CanTalk) return PetSeller.Instance;
+            if (CardSeller.Instance != null && CardSeller.Instance.CanTalk) return CardSeller.Instance;
+            return CrazyMachine.Instance != null && CrazyMachine.Instance.CanTalk ? CrazyMachine.Instance : null;
+        }
 
-        private static bool CardSellerNear => CardSeller.Instance != null && CardSeller.Instance.CanTalk;
-
-        public bool PlayerCanAct => !_acting && (SellerNear || CardSellerNear || Near(out _) != null);
+        public bool PlayerCanAct => !_acting && (Talker() != null || Near(out _) != null);
 
         public string Prompt
         {
             get
             {
-                if (SellerNear) return "parler à la vendeuse";
-                if (CardSellerNear) return "relever le défi";
+                IStoryTalker talker = Talker();
+                if (talker != null) return talker.Prompt;
                 Near(out string prompt);
                 return prompt;
             }
@@ -160,15 +163,10 @@ namespace FishAndChill.Pets
 
         public void Act()
         {
-            if (SellerNear)
+            IStoryTalker talker = Talker();
+            if (talker != null)
             {
-                _seller.Talk();
-                return;
-            }
-
-            if (CardSellerNear)
-            {
-                CardSeller.Instance.Talk();
+                talker.Talk();
                 return;
             }
 

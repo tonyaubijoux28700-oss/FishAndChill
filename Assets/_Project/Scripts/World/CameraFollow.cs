@@ -50,12 +50,15 @@ namespace FishAndChill.World
         }
 
         private Vector2? _focus;
+        private bool _focusFree;
         private float _focusSize, _beforeFocus, _sizeVelocity;
 
         /// <summary>Regarde un point de près (l'estrade du dressing), en douceur ; null pour revenir à la cible.</summary>
-        public void Focus(Vector2? point, float size = 0f)
+        /// <param name="free">Peut sortir des limites de la pièce (pour la laisser sous une fenêtre de dialogue).</param>
+        public void Focus(Vector2? point, float size = 0f, bool free = false)
         {
             _focus = point;
+            _focusFree = free;
             if (!point.HasValue) return;
             if (_beforeFocus <= 0f) _beforeFocus = _camera.orthographicSize;
             _focusSize = size;
@@ -194,7 +197,7 @@ namespace FishAndChill.World
         private Vector3 DesiredPosition()
         {
             Vector2 center = _focus ?? (Vector2)_target.position + (_boundsOverride.HasValue ? Vector2.zero : LookAhead);
-            if (_camera != null && _camera.orthographic && (_boundsOverride.HasValue || _map != null))
+            if (_camera != null && _camera.orthographic && !(_focus.HasValue && _focusFree) && (_boundsOverride.HasValue || _map != null))
             {
                 var halfExtents = new Vector2(_camera.orthographicSize * _camera.aspect, _camera.orthographicSize);
                 Rect bounds = _boundsOverride ?? _map.WorldBounds;

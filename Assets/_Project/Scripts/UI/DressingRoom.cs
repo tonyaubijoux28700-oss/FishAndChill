@@ -136,7 +136,7 @@ namespace FishAndChill.UI
         private Spot Find(out int stand)
         {
             stand = -1;
-            if (_shop == null || !_shop.IsPlayerInside) return Spot.None;
+            if (_shop == null || !_shop.IsPlayerInside || Story.IslandVisit.ClothesDue) return Spot.None;
             Vector2 at = _player.transform.position;
             if (!_shop.InDressing)
             {
@@ -208,10 +208,17 @@ namespace FishAndChill.UI
             _player.Locked = true;
             CurtainWipe.Play(() =>
             {
-                if (enter) Arrange();
-                _shop.GoToDressing(enter);
+                if (enter) Arrive();
+                else _shop.GoToDressing(false);
                 _player.Locked = false;
             });
+        }
+
+        /// <summary>Amène le joueur dans le dressing, déjà prêt, sans passer le rideau.</summary>
+        public void Arrive()
+        {
+            Arrange();
+            _shop.GoToDressing(true);
         }
 
         /// <summary>Enfile la tenue d'un mannequin, ou la repose (public pour les tests).</summary>

@@ -12,7 +12,10 @@ namespace FishAndChill.World
         public const float InteriorWidth = 11f;
         public const float InteriorHeight = 8f;
 
-        public override string ClosedReason => Story.IntroQuest.IslandOpen ? null : "Fermé. « On range les tenues. Revenez bientôt ! »";
+        /// <summary>Fermée pendant l'introduction, puis jusqu'à son tour dans la visite de l'île (la machine à capsules devenue folle).</summary>
+        public override string ClosedReason => !Story.IntroQuest.IslandOpen ? "Fermé. « On range les tenues. Revenez bientôt ! »"
+            : !Story.IntroQuest.KeyGiven || Story.IslandVisit.ClothesDue || Story.IslandVisit.ClothesShopOpen ? null
+            : "Fermé. « Grand entretien de la machine à capsules. Tout va très bien se passer. »";
 
         public override string DoorName => "Boutique de vêtements";
 
@@ -77,8 +80,8 @@ namespace FishAndChill.World
         /// <summary>Le joueur est dans le dressing.</summary>
         public bool InDressing { get; private set; }
 
-        /// <summary>La petite carte cacherait un coin du dressing.</summary>
-        public override bool HidesMinimap => InDressing;
+        /// <summary>La petite carte cacherait un coin du dressing, ou de la course au panier.</summary>
+        public override bool HidesMinimap => InDressing || Story.CrazyMachine.Playing;
 
         protected override Rect CameraRect => InDressing ? new Rect(DressingOrigin, new Vector2(DressingWidth, DressingHeight)) : InteriorRect;
 

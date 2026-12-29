@@ -51,7 +51,6 @@ namespace FishAndChill.Editor
             so.FindProperty("_player").objectReferenceValue = player;
             so.FindProperty("_progress").objectReferenceValue = progress;
             so.FindProperty("_dialogue").objectReferenceValue = dialogue;
-            so.FindProperty("_seller").objectReferenceValue = seller;
             so.FindProperty("_skin").objectReferenceValue = skin;
             // Dans la rue du port, devant la boutique ; sur le toit de Mamie Rose ; sur la plage à l'ouest du phare.
             so.FindProperty("_barrelFrom").vector2Value = store.OutsideDoor + new Vector2(5.5f, -1.4f);
@@ -117,6 +116,7 @@ namespace FishAndChill.Editor
             PixelArt.Save($"{Characters}/Vendeur_Animalerie.png", Seller(0), TileArt.Size, CharacterArt.Pivot);
             Install(partie, Object.FindAnyObjectByType<PlayerMovement>(), Object.FindAnyObjectByType<PlayerProgress>(), UiSkinSetup.CreateOrUpdate());
             CardDuelSetup.Install(partie, Object.FindAnyObjectByType<PlayerMovement>(), Object.FindAnyObjectByType<PlayerProgress>(), UiSkinSetup.CreateOrUpdate());
+            CrazyMachineSetup.Install(partie, Object.FindAnyObjectByType<PlayerMovement>(), Object.FindAnyObjectByType<PlayerProgress>(), UiSkinSetup.CreateOrUpdate());
             EditorSceneManager.MarkSceneDirty(partie.scene);
             EditorSceneManager.SaveScene(partie.scene);
         }

@@ -15,7 +15,7 @@ namespace FishAndChill.Story
     /// l'aquarium, attend ensuite devant sa boutique fermée (E : lui parler, elle redonne un indice), accueille les trois
     /// animaux, en offre un (<see cref="PetChoiceMenu"/>), puis rentre rouvrir. Le reste du temps elle est derrière son comptoir.
     /// </summary>
-    public sealed class PetSeller : MonoBehaviour
+    public sealed class PetSeller : MonoBehaviour, IStoryTalker
     {
         private const float Reach = 1.5f;
 
@@ -102,6 +102,8 @@ namespace FishAndChill.Story
 
         /// <summary>Le joueur est assez près d'elle pour lui parler, devant la boutique.</summary>
         public bool CanTalk => enabled && _actor != null && Waiting && IslandVisit.Hunting && !IslandVisit.AllFound && Vector2.Distance(_player.transform.position, WaitingSpot) < Reach;
+
+        public string Prompt => "parler à la vendeuse";
 
         public void Talk()
         {
@@ -265,19 +267,7 @@ namespace FishAndChill.Story
 
         // ---------- Outils ----------
 
-        private IEnumerator Lines(params string[] lines)
-        {
-            var speakers = new string[lines.Length];
-            var portraits = new Sprite[lines.Length];
-            for (int i = 0; i < lines.Length; i++)
-            {
-                speakers[i] = UI.Talk.PetSeller;
-                portraits[i] = Portrait;
-            }
-
-            _dialogue.OpenScene(speakers, portraits, lines);
-            while (_dialogue.IsOpen) yield return null;
-        }
+        private IEnumerator Lines(params string[] lines) => _dialogue.Say(UI.Talk.PetSeller, Portrait, lines);
 
         private IEnumerator Walk(Vector2 target) => _actor.Walk(target);
 
