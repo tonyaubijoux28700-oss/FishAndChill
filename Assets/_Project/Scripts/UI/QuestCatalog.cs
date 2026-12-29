@@ -28,10 +28,34 @@ namespace FishAndChill.UI
         {
             var list = new List<QuestEntry>();
             if (progress == null || fishing == null) return list;
+            AddVisit(list);
             AddAquarium(list, progress);
             QuestEntry legends = LegendQuest.Build(fishing.Legends, progress.Legends, IntroQuest.Done ? IntroQuest.FirstLegend : null);
             if (legends != null) list.Add(legends);
             return list;
+        }
+
+        /// <summary>La visite de l'île, dès que la vendeuse de l'animalerie a déboulé dans le hall.</summary>
+        private static void AddVisit(List<QuestEntry> list)
+        {
+            if (!IslandVisit.Started) return;
+            int found = IslandVisit.FoundCount, all = IslandVisit.Fugitives.Length;
+            bool back = IslandVisit.PetShopOpen;
+            PetShopBuilding shop = back || found < all ? null : Object.FindAnyObjectByType<PetShopBuilding>();
+            var quest = new QuestEntry
+            {
+                Title = IslandVisit.Title,
+                Where = "Île de Mahana",
+                Picture = PetSeller.Instance != null ? PetSeller.Instance.Portrait : null,
+                Done = back,
+                Note = back ? "Les trois fugitifs sont rentrés, et l'animalerie a rouvert."
+                    : found >= all ? "La vendeuse les attend devant l'animalerie."
+                    : IslandVisit.HintsLeft(),
+                Place = shop != null ? shop.OutsideDoor : (Vector2?)null,
+            };
+            quest.Counted("Retrouver les trois fugitifs", found, all, back || found >= all)
+                .Step("Les ramener devant l'animalerie", back, found >= all);
+            list.Add(quest);
         }
 
         /// <summary>Remplir l'aquarium, dès qu'on a rencontré le conservateur : une étape par salle.</summary>

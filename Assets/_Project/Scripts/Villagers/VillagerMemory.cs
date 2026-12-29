@@ -9,9 +9,12 @@ namespace FishAndChill.Villagers
 
         public static bool HasMet(string id) => Met.Contains(id);
 
+        /// <summary>Quelqu'un de plus (ou une étape de quête) : à sauvegarder.</summary>
+        public static event System.Action Changed;
+
         public static void MarkMet(string id)
         {
-            if (!string.IsNullOrEmpty(id)) Met.Add(id);
+            if (!string.IsNullOrEmpty(id) && Met.Add(id)) Changed?.Invoke();
         }
 
         public static List<string> Capture() => new List<string>(Met);
@@ -20,7 +23,7 @@ namespace FishAndChill.Villagers
         {
             Met.Clear();
             if (ids == null) return;
-            foreach (string id in ids) MarkMet(id);
+            foreach (string id in ids) if (!string.IsNullOrEmpty(id)) Met.Add(id);
         }
 
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]

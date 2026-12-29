@@ -332,7 +332,7 @@
   « Ne plus suivre » de la fiche ; une épingle marque la ligne suivie. L'étape en cours (`QuestEntry.Current`, `UI/TrackedObjective`)
   s'affiche alors dans le même panneau que l'introduction (`UI/IntroGuide`), avec sa barre si elle se compte (`QuestEntry.Counted`),
   « Étape réussie ! » / « Quête terminée ! », et un repère doré quand il y a où aller sur cette île (`QuestEntry.Target`, `Person` ou
-  `Place`, aussi sur la minimap par `QuestTracker.Spot`). Sans choix : « Les légendes de la mer » (les morceaux de Tuna), sinon la première quête principale en
+  `Place`, aussi sur la minimap par `QuestTracker.Spot`). Sans choix : « Visite de l'île » tant qu'elle est ouverte, puis « Les légendes de la mer » (les morceaux de Tuna), sinon la première quête principale en
   cours ; une quête finie, ou une commande de la veille, rend la place à celle suivie juste avant. Pendant l'introduction, pas de choix.
   Nouvelle quête : écrire ses étapes comptées avec `Counted`, et donner sa destination quand il y en a une.
   **Journal de quêtes** (`UI/QuestJournal`, à part du sac : icône parchemin `UiArt.JournalIcon` à droite du carnet,
@@ -435,8 +435,8 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   jouets au sol, aquarium sur son meuble ; animaux animés par deux calques `SpriteLoop` (« Animation - Aquarium » :
   `PetShopArt.Animation`, poissons et bulles ; « Animation - Animaux » : `PetShopArt.Animals`, 12 images à 0,3 s, perroquet
   qui hoche la tête et bat des ailes, chat gris à la queue qui se balance, lapin au nez qui frémit, chiot qui respire et remue
-  la queue) ; comptoir animé (`PetShopArt.Counter(n)`, `Animalerie_Comptoir_{n}.png` : le chat roux respire et ouvre un oeil) et vendeur roux au tablier
-  vert d'eau (`CharacterArt.PetKeeper`). Obstacles : `PetShopBuilding.Counter` / `Shelf` / `CatTree` / `Hutch` /
+  la queue) ; comptoir animé (`PetShopArt.Counter(n)`, `Animalerie_Comptoir_{n}.png` : le chat roux respire et ouvre un oeil) et vendeuse rousse au tablier
+  vert d'eau (`PetHuntSetup.Seller`). Obstacles : `PetShopBuilding.Counter` / `Shelf` / `CatTree` / `Hutch` /
   `DogBed` / `Aquarium` / `Sacks`. Icône sur la minimap.
   **Animaux de compagnie** (`Scripts/Pets`, données `PetDefinition` / `PetCatalog` dans `Data/Animaux/`, images
   `Editor/PetArt` dans `Art/Animaux/` : 3 directions × 3 images, la gauche en miroir ; générés et posés par
@@ -462,8 +462,8 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   **scorpion** (450, bouteilles et fragments × 1,4), **kakapo** qui ne vole pas (500, la nuit rares × 1,5, attente
   × 0,9) et **scarabée rhinocéros** (450, taille × 1,5, curseur × 0,9). Bonus des rares selon le moment :
   `PetMath.RareBoost` (nuit, jour, pluie). Chaque animal a sa phrase de déplacement (`PetDefinition.MoveText`, montrée
-  sur la fiche). Achat chez le vendeur
-  (`UI/PetShopMenu`, objet « Partie », canvas ordre 13) : devant le comptoir « E : parler au vendeur ». Fenêtre en
+  sur la fiche). Achat chez la vendeuse
+  (`UI/PetShopMenu`, objet « Partie », canvas ordre 13) : devant le comptoir « E : parler à la vendeuse ». Fenêtre en
   deux parties, les pièces du joueur en bandeau en haut à droite : **à gauche, la liste** des animaux puis « Aucun
   animal » (icône, nom, prix en or, en rouge si trop cher, ou « À toi » / « Avec toi » ; empreinte
   `InventoryHud.PetPaw` pour « Aucun » ; 11 lignes visibles, la liste défile pour garder la ligne choisie en vue,
@@ -841,9 +841,28 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
   dehors ; dans une pièce, sur celui qui attend, sinon sur le paillasson. Caché près de l'eau pendant une étape de pêche.
 - **Portes** : `InteriorBuilding.ClosedReason` (null = ouverte) et `DoorName` ; cadenas sur la porte, écriteau quand on pousse
   (`DoorRefused`). Boutique après les trois espèces, chaumière de Mamie Rose quand on y est envoyé, phare et laboratoire à leur étape,
-  tout le reste (animalerie, vêtements, cartes, autres maisons) avec la clé de la maison (`IntroQuest.IslandOpen`).
+  tout le reste (animalerie, vêtements, cartes, autres maisons) avec la clé de la maison (`IntroQuest.IslandOpen`). L'animalerie, elle, attend la fin de la « Visite de l'île ».
 - **Boutique** : appâts seuls (les deux premiers), puis les cannes (les deux premières) après la première commande, puis tout
   (`IntroQuest.RodsOnSale`, `EverythingOnSale`) ; le marchand l'annonce une fois (`TakeShelvesNews`).
 - **Commandes** : aucun « ! » avant l'explication du conservateur, puis Hinano seule, puis tout le monde (`IntroQuest.OrdersOpen`).
   La chasse au trésor attend elle aussi la fin de l'introduction.
 - Une partie déjà au phare ou plus loin saute les nouvelles étapes ; une partie qui a fini l'introduction ne change pas.
+
+## Visite de l'île (les trois fugitifs)
+
+Quête principale lancée juste après « Remplir l'aquarium » (`Story/IslandVisit`, étapes dans `VillagerMemory`, testée). Suivie d'office
+avant les légendes (`QuestTracker`). Premier point : l'animalerie ; le magasin de cartes viendra ensuite.
+
+- **Arrivée** (`Story/PetSeller`) : dans le hall, dès que le joueur est libre et écarté du paillasson, la vendeuse déboule (porte qui claque),
+  raconte que son chat, sa poule et sa tortue se sont enfuis, puis file. Elle attend devant l'animalerie, fermée jusqu'au retour des trois ;
+  E : lui parler, elle redonne l'indice du premier qui manque. Dans le hall, la fenêtre de dialogue passe en haut (`DialogueBox.OnTop`).
+- **Cachettes** (`Pets/PetHunt`, une classe par cachette dérivée de `Pets/Hideout`, règles pures dans `Pets/HideRules`), dans n'importe quel
+  ordre, de jour comme de nuit ; E passe par `InventoryHud`, comme pour creuser :
+  - `BarrelCat` : un tonneau à pattes de chat se promène devant la boutique et se fige dès qu'on approche ;
+  - `WeathervaneHen` : la poule fait la girouette chez Mamie Rose, pond sur la tête du pêcheur, puis descend pour un ver (gratuit) ;
+    la girouette reste sur le toit toute la partie ;
+  - `RockTurtle` : sur la plage du phare, un rocher avance dans le dos du pêcheur et s'arrête quand on le regarde.
+- Les animaux retrouvés suivent à la queue leu leu (`Pets/RunawayTrail`), même après avoir rechargé la partie.
+- **Retour** : devant la vendeuse, on en choisit un, offert (`UI/PetChoiceMenu`, `PetCollection.Adopt`) ; les autres rentrent et
+  l'animalerie ouvre. Une partie qui a déjà un animal saute la quête.
+- Dessins `Editor/RunawayArt` (`Art/Animaux/Fuite/`), pose par `Editor/PetHuntSetup` ; menu **Prototype → Installer la visite de l'île**.

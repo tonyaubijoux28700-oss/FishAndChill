@@ -33,6 +33,15 @@ namespace FishAndChill.Pets
             return PetPurchase.Bought;
         }
 
+        /// <summary>Un animal offert (la quête « Visite de l'île ») : à nous sans payer, et aussitôt avec nous.</summary>
+        public void Adopt(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return;
+            if (!Owns(id)) _owned.Add(id);
+            Equipped = id;
+            Changed?.Invoke();
+        }
+
         /// <summary>Prend un animal avec soi (seulement s'il est à nous) ; null le laisse à la maison.</summary>
         public bool Equip(string id)
         {

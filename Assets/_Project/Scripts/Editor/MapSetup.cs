@@ -3532,7 +3532,7 @@ namespace FishAndChill.Editor
 
         /// <summary>
         /// L'animalerie : façade sur l'île ; pièce intérieure (rayon de croquettes, perroquet, colliers, arbre à chat,
-        /// clapier, panier du chien) hors de l'île, avec le vendeur derrière son comptoir.
+        /// clapier, panier du chien) hors de l'île, avec la vendeuse derrière son comptoir.
         /// </summary>
         private static PetShopBuilding BuildPetShop(Vector3 position, Vector2 interiorOrigin, WorldMap map, PlayerMovement player, CameraFollow follow)
         {
@@ -3541,7 +3541,7 @@ namespace FishAndChill.Editor
             Sprite exterior = PixelArt.Save($"{folder}/Animalerie.png", PetShopFacadeArt.Exterior(), ppu, PetShopFacadeArt.Pivot);
             Sprite interior = PixelArt.Save($"{folder}/Animalerie_Interieur.png", PetShopArt.Interior(), ppu, Vector2.zero);
             Sprite counter = PixelArt.Save($"{folder}/Animalerie_Comptoir.png", PetShopArt.Counter(), ppu, PetShopArt.CounterPivot);
-            Sprite keeper = PixelArt.Save("Assets/_Project/Art/Characters/Vendeur_Animalerie.png", CharacterArt.PetKeeper(), TileArt.Size, CharacterArt.Pivot);
+            Sprite keeper = PixelArt.Save("Assets/_Project/Art/Characters/Vendeur_Animalerie.png", PetHuntSetup.Seller(0), TileArt.Size, CharacterArt.Pivot);
 
             GameObject go = EnsureObject("Animalerie", null);
             go.transform.position = position;

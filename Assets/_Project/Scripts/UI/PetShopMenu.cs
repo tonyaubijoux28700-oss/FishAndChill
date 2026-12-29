@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace FishAndChill.UI
 {
     /// <summary>
-    /// La boutique du vendeur de l'animalerie : devant le comptoir, « E : parler au vendeur » ouvre une fenêtre avec, à
+    /// La boutique de la vendeuse de l'animalerie : devant le comptoir, « E : parler à la vendeuse » ouvre une fenêtre avec, à
     /// gauche, la liste des animaux (icône, nom, prix ou « À toi » / « Avec toi ») et « Aucun animal » ; à droite, la
     /// fiche de l'animal choisi (grand portrait animé, état, bonus, bouton d'action) ; les pièces du joueur en haut.
     /// Haut / Bas, molette ou survol et clic pour choisir, E, Espace ou clic sur le bouton : acheter (il accompagne
@@ -456,7 +456,7 @@ namespace FishAndChill.UI
             var root = canvasObject.GetComponent<RectTransform>();
 
             _prompt = UiFactory.Label(root, "Invite", 30, TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.60f));
-            _prompt.text = $"{KeyNames.Of(Key.E, "E")} : parler au vendeur";
+            _prompt.text = $"{KeyNames.Of(Key.E, "E")} : parler à la vendeuse";
             UiFactory.Center(_prompt.rectTransform, new Vector2(0f, -395f), new Vector2(1200f, 50f));
             _prompt.gameObject.SetActive(false);
 

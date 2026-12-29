@@ -4,15 +4,18 @@ namespace FishAndChill.World
 {
     /// <summary>
     /// L'animalerie : pièce de 11×8 cases (voir <see cref="InteriorBuilding"/> pour l'entrée et la sortie), avec le
-    /// vendeur derrière son comptoir, le rayon de croquettes, l'arbre à chat, le clapier et le panier du chien (dessins
-    /// <c>Editor/PetShopArt</c>). Pour l'instant on n'y achète rien : les animaux de compagnie viendront plus tard.
+    /// vendeuse derrière son comptoir, le rayon de croquettes, l'arbre à chat, le clapier et le panier du chien (dessins
+    /// <c>Editor/PetShopArt</c>). On y achète les animaux de compagnie (<c>UI/PetShopMenu</c>).
     /// </summary>
     public sealed class PetShopBuilding : InteriorBuilding
     {
         public const float InteriorWidth = 11f;
         public const float InteriorHeight = 8f;
 
-        public override string ClosedReason => Story.IntroQuest.IslandOpen ? null : "Fermé. « Réouverture dès que l'île aura retrouvé son pêcheur ! »";
+        /// <summary>Fermée pendant l'introduction, puis tant que les trois animaux en fuite ne sont pas rentrés.</summary>
+        public override string ClosedReason => !Story.IntroQuest.IslandOpen ? "Fermé. « Réouverture dès que l'île aura retrouvé son pêcheur ! »"
+            : !Story.IntroQuest.KeyGiven || Story.IslandVisit.PetShopOpen ? null
+            : "Fermé. « Trois animaux en fuite ! Je rouvre dès qu'ils sont rentrés. »";
 
         public override string DoorName => "Animalerie";
 
@@ -35,7 +38,7 @@ namespace FishAndChill.World
 
         public Vector2 CounterSpot => InteriorOrigin + new Vector2(Counter.center.x, Counter.yMin);
 
-        /// <summary>Le vendeur, juste derrière le comptoir.</summary>
+        /// <summary>La vendeuse, juste derrière le comptoir.</summary>
         public Vector2 KeeperSpot => InteriorOrigin + new Vector2(Counter.center.x, Counter.yMin + 1.25f);
 
         protected override void SetupInterior(WorldMap map)

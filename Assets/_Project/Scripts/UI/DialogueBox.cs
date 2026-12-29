@@ -44,6 +44,17 @@ namespace FishAndChill.UI
 
         public bool IsOpen => _box != null && _box.activeSelf;
 
+        /// <summary>En haut de l'écran plutôt qu'en bas : dans le hall de l'aquarium, la fenêtre du bas cacherait qui parle.</summary>
+        public bool OnTop
+        {
+            set
+            {
+                float edge = value ? 1f : 0f;
+                UiFactory.Place((RectTransform)_box.transform, new Vector2(0.5f, edge), new Vector2(0.5f, edge), new Vector2(0.5f, edge),
+                    new Vector2(-90f, value ? -90f : 40f), new Vector2(1260f, 250f));
+            }
+        }
+
         private void Start()
         {
             BuildUi();

@@ -134,7 +134,7 @@ namespace FishAndChill.UI
             if (Time.unscaledTime >= _nextDoors)
             {
                 _nextDoors = Time.unscaledTime + 0.25f;
-                foreach ((InteriorBuilding building, SpriteRenderer padlock) in _doors) padlock.enabled = running && building.ClosedReason != null;
+                foreach ((InteriorBuilding building, SpriteRenderer padlock) in _doors) padlock.enabled = (running || (IntroQuest.KeyGiven && building is PetShopBuilding)) && building.ClosedReason != null;
                 // Partie commencée avant que la boutique soit fermée : les trois espèces sont déjà rendues.
                 if (running && _progress.Aquarium.SpeciesCount >= IntroQuest.Species) IntroQuest.MarkShopOpen();
             }
@@ -218,6 +218,13 @@ namespace FishAndChill.UI
             _nextTracked = Time.unscaledTime + 0.5f;
             List<QuestEntry> main = QuestCatalog.Main(_progress, _fishing);
             string title = QuestTracker.Title(main);
+            // La quête suivie d'office vient de finir : on la fête avant de passer à la suivante.
+            if (_shown != null && !_shown.Intro && !_shown.Finished && _shown.Quest != title && QuestTracker.Saved.Length == 0)
+            {
+                QuestEntry finished = main.Find(q => q.Title == _shown.Quest && q.Done);
+                if (finished != null) return _tracked = TrackedObjective.From(finished);
+            }
+
             QuestEntry quest = QuestCatalog.Find(title, main, _progress, _fishing);
             // Une commande de la veille n'existe plus : au bout de trois secondes, retour à la quête d'avant.
             _missing = title != null && quest == null ? _missing + 1 : 0;

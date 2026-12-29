@@ -215,6 +215,7 @@ namespace FishAndChill.UI
                     // Sur la croix d'un trésor, E creuse ; tourné vers son animal, E le caresse ; sinon E ouvre le sac.
                     if (TreasureDig.Instance != null && TreasureDig.Instance.PlayerCanDig) TreasureDig.Instance.Dig();
                     else if (FossilSite.Instance != null && FossilSite.Instance.PlayerCanAct) FossilSite.Instance.Act();
+                    else if (Pets.PetHunt.Instance != null && Pets.PetHunt.Instance.PlayerCanAct) Pets.PetHunt.Instance.Act();
                     else if (_pet != null && _pet.PlayerCanPet) _pet.Pet();
                     else Open();
                 }
@@ -466,7 +467,7 @@ namespace FishAndChill.UI
             }
 
             // Devant l'ascenseur de l'aquarium, E ouvre le menu des étages (et pendant le trajet).
-            if (FishAndChill.UI.ElevatorMenu.Busy || DialogueBox.Busy || PetShopMenu.Busy || DressingRoom.Busy || CapsuleMenu.Busy || CardShopMenu.Busy || (_aquarium != null && _aquarium.PlayerAtElevator >= 0))
+            if (FishAndChill.UI.ElevatorMenu.Busy || DialogueBox.Busy || PetShopMenu.Busy || Story.PetSeller.Playing || DressingRoom.Busy || CapsuleMenu.Busy || CardShopMenu.Busy || (_aquarium != null && _aquarium.PlayerAtElevator >= 0))
             {
                 return false;
             }
@@ -567,6 +568,11 @@ namespace FishAndChill.UI
             {
                 _prompt.gameObject.SetActive(true);
                 _prompt.text = $"{KeyNames.Of(Key.E, "E")} : {FossilSite.Instance.Prompt}";
+            }
+            else if (Pets.PetHunt.Instance != null && Pets.PetHunt.Instance.PlayerCanAct && !IsOpen && _toastTimer <= 0f && CanOpenNow())
+            {
+                _prompt.gameObject.SetActive(true);
+                _prompt.text = $"{KeyNames.Of(Key.E, "E")} : {Pets.PetHunt.Instance.Prompt}";
             }
             else if (_pet != null && _pet.PlayerCanPet && !IsOpen && _toastTimer <= 0f && CanOpenNow())
             {

@@ -188,6 +188,7 @@ namespace FishAndChill.Save
             _progress.Changed += MarkDirty;
             _progress.HomeTank.Changed += MarkDirty;
             UI.QuestTracker.Changed += MarkDirty;
+            Villagers.VillagerMemory.Changed += MarkDirty;
             if (!Loaded)
             {
                 Look = CharacterOptions.Sanitize(PendingLook);
@@ -215,6 +216,7 @@ namespace FishAndChill.Save
         private void OnDestroy()
         {
             UI.QuestTracker.Changed -= MarkDirty;
+            Villagers.VillagerMemory.Changed -= MarkDirty;
             if (_progress != null)
             {
                 _progress.Changed -= MarkDirty;

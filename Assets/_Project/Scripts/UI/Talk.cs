@@ -9,7 +9,7 @@ namespace FishAndChill.UI
     public static class Talk
     {
         public const string Merchant = "Le marchand";
-        public const string PetSeller = "Le vendeur d'animaux";
+        public const string PetSeller = "La vendeuse d'animaux";
         public const string Dressmaker = "La couturière";
         public const string CardSeller = "La vendeuse de cartes";
 

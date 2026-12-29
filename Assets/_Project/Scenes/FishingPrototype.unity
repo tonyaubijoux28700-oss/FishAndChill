@@ -7676,6 +7676,9 @@ GameObject:
   - component: {fileID: 332295303}
   - component: {fileID: 332295304}
   - component: {fileID: 332295305}
+  - component: {fileID: 332295308}
+  - component: {fileID: 332295307}
+  - component: {fileID: 332295306}
   m_Layer: 0
   m_Name: Partie
   m_TagString: Untagged
@@ -8784,6 +8787,87 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5c0e1cacf480c084daa3e176a3e9f2d8, type: 3}
   - {fileID: 21300000, guid: f453b806230a6854b8718c408cff357b, type: 3}
   _lock: {fileID: 21300000, guid: 0593c0e8cfec2c245ba2530c3fbc29e1, type: 3}
+--- !u!114 &332295306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 047235d163e0d204c86827aa5f285730, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.UI.PetChoiceMenu
+  _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
+  _progress: {fileID: 332295271}
+--- !u!114 &332295307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9cfba57a738f68478e144c386379026, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Story.PetSeller
+  _player: {fileID: 1141459283}
+  _progress: {fileID: 332295271}
+  _aquarium: {fileID: 595800665}
+  _shop: {fileID: 2129499070}
+  _dialogue: {fileID: 332295283}
+  _hunt: {fileID: 332295308}
+  _choice: {fileID: 332295306}
+  _sprites:
+  - {fileID: 21300000, guid: 60224c472d96687439df5efbca51524c, type: 3}
+  - {fileID: 21300000, guid: 4aa5962c3831c214b9a333a50740566c, type: 3}
+  - {fileID: 21300000, guid: 4efc4b63107dc8741b2a345e6e7d7746, type: 3}
+  - {fileID: 21300000, guid: 5c12b9912b41c6942a2ef3daaf0ba603, type: 3}
+  - {fileID: 21300000, guid: d7a23da0a18ac70458eae6a23c81d237, type: 3}
+  - {fileID: 21300000, guid: 00c7d559da2681b459292b4d9b30ec8a, type: 3}
+  - {fileID: 21300000, guid: cbcfb8a34bb1eaf44b80066a29d98835, type: 3}
+  - {fileID: 21300000, guid: 8fa86aba29db3e34089cfe3e6bac4de2, type: 3}
+  - {fileID: 21300000, guid: 2a58df90380161742a03102eb518a630, type: 3}
+--- !u!114 &332295308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c88512cdf5c1b44ab4e00c61916d70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Pets.PetHunt
+  _player: {fileID: 1141459283}
+  _progress: {fileID: 332295271}
+  _dialogue: {fileID: 332295283}
+  _seller: {fileID: 332295307}
+  _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
+  _barrelFrom: {x: 12, y: -18.3}
+  _barrelTo: {x: 3, y: -18.3}
+  _barrelWalk:
+  - {fileID: 21300000, guid: cbf09ff69993482428a85a7a3926daa3, type: 3}
+  - {fileID: 21300000, guid: 12d660ad4df392047b50ca1881304093, type: 3}
+  - {fileID: 21300000, guid: 0903ef7bab3943b42a9c619c8cf500e5, type: 3}
+  - {fileID: 21300000, guid: f60f994d15b016a418329d1b70847acf, type: 3}
+  _barrelStill:
+  - {fileID: 21300000, guid: e661d85122ad27e488161b95d076e7d5, type: 3}
+  - {fileID: 21300000, guid: f6f3afc17fff656468f26f1d9da71b5d, type: 3}
+  _barrelEmpty: {fileID: 21300000, guid: e4c5a7df89f5ece4f9d3cb25a51a2d54, type: 3}
+  _roof: {x: 17.35, y: -10.85}
+  _yard: {x: 18.5, y: -14.6}
+  _mast: {fileID: 21300000, guid: d645494ee67da514a947118adc2121d0, type: 3}
+  _arrow: {fileID: 21300000, guid: e2ced8b944e162d4db81412408a5b2a4, type: 3}
+  _egg: {fileID: 21300000, guid: e212c0d8ebaaf4a488e1956da4af220d, type: 3}
+  _worm: {fileID: 21300000, guid: 6b6c861688b3cce409774df07140e271, type: 3}
+  _rockHome: {x: -18.3, y: 23.9}
+  _rockMaxX: -11.5
+  _rock: {fileID: 21300000, guid: e8f27f5be9614d44981670e215c488f7, type: 3}
+  _heart: {fileID: 21300000, guid: 612ca63b3bbf51347ae3fc5f8c8413ff, type: 3}
 --- !u!1 &334646267
 GameObject:
   m_ObjectHideFlags: 0
