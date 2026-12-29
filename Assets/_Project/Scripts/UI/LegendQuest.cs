@@ -38,7 +38,18 @@ namespace FishAndChill.UI
                     : Hint(focus, progress),
             };
             foreach (LegendFish legend in beaten) quest.Step($"{legend.Title}, {legend.Agree("vaincu")}   •   {Place(legend)}", true);
-            foreach (LegendFish legend in current) quest.Step(Task(legend, progress), false);
+            foreach (LegendFish legend in current)
+            {
+                quest.Step(Task(legend, progress), false);
+                if (Advance(legend, progress) > 0) continue;
+                QuestStep step = quest.Steps[quest.Steps.Count - 1];
+                step.Label = $"{legend.ArtifactName} : fragments   •   {Place(legend)}";
+                step.Count = progress.Fragments(legend.Id);
+                step.Max = legend.FragmentCount;
+            }
+
+            // Des morceaux à poser, un artefact à assembler ou à réveiller : au laboratoire.
+            if (current.Count > 0 && (Advance(focus, progress) == 1 || Advance(focus, progress) == 2 || progress.InHand(focus.Id) > 0)) quest.Target = Story.IntroObjective.Goal.Lab;
             for (int i = beaten.Count + current.Count; i < legends.Count; i++) quest.Step("???", false, false);
             return quest;
         }

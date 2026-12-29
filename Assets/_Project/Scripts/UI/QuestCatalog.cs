@@ -15,6 +15,15 @@ namespace FishAndChill.UI
     /// </summary>
     public static class QuestCatalog
     {
+        public const string Introduction = "Introduction";
+
+        /// <summary>La quête de ce titre, où qu'elle soit rangée ; null si elle n'existe pas (ou plus).</summary>
+        public static QuestEntry Find(string title, List<QuestEntry> main, PlayerProgress progress, FishingController fishing)
+        {
+            if (string.IsNullOrEmpty(title)) return null;
+            return main.Find(q => q.Title == title) ?? Side(progress, fishing).Find(q => q.Title == title) ?? Daily().Find(q => q.Title == title);
+        }
+
         public static List<QuestEntry> Main(PlayerProgress progress, FishingController fishing)
         {
             var list = new List<QuestEntry>();
@@ -23,7 +32,15 @@ namespace FishAndChill.UI
             QuestEntry legends = LegendQuest.Build(fishing.Legends, progress.Legends, IntroQuest.Done ? IntroQuest.FirstLegend : null);
             if (legends != null) list.Add(legends);
             World.Voyage voyage = World.Voyage.Instance;
-            if (voyage != null && (IntroQuest.Done || voyage.Chapter > 1)) list.Add(VoyageQuest.Build(voyage.Plan, voyage.Book, voyage.Species, voyage.BeatenZones));
+            if (voyage != null && (IntroQuest.Done || voyage.Chapter > 1)) 
+            {
+                QuestEntry sail = VoyageQuest.Build(voyage.Plan, voyage.Book, voyage.Species, voyage.BeatenZones);
+                // Il manque des espèces, et il y en a une nouvelle dans le sac.
+                bool species = sail.Current != null && sail.Current.Max > 0 && voyage.Chapter < voyage.Plan.Stages.Count;
+                if (species && IntroObjective.NewSpecies(progress) > 0) sail.Target = IntroObjective.Goal.Curator;
+                list.Add(sail);
+            }
+
             return list;
         }
 
@@ -49,7 +66,7 @@ namespace FishAndChill.UI
             bool nightFish = progress.Aquarium != null && progress.Aquarium.Contains(IntroQuest.NightFish);
             var intro = new QuestEntry
             {
-                Title = "Introduction",
+                Title = Introduction,
                 Where = "Aquarium de Mahana",
                 Picture = portrait,
                 Done = introDone,
@@ -97,6 +114,7 @@ namespace FishAndChill.UI
                 Picture = portrait,
                 Done = done,
                 Note = done ? "Toutes les espèces du monde nagent à Mahana." : "Confie tes nouvelles espèces au conservateur, dans le grand hall.",
+                Target = IntroObjective.NewSpecies(progress) > 0 ? IntroObjective.Goal.Curator : IntroObjective.Goal.None,
             };
             bool opened = true;
             for (int floor = 0; floor < aquarium.FloorCount; floor++)
@@ -106,7 +124,7 @@ namespace FishAndChill.UI
                 int here = aquarium.FloorProgress(floor, out int count);
                 // Une salle à la fois : la suivante se dévoile quand la précédente est complète.
                 bool complete = count > 0 && here >= count;
-                quest.Step($"Salle {floor + 1} : {zone.DisplayName}   {here} / {count}", complete, opened);
+                quest.Counted($"Salle {floor + 1} : {zone.DisplayName}", here, count, complete, opened);
                 if (!complete) opened = false;
             }
 
@@ -162,12 +180,13 @@ namespace FishAndChill.UI
                 Picture = portrait,
                 Done = jelly,
                 Pearls = true,
+                Person = !jelly && found > 0 ? "chiyo" : null,
                 Note = jelly ? "Chiyo t'attendait dans la grotte." : found > 0 ? $"{found} perle{(found > 1 ? "s" : string.Empty)} à lui rapporter à Izu." : null,
             };
             chiyo.Step("Rencontrer Chiyo, la vieille ama d'Izu", true)
-                .Step($"Retrouver ses perles   {threaded} / {PearlLore.Count}", open)
+                .Counted("Retrouver ses perles", threaded, PearlLore.Count, open)
                 .Step("Entrer dans la grotte d'Ha Long", caveFound > 0 || jelly, open)
-                .Step($"Les bêtes de la grotte   {caveFound} / {caveTotal}", caveTotal > 0 && caveFound >= caveTotal, open)
+                .Counted("Les bêtes de la grotte", caveFound, caveTotal, caveTotal > 0 && caveFound >= caveTotal, open)
                 .Step("La méduse immortelle", jelly, open && caveFound >= caveTotal - 1);
             list.Add(chiyo);
         }
@@ -195,6 +214,7 @@ namespace FishAndChill.UI
             {
                 Title = "Les bestioles de la Dr Teva",
                 Where = "Laboratoire de Mahana",
+                Target = !done && CritterStudy.HasAny(progress.Bag) ? IntroObjective.Goal.Lab : IntroObjective.Goal.None,
                 Picture = picture,
                 Done = done,
                 Note = done ? "Plus une seule petite bête n'a de secret pour elle."
@@ -202,8 +222,8 @@ namespace FishAndChill.UI
                     : $"Une prime par nouvelle espèce et par zone complète. Les doublons remplissent son bocal : {study.Jar} / {CritterStudy.JarSize}.",
             };
             quest.Step("Rapporter une première bestiole à la Dr Hina Teva", study.Count > 0)
-                .Step($"Espèces étudiées   {studied} / {total}", done, study.Count > 0)
-                .Step($"Zones complètes   {complete} / {zones}", zones > 0 && complete >= zones, study.Count > 0);
+                .Counted("Espèces étudiées", studied, total, done, study.Count > 0)
+                .Counted("Zones complètes", complete, zones, zones > 0 && complete >= zones, study.Count > 0);
             list.Add(quest);
         }
 
@@ -216,6 +236,7 @@ namespace FishAndChill.UI
             {
                 Title = "La lanterne à lucioles",
                 Where = "Mahana, la nuit",
+                Target = !lantern.Owned && progress.Wallet != null && progress.Wallet.Coins >= FireflyLantern.Price ? IntroObjective.Goal.Shop : IntroObjective.Goal.None,
                 Picture = FireflyHunt.Instance != null ? FireflyHunt.Instance.Full : null,
                 Done = lantern.Lit,
                 Note = lantern.Lit ? "Elle s'allume toute seule dès la tombée du jour."
@@ -223,7 +244,7 @@ namespace FishAndChill.UI
                     : "La nuit, on n'y voit pas grand-chose. Une lanterne serait bien utile !",
             };
             quest.Step($"Acheter une lanterne vide au marchand ({FireflyLantern.Price} pièces)", lantern.Owned)
-                .Step($"Attraper des lucioles la nuit   {lantern.Fireflies} / {FireflyLantern.Needed}", lantern.Lit, lantern.Owned);
+                .Counted("Attraper des lucioles la nuit", lantern.Fireflies, FireflyLantern.Needed, lantern.Lit, lantern.Owned);
             list.Add(quest);
         }
 
@@ -235,15 +256,19 @@ namespace FishAndChill.UI
             int dug = hunt.DugCount, maps = dug, total = TreasureLore.Count;
             foreach (string zone in hunt.Maps) maps++;
             Sprite portrait = null;
+            string cartographer = null;
             foreach (Villager villager in Villager.Everyone)
             {
-                if (villager.DisplayName == "Le cartographe") portrait = villager.Portrait;
+                if (villager.DisplayName != "Le cartographe") continue;
+                portrait = villager.Portrait;
+                cartographer = villager.Id;
             }
 
             var quest = new QuestEntry
             {
                 Title = "Les trésors du cartographe",
                 Where = "Un trésor caché dans chaque zone",
+                Person = hunt.Complete && !hunt.RewardGiven ? cartographer : null,
                 Picture = portrait,
                 Done = hunt.RewardGiven,
                 Note = hunt.RewardGiven ? "Le cartographe t'a confié son leurre de légende."
@@ -252,8 +277,8 @@ namespace FishAndChill.UI
                     : "Les cartes se cachent dans les bouteilles à la mer.",
             };
             quest.Step("Recevoir la pelle du cartographe", true)
-                .Step($"Trouver les cartes au trésor   {maps} / {total}", maps >= total)
-                .Step($"Déterrer les trésors   {dug} / {total}", dug >= total)
+                .Counted("Trouver les cartes au trésor", maps, total, maps >= total)
+                .Counted("Déterrer les trésors", dug, total, dug >= total)
                 .Step("Les montrer au cartographe", hunt.RewardGiven, hunt.Complete);
             list.Add(quest);
         }
@@ -268,6 +293,7 @@ namespace FishAndChill.UI
             {
                 Title = "Le secret de Marco",
                 Where = "Île Mahana",
+                Place = step != FossilStep.Cleaned && FossilSite.Instance != null ? FossilSite.Instance.Goal : null,
                 Picture = hunt.HasHammer && FossilSite.Instance != null ? FossilSite.Instance.HammerSprite : null,
                 Done = step == FossilStep.Cleaned,
                 Note = step == FossilStep.Cleaned ? "Marco cherchait des fossiles. Mais pourquoi en secret ?"
@@ -304,13 +330,14 @@ namespace FishAndChill.UI
             {
                 Title = "Les gisements de fossiles",
                 Where = "Toutes les zones",
+                Place = site.Goal,
                 Picture = site.HammerSprite,
                 Done = found >= total,
                 Note = found >= total ? "Tous les fossiles sont sortis de la roche."
                     : stones > 0 ? (stones == 1 ? "Un bloc attend dans ton sac : dégage-le au bureau de la Dr Teva." : $"{stones} blocs attendent dans ton sac : dégage-les au bureau de la Dr Teva.")
                     : "Chaque orage dégage un gisement là où tu es. Il reste sur la carte tant que tu ne l'as pas ouvert.",
             };
-            quest.Step($"Trouver tous les morceaux   {found} / {total}", found >= total);
+            quest.Counted("Trouver tous les morceaux", found, total, found >= total);
             foreach (string zone in zones) quest.Step($"Ouvrir le gisement : {zone}", false);
             list.Add(quest);
         }
@@ -339,6 +366,8 @@ namespace FishAndChill.UI
                 if (species != null)
                 {
                     string zone = villager.RequestZoneName;
+                    if (status == QuestStatus.Ready) quest.Person = villager.Id;
+                    else if (status == QuestStatus.KeepForAquarium) quest.Target = IntroObjective.Goal.Curator;
                     quest.Step($"Pêcher : {species.CommonName}{(string.IsNullOrEmpty(zone) ? string.Empty : $" ({zone})")}", status == QuestStatus.Ready)
                         .Step(status == QuestStatus.KeepForAquarium ? $"D'abord mettre {species.Definite()} à l'aquarium" : (species.Feminine ? "La" : "Le") + " lui apporter", false, status != QuestStatus.Fishing);
                 }

@@ -97,6 +97,9 @@ namespace FishAndChill.Save
         public List<string> Licences = new List<string>();
         public int VoyageChapter;
 
+        /// <summary>Quête suivie (<see cref="UI.QuestTracker.Saved"/>) ; vide : celle proposée d'office.</summary>
+        public string FollowedQuest;
+
         // Quête des fossiles : étape (FossilStep), jour du marteau, fossiles dégagés et leurs fissures.
         public int FossilStep;
         public int FossilHammerDay = -1;

@@ -33,12 +33,12 @@ namespace FishAndChill.UI
             {
                 VoyagePlan.Stage next = plan.At(chapter + 1);
                 string repair = Capital(next.Repair);
-                quest.Step($"{repair} : espèces à l'aquarium   {System.Math.Min(species, next.Species)} / {next.Species}", species >= next.Species);
+                quest.Counted($"{repair} : espèces à l'aquarium", System.Math.Min(species, next.Species), next.Species, species >= next.Species);
                 quest.Step($"{repair} : une légende vaincue", plan.LegendBeaten(chapter + 1, beatenZones));
             }
 
             for (int c = chapter + 2; c <= last; c++) quest.Step("???", false, false);
-            quest.Step($"Toutes les licences   {book.Count} / {plan.LicenceCount}", book.Count >= plan.LicenceCount);
+            quest.Counted("Toutes les licences", book.Count, plan.LicenceCount, book.Count >= plan.LicenceCount);
             return quest;
         }
 

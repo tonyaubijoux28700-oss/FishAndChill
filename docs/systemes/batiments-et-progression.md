@@ -328,6 +328,13 @@
   rareté (`Lines.Thanks` + « (+N pièces) »), refuse le seul exemplaire d'une espèce pas encore exposée (`Lines.KeepIt`),
   ou rappelle sa commande une fois sur deux (`Lines.Waiting`). Servi : la commande suivante arrive le lendemain matin,
   quand il ressort de chez lui (`DoneToday`).
+  **Suivre une quête** (`UI/QuestTracker`, testé ; `SaveData.FollowedQuest`) : dans le journal, Espace, bouton A ou le bouton « Suivre » /
+  « Ne plus suivre » de la fiche ; une épingle marque la ligne suivie. L'étape en cours (`QuestEntry.Current`, `UI/TrackedObjective`)
+  s'affiche alors dans le même panneau que l'introduction (`UI/IntroGuide`), avec sa barre si elle se compte (`QuestEntry.Counted`),
+  « Étape réussie ! » / « Quête terminée ! », et un repère doré quand il y a où aller sur cette île (`QuestEntry.Target`, `Person` ou
+  `Place`, aussi sur la minimap par `QuestTracker.Spot`). Sans choix : « Prendre le large », sinon la première quête principale en
+  cours ; une quête finie, ou une commande de la veille, rend la place à celle suivie juste avant. Pendant l'introduction, pas de choix.
+  Nouvelle quête : écrire ses étapes comptées avec `Counted`, et donner sa destination quand il y en a une.
   **Journal de quêtes** (`UI/QuestJournal`, à part du sac : icône parchemin `UiArt.JournalIcon` à droite du carnet,
   touche J ou clic, stick gauche enfoncé à la manette ; Gauche / Droite : onglet, Haut / Bas ou clic : quête, J ou Échap :
   fermer ; `QuestJournal.Open(onglet)` pour les tests ; au-delà de 8 quêtes la liste défile, molette ou Haut / Bas, `ListWindow` testé ; le sac ne s'ouvre pas par-dessus, `QuestJournal.Busy`). Trois

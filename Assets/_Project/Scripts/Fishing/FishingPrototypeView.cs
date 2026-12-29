@@ -174,7 +174,7 @@ namespace FishAndChill.Fishing
                 _message.text = _controller.Message;
             }
 
-            _message.rectTransform.anchoredPosition = new Vector2(0f, UI.IntroGuide.PanelOpen ? -235f : -150f);
+            _message.rectTransform.anchoredPosition = new Vector2(0f, UI.IntroGuide.PanelOpen ? -Mathf.Max(235f, 75f + UI.IntroGuide.PanelHeight) : -150f);
             if (UI.IntroGuide.BannerOpen) _message.text = string.Empty;
         }
 

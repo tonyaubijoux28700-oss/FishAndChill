@@ -13,7 +13,8 @@ namespace FishAndChill.UI
     /// ou stick gauche enfoncé à la manette). Trois onglets : quêtes principales (les légendes), secondaires (Chiyo…),
     /// quotidiennes (les commandes des habitants) — chacun liste à gauche les quêtes récupérées
     /// (<see cref="QuestCatalog"/>), et à droite le détail de celle choisie : image, étapes cochées, note. Gauche / Droite
-    /// ou clic : onglet ; Haut / Bas ou clic : quête ; J ou Échap : fermer.
+    /// ou clic : onglet ; Haut / Bas ou clic : quête ; Espace, bouton A ou « Suivre » : la suivre (<see cref="QuestTracker"/>, une
+    /// épingle marque sa ligne) ; J ou Échap : fermer.
     /// </summary>
     public sealed class QuestJournal : MonoBehaviour
     {
@@ -48,6 +49,7 @@ namespace FishAndChill.UI
             public Image Back;
             public Image Gem;
             public Text Title;
+            public Image Pin;
         }
 
         /// <summary>
@@ -91,6 +93,10 @@ namespace FishAndChill.UI
         private Text _where;
         private Text _note;
         private Text _empty;
+        private Minimap _minimap;
+        private RectTransform _follow;
+        private Text _followText;
+        private string _followed;   // titre de la quête suivie
         private List<QuestEntry> _quests = new List<QuestEntry>();
         private int _tab;
         private int _selected;
@@ -161,6 +167,9 @@ namespace FishAndChill.UI
             if (tab != 0) ShowTab((_tab + tab + 3) % 3);
             else if (row != 0 && _quests.Count > 0) Select((_selected + row + _quests.Count) % _quests.Count);
 
+            if ((k != null && k.spaceKey.wasPressedThisFrame) || (g != null && g.buttonSouth.wasPressedThisFrame) || (click && Over(_follow, p))) ToggleFollow();
+            _follow.localScale = Vector3.one * (Over(_follow, p) ? 1.05f : 1f);
+
             // La molette sur la liste : les quêtes ; ailleurs : les étapes de la fiche.
             float wheel = mouse != null ? mouse.scroll.ReadValue().y : 0f;
             if (wheel != 0f && _quests.Count > MaxRows && RectTransformUtility.ScreenPointToLocalPointInRectangle(_windowRect, p, null, out Vector2 local) && local.x < -280f)
@@ -229,11 +238,35 @@ namespace FishAndChill.UI
             _quests = tab == 0 ? QuestCatalog.Main(_progress, _fishing) : tab == 1 ? QuestCatalog.Side(_progress, _fishing) : QuestCatalog.Daily();
             // Les quêtes en cours d'abord, les terminées ensuite.
             _quests.Sort((a, b) => a.Done.CompareTo(b.Done));
+            ReadFollowed();
             _empty.text = Empty[tab];
             _empty.gameObject.SetActive(_quests.Count == 0);
             Select(Mathf.Clamp(_selected, 0, Mathf.Max(0, _quests.Count - 1)));
         }
 
+
+        /// <summary>Peut-on choisir de suivre cette quête ? L'introduction guide toute seule, et une quête finie n'a plus rien à montrer.</summary>
+        private static bool CanFollow(QuestEntry quest) => !quest.Done && !Story.IntroQuest.Running;
+
+        /// <summary>Suit la quête choisie, ou cesse de la suivre (public pour les tests).</summary>
+        public void ToggleFollow()
+        {
+            if (_quests.Count == 0 || !CanFollow(_quests[_selected])) return;
+            QuestTracker.Toggle(_quests[_selected].Title, _followed);
+            ReadFollowed();
+            DrawRows();
+            DrawFollow();
+        }
+
+        private void ReadFollowed() =>
+            _followed = Story.IntroQuest.Running ? QuestCatalog.Introduction : QuestTracker.Title(QuestCatalog.Main(_progress, _fishing));
+
+        private void DrawFollow()
+        {
+            QuestEntry quest = _quests[_selected];
+            _follow.gameObject.SetActive(CanFollow(quest));
+            _followText.text = quest.Title == _followed ? "Ne plus suivre" : "Suivre";
+        }
 
         /// <summary>Fait défiler les étapes d'une ligne par cran (négatif : vers le haut), en restant calé sur les lignes.</summary>
         private void ScrollSteps(float rows)
@@ -245,6 +278,7 @@ namespace FishAndChill.UI
         /// <summary>Les lignes de la liste, à partir de la première montrée.</summary>
         private void DrawRows()
         {
+            if (_minimap == null) _minimap = FindAnyObjectByType<Minimap>();   // son épingle est dessinée à son démarrage
             for (int i = 0; i < _rows.Count; i++)
             {
                 Row row = _rows[i];
@@ -257,6 +291,8 @@ namespace FishAndChill.UI
                 row.Title.text = quest.Title;
                 row.Title.color = chosen ? Gold : quest.Done ? Muted : Text;
                 row.Gem.color = quest.Done ? Gold : Blue;
+                row.Pin.sprite = _minimap != null ? _minimap.GoalSprite : null;
+                row.Pin.enabled = row.Pin.sprite != null && !quest.Done && quest.Title == _followed;
                 row.Back.color = chosen ? Color.white : new Color(0.75f, 0.78f, 0.82f);
                 row.Back.rectTransform.localScale = Vector3.one * (chosen ? 1.03f : 1f);
             }
@@ -273,6 +309,7 @@ namespace FishAndChill.UI
             _detail.SetActive(_quests.Count > 0);
             if (_quests.Count == 0) return;
             QuestEntry q = _quests[Mathf.Clamp(index, 0, _quests.Count - 1)];
+            DrawFollow();
             _title.text = q.Done ? $"{q.Title}   •   Terminée" : q.Title;
             _title.color = q.Done ? Gold : Text;
             _where.text = q.Where;
@@ -370,6 +407,9 @@ namespace FishAndChill.UI
                 row.Title = UiFactory.Label(row.Back.rectTransform, "Titre", 24, TextAnchor.MiddleLeft, Text);
                 UiFactory.Bold(row.Title);
                 UiFactory.Center(row.Title.rectTransform, new Vector2(26f, 0f), new Vector2(420f, 40f));
+                row.Pin = UiFactory.Plain(row.Back.rectTransform, "Suivie", Color.white);
+                row.Pin.preserveAspect = true;
+                UiFactory.Center(row.Pin.rectTransform, new Vector2(218f, 2f), new Vector2(36f, 44f));
                 _rows.Add(row);
             }
 
@@ -393,6 +433,7 @@ namespace FishAndChill.UI
             UiFactory.Center(_title.rectTransform, new Vector2(100f, 220f), new Vector2(760f, 46f));
             _where = UiFactory.Label(d, "Où", 22, TextAnchor.MiddleLeft, Muted);
             UiFactory.Center(_where.rectTransform, new Vector2(100f, 178f), new Vector2(760f, 30f));
+            _followText = UiFactory.TitlePlaque(d, _skin, "Suivre", 24, new Vector2(400f, 258f), new Vector2(220f, 50f), out _follow);
             // La fenêtre des étapes (elles défilent au-delà de VisibleSteps lignes), et ce qui défile dedans.
             var stepsView = new GameObject("Étapes", typeof(RectTransform), typeof(RectMask2D)).GetComponent<RectTransform>();
             stepsView.SetParent(d, false);
@@ -431,7 +472,7 @@ namespace FishAndChill.UI
             UiFactory.Center(_note.rectTransform, new Vector2(0f, -250f), new Vector2(940f, 60f));
 
             Text help = UiFactory.Label(_windowRect, "Aide", 25, TextAnchor.MiddleCenter, Muted);
-            help.text = $"Gauche / Droite : onglet   •   Haut / Bas ou clic : quête   •   {KeyNames.Of(Key.J, "J")} ou Échap : fermer";
+            help.text = $"Gauche / Droite : onglet   •   Haut / Bas ou clic : quête   •   Espace : suivre   •   {KeyNames.Of(Key.J, "J")} ou Échap : fermer";
             UiFactory.Place(help.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 20f), new Vector2(-30f, 30f));
             _window.SetActive(false);
         }

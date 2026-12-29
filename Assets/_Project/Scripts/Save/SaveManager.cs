@@ -187,6 +187,7 @@ namespace FishAndChill.Save
             Load();
             _progress.Changed += MarkDirty;
             _progress.HomeTank.Changed += MarkDirty;
+            UI.QuestTracker.Changed += MarkDirty;
             if (!Loaded)
             {
                 Look = CharacterOptions.Sanitize(PendingLook);
@@ -213,6 +214,7 @@ namespace FishAndChill.Save
 
         private void OnDestroy()
         {
+            UI.QuestTracker.Changed -= MarkDirty;
             if (_progress != null)
             {
                 _progress.Changed -= MarkDirty;
@@ -324,6 +326,7 @@ namespace FishAndChill.Save
             data.TreasureReward = _progress.Treasures.RewardGiven;
             data.Licences = new List<string>(_progress.Licences.Zones);
             data.VoyageChapter = _progress.Licences.Chapter;
+            data.FollowedQuest = UI.QuestTracker.Saved;
             data.FossilStep = (int)_progress.Fossils.Step;
             data.FossilHammerDay = _progress.Fossils.HammerDay;
             data.FossilRockDay = _progress.Fossils.RockDay;
@@ -439,6 +442,7 @@ namespace FishAndChill.Save
 
         private void Load()
         {
+            UI.QuestTracker.Load(null);
             Villagers.VillagerMemory.Load(null);   // nouvelle partie : personne n'a encore été rencontré
             Villagers.VillagerRequests.Load(null);
             if (!File.Exists(SavePath))
@@ -512,6 +516,7 @@ namespace FishAndChill.Save
             }
 
             Villagers.VillagerMemory.Load(data.MetVillagers);
+            UI.QuestTracker.Load(data.FollowedQuest);
             // Partie d'avant l'introduction : elle la saute (sinon maison fermée, pas d'oeuf ni de fragment).
             bool legendProgress = false;
             foreach (SaveData.Legend legend in data.Legends)

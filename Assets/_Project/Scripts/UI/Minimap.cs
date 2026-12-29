@@ -641,13 +641,17 @@ namespace FishAndChill.UI
             }
         }
 
-        /// <summary>Où mène l'étape en cours de l'introduction (<see cref="Story.IntroObjective"/>) ; ensuite, la quête des fossiles.</summary>
+        /// <summary>Où mène l'étape en cours de l'introduction (<see cref="Story.IntroObjective"/>) ; ensuite, la quête suivie, sinon celle des fossiles.</summary>
         private Vector2? GoalPosition()
         {
             Story.IntroObjective objective = Story.IntroScene.Playing ? null : Story.IntroObjective.Current(_progress);
             if (objective != null) return SpotOf(objective.Target);
+            if (QuestTracker.Spot.HasValue) return QuestTracker.Spot;
             return FossilSite.Instance != null ? FossilSite.Instance.Goal : null;
         }
+
+        /// <summary>Cet endroit est-il sur l'île où l'on se trouve ?</summary>
+        public bool Shows(Vector2 position) => _worldBounds.Contains(position);
 
         /// <summary>L'épingle dorée, pour le repère dans le monde.</summary>
         public Sprite GoalSprite => _goalSprite;
@@ -672,7 +676,8 @@ namespace FishAndChill.UI
             }
         }
 
-        private static Vector2? Above(string id)
+        /// <summary>Au-dessus de la tête d'un habitant (ou de sa porte s'il est rentré).</summary>
+        public static Vector2? Above(string id)
         {
             Villagers.Villager villager = Villagers.Villager.ById(id);
             return villager != null ? villager.MapPosition + new Vector2(0f, 1.6f) : (Vector2?)null;

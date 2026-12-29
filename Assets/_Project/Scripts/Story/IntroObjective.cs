@@ -108,7 +108,8 @@ namespace FishAndChill.Story
                 : new IntroObjective(stage, Goal.Water, catchTitle, catchDetail);
         }
 
-        private static int NewSpecies(PlayerProgress progress)
+        /// <summary>Les espèces du sac qui manquent encore à l'aquarium.</summary>
+        public static int NewSpecies(PlayerProgress progress)
         {
             var seen = new HashSet<string>();
             foreach (CaughtFish fish in progress.Bag.Fish)

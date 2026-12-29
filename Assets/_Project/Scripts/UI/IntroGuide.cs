@@ -12,9 +12,10 @@ using UnityEngine.UI;
 namespace FishAndChill.UI
 {
     /// <summary>
-    /// Le guide de l'introduction : l'objectif du moment (<see cref="IntroObjective"/>) affiché en haut à droite, un bandeau
-    /// quand il est réussi, un repère doré dans le monde (ou une flèche au bord de l'écran), l'écriteau et le cadenas des
-    /// portes encore fermées, et l'heure qui suit l'histoire (<see cref="IntroHours"/>). Muet hors de l'introduction.
+    /// Le guide à l'écran : l'objectif de l'introduction (<see cref="IntroObjective"/>), puis l'étape en cours de la quête suivie
+    /// (<see cref="QuestTracker"/>, choisie dans le journal), affiché en haut à droite, un bandeau quand il est réussi, un
+    /// repère doré dans le monde (ou une flèche au bord de l'écran). Pendant l'introduction seulement : l'écriteau et le cadenas
+    /// des portes encore fermées, et l'heure qui suit l'histoire (<see cref="IntroHours"/>).
     /// </summary>
     public sealed class IntroGuide : MonoBehaviour
     {
@@ -64,7 +65,10 @@ namespace FishAndChill.UI
         private Text _duskTitle;
         private Text _duskDetail;
 
-        private IntroObjective _shown;
+        private TrackedObjective _shown;
+        private TrackedObjective _tracked;   // la quête suivie, relue deux fois par seconde
+        private float _nextTracked;
+        private int _missing;
         private float _slide = 1f;        // 1 : hors de l'écran, 0 : en place
         private float _done = -1f;        // temps depuis la réussite
         private float _bannerTime = -1f;
@@ -79,11 +83,14 @@ namespace FishAndChill.UI
         /// <summary>L'objectif est affiché : l'aide du haut de l'écran descend d'un cran pour ne pas passer dessous.</summary>
         public static bool PanelOpen { get; private set; }
 
+        /// <summary>Hauteur du panneau : une étape longue passe sur deux lignes.</summary>
+        public static float PanelHeight { get; private set; }
+
         /// <summary>Le bandeau « Objectif réussi ! » occupe la place de l'aide.</summary>
         public static bool BannerOpen { get; private set; }
 
-        /// <summary>L'objectif affiché (null hors de l'introduction).</summary>
-        public IntroObjective Shown => _shown;
+        /// <summary>L'objectif affiché (null : aucun).</summary>
+        public TrackedObjective Shown => _shown;
 
         /// <summary>La nuit tombe ou le jour se lève.</summary>
         public bool Sweeping => _sweeping;
@@ -203,11 +210,39 @@ namespace FishAndChill.UI
 
         // ---------- L'objectif ----------
 
+        /// <summary>L'étape en cours de la quête suivie, hors de l'introduction.</summary>
+        private TrackedObjective Tracked()
+        {
+            if (IntroQuest.Running || IntroScene.Playing) return _tracked = null;
+            if (Time.unscaledTime < _nextTracked) return _tracked;
+            _nextTracked = Time.unscaledTime + 0.5f;
+            List<QuestEntry> main = QuestCatalog.Main(_progress, _fishing);
+            string title = QuestTracker.Title(main);
+            QuestEntry quest = QuestCatalog.Find(title, main, _progress, _fishing);
+            // Une commande de la veille n'existe plus : au bout de trois secondes, retour à la quête d'avant.
+            _missing = title != null && quest == null ? _missing + 1 : 0;
+            if (_missing > 6)
+            {
+                _missing = 0;
+                QuestTracker.Release();
+            }
+
+            _tracked = TrackedObjective.From(quest);
+            // Suivie, mais déjà finie avant d'être montrée : rien à fêter.
+            if (quest != null && quest.Done && (_shown == null || _shown.Quest != quest.Title))
+            {
+                QuestTracker.Release();
+                _tracked = null;
+            }
+
+            return _tracked;
+        }
+
         private void UpdateObjective(bool running)
         {
             float dt = Time.unscaledDeltaTime;
             bool busy = _player.Locked || _sweeping || (_minimap != null && _minimap.IsOpen);
-            IntroObjective now = running ? IntroObjective.Current(_progress) : null;
+            TrackedObjective now = running ? TrackedObjective.From(IntroObjective.Current(_progress)) : busy ? _tracked : Tracked();
             if (_done >= 0f)
             {
                 _done += dt;
@@ -215,7 +250,7 @@ namespace FishAndChill.UI
             }
             else if (!busy)
             {
-                bool achieved = _shown != null && (now == null || now.Stage > _shown.Stage);
+                bool achieved = _shown != null && _shown.AchievedBy(now);
                 if (achieved && _fishing != null && _fishing.State != FishingState.Idle)
                 {
                     // On laisse d'abord admirer la prise ; le bandeau vient juste après.
@@ -224,7 +259,15 @@ namespace FishAndChill.UI
                 {
                     _done = 0f;
                     _bannerTime = 0f;
-                    _bannerDetail.text = _shown.Title;
+                    bool finished = now != null && now.Finished && !_shown.Intro;
+                    _bannerTitle.text = finished ? "Quête terminée !" : _shown.Intro ? "Objectif réussi !" : "Étape réussie !";
+                    _bannerDetail.text = _shown.Intro || finished ? _shown.Title : _shown.Detail;
+                    if (finished)
+                    {
+                        QuestTracker.Release();
+                        _nextTracked = 0f;
+                    }
+
                     if (_shown.Max > 0) _shown.Count = _shown.Max;
                     Fill(_shown, true);
                     Achieved?.Invoke();
@@ -251,16 +294,21 @@ namespace FishAndChill.UI
             _check.rectTransform.localScale = Vector3.one * (1f + pop);
         }
 
-        private void Fill(IntroObjective objective, bool done)
+        private void Fill(TrackedObjective objective, bool done)
         {
             bool counted = objective.Max > 0;
-            _panel.sizeDelta = new Vector2(PanelWidth, counted ? 160f : 124f);
             _icon.enabled = !done;
             _check.enabled = done;
-            _icon.sprite = IconOf(objective.Target);
+            _icon.sprite = objective.Intro ? IconOf(objective.Target) : objective.Picture;
+            _icon.color = objective.Tint;
+            if (_icon.sprite == null) _icon.enabled = false;
             _title.color = done ? Good : Gold;
             if (_title.text != objective.Title) _title.text = objective.Title;
             if (_detail.text != objective.Detail) _detail.text = objective.Detail;
+            float lines = Mathf.Max(36f, _detail.preferredHeight);
+            _detail.rectTransform.sizeDelta = new Vector2(_detail.rectTransform.sizeDelta.x, lines);
+            PanelHeight = (counted ? 124f : 88f) + lines;
+            _panel.sizeDelta = new Vector2(PanelWidth, PanelHeight);
             _bar.gameObject.SetActive(counted);
             _count.enabled = counted;
             if (!counted) return;
@@ -329,7 +377,9 @@ namespace FishAndChill.UI
 
         private void UpdateMarkers(bool running)
         {
-            Vector2? spot = running && _shown != null && _done < 0f && !_player.Locked && !_sweeping ? Spot(_shown.Target) : null;
+            QuestTracker.Spot = _shown != null && !_shown.Intro && _done < 0f ? Outside(_shown) : null;
+            bool free = _shown != null && _done < 0f && !_player.Locked && !_sweeping;
+            Vector2? spot = !free ? null : _shown.Intro ? (running ? Spot(_shown.Target) : null) : TrackedSpot(_shown);
             bool inside = InteriorBuilding.Occupied != null;
             Camera view = Camera.main;
             if (spot == null || view == null || (_minimap != null && _minimap.IsOpen))
@@ -361,7 +411,29 @@ namespace FishAndChill.UI
             _edge.anchoredPosition = direction * (reach + Mathf.Sin(time * 5f) * 7f);
             _edgeArrow.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
             _edgeArrow.anchoredPosition = direction * 52f;
-            _edgeIcon.sprite = IconOf(_shown.Target);
+            _edgeIcon.sprite = _shown.Target != IntroObjective.Goal.None ? IconOf(_shown.Target) : _shown.Picture;
+        }
+
+        /// <summary>Où mène la quête suivie, dehors : un lieu, un habitant ou un bâtiment ; rien la plupart du temps.</summary>
+        private Vector2? Outside(TrackedObjective objective) =>
+            objective.Place ?? (objective.Person != null ? Minimap.Above(objective.Person) : _minimap != null ? _minimap.SpotOf(objective.Target) : null);
+
+        /// <summary>
+        /// Le repère de la quête suivie, plus discret que celui de l'introduction : seulement sur cette île, et à l'intérieur
+        /// seulement dans la bonne pièce (pas de flèche vers la sortie).
+        /// </summary>
+        private Vector2? TrackedSpot(TrackedObjective objective)
+        {
+            InteriorBuilding room = InteriorBuilding.Occupied;
+            if (room != null)
+            {
+                bool here = (room is AquariumBuilding && objective.Target == IntroObjective.Goal.Curator)
+                    || (room is ShopBuilding && objective.Target == IntroObjective.Goal.Shop) || (room is LabBuilding && objective.Target == IntroObjective.Goal.Lab);
+                return here ? Spot(objective.Target) : null;
+            }
+
+            Vector2? spot = Outside(objective);
+            return spot.HasValue && _minimap != null && _minimap.Shows(spot.Value) ? spot : null;
         }
 
         private bool NearWater()
@@ -447,6 +519,7 @@ namespace FishAndChill.UI
             _title = UiFactory.Label(_panel, "Titre", 32, TextAnchor.MiddleLeft, Gold);
             UiFactory.Place(_title.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, 1f), new Vector2(112f, -20f), new Vector2(-130f, 42f));
             _detail = UiFactory.Label(_panel, "Détail", 27, TextAnchor.MiddleLeft, Soft);
+            _detail.horizontalOverflow = HorizontalWrapMode.Wrap;
             UiFactory.Place(_detail.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, 1f), new Vector2(112f, -62f), new Vector2(-130f, 36f));
             Image bar = UiFactory.Plain(_panel, "Barre", new Color(0.03f, 0.05f, 0.09f));
             _bar = bar.rectTransform;
