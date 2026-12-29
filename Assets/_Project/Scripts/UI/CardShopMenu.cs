@@ -76,6 +76,7 @@ namespace FishAndChill.UI
         private GameObject _chooser;
         private int _choice;
         private int _kind;
+        private bool _gift;
         private Text _prompt;
         private Text _say;
         private float _sayTimer;
@@ -139,7 +140,7 @@ namespace FishAndChill.UI
 
         private bool AtCounter()
         {
-            if (_shop == null || _player == null || _player.Locked || !_shop.IsPlayerInside) return false;
+            if (_shop == null || _player == null || _player.Locked || !_shop.IsPlayerInside || Story.IslandVisit.Challenged) return false;
             Vector2 front = _shop.CounterSpot + Vector2.down * 0.5f;
             return Vector2.Distance(_player.transform.position, front) < 1.4f;
         }
@@ -214,13 +215,30 @@ namespace FishAndChill.UI
             CardCatalog catalog = Catalog;
             if (catalog == null || catalog.Cards.Count == 0) return false;
             CardRules.Booster booster = CardRules.BoosterAt(kind);
-            _kind = kind;
             if (!_progress.Wallet.TrySpend(booster.Price))
             {
                 Say($"« Il te manque {booster.Price - _progress.Wallet.Coins} pièces pour ce booster. »", Bad);
                 return false;
             }
 
+            Open(kind, false);
+            return true;
+        }
+
+        /// <summary>Le booster offert par la vendeuse après son défi : même ouverture, sans rien payer ni racheter.</summary>
+        public void OpenGift(int kind)
+        {
+            _progress.EnsureCreated();
+            if (Catalog == null || Catalog.Cards.Count == 0) return;
+            Open(kind, true);
+        }
+
+        private void Open(int kind, bool gift)
+        {
+            CardCatalog catalog = Catalog;
+            CardRules.Booster booster = CardRules.BoosterAt(kind);
+            _kind = kind;
+            _gift = gift;
             // Les cartes sont tirées et rangées tout de suite : fermer l'ouverture ne fait rien perdre.
             foreach (Slot slot in _slots)
             {
@@ -244,14 +262,13 @@ namespace FishAndChill.UI
             _boosterTop.rectTransform.localRotation = Quaternion.identity;
             _boosterTop.color = Color.white;
             _boosterBody.color = Color.white;
-            _title.text = booster.Name;
+            _title.text = gift ? booster.Name + " : offert" : booster.Name;
             _boosterBody.sprite = _boosterTop.sprite = catalog.Booster(kind);
             _chooser.SetActive(false);
             if (_player != null) _player.Locked = true;
             _openedFrame = Time.frameCount;
             Busy = true;
             Enter(Phase.Appear);
-            return true;
         }
 
         private void Enter(Phase phase)
@@ -266,7 +283,7 @@ namespace FishAndChill.UI
                 case Phase.Waiting: _help.text = "Clic ou Espace : ouvrir le booster"; break;
                 case Phase.Reveal: _help.text = "Clic sur une carte : la retourner   •   Espace : la suivante   •   Échap : tout retourner"; break;
                 case Phase.Done:
-                    _help.text = $"Clic ou Espace : ranger les cartes dans l'album   •   {KeyNames.Of(Key.E, "E")} : un autre ({CardRules.BoosterAt(_kind).Price} pièces)";
+                    _help.text = _gift ? "Clic ou Espace : ranger les cartes dans l'album" : $"Clic ou Espace : ranger les cartes dans l'album   •   {KeyNames.Of(Key.E, "E")} : un autre ({CardRules.BoosterAt(_kind).Price} pièces)";
                     break;
                 default: _help.text = string.Empty; break;
             }
@@ -352,12 +369,12 @@ namespace FishAndChill.UI
 
                     break;
                 case Phase.Done:
-                    if (InteractInput.PressedThisFrame())
+                    if (InteractInput.PressedThisFrame() && !_gift)
                     {
                         CloseNow();
                         Buy(_kind);
                     }
-                    else if (confirm || escape)
+                    else if (confirm || escape || InteractInput.PressedThisFrame())
                     {
                         Enter(Phase.Leave);
                     }

@@ -125,6 +125,13 @@ namespace FishAndChill.UI
             _shineTime = 0f;
         }
 
+        /// <summary>Remplace la ligne du bas (le défi de la vendeuse y cache, puis y montre, la taille).</summary>
+        public void SetSecondLine(string text, Color? color = null)
+        {
+            _second.text = text;
+            _second.color = color ?? Ink;
+        }
+
         /// <summary>Carte manquante de l'album : cadre terne, bête en silhouette, nom caché, zone seulement.</summary>
         public void ShowMissing(CardCatalog.Card card)
         {

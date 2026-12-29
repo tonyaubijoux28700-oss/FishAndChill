@@ -5,7 +5,9 @@ namespace FishAndChill.Story
     /// <summary>
     /// La quête « Visite de l'île », lancée dans le hall juste après « Remplir l'aquarium » : la vendeuse de l'animalerie a
     /// laissé filer trois animaux (<see cref="Fugitives"/>). On les retrouve (<see cref="Found"/>), on les lui ramène, et on en
-    /// garde un ; l'animalerie rouvre alors (<see cref="PetShopOpen"/>). Étapes gardées avec les habitants rencontrés
+    /// garde un ; l'animalerie rouvre alors (<see cref="PetShopOpen"/>). La poule avait volé une carte (<see cref="CardGiven"/>) : on
+    /// la rapporte à la vendeuse de cartes (<see cref="CardReturned"/>), et son défi gagné (<see cref="CardDuel"/>) ouvre le
+    /// magasin de cartes (<see cref="CardShopOpen"/>), ce qui finit la quête. Étapes gardées avec les habitants rencontrés
     /// (<see cref="VillagerMemory"/>), donc dans la sauvegarde. Logique pure, testée.
     /// </summary>
     public static class IslandVisit
@@ -26,6 +28,12 @@ namespace FishAndChill.Story
         private const string Prefix = "visite-ile:";
         private const string StartedFlag = Prefix + "lancee";
         private const string PetShopFlag = Prefix + "animalerie";
+        private const string CardGivenFlag = Prefix + "carte";
+        private const string CardReturnedFlag = Prefix + "carte-rapportee";
+        private const string CardShopFlag = Prefix + "cartes";
+
+        /// <summary>La carte que la poule a dans le bec (<see cref="Collection.CardCatalog.Card.Id"/>) : le Baliste clown.</summary>
+        public const string LostCard = "balistoides-conspicillum";
 
         /// <summary>La vendeuse peut débouler dans le hall : la clé et l'aquarium sont donnés, elle n'est pas encore venue.</summary>
         public static bool Due => IntroQuest.KeyGiven && !Started && !PetShopOpen;
@@ -54,6 +62,27 @@ namespace FishAndChill.Story
         /// <summary>Un animal est adopté, les autres sont rentrés : l'animalerie est ouverte.</summary>
         public static bool PetShopOpen => VillagerMemory.HasMet(PetShopFlag);
         public static void MarkPetShopOpen() => VillagerMemory.MarkMet(PetShopFlag);
+
+        /// <summary>Le joueur a sur lui la carte volée par la poule.</summary>
+        public static bool CardGiven => VillagerMemory.HasMet(CardGivenFlag);
+        public static void MarkCardGiven() => VillagerMemory.MarkMet(CardGivenFlag);
+
+        /// <summary>Les animaux sont rentrés sans qu'on parle de la carte (partie d'avant cette étape) : la vendeuse nous rattrape.</summary>
+        public static bool CardDue => IntroQuest.KeyGiven && PetShopOpen && !CardGiven && !CardShopOpen;
+
+        /// <summary>La vendeuse de cartes l'a revue : elle attend à sa table de jeu.</summary>
+        public static bool CardReturned => VillagerMemory.HasMet(CardReturnedFlag);
+        public static void MarkCardReturned() => VillagerMemory.MarkMet(CardReturnedFlag);
+
+        /// <summary>Elle cherche sa carte devant sa boutique fermée.</summary>
+        public static bool CardAwaited => CardGiven && !CardReturned && !CardShopOpen;
+
+        /// <summary>Le défi est lancé, pas encore gagné : la porte est ouverte, mais rien n'est à vendre.</summary>
+        public static bool Challenged => CardReturned && !CardShopOpen;
+
+        /// <summary>Le défi est gagné (ou la partie avait déjà des cartes) : le magasin de cartes vend ses boosters.</summary>
+        public static bool CardShopOpen => VillagerMemory.HasMet(CardShopFlag);
+        public static void MarkCardShopOpen() => VillagerMemory.MarkMet(CardShopFlag);
 
         /// <summary>Les indices des animaux qui manquent encore, l'un après l'autre.</summary>
         public static string HintsLeft()

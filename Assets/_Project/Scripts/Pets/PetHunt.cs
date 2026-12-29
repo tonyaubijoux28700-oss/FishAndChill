@@ -47,6 +47,7 @@ namespace FishAndChill.Pets
         [SerializeField] private Sprite _rock;
 
         [SerializeField] private Sprite _heart;
+        [SerializeField, Tooltip("La carte volée par la poule, vue de loin.")] private Sprite _card;
 
         private sealed class PopText
         {
@@ -65,6 +66,11 @@ namespace FishAndChill.Pets
 
         /// <summary>Les animaux retrouvés, derrière le pêcheur.</summary>
         public RunawayTrail Trail { get; } = new RunawayTrail();
+
+        /// <summary>La poule tient encore la carte volée (faux dès que la vendeuse la lui prend).</summary>
+        public bool CardInBeak { get; set; } = true;
+
+        public PetDefinition Hen => _progress.PetCatalog.Find(IslandVisit.Fugitives[1]);
 
         public Sprite EmptyBarrel => _barrelEmpty;
 
@@ -109,6 +115,7 @@ namespace FishAndChill.Pets
                 }
             }
 
+            if (IslandVisit.Hunting && Trail.Has(Hen)) Trail.Carry(Hen, CardInBeak && !IslandVisit.CardShopOpen ? _card : null);
             Trail.Tick(player, Time.deltaTime);
             UpdatePops();
         }
@@ -136,13 +143,16 @@ namespace FishAndChill.Pets
 
         private bool SellerNear => _seller != null && _seller.CanTalk;
 
-        public bool PlayerCanAct => !_acting && (SellerNear || Near(out _) != null);
+        private static bool CardSellerNear => CardSeller.Instance != null && CardSeller.Instance.CanTalk;
+
+        public bool PlayerCanAct => !_acting && (SellerNear || CardSellerNear || Near(out _) != null);
 
         public string Prompt
         {
             get
             {
                 if (SellerNear) return "parler à la vendeuse";
+                if (CardSellerNear) return "relever le défi";
                 Near(out string prompt);
                 return prompt;
             }
@@ -153,6 +163,12 @@ namespace FishAndChill.Pets
             if (SellerNear)
             {
                 _seller.Talk();
+                return;
+            }
+
+            if (CardSellerNear)
+            {
+                CardSeller.Instance.Talk();
                 return;
             }
 
@@ -180,6 +196,20 @@ namespace FishAndChill.Pets
             made.sortingOrder = order;
             made.spriteSortPoint = SpriteSortPoint.Pivot;
             return made;
+        }
+
+        /// <summary>La petite carte saute de l'un à l'autre.</summary>
+        public IEnumerator Toss(Vector2 from, Vector2 to)
+        {
+            Play(SoundId.CardFlip);
+            SpriteRenderer card = Make("Carte", _card, from, 100);
+            for (float t = 0f; t < 1f; t += Time.deltaTime / 0.6f)
+            {
+                card.transform.position = Vector2.Lerp(from, to, t) + new Vector2(0f, Mathf.Sin(t * Mathf.PI) * 0.6f);
+                yield return null;
+            }
+
+            Destroy(card.gameObject);
         }
 
         public void Face(Vector2 direction) => _player.Teleport(_player.transform.position, direction);

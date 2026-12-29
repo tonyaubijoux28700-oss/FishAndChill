@@ -116,6 +116,7 @@ namespace FishAndChill.Editor
             // La vendeuse remplace aussi l'image derrière le comptoir.
             PixelArt.Save($"{Characters}/Vendeur_Animalerie.png", Seller(0), TileArt.Size, CharacterArt.Pivot);
             Install(partie, Object.FindAnyObjectByType<PlayerMovement>(), Object.FindAnyObjectByType<PlayerProgress>(), UiSkinSetup.CreateOrUpdate());
+            CardDuelSetup.Install(partie, Object.FindAnyObjectByType<PlayerMovement>(), Object.FindAnyObjectByType<PlayerProgress>(), UiSkinSetup.CreateOrUpdate());
             EditorSceneManager.MarkSceneDirty(partie.scene);
             EditorSceneManager.SaveScene(partie.scene);
         }

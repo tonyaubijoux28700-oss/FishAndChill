@@ -534,7 +534,8 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
   présentoir à boosters, plante, tapis à bordure dorée, vitrine des cartes rares et de la coupe du tournoi, table de jeu à
   tapis vert (obstacles `CardShopBuilding.Boosters` / `Plant` / `Showcase` en plus) ; ampoules qui clignotent et éclat sur
   les cartes rares (`CardShopArt.Animation`, calque « Animation - Guirlande ») ; comptoir vitré plein de boosters et vendeuse
-  (`CharacterArt.CardKeeper` : chignon, lunettes rondes dorées, sweat prune) en sprites à part.
+  (`CardDuelSetup.Seller` : chignon noir, sweat prune marqué d'une carte dorée) en sprites à part. Fermé jusqu'au défi de la
+  vendeuse (voir « Visite de l'île »).
   - **Cartes** (`Collection/CardCatalog`, généré par `Editor/CardSetup` dans `Data/Cartes/Catalogue_Cartes.asset`) : une
     carte par espèce de chaque zone (canne et épuisette, grotte de Chiyo comprise), les dix légendes et les bêtes préhistoriques (`Data/Prehistoire.csv`). Rareté de la
     carte (`CardRarity`) = celle de l'espèce, au-dessus **Légende** pour les dix boss, et à part **Préhistorique** (cadre de roche ébréchée à l'ammonite et aux gouttes d'ambre, `Editor/FossilCardArt` ; « Époque  •  taille » en bas ; pas de booster à elles, choix du propriétaire). Toutes sont dans les boosters
@@ -841,17 +842,17 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
   dehors ; dans une pièce, sur celui qui attend, sinon sur le paillasson. Caché près de l'eau pendant une étape de pêche.
 - **Portes** : `InteriorBuilding.ClosedReason` (null = ouverte) et `DoorName` ; cadenas sur la porte, écriteau quand on pousse
   (`DoorRefused`). Boutique après les trois espèces, chaumière de Mamie Rose quand on y est envoyé, phare et laboratoire à leur étape,
-  tout le reste (animalerie, vêtements, cartes, autres maisons) avec la clé de la maison (`IntroQuest.IslandOpen`). L'animalerie, elle, attend la fin de la « Visite de l'île ».
+  tout le reste (animalerie, vêtements, cartes, autres maisons) avec la clé de la maison (`IntroQuest.IslandOpen`). L'animalerie et le magasin de cartes, eux, attendent leur étape de la « Visite de l'île ».
 - **Boutique** : appâts seuls (les deux premiers), puis les cannes (les deux premières) après la première commande, puis tout
   (`IntroQuest.RodsOnSale`, `EverythingOnSale`) ; le marchand l'annonce une fois (`TakeShelvesNews`).
 - **Commandes** : aucun « ! » avant l'explication du conservateur, puis Hinano seule, puis tout le monde (`IntroQuest.OrdersOpen`).
   La chasse au trésor attend elle aussi la fin de l'introduction.
 - Une partie déjà au phare ou plus loin saute les nouvelles étapes ; une partie qui a fini l'introduction ne change pas.
 
-## Visite de l'île (les trois fugitifs)
+## Visite de l'île (les trois fugitifs, la carte volée)
 
 Quête principale lancée juste après « Remplir l'aquarium » (`Story/IslandVisit`, étapes dans `VillagerMemory`, testée). Suivie d'office
-avant les légendes (`QuestTracker`). Premier point : l'animalerie ; le magasin de cartes viendra ensuite.
+avant les légendes (`QuestTracker`). Premier point : l'animalerie ; deuxième : le magasin de cartes, qui finit la quête pour l'instant.
 
 - **Arrivée** (`Story/PetSeller`) : dans le hall, dès que le joueur est libre et écarté du paillasson, la vendeuse déboule (porte qui claque),
   raconte que son chat, sa poule et sa tortue se sont enfuis, puis file. Elle attend devant l'animalerie, fermée jusqu'au retour des trois ;
@@ -865,4 +866,16 @@ avant les légendes (`QuestTracker`). Premier point : l'animalerie ; le magasin 
 - Les animaux retrouvés suivent à la queue leu leu (`Pets/RunawayTrail`), même après avoir rechargé la partie.
 - **Retour** : devant la vendeuse, on en choisit un, offert (`UI/PetChoiceMenu`, `PetCollection.Adopt`) ; les autres rentrent et
   l'animalerie ouvre. Une partie qui a déjà un animal saute la quête.
-- Dessins `Editor/RunawayArt` (`Art/Animaux/Fuite/`), pose par `Editor/PetHuntSetup` ; menu **Prototype → Installer la visite de l'île**.
+- **La carte volée** : la poule porte une carte dans le bec tant qu'elle suit le pêcheur (`RunawayTrail.Carry`). Au retour, la vendeuse
+  la remarque et la confie au joueur, en grand (`UI/CardGift`) ; `IslandVisit.LostCard` = le Baliste clown. Animaux déjà rendus avant
+  que cette suite existe (`IslandVisit.CardDue`) : elle guette le joueur devant l'animalerie et la lui donne (`PetSeller.CatchUp`).
+- **La vendeuse de cartes** (`Story/CardSeller`, marche partagée avec `PetSeller` dans `Story/StoryActor`) : elle attend devant sa boutique
+  fermée, fait entrer le pêcheur et s'installe à la table de jeu. Son image fixe derrière le comptoir est cachée pendant ce temps.
+- **Le défi « Plus gros ou plus petit ? »** (`Story/CardDuel`, testé ; écran `UI/CardDuelMenu`) : une carte connue, une carte dont la taille
+  est cachée, tirées parmi les bêtes de Mahana avec leur vraie taille maximale. Deux tailles voisines (moins d'un quart d'écart) ne
+  tombent jamais ensemble, et la bonne réponse est équilibrée. Ensuite les deux bêtes s'affichent à la même échelle. Trois bonnes
+  réponses de suite : gagné ; une erreur remet les étoiles à zéro, rien d'autre. Échap : arrêter ; la porte reste ouverte, rien n'est en
+  vente, et E à la table relance le défi.
+- **Récompense** : la carte va dans l'album, un booster du lagon est offert (`CardShopMenu.OpenGift`), la vendeuse retourne au comptoir et
+  le magasin ouvre (`IslandVisit.CardShopOpen`). Une partie qui a déjà des cartes garde sa boutique ouverte et saute cette suite.
+- Dessins `Editor/RunawayArt` (`Art/Animaux/Fuite/`), et `Editor/CardDuelArt` (`Art/UI/Cartes/Defi/`), pose par `Editor/PetHuntSetup` et `Editor/CardDuelSetup` ; menu **Prototype → Installer la visite de l'île**.

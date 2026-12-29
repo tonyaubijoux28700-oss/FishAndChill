@@ -41,20 +41,33 @@ namespace FishAndChill.UI
             if (!IslandVisit.Started) return;
             int found = IslandVisit.FoundCount, all = IslandVisit.Fugitives.Length;
             bool back = IslandVisit.PetShopOpen;
-            PetShopBuilding shop = back || found < all ? null : Object.FindAnyObjectByType<PetShopBuilding>();
+            bool given = IslandVisit.CardGiven, returned = IslandVisit.CardReturned, open = IslandVisit.CardShopOpen;
+            InteriorBuilding shop = back && open || found < all && !back ? null
+                : given && back ? (InteriorBuilding)Object.FindAnyObjectByType<CardShopBuilding>() : Object.FindAnyObjectByType<PetShopBuilding>();
+            Sprite seller = given && CardSeller.Instance != null ? CardSeller.Instance.Portrait : PetSeller.Instance != null ? PetSeller.Instance.Portrait : null;
             var quest = new QuestEntry
             {
                 Title = IslandVisit.Title,
                 Where = "Île de Mahana",
-                Picture = PetSeller.Instance != null ? PetSeller.Instance.Portrait : null,
-                Done = back,
-                Note = back ? "Les trois fugitifs sont rentrés, et l'animalerie a rouvert."
+                Picture = seller,
+                Done = back && open,
+                Note = back && open ? "Les fugitifs sont rentrés, l'animalerie et la boutique de cartes sont ouvertes."
+                    : returned ? "La vendeuse de cartes t'attend à sa table de jeu : trois bonnes réponses de suite, et la carte est à toi."
+                    : given && back ? "La poule avait volé une carte. La boutique de cartes est tout en haut de l'île."
+                    : back ? "La vendeuse de l'animalerie a quelque chose à te donner."
                     : found >= all ? "La vendeuse les attend devant l'animalerie."
                     : IslandVisit.HintsLeft(),
                 Place = shop != null ? shop.OutsideDoor : (Vector2?)null,
             };
             quest.Counted("Retrouver les trois fugitifs", found, all, back || found >= all)
                 .Step("Les ramener devant l'animalerie", back, found >= all);
+            if (back && !given && !open) quest.Step("Repasser devant l'animalerie", false, true);
+            if (given || !open)
+            {
+                quest.Step("Rapporter la carte perdue", returned || open, given && back)
+                    .Step("Gagner le défi de la vendeuse", open, returned);
+            }
+
             list.Add(quest);
         }
 

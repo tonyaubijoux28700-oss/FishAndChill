@@ -7679,6 +7679,9 @@ GameObject:
   - component: {fileID: 332295308}
   - component: {fileID: 332295307}
   - component: {fileID: 332295306}
+  - component: {fileID: 332295311}
+  - component: {fileID: 332295310}
+  - component: {fileID: 332295309}
   m_Layer: 0
   m_Name: Partie
   m_TagString: Untagged
@@ -8820,6 +8823,7 @@ MonoBehaviour:
   _dialogue: {fileID: 332295283}
   _hunt: {fileID: 332295308}
   _choice: {fileID: 332295306}
+  _gift: {fileID: 332295309}
   _sprites:
   - {fileID: 21300000, guid: 60224c472d96687439df5efbca51524c, type: 3}
   - {fileID: 21300000, guid: 4aa5962c3831c214b9a333a50740566c, type: 3}
@@ -8868,6 +8872,68 @@ MonoBehaviour:
   _rockMaxX: -11.5
   _rock: {fileID: 21300000, guid: e8f27f5be9614d44981670e215c488f7, type: 3}
   _heart: {fileID: 21300000, guid: 612ca63b3bbf51347ae3fc5f8c8413ff, type: 3}
+  _card: {fileID: 21300000, guid: f44a432a15f925e41b9ceb80009867f3, type: 3}
+--- !u!114 &332295309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddd5c79e41a808145a3c3db99cd5d88d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.UI.CardGift
+  _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
+  _progress: {fileID: 332295271}
+--- !u!114 &332295310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c6ef827ef5cf6042bf52a21530d069f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.UI.CardDuelMenu
+  _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
+  _starOn: {fileID: 21300000, guid: 38b88f0fd1fa0844b8865bdb79343ec3, type: 3}
+  _starOff: {fileID: 21300000, guid: a8b82b0b593c23546b3b0b90a3777556, type: 3}
+  _portrait: {fileID: 21300000, guid: 9ee3f731b578568478c65d3eb535b43e, type: 3}
+--- !u!114 &332295311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde0c09150527f14d8a7fa4e0eda1aea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.Story.CardSeller
+  _player: {fileID: 1141459283}
+  _progress: {fileID: 332295271}
+  _shop: {fileID: 398687480}
+  _dialogue: {fileID: 332295283}
+  _hunt: {fileID: 332295308}
+  _duel: {fileID: 332295310}
+  _gift: {fileID: 332295309}
+  _boosters: {fileID: 332295293}
+  _atCounter: {fileID: 1436081429}
+  _sprites:
+  - {fileID: 21300000, guid: 9ee3f731b578568478c65d3eb535b43e, type: 3}
+  - {fileID: 21300000, guid: d2d78d10b1cd52944ba3f6485b0eb7a5, type: 3}
+  - {fileID: 21300000, guid: 182ec0bda6471a643a865a26fd95d335, type: 3}
+  - {fileID: 21300000, guid: 75b0e99807e55834da8cdce967005a26, type: 3}
+  - {fileID: 21300000, guid: fa45f216d697e86408e0867591789611, type: 3}
+  - {fileID: 21300000, guid: 399fc8558d24817449d973bde6843c10, type: 3}
+  - {fileID: 21300000, guid: f13c5bfdebc29ed4ba7ac687dbcbc83c, type: 3}
+  - {fileID: 21300000, guid: 645c7e83dce2063419e54005dd7d6633, type: 3}
+  - {fileID: 21300000, guid: d13b257a912c6594d80ec3a6af202604, type: 3}
 --- !u!1 &334646267
 GameObject:
   m_ObjectHideFlags: 0

@@ -3436,7 +3436,7 @@ namespace FishAndChill.Editor
             Sprite exterior = PixelArt.Save($"{folder}/Magasin_Cartes.png", CardShopArt.Exterior(), ppu, CardShopArt.ExteriorPivot);
             Sprite interior = PixelArt.Save($"{folder}/Magasin_Cartes_Interieur.png", CardShopArt.Interior(), ppu, Vector2.zero);
             Sprite counter = PixelArt.Save($"{folder}/Magasin_Cartes_Comptoir.png", CardShopArt.Counter(), ppu, CardShopArt.CounterPivot);
-            Sprite keeper = PixelArt.Save("Assets/_Project/Art/Characters/Vendeuse_Cartes.png", CharacterArt.CardKeeper(), TileArt.Size, CharacterArt.Pivot);
+            Sprite keeper = PixelArt.Save("Assets/_Project/Art/Characters/Vendeuse_Cartes.png", CardDuelSetup.Seller(0), TileArt.Size, CharacterArt.Pivot);
 
             GameObject go = EnsureObject("Magasin de cartes", null);
             go.transform.position = position;

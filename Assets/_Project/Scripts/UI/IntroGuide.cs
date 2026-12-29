@@ -134,7 +134,7 @@ namespace FishAndChill.UI
             if (Time.unscaledTime >= _nextDoors)
             {
                 _nextDoors = Time.unscaledTime + 0.25f;
-                foreach ((InteriorBuilding building, SpriteRenderer padlock) in _doors) padlock.enabled = (running || (IntroQuest.KeyGiven && building is PetShopBuilding)) && building.ClosedReason != null;
+                foreach ((InteriorBuilding building, SpriteRenderer padlock) in _doors) padlock.enabled = (running || (IntroQuest.KeyGiven && (building is PetShopBuilding || building is CardShopBuilding))) && building.ClosedReason != null;
                 // Partie commencée avant que la boutique soit fermée : les trois espèces sont déjà rendues.
                 if (running && _progress.Aquarium.SpeciesCount >= IntroQuest.Species) IntroQuest.MarkShopOpen();
             }

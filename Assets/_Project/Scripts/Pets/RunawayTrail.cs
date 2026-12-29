@@ -20,6 +20,7 @@ namespace FishAndChill.Pets
             public SpriteRenderer Renderer;
             public Vector2 Facing;
             public float Time;
+            public SpriteRenderer Carried;
         }
 
         private readonly List<Walker> _walkers = new List<Walker>();
@@ -39,6 +40,40 @@ namespace FishAndChill.Pets
             if (walker == null) return;
             Object.Destroy(walker.Renderer.gameObject);
             _walkers.Remove(walker);
+        }
+
+        /// <summary>Où se trouve cet animal ; null s'il n'est pas dans la file.</summary>
+        public Vector2? At(PetDefinition pet)
+        {
+            Walker walker = _walkers.Find(w => w.Pet == pet);
+            return walker != null ? (Vector2)walker.Renderer.transform.position : (Vector2?)null;
+        }
+
+        /// <summary>L'animal porte ceci dans le bec (null : plus rien).</summary>
+        public void Carry(PetDefinition pet, Sprite sprite)
+        {
+            Walker walker = _walkers.Find(w => w.Pet == pet);
+            if (walker == null) return;
+            if (walker.Carried == null)
+            {
+                if (sprite == null) return;
+                var go = new GameObject("Dans le bec");
+                go.transform.SetParent(walker.Renderer.transform, false);
+                walker.Carried = go.AddComponent<SpriteRenderer>();
+                walker.Carried.sortingOrder = 11;   // devant lui
+                Hold(walker);
+            }
+
+            walker.Carried.sprite = sprite;
+        }
+
+        private static void Hold(Walker walker)
+        {
+            Vector2 facing = walker.Facing;
+            bool side = Mathf.Abs(facing.x) >= Mathf.Abs(facing.y) && facing.x != 0f;
+            walker.Carried.enabled = side || facing.y <= 0f;
+            walker.Carried.transform.localPosition = side ? new Vector3(facing.x < 0f ? -0.53f : 0.53f, 0.6f) : new Vector3(0f, 0.42f);
+            walker.Carried.transform.localRotation = Quaternion.Euler(0f, 0f, side ? (facing.x < 0f ? 14f : -14f) : 0f);
         }
 
         public void Clear()
@@ -92,6 +127,7 @@ namespace FishAndChill.Pets
 
                 walker.Renderer.transform.position = at;
                 Draw(walker.Pet, walker.Renderer, walker.Facing, walker.Time);
+                if (walker.Carried != null) Hold(walker);
             }
         }
 
