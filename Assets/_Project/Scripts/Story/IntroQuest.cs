@@ -63,7 +63,7 @@ namespace FishAndChill.Story
 
         /// <summary>
         /// Étape 8 : le phare. Le conservateur conseille d'y monter la nuit pour voir les baleines (<see cref="LighthouseAsked"/>) ;
-        /// dans la longue-vue passe une ombre immense (<see cref="LegendSeen"/>), et le conservateur raconte la légende de Tuna
+        /// dans la longue-vue Tuna surgit et dévore une baleine (<see cref="LegendSeen"/>), et le conservateur raconte la légende de Tuna
         /// (<see cref="LegendTold"/>).
         /// </summary>
         private const string LighthouseFlag = "quete-introduction:phare";
@@ -77,7 +77,7 @@ namespace FishAndChill.Story
         public static void MarkLegendSeen() => VillagerMemory.MarkMet(LegendSeenFlag);
         public static void MarkLegendTold() => VillagerMemory.MarkMet(LegendToldFlag);
 
-        /// <summary>L'ombre de la légende doit passer dans la longue-vue (de nuit seulement).</summary>
+        /// <summary>Tuna doit surgir devant la longue-vue (de nuit seulement).</summary>
         public static bool ShadowDue => Active && LighthouseAsked && !LegendSeen;
 
         /// <summary>

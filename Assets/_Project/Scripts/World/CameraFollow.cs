@@ -22,13 +22,16 @@ namespace FishAndChill.World
         private Rect? _boundsOverride;
 
         private float _usualSize;
+        private bool _open;
 
         /// <summary>
         /// Limites temporaires (ex. l'intérieur d'un bâtiment) ; null pour revenir à la carte. <paramref name="size"/> : demi-hauteur
-        /// vue dans cette salle, pour une salle plus grande que les autres (0 : la taille habituelle).
+        /// vue dans cette salle, pour une salle plus grande que les autres (0 : la taille habituelle). <paramref name="open"/> : lieu en
+        /// plein air (le haut du phare), dont le décor continue au-delà des limites : pas de cache autour.
         /// </summary>
-        public void SetBoundsOverride(Rect? bounds, float size = 0f)
+        public void SetBoundsOverride(Rect? bounds, float size = 0f, bool open = false)
         {
+            _open = open;
             _boundsOverride = bounds;
             _focus = null;
             if (_beforeFocus > 0f && _camera != null) _camera.orthographicSize = _beforeFocus;
@@ -142,7 +145,7 @@ namespace FishAndChill.World
 
         private void UpdateMask()
         {
-            bool shown = _boundsOverride.HasValue && _camera != null;
+            bool shown = _boundsOverride.HasValue && !_open && _camera != null;
             if (_mask == null)
             {
                 if (!shown) return;

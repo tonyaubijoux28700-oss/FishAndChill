@@ -163,14 +163,14 @@ namespace FishAndChill.World
         };
 
         /// <summary>
-        /// La fin de l'introduction : envoyé par le conservateur après l'ombre du phare, le joueur raconte ; la scientifique
+        /// La fin de l'introduction : envoyé par le conservateur après l'attaque vue du phare, le joueur raconte ; la scientifique
         /// lui confie la première légende (Tuna, « Idole de corail »). L'Introduction est alors terminée.
         /// </summary>
         private static readonly string[] IntroLines =
         {
             "Oh ! Un visiteur ! Bienvenue au laboratoire de Mahana. Je suis le Dr Hina Teva, biologiste marine.",
-            "(Tu lui racontes l'ombre immense aperçue du phare, et la légende du conservateur.)",
-            "Une ombre qui ondule, avec une crête dentelée... sous la passe ? Attends, ne bouge pas.",
+            "(Tu lui racontes la baleine dévorée au large du phare, et la légende du conservateur.)",
+            "Un corps de murène, des éclairs sur la peau... et il a avalé une baleine ? Attends, ne bouge pas.",
             "Regarde ce relevé : depuis des semaines, mes sondes enregistrent quelque chose d'énorme sous le lagon. Je croyais à une panne.",
             "Alors c'est vrai. Tuna, le gardien du lagon... Une anguille électrique géante, réveillée à moitié. Voilà ce qui grille mes sondes !",
             "J'étudie les poissons de légende : chacun garde un artefact ancien, brisé et dispersé au fond de ses eaux. Celui de Tuna, c'est l'Idole de corail.",

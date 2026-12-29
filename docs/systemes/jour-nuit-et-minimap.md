@@ -27,7 +27,7 @@
   Dessins `Editor/FireflyLanternArt`, posés par `Editor/LanternSetup` (menu **Installer la lanterne à lucioles**). Quête secondaire
   `QuestCatalog.AddLantern`, 5e outil du mur.
 - **L'heure suit l'introduction** (`Story/IntroHours`, testé) : chaque étape se joue de jour (10 h à 16 h 24) ou de nuit (21 h à 4 h 24 :
-  mérou paon, ombre au phare). L'heure avance puis s'arrête au bout de la plage (`DayNightCycle.HoldAt`) ; quand l'étape change de moitié
+  mérou paon, attaque vue du phare). L'heure avance puis s'arrête au bout de la plage (`DayNightCycle.HoldAt`) ; quand l'étape change de moitié
   du jour, `UI/IntroGuide` fait filer le soleil en 2,8 s (« La nuit tombe... », « Un nouveau jour se lève »), dialogue fermé et ligne
   rangée. Beau temps imposé jusqu'à la clé de la maison, puis l'heure et la météo redeviennent libres.
 - **Espèces de jour / de nuit** : `FishSpecies.ActiveTime` (`Always`, `Day` 6 h-20 h, `Night` 19 h-7 h), réglé dans la colonne Heure de la table des espèces d'après le vrai comportement (perroquet, chirurgien, sergent-major, brochet, perche le

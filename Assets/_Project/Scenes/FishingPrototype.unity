@@ -8338,63 +8338,9 @@ MonoBehaviour:
   _player: {fileID: 1141459283}
   _cycle: {fileID: 332295281}
   _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
-  _panoramas:
-  - {fileID: 21300000, guid: 5f2e054c6446e7b45b8a5751c25e704c, type: 3}
-  - {fileID: 21300000, guid: 8f8347defb0f3a840a1b764ca81ae95a, type: 3}
-  - {fileID: 21300000, guid: acbbaf76a546e1b4a8ec9ea863f26b6c, type: 3}
-  - {fileID: 21300000, guid: e5af1f814df66cc449cdc0d7c75fb382, type: 3}
-  - {fileID: 21300000, guid: ac19b6be6cc682542b08f19e05250bad, type: 3}
-  - {fileID: 21300000, guid: a96596284aca0ac4b8b6edc48166ba0e, type: 3}
-  - {fileID: 21300000, guid: 637e1f5661e71a948bf75e4e90d662aa, type: 3}
-  - {fileID: 21300000, guid: 0879fee5d63140d429b3dd467b653c65, type: 3}
-  - {fileID: 21300000, guid: 79c21457a45c5cf44893b461973cf8e3, type: 3}
-  - {fileID: 21300000, guid: 6b98713b02b6b94409b0aac4c5d3cfc8, type: 3}
-  - {fileID: 21300000, guid: 6bf3b850668939c428fbb6495ea2ee16, type: 3}
-  - {fileID: 21300000, guid: 0c95315ee9cf9e2428860e889676339a, type: 3}
-  _scopeSeas:
-  - {fileID: 21300000, guid: ae97aa1a10d926e4ea55001009ef2b6d, type: 3}
-  - {fileID: 21300000, guid: cc51f09e7916f614fbb357612588e804, type: 3}
-  - {fileID: 21300000, guid: 0b5a1fbad39e3024fb47029d125b25e6, type: 3}
-  - {fileID: 21300000, guid: 1e14331f91a59c2479fd2701fd96b8af, type: 3}
-  - {fileID: 21300000, guid: bdb73c60348af9d4788deeafd8014a77, type: 3}
-  - {fileID: 21300000, guid: c956225ccd4206d4e8eb922413e0aae8, type: 3}
-  - {fileID: 21300000, guid: a77ed28d85828c64a8d5e1f8d7f5c05f, type: 3}
-  - {fileID: 21300000, guid: ceea0660dc52fd64d80e90ed308c099b, type: 3}
-  - {fileID: 21300000, guid: f33226fadd1572140847548ac3750aef, type: 3}
-  - {fileID: 21300000, guid: 7963cba6af338924198405c6449d3e1c, type: 3}
-  - {fileID: 21300000, guid: 152b1f55079f3e546a1b5e779e5e31db, type: 3}
-  - {fileID: 21300000, guid: b5a1b984e96ea524d9eb767d35e19f8f, type: 3}
+  _seaShader: {fileID: 4800000, guid: 436b41903c6e45f4db9aa792ecba69b6, type: 3}
   _gallery: {fileID: 21300000, guid: 3c460bcb6e811d344844ad69160d5467, type: 3}
-  _scopeMask: {fileID: 21300000, guid: 75f4232f3dfca544095a474e19ba1f27, type: 3}
-  _whaleNear:
-  - {fileID: 21300000, guid: 94284eed8aae59e469b07830f73c5c61, type: 3}
-  - {fileID: 21300000, guid: 0fb4dbeb4620e124fa332e1b6cbb9c19, type: 3}
-  - {fileID: 21300000, guid: 631a4c44c9c992545a02f09767d9ee52, type: 3}
-  - {fileID: 21300000, guid: 604d9ce8b999b9d4a8d872d6d6302433, type: 3}
-  - {fileID: 21300000, guid: 16ba09478816fb14aad3faaf79f4dcdd, type: 3}
-  - {fileID: 21300000, guid: f9c8d6537e993834590313d80a19cd22, type: 3}
-  - {fileID: 21300000, guid: bb3e4d5e91a12ce40925e5a3a90481c1, type: 3}
-  - {fileID: 21300000, guid: aca8d63600112d94cbf573ec9f3dbf2b, type: 3}
-  - {fileID: 21300000, guid: 2d9dd5be3ff3497478f7dedbc515058a, type: 3}
-  - {fileID: 21300000, guid: f0b1e297af7699042847a539487c527a, type: 3}
-  - {fileID: 21300000, guid: 503662f37b7335c43b35a2950468ff0d, type: 3}
-  - {fileID: 21300000, guid: aff5096b4223bbb48811ac6ab5cc1818, type: 3}
-  - {fileID: 21300000, guid: ddc1e94698fe92241886cbd8127d3c3a, type: 3}
-  - {fileID: 21300000, guid: 812e9d12299bfae48afd6d16a57103c8, type: 3}
-  - {fileID: 21300000, guid: b9932558b007fde4c90414e215af8e8c, type: 3}
-  - {fileID: 21300000, guid: a45ae108eca35a949b82c8fda0ca3ea9, type: 3}
-  - {fileID: 21300000, guid: 4eac95c8898feb5409bf3e2875afdfe9, type: 3}
-  - {fileID: 21300000, guid: 022d10ee20ccc12458afd317c447d9f2, type: 3}
-  - {fileID: 21300000, guid: 5b059738a927a0e4798e63e35f59ac04, type: 3}
-  - {fileID: 21300000, guid: dcb25d30748752c44b62b1b493c324ff, type: 3}
-  - {fileID: 21300000, guid: 2df9884ae3ed3f8488ae6e70f48c45cb, type: 3}
-  - {fileID: 21300000, guid: 921d2251725cc934196e3b733f27ad4f, type: 3}
-  - {fileID: 21300000, guid: d5b4f7950016b214f8efe9eca3536215, type: 3}
-  - {fileID: 21300000, guid: 8df15ec0b68154845b0f23e4374ae3a3, type: 3}
-  - {fileID: 21300000, guid: a1daf49c40826cd4798158bcfabf9141, type: 3}
-  - {fileID: 21300000, guid: f988f4d09a3e54642aba9f34afa7306d, type: 3}
-  - {fileID: 21300000, guid: baee2361b2fa42c48b6a79116de63f2a, type: 3}
-  - {fileID: 21300000, guid: f45e7fa8713718e4193fb79b84647268, type: 3}
+  _scopeMask: {fileID: 21300000, guid: 1e5f12bb77f4d0445a170e219176ca3c, type: 3}
   _whaleFar:
   - {fileID: 21300000, guid: cf0b1f856d37df34898a5eea4866307a, type: 3}
   - {fileID: 21300000, guid: 0747484513518314485866ff9c72f80d, type: 3}
@@ -8424,6 +8370,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 7ad9dbeeff176a242a4465efd76e10a0, type: 3}
   - {fileID: 21300000, guid: c2c876e50a730e347b87709f94636766, type: 3}
   - {fileID: 21300000, guid: 936e12f8943ea9444a2f0d4446a57ead, type: 3}
+  _closeUps:
+  - {fileID: 2800000, guid: 0353bfbfdb1d47443bd651072405aa71, type: 3}
+  - {fileID: 2800000, guid: 6249234f52cd0d8439e90eeec307581a, type: 3}
+  - {fileID: 2800000, guid: 52f7f1048662b6948804f1215cd5fa22, type: 3}
+  - {fileID: 2800000, guid: 7efe09a35cae5d84eac23aad619d9be1, type: 3}
+  - {fileID: 2800000, guid: 743ddf7c4e961f44ebe96f1f1fe746e8, type: 3}
+  - {fileID: 2800000, guid: f182a9adc36d3184c90743c8ffb361fb, type: 3}
   _gull:
   - {fileID: 21300000, guid: 4f31ca5e5d9d8fb42ba542f549629f01, type: 3}
   - {fileID: 21300000, guid: 0e695da97cbbff44bba099df9f5d99d5, type: 3}
@@ -8434,16 +8387,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 372cfe84131b7e346bc46f4329f4c834, type: 3}
   _wind: {fileID: 21300000, guid: d9758681ca48c72418c7f0b852212f72, type: 3}
   _rainDrop: {fileID: 21300000, guid: 6fc1d47cf1358d34d8375788c9270dd7, type: 3}
-  _legendNear:
-  - {fileID: 21300000, guid: f87d4d26df2b36944ab18a4ff2aa902c, type: 3}
-  - {fileID: 21300000, guid: 7f3140e716ff63a4bb76da828a2bdc55, type: 3}
-  - {fileID: 21300000, guid: 33f35527598be4245b62e6d8f1485295, type: 3}
-  - {fileID: 21300000, guid: 39feb64db0e9c7044b757a15fa5b3a33, type: 3}
-  _legendFar:
-  - {fileID: 21300000, guid: ff9d044eee8234f48b944e220926c31f, type: 3}
-  - {fileID: 21300000, guid: 7c8dbe37f1e21584da355ac715888f84, type: 3}
-  - {fileID: 21300000, guid: da0ea0d912fb322409d7d5eacad51dd9, type: 3}
-  - {fileID: 21300000, guid: 03ef2ab6a0478c74a8b4772975496cc1, type: 3}
   _weather: {fileID: 982003546}
 --- !u!114 &332295290
 MonoBehaviour:

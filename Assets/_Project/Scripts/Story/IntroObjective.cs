@@ -82,7 +82,7 @@ namespace FishAndChill.Story
             if (!IntroQuest.RodBought(progress)) return Purchase(11, "Achète la « Canne légère »", IntroQuest.RodPrice(progress), progress);
             if (!IntroQuest.RodTried) return new IntroObjective(12, Goal.Water, "Pêche un poisson nerveux", "Prends ta canne légère : elle le calme");
             if (!IntroQuest.LighthouseAsked) return new IntroObjective(13, Goal.Curator, "Retourne voir le conservateur", AtAquarium);
-            if (!IntroQuest.LegendSeen) return new IntroObjective(14, Goal.Lighthouse, "Monte en haut du phare", "Regarde la mer dans la longue-vue");
+            if (!IntroQuest.LegendSeen) return new IntroObjective(14, Goal.Lighthouse, "Monte en haut du phare", "Observe les baleines à la longue-vue");
             return !IntroQuest.LegendTold
                 ? new IntroObjective(15, Goal.Curator, "Raconte ce que tu as vu", "Le conservateur t'attend à l'aquarium")
                 : new IntroObjective(15, Goal.Lab, "Va au laboratoire", "La Dr Hina Teva étudie les légendes");

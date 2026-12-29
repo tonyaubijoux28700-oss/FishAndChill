@@ -21,7 +21,7 @@ namespace FishAndChill.Story
             return true;
         }
 
-        /// <summary>L'étape en cours se joue-t-elle de nuit ? Le mérou paon, et l'ombre au phare jusqu'à ce qu'on l'ait racontée.</summary>
+        /// <summary>L'étape en cours se joue-t-elle de nuit ? Le mérou paon, et l'attaque vue du phare jusqu'à ce qu'on l'ait racontée.</summary>
         public static bool IsNightStep(bool nightFishAsked, bool grannyAsked, bool lighthouseAsked, bool legendTold) =>
             (nightFishAsked && !grannyAsked) || (lighthouseAsked && !legendTold);
 

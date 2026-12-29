@@ -157,7 +157,7 @@ namespace FishAndChill.World
             _player.Teleport(InsideSpot, Vector2.up);
             if (_camera != null)
             {
-                _camera.SetBoundsOverride(CameraRect);
+                _camera.SetBoundsOverride(CameraRect, 0f, Outdoors);
                 _camera.SnapToTarget();
                 Camera cam = _camera.GetComponent<Camera>();
                 _outsideBackground = cam.backgroundColor;

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using FishAndChill.Player;
+using FishAndChill.Sound;
 using FishAndChill.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,11 +11,12 @@ namespace FishAndChill.UI
 {
     /// <summary>
     /// L'observation en mer du haut du phare. Sur la galerie (<see cref="LighthouseTop"/>), devant la longue-vue, E met
-    /// l'œil à la lunette : la mer grossie quatre fois dans un cercle de laiton. Espace (clic, A) relève la tête pour voir
+    /// l'œil à la lunette : la mer grossie quatre fois dans un anneau de laiton. Espace (clic, A) relève la tête pour voir
     /// tout le large (balustrade au premier plan), Gauche / Droite balaient l'horizon, Échap (B) fait reculer.
-    /// La mer bouge (vagues qui glissent), des mouettes passent, le vent souffle par rafales, et au large passent des
-    /// troupeaux de baleines à bosse (<see cref="WhaleHerd"/>) : pur spectacle, sans effet sur la pêche.
-    /// Dessins : <c>Editor/LookoutArt</c>, affichés à 4 pixels d'écran par pixel.
+    /// Ciel et mer sont calculés par le shader « Mer du phare » ; dans la lunette, <see cref="SpyglassPainter"/> peint baleines
+    /// et gerbes en arrière-plan. Des mouettes passent, le vent souffle par rafales, des troupeaux de baleines à bosse
+    /// (<see cref="WhaleHerd"/>) traversent le large ; une nuit de l'introduction, Tuna surgit et en dévore une (<see cref="TunaStrike"/>).
+    /// Dessins : <c>Editor/LookoutArt</c>.
     /// </summary>
     public sealed class LighthouseLookout : MonoBehaviour
     {
@@ -21,29 +24,31 @@ namespace FishAndChill.UI
         private const float ViewWidth = 480f;
         private const float ViewHeight = 270f;
         private const float PanoramaWidth = 960f;
-        private const float Horizon = 150f;
-        private const float ScopeHorizon = 228f;
+        private const float Horizon = 120f;
+        /// <summary>La vue calculée, deux fois plus fine que les dessins ; ligne d'horizon de la lunette et du large (depuis le haut).</summary>
+        private const int SeaWidth = 960, SeaHeight = 540;
+        private const float ScopeHorizon = 212f, WideHorizon = 300f;
+        private const float PaintTime = 0.05f;
         private const float PanSpeed = 110f;
-        private const int SeaFrames = 4;
-        private const float SeaFrameTime = 0.28f;
+
+        /// <summary>Lune ou soleil par lumière : place dans la vue et rayon.</summary>
+        private static readonly Vector3[] ScopeDiscs = { new Vector3(330f, 70f, 30f), new Vector3(470f, 196f, 58f), new Vector3(452f, 128f, 62f) };
+        private static readonly Vector3[] WideDiscs = { new Vector3(700f, 70f, 16f), new Vector3(520f, 282f, 26f), new Vector3(330f, 96f, 20f) };
 
         [SerializeField] private PlayerMovement _player;
         [SerializeField] private DayNightCycle _cycle;
         [SerializeField] private UiSkin _skin;
 
         [Header("Dessins")]
-        [SerializeField, Tooltip("Le large vu de la galerie : 4 images par lumière (jour, soir, nuit), 960×270.")] private Sprite[] _panoramas = new Sprite[12];
-        [SerializeField, Tooltip("La mer dans la longue-vue : 4 images par lumière (jour, soir, nuit), 480×270.")] private Sprite[] _scopeSeas = new Sprite[12];
+        [SerializeField, Tooltip("Shader « Mer du phare ».")] private Shader _seaShader;
         [SerializeField, Tooltip("Balustrade et longue-vue au premier plan (480×270).")] private Sprite _gallery;
-        [SerializeField, Tooltip("Cercle de la longue-vue (480×270).")] private Sprite _scopeMask;
-        [SerializeField, Tooltip("Baleine de près, toutes les images (ordre de WhaleHerd.IndexOf), pied au milieu en bas.")] private Sprite[] _whaleNear = new Sprite[0];
-        [SerializeField, Tooltip("Les mêmes, réduites quatre fois (vues du large).")] private Sprite[] _whaleFar = new Sprite[0];
+        [SerializeField, Tooltip("Cadre de la longue-vue (960×540).")] private Sprite _scopeMask;
+        [SerializeField, Tooltip("Baleine au large, toutes les images (ordre de WhaleHerd.IndexOf), pied au milieu en bas.")] private Sprite[] _whaleFar = new Sprite[0];
+        [SerializeField, Tooltip("Dessins lisibles pour la lunette : baleine, queue, puis les 4 couches de Tuna.")] private Texture2D[] _closeUps = new Texture2D[6];
         [SerializeField, Tooltip("Mouette en vol, 3 images (vue de loin).")] private Sprite[] _gull = new Sprite[3];
         [SerializeField, Tooltip("Mouette en vol, 3 images (vue à la longue-vue).")] private Sprite[] _gullBig = new Sprite[3];
         [SerializeField, Tooltip("Trait de vent (48×5).")] private Sprite _wind;
         [SerializeField, Tooltip("Goutte de pluie en biais (3×10).")] private Sprite _rainDrop;
-        [SerializeField, Tooltip("L'ombre de la légende (Tuna) qui ondule sous la surface, 4 images, pied au milieu en bas.")] private Sprite[] _legendNear = new Sprite[0];
-        [SerializeField, Tooltip("La même, réduite quatre fois (vue du large).")] private Sprite[] _legendFar = new Sprite[0];
         [SerializeField] private WeatherSystem _weather;
 
         private sealed class Flyer
@@ -58,14 +63,20 @@ namespace FishAndChill.UI
 
         private GameObject _window;
         private RectTransform _panorama;
-        private Image _panoramaImage;
+        private RawImage _seaImage;
+        private Material _seaMaterial;
+        private RenderTexture _seaTexture;
         private GameObject _scope;
-        private Image _scopeSeaImage;
-        private Image _scopeSeaTwin;
-        private RectTransform _scopeSea;
+        private RawImage _creatures;
+        private Texture2D _creatureTexture;
+        private SpyglassPainter _painter;
+        private Task _painting;
+        private float _paintDelay;
+        private bool _forgetWater;
+        private readonly List<WhalePose> _poses = new List<WhalePose>();
+        private RectTransform _view;
         private Text _prompt;
         private readonly List<Image> _farImages = new List<Image>();
-        private readonly List<Image> _nearImages = new List<Image>();
         private readonly List<WhaleSight> _sights = new List<WhaleSight>();
         private readonly List<Flyer> _farGulls = new List<Flyer>();
         private readonly List<Flyer> _nearGulls = new List<Flyer>();
@@ -87,11 +98,11 @@ namespace FishAndChill.UI
         private float _seaClock;
         private float _nextGull;
         private float _nextGust;
-        private Image _shadowFar;
-        private Image _shadowNear;
         private Text _thought;
-        private float _shadowClock = -1f;
-        private float _shadowX;
+        private Image _thoughtPlate;
+        private float _strike = float.NaN;
+        private float _strikePan;
+        private SoundDirector _sound;
         private float _thoughtTimer;
 
         public bool IsOpen => _window != null && _window.activeSelf;
@@ -100,6 +111,7 @@ namespace FishAndChill.UI
         {
             if (_cycle == null) _cycle = FindAnyObjectByType<DayNightCycle>();
             if (_weather == null) _weather = FindAnyObjectByType<WeatherSystem>();
+            _sound = FindAnyObjectByType<SoundDirector>();
             _herdSeed = System.Environment.TickCount;
             BuildUi();
         }
@@ -127,7 +139,6 @@ namespace FishAndChill.UI
             _light = LightOf(_cycle != null ? _cycle.Hour : 12f);
             Color tint = _light == 2 ? new Color(0.55f, 0.62f, 0.85f) : _light == 1 ? new Color(1f, 0.86f, 0.82f) : Color.white;
             foreach (Image image in _farImages) image.color = tint;
-            foreach (Image image in _nearImages) image.color = tint;
 
             _pan = (PanoramaWidth - ViewWidth) * 0.5f;
             SetScoped(true);
@@ -135,10 +146,15 @@ namespace FishAndChill.UI
             if (_herd == null) _nextHerd = 2f + Random.value * 4f;
             _nextGull = 3f + Random.value * 5f;
             _nextGust = 4f + Random.value * 6f;
-            // Étape du phare de l'introduction : la nuit, une ombre immense passe au large, une seule fois.
-            _shadowClock = _light == 2 && Story.IntroQuest.ShadowDue ? -(3f + Random.value * 2f) : float.NaN;
+            // Étape du phare de l'introduction : la nuit, Tuna vient dévorer une baleine, une seule fois.
+            _strike = _light == 2 && Story.IntroQuest.ShadowDue ? 0f : float.NaN;
+            _strikePan = _pan;
+            if (!float.IsNaN(_strike)) _herd = null;
+            _seaClock = 0f;
+            _paintDelay = PaintTime;
+            _forgetWater = true;
             _thoughtTimer = 0f;
-            _thought.gameObject.SetActive(false);
+            _thoughtPlate.gameObject.SetActive(false);
             _window.SetActive(true);
             _player.Locked = true;
             ShowSea();
@@ -148,6 +164,7 @@ namespace FishAndChill.UI
         public void Close()
         {
             _window.SetActive(false);
+            _view.anchoredPosition = Vector2.zero;
             if (_player != null) _player.Locked = false;
         }
 
@@ -163,6 +180,8 @@ namespace FishAndChill.UI
         {
             _scoped = scoped;
             _scope.SetActive(scoped);
+            _panorama.gameObject.SetActive(!scoped);
+            _galleryImage.enabled = !scoped;
             // La pluie tombe devant ce qu'on regarde : dans la lunette (sous la bague), ou devant la balustrade.
             if (scoped)
             {
@@ -187,7 +206,8 @@ namespace FishAndChill.UI
                 return;
             }
 
-            if (!justOpened && ((k != null && k.spaceKey.wasPressedThisFrame) || (g != null && g.buttonSouth.wasPressedThisFrame)
+            bool held = _strike >= TunaStrike.HoldFrom && _strike < TunaStrike.HoldTo;   // le regard reste fixé sur l'attaque
+            if (!justOpened && !held && ((k != null && k.spaceKey.wasPressedThisFrame) || (g != null && g.buttonSouth.wasPressedThisFrame)
                 || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)))
             {
                 SetScoped(!_scoped);
@@ -203,34 +223,56 @@ namespace FishAndChill.UI
             if (g != null) move += g.leftStick.ReadValue().x;
             move = Mathf.Clamp(move, -1f, 1f);
             float dt = Time.deltaTime;
-            _pan = Mathf.Clamp(_pan + move * PanSpeed * (_scoped ? 0.25f : 1f) * dt, 0f, PanoramaWidth - ViewWidth);
+            if (held)
+            {
+                if (!_scoped) SetScoped(true);
+                _pan = Mathf.MoveTowards(Mathf.Lerp(_pan, _strikePan, 1f - Mathf.Exp(-3f * dt)), _strikePan, 4f * dt);
+            }
+            else _pan = Mathf.Clamp(_pan + move * PanSpeed * (_scoped ? 0.25f : 1f) * dt, 0f, PanoramaWidth - ViewWidth);
+
             _panorama.anchoredPosition = new Vector2(-_pan * Scale, 0f);
 
             _seaClock += dt;
+            UpdateStrike(dt);
             ShowSea();
             UpdateHerd(dt);
+            PaintCreatures(dt);
             UpdateGulls(dt);
             UpdateWind(dt);
             UpdateWeather(dt);
-            UpdateShadow(dt);
         }
 
-        /// <summary>La mer qui bouge : images en boucle, et la mer de la lunette qui suit le regard en défilant.</summary>
+        /// <summary>Décalage du regard dans le paysage calculé (8 points par pixel du large dans la lunette, 2 à l'oeil nu).</summary>
+        private float Shift => (_pan - (PanoramaWidth - ViewWidth) * 0.5f) * (_scoped ? 8f : 2f);
+
+        /// <summary>Le ciel et la mer, calculés par le shader dans une petite image affichée en gros pixels.</summary>
         private void ShowSea()
         {
-            int step = Mathf.FloorToInt(_seaClock / SeaFrameTime);
-            int swell = step % 6;
-            int wide = swell < 4 ? swell : 6 - swell;   // aller-retour : 0 1 2 3 2 1
-            _panoramaImage.sprite = _panoramas[_light * SeaFrames + wide];
-            _scopeSeaImage.sprite = _scopeSeaTwin.sprite = _scopeSeas[_light * SeaFrames + step % SeaFrames];
-            // Deux mers de lunette côte à côte, décalées selon le regard (la mer se raccorde en largeur).
-            float shift = Mathf.Repeat(_pan * Scale, ViewWidth);
-            _scopeSea.anchoredPosition = new Vector2(-shift * Scale, 0f);
+            Vector3 disc = (_scoped ? ScopeDiscs : WideDiscs)[_light];
+            float shift = Mathf.Round(Shift), shade = 0f, swimmer = 0f;
+            if (_scoped && !float.IsNaN(_strike)) shade = TunaStrike.ShadeAt(_strike, out swimmer);
+            _seaMaterial.SetFloat("_Clock", Mathf.Floor(_seaClock * 12f) / 12f);
+            _seaMaterial.SetFloat("_Hour", _light);
+            _seaMaterial.SetFloat("_Horizon", _scoped ? ScopeHorizon : WideHorizon);
+            _seaMaterial.SetFloat("_Zoom", _scoped ? 1.6f : 2.6f);
+            _seaMaterial.SetFloat("_Shift", shift);
+            _seaMaterial.SetVector("_Disc", new Vector4(disc.x - shift, disc.y));
+            _seaMaterial.SetFloat("_DiscRadius", disc.z);
+            _seaMaterial.SetFloat("_Shade", shade);
+            _seaMaterial.SetVector("_Swimmer", new Vector4(swimmer + StrikeShift - shift, TunaStrike.Waterline + 4f));
+            _seaMaterial.SetFloat("_Flash", _scoped && _strike < TunaStrike.Bite + 0.55f && TunaStrike.Sparks(_strike) ? 0.55f : 0f);
+            Graphics.Blit(null, _seaTexture, _seaMaterial);
         }
+
+        private float StrikeShift => (_strikePan - (PanoramaWidth - ViewWidth) * 0.5f) * 8f;
 
         private void UpdateHerd(float dt)
         {
-            if (_herd == null)
+            if (!float.IsNaN(_strike))
+            {
+                _nextHerd = 12f + Random.value * 10f;   // la mer reste vide un moment après l'attaque
+            }
+            else if (_herd == null)
             {
                 _nextHerd -= dt;
                 if (_nextHerd <= 0f) _herd = new WhaleHerd(_herdSeed++, PanoramaWidth, Horizon, _pan, _pan + ViewWidth);
@@ -248,69 +290,101 @@ namespace FishAndChill.UI
             if (_herd != null) _herd.Sights(_sights);
             else _sights.Clear();
 
-            float center = _pan + ViewWidth * 0.5f;
             for (int i = 0; i < _farImages.Count; i++)
             {
                 bool on = i < _sights.Count;
                 _farImages[i].enabled = on;
-                _nearImages[i].enabled = on && _scoped;
                 if (!on) continue;
                 WhaleSight sight = _sights[i];
-                int index = Mathf.Clamp(sight.Index, 0, _whaleFar.Length - 1);
-                Place(_farImages[i], _whaleFar[index], new Vector2(sight.X, sight.Y), sight.FacingRight);
-                var near = new Vector2(ViewWidth * 0.5f + (sight.X - center) * 4f, ScopeHorizon - (Horizon - sight.Y) * 4f);
-                if (_scoped) Place(_nearImages[i], _whaleNear[index], near, sight.FacingRight);
+                Place(_farImages[i], _whaleFar[Mathf.Clamp(sight.Index, 0, _whaleFar.Length - 1)], new Vector2(sight.X, sight.Y), sight.FacingRight);
             }
         }
 
-
-        private const float ShadowTime = 16f;
-        private const float ShadowSpeed = 9f;
-
         /// <summary>
-        /// L'ombre de Tuna (étape du phare de l'introduction) : une longue forme sombre ondule au large, de gauche à droite,
-        /// sans qu'on voie la tête ni la queue, puis s'enfonce. Ensuite une pensée, et l'étape est vue.
+        /// Les bêtes et l'eau projetée dans la lunette : <see cref="SpyglassPainter"/> travaille en arrière-plan, vingt fois par
+        /// seconde au plus, et le jeu n'attend jamais.
         /// </summary>
-        private void UpdateShadow(float dt)
+        private void PaintCreatures(float dt)
+        {
+            _paintDelay += dt;
+            if (_painting != null)
+            {
+                if (!_painting.IsCompleted) return;
+                if (_painting.IsFaulted) Debug.LogException(_painting.Exception);
+                else
+                {
+                    _creatureTexture.SetPixels32(_painter.Pixels);
+                    _creatureTexture.Apply(false);
+                    _creatures.enabled = !_forgetWater;
+                }
+
+                _painting = null;
+            }
+
+            if (!_scoped || _paintDelay < PaintTime) return;
+            if (_forgetWater) _painter.Reset();
+            _forgetWater = false;
+            _poses.Clear();
+            if (_herd != null)
+            {
+                _herd.Poses(_poses);
+                float middle = PanoramaWidth * 0.5f;
+                for (int i = 0; i < _poses.Count; i++)
+                {
+                    WhalePose p = _poses[i];
+                    _poses[i] = new WhalePose(p.Id, p.Kind, p.Progress, SeaWidth * 0.5f + (p.X - middle) * 8f, ScopeHorizon + (Horizon - p.Y) * 8f, p.FacingRight);
+                }
+            }
+
+            var view = new SpyglassPainter.View
+            {
+                Delta = Mathf.Min(_paintDelay, 0.15f), Light = _light, Camera = Mathf.Round(Shift), DiscX = ScopeDiscs[_light].x - Shift, Strike = _strike, StrikeX = StrikeShift,
+            };
+            _paintDelay = 0f;
+            _painting = Task.Run(() => _painter.Paint(view, _poses));
+        }
+
+        /// <summary>L'attaque de Tuna (étape du phare de l'introduction) : elle se déroule seule, puis vient une pensée.</summary>
+        private void UpdateStrike(float dt)
         {
             if (_thoughtTimer > 0f)
             {
                 _thoughtTimer -= dt;
-                if (_thoughtTimer <= 0f) _thought.gameObject.SetActive(false);
+                if (_thoughtTimer <= 0f) _thoughtPlate.gameObject.SetActive(false);
             }
 
-            bool on = false;
-            if (!float.IsNaN(_shadowClock))
+            if (float.IsNaN(_strike)) return;
+            float before = _strike;
+            _strike += dt;
+            bool Passes(float time) => before < time && _strike >= time;
+            if (Passes(TunaStrike.Leap)) Splash(0.6f);
+            if (Passes(TunaStrike.Rise + 0.18f)) Splash(1f);
+            if (Passes(TunaStrike.Bite)) Story.IntroQuest.MarkLegendSeen();   // vue, même si on recule avant la fin
+            if (Passes(16f)) Splash(1f);
+            if (Passes(TunaStrike.Calm))
             {
-                float before = _shadowClock;
-                _shadowClock += dt;
-                if (before < 0f && _shadowClock >= 0f) _shadowX = _pan + ViewWidth * 0.5f - ShadowTime * ShadowSpeed * 0.45f;
-                if (before < ShadowTime * 0.3f && _shadowClock >= ShadowTime * 0.3f) Story.IntroQuest.MarkLegendSeen();   // vue, même si on recule avant la fin
-                if (_shadowClock >= ShadowTime)
-                {
-                    _shadowClock = float.NaN;
-                    Story.IntroQuest.MarkLegendSeen();
-                    _thought.gameObject.SetActive(true);
-                    _thoughtTimer = 6f;
-                }
-                else if (_shadowClock >= 0f && _legendNear.Length > 0 && _legendFar.Length > 0)
-                {
-                    on = true;
-                    float t = _shadowClock / ShadowTime;
-                    float x = _shadowX + _shadowClock * ShadowSpeed;
-                    float y = Horizon - 44f - Mathf.Sin(t * Mathf.PI * 2f) * 2f;
-                    int frame = Mathf.FloorToInt(_shadowClock / 0.3f) % _legendNear.Length;
-                    var color = new Color(1f, 1f, 1f, Mathf.Clamp01(Mathf.Sin(t * Mathf.PI) * 1.8f));
-                    _shadowFar.color = _shadowNear.color = color;
-                    Place(_shadowFar, _legendFar[frame % _legendFar.Length], new Vector2(x, y), true);
-                    float center = _pan + ViewWidth * 0.5f;
-                    Place(_shadowNear, _legendNear[frame], new Vector2(ViewWidth * 0.5f + (x - center) * 4f, ScopeHorizon - (Horizon - y) * 4f), true);
-                }
+                _thoughtPlate.gameObject.SetActive(true);
+                _thoughtTimer = 4.5f;
             }
 
-            _shadowFar.enabled = on;
-            _shadowNear.enabled = on && _scoped;
+            float shake = TunaStrike.ShakeAt(_strike);
+            _view.anchoredPosition = shake > 0f ? new Vector2(Random.Range(-15f, 15f), Random.Range(-11f, 11f)) * shake : Vector2.zero;
+            if (_strike >= TunaStrike.End) _strike = float.NaN;
         }
+
+        private void Splash(float gain)
+        {
+            if (_sound != null) _sound.Play(SoundId.Splash, gain);
+        }
+
+        private void OnDestroy()
+        {
+            if (_seaTexture != null) _seaTexture.Release();
+            Destroy(_seaTexture);
+            Destroy(_seaMaterial);
+            Destroy(_creatureTexture);
+        }
+
         /// <summary>Mouettes : de temps en temps une à trois traversent le ciel du large, ou passent devant la lunette. Pas la nuit.</summary>
         private void UpdateGulls(float dt)
         {
@@ -410,8 +484,9 @@ namespace FishAndChill.UI
             tint.a = 1f;
             float flash = _weather != null ? _weather.Flash : 0f;
             Color look = Color.Lerp(tint, Color.white, flash * 0.8f);
-            _panoramaImage.color = _scopeSeaImage.color = _scopeSeaTwin.color = look;
-            _galleryImage.color = Color.Lerp(look, Color.white, 0.3f);
+            _seaImage.color = _creatures.color = look;
+            Color hour = _light == 2 ? new Color(0.45f, 0.49f, 0.68f) : _light == 1 ? new Color(1f, 0.82f, 0.80f) : Color.white;
+            _galleryImage.color = Color.Lerp(look, Color.white, 0.3f) * hour;
             _fog.color = new Color(0.86f, 0.88f, 0.92f, _weather != null ? Mathf.Clamp01(_weather.Fog) * 0.55f : 0f);
 
             int wanted = Mathf.RoundToInt(_rain.Count * rain);
@@ -495,12 +570,17 @@ namespace FishAndChill.UI
             UiFactory.Center(view.rectTransform, Vector2.zero, new Vector2(ViewWidth * Scale, ViewHeight * Scale));
             view.gameObject.AddComponent<RectMask2D>();
             RectTransform viewRect = view.rectTransform;
+            _view = viewRect;
+
+            // Ciel et mer, pour les deux vues.
+            _seaMaterial = new Material(_seaShader) { hideFlags = HideFlags.HideAndDontSave };
+            _seaTexture = new RenderTexture(SeaWidth, SeaHeight, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { filterMode = FilterMode.Point };
+            _seaImage = Raw(viewRect, "Ciel et mer", _seaTexture);
+            Corner(_seaImage.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
 
             // Le large, à l'œil nu.
-            _panoramaImage = UiFactory.Plain(viewRect, "Le large", Color.white);
-            _panorama = _panoramaImage.rectTransform;
-            Corner(_panorama, new Vector2(PanoramaWidth, ViewHeight) * Scale);
-            _shadowFar = NewImage(_panorama, "Ombre au loin");
+            _panorama = Layer(viewRect, "Le large");
+            _panorama.sizeDelta = new Vector2(PanoramaWidth, ViewHeight) * Scale;
             for (int i = 0; i < 24; i++) _farImages.Add(NewImage(_panorama, "Baleine au loin"));
             for (int i = 0; i < 6; i++) _farGulls.Add(new Flyer { Image = NewImage(_panorama, "Mouette au loin") });
             RectTransform wideWind = Layer(viewRect, "Vent");
@@ -509,21 +589,17 @@ namespace FishAndChill.UI
             _galleryImage.sprite = _gallery;
             Corner(_galleryImage.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
 
-            // La longue-vue : mer de près (deux bandes côte à côte pour défiler sans fin), baleines, mouettes, vent, cercle.
+            // La longue-vue : les bêtes peintes au-dessus de la mer, mouettes, vent, cadre.
             RectTransform scope = Layer(viewRect, "Longue-vue");
-            Image scopeBack = scope.gameObject.AddComponent<Image>();
-            scopeBack.color = Color.black;
             _scope = scope.gameObject;
-            _scopeSea = Layer(scope, "Mer de près");
-            _scopeSea.sizeDelta = new Vector2(ViewWidth * 2f, ViewHeight) * Scale;
-            _scopeSeaImage = UiFactory.Plain(_scopeSea, "Mer", Color.white);
-            Corner(_scopeSeaImage.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
-            _scopeSeaTwin = UiFactory.Plain(_scopeSea, "Mer (suite)", Color.white);
-            Corner(_scopeSeaTwin.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
-            _scopeSeaTwin.rectTransform.anchoredPosition = new Vector2(ViewWidth * Scale, 0f);
-            RectTransform near = Layer(scope, "Baleines de près");
-            _shadowNear = NewImage(near, "Ombre de près");
-            for (int i = 0; i < 24; i++) _nearImages.Add(NewImage(near, "Baleine de près"));
+            _creatureTexture = new Texture2D(SpyglassPainter.Size, SpyglassPainter.Size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            _creatures = Raw(scope, "Baleines", _creatureTexture);
+            _creatures.uvRect = new Rect(0f, 1f, 1f, -1f);   // première ligne en haut
+            _creatures.enabled = false;
+            Corner(_creatures.rectTransform, Vector2.one * SpyglassPainter.Size * 2f);
+            _creatures.rectTransform.anchoredPosition = new Vector2(SpyglassPainter.Left, SeaHeight - SpyglassPainter.Top - SpyglassPainter.Size) * 2f;
+            _painter = new SpyglassPainter(ArtOf(0), ArtOf(1), ArtOf(2), ArtOf(3), ArtOf(4), ArtOf(5));
+            RectTransform near = Layer(scope, "De près");
             for (int i = 0; i < 6; i++) _nearGulls.Add(new Flyer { Image = NewImage(near, "Mouette de près") });
             for (int i = 0; i < 10; i++) _nearWind.Add(new Flyer { Image = NewImage(near, "Rafale de près") });
             // Pluie et brume, par-dessus le large comme la lunette (sous le cercle de laiton).
@@ -538,15 +614,19 @@ namespace FishAndChill.UI
             mask.sprite = _scopeMask;
             Corner(mask.rectTransform, new Vector2(ViewWidth, ViewHeight) * Scale);
 
-            Text help = UiFactory.Label(back.rectTransform, "Aide", 26, TextAnchor.MiddleCenter, new Color(0.86f, 0.88f, 0.92f));
+            Image plate = UiFactory.Sliced(back.rectTransform, "Fond de l'aide", _skin.Slot, Color.white);
+            UiFactory.Place(plate.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 14f), new Vector2(1060f, 58f));
+            Text help = UiFactory.Label(plate.rectTransform, "Aide", 26, TextAnchor.MiddleCenter, new Color(0.86f, 0.88f, 0.92f));
             help.text = "Gauche / Droite : regarder   •   Espace : longue-vue ou large   •   Échap : reculer";
-            UiFactory.Place(help.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 24f), new Vector2(0f, 40f));
+            UiFactory.Stretch(help.rectTransform);
 
-            _thought = UiFactory.Label(back.rectTransform, "Pensée", 36, TextAnchor.MiddleCenter, Color.white);
+            _thoughtPlate = UiFactory.Sliced(back.rectTransform, "Fond de la pensée", _skin.Panel, Color.white);
+            UiFactory.Place(_thoughtPlate.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 92f), new Vector2(860f, 92f));
+            _thought = UiFactory.Label(_thoughtPlate.rectTransform, "Pensée", 36, TextAnchor.MiddleCenter, Color.white);
             UiFactory.Bold(_thought);
-            _thought.text = "(Qu'est-ce que c'était que ça... ?)";
-            UiFactory.Place(_thought.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 90f), new Vector2(0f, 60f));
-            _thought.gameObject.SetActive(false);
+            _thought.text = "(Une baleine entière... D'un seul coup !)";
+            UiFactory.Stretch(_thought.rectTransform);
+            _thoughtPlate.gameObject.SetActive(false);
 
             _window.SetActive(false);
         }
@@ -567,6 +647,22 @@ namespace FishAndChill.UI
             var rect = go.GetComponent<RectTransform>();
             Corner(rect, new Vector2(ViewWidth, ViewHeight) * Scale);
             return rect;
+        }
+
+        private static RawImage Raw(RectTransform parent, string name, Texture texture)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(RawImage));
+            go.transform.SetParent(parent, false);
+            var image = go.GetComponent<RawImage>();
+            image.texture = texture;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        private SpyglassPainter.Art ArtOf(int index)
+        {
+            Texture2D texture = _closeUps[index];
+            return new SpyglassPainter.Art(texture.width, texture.height, texture.GetPixels32());
         }
 
         private static Image NewImage(RectTransform parent, string name)

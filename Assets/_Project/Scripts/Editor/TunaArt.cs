@@ -87,6 +87,60 @@ namespace FishAndChill.Editor
             return p;
         }
 
+        /// <summary>
+        /// Tuna tout droit, en quatre couches que <c>UI/SpyglassPainter</c> courbe et superpose quand il surgit devant le phare :
+        /// 0 nageoires, gorge et deuxième mâchoire ; 1 mâchoire du bas ; 2 corps et crâne ; 3 décharge.
+        /// </summary>
+        public static Color[,] StrikeLayer(int layer)
+        {
+            var p = new Color[Width, Height];
+            var curve = new SerpentCurve(new BodyWave { Center = 448f, Axis = 112f, Coil = 0f, Period = 268f, Phase = 0f, Girth = 124f });
+            switch (layer)
+            {
+                case 0:
+                    Fins(p, curve);
+                    Throat(p, curve, false);
+                    SecondJaw(p, curve);
+                    break;
+                case 1:
+                    Throat(p, curve, true);
+                    Paint(p, curve, true);
+                    for (int i = 0; i < 13; i++)
+                    {
+                        float s = 7f + i * 5.2f;
+                        Fang(p, curve, s, LowerLip(s) - 1.5f, i == 1 ? 19f : i == 3 ? 14f : 7.5f + Hash(i, 4, 211) * 4f - i * 0.2f, 1f);
+                    }
+
+                    Hook(p, curve);
+                    break;
+                default:
+                    Paint(p, curve, false);
+                    for (int i = 0; i < 14; i++)
+                    {
+                        float s = 4f + i * 5f;
+                        Fang(p, curve, s, UpperLip(s) + 1.5f, i == 1 ? 21f : i == 3 ? 17f : 7.5f + Hash(i, 9, 223) * 4.4f - i * 0.2f, -1f);
+                    }
+
+                    Scars(p, curve);
+                    Barnacles(p, curve);
+                    Nostrils(p, curve);
+                    Veins(p, curve, 0, Length, false);
+                    Eye(p, curve);
+                    break;
+            }
+
+            PixelArt.SelectiveOutline(p, Ink, 0.7f);
+            if (layer < 3) return p;
+
+            // La décharge seule : ce qui change quand les veines s'allument.
+            var lit = (Color[,])p.Clone();
+            Veins(lit, curve, 0, Length, true);
+            for (int x = 0; x < Width; x++)
+            for (int y = 0; y < Height; y++)
+                if (lit[x, y] == p[x, y]) lit[x, y] = Color.clear;
+            return lit;
+        }
+
         /// <summary>La nageoire charnue, du haut de la nuque au bout de la queue et dessous, au bord déchiqueté.</summary>
         private static void Fins(Color[,] p, SerpentCurve curve)
         {

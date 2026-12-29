@@ -85,7 +85,7 @@ namespace FishAndChill.World
         {
             new Step(WhaleKind.Back, 0, 0.16f), new Step(WhaleKind.Back, 1, 0.16f), new Step(WhaleKind.Back, 2, 0.2f),
             new Step(WhaleKind.Back, 2, 0.14f, 0), new Step(WhaleKind.Back, 2, 0.14f, 1), new Step(WhaleKind.Back, 2, 0.2f, 2),
-            new Step(WhaleKind.Back, 2, 0.5f, 3), new Step(WhaleKind.Back, 3, 0.3f), new Step(WhaleKind.Back, 4, 0.2f),
+            new Step(WhaleKind.Back, 2, 1.1f, 3), new Step(WhaleKind.Back, 3, 0.3f), new Step(WhaleKind.Back, 4, 0.2f),
             new Step(WhaleKind.Back, 5, 0.18f),
             new Step(WhaleKind.Tail, 0, 0.12f), new Step(WhaleKind.Tail, 1, 0.12f), new Step(WhaleKind.Tail, 2, 0.14f),
             new Step(WhaleKind.Tail, 3, 0.16f), new Step(WhaleKind.Tail, 4, 0.3f), new Step(WhaleKind.Tail, 5, 0.9f),
@@ -197,6 +197,29 @@ namespace FishAndChill.World
                     }
                 }
             }
+        }
+
+        /// <summary>Les baleines en surface et où en est leur geste, pour les dessiner de près (<c>UI/SpyglassPainter</c>).</summary>
+        public void Poses(List<WhalePose> into)
+        {
+            into.Clear();
+            for (int i = 0; i < _whales.Count; i++)
+            {
+                Whale whale = _whales[i];
+                if (whale.Dive > 0f) continue;
+                WhaleKind kind = whale.Sequence[whale.Step].Kind;
+                float before = 0f, total = 0f;
+                for (int k = 0; k < whale.Sequence.Length; k++)
+                {
+                    if (whale.Sequence[k].Kind != kind) continue;
+                    total += whale.Sequence[k].Duration;
+                    if (k < whale.Step) before += whale.Sequence[k].Duration;
+                }
+
+                into.Add(new WhalePose(i, kind, (before + whale.Timer) / total, whale.X, whale.Y, _rightward));
+            }
+
+            into.Sort((a, b) => b.Y.CompareTo(a.Y));   // la plus lointaine d'abord
         }
 
         /// <summary>Les images à montrer maintenant (le souffle vient après le dos qui le porte).</summary>

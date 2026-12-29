@@ -740,7 +740,7 @@ namespace FishAndChill.Villagers
         /// <summary>
         /// Étape 3 : après l'appât, le mérou paon : il ne sort que la nuit, et le soir tombe aussitôt (<see cref="IntroHours"/>).
         /// </summary>
-        /// <summary>Étape 8 : il donne la clé du phare et envoie voir les baleines de nuit, du haut du phare (l'ombre de Tuna y passera).</summary>
+        /// <summary>Étape 8 : il donne la clé du phare et envoie voir les baleines de nuit, du haut du phare (Tuna y surgira).</summary>
         private static void AskLighthouse(List<string> lines)
         {
             lines.Add("Tu l'as bien mérité : tiens, voici la clé du phare. Il y a une longue-vue tout en haut, sur la galerie.");
@@ -750,18 +750,18 @@ namespace FishAndChill.Villagers
             IntroQuest.MarkLighthouseAsked();
         }
 
-        /// <summary>Le joueur raconte l'ombre aperçue ; le conservateur raconte la légende de Tuna, la murène du lagon.</summary>
+        /// <summary>Le joueur raconte l'attaque ; le conservateur raconte la légende de Tuna, la murène du lagon.</summary>
         private static void TellLegend(List<string> lines)
         {
-            lines.Add("(Tu lui racontes la longue ombre qui ondulait sous la lune, avec sa crête dentelée, plus grande que n'importe quelle baleine.)");
+            lines.Add("(Tu lui racontes la bête qui a jailli sous la lune, la gueule pleine de crocs, et la baleine avalée tout entière.)");
             lines.Add("(Le conservateur pâlit.)");
-            lines.Add("Une ombre... qui ondulait ?");
+            lines.Add("Une baleine... d'un seul coup ?");
             lines.Add("Alors il est revenu. Assieds-toi, je vais te raconter ce que racontaient les anciens de Mahana.");
             lines.Add("Il y a très longtemps, une murène vivait dans le lagon. Pas une murène comme les autres : plus longue qu'une pirogue, avec des dents comme des harpons. On l'appelait Tuna.");
             lines.Add("Tuna gardait la passe. Tant qu'il dormait au fond, le lagon était plein de poissons, et les pêcheurs le remerciaient par des offrandes de corail.");
             lines.Add("Ils avaient même sculpté une idole à son image, l'Idole de corail. Mais une nuit de tempête, elle s'est brisée, et ses morceaux ont roulé au fond de la mer.");
             lines.Add("Depuis, le gardien ne dort plus que d'un oeil. Les filets sont revenus vides, et les pêcheurs sont partis, un par un...");
-            lines.Add("Mamie Rose te dira que ce sont des histoires de grand-mère. Mais ce que tu as vu cette nuit, ce n'était pas une baleine.");
+            lines.Add("Mamie Rose te dira que ce sont des histoires de grand-mère. Mais aucune histoire de grand-mère n'avale une baleine.");
             lines.Add("Mais je ne suis qu'un vieux gardien de poissons. Pour Tuna, il te faut quelqu'un de plus savant que moi.");
             lines.Add("Va voir la Dr Hina Teva, au laboratoire. Elle étudie les légendes de la mer depuis des années : raconte-lui ce que tu as vu.");
             lines.Add("(Nouvel objectif : parler à la scientifique, au laboratoire.)");

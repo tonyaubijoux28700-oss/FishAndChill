@@ -16,8 +16,6 @@ namespace FishAndChill.Editor
     public static class LookoutSetup
     {
         private const string Folder = "Assets/_Project/Art/UI/Phare";
-        private static readonly string[] Lights = { "Jour", "Soir", "Nuit" };
-        private const int SeaFrames = 4;
 
         /// <summary>La galerie du haut du phare : pièce hors de l'île, lanterne et longue-vue triées avec le pêcheur.</summary>
         public static LighthouseTop BuildTop(GameObject lighthouse, Vector2 interiorOrigin, WorldMap map, PlayerMovement player, CameraFollow follow)
@@ -95,22 +93,18 @@ namespace FishAndChill.Editor
         public static void Install(GameObject partie, PlayerMovement movement, DayNightCycle cycle, UiSkin skin)
         {
             PixelArt.EnsureFolder(Folder);
-            var panoramas = new Sprite[3 * SeaFrames];
-            var scopeSeas = new Sprite[3 * SeaFrames];
-            for (int i = 0; i < 3; i++)
+            var kept = new System.Collections.Generic.HashSet<string>();
+            Sprite Save(string name, Color[,] pixels, Vector2 at)
             {
-                for (int f = 0; f < SeaFrames; f++)
-                {
-                    panoramas[i * SeaFrames + f] = PixelArt.Save($"{Folder}/Large_{Lights[i]}_{f}.png", LookoutArt.Panorama(i, f), 16, Vector2.zero);
-                    scopeSeas[i * SeaFrames + f] = PixelArt.Save($"{Folder}/LongueVue_Mer_{Lights[i]}_{f}.png", LookoutArt.ScopeSea(i, f), 16, Vector2.zero);
-                }
+                kept.Add(name);
+                return PixelArt.Save($"{Folder}/{name}.png", pixels, 16, at);
             }
 
-            Sprite gallery = PixelArt.Save($"{Folder}/Galerie.png", LookoutArt.Gallery(), 16, Vector2.zero);
-            Sprite mask = PixelArt.Save($"{Folder}/LongueVue_Cercle.png", LookoutArt.ScopeMask(), 16, Vector2.zero);
+            Sprite gallery = Save("Galerie", LookoutArt.Gallery(), Vector2.zero);
+            Sprite mask = Save("LongueVue_Cadre", LookoutArt.ScopeMask(), Vector2.zero);
             var pivot = new Vector2(0.5f, 0f);
 
-            var near = new Sprite[WhaleHerd.TotalFrames];
+            // Les baleines au large, à l'oeil nu.
             var far = new Sprite[WhaleHerd.TotalFrames];
             for (int kind = 0; kind < WhaleHerd.Frames.Length; kind++)
             {
@@ -124,44 +118,34 @@ namespace FishAndChill.Editor
                         WhaleKind.Breach => LookoutArt.Breach(f),
                         _ => LookoutArt.Splash(f),
                     };
-                    int index = WhaleHerd.IndexOf((WhaleKind)kind, f);
-                    string name = $"Baleine_{(WhaleKind)kind}_{f}";
-                    near[index] = PixelArt.Save($"{Folder}/{name}.png", pixels, 16, pivot);
-                    far[index] = PixelArt.Save($"{Folder}/{name}_Loin.png", LookoutArt.Far(pixels), 16, pivot);
+                    far[WhaleHerd.IndexOf((WhaleKind)kind, f)] = Save($"Baleine_{(WhaleKind)kind}_{f}_Loin", LookoutArt.Far(pixels), pivot);
                 }
             }
+
+            // De près : la baleine et Tuna, lus point par point par SpyglassPainter.
+            var closeUps = new Object[]
+            {
+                Readable(Save("Baleine_Entiere", LookoutArt.WhaleBody(), Vector2.zero)), Readable(Save("Baleine_Queue", LookoutArt.WhaleTail(), Vector2.zero)),
+                Readable(Save("Tuna_Gorge", TunaArt.StrikeLayer(0), Vector2.zero)), Readable(Save("Tuna_Machoire", TunaArt.StrikeLayer(1), Vector2.zero)),
+                Readable(Save("Tuna_Corps", TunaArt.StrikeLayer(2), Vector2.zero)), Readable(Save("Tuna_Decharge", TunaArt.StrikeLayer(3), Vector2.zero)),
+            };
 
             var gull = new Sprite[3];
             var gullBig = new Sprite[3];
             for (int f = 0; f < 3; f++)
             {
-                gull[f] = PixelArt.Save($"{Folder}/Mouette_{f}.png", LookoutArt.Gull(f, false), 16, pivot);
-                gullBig[f] = PixelArt.Save($"{Folder}/Mouette_Proche_{f}.png", LookoutArt.Gull(f, true), 16, pivot);
+                gull[f] = Save($"Mouette_{f}", LookoutArt.Gull(f, false), pivot);
+                gullBig[f] = Save($"Mouette_Proche_{f}", LookoutArt.Gull(f, true), pivot);
             }
 
-            Sprite wind = PixelArt.Save($"{Folder}/Vent.png", LookoutArt.Wind(), 16, pivot);
-            Sprite rainDrop = PixelArt.Save($"{Folder}/Goutte.png", LookoutArt.RainDrop(), 16, pivot);
-            var legendNear = new Sprite[LookoutArt.LegendShadowFrames];
-            var legendFar = new Sprite[LookoutArt.LegendShadowFrames];
-            for (int f = 0; f < legendNear.Length; f++)
-            {
-                Color[,] shadow = LookoutArt.LegendShadow(f);
-                legendNear[f] = PixelArt.Save($"{Folder}/Ombre_Legende_{f}.png", shadow, 16, pivot);
-                legendFar[f] = PixelArt.Save($"{Folder}/Ombre_Legende_{f}_Loin.png", LookoutArt.Far(shadow), 16, pivot);
-            }
+            Sprite wind = Save("Vent", LookoutArt.Wind(), pivot);
+            Sprite rainDrop = Save("Goutte", LookoutArt.RainDrop(), pivot);
 
-
-            // Anciens dessins (une seule image par pose, mer fixe).
-            foreach (string old in new[] { "Large_Jour", "Large_Soir", "Large_Nuit", "LongueVue_Mer_Jour", "LongueVue_Mer_Soir", "LongueVue_Mer_Nuit" })
-            {
-                AssetDatabase.DeleteAsset($"{Folder}/{old}.png");
-            }
-
-            foreach (string guid in AssetDatabase.FindAssets("Baleine_", new[] { Folder }))
+            // Anciens dessins de ce dossier, tous générés : mers en images fixes, baleines de près, ombre de Tuna.
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Folder }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                string file = System.IO.Path.GetFileNameWithoutExtension(path);
-                if (!char.IsDigit(file.Replace("_Loin", "")[file.Replace("_Loin", "").Length - 1])) AssetDatabase.DeleteAsset(path);
+                if (!kept.Contains(System.IO.Path.GetFileNameWithoutExtension(path))) AssetDatabase.DeleteAsset(path);
             }
 
             var lookout = partie.GetComponent<LighthouseLookout>();
@@ -175,18 +159,29 @@ namespace FishAndChill.Editor
             so.FindProperty("_wind").objectReferenceValue = wind;
             so.FindProperty("_rainDrop").objectReferenceValue = rainDrop;
             so.FindProperty("_weather").objectReferenceValue = Object.FindAnyObjectByType<WeatherSystem>();
-            SetArray(so.FindProperty("_panoramas"), panoramas);
-            SetArray(so.FindProperty("_scopeSeas"), scopeSeas);
-            SetArray(so.FindProperty("_whaleNear"), near);
+            so.FindProperty("_seaShader").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Shader>("Assets/_Project/Shaders/MerDuPhare.shader");
+            SetArray(so.FindProperty("_closeUps"), closeUps);
             SetArray(so.FindProperty("_whaleFar"), far);
             SetArray(so.FindProperty("_gull"), gull);
             SetArray(so.FindProperty("_gullBig"), gullBig);
-            SetArray(so.FindProperty("_legendNear"), legendNear);
-            SetArray(so.FindProperty("_legendFar"), legendFar);
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void SetArray(SerializedProperty list, Sprite[] sprites)
+        /// <summary>L'image du sprite, lisible en jeu.</summary>
+        private static Texture2D Readable(Sprite sprite)
+        {
+            string path = AssetDatabase.GetAssetPath(sprite);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            if (!importer.isReadable)
+            {
+                importer.isReadable = true;
+                importer.SaveAndReimport();
+            }
+
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
+        private static void SetArray(SerializedProperty list, Object[] sprites)
         {
             list.arraySize = sprites.Length;
             for (int i = 0; i < sprites.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = sprites[i];

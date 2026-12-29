@@ -66,7 +66,7 @@ namespace FishAndChill.UI
                     : !IntroQuest.RodTried ? "Les nerveux donnent des coups de tête : chirurgiens, sergents-majors, papillons..."
                     : !IntroQuest.LighthouseAsked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
                     : !IntroQuest.LegendSeen ? "Monte au phare, et regarde la mer dans la longue-vue."
-                    : !IntroQuest.LegendTold ? "Raconte au conservateur l'ombre que tu as vue en mer."
+                    : !IntroQuest.LegendTold ? "Raconte au conservateur ce qui a dévoré la baleine."
                     : "La Dr Hina Teva, au laboratoire, étudie les légendes de la mer.",
             };
             intro.Step($"Rapporter {need} espèces différentes au conservateur   {Mathf.Min(shown, need)} / {need}", species)

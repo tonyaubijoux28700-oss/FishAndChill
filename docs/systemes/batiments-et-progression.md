@@ -44,26 +44,28 @@
   (sprite créé en jeu, matériau *Sprite-Unlit-Default*). Maison et phare ont leur icône sur la minimap.
   **Haut du phare** (`World/LighthouseTop`, intérieur posé par `Editor/LookoutSetup.BuildTop`, dessins `LighthouseTopArt`) :
   on monte en poussant vers la porte du phare. Galerie ronde de 10×8 cases vue de dessus (plancher de fonte riveté, en bas la pointe nord
-  de l'île et la mer tout autour, animées en 4 images par `World/SpriteLoop` : herbe, chemin, plage, rochers, ressac ;
+  de l'île et la mer tout autour, animées en 4 images par `World/SpriteLoop` : herbe, chemin, plage, rochers, vagues des tuiles de l'île, eau claire et ressac ;
   balustrade rouge, caisse, cordage, seau), lanterne vitrée au centre et longue-vue sur trépied en haut à
   droite (sprites triés avec le pêcheur). On marche à l'intérieur de la balustrade (bandes marchables) ; on arrive et on
   repart par la trappe de l'escalier, en bas. La galerie est en plein air (`InteriorBuilding.Outdoors`) : pluie, brume, éclairs et ciel
-  du dehors y restent (`InteriorBuilding.Sheltered` ne vaut que pour les pièces fermées). Devant la longue-vue (`LighthouseTop.PlayerAtScope`, le sac ne s'ouvre pas),
+  du dehors y restent (`InteriorBuilding.Sheltered` ne vaut que pour les pièces fermées), et pas de cache autour : la mer remplit l'écran. Devant la longue-vue (`LighthouseTop.PlayerAtScope`, le sac ne s'ouvre pas),
   « E : regarder dans la longue-vue ».
-  **Observation en mer** (`UI/LighthouseLookout`, sur « Partie », dessins `Editor/LookoutArt`, 4 px d'écran par pixel) :
-  on voit d'abord dans la lunette (mer grossie 4 fois dans un cercle de laiton) ; Espace (clic, A) relève la tête vers
-  tout le large (balustrade au premier plan), Gauche / Droite balaient l'horizon, Échap (B) fait reculer. Ciel jour / soir
-  / nuit selon l'heure. La mer bouge (4 images par lumière : vagues qui glissent, en boucle dans la lunette, en
-  aller-retour au large) ; des mouettes passent de temps en temps (pas la nuit), plus grandes dans la lunette ; des
-  rafales de vent filent en traits pâles. La météo suit celle du dehors (`WeatherSystem` : teinte, éclairs, pluie en biais,
-  brume ; pas de mouettes sous la pluie). Pur spectacle, sans effet sur la pêche. Événement : **troupeau de baleines à
-  bosse** (`World/WhaleHerd`, C# pur) qui entre au bord de la vue et traverse le large ; chaque baleine affleure (dos en
-  6 images), souffle (4), dresse puis enfonce la queue sur place (8), parfois saute (6) avant la gerbe (4). Une baleine
-  n'avance que sous l'eau. Un premier troupeau peu après l'arrivée, puis un autre toutes les 25 à 55 s. Introduction :
-  la nuit, tant que `IntroQuest.ShadowDue`, l'**ombre de Tuna** (`LookoutArt.LegendShadow`, 4 images, tête et queue perdues
-  dans le noir) traverse le large en 16 s quelques secondes après l'ouverture, puis la pensée « (Qu'est-ce que c'était
-  que ça... ?) » ; l'étape est alors vue (`MarkLegendSeen`). D'autres
-  événements viendront (à définir avec le propriétaire).
+  **Observation en mer** (`UI/LighthouseLookout`, sur « Partie », dessins `Editor/LookoutArt`) :
+  on voit d'abord dans la lunette (mer grossie 4 fois, anneau de laiton gradué sur du cuir cousu) ; Espace (clic, A) relève la
+  tête vers tout le large (balustrade au premier plan), Gauche / Droite balaient l'horizon, Échap (B) fait reculer. Ciel jour /
+  soir / nuit selon l'heure. **Ciel et mer** : shader `Shaders/MerDuPhare` (houle, écume, nuages, lune ou soleil et son chemin de
+  lumière) calculé en 960×540 puis affiché en gros pixels, pour les deux vues. Des mouettes passent de temps en temps (pas la
+  nuit) ; des rafales de vent filent en traits pâles. La météo suit celle du dehors (`WeatherSystem` : teinte, éclairs, pluie en
+  biais, brume ; pas de mouettes sous la pluie). Pur spectacle, sans effet sur la pêche. Événement : **troupeau de baleines à
+  bosse** (`World/WhaleHerd`, C# pur) qui entre au bord de la vue et traverse le large : dos, souffle, queue, parfois un saut.
+  Une baleine n'avance que sous l'eau. Un premier troupeau peu après l'arrivée, puis un autre toutes les 25 à 55 s. À l'oeil nu, petits
+  sprites `Baleine_*_Loin` ; dans la lunette, `UI/SpyglassPainter` les peint point par point (baleine entière tournée et coupée
+  à la ligne d'eau, gerbes, gouttes, écume, liseré de lune) en arrière-plan, 20 fois par seconde au plus. Introduction :
+  la nuit, tant que `IntroQuest.ShadowDue`, l'**attaque de Tuna** (`World/TunaStrike`, C# pur : instants, chemin, gueule, secousses ;
+  couches `TunaArt.StrikeLayer`) commence dès l'ouverture : dix secondes de baleines tranquilles, la mer se vide, une ombre approche, une
+  baleine bondit et Tuna surgit dessous, l'attrape en l'air et replonge avec elle ; puis la pensée « (Une baleine entière... D'un
+  seul coup !) ». Le regard est fixé sur la scène de 9,8 à 18,5 s ; l'étape est vue dès la morsure (`MarkLegendSeen`), et l'attaque
+  recommence si on a reculé avant. D'autres événements viendront (à définir avec le propriétaire).
 - **Boutique** (`ShopBuilding`, objet « Boutique », placée dans les terres par `MapSetup.FindShopSite`) :
   infranchissable ; on entre en poussant vers la porte (`PlayerMovement.LastInput`), on sort en redescendant sur
   le paillasson. L'intérieur est une pièce hors de l'île (`_interiorOrigin`, sol ajouté via
@@ -339,8 +341,8 @@ l'espèce reste pour l'aquarium, comme une commande ; pas d'autre commande pour 
 des pièces, offre la besace de son mari (`PlayerProgress.ReceiveBag`, 4 places) et renvoie au conservateur, qui explique les
 commandes de tous les jours ; première commande chez Hinano (`IntroQuest.FirstCustomer`, `FirstOrderFish`, prime de 25 pièces), puis
 la « Canne légère » (80 pièces) au marchand, essayée sur un poisson nerveux (`IntroQuest.Caught`) ; alors il donne la clé du phare et envoie
-la nuit voir les baleines (`IntroQuest.LighthouseAsked`, épingle de la minimap sur le phare) ; dans la longue-vue passe
-l'ombre de Tuna ; de retour, on la lui raconte et il dit la légende de Tuna, gardien du lagon, et de l'Idole de corail
+la nuit voir les baleines (`IntroQuest.LighthouseAsked`, épingle de la minimap sur le phare) ; dans la longue-vue,
+Tuna dévore une baleine ; de retour, on le lui raconte et il dit la légende de Tuna, gardien du lagon, et de l'Idole de corail
 brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoire ; la Dr Hina Teva (`LabBuilding.IntroLines`) confie la première légende (Tuna, Idole de corail : la quête
 « Les légendes de la mer » apparaît dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.MarkDone`) ; de retour, le conservateur donne la clé de la maison et lance « Remplir l'aquarium » (`IntroQuest.KeyGiven`) ; étapes gardées dans `VillagerMemory` ; pas de fragment d'artefact tant qu'elle est en cours ; à l'étape de l'appât, « Acheter » s'ouvre directement sur lui), puis « Remplir l'aquarium » (une étape par salle, « Salle n : zone   n / m », la suivante dévoilée quand la précédente est complète, en une colonne qui défile au-delà de 5 étapes, molette ou stick droit, ouverte sur la première étape pas faite : `QuestJournal.PlaceStep`, `ScrollSteps`), puis « Les légendes de la mer » (`UI/LegendQuest`, testé : **une seule grande quête pour toutes les idoles**,
   une étape par idole qui dit ce qu'il reste à faire, vaincues en or d'abord, puis en cours de la plus avancée à la moins avancée, puis « ??? » ; l'image et la note suivent la plus avancée) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5

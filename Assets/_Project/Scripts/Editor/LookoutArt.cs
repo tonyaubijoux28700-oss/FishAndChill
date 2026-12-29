@@ -13,223 +13,71 @@ namespace FishAndChill.Editor
     {
         public const int ViewWidth = 480;
         public const int ViewHeight = 270;
-        public const int PanoramaWidth = 960;
-        public const int Horizon = 150;
-        public const int ScopeHorizon = 228;
-        public const int ScopeRadius = 124;
 
         private static Color C(float r, float g, float b, float a = 1f) => new Color(r, g, b, a);
 
         private static readonly Color Foam = C(0.96f, 0.98f, 1f);
         private static readonly Color FoamShade = C(0.74f, 0.84f, 0.92f);
 
-        // ---------- Ciel et mer ----------
+        // ---------- La longue-vue ----------
 
-        private struct Palette
-        {
-            public Color SkyTop, SkyLow, Haze, SeaFar, SeaNear, Wave, Glint, Cloud, CloudShade;
-        }
+        public const int ScopeWidth = 960, ScopeHeight = 540;
 
-        private static Palette PaletteOf(int light) => light switch
-        {
-            1 => new Palette
-            {
-                SkyTop = C(0.30f, 0.30f, 0.56f), SkyLow = C(0.98f, 0.62f, 0.40f), Haze = C(1f, 0.82f, 0.56f),
-                SeaFar = C(0.62f, 0.46f, 0.52f), SeaNear = C(0.18f, 0.20f, 0.36f), Wave = C(0.40f, 0.32f, 0.48f),
-                Glint = C(1f, 0.80f, 0.46f), Cloud = C(0.98f, 0.70f, 0.58f), CloudShade = C(0.66f, 0.42f, 0.52f),
-            },
-            2 => new Palette
-            {
-                SkyTop = C(0.03f, 0.05f, 0.14f), SkyLow = C(0.10f, 0.16f, 0.32f), Haze = C(0.18f, 0.24f, 0.40f),
-                SeaFar = C(0.10f, 0.16f, 0.30f), SeaNear = C(0.03f, 0.06f, 0.14f), Wave = C(0.12f, 0.20f, 0.34f),
-                Glint = C(0.80f, 0.86f, 0.96f), Cloud = C(0.20f, 0.24f, 0.38f), CloudShade = C(0.12f, 0.15f, 0.27f),
-            },
-            _ => new Palette
-            {
-                SkyTop = C(0.30f, 0.58f, 0.90f), SkyLow = C(0.70f, 0.86f, 0.98f), Haze = C(0.86f, 0.94f, 1f),
-                SeaFar = C(0.40f, 0.68f, 0.82f), SeaNear = C(0.08f, 0.34f, 0.56f), Wave = C(0.22f, 0.50f, 0.70f),
-                Glint = C(0.96f, 1f, 1f), Cloud = C(1f, 1f, 1f), CloudShade = C(0.78f, 0.86f, 0.94f),
-            },
-        };
-
-        private static Color Band(Color a, Color b, float t, int steps) => Color.Lerp(a, b, Mathf.Round(Mathf.Clamp01(t) * steps) / steps);
-
-        /// <summary>Le large vu de la galerie : 0 jour, 1 soir, 2 nuit.</summary>
-        public static Color[,] Panorama(int light, int frame = 0)
-        {
-            Palette pal = PaletteOf(light);
-            var sea = new System.Random(900 + light * 10 + frame);   // vagues et reflets : changent d'une image à l'autre
-            var p = new Color[PanoramaWidth, ViewHeight];
-            var rng = new System.Random(410 + light);
-            for (int x = 0; x < PanoramaWidth; x++)
-            {
-                for (int y = Horizon; y < ViewHeight; y++)
-                {
-                    float t = (y - Horizon) / (float)(ViewHeight - Horizon);
-                    p[x, y] = t < 0.12f ? Band(pal.Haze, pal.SkyLow, t / 0.12f, 2) : Band(pal.SkyLow, pal.SkyTop, (t - 0.12f) / 0.88f, 7);
-                }
-            }
-
-            // Astre : soleil haut le jour, soleil couchant posé sur l'horizon le soir, lune et étoiles la nuit.
-            if (light == 2)
-            {
-                for (int i = 0; i < 260; i++)
-                {
-                    int sx = rng.Next(PanoramaWidth), sy = rng.Next(Horizon + 18, ViewHeight);
-                    p[sx, sy] = rng.Next(5) == 0 ? C(1f, 1f, 0.90f) : C(0.60f, 0.66f, 0.82f);
-                }
-            }
-
-            Vector2 star = light == 0 ? new Vector2(700f, 232f) : light == 1 ? new Vector2(560f, Horizon + 8f) : new Vector2(300f, 222f);
-            float radius = light == 1 ? 22f : 13f;
-            for (int x = (int)(star.x - radius - 30); x <= star.x + radius + 30; x++)
-            {
-                for (int y = Horizon; y < ViewHeight; y++)
-                {
-                    float d = Vector2.Distance(new Vector2(x, y), star);
-                    if (x < 0 || x >= PanoramaWidth) continue;
-                    if (d < radius)
-                    {
-                        Color disc = light == 0 ? C(1f, 0.98f, 0.84f) : light == 1 ? C(1f, 0.70f, 0.34f) : C(0.94f, 0.94f, 0.86f);
-                        if (light == 2 && (Mathf.PerlinNoise(x * 0.3f, y * 0.3f) > 0.62f)) disc = C(0.78f, 0.80f, 0.78f);
-                        p[x, y] = disc;
-                    }
-                    else if (d < radius + 30 && light != 2)
-                    {
-                        p[x, y] = Color.Lerp(p[x, y], light == 0 ? C(1f, 1f, 0.94f) : C(1f, 0.76f, 0.46f), Mathf.Round((1f - (d - radius) / 30f) * 3f) / 3f * 0.45f);
-                    }
-                }
-            }
-
-            // Nuages en boules, ombrés par en dessous.
-            for (int i = 0; i < 9; i++)
-            {
-                float cx = 50 + i * 104 + rng.Next(-20, 20), cy = Horizon + 40 + rng.Next(0, 70);
-                int puffs = 4 + rng.Next(4);
-                for (int k = 0; k < puffs; k++)
-                {
-                    float px = cx + (k - puffs * 0.5f) * 11f + rng.Next(-3, 4), py = cy + rng.Next(0, 7) - Mathf.Abs(k - puffs * 0.5f) * 2f, r = 8f + rng.Next(0, 6);
-                    for (int x = (int)(px - r); x <= px + r; x++)
-                    {
-                        for (int y = (int)(cy - 8); y <= py + r; y++)
-                        {
-                            if (x < 0 || x >= PanoramaWidth || y <= Horizon + 6 || y >= ViewHeight) continue;
-                            float dx = (x - px) / r, dy = (y - py) / r;
-                            if (dx * dx + dy * dy > 1f || y < cy - 6) continue;
-                            p[x, y] = y < cy - 1 + dx * 2f ? pal.CloudShade : pal.Cloud;
-                        }
-                    }
-                }
-            }
-
-            // La mer : brume claire à l'horizon, vagues en traits qui grandissent vers le bas.
-            for (int x = 0; x < PanoramaWidth; x++)
-            {
-                for (int y = 0; y < Horizon; y++)
-                {
-                    float t = 1f - y / (float)Horizon;
-                    p[x, y] = y > Horizon - 3 ? pal.Haze : Band(pal.SeaFar, pal.SeaNear, Mathf.Pow(t, 0.7f), 6);
-                }
-            }
-
-            for (int y = 2; y < Horizon - 3; y++)
-            {
-                float t = 1f - y / (float)Horizon;
-                float gap = Mathf.Lerp(3f, 11f, t);
-                if (Mathf.Repeat(y, Mathf.Max(2f, gap * 0.6f)) >= 1f) continue;
-                int len = Mathf.RoundToInt(Mathf.Lerp(3f, 16f, t));
-                int shift = (y % 2 == 0 ? 1 : -1) * frame * Mathf.Max(1, len / 4);   // les vagues glissent d'une image à l'autre
-                for (int x = rng.Next(len * 3); x < PanoramaWidth; x += len * 3 + rng.Next(len * 4))
-                {
-                    for (int k = 0; k < len; k++) p[(int)Mathf.Repeat(x + k + shift, PanoramaWidth), y] = pal.Wave;
-                }
-            }
-
-            // Chemin de lumière de l'astre sur l'eau.
-            for (int y = 0; y < Horizon - 2; y++)
-            {
-                float t = 1f - y / (float)Horizon;
-                float half = Mathf.Lerp(radius * 0.7f, radius * 3.5f, t);
-                for (int x = (int)(star.x - half); x <= star.x + half; x++)
-                {
-                    if (x < 0 || x >= PanoramaWidth) continue;
-                    if (sea.NextDouble() < 0.10 * (1f - Mathf.Abs(x - star.x) / half) && Mathf.Repeat(y, 3f) < 1f)
-                    {
-                        for (int k = 0; k < 2 + (int)(t * 4) && x + k < PanoramaWidth; k++) p[x + k, y] = pal.Glint;
-                    }
-                }
-            }
-
-            return p;
-        }
-
-        /// <summary>La mer vue dans la longue-vue (grossie quatre fois), raccordée en largeur pour défiler sans fin.</summary>
-        public static Color[,] ScopeSea(int light, int frame = 0)
-        {
-            Palette pal = PaletteOf(light);
-            var p = new Color[ViewWidth, ViewHeight];
-            var rng = new System.Random(520 + light);
-            for (int x = 0; x < ViewWidth; x++)
-            {
-                for (int y = 0; y < ViewHeight; y++)
-                {
-                    if (y >= ScopeHorizon)
-                    {
-                        p[x, y] = Band(pal.Haze, pal.SkyLow, (y - ScopeHorizon) / 30f, 3);
-                    }
-                    else
-                    {
-                        float t = 1f - y / (float)ScopeHorizon;
-                        p[x, y] = y > ScopeHorizon - 4 ? pal.Haze : Band(pal.SeaFar, pal.SeaNear, Mathf.Pow(t, 0.5f) * 0.75f, 5);
-                    }
-                }
-            }
-
-            // Vagues : crêtes ondulées (périodiques sur la largeur) avec un liseré clair.
-            for (int row = 0; row < 26; row++)
-            {
-                float baseY = ScopeHorizon - 6 - row * row * 0.34f - row * 2f;
-                if (baseY < 2) break;
-                float amp = 0.8f + row * 0.18f;
-                int phase = rng.Next(ViewWidth);
-                int waves = 6 + rng.Next(5);
-                for (int x = 0; x < ViewWidth; x++)
-                {
-                    float s = Mathf.Sin((x + phase) * Mathf.PI * 2f * waves / ViewWidth + frame * Mathf.PI * 0.5f * (row % 2 == 0 ? 1f : -1f));
-                    float bob = Mathf.Sin(frame * Mathf.PI * 0.5f + row) * 0.6f;
-                    if (s < 0.25f) continue;
-                    int y = Mathf.RoundToInt(baseY + s * amp + bob);
-                    if (y < 0 || y >= ScopeHorizon) continue;
-                    p[x, y] = s > 0.85f ? pal.Glint : pal.Wave;
-                    if (y - 1 >= 0) p[x, y - 1] = Color.Lerp(p[x, y - 1], pal.SeaNear, 0.3f);
-                }
-            }
-
-            return p;
-        }
-
-        /// <summary>Le cercle de la longue-vue : noir autour, bague de laiton, bord intérieur assombri.</summary>
+        /// <summary>
+        /// Le cadre de la longue-vue (960×540) : gros anneau de laiton gradué, cuir cousu tout autour, bord du verre assombri et reflet.
+        /// Le centre est transparent.
+        /// </summary>
         public static Color[,] ScopeMask()
         {
-            var p = new Color[ViewWidth, ViewHeight];
-            var center = new Vector2(ViewWidth * 0.5f, ViewHeight * 0.5f);
-            for (int x = 0; x < ViewWidth; x++)
+            var p = new Color[ScopeWidth, ScopeHeight];
+            for (int x = 0; x < ScopeWidth; x++)
+            for (int row = 0; row < ScopeHeight; row++)
             {
-                for (int y = 0; y < ViewHeight; y++)
+                float dx = x + 0.5f - ScopeWidth * 0.5f, dy = row + 0.5f - ScopeHeight * 0.5f;   // y depuis le haut
+                float d = Mathf.Sqrt(dx * dx + dy * dy), a = Mathf.Atan2(dy, dx), deg = Mathf.Repeat(a * Mathf.Rad2Deg, 360f);
+                float lit = 0.5f + 0.5f * Mathf.Cos(a + 2.2f);
+                Color c;
+                if (d < 244f)
                 {
-                    float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), center);
-                    if (d > ScopeRadius + 7) p[x, y] = C(0.03f, 0.03f, 0.04f);
-                    else if (d > ScopeRadius)
-                    {
-                        float a = Mathf.Atan2(y - center.y, x - center.x);
-                        float lit = Mathf.Cos(a - 2.2f);
-                        p[x, y] = d > ScopeRadius + 5 ? C(0.32f, 0.20f, 0.08f) : lit > 0.4f ? C(0.98f, 0.82f, 0.40f) : lit > -0.3f ? C(0.80f, 0.60f, 0.24f) : C(0.52f, 0.36f, 0.14f);
-                    }
-                    else if (d > ScopeRadius - 8) p[x, y] = C(0f, 0f, 0.02f, Mathf.Round((d - (ScopeRadius - 8)) / 8f * 3f) / 3f * 0.55f);
+                    float k = (d - 196f) / 48f;
+                    c = k > 0f ? C(0.012f, 0.02f, 0.047f, Mathf.Floor(k * k * 8f + ((x + row) & 1) * 0.5f) / 8f * 0.62f) : Color.clear;
+                    float side = Mathf.Abs(Mathf.DeltaAngle(deg, 232f));
+                    if (Mathf.Abs(d - 226f) < 3.2f && side < 17f) c = C(0.86f, 0.93f, 1f, 0.2f * (1f - side / 17f) + 0.05f);
                 }
+                else if (d < 250f) c = C(0.07f, 0.043f, 0.024f);
+                else if (d < 268f) c = Brass((d - 250f) / 18f, lit, deg % 30f);
+                else c = Leather(x, row, d, a, lit);
+                p[x, ScopeHeight - 1 - row] = c;
             }
 
             return p;
+        }
+
+        /// <summary>L'anneau : arrondi, éclairé en haut à gauche, un cran tous les 30 degrés et un filet gravé.</summary>
+        private static Color Brass(float u, float lit, float tick)
+        {
+            float round = Mathf.Sin(u * Mathf.PI), v = 0.30f + 0.62f * lit * round + (u < 0.35f ? (1f - lit) * 0.35f * round : 0f);
+            Color c = v > 0.8f ? C(1f, 0.886f, 0.541f) : v > 0.62f ? C(0.91f, 0.722f, 0.329f) : v > 0.46f ? C(0.745f, 0.549f, 0.227f) : v > 0.33f ? C(0.533f, 0.369f, 0.149f) : C(0.329f, 0.22f, 0.094f);
+            if ((tick < 0.5f || tick > 29.5f) && u > 0.25f && u < 0.75f) c = C(0.235f, 0.149f, 0.063f);
+            return Mathf.Abs(u - 0.5f) < 0.05f && tick >= 2f && tick <= 28f ? Color.Lerp(c, C(0.275f, 0.173f, 0.07f), 0.55f) : c;
+        }
+
+        /// <summary>Le cuir du tube, plus sombre vers les bords, avec sa double couture.</summary>
+        private static Color Leather(int x, int y, float d, float a, float lit)
+        {
+            if (d < 274f) return C(0.024f, 0.016f, 0.016f);
+            float grain = Mathf.Sin(x * 0.9f + Mathf.Sin(y * 0.35f) * 2f) * Mathf.Sin(y * 0.8f + Mathf.Sin(x * 0.3f) * 2f);
+            float v = Mathf.Lerp(0.16f, 0.045f, (d - 268f) / 210f) * (grain > 0.55f ? 0.72f : 1f) * (1f + 0.12f * ((x * 7 + y * 13) % 17) / 17f) * (0.75f + 0.5f * lit);
+            float seam = Mathf.Abs(d - 330f);
+            if (seam < 1f) v *= 0.5f;
+            else if (Mathf.Abs(seam - 2.5f) < 1f) v *= 1.5f;
+            if ((Mathf.Abs(d - 324f) < 1.2f || Mathf.Abs(d - 336f) < 1.2f) && Mathf.Repeat(a * d / 7f, 1f) < 0.55f)
+            {
+                float k = 0.45f + 0.5f * lit;
+                return C(0.588f * k, 0.439f * k, 0.251f * k);
+            }
+
+            return C(v * 1.25f, v * 0.86f, v * 0.62f);
         }
 
         /// <summary>Premier plan de la galerie : plancher de fonte, balustrade à barreaux et longue-vue de laiton sur trépied.</summary>
@@ -690,65 +538,151 @@ namespace FishAndChill.Editor
         /// <summary>Version vue du large : le même dessin réduit quatre fois.</summary>
         public static Color[,] Far(Color[,] near) => PixelArt.Downscale(near, 4, 0.3f);
 
-        public const int LegendShadowFrames = 4;
+        // ---------- La baleine à bosse de près, pour la longue-vue ----------
+
+        /// <summary>Bout du museau dans <see cref="WhaleBody"/> (pixels, y depuis le bas).</summary>
+        private const float NoseX = 190f, NoseY = 66f;
+
+        private static float Along(float s, params float[] k)
+        {
+            for (int i = 0; i + 3 < k.Length; i += 2)
+            {
+                if (s > k[i + 2]) continue;
+                float t = Mathf.Clamp01((s - k[i]) / (k[i + 2] - k[i]));
+                return Mathf.Lerp(k[i + 1], k[i + 3], Mathf.SmoothStep(0f, 1f, t) * 0.5f + t * 0.5f);
+            }
+
+            return k[k.Length - 1];
+        }
+
+        private static float WhaleTop(float s) => Along(s, 0f, 1.5f, 6f, 5f, 16f, 8f, 27f, 10.5f, 34f, 13.5f, 48f, 17f, 68f, 19f, 90f, 16f, 112f, 9.5f, 132f, 4.5f, 146f, 3f);
+        private static float WhaleBottom(float s) => -Along(s, 0f, 3f, 4f, 9f, 12f, 15f, 28f, 20.5f, 48f, 22.5f, 68f, 21f, 90f, 14.5f, 112f, 7.5f, 132f, 3.6f, 146f, 2.6f);
+        private static float WhaleMouth(float s) => Along(s, 0f, -1.5f, 12f, -1f, 24f, -3.5f, 34f, -8.5f, 38f, -11f);
+
+        private static readonly Color Slate = C(0.212f, 0.243f, 0.322f), SlateBack = C(0.118f, 0.137f, 0.196f), WhalePale = C(0.871f, 0.894f, 0.918f), WhaleGrey = C(0.588f, 0.635f, 0.698f);
+
+        private static Color Lit(Color c, float light)
+        {
+            c = light < 1f ? c * light : Color.Lerp(c, C(0.86f, 0.93f, 1f), (light - 1f) * 0.8f);
+            c.a = 1f;
+            return c;
+        }
 
         /// <summary>
-        /// La première légende vue de nuit à la longue-vue (Tuna, murène géante) : seulement un long dos sombre qui ondule
-        /// juste sous la surface, 240×44, pivot au milieu en bas (4 images d'ondulation). Ni tête ni queue : le corps se
-        /// perd dans le noir aux deux bouts. Crête de la longue dorsale, marbrures, reflets de lune sur l'eau qu'il soulève.
+        /// La baleine à bosse entière, de profil, tête à droite (200×116) : bosses du museau, gorge plissée claire, longues
+        /// nageoires tachées, balanes du menton, petite dorsale. <c>UI/SpyglassPainter</c> la tourne et la découpe à la ligne d'eau.
         /// </summary>
-        public static Color[,] LegendShadow(int frame)
+        public static Color[,] WhaleBody()
         {
-            const int w = 300, h = 56;
-            var p = new Color[w, h];
-            float phase = frame * Mathf.PI * 0.5f;
-            Color black = C(0.00f, 0.01f, 0.02f), body = C(0.01f, 0.03f, 0.06f), mottle = C(0.05f, 0.09f, 0.14f), fin = C(0.01f, 0.02f, 0.04f);
-            Color swell = C(0.20f, 0.30f, 0.48f), moon = C(0.78f, 0.86f, 0.98f), moonDim = C(0.46f, 0.56f, 0.74f);
-            for (int x = 0; x < w; x++)
+            var p = new Color[200, 116];
+            WhaleTailFin(p);
+            WhaleFlipper(p, 52f, new Vector2(0.75f, -0.62f), 34f, 5f, 0.5f);
+            for (int x = 0; x < 200; x++)
+            for (int y = 0; y < 116; y++)
             {
-                // Le corps se perd dans le noir aux deux bouts, en pointillé (on ne voit pas tout le poisson).
-                float fade = Mathf.Clamp01(Mathf.Min(x, w - 1 - x) / 80f);
-                float center = 24f + 7f * Mathf.Sin(x * 2f * Mathf.PI / 140f - phase);
-                float half = 9f + 1.5f * Mathf.Sin(x * 0.045f + 1.3f);
-                for (int y = 0; y < h; y++)
+                float s = NoseX - x, d = y - NoseY;
+                if (s < 0f || s > 147f) continue;
+                float top = WhaleTop(s), bottom = WhaleBottom(s);
+                float knob = s > 3f && s < 27f ? Mathf.Max(0f, Mathf.Sin(s * 1.35f)) * 1.5f : 0f;
+                float dorsal = s > 86f && s < 101f ? Mathf.Max(0f, Along(s, 86f, 0f, 91f, 3f, 95f, 7f, 98f, 5f, 101f, 0f)) : 0f;
+                if (d > top + knob + dorsal || d < bottom) continue;
+                float v = Mathf.Clamp01((d - bottom) / (top - bottom)), cloud = Mathf.PerlinNoise(s * 0.07f + 2f, d * 0.12f + 30f), grain = Mathf.PerlinNoise(s * 0.5f, d * 0.5f + 9f) - 0.5f;
+                float light = 0.62f + 0.5f * Mathf.Pow(Mathf.Sin(Mathf.Clamp01(v * 0.86f + 0.08f) * Mathf.PI), 0.8f) + (v - 0.55f) * 0.42f + grain * 0.12f;
+                if (v > 0.7f && v < 0.84f && cloud > 0.42f) light += 0.2f;   // dos mouillé
+                Color c = Color.Lerp(Slate, SlateBack, Mathf.InverseLerp(0.55f, 1f, v + (cloud - 0.5f) * 0.5f));
+                float limit = (s < 66f ? Mathf.Lerp(-5f, -9f, s / 66f) : Mathf.Lerp(-9f, -26f, (s - 66f) / 40f)) + (cloud - 0.5f) * 9f;
+                if (s < 38f) limit = Mathf.Min(limit, WhaleMouth(s) - 2.5f);
+                if (d < limit && s < 108f)
                 {
-                    float noise = ((x * 73 + y * 151 + frame * 37) % 97) / 97f;
-                    if (noise > fade) continue;
-                    float d = y + 0.5f - center;
-                    Color c = Color.clear;
-                    if (Mathf.Abs(d) <= half)
-                    {
-                        bool rim = Mathf.Abs(d) > half - 2f;
-                        bool spot = !rim && ((x * 7 + y * 13 + x / 9 * 5) % 17 == 0 || (x * 3 + y * 11) % 23 == 0);
-                        c = rim ? black : spot ? mottle : body;
-                        c.a = rim ? 0.8f : 0.92f;
-                    }
-                    else if (d > half && d <= half + 3f && (x + frame) % 3 != 0)
-                    {
-                        c = fin;   // la longue dorsale, en crête dentelée sur tout le dos
-                        c.a = 0.85f;
-                    }
-                    else if (d > half + 3f && d <= half + 4.5f)
-                    {
-                        c = swell;   // l'eau qu'il soulève, plus claire, épouse son dos
-                        c.a = 0.55f;
-                    }
-                    else if (d < -half && d >= -half - 1.5f)
-                    {
-                        c = swell;
-                        c.a = 0.3f;
-                    }
+                    // La gorge claire et ses longs plis.
+                    bool fold = s < 84f && Mathf.Repeat((d - bottom) * (1f + s * 0.002f) + Mathf.Sin(s * 0.05f) * 1.5f, 3.4f) < 1.05f;
+                    c = fold ? C(0.502f, 0.549f, 0.635f) : cloud > 0.66f ? WhaleGrey : WhalePale;
+                    light = 0.66f + 0.42f * (d - bottom) / Mathf.Max(1f, limit - bottom) + grain * 0.1f;
+                }
+                else if (Mathf.PerlinNoise(s * 0.31f + 50f, d * 0.31f) > 0.75f) c = Color.Lerp(c, WhaleGrey, 0.45f);   // cicatrices
 
-                    if (d > half + 4.5f && d <= half + 6f && (x * 7 + frame * 13) % 11 < 2)
-                    {
-                        c = (x + y) % 2 == 0 ? moon : moonDim;   // reflets de lune sur la vague
-                        c.a = 0.9f;
-                    }
+                if (knob > 0.6f && d > top - 3f) light += 0.35f;
+                if (s < 39f && Mathf.Abs(d - WhaleMouth(s)) < 0.8f)
+                {
+                    c = C(0.055f, 0.063f, 0.094f);
+                    light = 1f;
+                }
 
-                    if (c.a > 0f) p[x, y] = c;
+                p[x, y] = Lit(c, Mathf.Clamp(light, 0.4f, 1.5f));
+            }
+
+            void Dot(float s, float d, Color c) => p[Mathf.RoundToInt(NoseX - s), Mathf.RoundToInt(NoseY + d)] = c;
+
+            // L'oeil, puis les balanes du menton.
+            for (int i = 0; i < 4; i++) Dot(41f + i % 2, -6f + i / 2, C(0.03f, 0.035f, 0.055f));
+            Dot(41f, -5f, C(0.82f, 0.88f, 0.94f));
+            for (int i = 0; i < 5; i++) Dot(39.5f + i, -3.6f, C(0.376f, 0.424f, 0.518f));
+            var random = new System.Random(4);
+            for (int i = 0; i < 16; i++)
+            {
+                float s = 3f + (float)random.NextDouble() * 13f, d = WhaleBottom(s) + 1.5f + (float)random.NextDouble() * 5f;
+                Dot(s, d, C(0.808f, 0.8f, 0.729f));
+                Dot(s, d - 1f, C(0.43f, 0.44f, 0.44f));
+            }
+
+            WhaleFlipper(p, 50f, new Vector2(0.45f, -0.9f), 44f, 6.2f, 0.78f);
+            PixelArt.SelectiveOutline(p, C(0.035f, 0.043f, 0.07f), 0.65f);
+            return p;
+        }
+
+        /// <summary>La caudale vue de profil, deux lobes en perspective.</summary>
+        private static void WhaleTailFin(Color[,] p)
+        {
+            for (int x = 0; x < 200; x++)
+            for (int y = 0; y < 116; y++)
+            {
+                float s = NoseX - x - 143f, d = y - NoseY, a = Mathf.Abs(d) / (d > 0f ? 25f : 19f);
+                if (a > 1f) continue;
+                float lead = -1f + 20f * Mathf.Pow(a, 1.35f), trail = 11f + 13f * Mathf.Pow(a, 1.1f) - 6f * Mathf.Exp(-a * a * 50f);
+                if (a > 0.86f) trail = Mathf.Lerp(trail, lead, (a - 0.86f) / 0.14f);
+                if (Mathf.Sin(a * 34f) > 0.6f) trail -= 1.2f;
+                if (s < lead || s > trail) continue;
+                float m = (s - lead) / Mathf.Max(1f, trail - lead), noise = Mathf.PerlinNoise(x * 0.2f, y * 0.2f);
+                p[x, y] = Lit(Color.Lerp(Slate, SlateBack, m * 0.8f), d > 0f ? 1.12f - m * 0.3f + noise * 0.2f : 0.72f + noise * 0.15f);
+            }
+        }
+
+        /// <summary>Une longue nageoire pectorale, bosselée devant, blanche tachée de gris.</summary>
+        private static void WhaleFlipper(Color[,] p, float root, Vector2 way, float length, float wide, float light)
+        {
+            way.Normalize();
+            var across = new Vector2(-way.y, way.x);
+            for (int x = 0; x < 200; x++)
+            for (int y = 0; y < 116; y++)
+            {
+                var q = new Vector2(NoseX - x - root, y - NoseY + 12f);
+                float a = Vector2.Dot(q, way) / length, u = Vector2.Dot(q, across) - 6f * a * a;
+                if (a < 0f || a > 1f) continue;
+                float r = wide * (a < 0.12f ? 0.7f + a * 2.5f : Mathf.Lerp(1f, 0.32f, Mathf.Pow((a - 0.12f) / 0.88f, 1.25f))) * (a > 0.93f ? Mathf.Sqrt(1f - (a - 0.93f) / 0.07f) : 1f);
+                if (u > r || u < -r - (u < 0f ? Mathf.Max(0f, Mathf.Sin(a * 30f)) * 0.9f : 0f)) continue;
+                float v = (u + r) / (2f * Mathf.Max(0.01f, r));
+                Color c = a > 0.95f || Mathf.PerlinNoise(x * 0.16f + 5f, y * 0.16f) > 0.62f ? WhaleGrey : WhalePale;
+                if (v < 0.2f) c = Color.Lerp(c, Slate, 0.55f);
+                p[x, y] = Lit(c, light + 0.32f * Mathf.Sin(Mathf.Clamp01(v) * Mathf.PI) - (v > 0.8f ? 0.2f : 0f));
+            }
+        }
+
+        /// <summary>La queue dressée hors de l'eau, vue de dos (80×70), dessous blanc taché.</summary>
+        public static Color[,] WhaleTail()
+        {
+            var p = new Color[80, 70];
+            Fluke(p, new Vector2(40f, 34f), Vector2.up, Vector2.right, 34f, 0, true);
+            for (int y = 0; y < 38; y++)
+            {
+                float half = 4.5f + (34 - y) * 0.12f;
+                for (int x = (int)(40f - half); x <= 40f + half; x++)
+                {
+                    float u = (x - 40f) / half;
+                    p[x, y] = Tone(SkinTones, 0.75f - u * 0.4f - Mathf.Abs(u) * 0.3f);
                 }
             }
 
+            PixelArt.SelectiveOutline(p, Ink, 0.5f);
             return p;
         }
     }

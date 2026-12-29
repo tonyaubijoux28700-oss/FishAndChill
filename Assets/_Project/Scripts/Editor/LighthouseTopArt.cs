@@ -97,14 +97,15 @@ namespace FishAndChill.Editor
 
         /// <summary>
         /// Ce qu'on voit en bas, tout autour de la galerie (4 images en boucle) : la pointe nord de l'île sous la tour
-        /// (herbe, chemin de terre qui monte du village, plage, rochers) et la mer tout autour, crêtes qui glissent, ressac qui
-        /// avance et recule sur le sable ; l'ombre de la galerie par-dessus.
+        /// (herbe, chemin de terre qui monte du village, plage, rochers) et la mer tout autour, mêmes vagues que celles de l'île (tuiles
+        /// <c>Eau_0</c> et <c>Eau_1</c>), eau claire et ressac au bord ; l'ombre de la galerie par-dessus.
         /// </summary>
         public static Color[,] Sea(int frame)
         {
             var p = new Color[SeaWidth, SeaHeight];
-            Color deep = C(0.10f, 0.32f, 0.52f), crest = C(0.20f, 0.46f, 0.66f), glint = C(0.70f, 0.88f, 0.98f), foam = C(0.92f, 0.97f, 1f);
-            Color shallow = C(0.24f, 0.62f, 0.70f);
+            Color deep = C(0.05f, 0.24f, 0.42f), foam = C(0.95f, 0.98f, 1f), shallow = C(0.46f, 0.86f, 0.84f);
+            Color[,] waves = PixelArt.Load($"Assets/_Project/Art/Tiles/Eau_0_f{frame}.png"), others = PixelArt.Load($"Assets/_Project/Art/Tiles/Eau_1_f{frame}.png");
+            int tile = waves.GetLength(0);
             Color grass = C(0.33f, 0.65f, 0.31f), grassDark = C(0.25f, 0.54f, 0.26f), grassLight = C(0.46f, 0.76f, 0.38f);
             Color sand = C(0.95f, 0.87f, 0.66f), sandShade = C(0.89f, 0.79f, 0.57f), wetSand = C(0.80f, 0.70f, 0.50f);
             Color rock = C(0.52f, 0.52f, 0.54f), rockDark = C(0.34f, 0.34f, 0.38f), rockLight = C(0.70f, 0.70f, 0.72f);
@@ -123,17 +124,18 @@ namespace FishAndChill.Editor
                     Color c;
                     if (above > 0f)
                     {
-                        int row = y / 9;
-                        int dir = row % 2 == 0 ? 1 : -1;
-                        int phase = ((x + row * 13 + dir * frame * 6) % 24 + 24) % 24;
-                        c = Color.Lerp(deep, C(0.08f, 0.27f, 0.46f), Mathf.PerlinNoise(x * 0.01f, y * 0.012f) * 0.8f);
-                        c = Color.Lerp(shallow, c, Mathf.Clamp01(above / 40f));          // eau claire près du bord
-                        if (y % 9 == 0 && phase < 6) c = Color.Lerp(c, crest, Mathf.Clamp01(above / 20f) * 0.6f + 0.4f);
-                        if (y % 9 == 1 && phase == 2 && (row + x / 24) % 3 == 0) c = glint;
+                        Color[,] water = (x / tile * 7 + y / tile * 13) % 5 < 2 ? others : waves;
+                        c = water[x % tile, y % tile];
+                        // La côte est en biais : distance au rivage, pas seulement vers le haut.
+                        float shore = above / Mathf.Sqrt(1f + Mathf.Pow(dx / 300f, 1.2f) * 2.6f);
+                        c = Color.Lerp(c, deep, Mathf.Clamp01((shore - 40f) / 190f) * 0.42f + Mathf.PerlinNoise(x * 0.008f + 4f, y * 0.011f) * 0.16f);
+                        c = Color.Lerp(c, shallow, Mathf.Round(Mathf.Clamp01(1f - shore / 34f) * 5f) / 5f * 0.72f);   // eau claire près du bord
                         // Ressac : une ligne d'écume qui avance et recule, une seconde plus au large.
-                        float wash = 3f + swell * 3f;
-                        if (above < wash && Mathf.PerlinNoise(x * 0.09f + frame * 0.7f, y * 0.09f) > 0.3f) c = foam;
-                        else if (Mathf.Abs(above - 14f - swell * 4f) < 1.2f && Mathf.PerlinNoise(x * 0.05f, frame + 0.5f) > 0.45f) c = Color.Lerp(c, foam, 0.7f);
+                        float wash = 2.5f + swell * 2f + (Mathf.PerlinNoise(x * 0.06f, frame * 0.3f) - 0.5f) * 4f;
+                        float second = shore - 12f - swell * 4f - (Mathf.PerlinNoise(x * 0.05f, y * 0.05f) - 0.5f) * 7f;
+                        if (shore < wash) c = foam;
+                        else if (Mathf.Abs(second) < 1f && Mathf.PerlinNoise(x * 0.05f + frame * 0.2f, 2f) > 0.4f) c = Color.Lerp(c, Color.white, 0.65f);
+                        c.a = 1f;
                     }
                     else
                     {
