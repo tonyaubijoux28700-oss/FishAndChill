@@ -577,7 +577,7 @@ namespace FishAndChill.Villagers
         {
             int need = IntroQuest.Species;
             int before = _aquarium.TotalProgress(out _);
-            bool questFirst = (IntroQuest.Active && before >= need) || (IntroQuest.Done && !IntroQuest.KeyGiven);
+            bool questFirst = (IntroQuest.Active && before >= need) || (IntroQuest.Done && !IntroQuest.AquariumGiven);
             var lines = new List<string>();   // la quête
             var sack = new List<string>();    // les espèces du sac
             var names = new List<string>();
@@ -704,19 +704,31 @@ namespace FishAndChill.Villagers
                     lines.Add("La Dr Hina Teva t'attend au laboratoire. Raconte-lui ce que tu as vu au phare.");
                 }
             }
-            else if (IntroQuest.Done && !IntroQuest.KeyGiven)
+            else if (IntroQuest.Done && !IntroQuest.HouseKeyGiven)
             {
-                // Après la scientifique : la clé de la maison, et la première salle de l'aquarium à remplir.
+                // Après la scientifique : la clé de la maison, et une vraie nuit.
                 lines.Add("Alors, la Dr Teva t'a confié Tuna ? Ça ne m'étonne pas d'elle... Ni de toi.");
                 lines.Add("Tu sais, depuis ton arrivée, tu as abattu un sacré travail. Les bassins se remplissent, Mamie Rose mange du poisson frais, et l'île recommence à sourire.");
                 lines.Add("Pour te remercier, j'ai quelque chose pour toi. La maison au toit de tuiles, celle du vieux Marco, est vide depuis qu'il a quitté l'île. Tiens, voici la clé : elle est à toi.");
                 lines.Add("Il a laissé son vieux coffre de marin, le bleu, à droite de la porte. Jettes-y un oeil : s'il y a quelque chose d'utile, garde-le.");
                 lines.Add("Un vrai lit, ça te changera du sable ! Tu y dormiras, et tu pourras te reposer entre deux pêches.");
                 lines.Add("(Tu reçois la clé de ta maison.)");
-                lines.Add("Et maintenant, au travail : chaque étage de l'aquarium est une salle, une par région du monde. On commence par la première, celle de Mahana.");
+                lines.Add("Allez, assez travaillé pour aujourd'hui. Rentre dormir, et repasse me voir demain matin : j'aurai quelque chose de grand à te confier.");
+                lines.Add("(Nouvel objectif : dormir dans ta maison.)");
+                IntroQuest.MarkHouseKeyGiven();
+            }
+            else if (IntroQuest.Done && !IntroQuest.Slept)
+            {
+                lines.Add("Encore debout ? Rentre dormir ! Ta maison est celle au toit de tuiles. On parlera demain matin.");
+            }
+            else if (IntroQuest.Done && !IntroQuest.AquariumGiven)
+            {
+                // Au matin : la première salle de l'aquarium à remplir. La vendeuse de l'animalerie déboule juste après (PetSeller).
+                lines.Add("Ah, te voilà ! Alors, bien dormi ? Ça vaut mieux que le sable, pas vrai ?");
+                lines.Add("Bon, au travail : chaque étage de l'aquarium est une salle, une par région du monde. On commence par la première, celle de Mahana.");
                 lines.Add("Remplis ses bassins avec toutes les espèces de l'île. Quand elle sera complète, on passera à la suivante.");
                 lines.Add("(Nouvelle quête : Remplir l'aquarium.)");
-                IntroQuest.MarkKeyGiven();
+                IntroQuest.MarkAquariumGiven();
             }
             else if (names.Count > 0)
             {

@@ -641,13 +641,14 @@ namespace FishAndChill.UI
             }
         }
 
-        /// <summary>Où mène l'étape en cours de l'introduction (<see cref="Story.IntroObjective"/>) ; ensuite, la quête suivie, sinon celle des fossiles.</summary>
+        /// <summary>Où mène l'étape en cours de l'introduction (<see cref="Story.IntroObjective"/>) ; ensuite, la quête suivie ; sinon un gisement repéré, ou la quête des fossiles si aucune autre n'est suivie.</summary>
         private Vector2? GoalPosition()
         {
             Story.IntroObjective objective = Story.IntroScene.Playing ? null : Story.IntroObjective.Current(_progress);
             if (objective != null) return SpotOf(objective.Target);
             if (QuestTracker.Spot.HasValue) return QuestTracker.Spot;
-            return FossilSite.Instance != null ? FossilSite.Instance.Goal : null;
+            if (FossilSite.Instance == null || QuestTracker.Following && !FossilSite.Instance.Hunting) return null;
+            return FossilSite.Instance.Goal;
         }
 
         /// <summary>Cet endroit est-il sur l'île où l'on se trouve ?</summary>
@@ -655,6 +656,8 @@ namespace FishAndChill.UI
 
         /// <summary>L'épingle dorée, pour le repère dans le monde.</summary>
         public Sprite GoalSprite => _goalSprite;
+
+        private HouseBuilding _house;
 
         /// <summary>Une destination de l'introduction, dehors.</summary>
         public Vector2? SpotOf(Story.IntroObjective.Goal goal)
@@ -670,6 +673,9 @@ namespace FishAndChill.UI
                 case Story.IntroObjective.Goal.Lighthouse:
                     if (_lighthouse == null) _lighthouse = FindAnyObjectByType<World.Lighthouse>();
                     return _lighthouse != null ? (Vector2)_lighthouse.transform.position : (Vector2?)null;
+                case Story.IntroObjective.Goal.House:
+                    if (_house == null) _house = FindAnyObjectByType<HouseBuilding>();
+                    return _house != null ? _house.OutsideDoor : (Vector2?)null;
                 case Story.IntroObjective.Goal.Granny: return Above(Story.IntroQuest.Granny);
                 case Story.IntroObjective.Goal.Customer: return Above(Story.IntroQuest.FirstCustomer);
                 default: return null;

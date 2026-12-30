@@ -14,7 +14,7 @@ namespace FishAndChill.World
 
         /// <summary>Fermée pendant l'introduction, puis jusqu'à son tour dans la visite de l'île (la machine à capsules devenue folle).</summary>
         public override string ClosedReason => !Story.IntroQuest.IslandOpen ? "Fermé. « On range les tenues. Revenez bientôt ! »"
-            : !Story.IntroQuest.KeyGiven || Story.IslandVisit.ClothesDue || Story.IslandVisit.ClothesShopOpen ? null
+            : !Story.IntroQuest.AquariumGiven || Story.IslandVisit.ClothesDue || Story.IslandVisit.ClothesShopOpen ? null
             : "Fermé. « Grand entretien de la machine à capsules. Tout va très bien se passer. »";
 
         public override string DoorName => "Boutique de vêtements";

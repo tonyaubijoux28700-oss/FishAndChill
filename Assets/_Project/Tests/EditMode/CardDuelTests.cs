@@ -86,7 +86,7 @@ namespace FishAndChill.Tests
         [Test]
         public void Card_IsGiven_ThenReturned_ThenTheShopOpens()
         {
-            IntroQuest.MarkKeyGiven();
+            IntroQuest.MarkAquariumGiven();
             IslandVisit.MarkStarted();
             foreach (string pet in IslandVisit.Fugitives) IslandVisit.MarkFound(pet);
             Assert.That(IslandVisit.CardDue, Is.False);
@@ -104,7 +104,7 @@ namespace FishAndChill.Tests
         [Test]
         public void SaveWithCards_SkipsTheStolenCard()
         {
-            IntroQuest.MarkKeyGiven();
+            IntroQuest.MarkAquariumGiven();
             IslandVisit.MarkCardShopOpen();
             IslandVisit.MarkPetShopOpen();
             Assert.That(IslandVisit.CardDue || IslandVisit.CardAwaited || IslandVisit.Challenged, Is.False);

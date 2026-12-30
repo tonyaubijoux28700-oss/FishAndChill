@@ -108,7 +108,7 @@ namespace FishAndChill.Tests
         public void TheClothesShop_WaitsForTheTwoOthers()
         {
             Assert.That(IslandVisit.ClothesDue, Is.False);
-            IntroQuest.MarkKeyGiven();
+            IntroQuest.MarkAquariumGiven();
             IslandVisit.MarkPetShopOpen();
             Assert.That(IslandVisit.ClothesDue, Is.False);
             IslandVisit.MarkCardShopOpen();

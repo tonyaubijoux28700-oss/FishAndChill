@@ -14,7 +14,7 @@ namespace FishAndChill.World
 
         /// <summary>Fermée pendant l'introduction, puis tant que les trois animaux en fuite ne sont pas rentrés.</summary>
         public override string ClosedReason => !Story.IntroQuest.IslandOpen ? "Fermé. « Réouverture dès que l'île aura retrouvé son pêcheur ! »"
-            : !Story.IntroQuest.KeyGiven || Story.IslandVisit.PetShopOpen ? null
+            : !Story.IntroQuest.AquariumGiven || Story.IslandVisit.PetShopOpen ? null
             : "Fermé. « Trois animaux en fuite ! Je rouvre dès qu'ils sont rentrés. »";
 
         public override string DoorName => "Animalerie";

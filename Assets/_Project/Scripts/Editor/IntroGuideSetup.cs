@@ -27,7 +27,7 @@ namespace FishAndChill.Editor
             so.FindProperty("_map").objectReferenceValue = Object.FindAnyObjectByType<WorldMap>();
             so.FindProperty("_skin").objectReferenceValue = skin;
             so.FindProperty("_lock").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>($"{Ui}/Licences/Cadenas.png");
-            string[] icons = { "IconeCanne", "IconeAquarium", "IconeBoutique", "IconeMaison", "Bulle_Commande", "IconePhare", "IconeLaboratoire" };
+            string[] icons = { "IconeCanne", "IconeAquarium", "IconeBoutique", "IconeMaison", "Bulle_Commande", "IconePhare", "IconeLaboratoire", "IconeMaison" };
             SerializedProperty list = so.FindProperty("_icons");
             list.arraySize = icons.Length;
             for (int i = 0; i < icons.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>($"{Ui}/{icons[i]}.png");

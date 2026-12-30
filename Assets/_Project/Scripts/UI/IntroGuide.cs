@@ -134,7 +134,7 @@ namespace FishAndChill.UI
             if (Time.unscaledTime >= _nextDoors)
             {
                 _nextDoors = Time.unscaledTime + 0.25f;
-                foreach ((InteriorBuilding building, SpriteRenderer padlock) in _doors) padlock.enabled = (running || (IntroQuest.KeyGiven && (building is PetShopBuilding || building is CardShopBuilding || building is ClothesShopBuilding))) && building.ClosedReason != null;
+                foreach ((InteriorBuilding building, SpriteRenderer padlock) in _doors) padlock.enabled = (running || (IntroQuest.AquariumGiven && (building is PetShopBuilding || building is CardShopBuilding || building is ClothesShopBuilding))) && building.ClosedReason != null;
                 // Partie commencée avant que la boutique soit fermée : les trois espèces sont déjà rendues.
                 if (running && _progress.Aquarium.SpeciesCount >= IntroQuest.Species) IntroQuest.MarkShopOpen();
             }
@@ -181,7 +181,7 @@ namespace FishAndChill.UI
             float start = _cycle.Hour;
             float hours = Mathf.Repeat(target - start, 24f);
             _duskTitle.text = night ? "La nuit tombe..." : "Un nouveau jour se lève";
-            _duskDetail.text = night ? (IntroQuest.LighthouseAsked ? "Le phare s'allume sur la pointe nord" : "Le mérou paon va bientôt sortir")
+            _duskDetail.text = night ? (IntroQuest.HouseKeyGiven ? "Ton lit t'attend, dans la maison au toit de tuiles" : IntroQuest.LighthouseAsked ? "Le phare s'allume sur la pointe nord" : "Le mérou paon va bientôt sortir")
                 : IntroQuest.LegendTold ? "Le laboratoire vient d'ouvrir" : "L'île se réveille doucement";
             for (float t = 0f; t < SweepSeconds; t += Time.unscaledDeltaTime)
             {
@@ -384,6 +384,7 @@ namespace FishAndChill.UI
 
         private void UpdateMarkers(bool running)
         {
+            QuestTracker.Following = _shown != null;
             QuestTracker.Spot = _shown != null && !_shown.Intro && _done < 0f ? Outside(_shown) : null;
             bool free = _shown != null && _done < 0f && !_player.Locked && !_sweeping;
             Vector2? spot = !free ? null : _shown.Intro ? (running ? Spot(_shown.Target) : null) : TrackedSpot(_shown);
@@ -468,6 +469,7 @@ namespace FishAndChill.UI
                     return curator != null ? (Vector2)curator.transform.position + new Vector2(0f, 1.3f) : (Vector2?)null;
                 case ShopBuilding shop when goal == IntroObjective.Goal.Shop: return shop.CounterFront;
                 case LabBuilding lab when goal == IntroObjective.Goal.Lab: return lab.DeskFront;
+                case HouseBuilding house when goal == IntroObjective.Goal.House: return house.BedFront;
                 case LighthouseTop top when goal == IntroObjective.Goal.Lighthouse: return top.InteriorOrigin + LighthouseTop.ScopeFront;
                 default: return room.InsideDoor + new Vector2(0f, -0.5f);
             }

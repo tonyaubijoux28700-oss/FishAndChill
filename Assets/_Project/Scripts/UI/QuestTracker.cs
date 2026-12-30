@@ -25,11 +25,15 @@ namespace FishAndChill.UI
         /// <summary>Où mène la quête suivie, dehors (épingle de la minimap), ou rien.</summary>
         public static UnityEngine.Vector2? Spot { get; set; }
 
+        /// <summary>Une quête est affichée sur le côté : la minimap ne montre alors que sa destination, pas celle d'une autre quête.</summary>
+        public static bool Following { get; set; }
+
         public static void Load(string saved)
         {
             _choice = saved ?? string.Empty;
             _before = string.Empty;
             Spot = null;
+            Following = false;
         }
 
         /// <summary>Le titre de la quête suivie ; null si aucune.</summary>

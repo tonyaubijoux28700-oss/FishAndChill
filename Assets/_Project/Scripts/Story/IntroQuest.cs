@@ -91,12 +91,24 @@ namespace FishAndChill.Story
         /// <summary>
         /// Étape 9, la dernière : le conservateur envoie au laboratoire ; la scientifique raconte ce qu'elle sait de Tuna et
         /// donne la grande quête des légendes (<see cref="UI.LegendQuest"/>), en commençant par l'Idole de corail : l'Introduction est alors terminée (<see cref="Done"/>).
-        /// Ensuite le conservateur donne la clé de la maison et la première salle à remplir (<see cref="KeyGiven"/>).
+        /// Ensuite, dans l'ordre : le conservateur donne la clé de la maison (<see cref="HouseKeyGiven"/>), le soir tombe, on dort chez soi
+        /// (<see cref="Slept"/>), et au matin il confie la première salle à remplir (<see cref="AquariumGiven"/>).
         /// </summary>
         public const string FirstLegend = "tuna";
-        private const string KeyFlag = "quete-introduction:cle";
-        public static bool KeyGiven => VillagerMemory.HasMet(KeyFlag);
-        public static void MarkKeyGiven() => VillagerMemory.MarkMet(KeyFlag);
+        private const string HouseKeyFlag = "quete-introduction:maison";
+        private const string SleptFlag = "quete-introduction:nuit";
+        private const string AquariumFlag = "quete-introduction:cle";   // du temps où la clé et l'aquarium étaient donnés ensemble
+
+        public static bool HouseKeyGiven => VillagerMemory.HasMet(HouseKeyFlag) || AquariumGiven;
+        public static void MarkHouseKeyGiven() => VillagerMemory.MarkMet(HouseKeyFlag);
+
+        /// <summary>La première nuit dans son lit.</summary>
+        public static bool Slept => VillagerMemory.HasMet(SleptFlag) || AquariumGiven;
+        public static void MarkSlept() => VillagerMemory.MarkMet(SleptFlag);
+
+        /// <summary>L'introduction est finie : toute l'île est ouverte.</summary>
+        public static bool AquariumGiven => VillagerMemory.HasMet(AquariumFlag);
+        public static void MarkAquariumGiven() => VillagerMemory.MarkMet(AquariumFlag);
 
         private const string FlagPrefix = "quete-introduction:";
 
@@ -124,21 +136,21 @@ namespace FishAndChill.Story
         public static void SkipForOldSave()
         {
             foreach (string flag in new[] { BaitFlag, NightFishFlag, GrannyAskedFlag, GrannyVisitedFlag, GrannyServedFlag, OrdersFlag,
-                         OrderFlag, RodFlag, ShopFlag, ShelvesFlag, LighthouseFlag, LegendSeenFlag, LegendToldFlag, FirstCatchFlag, DoneFlag, KeyFlag })
+                         OrderFlag, RodFlag, ShopFlag, ShelvesFlag, LighthouseFlag, LegendSeenFlag, LegendToldFlag, FirstCatchFlag, DoneFlag, AquariumFlag })
             {
                 VillagerMemory.MarkMet(flag);
             }
         }
 
         /// <summary>La maison reste fermée tant que le conservateur n'en a pas donné la clé.</summary>
-        public static bool HouseLocked => VillagerMemory.HasMet(Curator) && !KeyGiven;
+        public static bool HouseLocked => VillagerMemory.HasMet(Curator) && !HouseKeyGiven;
 
         public static bool Guiding(PlayerProgress progress) =>
             Active && !FirstCatchDone && !IntroScene.Playing && progress != null && progress.Bag != null && progress.Aquarium != null
             && progress.Bag.Count == 0 && progress.Aquarium.SpeciesCount == 0;
 
-        /// <summary>L'introduction est en cours, jusqu'à la clé de la maison (le conservateur rencontré).</summary>
-        public static bool Running => VillagerMemory.HasMet(Curator) && !KeyGiven;
+        /// <summary>L'introduction est en cours, jusqu'à ce que l'aquarium soit confié (le conservateur rencontré).</summary>
+        public static bool Running => VillagerMemory.HasMet(Curator) && !AquariumGiven;
 
         /// <summary>
         /// Étape 6 : la première commande. Mamie Rose offre la besace de son mari, le conservateur explique les « ! », et seule
@@ -153,7 +165,7 @@ namespace FishAndChill.Story
         public static void MarkOrderServed() => VillagerMemory.MarkMet(OrderFlag);
 
         /// <summary>Cet habitant peut-il passer commande (« ! », journal) ? Personne avant que le conservateur l'explique.</summary>
-        public static bool OrdersOpen(string villagerId) => KeyGiven || Done || OrderServed || (OrdersExplained && villagerId == FirstCustomer);
+        public static bool OrdersOpen(string villagerId) => AquariumGiven || Done || OrderServed || (OrdersExplained && villagerId == FirstCustomer);
 
         /// <summary>
         /// Étape 7 : la canne légère, achetée au marchand, puis essayée sur un poisson nerveux (<see cref="RodTried"/>).
@@ -226,7 +238,7 @@ namespace FishAndChill.Story
         public static bool IslandOpen => !Running;
 
         /// <summary>L'étape en cours se joue de nuit.</summary>
-        public static bool NightStep => Running && IntroHours.IsNightStep(NightFishAsked, GrannyAsked, LighthouseAsked, LegendTold);
+        public static bool NightStep => Running && IntroHours.IsNightStep(NightFishAsked, GrannyAsked, LighthouseAsked, LegendTold, HouseKeyGiven, Slept);
 
         /// <summary>Une espèce pas encore pêchée dont le carnet montre quand même le nom.</summary>
         public static bool Named(string speciesId) => speciesId == NightFish && NightFishAsked;

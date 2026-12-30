@@ -39,8 +39,8 @@ namespace FishAndChill.Story
         /// <summary>La carte que la poule a dans le bec (<see cref="Collection.CardCatalog.Card.Id"/>) : le Baliste clown.</summary>
         public const string LostCard = "balistoides-conspicillum";
 
-        /// <summary>La vendeuse peut débouler dans le hall : la clé et l'aquarium sont donnés, elle n'est pas encore venue.</summary>
-        public static bool Due => IntroQuest.KeyGiven && !Started && !PetShopOpen;
+        /// <summary>La vendeuse peut débouler dans le hall : l'aquarium est confié, au matin de la première nuit chez soi, elle n'est pas encore venue.</summary>
+        public static bool Due => IntroQuest.AquariumGiven && !Started && !PetShopOpen;
 
         public static bool Started => VillagerMemory.HasMet(StartedFlag);
         public static void MarkStarted() => VillagerMemory.MarkMet(StartedFlag);
@@ -72,7 +72,7 @@ namespace FishAndChill.Story
         public static void MarkCardGiven() => VillagerMemory.MarkMet(CardGivenFlag);
 
         /// <summary>Les animaux sont rentrés sans qu'on parle de la carte (partie d'avant cette étape) : la vendeuse nous rattrape.</summary>
-        public static bool CardDue => IntroQuest.KeyGiven && PetShopOpen && !CardGiven && !CardShopOpen;
+        public static bool CardDue => IntroQuest.AquariumGiven && PetShopOpen && !CardGiven && !CardShopOpen;
 
         /// <summary>La vendeuse de cartes l'a revue : elle attend à sa table de jeu.</summary>
         public static bool CardReturned => VillagerMemory.HasMet(CardReturnedFlag);
@@ -89,7 +89,7 @@ namespace FishAndChill.Story
         public static void MarkCardShopOpen() => VillagerMemory.MarkMet(CardShopFlag);
 
         /// <summary>La machine à capsules est folle : les deux autres boutiques sont ouvertes, pas encore celle de vêtements.</summary>
-        public static bool ClothesDue => IntroQuest.KeyGiven && PetShopOpen && CardShopOpen && !ClothesShopOpen;
+        public static bool ClothesDue => IntroQuest.AquariumGiven && PetShopOpen && CardShopOpen && !ClothesShopOpen;
 
         /// <summary>Le joueur a entendu le grand boum, en sortant dehors.</summary>
         public static bool BoomHeard => VillagerMemory.HasMet(BoomFlag);

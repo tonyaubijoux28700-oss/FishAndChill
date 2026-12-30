@@ -159,9 +159,28 @@ namespace FishAndChill.Tests
             Assert.That(IntroQuest.NightStep, Is.False);
             IntroQuest.MarkDone();
             Expect(16, IntroObjective.Goal.Curator);
-            Assert.That(IntroQuest.IslandOpen, Is.False);
-            IntroQuest.MarkKeyGiven();
-            Assert.That(IntroQuest.IslandOpen, Is.True);
+            Assert.That(IntroQuest.HouseLocked, Is.True);
+            IntroQuest.MarkHouseKeyGiven();
+            Expect(17, IntroObjective.Goal.House);
+            Assert.That(IntroQuest.HouseLocked, Is.False);
+            Assert.That(IntroQuest.NightStep, Is.True, "le soir tombe : au lit");
+            Assert.That(IslandVisit.Due, Is.False, "la vendeuse attend le lendemain");
+            IntroQuest.MarkSlept();
+            Expect(18, IntroObjective.Goal.Curator);
+            Assert.That(IntroQuest.NightStep, Is.False);
+            Assert.That(IntroQuest.IslandOpen || IslandVisit.Due, Is.False);
+            IntroQuest.MarkAquariumGiven();
+            Assert.That(IntroQuest.IslandOpen && IslandVisit.Due, Is.True);
+        }
+
+        /// <summary>Avant, la clé et l'aquarium venaient ensemble : ces parties ne reviennent pas en arrière.</summary>
+        [Test]
+        public void SaveWithTheOldKey_HasNothingLeftToDo()
+        {
+            VillagerMemory.MarkMet("conservateur");
+            VillagerMemory.MarkMet("quete-introduction:cle");
+            Assert.That(IntroQuest.HouseKeyGiven && IntroQuest.Slept && IntroQuest.AquariumGiven, Is.True);
+            Assert.That(IntroObjective.Current(_progress), Is.Null);
         }
 
         [Test]

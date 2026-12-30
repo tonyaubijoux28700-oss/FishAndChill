@@ -21,9 +21,9 @@ namespace FishAndChill.Story
             return true;
         }
 
-        /// <summary>L'étape en cours se joue-t-elle de nuit ? Le mérou paon, et l'attaque vue du phare jusqu'à ce qu'on l'ait racontée.</summary>
-        public static bool IsNightStep(bool nightFishAsked, bool grannyAsked, bool lighthouseAsked, bool legendTold) =>
-            (nightFishAsked && !grannyAsked) || (lighthouseAsked && !legendTold);
+        /// <summary>L'étape en cours se joue-t-elle de nuit ? Le mérou paon, et l'attaque vue du phare jusqu'à ce qu'on l'ait racontée, puis la première nuit chez soi.</summary>
+        public static bool IsNightStep(bool nightFishAsked, bool grannyAsked, bool lighthouseAsked, bool legendTold, bool houseKeyGiven, bool slept) =>
+            (nightFishAsked && !grannyAsked) || (lighthouseAsked && !legendTold) || (houseKeyGiven && !slept);
 
         /// <summary>L'heure est-elle déjà dans la bonne moitié du jour ? (Le matin d'arrivée, dès 7 h, compte comme le jour.)</summary>
         public static bool Fits(float hour, bool night)

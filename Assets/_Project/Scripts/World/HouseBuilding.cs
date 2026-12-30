@@ -199,6 +199,7 @@ namespace FishAndChill.World
             }
 
             Player.Teleport(BedFront, Vector2.down);
+            if (FishAndChill.Story.IntroQuest.Running && FishAndChill.Story.IntroQuest.HouseKeyGiven && night) FishAndChill.Story.IntroQuest.MarkSlept();
             var save = FindAnyObjectByType<Save.SaveManager>();
             if (save != null)
             {

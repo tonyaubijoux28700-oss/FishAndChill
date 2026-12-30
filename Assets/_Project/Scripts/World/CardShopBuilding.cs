@@ -14,7 +14,7 @@ namespace FishAndChill.World
 
         /// <summary>Fermée pendant l'introduction, puis tant que la carte volée par la poule n'est pas revenue.</summary>
         public override string ClosedReason => !Story.IntroQuest.IslandOpen ? "Fermé. « Les paquets arrivent par le prochain bateau. »"
-            : !Story.IntroQuest.KeyGiven || Story.IslandVisit.CardReturned || Story.IslandVisit.CardShopOpen ? null
+            : !Story.IntroQuest.AquariumGiven || Story.IslandVisit.CardReturned || Story.IslandVisit.CardShopOpen ? null
             : "Fermé. « Carte perdue ! Je n'ouvre pas tant que je ne l'ai pas retrouvée. »";
 
         public override string DoorName => "Boutique de cartes";

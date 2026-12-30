@@ -332,7 +332,7 @@
   « Ne plus suivre » de la fiche ; une épingle marque la ligne suivie. L'étape en cours (`QuestEntry.Current`, `UI/TrackedObjective`)
   s'affiche alors dans le même panneau que l'introduction (`UI/IntroGuide`), avec sa barre si elle se compte (`QuestEntry.Counted`),
   « Étape réussie ! » / « Quête terminée ! », et un repère doré quand il y a où aller sur cette île (`QuestEntry.Target`, `Person` ou
-  `Place`, aussi sur la minimap par `QuestTracker.Spot`). Sans choix : « Visite de l'île » tant qu'elle est ouverte, puis « Les légendes de la mer » (les morceaux de Tuna), sinon la première quête principale en
+  `Place`, aussi sur la minimap par `QuestTracker.Spot` ; une quête suivie sans destination n'y montre rien, à part un gisement repéré). Sans choix : « Visite de l'île » tant qu'elle est ouverte, puis « Les légendes de la mer » (les morceaux de Tuna), sinon la première quête principale en
   cours ; une quête finie, ou une commande de la veille, rend la place à celle suivie juste avant. Pendant l'introduction, pas de choix.
   Nouvelle quête : écrire ses étapes comptées avec `Counted`, et donner sa destination quand il y en a une.
   **Journal de quêtes** (`UI/QuestJournal`, à part du sac : icône parchemin `UiArt.JournalIcon` à droite du carnet,
@@ -351,7 +351,7 @@ la « Canne légère » (80 pièces) au marchand, essayée sur un poisson nerveu
 la nuit voir les baleines (`IntroQuest.LighthouseAsked`, épingle de la minimap sur le phare) ; dans la longue-vue,
 Tuna dévore une baleine ; de retour, on le lui raconte et il dit la légende de Tuna, gardien du lagon, et de l'Idole de corail
 brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoire ; la Dr Hina Teva (`LabBuilding.IntroLines`) confie la première légende (Tuna, Idole de corail : la quête
-« Les légendes de la mer » apparaît dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.MarkDone`) ; de retour, le conservateur donne la clé de la maison et lance « Remplir l'aquarium » (`IntroQuest.KeyGiven`) ; étapes gardées dans `VillagerMemory` ; pas de fragment d'artefact tant qu'elle est en cours ; à l'étape de l'appât, « Acheter » s'ouvre directement sur lui), puis « Remplir l'aquarium » (une étape par salle, « Salle n : zone   n / m », la suivante dévoilée quand la précédente est complète, en une colonne qui défile au-delà de 5 étapes, molette ou stick droit, ouverte sur la première étape pas faite : `QuestJournal.PlaceStep`, `ScrollSteps`), puis « Les légendes de la mer » (`UI/LegendQuest`, testé : **une seule grande quête pour toutes les idoles**,
+« Les légendes de la mer » apparaît dès lors, même sans fragment) et termine l'Introduction (`IntroQuest.MarkDone`) ; de retour, le conservateur donne la clé de la maison (`IntroQuest.HouseKeyGiven`), la nuit tombe, on dort chez soi (`IntroQuest.Slept`, marqué par `HouseBuilding.Sleep`), et au matin il lance « Remplir l'aquarium » (`IntroQuest.AquariumGiven`, fin de l'introduction : toute l'île ouvre) ; étapes gardées dans `VillagerMemory` ; pas de fragment d'artefact tant qu'elle est en cours ; à l'étape de l'appât, « Acheter » s'ouvre directement sur lui), puis « Remplir l'aquarium » (une étape par salle, « Salle n : zone   n / m », la suivante dévoilée quand la précédente est complète, en une colonne qui défile au-delà de 5 étapes, molette ou stick droit, ouverte sur la première étape pas faite : `QuestJournal.PlaceStep`, `ScrollSteps`), puis « Les légendes de la mer » (`UI/LegendQuest`, testé : **une seule grande quête pour toutes les idoles**,
   une étape par idole qui dit ce qu'il reste à faire, vaincues en or d'abord, puis en cours de la plus avancée à la moins avancée, puis « ??? » ; l'image et la note suivent la plus avancée) ; **secondaires** = « Les perles de Chiyo » dès qu'on l'a rencontrée (5
   étapes et la rangée des 10 perles) et « Les trésors du cartographe » dès qu'il a donné sa pelle (pelle, cartes n / 10, trésors n / 10, les lui montrer) ; **quotidiennes** = les commandes des
   habitants dès qu'on les a écoutées (poisson et zone, l'apporter, récompense ; servie : la suivante le lendemain).
@@ -842,7 +842,7 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
   dehors ; dans une pièce, sur celui qui attend, sinon sur le paillasson. Caché près de l'eau pendant une étape de pêche.
 - **Portes** : `InteriorBuilding.ClosedReason` (null = ouverte) et `DoorName` ; cadenas sur la porte, écriteau quand on pousse
   (`DoorRefused`). Boutique après les trois espèces, chaumière de Mamie Rose quand on y est envoyé, phare et laboratoire à leur étape,
-  tout le reste (animalerie, vêtements, cartes, autres maisons) avec la clé de la maison (`IntroQuest.IslandOpen`). L'animalerie, le magasin de cartes et la boutique de vêtements, eux, attendent leur étape de la « Visite de l'île ».
+  tout le reste (animalerie, vêtements, cartes, autres maisons) quand l'aquarium est confié, au matin de la première nuit chez soi (`IntroQuest.IslandOpen`) ; la maison, elle, ouvre dès la clé. L'animalerie, le magasin de cartes et la boutique de vêtements, eux, attendent leur étape de la « Visite de l'île ».
 - **Boutique** : appâts seuls (les deux premiers), puis les cannes (les deux premières) après la première commande, puis tout
   (`IntroQuest.RodsOnSale`, `EverythingOnSale`) ; le marchand l'annonce une fois (`TakeShelvesNews`).
 - **Commandes** : aucun « ! » avant l'explication du conservateur, puis Hinano seule, puis tout le monde (`IntroQuest.OrdersOpen`).
@@ -851,7 +851,7 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
 
 ## Visite de l'île (les trois fugitifs, la carte volée, la machine folle)
 
-Quête principale lancée juste après « Remplir l'aquarium » (`Story/IslandVisit`, étapes dans `VillagerMemory`, testée). Suivie d'office
+Quête principale lancée juste après « Remplir l'aquarium », donc le lendemain de la clé (`Story/IslandVisit`, étapes dans `VillagerMemory`, testée). Suivie d'office
 avant les légendes (`QuestTracker`). Premier point : l'animalerie ; deuxième : le magasin de cartes ; troisième : la
 boutique de vêtements, qui finit la quête pour l'instant.
 

@@ -785,7 +785,7 @@ namespace FishAndChill.Fishing
         /// <summary>Un oeuf peut-il remonter ? Seulement maison ouverte, et s'il n'y en a ni dans le sac ni dans le petit aquarium.</summary>
         private bool CanFindEgg()
         {
-            if (_zone == null || !FishAndChill.Story.IntroQuest.KeyGiven) return false;
+            if (_zone == null || !FishAndChill.Story.IntroQuest.HouseKeyGiven) return false;
             if (_progress.HomeTank.HasEgg) return false;
             foreach (CaughtFish carried in _progress.Bag.Fish)
             {

@@ -14,7 +14,7 @@ namespace FishAndChill.Story
     public sealed class IntroObjective
     {
         /// <summary>Où aller (repère doré).</summary>
-        public enum Goal { None, Water, Curator, Shop, Granny, Customer, Lighthouse, Lab }
+        public enum Goal { None, Water, Curator, Shop, Granny, Customer, Lighthouse, Lab, House }
 
         public int Stage;
         public string Title;
@@ -39,6 +39,8 @@ namespace FishAndChill.Story
         public static IntroObjective Current(PlayerProgress progress)
         {
             if (!IntroQuest.Running || progress == null || progress.Bag == null || progress.Aquarium == null) return null;
+            if (IntroQuest.Slept) return new IntroObjective(18, Goal.Curator, "Retourne voir le conservateur", AtAquarium);
+            if (IntroQuest.HouseKeyGiven) return new IntroObjective(17, Goal.House, "Rentre dormir chez toi", "La maison au toit de tuiles");
             if (IntroQuest.Done) return new IntroObjective(16, Goal.Curator, "Retourne voir le conservateur", "Il a quelque chose pour toi");
             int shown = progress.Aquarium.SpeciesCount;
             if (shown < IntroQuest.Species && !IntroQuest.BaitBought)

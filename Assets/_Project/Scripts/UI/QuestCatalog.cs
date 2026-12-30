@@ -108,8 +108,10 @@ namespace FishAndChill.UI
                 Title = Introduction,
                 Where = "Aquarium de Mahana",
                 Picture = portrait,
-                Done = introDone,
-                Note = introDone ? (IntroQuest.KeyGiven ? "Le hall reprend vie. Le conservateur compte sur toi pour la suite." : "Le conservateur t'attend dans le grand hall : il a quelque chose pour toi.")
+                Done = IntroQuest.AquariumGiven,
+                Note = introDone ? (IntroQuest.AquariumGiven ? "Le hall reprend vie. Le conservateur compte sur toi pour la suite."
+                        : IntroQuest.Slept ? "Le conservateur t'attend dans le grand hall de l'aquarium."
+                        : IntroQuest.HouseKeyGiven ? "Ta maison est celle au toit de tuiles. Va te coucher : la journée a été longue." : "Le conservateur t'attend dans le grand hall : il a quelque chose pour toi.")
                     : !species ? "Le conservateur t'attend dans le grand hall de l'aquarium."
                     : !bait ? "Vends tes doublons au marchand, puis achète-lui cet appât (« Acheter », rayon « Leurres »)."
                     : !asked ? "Le conservateur t'attend dans le grand hall de l'aquarium."
@@ -138,8 +140,11 @@ namespace FishAndChill.UI
                 .Step("Retourner voir le conservateur", IntroQuest.LighthouseAsked, IntroQuest.RodTried)
                 .Step("Observer la mer depuis le phare, de nuit", IntroQuest.LegendSeen, IntroQuest.LighthouseAsked)
                 .Step("Raconter au conservateur ce que tu as vu", IntroQuest.LegendTold, IntroQuest.LegendSeen)
-                .Step("Parler à la scientifique, au laboratoire", introDone, IntroQuest.LegendTold);
-            if (!introDone || !IntroQuest.KeyGiven)
+                .Step("Parler à la scientifique, au laboratoire", introDone, IntroQuest.LegendTold)
+                .Step("Retourner voir le conservateur", IntroQuest.HouseKeyGiven, introDone)
+                .Step("Dormir dans ta maison", IntroQuest.Slept, IntroQuest.HouseKeyGiven)
+                .Step("Retourner voir le conservateur au matin", IntroQuest.AquariumGiven, IntroQuest.Slept);
+            if (!introDone || !IntroQuest.AquariumGiven)
             {
                 list.Add(intro);
                 return;
@@ -326,7 +331,7 @@ namespace FishAndChill.UI
         private static void AddFossils(List<QuestEntry> list, PlayerProgress progress)
         {
             FossilHunt hunt = progress.Fossils;
-            if (!hunt.HasHammer && !FishAndChill.Story.IntroQuest.KeyGiven) return;
+            if (!hunt.HasHammer && !FishAndChill.Story.IntroQuest.HouseKeyGiven) return;
             FossilStep step = hunt.Step;
             var quest = new QuestEntry
             {

@@ -25,7 +25,7 @@ namespace FishAndChill.Tests
         public void Visit_ComesAfterTheKey_ThenTheHunt_ThenTheShopOpens()
         {
             Assert.That(IslandVisit.Due, Is.False);
-            IntroQuest.MarkKeyGiven();
+            IntroQuest.MarkAquariumGiven();
             Assert.That(IslandVisit.Due && !IslandVisit.Hunting, Is.True);
             IslandVisit.MarkStarted();
             Assert.That(!IslandVisit.Due && IslandVisit.Hunting, Is.True);
