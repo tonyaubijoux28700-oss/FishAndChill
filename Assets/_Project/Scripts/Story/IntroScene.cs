@@ -194,11 +194,18 @@ namespace FishAndChill.Story
                 Curator, "Mais toi, la mer t'a amené ici. Et un pêcheur sur Mahana, ça ne s'était pas vu depuis longtemps.",
                 Curator, "Tiens, prends ma vieille canne. Elle dormait dans un placard... Elle sera mieux entre tes mains.",
                 null, "(Tu reçois une canne à pêche.)",
-                Curator, "Il te faudra aussi de quoi ranger tes prises et ton matériel. Prends ce vieux sac : il en a vu, des marées.",
-                null, "(Tu reçois un sac.)",
-                Curator, "Et voici une carte de l'île. Garde-la sur toi, comme ça tu ne te perdras pas.",
-                null, "(Tu reçois une carte de l'île.)",
+                Curator, "Il te faudra aussi de quoi ranger tes prises et ton matériel. Prends ce vieux sac : il en a vu, des marées.");
+            var bag = FindAnyObjectByType<InventoryHud>(FindObjectsInactive.Include);
+            var map = FindAnyObjectByType<Minimap>(FindObjectsInactive.Include);
+            var journal = FindAnyObjectByType<QuestJournal>(FindObjectsInactive.Include);
+            yield return Give(KeepsakeGift.Item.Bag, bag != null ? bag.Icon : null, bag, "Interface du sac");
+            yield return Say(null, Curator, "Et voici une carte de l'île. Garde-la sur toi, comme ça tu ne te perdras pas.");
+            yield return Give(KeepsakeGift.Item.Map, map != null ? map.Corner : null, map, "Carte (minimap)");
+            yield return Say(null,
                 Curator, "Pour commencer, ramène-moi trois espèces différentes. Je les installerai dans leurs bassins : de quoi redonner un peu de vie à ce hall.",
+                Curator, "Et prends ce journal. Note tout là-dedans. Moi, j'oublie tout... même que j'oublie tout.");
+            yield return Give(KeepsakeGift.Item.Journal, journal != null ? journal.Icon : null, journal, "Journal de quêtes - Interface");
+            yield return Say(null,
                 null, "(Nouvelle quête : Introduction.)");
             _curator.EndScript(hall);
             Finish();
@@ -216,6 +223,18 @@ namespace FishAndChill.Story
             _player.Locked = false;
             ShowInterface();
             Playing = false;
+        }
+
+        /// <summary>Un objet en main propre : son menu apparaît quand il se range (<see cref="KeepsakeGift"/>).</summary>
+        private IEnumerator Give(KeepsakeGift.Item item, RectTransform icon, Behaviour menu, string canvas)
+        {
+            var gifts = FindAnyObjectByType<KeepsakeGift>();
+            if (gifts == null) yield break;   // tout s'affichera à la fin de la scène
+            yield return gifts.Give(item, icon, () =>
+            {
+                foreach (GameObject hidden in _hiddenCanvases) if (hidden != null && hidden.name == canvas) hidden.SetActive(true);
+                if (menu != null) menu.enabled = true;
+            });
         }
 
         // ---------- Interface cachée pendant la scène ----------

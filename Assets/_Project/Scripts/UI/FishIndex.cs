@@ -236,7 +236,8 @@ namespace FishAndChill.UI
         private bool PrehistoryMode => _tab == IndexTab.Prehistory;
 
         /// <summary>L'onglet Préhistoire apparaît quand on a trouvé le marteau de Marco.</summary>
-        private bool PrehistoryUnlocked => _prehistoric.Length > 0 && _progress != null && _progress.Fossils.HasHammer;
+        private bool PrehistoryUnlocked => _prehistoric.Length > 0 && _progress != null && Story.MenuAccess.PrehistoryPages(_progress);
+        private bool NetUnlocked => _progress != null && Story.MenuAccess.NetPages(_progress);
 
         private string ZoneId(int zone) => zone >= 0 && zone < _zones.Length && _zones[zone] != null ? _zones[zone].Id : null;
 
@@ -317,8 +318,19 @@ namespace FishAndChill.UI
             Refresh();
         }
 
+        public RectTransform Icon => _iconRect;
+
         private void Update()
         {
+            // Pas de carnet avant que le conservateur le donne ; les récompenses des premières pages tombent à ce moment-là.
+            bool owned = Story.MenuAccess.Notebook;
+            if (_iconRect.gameObject.activeSelf != owned)
+            {
+                _iconRect.gameObject.SetActive(owned);
+                if (owned) ClaimRewards();
+            }
+
+            if (!owned) return;
             UpdateBanner();
             if (IsOpen)
             {
@@ -460,7 +472,7 @@ namespace FishAndChill.UI
             {
                 ShowTab(IndexTab.Fish);
             }
-            else if (Over(_netTab != null ? _netTab.rectTransform : null, screen))
+            else if (NetUnlocked && Over(_netTab != null ? _netTab.rectTransform : null, screen))
             {
                 ShowTab(IndexTab.Net);
             }
@@ -505,14 +517,14 @@ namespace FishAndChill.UI
             => (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                || (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame);
 
-        /// <summary>L'onglet qui suit celui affiché (Préhistoire seulement une fois débloqué).</summary>
-        private IndexTab NextTab() => _tab == IndexTab.Fish ? IndexTab.Net
-            : _tab == IndexTab.Net && PrehistoryUnlocked ? IndexTab.Prehistory : IndexTab.Fish;
+        /// <summary>L'onglet qui suit celui affiché, parmi ceux qu'on a (le même s'il est seul).</summary>
+        private IndexTab NextTab() => _tab == IndexTab.Fish && NetUnlocked ? IndexTab.Net
+            : _tab != IndexTab.Prehistory && PrehistoryUnlocked ? IndexTab.Prehistory : IndexTab.Fish;
 
         /// <summary>Affiche un onglet du carnet, sur la même zone.</summary>
         public void ShowTab(IndexTab tab)
         {
-            if (tab == _tab || (tab == IndexTab.Prehistory && !PrehistoryUnlocked))
+            if (tab == _tab || (tab == IndexTab.Prehistory && !PrehistoryUnlocked) || (tab == IndexTab.Net && !NetUnlocked))
             {
                 return;
             }
@@ -748,7 +760,7 @@ namespace FishAndChill.UI
         /// <summary>Encaisse les paliers atteints (25, 50, 100 % d'une zone) et l'annonce par un bandeau.</summary>
         private void ClaimRewards()
         {
-            if (_progress == null || Log == null || !Save.SaveManager.InGame)
+            if (_progress == null || Log == null || !Save.SaveManager.InGame || !Story.MenuAccess.Notebook)
             {
                 return;
             }
@@ -920,17 +932,18 @@ namespace FishAndChill.UI
         private void RefreshTabs()
         {
             var dim = new Color(0.62f, 0.58f, 0.52f);
-            bool three = PrehistoryUnlocked;
+            bool three = PrehistoryUnlocked && NetUnlocked;
             float width = three ? 220f : 250f, step = three ? 230f : 270f, first = three ? -612f : -560f;
             Image[] tabs = { _fishTab, _netTab, _prehistoryTab };
-            for (int i = 0; i < tabs.Length; i++)
+            bool[] shown = { true, NetUnlocked, PrehistoryUnlocked };
+            for (int i = 0, place = 0; i < tabs.Length; i++)
             {
                 tabs[i].color = (int)_tab == i ? Color.white : dim;
-                tabs[i].rectTransform.anchoredPosition = new Vector2(first + i * step, 440f);
+                tabs[i].gameObject.SetActive(shown[i]);
+                if (!shown[i]) continue;
+                tabs[i].rectTransform.anchoredPosition = new Vector2(first + place++ * step, 440f);
                 tabs[i].rectTransform.sizeDelta = new Vector2(width, 60f);
             }
-
-            _prehistoryTab.gameObject.SetActive(three);
         }
 
         private void RefreshHelp()
@@ -940,7 +953,7 @@ namespace FishAndChill.UI
                 return;
             }
 
-            string page = $"   •   {SwitchKey()} : {(NextTab() == IndexTab.Net ? "épuisette" : NextTab() == IndexTab.Prehistory ? "préhistoire" : "poissons")}";
+            string page = NextTab() == _tab ? string.Empty : $"   •   {SwitchKey()} : {(NextTab() == IndexTab.Net ? "épuisette" : NextTab() == IndexTab.Prehistory ? "préhistoire" : "poissons")}";
 
             if (_zoneListFocused)
             {
@@ -1644,13 +1657,13 @@ namespace FishAndChill.UI
             _help.resizeTextMinSize = Mathf.Max(10, _help.fontSize * 3 / 4);
         }
 
-        /// <summary>Icône du livre, à droite de celle du sac, avec le compteur et la touche.</summary>
+        /// <summary>Icône du livre, à droite de celles du sac et du journal, avec le compteur et la touche.</summary>
         private void BuildIcon(RectTransform root)
         {
             Image iconBase = UiFactory.Sliced(root, "Index", SkinSprite(s => s.Slot), SkinTint(new Color(0.12f, 0.2f, 0.27f)));
             RectTransform iconRect = iconBase.rectTransform;
             _iconRect = iconRect;
-            float x = 24f + IconSize + 22f + IconSize * 0.5f;
+            float x = 24f + (IconSize + 22f) * 2f + IconSize * 0.5f;
             UiFactory.Place(iconRect, Vector2.zero, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(x, 24f + IconSize * 0.5f), new Vector2(IconSize, IconSize));
 
             Image icon = UiFactory.Plain(iconRect, "Icône", Color.white);

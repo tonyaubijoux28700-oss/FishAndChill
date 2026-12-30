@@ -909,6 +909,7 @@ namespace FishAndChill.Editor
             CardSetup.Install(partie, movement, progress, skin);
             CardDuelSetup.Install(partie, movement, progress, skin);
             CrazyMachineSetup.Install(partie, movement, progress, skin);
+            KeepsakeSetup.Install(partie, movement, skin);
 
             // Vue de près des bassins de l'aquarium (Haut devant la vitre).
             var closeUp = partie.GetComponent<UI.AquariumCloseUp>();

@@ -19,6 +19,9 @@ namespace FishAndChill.UI
         /// <summary>Vrai quand la police de la charte (pixel art) est utilisée.</summary>
         public static bool UsesSkinFont { get; private set; }
 
+        /// <summary>Un onglet pas encore regardé grossit et rapetisse doucement ; les autres restent à leur taille.</summary>
+        public static float NewTabScale(string tab) => Story.MenuAccess.IsNew(tab) ? 1.05f + 0.05f * Mathf.Sin(Time.unscaledTime * 5f) : 1f;
+
         /// <summary>
         /// Met un texte en gras… sauf avec la police pixel art : le gras artificiel de Unity l'empâte
         /// (un « 2 » devient un « 8 »). La police pixel art est déjà épaisse et lisible.

@@ -222,9 +222,11 @@ namespace FishAndChill.UI
                 else if (IsOpen)
                 {
                     int tab = TabPressed();
-                    if (tab != 0)
+                    if (tab != 0 && _tabCount > 1)
                     {
-                        ShowPage((InventoryPage)(((int)_page + tab + 6) % 6));
+                        int page = (int)_page;
+                        do page = (page + tab + _tabs.Length) % _tabs.Length; while (!HasPage((InventoryPage)page));
+                        ShowPage((InventoryPage)page);
                     }
                     else if (_page == InventoryPage.Relics)
                     {
@@ -246,6 +248,7 @@ namespace FishAndChill.UI
             }
 
             HandleMouse();
+            AnimateTabs();
             AnimateSlots();
             UpdatePrompt();
             UpdateToast();
@@ -521,7 +524,7 @@ namespace FishAndChill.UI
             _windowHelp.text = Choosing
                 ? $"Clic ou 1 à {_progress.Bag.Capacity} : relâcher   •   Espace : relâcher le nouveau"
                 : _picker.IsOpen ? "Clic : prendre en main   •   Molette : page   •   Échap : retour"
-                : (_page == InventoryPage.Bag ? "Clic sur le matériel : choisir   •   " + ChangeHelp() : _page == InventoryPage.Relics && _relics != null ? _relics.Help : _page == InventoryPage.Treasures && _treasures != null ? _treasures.Help : _page == InventoryPage.Cards && _cards != null ? _cards.Help : _page == InventoryPage.Tools && _tools != null ? _tools.Help : _page == InventoryPage.Licences && _licences != null ? _licences.Help : string.Empty) + "Tab : onglet   •   E ou Échap : fermer";
+                : (_page == InventoryPage.Bag ? "Clic sur le matériel : choisir   •   " + ChangeHelp() : _page == InventoryPage.Relics && _relics != null ? _relics.Help : _page == InventoryPage.Treasures && _treasures != null ? _treasures.Help : _page == InventoryPage.Cards && _cards != null ? _cards.Help : _page == InventoryPage.Tools && _tools != null ? _tools.Help : _page == InventoryPage.Licences && _licences != null ? _licences.Help : string.Empty) + (_tabCount > 1 ? "Tab : onglet   •   " : string.Empty) + "E ou Échap : fermer";
             _windowHelp.color = Choosing ? Gold : Muted;
         }
 
@@ -757,6 +760,7 @@ namespace FishAndChill.UI
             _cardTab = Tab("Cartes", 132f);
             _toolTab = Tab("Outils", 396f);
             _licenceTab = Tab("Licences", 660f);
+            _tabs = new[] { _bagTab, _relicTab, _treasureTab, _cardTab, _toolTab, _licenceTab };
 
             BuildGearPanel();
             _relics = new RelicChestPage(_relicPage, _skin, _relicChest, _jewelBox, _roundTag, _progress, _fishing);
@@ -828,6 +832,61 @@ namespace FishAndChill.UI
             return rect;
         }
 
+        public RectTransform Icon => _iconRect;
+
+        private static readonly string[] TabKeys = { "sac", "reliques", "tresors", "cartes", "outils", "licences" };
+        private Image[] _tabs;
+        private int _tabCount = 1;
+
+        /// <summary>Un onglet n'existe qu'avec son premier objet (<see cref="Story.MenuAccess"/>).</summary>
+        private bool HasPage(InventoryPage page)
+        {
+            switch (page)
+            {
+                case InventoryPage.Relics: return Story.MenuAccess.Relics(_progress);
+                case InventoryPage.Treasures: return Story.MenuAccess.Treasures(_progress);
+                case InventoryPage.Cards: return Story.MenuAccess.Cards(_progress);
+                case InventoryPage.Tools: return Story.MenuAccess.Tools(_progress);
+                case InventoryPage.Licences: return Story.MenuAccess.Licences(_progress);
+                default: return true;
+            }
+        }
+
+        /// <summary>Les onglets qu'on a, côte à côte au milieu ; un onglet pas encore regardé bouge.</summary>
+        private void RefreshTabs()
+        {
+            _tabCount = 0;
+            for (int i = 0; i < _tabs.Length; i++) if (HasPage((InventoryPage)i)) _tabCount++;
+            for (int i = 0, place = 0; i < _tabs.Length; i++)
+            {
+                bool shown = !Choosing && HasPage((InventoryPage)i);
+                _tabs[i].gameObject.SetActive(shown);
+                if (shown) _tabs[i].rectTransform.anchoredPosition = new Vector2((place++ - (_tabCount - 1) * 0.5f) * 264f, 404f);
+                _tabs[i].color = (int)_page == i ? Color.white : new Color(0.72f, 0.70f, 0.68f);
+            }
+        }
+
+        private void AnimateTabs()
+        {
+            if (!Save.SaveManager.InGame) return;
+            Story.MenuAccess.Settle(OwnedTabs());
+            if (!IsOpen || Choosing) return;
+            for (int i = 0; i < _tabs.Length; i++)
+            {
+                float scale = _tabs[i].gameObject.activeSelf ? UiFactory.NewTabScale(TabKeys[i]) : 1f;
+                if (scale != 1f) _tabs[i].rectTransform.localScale = Vector3.one * scale;
+            }
+        }
+
+        /// <summary>Les onglets que cette partie a déjà, journal et sac.</summary>
+        private IEnumerable<string> OwnedTabs()
+        {
+            for (int i = 0; i < _tabs.Length; i++) if (HasPage((InventoryPage)i)) yield return TabKeys[i];
+            yield return "journal-principales";
+            if (QuestCatalog.Side(_progress, _fishing).Count > 0) yield return "journal-secondaires";
+            if (Story.MenuAccess.DailyQuests) yield return "journal-quotidiennes";
+        }
+
         /// <summary>Onglet suivant (Tab, →, croix droite) ou précédent (←, croix gauche) ; 0 sinon.</summary>
         private static int TabPressed()
         {
@@ -849,19 +908,8 @@ namespace FishAndChill.UI
             _cardPage.gameObject.SetActive(_page == InventoryPage.Cards);
             _toolPage.gameObject.SetActive(_page == InventoryPage.Tools);
             _licencePage.gameObject.SetActive(_page == InventoryPage.Licences);
-            Color dim = new Color(0.72f, 0.70f, 0.68f);
-            _bagTab.color = _page == InventoryPage.Bag ? Color.white : dim;
-            _relicTab.color = _page == InventoryPage.Relics ? Color.white : dim;
-            _treasureTab.color = _page == InventoryPage.Treasures ? Color.white : dim;
-            _cardTab.color = _page == InventoryPage.Cards ? Color.white : dim;
-            _toolTab.color = _page == InventoryPage.Tools ? Color.white : dim;
-            _licenceTab.color = _page == InventoryPage.Licences ? Color.white : dim;
-            _bagTab.gameObject.SetActive(!Choosing);
-            _relicTab.gameObject.SetActive(!Choosing);
-            _treasureTab.gameObject.SetActive(!Choosing);
-            _cardTab.gameObject.SetActive(!Choosing);
-            _toolTab.gameObject.SetActive(!Choosing);
-            _licenceTab.gameObject.SetActive(!Choosing);
+            RefreshTabs();
+            if (IsOpen && !Choosing) Story.MenuAccess.See(TabKeys[(int)_page]);
             if (_page == InventoryPage.Treasures) _treasures?.Refresh();
             if (_page == InventoryPage.Cards) _cards?.Refresh();
             if (_page == InventoryPage.Tools) _tools?.Refresh();

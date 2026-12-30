@@ -186,7 +186,8 @@ namespace FishAndChill.UI
 
         private void Update()
         {
-            if (MapInput.TogglePressedThisFrame())
+            bool busy = Story.IntroScene.Playing || KeepsakeGift.Playing;
+            if (!busy && MapInput.TogglePressedThisFrame())
             {
                 Toggle();
             }
@@ -212,12 +213,15 @@ namespace FishAndChill.UI
 
             if (_corner != null)
             {
-                bool corner = !IsOpen && (InteriorBuilding.Occupied == null || !InteriorBuilding.Occupied.HidesMinimap);
+                bool corner = !IsOpen && (busy || InteriorBuilding.Occupied == null || !InteriorBuilding.Occupied.HidesMinimap);
                 if (_corner.Root.activeSelf != corner) _corner.Root.SetActive(corner);
             }
 
             UpdateView(IsOpen ? _large : _corner);
         }
+
+        /// <summary>La petite carte du coin, pour l'objet reçu qui s'y déplie.</summary>
+        public RectTransform Corner => _corner != null ? (RectTransform)_corner.Root.transform : null;
 
         public void Toggle() => SetOpen(!IsOpen);
 

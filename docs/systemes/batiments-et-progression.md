@@ -334,7 +334,7 @@
   « Étape réussie ! » / « Quête terminée ! », et un repère doré quand il y a où aller sur cette île (`QuestEntry.Target`, `Person` ou
   `Place`, aussi sur la minimap par `QuestTracker.Spot` ; une quête suivie sans destination n'y montre rien, à part un rocher ou un gisement dégagé par l'orage). Sans choix : « Visite de l'île » tant qu'elle est ouverte, puis rien (c'est au joueur de choisir) ; une quête finie, ou une commande de la veille, rend la place à celle suivie juste avant. Pendant l'introduction, pas de choix.
   Nouvelle quête : écrire ses étapes comptées avec `Counted`, et donner sa destination quand il y en a une.
-  **Journal de quêtes** (`UI/QuestJournal`, à part du sac : icône parchemin `UiArt.JournalIcon` à droite du carnet,
+  **Journal de quêtes** (`UI/QuestJournal`, à part du sac : icône parchemin `UiArt.JournalIcon` à droite du sac,
   touche J ou clic, stick gauche enfoncé à la manette ; Gauche / Droite : onglet, Haut / Bas ou clic : quête, J ou Échap :
   fermer ; `QuestJournal.Open(onglet)` pour les tests ; au-delà de 8 quêtes la liste défile, molette ou Haut / Bas, `ListWindow` testé ; le sac ne s'ouvre pas par-dessus, `QuestJournal.Busy`). Trois
   onglets, chacun listant à gauche **seulement les quêtes récupérées** (en cours d'abord, terminées ensuite) et à droite
@@ -829,6 +829,23 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
   `SaveManager.ReturnToTitle`), Quitter. La police n'a ni ↑ ↓ ni ▼ : écrire « Haut / Bas ». Options dans `PlayerPrefs`. Calculs dans
   `PauseMenuLogic` (testés), touches dans `PauseInput`.
 
+
+## Les menus sont des objets reçus
+
+`Story/MenuAccess` (pur, testé ; gardé dans `VillagerMemory`) dit quels menus et quels onglets le joueur a. Rien n'est ouvert d'office :
+
+- **Sac, carte, journal** : remis par le conservateur à la fin de l'arrivée (`IntroScene.Give`). L'interface, cachée pendant la scène, revient objet par objet.
+- **Carnet** : promis quand les trois premières espèces sont rendues (`MenuAccess.NotebookDue`), donné dès que la conversation se ferme. Avant : ni icône, ni
+  touche, ni récompense de zone (elles tombent toutes à ce moment-là, `FishIndex.ClaimRewards`).
+- **L'objet en grand** (`UI/KeepsakeGift`, sur « Partie ») : il surgit au milieu de l'écran avec ses rayons, attend un clic ou Espace, tourbillonne jusqu'à la place
+  de son icône, qui rebondit (la carte se déplie). Icônes de gauche à droite : sac, journal, carnet. Dessins `Editor/KeepsakeArt` (`Art/UI/Objets/`), pose par
+  `Editor/KeepsakeSetup` ; menu **Prototype → Installer les objets reçus**.
+- **Onglets du sac** : « Sac et matériel » seul au début ; Outils avec le premier outil, Reliques une fois la légende de Tuna confiée (`IntroQuest.Done`), Cartes avec la première carte,
+  Trésors avec la pelle, Licences au premier voilier réparé ou à la première licence hors du lagon.
+- **Carnet** : page de l'épuisette avec l'épuisette, Préhistoire avec le premier fossile dégagé. **Journal** : Quotidiennes quand les commandes sont expliquées,
+  Secondaires avec la première quête secondaire.
+- Un onglet du sac ou du journal pas encore regardé grossit et rapetisse doucement (`MenuAccess.IsNew`, `UiFactory.NewTabScale`). Une partie déjà commencée garde ses onglets sans les
+  signaler comme nouveaux (`MenuAccess.Settle`). Nouvel onglet : lui donner sa condition dans `MenuAccess`.
 
 ## Guide de l'introduction
 

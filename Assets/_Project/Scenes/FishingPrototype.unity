@@ -7684,6 +7684,7 @@ GameObject:
   - component: {fileID: 332295309}
   - component: {fileID: 332295313}
   - component: {fileID: 332295312}
+  - component: {fileID: 332295314}
   m_Layer: 0
   m_Name: Partie
   m_TagString: Untagged
@@ -8988,6 +8989,27 @@ MonoBehaviour:
   _pan: {fileID: 21300000, guid: 1eb2ffa790150374dae15f5f5b84c8ef, type: 3}
   _shadow: {fileID: 21300000, guid: a9309af00ed69f640b4f1fb14cf47177, type: 3}
   _smoke: {fileID: 21300000, guid: 66b6bde0479cc7845859a30a252057d1, type: 3}
+--- !u!114 &332295314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332295270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcbebd6a32a4bd545ae5d9292b101a8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishAndChill::FishAndChill.UI.KeepsakeGift
+  _skin: {fileID: 11400000, guid: e52e568a9945bf54b91f9eea7a942af8, type: 2}
+  _player: {fileID: 1141459283}
+  _pictures:
+  - {fileID: 21300000, guid: abd35e3f3e8be614aac39b431b3c56f5, type: 3}
+  - {fileID: 21300000, guid: fb05c2eb83e07b34d9b69e2b6b5b8c16, type: 3}
+  - {fileID: 21300000, guid: bfd0f4e23d32dcb4abf08619b8c1f246, type: 3}
+  - {fileID: 21300000, guid: c6eae223bac832f438f08d2dfe8cad4b, type: 3}
+  _rays: {fileID: 21300000, guid: f783f79f6a14cc74aa5e9ebe0f97f45b, type: 3}
+  _glow: {fileID: 21300000, guid: f1abe422c88446c4589b7e91e1929680, type: 3}
 --- !u!1 &334646267
 GameObject:
   m_ObjectHideFlags: 0

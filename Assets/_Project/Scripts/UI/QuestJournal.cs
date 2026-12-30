@@ -102,6 +102,7 @@ namespace FishAndChill.UI
         private int _selected;
         private int _top;   // première quête montrée : la liste défile au-delà de MaxRows
         private Text _rowsHint;
+        private Text _help;
         private int _openedFrame = -1;
 
         public bool IsOpen => _window != null && _window.activeSelf;
@@ -115,6 +116,8 @@ namespace FishAndChill.UI
         private void OnDisable() => Busy = false;
 
         private void Start() => BuildUi();
+
+        public RectTransform Icon => _iconRect;
 
         private static bool TogglePressed()
         {
@@ -164,7 +167,7 @@ namespace FishAndChill.UI
             if ((k != null && k.leftArrowKey.wasPressedThisFrame) || (g != null && g.dpad.left.wasPressedThisFrame)) tab = -1;
             if ((k != null && (k.downArrowKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame)) || (g != null && g.dpad.down.wasPressedThisFrame)) row = 1;
             if ((k != null && (k.upArrowKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame)) || (g != null && g.dpad.up.wasPressedThisFrame)) row = -1;
-            if (tab != 0) ShowTab((_tab + tab + 3) % 3);
+            if (tab != 0) StepTab(tab);
             else if (row != 0 && _quests.Count > 0) Select((_selected + row + _quests.Count) % _quests.Count);
 
             if ((k != null && k.spaceKey.wasPressedThisFrame) || (g != null && g.buttonSouth.wasPressedThisFrame) || (click && Over(_follow, p))) ToggleFollow();
@@ -194,7 +197,7 @@ namespace FishAndChill.UI
             for (int i = 0; i < _tabs.Length; i++)
             {
                 bool over = Over(_tabs[i].rectTransform, p);
-                _tabs[i].rectTransform.localScale = Vector3.one * (over ? 1.05f : 1f);
+                _tabs[i].rectTransform.localScale = Vector3.one * (over ? 1.05f : _shown[i] ? UiFactory.NewTabScale(TabKeys[i]) : 1f);
                 if (over && click) ShowTab(i);
             }
 
@@ -214,7 +217,33 @@ namespace FishAndChill.UI
             _window.SetActive(true);
             _openedFrame = Time.frameCount;
             if (_player != null) _player.Locked = true;
-            ShowTab(_tab);
+            RefreshTabs();
+            ShowTab(_shown[_tab] ? _tab : 0);
+        }
+
+        private static readonly string[] TabKeys = { "journal-principales", "journal-secondaires", "journal-quotidiennes" };
+        private readonly bool[] _shown = { true, false, false };
+
+        /// <summary>Un onglet n'existe qu'avec sa première quête ; ceux qu'on a se serrent à gauche.</summary>
+        private void RefreshTabs()
+        {
+            _shown[1] = QuestCatalog.Side(_progress, _fishing).Count > 0;
+            _shown[2] = Story.MenuAccess.DailyQuests;
+            int place = 0;
+            for (int i = 0; i < _tabs.Length; i++)
+            {
+                _tabs[i].gameObject.SetActive(_shown[i]);
+                if (_shown[i]) _tabs[i].rectTransform.anchoredPosition = new Vector2(-736f + place++ * 202f, 345f);
+            }
+
+            _help.text = (place > 1 ? "Gauche / Droite : onglet   •   " : string.Empty) + $"Haut / Bas ou clic : quête   •   Espace : suivre   •   {KeyNames.Of(Key.J, "J")} ou Échap : fermer";
+        }
+
+        private void StepTab(int step)
+        {
+            int tab = _tab;
+            do tab = (tab + step + _tabs.Length) % _tabs.Length; while (!_shown[tab]);
+            if (tab != _tab) ShowTab(tab);
         }
 
         /// <summary>Ouvre le journal sur un onglet : 0 principales, 1 secondaires, 2 quotidiennes (tests).</summary>
@@ -234,6 +263,7 @@ namespace FishAndChill.UI
         {
             if (tab != _tab) _selected = _top = 0;
             _tab = tab;
+            Story.MenuAccess.See(TabKeys[tab]);
             for (int i = 0; i < 3; i++) _tabs[i].color = i == tab ? Color.white : new Color(0.55f, 0.55f, 0.6f);
             _quests = tab == 0 ? QuestCatalog.Main(_progress, _fishing) : tab == 1 ? QuestCatalog.Side(_progress, _fishing) : QuestCatalog.Daily();
             // Les quêtes en cours d'abord, les terminées ensuite.
@@ -367,10 +397,10 @@ namespace FishAndChill.UI
             Sprite gem = _skin != null ? _skin.Gem : null;
             Color cardTint = _card != null ? Color.white : new Color(0.10f, 0.16f, 0.24f);
 
-            // Icône du parchemin, à droite de celles du sac et du carnet, touche J.
+            // Icône du parchemin, à droite de celle du sac (le carnet vient plus tard, en troisième), touche J.
             Image iconBase = UiFactory.Sliced(root, "Journal", _skin != null ? _skin.Slot : null, _skin != null ? Color.white : new Color(0.12f, 0.2f, 0.27f));
             _iconRect = iconBase.rectTransform;
-            float x = 24f + (IconSize + 22f) * 2f + IconSize * 0.5f;
+            float x = 24f + IconSize + 22f + IconSize * 0.5f;
             UiFactory.Place(_iconRect, Vector2.zero, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(x, 24f + IconSize * 0.5f), new Vector2(IconSize, IconSize));
             Image icon = UiFactory.Plain(_iconRect, "Icône", Color.white);
             icon.sprite = _icon;
@@ -471,8 +501,7 @@ namespace FishAndChill.UI
             _note.horizontalOverflow = HorizontalWrapMode.Wrap;
             UiFactory.Center(_note.rectTransform, new Vector2(0f, -250f), new Vector2(940f, 60f));
 
-            Text help = UiFactory.Label(_windowRect, "Aide", 25, TextAnchor.MiddleCenter, Muted);
-            help.text = $"Gauche / Droite : onglet   •   Haut / Bas ou clic : quête   •   Espace : suivre   •   {KeyNames.Of(Key.J, "J")} ou Échap : fermer";
+            Text help = _help = UiFactory.Label(_windowRect, "Aide", 25, TextAnchor.MiddleCenter, Muted);
             UiFactory.Place(help.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 20f), new Vector2(-30f, 30f));
             _window.SetActive(false);
         }

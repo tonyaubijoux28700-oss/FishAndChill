@@ -629,6 +629,8 @@ namespace FishAndChill.Villagers
                         lines.Add("Écoute bien : quand tu pêcheras une espèce que j'ai déjà, ne la relâche pas. Va voir le marchand, à la boutique : il rachète les doublons, et il vient de rouvrir.");
                         lines.Add($"Avec tes pièces, achète-toi un nouvel appât : « {bait} ». Ton ver de terreau n'attire que les petits poissons ; avec ça, de plus gros viendront. Puis reviens me voir.");
                         lines.Add($"(Nouvel objectif : acheter « {bait} » au marchand.)");
+                        // Le carnet s'affiche en grand dès que la conversation se ferme (UI/KeepsakeGift).
+                        if (MenuAccess.NotebookDue) lines.Add("Ah, et tu l'as bien mérité : mon carnet de poissons. Tout ce que je sais d'eux est écrit dedans.");
                     }
                     else
                     {
