@@ -332,8 +332,7 @@
   « Ne plus suivre » de la fiche ; une épingle marque la ligne suivie. L'étape en cours (`QuestEntry.Current`, `UI/TrackedObjective`)
   s'affiche alors dans le même panneau que l'introduction (`UI/IntroGuide`), avec sa barre si elle se compte (`QuestEntry.Counted`),
   « Étape réussie ! » / « Quête terminée ! », et un repère doré quand il y a où aller sur cette île (`QuestEntry.Target`, `Person` ou
-  `Place`, aussi sur la minimap par `QuestTracker.Spot` ; une quête suivie sans destination n'y montre rien, à part un gisement repéré). Sans choix : « Visite de l'île » tant qu'elle est ouverte, puis « Les légendes de la mer » (les morceaux de Tuna), sinon la première quête principale en
-  cours ; une quête finie, ou une commande de la veille, rend la place à celle suivie juste avant. Pendant l'introduction, pas de choix.
+  `Place`, aussi sur la minimap par `QuestTracker.Spot` ; une quête suivie sans destination n'y montre rien, à part un rocher ou un gisement dégagé par l'orage). Sans choix : « Visite de l'île » tant qu'elle est ouverte, puis rien (c'est au joueur de choisir) ; une quête finie, ou une commande de la veille, rend la place à celle suivie juste avant. Pendant l'introduction, pas de choix.
   Nouvelle quête : écrire ses étapes comptées avec `Counted`, et donner sa destination quand il y en a une.
   **Journal de quêtes** (`UI/QuestJournal`, à part du sac : icône parchemin `UiArt.JournalIcon` à droite du carnet,
   touche J ou clic, stick gauche enfoncé à la manette ; Gauche / Droite : onglet, Haut / Bas ou clic : quête, J ou Échap :
@@ -392,8 +391,7 @@ brisée (`Villager.TellLegend`, `IntroQuest.LegendTold`), et envoie au laboratoi
 - **Quête des fossiles, « Le secret de Marco »** (`Collection/FossilHunt`, étapes `FossilStep`, testé ; `PlayerProgress.Fossils`,
   sauvegardé dans `SaveData.Fossil*`). 1) `World/FossilSite` (objet « Partie ») : dans la maison de Marco, E devant son
   **coffre bleu « M. R. »** (bulle « ! » tant qu'il est fermé, épingle de la minimap sur la maison, signalé par le conservateur) donne son
-  **marteau de géologue**. 2) Au moins un jour de jeu après, dès qu'on
-  est à Mahana, `WeatherSystem.StartStorm` force un orage qui dégage un **rocher à spirale** près du rivage (`TreasureDig.ShoreSpot`,
+  **marteau de géologue**. 2) La « Visite de l'île » finie (`IslandVisit.Over`), au moins un jour de jeu après le marteau ou dès le réveil de la nuit qui finit la visite (`IslandVisit.Rested`), dès qu'on est dehors à Mahana, `WeatherSystem.StartStorm` force un orage qui dégage un **rocher à spirale** près du rivage (`TreasureDig.ShoreSpot`,
   toujours le même endroit, épingle dorée de la minimap) ; E le frappe et détache un bloc. Le rocher **reste là tant
   qu'on ne l'a pas frappé**. 3) Au bureau du labo,
   la Dr Teva reconnaît un fossile et donne son **pinceau** (`LabBuilding.Talk`), puis la fouille s'ouvre ; on peut la
@@ -852,8 +850,8 @@ celle de l'aquarium, pas de voyage au ponton. Mené par la scène, le conservate
 ## Visite de l'île (les trois fugitifs, la carte volée, la machine folle)
 
 Quête principale lancée juste après « Remplir l'aquarium », donc le lendemain de la clé (`Story/IslandVisit`, étapes dans `VillagerMemory`, testée). Suivie d'office
-avant les légendes (`QuestTracker`). Premier point : l'animalerie ; deuxième : le magasin de cartes ; troisième : la
-boutique de vêtements, qui finit la quête pour l'instant.
+(`QuestTracker`) ; après elle, plus aucune quête n'est suivie d'office. Premier point : l'animalerie ; deuxième : le magasin de cartes ; troisième : la
+boutique de vêtements ; puis une nuit chez soi finit la quête.
 
 - **Arrivée** (`Story/PetSeller`) : dans le hall, dès que le joueur est libre et écarté du paillasson, la vendeuse déboule (porte qui claque),
   raconte que son chat, sa poule et sa tortue se sont enfuis, puis file. Elle attend devant l'animalerie, fermée jusqu'au retour des trois ;
@@ -888,6 +886,9 @@ boutique de vêtements, qui finit la quête pour l'instant.
   capsule suivante reste toujours à portée. Échap : arrêter ; E au comptoir reprend le panier.
 - **Récompense** : une capsule offerte, vraies chances de la machine (`CapsuleMenu.OpenGift`), la tenue est enfilée et le pêcheur se retrouve au
   dressing (`DressingRoom.Arrive`) ; la boutique ouvre (`IslandVisit.ClothesShopOpen`). Une partie qui a déjà des tenues saute cette suite.
+- **La nuit qui finit la visite** (`IslandVisit.SleepDue`) : « Rentrer dormir chez toi », repère sur la maison puis sur le lit ; à n'importe quelle heure on dort
+  jusqu'au matin (`SleepRules.WakeFor`), `HouseBuilding.Sleep` marque `IslandVisit.Rested`. Si le marteau de Marco est pris, l'orage dégage le
+  rocher au fossile dès qu'on sort (`FossilSite`) ; jamais avant, pour ne pas couper la visite.
 - Pendant qu'on parle, la vue monte (`CameraFollow.Focus`, `free`) pour laisser la pièce sous la fenêtre de dialogue. Un personnage de quête
   à qui l'on parle avec E passe par `Story/IStoryTalker`.
 - Dessins `Editor/RunawayArt` (`Art/Animaux/Fuite/`), et `Editor/CardDuelArt` (`Art/UI/Cartes/Defi/`), `Editor/CrazyMachineArt` (`Art/UI/Capsules/Folle/`), pose par `Editor/PetHuntSetup`, `Editor/CardDuelSetup` et `Editor/CrazyMachineSetup` ; menu **Prototype → Installer la visite de l'île**.

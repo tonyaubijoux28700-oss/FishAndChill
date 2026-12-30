@@ -436,7 +436,8 @@ namespace FishAndChill.UI
             if (room != null)
             {
                 bool here = (room is AquariumBuilding && objective.Target == IntroObjective.Goal.Curator)
-                    || (room is ShopBuilding && objective.Target == IntroObjective.Goal.Shop) || (room is LabBuilding && objective.Target == IntroObjective.Goal.Lab);
+                    || (room is ShopBuilding && objective.Target == IntroObjective.Goal.Shop) || (room is LabBuilding && objective.Target == IntroObjective.Goal.Lab)
+                    || (room is HouseBuilding && objective.Target == IntroObjective.Goal.House);
                 return here ? Spot(objective.Target) : null;
             }
 

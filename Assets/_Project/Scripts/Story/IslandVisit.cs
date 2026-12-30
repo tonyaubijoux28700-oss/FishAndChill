@@ -8,7 +8,7 @@ namespace FishAndChill.Story
     /// garde un ; l'animalerie rouvre alors (<see cref="PetShopOpen"/>). La poule avait volé une carte (<see cref="CardGiven"/>) : on
     /// la rapporte à la vendeuse de cartes (<see cref="CardReturned"/>), et son défi gagné (<see cref="CardDuel"/>) ouvre le
     /// magasin de cartes (<see cref="CardShopOpen"/>). Enfin la machine à capsules s'emballe (<see cref="ClothesDue"/>) : dix capsules
-    /// rattrapées (<see cref="BasketGame"/>) ouvrent la boutique de vêtements (<see cref="ClothesShopOpen"/>) et finissent la quête. Étapes gardées avec les habitants rencontrés
+    /// rattrapées (<see cref="BasketGame"/>) ouvrent la boutique de vêtements (<see cref="ClothesShopOpen"/>), et une nuit chez soi finit la quête (<see cref="Over"/>). Étapes gardées avec les habitants rencontrés
     /// (<see cref="VillagerMemory"/>), donc dans la sauvegarde. Logique pure, testée.
     /// </summary>
     public static class IslandVisit
@@ -35,6 +35,7 @@ namespace FishAndChill.Story
         private const string BoomFlag = Prefix + "boum";
         private const string MachineFlag = Prefix + "machine";
         private const string ClothesShopFlag = Prefix + "vetements";
+        private const string RestedFlag = Prefix + "nuit";
 
         /// <summary>La carte que la poule a dans le bec (<see cref="Collection.CardCatalog.Card.Id"/>) : le Baliste clown.</summary>
         public const string LostCard = "balistoides-conspicillum";
@@ -102,6 +103,18 @@ namespace FishAndChill.Story
         /// <summary>La machine est calmée (ou la partie avait déjà des tenues) : la boutique de vêtements est ouverte.</summary>
         public static bool ClothesShopOpen => VillagerMemory.HasMet(ClothesShopFlag);
         public static void MarkClothesShopOpen() => VillagerMemory.MarkMet(ClothesShopFlag);
+
+        private static bool AllOpen => PetShopOpen && CardShopOpen && ClothesShopOpen;
+
+        /// <summary>Les trois boutiques sont ouvertes : il ne reste qu'à rentrer dormir, à n'importe quelle heure.</summary>
+        public static bool SleepDue => Started && AllOpen && !Rested;
+
+        /// <summary>La nuit qui finit la visite.</summary>
+        public static bool Rested => VillagerMemory.HasMet(RestedFlag);
+        public static void MarkRested() => VillagerMemory.MarkMet(RestedFlag);
+
+        /// <summary>Plus rien à faire dans la visite (ou la partie avait déjà les trois boutiques) : l'orage du premier fossile peut venir.</summary>
+        public static bool Over => AllOpen && !SleepDue;
 
         /// <summary>Les indices des animaux qui manquent encore, l'un après l'autre.</summary>
         public static string HintsLeft()

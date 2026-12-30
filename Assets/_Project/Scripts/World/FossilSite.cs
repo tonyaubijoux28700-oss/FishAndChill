@@ -134,8 +134,8 @@ namespace FishAndChill.World
         /// <summary>Où se trouve le rocher : terre ferme près du rivage de Mahana, toujours le même endroit.</summary>
         public Vector2? RockSpot => TreasureDig.Instance != null ? TreasureDig.Instance.ShoreSpot(FossilHunt.FirstZone, "fossile") : null;
 
-        /// <summary>La quête du marteau est finie : <see cref="Goal"/> est un gisement repéré à la longue-vue, ou une pierre à dégager.</summary>
-        public bool Hunting => _progress != null && Hunt.Step == FossilStep.Cleaned;
+        /// <summary><see cref="Goal"/> est un rocher ou un gisement que l'orage a marqué sur la carte : il se voit même quand on suit une autre quête.</summary>
+        public bool Hunting => _progress != null && (Hunt.Step == FossilStep.RockUncovered || Hunt.Step == FossilStep.Cleaned);
 
         /// <summary>Où mène l'étape en cours (épingle de la minimap), ou rien.</summary>
         public Vector2? Goal
@@ -196,15 +196,15 @@ namespace FishAndChill.World
             _dialogue.OpenScene(new string[lines.Length], portraits, lines);
         }
 
-        /// <summary>L'introduction impose le beau temps, et rien ne doit couper une scène dans le hall : la tempête attend que l'on soit dehors.</summary>
-        private static bool StoryFirst => Story.IntroQuest.Running || InteriorBuilding.Occupied != null;
+        /// <summary>La première tempête vient après l'introduction et la visite de l'île ; et rien ne doit couper une scène dans le hall : la tempête attend que l'on soit dehors.</summary>
+        private static bool StoryFirst => Story.IntroQuest.Running || !Story.IslandVisit.Over || InteriorBuilding.Occupied != null;
 
         private void Update()
         {
             if (!SaveManager.InGame || _progress == null || _player == null) return;
             ShowChest();
             // Joueur libre seulement : pas pendant son sommeil, l'orage passerait sans qu'il le voie.
-            if (_weather != null && _cycle != null && !_player.Locked && !StoryFirst && Hunt.StormDue(Today, Zone))
+            if (_weather != null && _cycle != null && !_player.Locked && !StoryFirst && Hunt.StormDue(Today, Zone, Story.IslandVisit.Rested))
             {
                 _weather.StartStorm(StormHours);
                 Hunt.UncoverRock(Today);

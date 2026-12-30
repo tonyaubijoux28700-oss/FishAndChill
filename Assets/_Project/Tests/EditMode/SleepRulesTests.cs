@@ -22,6 +22,8 @@ namespace FishAndChill.Tests
             Assert.That(SleepRules.HoursSlept(3f), Is.EqualTo(4f).Within(0.001f));
             Assert.That(SleepRules.HoursSlept(13f), Is.EqualTo(5f).Within(0.001f), "sieste jusqu'à 18 h");
             Assert.That(SleepRules.WakeFor(13f), Is.EqualTo(18f));
+            Assert.That(SleepRules.HoursSlept(13f, true), Is.EqualTo(18f).Within(0.001f), "journée finie : jusqu'au matin");
+            Assert.That(SleepRules.HourDuring(13f, 1f, true), Is.EqualTo(7f).Within(0.001f));
         }
 
         [Test]

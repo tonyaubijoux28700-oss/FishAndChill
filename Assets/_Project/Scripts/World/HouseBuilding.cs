@@ -123,7 +123,7 @@ namespace FishAndChill.World
                 _prompt.gameObject.SetActive(atBed);
                 if (atBed && _cycle != null)
                 {
-                    _prompt.text = SleepRules.IsNight(_cycle.Hour) ? "E : dormir jusqu'au matin" : "E : faire la sieste jusqu'au soir";
+                    _prompt.text = FishAndChill.Story.IslandVisit.SleepDue || SleepRules.IsNight(_cycle.Hour) ? "E : dormir jusqu'au matin" : "E : faire la sieste jusqu'au soir";
                 }
             }
 
@@ -156,7 +156,8 @@ namespace FishAndChill.World
             PlayerAtBed = false;
             Player.Locked = true;
             float bedHour = _cycle != null ? _cycle.Hour : SleepRules.WakeHour;
-            bool night = SleepRules.IsNight(bedHour);
+            bool dayOver = FishAndChill.Story.IslandVisit.SleepDue;   // la visite de l'île est finie : on dort jusqu'au lendemain matin
+            bool night = dayOver || SleepRules.IsNight(bedHour);
             yield return Fade(0f, 1f, 0.6f);
 
             // Au lit : le pêcheur disparaît, sa tête se pose sur l'oreiller, sous la couette.
@@ -178,7 +179,7 @@ namespace FishAndChill.World
             {
                 if (_cycle != null)
                 {
-                    _cycle.SetHour(SleepRules.HourDuring(bedHour, t / clockSeconds));
+                    _cycle.SetHour(SleepRules.HourDuring(bedHour, t / clockSeconds, dayOver));
                 }
 
                 AnimateSnores(t);
@@ -195,11 +196,12 @@ namespace FishAndChill.World
 
             if (_cycle != null)
             {
-                _cycle.SetHour(SleepRules.WakeFor(bedHour));
+                _cycle.SetHour(SleepRules.WakeFor(bedHour, dayOver));
             }
 
             Player.Teleport(BedFront, Vector2.down);
             if (FishAndChill.Story.IntroQuest.Running && FishAndChill.Story.IntroQuest.HouseKeyGiven && night) FishAndChill.Story.IntroQuest.MarkSlept();
+            if (dayOver) FishAndChill.Story.IslandVisit.MarkRested();
             var save = FindAnyObjectByType<Save.SaveManager>();
             if (save != null)
             {

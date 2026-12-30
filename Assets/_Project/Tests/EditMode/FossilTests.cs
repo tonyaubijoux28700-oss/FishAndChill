@@ -35,6 +35,7 @@ namespace FishAndChill.Tests
             hunt.FindHammer(2);
             Assert.IsFalse(hunt.StormDue(2, FossilHunt.FirstZone));
             Assert.IsFalse(hunt.StormDue(3, "LacAnnecy"));
+            Assert.IsTrue(hunt.StormDue(2, FossilHunt.FirstZone, true), "dormi après la visite");
             Assert.IsTrue(hunt.StormDue(3, FossilHunt.FirstZone));
             hunt.UncoverRock(3);
             Assert.IsFalse(hunt.StormDue(4, FossilHunt.FirstZone));

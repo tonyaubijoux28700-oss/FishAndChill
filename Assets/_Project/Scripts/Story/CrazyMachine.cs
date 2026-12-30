@@ -336,7 +336,8 @@ namespace FishAndChill.Story
             _dialogue.OnTop = false;
             yield return Lines(
                 "Ça te va à ravir ! Le dressing est à toi : monte sur l'estrade pour te changer.",
-                "Et la machine est réparée. Enfin... je crois.");
+                "Et la machine est réparée. Enfin... je crois.",
+                "Allez, file te reposer. Avec la journée que tu viens d'avoir, ton lit l'a bien mérité, et toi aussi !");
             End();
         }
 

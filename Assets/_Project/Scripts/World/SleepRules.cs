@@ -18,17 +18,20 @@ namespace FishAndChill.World
         /// <summary>Heure à laquelle on se réveille si l'on se couche à <paramref name="hour"/>.</summary>
         public static float WakeFor(float hour) => IsNight(hour) ? WakeHour : BedTime;
 
+        /// <summary>Même chose, sauf si la journée est finie (<paramref name="untilMorning"/>) : on dort jusqu'au matin, même couché en plein jour.</summary>
+        public static float WakeFor(float hour, bool untilMorning) => untilMorning ? WakeHour : WakeFor(hour);
+
         /// <summary>Heures passées au lit (de l'heure du coucher jusqu'au réveil, le lendemain si besoin).</summary>
-        public static float HoursSlept(float hour)
+        public static float HoursSlept(float hour, bool untilMorning = false)
         {
-            float wake = WakeFor(hour);
+            float wake = WakeFor(hour, untilMorning);
             return wake > hour ? wake - hour : wake + 24f - hour;
         }
 
         /// <summary>Heure affichée pendant le sommeil, après <paramref name="progress"/> (0 à 1) du temps passé au lit.</summary>
-        public static float HourDuring(float bedHour, float progress)
+        public static float HourDuring(float bedHour, float progress, bool untilMorning = false)
         {
-            float hour = bedHour + HoursSlept(bedHour) * (progress < 0f ? 0f : progress > 1f ? 1f : progress);
+            float hour = bedHour + HoursSlept(bedHour, untilMorning) * (progress < 0f ? 0f : progress > 1f ? 1f : progress);
             return hour >= 24f ? hour - 24f : hour;
         }
     }

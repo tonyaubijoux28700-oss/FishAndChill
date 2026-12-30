@@ -19,10 +19,10 @@ namespace FishAndChill.Tests
         public void Clear() => QuestTracker.Load(null);
 
         [Test]
-        public void WithoutChoice_FollowsTheLegends_ThenTheFirstOpenQuest()
+        public void WithoutChoice_FollowsNothing()
         {
-            Assert.That(QuestTracker.Title(Main()), Is.EqualTo(LegendQuest.Title));
-            Assert.That(QuestTracker.Title(Main(true)), Is.EqualTo("Remplir l'aquarium"));
+            Assert.That(QuestTracker.Title(Main()), Is.Null);
+            Assert.That(QuestTracker.Title(Main(true)), Is.Null);
             Assert.That(QuestTracker.Title(new List<QuestEntry>()), Is.Null);
         }
 
@@ -40,19 +40,20 @@ namespace FishAndChill.Tests
         [Test]
         public void StoppingTheProposedQuest_FollowsNothing()
         {
-            QuestTracker.Toggle(LegendQuest.Title, QuestTracker.Title(Main()));
-            Assert.That(QuestTracker.Title(Main()), Is.Null);
+            var visit = new List<QuestEntry> { new QuestEntry { Title = Story.IslandVisit.Title } };
+            QuestTracker.Toggle(Story.IslandVisit.Title, QuestTracker.Title(visit));
+            Assert.That(QuestTracker.Title(visit), Is.Null);
         }
 
         [Test]
-        public void Release_GoesBackToTheQuestBefore_ThenToTheProposedOne()
+        public void Release_GoesBackToTheQuestBefore_ThenToNothing()
         {
             QuestTracker.Toggle("Les perles de Chiyo", QuestTracker.Title(Main()));
             QuestTracker.Toggle("La commande de Hinano", QuestTracker.Title(Main()));
             QuestTracker.Release();
             Assert.That(QuestTracker.Title(Main()), Is.EqualTo("Les perles de Chiyo"));
             QuestTracker.Release();
-            Assert.That(QuestTracker.Title(Main()), Is.EqualTo(LegendQuest.Title));
+            Assert.That(QuestTracker.Title(Main()), Is.Null);
         }
 
         [Test]

@@ -47,13 +47,37 @@ namespace FishAndChill.Tests
         }
 
         [Test]
-        public void Tracker_ProposesTheVisitFirst_ThenTheLegends()
+        public void Tracker_ProposesTheVisitFirst_ThenLeavesTheChoice()
         {
             var visit = new QuestEntry { Title = IslandVisit.Title };
             var main = new List<QuestEntry> { new QuestEntry { Title = LegendQuest.Title }, visit };
             Assert.That(QuestTracker.Title(main), Is.EqualTo(IslandVisit.Title));
             visit.Done = true;
-            Assert.That(QuestTracker.Title(main), Is.EqualTo(LegendQuest.Title));
+            Assert.That(QuestTracker.Title(main), Is.Null);
+        }
+
+        [Test]
+        public void Visit_EndsWithANight_ThenTheStormMayCome()
+        {
+            IntroQuest.MarkAquariumGiven();
+            IslandVisit.MarkStarted();
+            IslandVisit.MarkPetShopOpen();
+            IslandVisit.MarkCardShopOpen();
+            Assert.That(IslandVisit.SleepDue || IslandVisit.Over, Is.False);
+            IslandVisit.MarkClothesShopOpen();
+            Assert.That(IslandVisit.SleepDue && !IslandVisit.Over, Is.True);
+            IslandVisit.MarkRested();
+            Assert.That(!IslandVisit.SleepDue && IslandVisit.Over, Is.True);
+        }
+
+        /// <summary>Une partie qui avait déjà les trois boutiques n'a pas de visite à finir.</summary>
+        [Test]
+        public void OldSave_WithTheThreeShops_HasNothingLeft()
+        {
+            IslandVisit.MarkPetShopOpen();
+            IslandVisit.MarkCardShopOpen();
+            IslandVisit.MarkClothesShopOpen();
+            Assert.That(!IslandVisit.SleepDue && IslandVisit.Over, Is.True);
         }
 
         [Test]

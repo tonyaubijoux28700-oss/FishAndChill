@@ -43,8 +43,8 @@ namespace FishAndChill.UI
             bool back = IslandVisit.PetShopOpen;
             bool given = IslandVisit.CardGiven, returned = IslandVisit.CardReturned, open = IslandVisit.CardShopOpen;
             bool boom = IslandVisit.BoomHeard, basket = IslandVisit.MachineSeen, dressed = IslandVisit.ClothesShopOpen;
-            bool done = back && open && dressed;
-            InteriorBuilding shop = done || found < all && !back ? null
+            bool shops = back && open && dressed, done = IslandVisit.Over;
+            InteriorBuilding shop = shops || found < all && !back ? null
                 : back && open ? Object.FindAnyObjectByType<ClothesShopBuilding>()
                 : given && back ? (InteriorBuilding)Object.FindAnyObjectByType<CardShopBuilding>() : Object.FindAnyObjectByType<PetShopBuilding>();
             Sprite seller = back && open && CrazyMachine.Instance != null ? CrazyMachine.Instance.Portrait
@@ -55,7 +55,9 @@ namespace FishAndChill.UI
                 Where = "Île de Mahana",
                 Picture = seller,
                 Done = done,
+                Target = shops && !done ? IntroObjective.Goal.House : IntroObjective.Goal.None,
                 Note = done ? "L'animalerie, la boutique de cartes et la boutique de vêtements sont ouvertes."
+                    : shops ? "Les trois boutiques sont ouvertes. Quelle journée ! Ton lit t'attend."
                     : back && open ? basket ? "La couturière a besoin de dix capsules. Une capsule ratée, c'est sa casserole qui trinque."
                         : boom ? "Un grand boum est parti de la rue du port." : "La visite continue dehors..."
                     : returned ? "La vendeuse de cartes t'attend à sa table de jeu : trois bonnes réponses de suite, et la carte est à toi."
@@ -80,6 +82,7 @@ namespace FishAndChill.UI
                     .Step("Rattraper dix capsules", dressed, basket);
             }
 
+            quest.Step("Rentrer dormir chez toi", done, shops);
             list.Add(quest);
         }
 

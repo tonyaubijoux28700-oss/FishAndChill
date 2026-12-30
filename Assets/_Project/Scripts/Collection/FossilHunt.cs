@@ -166,8 +166,8 @@ namespace FishAndChill.Collection
             return Advance(FossilStep.Hammer);
         }
 
-        /// <summary>La première tempête est due : au moins un jour après le marteau, quand on est à Mahana.</summary>
-        public bool StormDue(int day, string zoneId) => Step == FossilStep.Hammer && day > HammerDay && zoneId == FirstZone;
+        /// <summary>La première tempête est due : au moins un jour après le marteau, ou dès qu'on a dormi après la visite de l'île (<paramref name="rested"/>), quand on est à Mahana.</summary>
+        public bool StormDue(int day, string zoneId, bool rested = false) => Step == FossilStep.Hammer && (rested || day > HammerDay) && zoneId == FirstZone;
 
         public bool UncoverRock(int day)
         {
